@@ -2,7 +2,8 @@
 id: T049
 title: Absorption-front diagnostic (scripts/absorption_front.py) on the T045 production runs; later on T048 G0w
 owner: codex
-status: ready
+status: running
+started: 2026-11-29T22:01:47+08:00
 depends: []
 milestone: D2
 est_time: ~5 min per run (single core)
