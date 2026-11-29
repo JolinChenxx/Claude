@@ -2,7 +2,7 @@
 id: T050
 title: Band-b emitter budget by species and layer (scripts/emission_species.py) on the T045 production runs
 owner: codex
-status: running
+status: review
 started: 2026-11-29T22:30:49+08:00
 depends: []
 milestone: D2
