@@ -136,3 +136,9 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   By the pre-registered rule (> 20% in z50 or L at 0–80 ns: met at 80 ns), G0 is not converged near the wall, and production moves to G0w.
   The resolution effect (≤ 22% in early brightness, < 2% in early image size and centroid) is about an order of magnitude smaller than the early model–experiment gap: at exp 30 ns, L/L(250) is 5.2–6.0 for the model against 0.79, and the centroid is about 140 µm against 197 µm above the face. The early discrepancy is therefore mainly missing physics.
   Picard convergence (it0 → it2) lowers the early brightness more than the grid does (30 ns: 9.9 → 6.0).
+
+- 2026-11-29 — Rim occlusion (imaging v2r) result on the desk runs (T047 it2, +28 ns, band b sa, D = 500 µm):
+  - G0w early brightness L/L(250) at exp 20/30/50/80 ns: 4.54/5.21/4.27/2.30 without the shield, 1.40/1.91/2.45/1.63 with the narrow shield (melt radius), 1.13/1.61/2.16/1.75 with the wide shield (60 µm). The experiment gives 0.66/0.79/0.97/1.00.
+  - The early brightness excess falls from about 6× to about 2×.
+  - Image σz and centroid do not improve; the centroid even falls by about 20 µm at 20–50 ns, which is partly a saturation artefact of the 8-bit model frames.
+  - Provisionally adopted (geometric completeness, independent inputs). Final adoption waits for the late-time check on the production runs (T048 step 2), which must show that ≥ 150 ns stays good.

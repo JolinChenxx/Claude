@@ -2,7 +2,7 @@
 id: T046
 title: (desk node) near-wall resolution test of v1rs+v1u, high fluence — G0 vs G0w (0.25 µm in first 20 µm), Picard it0, to 320 ns; build tables v1d on the desk first
 owner: codex-desk
-status: ready
+status: done
 depends: []
 milestone: D2
 est_time: table build ~40 min (16 workers); G0 ~1.5 h on 6 ranks; G0w ~5–7 h on 12 ranks; imaging ~30 min

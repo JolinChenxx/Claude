@@ -2,7 +2,7 @@
 id: T047
 title: (desk node) Picard it1–it2 chains for the T046 pair (G0, G0w), v1rs+v1u high, to 320 ns; same imaging/diagnostics as T046
 owner: codex-desk
-status: ready
+status: done
 depends: [T046]
 milestone: D2
 est_time: G0 ~2 × 1.5 h; G0w ~2 × 6 h (more with more cores)
