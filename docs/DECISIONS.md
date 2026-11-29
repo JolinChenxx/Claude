@@ -127,3 +127,12 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - The reported model is now v1rs + v1u (T045 high_v1rs_u). The vertical gap remains (σz 104–110 vs 151 µm).
 
 - 2026-11-29 — T046/T047 post-processing failed on the card's own L(t)/L(300) request: with tstop 320 ns the +28 ns image sets end at 260 ns (card design error by Claude). Amended: t28 sets use L(t)/L(250). All six solves had completed with rc 0; nothing is rerun.
+
+- 2026-11-29 — T046/T047 partial review (v1rs+v1u high, G0 vs G0w; rim images pending). At converged shielding (T047 it2):
+  - emission z50 changes by 4% / 11% / 35% / 13% / 46% at model 30/50/80/110/150 ns, and f_lt10 by ≤ 16%;
+  - band-b L(t)/L(250) on the +28 ns frames changes by −12% / −14% / −7% / −22% at 20/30/50/80 ns;
+  - image σz and zc at 0–80 ns change by < 2% (at 150 ns: σz +7%, zc +13 µm);
+  - E_gas_abs(150) changes by −7%.
+  By the pre-registered rule (> 20% in z50 or L at 0–80 ns: met at 80 ns), G0 is not converged near the wall, and production moves to G0w.
+  The resolution effect (≤ 22% in early brightness, < 2% in early image size and centroid) is about an order of magnitude smaller than the early model–experiment gap: at exp 30 ns, L/L(250) is 5.2–6.0 for the model against 0.79, and the centroid is about 140 µm against 197 µm above the face. The early discrepancy is therefore mainly missing physics.
+  Picard convergence (it0 → it2) lowers the early brightness more than the grid does (30 ns: 9.9 → 6.0).
