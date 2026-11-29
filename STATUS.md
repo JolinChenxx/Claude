@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T04:32:55+08:00 (UTC+8)
+- T048: high_wf_G0w diagnostic job exited 0. Verified 321 shock and 81 deposition/emission times per diagnostic, archived all three CSVs and 26 nominal imaging products. Report and handoff at dbccf49d: waveform shock log RMSE 0.19200 at +28 ns and 0.07307 at best +7 ns; the existing G0 control was reproduced. Waveform imaging moved to +28 ns; high_u_G0w nominal imaging and diagnostics were still running at inspection.
+- T051: archived the 26 high_v1rs_u unshielded 30 ns products and nine matched baseline comparisons at a4a73ea6. All 55 new T048/T051 products matched their source SHA-256 hashes; verified both synchronized reports. 4/8 T051 image sets accepted, both queues on 100 ns.
+- Inbox empty. No Codex-owned ready card; T038 belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-11-30T04:05:01+08:00 (UTC+8)
 - T051: archived high_wf_u 30 ns without rim. Verified 26 SHA-256 hashes, six finite radiance stacks and 29 matching frame times. The nine-time LTE comparison, results and interim handoff are on ws at 9e4a7b5d; synchronized report hash verified. 3/8 sets archived. Waveform queue advanced to 100 ns; high_v1rs_u was on 30 ns at inspection.
 - T048: both G0w image queues were on their first (image_v2u) set. Both diagnostic queues were running, with shock_track and laser_deposition CSVs present but no emission_layers CSV at inspection. No jobs started or stopped.
@@ -124,8 +129,4 @@
 ## 2026-11-27T02:32:46+08:00 (UTC+8)
 - Claimed T045 at 183af9e8 after its dependency was removed. Downloaded and hash-checked the four NIST Cu VI through IX level files, parsed 254, 4, 1 and 1 levels respectively, and pushed the data and report to ws at 4c234534. Started T045_tables (PID 10996) with 32 workers to build v1d.
 - T040 high G1 it0 was rendering +28 ns images after 6 h 57 min. Four T044 imaging jobs (T031, T039, T040 and T042) were at +28 ns after 2 h 58 min. T026 was delivered previously. The inbox was empty. T038 belongs to codex-desk.
-
-## 2026-11-27T02:02:23+08:00 (UTC+8)
-- Delivered the T026 pair for T044 at ws 4038e0b1. Verified 52 files by SHA-256 across both offsets. Each offset covers all 29 experimental times. Synced the updated report and checked its hash.
-- Four T044 jobs (T031, T039, T040 and T042) were rendering +28 ns images after 2 h 28 min. T040 high G1 it0 was also rendering +28 ns images after 6 h 27 min. Inbox empty. T038 belongs to codex-desk. T045 lists T044 as a dependency. Sent a question about the overlap allowed in the card text and left T045 ready pending clarification or completion of T044.
 
