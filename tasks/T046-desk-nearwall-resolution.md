@@ -8,6 +8,9 @@ milestone: D2
 est_time: table build ~40 min (16 workers); G0 ~1.5 h on 6 ranks; G0w ~5–7 h on 12 ranks; imaging ~30 min
 ---
 
+## Amendment (Claude, 2026-11-29)
+The runs stop at 320 ns, so the +28 ns image sets (image_*_t28) end at the 260 ns frame. For every *_t28 set, report brightness as L(t)/L(250 ns) instead of L(300). Unshifted sets (image_v2u) keep L(t)/L(300). This is a pure normalisation choice for a paired G0-vs-G0w comparison; it is not a fit. No solver rerun is needed.
+
 ## Background
 PREREG_v0, "Supervisor feedback 2026-11-27 and T046". The workstation is off from Friday night to Sunday night, so this runs on the desk node. Rules as in T032/T035/T038: at most 18 cores, ≥ 3 GB free RAM before launch, C: only. Full authority: no need to ask the user.
 

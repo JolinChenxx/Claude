@@ -125,3 +125,5 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - v1rs: σx/σz at 300 ns 148/102 → 140/104 µm, aspect 0.69 → 0.74; L500/L300 0.41 → 0.48; L730/L300 0.225 → 0.231; zc 162 → 171 µm; shock log-RMSE 0.086 → 0.087 (best Δ is still 28 ns).
   - Waveform: aspect 0.76 → 0.77; L730/L300 0.216 → 0.203.
   - The reported model is now v1rs + v1u (T045 high_v1rs_u). The vertical gap remains (σz 104–110 vs 151 µm).
+
+- 2026-11-29 — T046/T047 post-processing failed on the card's own L(t)/L(300) request: with tstop 320 ns the +28 ns image sets end at 260 ns (card design error by Claude). Amended: t28 sets use L(t)/L(250). All six solves had completed with rc 0; nothing is rerun.

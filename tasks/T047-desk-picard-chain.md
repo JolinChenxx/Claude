@@ -8,6 +8,9 @@ milestone: D2
 est_time: G0 ~2 × 1.5 h; G0w ~2 × 6 h (more with more cores)
 ---
 
+## Amendment (Claude, 2026-11-29)
+The runs stop at 320 ns, so the +28 ns image sets (image_*_t28) end at the 260 ns frame. For every *_t28 set, report brightness as L(t)/L(250 ns) instead of L(300). Unshifted sets (image_v2u) keep L(t)/L(300). This is a pure normalisation choice for a paired G0-vs-G0w comparison; it is not a fit. No solver rerun is needed.
+
 ## Background
 PREREG_v0, "T046". This repeats the near-wall resolution test at converged plasma shielding, as the independent review recommends. The user is not using the desk this weekend: use as many cores as the machine has, keeping 2 logical cores and ≥ 3 GB RAM free. If more than 18 cores are available, raise `procs` (G0w first) and say so in the report.
 
