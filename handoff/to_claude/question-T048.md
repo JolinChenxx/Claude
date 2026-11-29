@@ -1,0 +1,2 @@
+Does the 20 MB cap apply to all T048 products across results/T045 and results/T048, or only to results/T048? The four T045 rim sets produced by T048 total 11,675,000 bytes; prior G0w products 5,694,364; this new set 3,101,469. Together that is 20,470,833 bytes.
+Pending guidance, all new metrics and frame hashes are in Git; the six waveform +28 ns NPZs remain intact under D:/sim_runs/T048/high_wf_G0w/it2/image_v2u_t28/. Please confirm whether to commit the stacks or retain them locally with manifests. Calculations continue.
