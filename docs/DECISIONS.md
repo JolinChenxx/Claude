@@ -156,3 +156,9 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - Power above 50 µm: +13% / +37% / +64% at 50/70/90 ns. The 10–50 µm layer: +58% at 50 ns. The near-wall layer: +4%.
   - Cu II share aloft: 17% → 29% at 50 ns.
   - Ionization lag shifts emission upward, but only modestly (tens of %, not the ×5–10 needed). Imaging sets pending.
+
+- 2026-11-29 — S4 vs Fig. 3d time-base test (PREREG, data only): result INCONCLUSIVE.
+  - With the transferred high-fluence face row 68 and D = 475–500 µm, the S4 source-top lower bound exceeds the Fig. 3d shock by 24–74 µm at 20–80 ns. Consistency would need δ ≥ 24–26 ns.
+  - The result is dominated by the uncertainty of the face row (bracket 60.4–69.3): δ_min = 0 / 6 / 24 / 28 ns for rows 60.4 / 64 / 68 / 69.3.
+  - The same face-row uncertainty (about ±80 µm) applies to every absolute height above the face at high fluence (zc, peak lift). Only σz (second moment) and σx are robust. The robust early discrepancy is therefore σz: about 146 µm in the experiment at 30 ns against 78–88 µm in the model.
+  - Questions for the authors, through the user: (1) do the S4 plume images and the Fig. 3d pump–probe share t = 0; (2) where is the target surface in the S4 crops.

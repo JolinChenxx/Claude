@@ -390,3 +390,11 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - Band-b L(t)/L(300), σz and zc at 0–150 ns, and from 300 to 730 ns (D = 500 µm, Δ = 28 ns, with and without the rim shield);
   - the emitter budget above 50 µm (emission_species with --cap-tables).
 - **Use:** a physics bracket. It is not adopted unless a kinetic model in the solver reproduces it.
+
+## S4 vs Fig. 3d time-base consistency (data only) declared 2026-11-29 (UTC+8), before computing it
+- **Fact:** the plume images (S4; image intensifier with its own delay-generator chain) and the shock (Fig. 3d; fs pump–probe with another chain) need not share t = 0. Δ = 28 ns aligned the model to Fig. 3d only.
+- **Test (experiment only, no model):**
+  - The luminous source must lie inside the shock. Blur cannot move light further than the disc radius R = 0.436·D, so a lower bound on the source top is thr_top(above face) − R.
+  - Find the clock offsets δ (S4 label + δ = Fig. 3d time) for which this bound stays ≤ the Fig. 3d shock radius, interpolated, at every S4 frame with t ≤ 150 ns.
+  - D ∈ {475, 500} µm, from the calibration. Face row 68.
+- **Use:** δ_min > 0 means the S4 frames are later on the physical clock than their labels relative to Fig. 3d. That would be reported to the user as a question for the authors, and model–S4 comparisons would be shown at Δ_S4 = 28 + δ as a declared bracket.
