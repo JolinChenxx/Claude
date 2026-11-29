@@ -18,6 +18,7 @@ PREREG_v0, "Ionization lag (imaging bracket v2n, T051)". Imaging only, so the so
 3. For D:/sim_runs/T045/high_v1rs_u/it2 and D:/sim_runs/T045/high_wf_u/it2, image with `--tables D:/sim_runs/tables/v1d --t-offset-ns 28`:
    - `--scenarios configs/imaging/v2n_t10.yaml`, `v2n_t30.yaml` and `v2n_t100.yaml`, out image_v2n10_t28, image_v2n30_t28 and image_v2n100_t28;
    - peak_lift on each.
+3b. Answer to question-T051: add one rim-shielded set per run, `--scenarios configs/imaging/v2nr_t30.yaml` (rim as v2_rim plus the cap at t_dyn = 30 ns), out image_v2nr30_t28, with peak_lift. Its comparison baseline is image_v2r_t28 from T048 step 2.
 4. Emitter budget with the cap (t_dyn 30 ns), for both runs:
    `python scripts/emission_species.py <run> --tables D:/sim_runs/tables/v1d --cap-tables D:/sim_runs/tables/v1d_cap2 --t-dyn-ns 30 --out results/T051/<member>_species_cap30.csv --tmax 150`
 5. Archive the metrics and frames to results/T045/<member>/it2/image_v2n*_t28/.
