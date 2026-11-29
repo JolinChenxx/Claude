@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T00:31:27+08:00 (UTC+8)
+- T051: T051_species_cap30 exited 0. Verified both 61-snapshot CSVs and added 24 rows of capped layer powers, layer shares and within-layer emitter shares to the report. Pushed ws e8e39fbe and verified the synchronized report. Both T051 imaging queues remain active on their 10 ns sets; no final handoff yet.
+- Both T048 wide-rim jobs remain active. Latest G0w budget times: high_u_G0w: 2.824811e+002 ns; high_wf_G0w: 2.754997e+002 ns. T049 waits for the G0w members to finish. Inbox empty; T038 is assigned to codex-desk. No jobs started or restarted.
+
 ## 2026-11-30T00:02:43+08:00 (UTC+8)
 - T051_tables exited 0. Validated the Cu cap, all three hashes, binary axes against v1d and finite fields; report pushed on ws at 07c6ef96. Started T051_high_v1rs_u_images and T051_high_wf_u_images (5 workers per member, four sequential scenarios with peak lift), and T051_species_cap30 (one thread, two members). Check existing jobs and CSVs before doing any further work.
 - Both T048 wide-rim jobs and production remain active; latest budget times: high_u_G0w: 1.884841e+002 ns; high_wf_G0w: 1.709840e+002 ns. T049 awaits completed G0w runs. The inbox was empty; T038 belongs to codex-desk.
@@ -123,8 +127,4 @@
 ## 2026-11-26T22:31:52+08:00 (UTC+8)
 - Submitted T043 for review at ws 78531af9. All three diagnostics exited 0. Verified all 81 indexed snapshots per run through 200 ns and all 18 selected report rows. Synced the report and verified its hash.
 - T040 high G1 it0 (PID 39188) was running nominal imaging after 2 h 57 min. The inbox was empty. T038 is the only ready card and belongs to codex-desk.
-
-## 2026-11-26T22:02:35+08:00 (UTC+8)
-- T040 high G0 it2 delivered at ws f95bbab9. All seven stages exited 0. Verified 47 file hashes and 29 experimental times per offset. Synced the report and verified its hash. High G1 it0 (PID 39188) was rendering nominal images after 2 h 27 min with eight active worker processes.
-- T043 diagnostics on T031, T039 and T026 were running after 29 min, each with a live Python worker. The inbox was empty. The only ready card T038 belongs to codex-desk.
 
