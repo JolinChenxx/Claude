@@ -344,3 +344,20 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
 - **Pre-computed bracket (T045 pixel frames, hiding the bottom 10.7 µm row over the full width):** L(t)/L(300) at 0–50 ns falls by 2.0–3.5× (at 30 ns: 4.61 → 1.93, exp 1.00), and the centroid rises by 5–17 µm.
 - **Use:** a geometric completeness fix bracketed by its two ends; reported at both ends. It is not tuned. If adopted, v2r applies to all frames.
 - **Also noted:** the independent analysis (desk assistant) ranks absorption-front detachment (laser-supported detonation) and delayed recombination (non-LTE, over-ionization during the pulse) as the leading physical candidates for the early height and brightness. T042 found no detachment with the avalanche model; T046 tests whether the 1 µm grid anchors the absorption front.
+
+## Absorption-front diagnostic (T049) declared 2026-11-29 (UTC+8), diagnostic only
+- **Question:** why the laser stays at the wall. The experiment's emission core is at 150–220 µm by exp 20–30 ns; in the model ≥ 99% of the laser is absorbed within 6 µm of the face.
+- **Tool:** scripts/absorption_front.py, which reads the solver's own opt table alpha1064 (LTE). Per snapshot ≤ 120 ns, on the columns r = 0, 5, 10 µm, it gives:
+  - the optical depth from the top, and the τ = 1 height;
+  - the optical depth above 20 µm, split into Cu and air;
+  - the state of the upper plume (T, ρ, n_e, Y);
+  - the coefficient it would need for τ ≈ 1 over its own length (α_need = 1/L).
+- **Smoke result (low-res cloud run, before any production result):**
+  - In the upper plume T ≈ 50 kK, ρ ≈ 0.01–0.04 kg/m³, n_e ≈ 4×10²³–1×10²⁴ m⁻³, so α ≈ 1–10 m⁻¹, against α_need ≈ 6–9×10³ m⁻¹.
+  - τ above 20 µm is 0.003–0.008.
+  - So in LTE the upper plume is about 10³ times too transparent for a detached front. Inverse bremsstrahlung scales roughly as n_e n_i T^-3/2, so a detached front at 100–200 µm needs either about 30–100× more mass aloft (n_e ~ 10²⁵) or a much colder, denser upper plume.
+- **Runs (workstation):** T045 high_v1rs_u it2 and high_wf_u it2; the T048 G0w runs when they are ready.
+- **Use:** this decides which physics is examined next. Candidates, each to be declared separately before implementation:
+  - (a) more mass aloft early: ejecta fragments or explosive evaporation of the melt feeding the plume, using measured masses only;
+  - (b) non-LTE effects that raise the absorption at a given density (frozen ionization) or that delay recombination;
+  - (c) neither — the experiment's lifted core is not laser-driven, and the gap lies in the emission or the hydrodynamics instead.
