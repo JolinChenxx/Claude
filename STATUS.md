@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T03:03:36+08:00 (UTC+8)
+- T048: both 16-rank G0w production jobs finished at 800 ns (snapshot 320, rc 0). Checked the final high_u_G0w registry row against batch_summary.json and the ini SHA-256; pushed 3b8e5a4c. Waveform imaging and diagnostics are still running (shock and deposition CSVs exist). Started high_u_G0w four-set image/peak-lift and diagnostic queues via job.ps1; both reported running. No solver restarted.
+- T049: verified and archived the waveform G0w diagnostic (49 times x 3 radii, seven on-axis report rows); pushed the handoff at 6ce4ba72 and verified the synced report hash. Started the single-thread high_u_G0w front job; check the exit code and archive next pass.
+- T051: both imaging queues were working on the 30 ns configuration; neither 30 ns set had a finished product. 2/8 sets archived. Inbox empty at pull. No Codex-owned ready card; T038 belongs to codex-desk.
+
 ## 2026-11-30T02:32:12+08:00 (UTC+8)
 - T048: high_wf_G0w reached 800 ns with rc 0 and 321 indexed snapshots. Validated its ini hash and pushed the one registry row separately at f749ad80. Started T048_high_wf_G0w_images (four configurations with peak lift), T048_high_wf_G0w_diag, and T049_high_wf_G0w_front in the background. Check exit files and outputs next pass. Latest high_u_G0w budget: 7.819762e+002 ns; do not duplicate its solver or the waveform postprocessing.
 - T051: validated the high_v1rs_u 10 ns set, 26 files and 29 frame times. Both unshielded 10 ns sets are now archived (2/8); both image queues advanced to 30 ns. Pushed comparison at 65aa9da7 and verified the synchronized report hash. Inbox empty; T038 belongs to codex-desk.
@@ -121,9 +126,4 @@
 ## 2026-11-27T01:01:37+08:00 (UTC+8)
 - T044 partial delivery on ws 103ab5e3. The T039 emission diagnostic exited 0 and all 81 snapshots matched the source index through 200 ns. Synced the updated report and checked its hash.
 - Five T044 imaging jobs and the T031 emission diagnostic were running after 1 h 28 min. T026 finished nominal peak lift and started its +28 ns output directory. T040 high G1 it0 was rendering +28 ns images after 5 h 27 min. The inbox was empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-11-27T00:30:51+08:00 (UTC+8)
-- No card claimed. The inbox was empty at ws cd55086e. The only ready card, T038, belongs to codex-desk.
-- T040 high G1 it0 (PID 39188) advanced to +28 ns imaging after nominal imaging and diagnostics. Elapsed time was 4 h 57 min.
-- All seven T044 jobs were running after 58 min. These cover five re-imaging runs and the T031 and T039 emission diagnostics. All eight job stderr logs were empty at inspection.
 
