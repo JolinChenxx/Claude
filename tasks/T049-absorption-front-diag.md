@@ -2,7 +2,7 @@
 id: T049
 title: Absorption-front diagnostic (scripts/absorption_front.py) on the T045 production runs; later on T048 G0w
 owner: codex
-status: review
+status: done
 started: 2026-11-29T22:01:47+08:00
 depends: []
 milestone: D2
