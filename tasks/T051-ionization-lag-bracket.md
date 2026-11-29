@@ -2,7 +2,8 @@
 id: T051
 title: Ionization-lag imaging bracket v2n — build capped imaging tables v1d_cap2, re-image T045 production runs with t_dyn 10/30/100 ns (with and without rim), emitter budget with cap
 owner: codex
-status: ready
+status: running
+started: 2026-11-29T23:01:31+08:00
 depends: []
 milestone: D2
 est_time: table build ~20 min (32 workers, can wait for free cores); imaging ~15 min per set

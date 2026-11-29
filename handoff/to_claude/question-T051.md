@@ -1,0 +1,1 @@
+The six specified image sets use v2n_t10/t30/t100 without a rim. The title and preregistration also mention rim shielding. Are additional shielded sets required? If so, please specify the rim scenarios, output names and comparison baseline. The table build and six specified sets do not depend on this clarification.
