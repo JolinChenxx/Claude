@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T00:02:43+08:00 (UTC+8)
+- T051_tables exited 0. Validated the Cu cap, all three hashes, binary axes against v1d and finite fields; report pushed on ws at 07c6ef96. Started T051_high_v1rs_u_images and T051_high_wf_u_images (5 workers per member, four sequential scenarios with peak lift), and T051_species_cap30 (one thread, two members). Check existing jobs and CSVs before doing any further work.
+- Both T048 wide-rim jobs and production remain active; latest budget times: high_u_G0w: 1.884841e+002 ns; high_wf_G0w: 1.709840e+002 ns. T049 awaits completed G0w runs. The inbox was empty; T038 belongs to codex-desk.
+
 ## 2026-11-29T23:32:24+08:00 (UTC+8)
 - T048: archived and hash-verified 52 narrow-rim products from both T045 members (29 frame times each). Pushed the 16-row partial comparison at b096a4e0; verified D:/Sync/T048 report copy. Wide-rim imaging is still running, so the full rim handoff is pending. G0w production: high_u_G0w: 9.049982e+001 ns; high_wf_G0w: 8.299936e+001 ns.
 - T051_tables still running. Updated card now calls for one additional 30 ns narrow-rim set per member, to compare against image_v2r_t28. After table validation, run the six no-rim plus two rim sets. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk.
@@ -123,8 +127,4 @@
 ## 2026-11-26T22:02:35+08:00 (UTC+8)
 - T040 high G0 it2 delivered at ws f95bbab9. All seven stages exited 0. Verified 47 file hashes and 29 experimental times per offset. Synced the report and verified its hash. High G1 it0 (PID 39188) was rendering nominal images after 2 h 27 min with eight active worker processes.
 - T043 diagnostics on T031, T039 and T026 were running after 29 min, each with a live Python worker. The inbox was empty. The only ready card T038 belongs to codex-desk.
-
-## 2026-11-26T21:32:05+08:00 (UTC+8)
-- Claimed T043 on ws at 36cfa7ab and launched three single-core emission-height diagnostics in parallel through job.ps1. T031 high_v1rs it2 has PID 50572, T039 high_wf it2 has PID 27012, and T026 high_thin_G0 it2 has PID 31348. CSV coverage and report tables are due after completion.
-- T040 high G0 it2 (PID 40120, 2 h 28 min) was rendering the +28 ns images. High G1 it0 (PID 39188, 1 h 57 min) was rendering nominal images. The inbox was empty. T038 is assigned to codex-desk.
 
