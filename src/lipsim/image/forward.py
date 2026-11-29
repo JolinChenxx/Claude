@@ -77,15 +77,37 @@ class Tables:
             self.f[k] = RegularGridInterpolator(self.axes, np.log10(np.maximum(v, 1e-300)),  # num (log floor)
                                                 bounds_error=False, fill_value=None)
 
+    def with_cap(self, cap_dir, t_dyn_s):
+        """v2n ionization-lag bracket (PREREG 2026-11-29): where Cu III -> IV collisional ionization (Lotz, registry
+        lotz_a_cu, IP_Cu_III, q = 9) cannot complete within t_dyn (n_e S t_dyn < 1, LTE n_e), use the populations of the
+        charge-capped tables; elsewhere keep LTE."""
+        self.cap = Tables(cap_dir)
+        self.t_dyn = float(t_dyn_s)
+        return self
+
+    def _lagging(self, rho, T, Y):
+        from scipy.special import exp1
+        Tev = T * K_B / P.get("e")
+        x = P.get("IP_Cu_III") / np.maximum(Tev, 1e-3)  # num (guard)
+        S = 6.7e-13 * P.get("lotz_a_cu") * 1e18 * 9 / np.maximum(Tev, 1e-3) ** 1.5 * exp1(x) / x  # math (Lotz Maxwellian, CGS 6.7e-7 cm^3/s -> m^3/s; a in 1e-14 cm^2 eV^2; q = 9 3d electrons)
+        return self._call(self.f, "ne", rho, T, Y) * S * self.t_dyn < 1.0
+
+    def _call(self, f, name, rho, T, Y):
+        pts = np.stack([np.log10(rho), np.log10(T), Y], -1)
+        lo = [a[0] for a in self.axes]
+        hi = [a[-1] for a in self.axes]
+        return 10.0 ** f[name](np.clip(pts, lo, hi))
+
     def ion_charges(self):
         return sorted(int(k[6:]) for k in self.f if k.startswith("nion_z"))  # num (len("nion_z"))
 
     def __call__(self, name, rho, T, Y):
-        pts = np.stack([np.log10(rho), np.log10(T), Y], -1)
-        lo = [a[0] for a in self.axes]
-        hi = [a[-1] for a in self.axes]
-        pts = np.clip(pts, lo, hi)
-        return 10.0 ** self.f[name](pts)
+        v = self._call(self.f, name, rho, T, Y)
+        cap = getattr(self, "cap", None)
+        if cap is None:
+            return v
+        c = cap._call(cap.f, name, rho, T, Y) if name in cap.f else np.zeros_like(v)
+        return np.where(self._lagging(rho, T, Y), c, v)
 
 
 def chord_matrix(r_edges: np.ndarray, x: np.ndarray) -> np.ndarray:

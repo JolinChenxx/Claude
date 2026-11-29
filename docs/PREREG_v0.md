@@ -372,3 +372,21 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
 - **T050 (diagnostic):** scripts/emission_species.py gives the thin band-b power by emitter (Cu I, Cu II, N I/II, O I/II, Ar, continuum) and by layer (z < 10, 10–50, > 50 µm) on the T045 production runs to 150 ns.
   - Smoke result: at 50–70 ns the near-wall layer gives 5–20× the band-b power of the region above 50 µm. Every layer is a mixture of Cu II lines (~30–55%), Cu I lines (~20–35%) and continuum (~15–50%), with N II ≤ 9% aloft.
 - **Use:** this identifies what the lifted core would have to emit. It is followed by a pre-registered sensitivity test of non-LTE ionization (ionizing-plasma lag, which raises the Cu I/II line emission of a hot, under-ionized upper plume), declared separately.
+
+## Ionization lag (imaging bracket v2n, T051) declared 2026-11-29 (UTC+8), before any production result
+- **Basis (Lotz rates, registry lotz_a_cu with NIST IPs):**
+  - Upper plume (30–60 kK, n_e 2×10²³–1.5×10²⁴ m⁻³, from T049): the collisional ionization times are Cu II→III 0.25–120 ns, Cu III→IV 21 ns–260 µs and Cu IV→V ≥ 3 µs, against a dynamic time of about 30 ns.
+  - Near-wall layer (90 kK, 5×10²⁵ m⁻³): Cu III→IV takes about 0.04 ns, so LTE holds there.
+  - LTE puts the upper-plume Cu at Z̄ ≈ 3–4.7, which it cannot reach in time.
+- **Bracket:**
+  - Cells where n_e(LTE)·S_III→IV(T)·t_dyn < 1 take their populations from charge-capped imaging tables v1d_cap2: Cu ladder stopped at Cu III, Cu III partition function set to its ground level.
+  - Other cells keep LTE.
+  - t_dyn ∈ {10, 30, 100} ns (configs/imaging/v2n_t*.yaml).
+  - Effect at fixed state: Cu II rises ×5 at 35 kK, ×30 at 45 kK and ×750 at 60 kK (Y = 1, plume densities).
+  - Imaging only: the solver EOS and energy are unchanged, so this is an emission-side bracket. If it matters, a kinetic ionization model in the solver follows, declared separately.
+  - The Lotz a for the Cu III 3d shell is taken equal to the registered 4.5×10⁻¹⁴ cm² eV² (Lotz's value for most subshells; factor ~1.5 uncertainty).
+- **Smoke test (9×21×3 tables, too coarse to judge):** total L changes by 1–2%.
+- **Readings:**
+  - Band-b L(t)/L(300), σz and zc at 0–150 ns, and from 300 to 730 ns (D = 500 µm, Δ = 28 ns, with and without the rim shield);
+  - the emitter budget above 50 µm (emission_species with --cap-tables).
+- **Use:** a physics bracket. It is not adopted unless a kinetic model in the solver reproduces it.

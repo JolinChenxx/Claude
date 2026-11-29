@@ -74,6 +74,7 @@ _W = {}
 
 def _init_worker(tables, run_dir):
     _W["tab"] = forward.Tables(tables)
+    _W["tables_dir"] = str(tables)
     _W["run"] = Path(run_dir)
     _W["grid"] = pluto.read_grid(Path(run_dir) / "grid.out")
 
@@ -81,6 +82,10 @@ def _init_worker(tables, run_dir):
 def _snapshot_images(args):
     """All scenario radiance images (pixel grid) for one PLUTO snapshot."""
     n, filters, sa_opts, num, um, hw_px = args
+    cap = num.get("ion_cap")
+    if cap and not getattr(_W["tab"], "cap", None):  # v2n bracket (PREREG 2026-11-29 'ionization lag')
+        # capped tables live next to the LTE tables, under the name given in the scenario file
+        _W["tab"].with_cap(str(Path(_W["tables_dir"]).parent / cap["tables_name"]), float(cap["t_dyn_ns"]) * 1e-9)  # math
     grid = _W["grid"]
     h, w = hw_px
     _, rho, T, Y = snapshot_fields(_W["run"], n, grid)

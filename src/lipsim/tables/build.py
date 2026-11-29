@@ -127,6 +127,14 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=1)
     a = ap.parse_args(argv)
     cfg = yaml.safe_load(a.config.read_text(encoding="utf-8"))
+    cap = (cfg.get("numerics") or {}).get("eos_charge_cap")
+    if cap:  # v2n imaging bracket: charge-capped ladder (imaging tables only)
+        import os
+        os.environ["LIPSIM_EOS_CAP"] = json.dumps(cap)
+        from lipsim.eos import mixture as mx
+        mx.CAP.update(cap)
+        mx.STAGES.update({k: int(v) for k, v in cap.items()})
+        mx.species.cache_clear()
     stages = (cfg.get("numerics") or {}).get("eos_stages")
     if stages:  # v1u: extended charge ladder, seen by spawned workers through the environment
         import os

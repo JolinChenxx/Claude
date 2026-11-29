@@ -42,11 +42,15 @@ def main(argv=None):
     ap.add_argument("--filter", default="b")
     ap.add_argument("--scenarios", type=Path, default=Path("configs/imaging/v2.yaml"))
     ap.add_argument("--rmax-um", type=float, default=600.0)
+    ap.add_argument("--cap-tables", type=Path, default=None, help="v2n ionization-lag bracket: charge-capped tables (PREREG 2026-11-29)")
+    ap.add_argument("--t-dyn-ns", type=float, default=30.0)
     ap.add_argument("--nx", type=int, default=60)
     a = ap.parse_args(argv)
     sc = P.resolve(yaml.safe_load(a.scenarios.read_text()))
     c, hw = sc["filters"][a.filter]
     tab = forward.Tables(str(a.tables))
+    if a.cap_tables is not None:
+        tab.with_cap(str(a.cap_tables), a.t_dyn_ns * 1e-9)  # math
     g = pluto.read_grid(a.run_dir / "grid.out")
     re_all = g.x1_edges * 1e-6  # math (um -> m)
     nr = max(int(np.searchsorted(re_all, a.rmax_um * 1e-6, "right")) - 1, 1)  # math/num

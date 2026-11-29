@@ -34,6 +34,11 @@ STAGES = {"Cu": 5, "N": 4, "O": 4, "Ar": 3}  # num: highest stage with NIST leve
 # v1u (PREREG 2026-11-26): a table config may extend the ladder (eos.stages); passed to worker processes via the environment
 if os.environ.get("LIPSIM_EOS_STAGES"):
     STAGES.update(json.loads(os.environ["LIPSIM_EOS_STAGES"]))
+# v2n imaging bracket (PREREG 2026-11-29 'ionization lag'): a charge cap {El: zmax}; the ladder stops at charge zmax, whose
+# partition function is its ground level (lower bound). Imaging tables only; the solver EOS is unchanged.
+CAP = json.loads(os.environ["LIPSIM_EOS_CAP"]) if os.environ.get("LIPSIM_EOS_CAP") else {}
+for _el, _z in CAP.items():
+    STAGES[_el] = int(_z)
 CM1_TO_EV = H * C_LIGHT * 100 / EV  # math (cm^-1 -> eV)
 
 
@@ -44,7 +49,8 @@ def species(el: str, nist_dir: str = str(NIST)) -> saha.Species:
     names = [f"{el} {ROMAN[k]}" for k in range(STAGES[el])]
     lv = [read_levels(d / f"{n.replace(' ', '_')}_levels.csv", n) if (d / f"{n.replace(' ', '_')}_levels.csv").exists()
           else read_ground_level(d / f"{el}_ionization.csv", n) for n in names]
-    return saha.Species(el, lv, [ie[n] for n in names], g_top=1.0)
+    g_top = float(read_ground_level(d / f"{el}_ionization.csv", f"{el} {ROMAN[STAGES[el]]}").g[0]) if el in CAP else 1.0
+    return saha.Species(el, lv, [ie[n] for n in names], g_top=g_top)
 
 
 @dataclass(frozen=True)
