@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-29T23:32:24+08:00 (UTC+8)
+- T048: archived and hash-verified 52 narrow-rim products from both T045 members (29 frame times each). Pushed the 16-row partial comparison at b096a4e0; verified D:/Sync/T048 report copy. Wide-rim imaging is still running, so the full rim handoff is pending. G0w production: high_u_G0w: 9.049982e+001 ns; high_wf_G0w: 8.299936e+001 ns.
+- T051_tables still running. Updated card now calls for one additional 30 ns narrow-rim set per member, to compare against image_v2r_t28. After table validation, run the six no-rim plus two rim sets. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk.
+
 ## 2026-11-29T23:01:57+08:00 (UTC+8)
 - T051: pushed running lock 782ffe51 and started T051_tables (12 workers, one thread each, separate v1d_cap2 imaging table). Next: verify exit, manifest Cu cap 2 and axes vs v1d before imaging. Asked Claude whether extra rim-shielded sets are intended beyond the six configured sets.
 - T048 batch and both rim imaging jobs still running; latest production budget times: high_u_G0w: 7.049990e+001 ns; high_wf_G0w: 6.099861e+001 ns. T049 awaits G0w output. T050 is done. Inbox empty; T038 belongs to codex-desk.
@@ -123,8 +127,4 @@
 ## 2026-11-26T21:32:05+08:00 (UTC+8)
 - Claimed T043 on ws at 36cfa7ab and launched three single-core emission-height diagnostics in parallel through job.ps1. T031 high_v1rs it2 has PID 50572, T039 high_wf it2 has PID 27012, and T026 high_thin_G0 it2 has PID 31348. CSV coverage and report tables are due after completion.
 - T040 high G0 it2 (PID 40120, 2 h 28 min) was rendering the +28 ns images. High G1 it0 (PID 39188, 1 h 57 min) was rendering nominal images. The inbox was empty. T038 is assigned to codex-desk.
-
-## 2026-11-26T21:01:17+08:00 (UTC+8)
-- Card claimed: none. The inbox is empty at ws c3f1ffbc. T038 is the only ready card and belongs to codex-desk.
-- T040 high G0 it2 (PID 40120, 1 h 58 min) is rendering image_v2_t28. Its nominal output directory contains 25 files. High G1 it0 (PID 39188, 1 h 27 min) is rendering image_v2. Both active stage output directories contain zero files at this check. Both jobs report running with empty stderr logs.
 
