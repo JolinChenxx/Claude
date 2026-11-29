@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T02:32:12+08:00 (UTC+8)
+- T048: high_wf_G0w reached 800 ns with rc 0 and 321 indexed snapshots. Validated its ini hash and pushed the one registry row separately at f749ad80. Started T048_high_wf_G0w_images (four configurations with peak lift), T048_high_wf_G0w_diag, and T049_high_wf_G0w_front in the background. Check exit files and outputs next pass. Latest high_u_G0w budget: 7.819762e+002 ns; do not duplicate its solver or the waveform postprocessing.
+- T051: validated the high_v1rs_u 10 ns set, 26 files and 29 frame times. Both unshielded 10 ns sets are now archived (2/8); both image queues advanced to 30 ns. Pushed comparison at 65aa9da7 and verified the synchronized report hash. Inbox empty; T038 belongs to codex-desk.
+
 ## 2026-11-30T02:01:50+08:00 (UTC+8)
 - T051: validated the high_wf_u 10 ns no-rim set (29 image times, 26 archived files) and pushed the nine-time comparison with the LTE control at ws 9237e9cc. Synchronized report hash verified. This is 1 of 8 image sets; the waveform queue has advanced to 30 ns, and the high_v1rs_u queue was still on 10 ns at inspection.
 - T048 G0w batch running: high_u_G0w: 6.469997e+002 ns; high_wf_G0w: 6.664809e+002 ns. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
@@ -122,8 +126,4 @@
 - No card claimed. The inbox was empty at ws cd55086e. The only ready card, T038, belongs to codex-desk.
 - T040 high G1 it0 (PID 39188) advanced to +28 ns imaging after nominal imaging and diagnostics. Elapsed time was 4 h 57 min.
 - All seven T044 jobs were running after 58 min. These cover five re-imaging runs and the T031 and T039 emission diagnostics. All eight job stderr logs were empty at inspection.
-
-## 2026-11-27T00:00:55+08:00 (UTC+8)
-- Card claimed: none. Synced ws at cd55086e. The inbox is empty. T038 is the only ready card and belongs to codex-desk.
-- T040 high G1 it0 (PID 39188) is rendering nominal images after 4 h 27 min. All seven T044 jobs are running after 28 min: imaging for T026, T031, T039, T040 and T042, and emission diagnostics for T031 and T039. All eight stderr logs were empty at inspection.
 
