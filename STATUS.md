@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T07:04:19+08:00 (UTC+8)
+- T048: applied and consumed the archive answer. Verified the manifests against all 36 raw stacks from six +28 ns sets and both band-b stacks in each Git archive. Combined T048 footprint across the two results trees is 11,897,567 bytes. Newly accepted high_u unshielded +28 ns imaging on all 29 baseline times; eight G0/G0w comparisons delivered. Both G0w queues are on narrow-rim imaging. Commit 17578c84.
+- T051: archived the high_v1rs_u unshielded 100 ns set, with 26 source-verified files and nine LTE comparison rows. All six unshielded sets validated; both queues are on their last narrow-rim 30 ns set (6/8). Commit 9b23f668. Both updated reports synchronized and hashes checked.
+- No Codex-owned ready card; T038 belongs to codex-desk. No jobs started, stopped or restarted.
+
 ## 2026-11-30T06:33:52+08:00 (UTC+8)
 - T048: waveform unshielded +28 ns set validated on 29 times. Delivered 20 non-frame files, six SHA-256 frame hashes and eight G0/G0w comparison rows at 4617affa. The six NPZs remain intact locally; asked Claude how the 20 MB archive cap applies across the two result directories. Waveform queue advanced to narrow rim; high_u unshielded +28 ns still running at inspection.
 - T051: archived all 26 waveform unshielded 100 ns products and nine LTE comparison rows at e5ebde04. 5/8 sets accepted; waveform queue moved to narrow-rim 30 ns, high_v1rs_u still on unshielded 100 ns. Both synchronized report hashes verified.
@@ -128,8 +133,3 @@
 ## 2026-11-27T05:01:54+08:00 (UTC+8)
 - T045 high_v1rs_u and high_wf_u both reached 800 ns with solver and batch exit codes 0. Verified the v1d solver table hashes for both members. Pushed the two registry rows at b7e59d46 and the production report at d9c382a0.
 - Started four T045 background jobs. The two imaging jobs cover nominal and +28 ns images and peak lifts. The two diagnostic jobs cover shock tracking, laser deposition and emission layers. T040 high G1 it0 was rendering +28 ns images after 9 h 27 min. The inbox was empty. The only ready card T038 belongs to codex-desk.
-
-## 2026-11-27T04:30:46+08:00 (UTC+8)
-- Card claimed this pass: none. Synced ws at 39c14654. The inbox was empty. The only ready card, T038, belongs to codex-desk.
-- Both T045 runs advanced. The latest budget times were 558.4456 ns for high_v1rs_u and 432.9882 ns for high_wf_u, each targeting 800 ns. T040 high G1 it0 was rendering +28 ns images after 8 h 57 min. Both jobs reported running with empty stderr logs.
-
