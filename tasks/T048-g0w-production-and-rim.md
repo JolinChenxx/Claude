@@ -2,7 +2,8 @@
 id: T048
 title: (workstation) G0w production of v1rs+v1u and the waveform scenario (seeded as T045, 800 ns) + rim-occlusion imaging of the T045 production runs
 owner: codex
-status: ready
+status: running
+started: 2026-11-29T22:01:47+08:00
 depends: []
 milestone: D2
 est_time: rim imaging of T045 ~1 h; G0w production ~6-8 h per run at 16 ranks (in parallel)
