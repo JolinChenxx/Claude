@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T01:31:23+08:00 (UTC+8)
+- T048: verified that the decision record uses pre-quantization L_radiance while the original report tables use camera L. Added 18 explicitly labeled radiance-ratio rows without changing the camera readings or raw files. Pushed ws 6e51ad70; verified the synchronized report hash. G0w batch still running: high_u_G0w: 5.324918e+002 ns; high_wf_G0w: 5.419782e+002 ns.
+- T051: both imaging queues are still on the first (10 ns) configuration with five active workers each; no complete set yet. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-11-30T01:01:55+08:00 (UTC+8)
 - T048 step 2: both rim jobs exited 0. Verified all 104 archived products and delivered the three-way image comparison and T048-rim handoff at ws 144f859d. The synchronized report hash matched. Production remains running: high_u_G0w: 4.174927e+002 ns; high_wf_G0w: 4.004906e+002 ns.
 - T051: both imaging queues still running on the 10 ns sets; no new products to accept. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
@@ -123,8 +127,4 @@
 - T044 table build exited 0 in 792.8 s. Verified matching v1c and v1c2 hashes for eos.bin and opt.bin. Read nion_z4 and nion_z5 from pop.bin. Pushed the table report to ws at cd55086e.
 - Started paired nominal and +28 ns imaging with peak lift for T031, T039, T040, T042 and T026 (eight workers per run), and one emission diagnostic each for T031 and T039. All seven jobs use the source snapshot at a66bc00e and v1c2 tables.
 - T040 high G1 it0 (PID 39188) was rendering nominal images after 3 h 57 min. The inbox was empty. T038 is assigned to codex-desk.
-
-## 2026-11-26T23:01:54+08:00 (UTC+8)
-- Claimed T044 at ws 22b9680a. Started T044_tables (PID 45016) to build v1c2 with the original v1c config and 32 workers. Verify eos.bin and opt.bin against v1c and check pop.bin for nion_z4 and nion_z5 before re-imaging.
-- T040 high G1 it0 (PID 39188) was rendering nominal images after 3 h 27 min. The inbox was empty. The remaining ready card T038 belongs to codex-desk.
 
