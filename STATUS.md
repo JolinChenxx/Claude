@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T05:30:51+08:00 (UTC+8)
+- Card: none. Synced ws at c2b086f4; inbox empty, registry unchanged. No Codex-owned ready card; T038 is assigned to codex-desk.
+- T048: both G0w queues still on unshielded +28 ns imaging; no new completed set. CPU time advanced for 8 waveform and 8 high_u Python descendants during sampling. Both nominal sets and diagnostic suites were already archived.
+- T051: both unshielded 100 ns sets still in progress; neither has new completed products. CPU time advanced for 5 high_v1rs_u and 5 waveform Python descendants. 4/8 sets archived. No jobs started or stopped.
+
 ## 2026-11-30T05:02:24+08:00 (UTC+8)
 - T048: high_u_G0w diagnostic job finished with exit 0. Archived the three diagnostics (321 shock snapshots; 81 deposition and 81 emission samples) and 26 nominal-image products, with verified source hashes. The report includes the eight nominal G0/G0w comparisons and Fig. 3d log RMSE: 0.08341 at +28 ns, 0.08254 at best +26 ns. G0 control reproduced. Report and handoff pushed at ws 7b69db66; synchronized report hash verified. Both nominal sets and both diagnostic suites are archived. Both queues were computing unshielded +28 ns images.
 - T051: both queues were on unshielded 100 ns configurations. Neither set had complete products at inspection; 4/8 sets archived. Inbox empty. No Codex-owned ready card (T038 belongs to codex-desk). No job was started or stopped.
@@ -125,8 +130,4 @@
 ## 2026-11-27T03:32:21+08:00 (UTC+8)
 - Submitted T044 for review on ws at ac3f3490. All five imaging jobs exited 0. Both offsets cover 29 experimental times for each run. Verified the remaining 176 archived products and synced the final report. The report includes both emission diagnostics and comparisons for all five runs.
 - T045 high_v1rs_u reached 68.49816 ns and high_wf_u reached 54.49993 ns of 800 ns. T040 high G1 it0 was rendering +28 ns images after 7 h 57 min. The inbox was empty. T038 belongs to codex-desk.
-
-## 2026-11-27T03:02:45+08:00 (UTC+8)
-- T045 v1d build exited 0. Verified all table hashes, nine copper ion fields and a temperature ceiling of 298995 K. Generated both solver inputs using matching source metadata for the input-only check. The report records the dry-run melt-depth error and the successful preflight. Started the production batch (PID 25456) at ws 26d930f8 with two eight-rank members targeting 800 ns.
-- Four T044 jobs (T031, T039, T040 and T042) continued +28 ns imaging after 3 h 28 min. T040 high G1 it0 was also rendering +28 ns images after 7 h 27 min. The inbox was empty. The only ready card T038 belongs to codex-desk.
 
