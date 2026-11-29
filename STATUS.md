@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T04:05:01+08:00 (UTC+8)
+- T051: archived high_wf_u 30 ns without rim. Verified 26 SHA-256 hashes, six finite radiance stacks and 29 matching frame times. The nine-time LTE comparison, results and interim handoff are on ws at 9e4a7b5d; synchronized report hash verified. 3/8 sets archived. Waveform queue advanced to 100 ns; high_v1rs_u was on 30 ns at inspection.
+- T048: both G0w image queues were on their first (image_v2u) set. Both diagnostic queues were running, with shock_track and laser_deposition CSVs present but no emission_layers CSV at inspection. No jobs started or stopped.
+- T049 is now marked done upstream. Inbox empty; no Codex-owned ready card (T038 is codex-desk).
+
 ## 2026-11-30T03:32:41+08:00 (UTC+8)
 - T049: high_u_G0w front finished with rc 0. Verified the final CSV against its source hash and all four archives (588 rows) against the 28 on-axis report rows. Set the card to review; pushed report, CSV and handoff at ws a9f667c0 and verified the synchronized report hash.
 - T048: both 800 ns solvers remain finished. Both image queues are on image_v2u; no completed image set yet. Both diagnostic queues have shock_track.csv and laser_deposition.csv; emission_layers.py was active for both members.
@@ -123,8 +128,4 @@
 ## 2026-11-27T02:02:23+08:00 (UTC+8)
 - Delivered the T026 pair for T044 at ws 4038e0b1. Verified 52 files by SHA-256 across both offsets. Each offset covers all 29 experimental times. Synced the updated report and checked its hash.
 - Four T044 jobs (T031, T039, T040 and T042) were rendering +28 ns images after 2 h 28 min. T040 high G1 it0 was also rendering +28 ns images after 6 h 27 min. Inbox empty. T038 belongs to codex-desk. T045 lists T044 as a dependency. Sent a question about the overlap allowed in the card text and left T045 ready pending clarification or completion of T044.
-
-## 2026-11-27T01:31:18+08:00 (UTC+8)
-- Delivered the T031 emission diagnostic for T044 on ws at 4e3229ef. All 81 rows matched the source index through 200 ns. Both requested emission diagnostics have now passed verification. Synced the report and checked its hash.
-- All five T044 imaging jobs have produced their nominal peak-lift CSVs and reached +28 ns imaging after 1 h 58 min. T040 high G1 it0 continues its +28 ns imaging after 5 h 57 min. The inbox was empty. T038 is assigned to codex-desk.
 
