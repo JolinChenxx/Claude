@@ -147,3 +147,12 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - At model 30–70 ns the near-wall layer (z < 10 µm) emits 2–7× more than the region above 50 µm. The upper plume's band-b light is then 53–61% continuum, 16–24% Cu II, 10–13% Cu I and 11–13% N II.
   - From 120 ns the upper plume dominates and is Cu II/Cu I-line light (Cu II 58–71%).
   - So during the pulse the model's upper plume is a hot (30–60 kK), continuum-dominated and weak band-b emitter; in LTE its Cu I/II populations are depleted. The next candidate is ionization lag (non-LTE ionizing plasma) in the upper plume, which would raise the Cu I/II line emission at the same T_e. It is to be designed from rate data (registry lotz_a_cu) and pre-registered before implementation.
+
+- 2026-11-29 — T048 step 2 (rim shield on the T045 G0 production runs, band b sa, D = 500 µm, Δ = 28 ns, L/L300):
+  - v1rs+v1u at exp 20/30/50 ns: no shield 3.45/4.61/4.83, narrow shield 2.60/3.68/4.07, wide shield 1.76/2.67/3.22. The experiment gives 0.83/1.00/1.23.
+  - At ≥ 150 ns L/L300, σz and zc are unchanged (Δσz ≤ 2 µm; L730/L300 0.23 → 0.19–0.23). The shield therefore does not spoil the late match, and it is ADOPTED as part of the imaging (v2r, both bracket ends reported).
+  - On the G0 production grid the early reduction (×1.3–1.7) is smaller than on the desk G0w runs (×2.7–3.2); the T048 G0w production runs will settle this.
+- 2026-11-29 — T051 partial (emitter budget with the ionization-lag cap, t_dyn 30 ns, compared with T050 LTE; waveform run):
+  - Power above 50 µm: +13% / +37% / +64% at 50/70/90 ns. The 10–50 µm layer: +58% at 50 ns. The near-wall layer: +4%.
+  - Cu II share aloft: 17% → 29% at 50 ns.
+  - Ionization lag shifts emission upward, but only modestly (tens of %, not the ×5–10 needed). Imaging sets pending.
