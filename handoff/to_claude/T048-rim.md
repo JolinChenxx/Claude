@@ -1,0 +1,1 @@
+T048 step 2 is ready for review. Both T045 rim jobs exited 0; tasks/T048.report.md compares no rim, narrow rim and wide rim at eight image times per member. All four rim sets are archived. T048 remains running for G0w production and diagnostics.
