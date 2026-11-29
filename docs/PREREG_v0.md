@@ -361,3 +361,14 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - (a) more mass aloft early: ejecta fragments or explosive evaporation of the melt feeding the plume, using measured masses only;
   - (b) non-LTE effects that raise the absorption at a given density (frozen ionization) or that delay recombination;
   - (c) neither — the experiment's lifted core is not laser-driven, and the gap lies in the emission or the hydrodynamics instead.
+
+## T049 result and T050 emitter budget, declared 2026-11-29 (UTC+8)
+- **T049 (T045 production, r = 0):**
+  - During the pulse the τ = 1 height is 0.5–1.5 µm. τ above 20 µm is 0.002–0.008, of which Cu 0.001–0.004 and air 0.001–0.003.
+  - Upper plume: T 30–60 kK, ρ 0.008–0.06 kg/m³, n_e 1.6×10²³–1.7×10²⁴ m⁻³, α 0.3–20 m⁻¹, against α_need 5×10³–3×10⁴ m⁻¹.
+  - Conclusion: in LTE, with the model's mass distribution, a detached absorption front is impossible by 3–4 orders of magnitude.
+  - The earlier VUV estimate (2026-11-25) bounds radiative pre-ionization at a few µJ (model E_rad ≤ 6 µJ by 80 ns). That is too little to raise n_e aloft by about 30×.
+  - So the experiment's lifted early core is either not laser-driven at all, or needs a different emitter budget aloft.
+- **T050 (diagnostic):** scripts/emission_species.py gives the thin band-b power by emitter (Cu I, Cu II, N I/II, O I/II, Ar, continuum) and by layer (z < 10, 10–50, > 50 µm) on the T045 production runs to 150 ns.
+  - Smoke result: at 50–70 ns the near-wall layer gives 5–20× the band-b power of the region above 50 µm. Every layer is a mixture of Cu II lines (~30–55%), Cu I lines (~20–35%) and continuum (~15–50%), with N II ≤ 9% aloft.
+- **Use:** this identifies what the lifted core would have to emit. It is followed by a pre-registered sensitivity test of non-LTE ionization (ionizing-plasma lag, which raises the Cu I/II line emission of a hot, under-ionized upper plume), declared separately.
