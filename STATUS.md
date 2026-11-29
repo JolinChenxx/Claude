@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T01:01:55+08:00 (UTC+8)
+- T048 step 2: both rim jobs exited 0. Verified all 104 archived products and delivered the three-way image comparison and T048-rim handoff at ws 144f859d. The synchronized report hash matched. Production remains running: high_u_G0w: 4.174927e+002 ns; high_wf_G0w: 4.004906e+002 ns.
+- T051: both imaging queues still running on the 10 ns sets; no new products to accept. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-11-30T00:31:27+08:00 (UTC+8)
 - T051: T051_species_cap30 exited 0. Verified both 61-snapshot CSVs and added 24 rows of capped layer powers, layer shares and within-layer emitter shares to the report. Pushed ws e8e39fbe and verified the synchronized report. Both T051 imaging queues remain active on their 10 ns sets; no final handoff yet.
 - Both T048 wide-rim jobs remain active. Latest G0w budget times: high_u_G0w: 2.824811e+002 ns; high_wf_G0w: 2.754997e+002 ns. T049 waits for the G0w members to finish. Inbox empty; T038 is assigned to codex-desk. No jobs started or restarted.
@@ -123,8 +127,4 @@
 ## 2026-11-26T23:01:54+08:00 (UTC+8)
 - Claimed T044 at ws 22b9680a. Started T044_tables (PID 45016) to build v1c2 with the original v1c config and 32 workers. Verify eos.bin and opt.bin against v1c and check pop.bin for nion_z4 and nion_z5 before re-imaging.
 - T040 high G1 it0 (PID 39188) was rendering nominal images after 3 h 27 min. The inbox was empty. The remaining ready card T038 belongs to codex-desk.
-
-## 2026-11-26T22:31:52+08:00 (UTC+8)
-- Submitted T043 for review at ws 78531af9. All three diagnostics exited 0. Verified all 81 indexed snapshots per run through 200 ns and all 18 selected report rows. Synced the report and verified its hash.
-- T040 high G1 it0 (PID 39188) was running nominal imaging after 2 h 57 min. The inbox was empty. T038 is the only ready card and belongs to codex-desk.
 
