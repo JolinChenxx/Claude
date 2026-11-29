@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T03:32:41+08:00 (UTC+8)
+- T049: high_u_G0w front finished with rc 0. Verified the final CSV against its source hash and all four archives (588 rows) against the 28 on-axis report rows. Set the card to review; pushed report, CSV and handoff at ws a9f667c0 and verified the synchronized report hash.
+- T048: both 800 ns solvers remain finished. Both image queues are on image_v2u; no completed image set yet. Both diagnostic queues have shock_track.csv and laser_deposition.csv; emission_layers.py was active for both members.
+- T051: both queues still on image_v2n30_t28; 2/8 image sets archived, no new finished set. Inbox empty. No Codex-owned ready card (T038 is codex-desk). No jobs started, stopped or restarted.
+
 ## 2026-11-30T03:03:36+08:00 (UTC+8)
 - T048: both 16-rank G0w production jobs finished at 800 ns (snapshot 320, rc 0). Checked the final high_u_G0w registry row against batch_summary.json and the ini SHA-256; pushed 3b8e5a4c. Waveform imaging and diagnostics are still running (shock and deposition CSVs exist). Started high_u_G0w four-set image/peak-lift and diagnostic queues via job.ps1; both reported running. No solver restarted.
 - T049: verified and archived the waveform G0w diagnostic (49 times x 3 radii, seven on-axis report rows); pushed the handoff at 6ce4ba72 and verified the synced report hash. Started the single-thread high_u_G0w front job; check the exit code and archive next pass.
@@ -122,8 +127,4 @@
 ## 2026-11-27T01:31:18+08:00 (UTC+8)
 - Delivered the T031 emission diagnostic for T044 on ws at 4e3229ef. All 81 rows matched the source index through 200 ns. Both requested emission diagnostics have now passed verification. Synced the report and checked its hash.
 - All five T044 imaging jobs have produced their nominal peak-lift CSVs and reached +28 ns imaging after 1 h 58 min. T040 high G1 it0 continues its +28 ns imaging after 5 h 57 min. The inbox was empty. T038 is assigned to codex-desk.
-
-## 2026-11-27T01:01:37+08:00 (UTC+8)
-- T044 partial delivery on ws 103ab5e3. The T039 emission diagnostic exited 0 and all 81 snapshots matched the source index through 200 ns. Synced the updated report and checked its hash.
-- Five T044 imaging jobs and the T031 emission diagnostic were running after 1 h 28 min. T026 finished nominal peak lift and started its +28 ns output directory. T040 high G1 it0 was rendering +28 ns images after 5 h 27 min. The inbox was empty. The only ready card, T038, belongs to codex-desk.
 
