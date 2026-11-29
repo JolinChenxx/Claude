@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T02:01:50+08:00 (UTC+8)
+- T051: validated the high_wf_u 10 ns no-rim set (29 image times, 26 archived files) and pushed the nine-time comparison with the LTE control at ws 9237e9cc. Synchronized report hash verified. This is 1 of 8 image sets; the waveform queue has advanced to 30 ns, and the high_v1rs_u queue was still on 10 ns at inspection.
+- T048 G0w batch running: high_u_G0w: 6.469997e+002 ns; high_wf_G0w: 6.664809e+002 ns. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-11-30T01:31:23+08:00 (UTC+8)
 - T048: verified that the decision record uses pre-quantization L_radiance while the original report tables use camera L. Added 18 explicitly labeled radiance-ratio rows without changing the camera readings or raw files. Pushed ws 6e51ad70; verified the synchronized report hash. G0w batch still running: high_u_G0w: 5.324918e+002 ns; high_wf_G0w: 5.419782e+002 ns.
 - T051: both imaging queues are still on the first (10 ns) configuration with five active workers each; no complete set yet. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
@@ -122,9 +126,4 @@
 ## 2026-11-27T00:00:55+08:00 (UTC+8)
 - Card claimed: none. Synced ws at cd55086e. The inbox is empty. T038 is the only ready card and belongs to codex-desk.
 - T040 high G1 it0 (PID 39188) is rendering nominal images after 4 h 27 min. All seven T044 jobs are running after 28 min: imaging for T026, T031, T039, T040 and T042, and emission diagnostics for T031 and T039. All eight stderr logs were empty at inspection.
-
-## 2026-11-26T23:32:36+08:00 (UTC+8)
-- T044 table build exited 0 in 792.8 s. Verified matching v1c and v1c2 hashes for eos.bin and opt.bin. Read nion_z4 and nion_z5 from pop.bin. Pushed the table report to ws at cd55086e.
-- Started paired nominal and +28 ns imaging with peak lift for T031, T039, T040, T042 and T026 (eight workers per run), and one emission diagnostic each for T031 and T039. All seven jobs use the source snapshot at a66bc00e and v1c2 tables.
-- T040 high G1 it0 (PID 39188) was rendering nominal images after 3 h 57 min. The inbox was empty. T038 is assigned to codex-desk.
 
