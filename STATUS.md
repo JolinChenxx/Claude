@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T06:00:54+08:00 (UTC+8)
+- Card: none. Pulled ws (c2b086f4); no registry changes or incoming handoff. The only ready card, T038, belongs to codex-desk.
+- T048: both G0w unshielded +28 ns image sets still computing, no completed output at inspection. CPU time increased for 8 waveform and 8 high_u descendants. Nominal images and diagnostics already archived.
+- T051: both unshielded 100 ns sets still computing; CPU time increased for 5 high_v1rs_u and 5 waveform descendants. No new complete set (4/8 archived). No jobs started or stopped.
+
 ## 2026-11-30T05:30:51+08:00 (UTC+8)
 - Card: none. Synced ws at c2b086f4; inbox empty, registry unchanged. No Codex-owned ready card; T038 is assigned to codex-desk.
 - T048: both G0w queues still on unshielded +28 ns imaging; no new completed set. CPU time advanced for 8 waveform and 8 high_u Python descendants during sampling. Both nominal sets and diagnostic suites were already archived.
@@ -126,8 +131,4 @@
 ## 2026-11-27T04:00:52+08:00 (UTC+8)
 - Card claimed this pass: none. Synced ws at 39c14654. The inbox was empty. The only ready card, T038, belongs to codex-desk.
 - T045 high_v1rs_u reached 184.4767 ns and high_wf_u reached 121.9665 ns of 800 ns. T040 high G1 it0 was rendering +28 ns images after 8 h 27 min. Both jobs reported running with empty stderr logs.
-
-## 2026-11-27T03:32:21+08:00 (UTC+8)
-- Submitted T044 for review on ws at ac3f3490. All five imaging jobs exited 0. Both offsets cover 29 experimental times for each run. Verified the remaining 176 archived products and synced the final report. The report includes both emission diagnostics and comparisons for all five runs.
-- T045 high_v1rs_u reached 68.49816 ns and high_wf_u reached 54.49993 ns of 800 ns. T040 high G1 it0 was rendering +28 ns images after 7 h 57 min. The inbox was empty. T038 belongs to codex-desk.
 
