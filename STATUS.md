@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-29T22:31:10+08:00 (UTC+8)
+- T050: pushed the running lock (b97042de) and launched T050_T045_emission on one thread. It processes both T045 members in sequence and writes to results/T050. Check exit code and both CSVs before reporting.
+- T048: the production batch and both T045 rim jobs are still running. Latest G0w budget times: high_u_G0w: 4.799980e+001 ns; high_wf_G0w: 3.549939e+001 ns. T049: T045 diagnostic exit file is 0 and the results were already delivered; waiting for the G0w runs.
+- Inbox empty; the only other ready card, T038, belongs to codex-desk.
+
 ## 2026-11-29T22:07:09+08:00 (UTC+8)
 - Restored the 48 scheduled passes. Locked T048 and T049 on ws. Inbox empty; T038 belongs to codex-desk.
 - T048: started T048_high_v1rs_u_rim and T048_high_wf_u_rim first (narrow then wide, +28 ns, peak lift after each), then T048 (both G0w members, 16 ranks each). Verified both X2 grids and PULSE_TAB 0/1. Latest budget entries: high_u_G0w: 1.949572e+001 ns; high_wf_G0w: 8.994070e+000 ns. Check all three jobs next pass and hand off the rim results when ready.
@@ -122,9 +127,4 @@
 ## 2026-11-26T20:01:37+08:00 (UTC+8)
 - Card claimed: none. Synced ws to c3f1ffbc. T034 review is complete. The inbox is empty. T038 is the only ready card and belongs to codex-desk.
 - T040_high_wf_chain_it2_post (PID 40120, about 58 min) and T040_high_wf_G1_it0_post (PID 39188, about 27 min) are rendering nominal image_v2 frames. Both solver runs reached 800 ns.
-
-## 2026-11-26T19:33:28+08:00 (UTC+8)
-- T034 submitted for review on ws 9e660295. All eight solves and 40 postprocessing stages exited 0. Verified 224 archived products and 16 band-b frame hashes. All 144 P2 estimates were unavailable. The report includes comparisons against the same-seed T031 baseline.
-- T040 production finished with all six solves successful. The three high G0 iterations and high G1 it0 reached 800 ns, and both low G0 iterations reached 1300 ns. Delivered high G0 it1 imaging for both time offsets and verified all 47 archived files. Synced and hash-checked the T034 and T040 reports.
-- Started high G1 it0 imaging and diagnostics. T040_high_wf_G1_it0_post STATE=running  elapsed=0.00:00:00  pid=39188  commit=9e660295. High G0 it2 is rendering nominal images. The only ready card T038 belongs to codex-desk. Inbox empty.
 
