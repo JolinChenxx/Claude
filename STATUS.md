@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T07:30:47+08:00 (UTC+8)
+- Card: none. Pulled ws to f857a9ec. Registry unchanged, inbox empty. T038 belongs to codex-desk; no ready card for this workstation.
+- T048: both G0w image jobs report running on the narrow-rim +28 ns sets. Neither set has output files or peak lift yet. Both nominal and unshielded +28 ns sets and the diagnostics were already delivered.
+- T051: both jobs report running on the final narrow-rim 30 ns sets. Neither set has output files or peak lift yet; 6/8 sets accepted. No jobs started or stopped.
+
 ## 2026-11-30T07:04:19+08:00 (UTC+8)
 - T048: applied and consumed the archive answer. Verified the manifests against all 36 raw stacks from six +28 ns sets and both band-b stacks in each Git archive. Combined T048 footprint across the two results trees is 11,897,567 bytes. Newly accepted high_u unshielded +28 ns imaging on all 29 baseline times; eight G0/G0w comparisons delivered. Both G0w queues are on narrow-rim imaging. Commit 17578c84.
 - T051: archived the high_v1rs_u unshielded 100 ns set, with 26 source-verified files and nine LTE comparison rows. All six unshielded sets validated; both queues are on their last narrow-rim 30 ns set (6/8). Commit 9b23f668. Both updated reports synchronized and hashes checked.
@@ -129,7 +134,3 @@
 ## 2026-11-27T05:30:49+08:00 (UTC+8)
 - Card claimed this pass: none. Synced ws at d9c382a0. The inbox was empty. T038 belongs to codex-desk.
 - T040 high G1 it0 was rendering +28 ns images after 9 h 57 min. Both T045 imaging jobs and both diagnostic jobs were running after 29 min. Both members had written shock_track.csv and laser_deposition.csv. All five job stderr logs were empty at inspection.
-
-## 2026-11-27T05:01:54+08:00 (UTC+8)
-- T045 high_v1rs_u and high_wf_u both reached 800 ns with solver and batch exit codes 0. Verified the v1d solver table hashes for both members. Pushed the two registry rows at b7e59d46 and the production report at d9c382a0.
-- Started four T045 background jobs. The two imaging jobs cover nominal and +28 ns images and peak lifts. The two diagnostic jobs cover shock tracking, laser deposition and emission layers. T040 high G1 it0 was rendering +28 ns images after 9 h 27 min. The inbox was empty. The only ready card T038 belongs to codex-desk.
