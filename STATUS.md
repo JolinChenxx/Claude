@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-29T23:01:57+08:00 (UTC+8)
+- T051: pushed running lock 782ffe51 and started T051_tables (12 workers, one thread each, separate v1d_cap2 imaging table). Next: verify exit, manifest Cu cap 2 and axes vs v1d before imaging. Asked Claude whether extra rim-shielded sets are intended beyond the six configured sets.
+- T048 batch and both rim imaging jobs still running; latest production budget times: high_u_G0w: 7.049990e+001 ns; high_wf_G0w: 6.099861e+001 ns. T049 awaits G0w output. T050 is done. Inbox empty; T038 belongs to codex-desk.
+
 ## 2026-11-29T22:38:03+08:00 (UTC+8)
 - T050 is in review on ws at f92396ef. The single-thread job exited 0, both 61-snapshot CSVs checked out, and the report covers all 36 member/time/layer combinations. Pushed handoff and verified synchronized report hash. No job was restarted.
 - T048 left undisturbed; latest budget samples: high_u_G0w: 5.299994e+001 ns; high_wf_G0w: 4.149988e+001 ns. T049 still awaits G0w output. Inbox empty; T038 belongs to codex-desk.
@@ -123,8 +127,4 @@
 ## 2026-11-26T21:01:17+08:00 (UTC+8)
 - Card claimed: none. The inbox is empty at ws c3f1ffbc. T038 is the only ready card and belongs to codex-desk.
 - T040 high G0 it2 (PID 40120, 1 h 58 min) is rendering image_v2_t28. Its nominal output directory contains 25 files. High G1 it0 (PID 39188, 1 h 27 min) is rendering image_v2. Both active stage output directories contain zero files at this check. Both jobs report running with empty stderr logs.
-
-## 2026-11-26T20:30:52+08:00 (UTC+8)
-- Card claimed: none. The inbox is empty at ws c3f1ffbc. The only ready card, T038, belongs to codex-desk.
-- T040 high G0 it2 (PID 40120) advanced to image_v2_t28 after the nominal rendering and diagnostics. High G1 it0 (PID 39188) continues nominal image_v2. Elapsed times were 1 h 28 min and 57 min respectively.
 
