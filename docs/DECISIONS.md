@@ -142,3 +142,8 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - The early brightness excess falls from about 6× to about 2×.
   - Image σz and centroid do not improve; the centroid even falls by about 20 µm at 20–50 ns, which is partly a saturation artefact of the 8-bit model frames.
   - Provisionally adopted (geometric completeness, independent inputs). Final adoption waits for the late-time check on the production runs (T048 step 2), which must show that ≥ 150 ns stays good.
+
+- 2026-11-29 — T050 reviewed (T045 production, thin band-b budget).
+  - At model 30–70 ns the near-wall layer (z < 10 µm) emits 2–7× more than the region above 50 µm. The upper plume's band-b light is then 53–61% continuum, 16–24% Cu II, 10–13% Cu I and 11–13% N II.
+  - From 120 ns the upper plume dominates and is Cu II/Cu I-line light (Cu II 58–71%).
+  - So during the pulse the model's upper plume is a hot (30–60 kK), continuum-dominated and weak band-b emitter; in LTE its Cu I/II populations are depleted. The next candidate is ionization lag (non-LTE ionizing plasma) in the upper plume, which would raise the Cu I/II line emission at the same T_e. It is to be designed from rate data (registry lotz_a_cu) and pre-registered before implementation.
