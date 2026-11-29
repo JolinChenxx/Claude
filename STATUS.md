@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-29T22:38:03+08:00 (UTC+8)
+- T050 is in review on ws at f92396ef. The single-thread job exited 0, both 61-snapshot CSVs checked out, and the report covers all 36 member/time/layer combinations. Pushed handoff and verified synchronized report hash. No job was restarted.
+- T048 left undisturbed; latest budget samples: high_u_G0w: 5.299994e+001 ns; high_wf_G0w: 4.149988e+001 ns. T049 still awaits G0w output. Inbox empty; T038 belongs to codex-desk.
+
 ## 2026-11-29T22:31:10+08:00 (UTC+8)
 - T050: pushed the running lock (b97042de) and launched T050_T045_emission on one thread. It processes both T045 members in sequence and writes to results/T050. Check exit code and both CSVs before reporting.
 - T048: the production batch and both T045 rim jobs are still running. Latest G0w budget times: high_u_G0w: 4.799980e+001 ns; high_wf_G0w: 3.549939e+001 ns. T049: T045 diagnostic exit file is 0 and the results were already delivered; waiting for the G0w runs.
@@ -123,8 +127,4 @@
 ## 2026-11-26T20:30:52+08:00 (UTC+8)
 - Card claimed: none. The inbox is empty at ws c3f1ffbc. The only ready card, T038, belongs to codex-desk.
 - T040 high G0 it2 (PID 40120) advanced to image_v2_t28 after the nominal rendering and diagnostics. High G1 it0 (PID 39188) continues nominal image_v2. Elapsed times were 1 h 28 min and 57 min respectively.
-
-## 2026-11-26T20:01:37+08:00 (UTC+8)
-- Card claimed: none. Synced ws to c3f1ffbc. T034 review is complete. The inbox is empty. T038 is the only ready card and belongs to codex-desk.
-- T040_high_wf_chain_it2_post (PID 40120, about 58 min) and T040_high_wf_G1_it0_post (PID 39188, about 27 min) are rendering nominal image_v2 frames. Both solver runs reached 800 ns.
 
