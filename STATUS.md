@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T02:00:55+08:00 (UTC+8)
+- Synced ws at 924943b2. Inbox empty. All four T053 radial imaging jobs were running. T054 FF reached 16178.22 ns and FFc reached 50322.77 ns. T055 reached 95.00 of 800 ns.
+- The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T01:31:49+08:00 (UTC+8)
 - T053 completed all three +28 ns wide-crown image and peak-lift jobs and the radial emission-layer retry with exit code 0. Verified 29 frames per image set and 81 diagnostic snapshots. Archived 67 files at ws 924943b2. All four radial imaging jobs were running at inspection.
 - T054 FF reached 14379.66 ns and FFc reached 44036.73 ns. T055 reached 76.00 of 800 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T12:00:58+08:00 (UTC+8)
 - Card none. Synced ws at edb7f936. Inbox empty. The only ready card, T038, belongs to codex-desk. T052 remains a draft.
 - No active simulation. The saved PID for historical job T021_T023_post_03 belongs to svchost. The job recorded exit code 1.
-
-## 2026-11-30T11:31:05+08:00 (UTC+8)
-- Card: none. Synced ws at edb7f936. Inbox empty. The sole ready card T038 belongs to codex-desk. T052 remains draft.
-- No active simulation. The sole live PID in the job list belongs to svchost. Its historical job T021_T023_post_03 has exit code 1.
