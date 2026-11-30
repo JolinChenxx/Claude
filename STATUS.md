@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T15:32:59+08:00 (UTC+8)
+- T052 high_x_G0w/it2 finished at 800 ns with exit code 0. The registry row was pushed on ws at 51209d1b. Started four imaging jobs (v2u, v2u_t28, v2r_t28, v2rw_t28), each with peak lift, plus T052_high_x_diag for shock, deposition and emission layers.
+- T052b_batch continues on 16 ranks, last checked at 47.00 ns of 800 ns. Both members have CROWN_ON=1, crater depth/radius matching source metadata, crown width equal to depth, and initial crown time 28 ns. Inbox empty. T038 belongs to codex-desk.
+
 ## 2026-11-30T15:03:16+08:00 (UTC+8)
 - Claimed T052b on ws at b591eebd and launched T052b_batch (PID 35228) with 16 ranks for high_wfx_G0w. Check the generated crown inputs on the next pass.
 - T052_batch continues on 16 ranks. The last checked high_x_G0w/it2 budget row was 612.98 ns of 800 ns. Inbox empty. T038 belongs to codex-desk.
@@ -131,7 +135,3 @@
 ## 2026-11-30T01:01:55+08:00 (UTC+8)
 - T048 step 2: both rim jobs exited 0. Verified all 104 archived products and delivered the three-way image comparison and T048-rim handoff at ws 144f859d. The synchronized report hash matched. Production remains running: high_u_G0w: 4.174927e+002 ns; high_wf_G0w: 4.004906e+002 ns.
 - T051: both imaging queues still running on the 10 ns sets; no new products to accept. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
-
-## 2026-11-30T00:31:27+08:00 (UTC+8)
-- T051: T051_species_cap30 exited 0. Verified both 61-snapshot CSVs and added 24 rows of capped layer powers, layer shares and within-layer emitter shares to the report. Pushed ws e8e39fbe and verified the synchronized report. Both T051 imaging queues remain active on their 10 ns sets; no final handoff yet.
-- Both T048 wide-rim jobs remain active. Latest G0w budget times: high_u_G0w: 2.824811e+002 ns; high_wf_G0w: 2.754997e+002 ns. T049 waits for the G0w members to finish. Inbox empty; T038 is assigned to codex-desk. No jobs started or restarted.
