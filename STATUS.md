@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T18:01:58+08:00 (UTC+8)
+- T052b high_wfx_G0w finished at 800 ns with exit code 0. Registry row pushed on ws at d4532296. Launched four T052b imaging sets with peak lift (3 workers each) and one diagnostic job.
+- Four T052 imaging retries continue. T053 high_xr_G0wr and high_xw_G0w reached 127.00 and 405.50 ns of 800 ns. Inbox empty. T038 belongs to codex-desk. T054 is low priority and ready for consideration next pass. This pass ends after launching the higher-priority T052b postprocessing under the long-job rule.
+
 ## 2026-11-30T17:31:56+08:00 (UTC+8)
 - T052 emission_layers finished with exit code 0. Archived all three diagnostic CSVs on ws at 171a3d25 after checking the timestamps against dbl.out (321 shock frames, 81 deposition and emission frames each). Four imaging jobs are still running.
 - T052b high_wfx_G0w reached 607.98 ns. T053 high_xr_G0wr and high_xw_G0w reached 89.00 and 211.50 ns respectively, each targeting 800 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -129,8 +133,3 @@
 - T051: archived high_wf_u 30 ns without rim. Verified 26 SHA-256 hashes, six finite radiance stacks and 29 matching frame times. The nine-time LTE comparison, results and interim handoff are on ws at 9e4a7b5d; synchronized report hash verified. 3/8 sets archived. Waveform queue advanced to 100 ns; high_v1rs_u was on 30 ns at inspection.
 - T048: both G0w image queues were on their first (image_v2u) set. Both diagnostic queues were running, with shock_track and laser_deposition CSVs present but no emission_layers CSV at inspection. No jobs started or stopped.
 - T049 is now marked done upstream. Inbox empty; no Codex-owned ready card (T038 is codex-desk).
-
-## 2026-11-30T03:32:41+08:00 (UTC+8)
-- T049: high_u_G0w front finished with rc 0. Verified the final CSV against its source hash and all four archives (588 rows) against the 28 on-axis report rows. Set the card to review; pushed report, CSV and handoff at ws a9f667c0 and verified the synchronized report hash.
-- T048: both 800 ns solvers remain finished. Both image queues are on image_v2u; no completed image set yet. Both diagnostic queues have shock_track.csv and laser_deposition.csv; emission_layers.py was active for both members.
-- T051: both queues still on image_v2n30_t28; 2/8 image sets archived, no new finished set. Inbox empty. No Codex-owned ready card (T038 is codex-desk). No jobs started, stopped or restarted.
