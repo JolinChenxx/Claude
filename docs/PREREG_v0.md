@@ -415,3 +415,6 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - the shock log-RMSE at Δ = 28 ns and at the best Δ;
   - emission_layers z50/z90.
 - **Use:** adopted only if it moves the early σx down AND σz up toward the experiment without spoiling ≥ 150 ns (σx within ±10%, L730/L300 not worse by more than 0.05) or the shock (log-RMSE ≤ 0.10). Otherwise it is reported as a tested-and-rejected mechanism.
+
+### 2026-11-30: T052b waveform member (declared before any T052 result)
+- Same as T052 but with case v1rswfx_high (the waveform scenario of v1rswf plus crater/crown walls), as the T048 pair high_u/high_wf. Comparison reference: T048 high_wf_G0w. Same adoption rule. It is only a robustness check: it decides nothing alone, and if it disagrees with T052 the more conservative conclusion counts.
