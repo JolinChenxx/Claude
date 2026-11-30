@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T18:31:34+08:00 (UTC+8)
+- Claimed T054 on ws at 29a31698. Started T054_build (PID 30428) to build v1y and run pytest at BelowNormal priority. The next pass checks the build and test results before far-field setup.
+- The four T052 imaging jobs, four T052b imaging jobs and T052b diagnostics are running. T053 high_xr_G0wr and high_xw_G0w reached 166.99 and 646.99 ns of 800 ns. Inbox empty. T038 belongs to codex-desk.
+
 ## 2026-11-30T18:01:58+08:00 (UTC+8)
 - T052b high_wfx_G0w finished at 800 ns with exit code 0. Registry row pushed on ws at d4532296. Launched four T052b imaging sets with peak lift (3 workers each) and one diagnostic job.
 - Four T052 imaging retries continue. T053 high_xr_G0wr and high_xw_G0w reached 127.00 and 405.50 ns of 800 ns. Inbox empty. T038 belongs to codex-desk. T054 is low priority and ready for consideration next pass. This pass ends after launching the higher-priority T052b postprocessing under the long-job rule.
@@ -128,8 +132,3 @@
 - T048: high_wf_G0w diagnostic job exited 0. Verified 321 shock and 81 deposition/emission times per diagnostic, archived all three CSVs and 26 nominal imaging products. Report and handoff at dbccf49d: waveform shock log RMSE 0.19200 at +28 ns and 0.07307 at best +7 ns; the existing G0 control was reproduced. Waveform imaging moved to +28 ns; high_u_G0w nominal imaging and diagnostics were still running at inspection.
 - T051: archived the 26 high_v1rs_u unshielded 30 ns products and nine matched baseline comparisons at a4a73ea6. All 55 new T048/T051 products matched their source SHA-256 hashes; verified both synchronized reports. 4/8 T051 image sets accepted, both queues on 100 ns.
 - Inbox empty. No Codex-owned ready card; T038 belongs to codex-desk. No jobs started or stopped.
-
-## 2026-11-30T04:05:01+08:00 (UTC+8)
-- T051: archived high_wf_u 30 ns without rim. Verified 26 SHA-256 hashes, six finite radiance stacks and 29 matching frame times. The nine-time LTE comparison, results and interim handoff are on ws at 9e4a7b5d; synchronized report hash verified. 3/8 sets archived. Waveform queue advanced to 100 ns; high_v1rs_u was on 30 ns at inspection.
-- T048: both G0w image queues were on their first (image_v2u) set. Both diagnostic queues were running, with shock_track and laser_deposition CSVs present but no emission_layers CSV at inspection. No jobs started or stopped.
-- T049 is now marked done upstream. Inbox empty; no Codex-owned ready card (T038 is codex-desk).
