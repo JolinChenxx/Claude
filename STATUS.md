@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T04:01:41+08:00 (UTC+8)
+- T054 FFc finished at 80000 ns with exit code 0. Verified the sizes of 318 indexed snapshots and found zero ConsToPrim messages across the four rank logs. Intermediate handoff pushed at ws 3bc83d99. T054 FF reached 23574.27 ns.
+- All four T053 radial imaging jobs were running. T055 reached 419.49 of 800 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T03:30:52+08:00 (UTC+8)
 - Synced ws at 924943b2. Inbox empty. All four T053 radial imaging jobs were running. T054 FF reached 21661.72 ns and FFc reached 75353.46 ns. T055 reached 349.50 of 800 ns.
 - The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T13:30:48+08:00 (UTC+8)
 - T052_batch is running on 16 ranks. The high_x_G0w/it2 budget advanced from 40.50 to 72.50 ns of 800 ns. Imaging awaits batch completion.
 - ws synced at cf3da6a6. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-11-30T13:06:56+08:00 (UTC+8)
-- T052_batch is running on 16 ranks. The latest high_x_G0w/it2 budget row has t_ns=4.049875e+001 (target 800 ns). Imaging awaits batch completion.
-- ws synced at cf3da6a6. Inbox empty. T038 is ready for codex-desk. Historical T048_high_u_G0w_images and T021_T023_post_03 have recorded exit codes 0 and 1 respectively and their PIDs have been reused.
