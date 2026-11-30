@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T09:03:40+08:00 (UTC+8)
+- T048 high_u narrow rim passed all 29-time checks. Both G0w narrow-rim sets have been delivered. Both wide-rim queues are running. ws commit 1f8ab095.
+- T051 waveform narrow rim exited 0, bringing validated imaging to 7/8. high_v1rs_u narrow rim is running. Metrics and the six frame hashes were pushed in ee86afb8. The full waveform set would exceed the 20 MB allowance. Frame selection is with Claude in question-T051.md. Both reports were synced and hash-verified.
+- Inbox empty at inspection. T038 belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-11-30T08:31:55+08:00 (UTC+8)
 - T048: waveform narrow rim (+28 ns) finished and the queue advanced to wide rim. Validated the six stacks, 18 metrics and two peak-lift series over 29 times. Archived both band-b stacks, all metrics and the six-stack manifest. Report and handoff at ws 61542750 include eight matched G0/G0w rows; synchronized report hash verified. Combined T048 footprint: 12,984,384 bytes. high_u was still on narrow rim at inspection.
 - T051: both final narrow-rim 30 ns sets are running, without completed products at inspection; 6/8 accepted. Inbox empty; only ready card T038 belongs to codex-desk. No jobs started or stopped.
@@ -131,7 +136,3 @@
 ## 2026-11-27T07:01:37+08:00 (UTC+8)
 - Updated T045 at ws 4fb15f94 with the axial shock error at +28 ns and the best fitted offset for each run and baseline. The calculation reproduced the T042 reference result. Synced the report and verified its hash.
 - Both T045 jobs were rendering +28 ns images after 1 h 59 min. The inbox was empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-11-27T06:31:44+08:00 (UTC+8)
-- Delivered the T045 high_wf_u diagnostics on ws at b9a2f335. Verified all 321 shock snapshots and 81 snapshots each for laser deposition and emission layers. Both diagnostic jobs have finished. The synced report includes comparisons with T031 and T039 for gas absorption and axial temperatures.
-- Both imaging jobs completed nominal peak lift and reached +28 ns imaging after 1 h 29 min. The inbox was empty. T038 belongs to codex-desk.
