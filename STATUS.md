@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T02:30:56+08:00 (UTC+8)
+- Synced ws at 924943b2. Inbox empty. All four T053 radial imaging jobs were running. T054 FF reached 17984.46 ns and FFc reached 56917.60 ns. T055 reached 154.99 of 800 ns.
+- The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T02:00:55+08:00 (UTC+8)
 - Synced ws at 924943b2. Inbox empty. All four T053 radial imaging jobs were running. T054 FF reached 16178.22 ns and FFc reached 50322.77 ns. T055 reached 95.00 of 800 ns.
 - The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T12:41:31+08:00 (UTC+8)
 - T052 claimed at ws d8c24e91 and build/test job restarted in the background as T052_build at cf3da6a6 after correcting the PATH to the recorded MinGW/MS-MPI tools. The first attempt failed before compilation because mingw32-make was not on PATH.
 - T052_build is running. No other workstation simulation identified. T038 remains ready for codex-desk. T012 and T013 remain draft.
-
-## 2026-11-30T12:00:58+08:00 (UTC+8)
-- Card none. Synced ws at edb7f936. Inbox empty. The only ready card, T038, belongs to codex-desk. T052 remains a draft.
-- No active simulation. The saved PID for historical job T021_T023_post_03 belongs to svchost. The job recorded exit code 1.
