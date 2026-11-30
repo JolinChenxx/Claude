@@ -175,3 +175,7 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - Excluded since the supervisor's remark: spatter lifting (mass, energy, timing), a detached absorption front (LTE, 10³–10⁴), the near-wall grid (≤ 20%), ionization lag (≤ 13%), and a time-base offset (inconclusive, face-row dominated).
 
 - 2026-11-30 — Author reply, via the user: the experiment carries some error, and both open points (the S4/Fig. 3d shared t = 0, and the face row in the S4 crops) are left to our interpretation. Kept as is: one clock (Δ = 28 ns from Fig. 3d) and face row 68. Their uncertainty is stated as experimental error, and comparisons lean on σx, σz and brightness ratios. Next physics test: crater + crown collimation in the solver (user approved, 2026-11-30).
+
+## 2026-11-30: T052 issued (crater + crown collimation, v1x)
+- Cloud smoke result (not the adoption metric; it only shows the direction): with the walls the early σx falls clearly, from 37 to 22 µm at solver time 60 ns, but σz does not rise (31 against 33 µm). The PREREG adoption rule needs σx down AND σz up. The smoke suggests that collimation alone may only meet half of it. The workstation G0w run, with full imaging, decides.
+- The ConsToPrim warnings appear only inside the solid cells, which the mirror overwrites, so they are accepted. The wall is about 2 cells wide in r. This geometric resolution limit is recorded.
