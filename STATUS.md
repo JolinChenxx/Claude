@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T15:03:16+08:00 (UTC+8)
+- Claimed T052b on ws at b591eebd and launched T052b_batch (PID 35228) with 16 ranks for high_wfx_G0w. Check the generated crown inputs on the next pass.
+- T052_batch continues on 16 ranks. The last checked high_x_G0w/it2 budget row was 612.98 ns of 800 ns. Inbox empty. T038 belongs to codex-desk.
+
 ## 2026-11-30T14:31:03+08:00 (UTC+8)
 - T052_batch continues on 16 ranks. The high_x_G0w/it2 budget advanced from 177.49 to 401.48 ns of 800 ns. Imaging awaits batch completion.
 - ws synced at cf3da6a6. Inbox empty. T038 is the only ready card and belongs to codex-desk.
@@ -131,7 +135,3 @@
 ## 2026-11-30T00:31:27+08:00 (UTC+8)
 - T051: T051_species_cap30 exited 0. Verified both 61-snapshot CSVs and added 24 rows of capped layer powers, layer shares and within-layer emitter shares to the report. Pushed ws e8e39fbe and verified the synchronized report. Both T051 imaging queues remain active on their 10 ns sets; no final handoff yet.
 - Both T048 wide-rim jobs remain active. Latest G0w budget times: high_u_G0w: 2.824811e+002 ns; high_wf_G0w: 2.754997e+002 ns. T049 waits for the G0w members to finish. Inbox empty; T038 is assigned to codex-desk. No jobs started or restarted.
-
-## 2026-11-30T00:02:43+08:00 (UTC+8)
-- T051_tables exited 0. Validated the Cu cap, all three hashes, binary axes against v1d and finite fields; report pushed on ws at 07c6ef96. Started T051_high_v1rs_u_images and T051_high_wf_u_images (5 workers per member, four sequential scenarios with peak lift), and T051_species_cap30 (one thread, two members). Check existing jobs and CSVs before doing any further work.
-- Both T048 wide-rim jobs and production remain active; latest budget times: high_u_G0w: 1.884841e+002 ns; high_wf_G0w: 1.709840e+002 ns. T049 awaits completed G0w runs. The inbox was empty; T038 belongs to codex-desk.
