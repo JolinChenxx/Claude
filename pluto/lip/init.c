@@ -30,7 +30,30 @@ void Init(double *v, double x1, double x2, double x3)
 #endif
 }
 
-void InitDomain(Data *d, Grid *grid) { (void)d; (void)grid; }
+/* v1y far-field continuation (PREREG 2026-11-30 'long-time shock'): if remap_in/remap.txt exists, the primitive fields
+ * are read from remap_in/<var>.dbl on remap_in/grid0.out (written by scripts/farfield_setup.py, conservative average of
+ * an earlier run's snapshot) and the clock starts at that snapshot's time. Without the file nothing changes (= v1x). */
+void InitDomain(Data *d, Grid *grid)
+{
+  FILE *fp = fopen("remap_in/remap.txt", "r");
+  if (fp == NULL) return;
+  double t0 = 0.0;
+  if (fscanf(fp, "%lf", &t0) != 1) { fclose(fp); printLog("! v1y: remap_in/remap.txt unreadable\n"); QUIT_PLUTO(1); }
+  fclose(fp);
+  const char *names[] = {"rho", "vx1", "vx2", "prs", "tr1", "tr2"};
+  int vars[] = {RHO, VX1, VX2, PRS, TRC, TRC + 1};
+  int nv = (NTRACER > 1) ? 6 : 5;
+  int i, j, k;
+  for (int n = 0; n < nv; n++) {
+    char fn[64];
+    sprintf(fn, "remap_in/%s.dbl", names[n]);
+    int id = InputDataOpen(fn, "remap_in/grid0.out", "little", 0, CENTER);
+    DOM_LOOP(k, j, i) d->Vc[vars[n]][k][j][i] = InputDataInterpolate(id, grid->x[IDIR][i], grid->x[JDIR][j], grid->x[KDIR][k]);
+    InputDataClose(id);
+  }
+  g_time = t0;
+  print("> v1y: initial state read from remap_in/, t0 = %g\n", t0);
+}
 
 void Analysis(const Data *d, Grid *grid) { lip_analysis(d, grid); }
 

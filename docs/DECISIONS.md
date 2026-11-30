@@ -183,3 +183,6 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 ## 2026-11-30: evaluation window moved to ≥ 80 ns; T053 issued
 - User, relaying the paper author: the experimental frames before 80 ns may not be stable. The target remains the plume's wall-hugging shape and its height. The PREREG "Evaluation window amendment" was written before any T052 result: the primary window is 80–300 ns, judged on σz and σz/σx. Frames < 80 ns are reported but do not decide adoption.
 - The workstation is idle, so T053 was added: a v1x radial convergence check (G0wr) and the wide-crown bracket. It runs in parallel with T052/T052b, 64 ranks in total.
+
+## 2026-11-30: T054 long-time shock (supervisor request)
+- The supervisor asked for the shock speed over a long time (initial speed, decay to the sound speed, disappearance) with the current best model, T048 high_u_G0w. A far-field continuation was chosen: a conservative remap at 800 ns onto a 30 mm grid, run to 80 µs. Running the fine grid to tens of µs would take days. The physics after 800 ns is plain blast-wave hydro with radiation; the target, droplet and breakdown sources are switched off. Definitions were pre-registered. T054 runs at low priority and does not delay T052/T052b/T053.

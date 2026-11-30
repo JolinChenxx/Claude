@@ -434,3 +434,24 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
 ## T053 v1x bracket and convergence (declared 2026-11-30, before any T052 result)
 - **high_xr_G0wr:** v1rsx_high on G0wr (0.5 µm radial cells to 30 µm; the wall is about 9 cells thick instead of 2). This is the radial convergence check of T052. If the primary-window σz or σz/σx differ from T052 by more than 10%, T052 is not converged and G0wr becomes the v1x grid.
 - **high_xw_G0w:** v1rsxw_high, with the crown at the wide-rim radius (60 µm, the same single value as imaging v2_rimw) and the rest as T052. This is the wide end of the crown-radius bracket; T052 (crown at the melt radius) is the narrow end. Both ends are reported. If adopted, the bracket is reported, not a chosen radius.
+
+## Long-time shock (T054) declared 2026-11-30 (UTC+8), before any far-field result. Diagnostic for the supervisor, not a fit
+- **Request:** the paper author asked for the shock speed over a long time with the current best model: the initial speed, when it decays to the sound speed, and when it disappears.
+- **Model:** T048 high_u_G0w (v1rs + v1u, G0w; the reported best model; the rim shield only affects imaging) for 0–800 ns as it stands.
+- **Far-field continuation (solver build v1y = v1x + an optional remap start; identical without remap_in/):**
+  - At the 800 ns snapshot the state is conservatively remapped by scripts/farfield_setup.py (mass, momentum, total energy, tracer mass) onto a piecewise-uniform grid of 30 mm × 30 mm. Cells are 10 µm up to 1.5 mm, 20 µm up to 4 mm and 40 µm beyond (FF). FFc doubles every cell, as a resolution check.
+  - The run continues to 80 µs on the solver clock.
+  - Switched off, because they are clocked from t = 0 or need the target model after 800 ns: the target source (SRC_ON), recondensation (COND_SIG), droplets (DROP_M), breakdown (BD_ON) and the crown. The face stays a reflecting wall. The laser has long ended. Hydro, EOS and the thin radiation loss are unchanged.
+  - The 800 ns snapshot must still contain the whole disturbance; the script checks this.
+- **Definitions** (scripts/shock_long.py), along the axis and along the face:
+  - Front: the outermost cell with p > 1.002 p_amb. For continuity with Fig. 3d, also p > 1.2 p_amb.
+  - Peak overpressure Δp/p0: over [0.7 R, R].
+  - Speed: local linear fit over 5 snapshots.
+  - c0: isentropic, from the EOS table at the ambient state.
+  - Mach number: both M_v = v/c0 and M_RH from Δp/p0.
+- **Answers:**
+  - Initial speed: the maximum front speed (p > 1.2 p_amb) and the speed at fixed times.
+  - "Decays to the sound speed": M = 1.05, primary, with 1.1 and 1.02 also reported. A shock only approaches c0 asymptotically.
+  - "Disappears": Δp/p0 < 0.01, primary (weak acoustic wave), with 0.05 and 0.02 also reported.
+  - Times are given on the solver clock and on the plume clock (−28 ns).
+- **Reliability:** if FF and FFc differ by more than 20% in a reported time, that time is marked resolution-limited. Δp at the far end is the quantity most sensitive to numerical dissipation.
