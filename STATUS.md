@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T17:31:56+08:00 (UTC+8)
+- T052 emission_layers finished with exit code 0. Archived all three diagnostic CSVs on ws at 171a3d25 after checking the timestamps against dbl.out (321 shock frames, 81 deposition and emission frames each). Four imaging jobs are still running.
+- T052b high_wfx_G0w reached 607.98 ns. T053 high_xr_G0wr and high_xw_G0w reached 89.00 and 211.50 ns respectively, each targeting 800 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-11-30T17:01:13+08:00 (UTC+8)
 - T052b high_wfx_G0w reached 346.49 ns. T053 high_xr_G0wr reached 68.00 ns and high_xw_G0w reached 89.00 ns, each targeting 800 ns.
 - The four T052 imaging retries each have three worker processes and have accumulated over 7000 user CPU seconds per pool including the parent. The emission diagnostic has accumulated 2260 user CPU seconds. All five jobs remain active. Inbox empty at ws 6e061b1c. The only ready card, T038, belongs to codex-desk.
@@ -130,8 +134,3 @@
 - T049: high_u_G0w front finished with rc 0. Verified the final CSV against its source hash and all four archives (588 rows) against the 28 on-axis report rows. Set the card to review; pushed report, CSV and handoff at ws a9f667c0 and verified the synchronized report hash.
 - T048: both 800 ns solvers remain finished. Both image queues are on image_v2u; no completed image set yet. Both diagnostic queues have shock_track.csv and laser_deposition.csv; emission_layers.py was active for both members.
 - T051: both queues still on image_v2n30_t28; 2/8 image sets archived, no new finished set. Inbox empty. No Codex-owned ready card (T038 is codex-desk). No jobs started, stopped or restarted.
-
-## 2026-11-30T03:03:36+08:00 (UTC+8)
-- T048: both 16-rank G0w production jobs finished at 800 ns (snapshot 320, rc 0). Checked the final high_u_G0w registry row against batch_summary.json and the ini SHA-256; pushed 3b8e5a4c. Waveform imaging and diagnostics are still running (shock and deposition CSVs exist). Started high_u_G0w four-set image/peak-lift and diagnostic queues via job.ps1; both reported running. No solver restarted.
-- T049: verified and archived the waveform G0w diagnostic (49 times x 3 radii, seven on-axis report rows); pushed the handoff at 6ce4ba72 and verified the synced report hash. Started the single-thread high_u_G0w front job; check the exit code and archive next pass.
-- T051: both imaging queues were working on the 30 ns configuration; neither 30 ns set had a finished product. 2/8 sets archived. Inbox empty at pull. No Codex-owned ready card; T038 belongs to codex-desk.
