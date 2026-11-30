@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T06:01:29+08:00 (UTC+8)
+- T055 high_u_G0wr reached 800 ns and exited 0. Verified and pushed its single registry row at ws 6f03d8a9. Started four image sets with peak_lift and one diagnostics job (shock_track, laser_deposition and emission_layers).
+- All four T053 radial imaging jobs were running. T054 FF reached 31574.49 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T05:30:49+08:00 (UTC+8)
 - Synced ws at 74cf3bfb. Inbox empty. All four T053 radial imaging jobs were running. T054 FF reached 29498.61 ns and T055 reached 651.50 of 800 ns.
 - The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T15:32:59+08:00 (UTC+8)
 - T052 high_x_G0w/it2 finished at 800 ns with exit code 0. The registry row was pushed on ws at 51209d1b. Started four imaging jobs (v2u, v2u_t28, v2r_t28, v2rw_t28), each with peak lift, plus T052_high_x_diag for shock, deposition and emission layers.
 - T052b_batch continues on 16 ranks, last checked at 47.00 ns of 800 ns. Both members have CROWN_ON=1, crater depth/radius matching source metadata, crown width equal to depth, and initial crown time 28 ns. Inbox empty. T038 belongs to codex-desk.
-
-## 2026-11-30T15:03:16+08:00 (UTC+8)
-- Claimed T052b on ws at b591eebd and launched T052b_batch (PID 35228) with 16 ranks for high_wfx_G0w. Check the generated crown inputs on the next pass.
-- T052_batch continues on 16 ranks. The last checked high_x_G0w/it2 budget row was 612.98 ns of 800 ns. Inbox empty. T038 belongs to codex-desk.
