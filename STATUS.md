@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T15:51:21+08:00 (UTC+8)
+- Claimed T053 on ws at 6e061b1c after pulling 5df09ffc (wide mode). Started T053_batch (2 x 16 ranks, existing build_v1x, repo src on PYTHONPATH). Next pass checks both member inputs and radial grid. T052b_batch reached 74.50 ns at last check. T038 belongs to codex-desk.
+- Four initial T052 imaging pools failed with BrokenProcessPool. Diagnostic chain exited after writing shock and deposition CSVs. Started four imaging retries with the conda DLL path and 3 workers each, and a single emission_layers retry. The T052/T052b/T053 reports use the amended S4 80-300 ns primary table.
+
 ## 2026-11-30T15:32:59+08:00 (UTC+8)
 - T052 high_x_G0w/it2 finished at 800 ns with exit code 0. The registry row was pushed on ws at 51209d1b. Started four imaging jobs (v2u, v2u_t28, v2r_t28, v2rw_t28), each with peak lift, plus T052_high_x_diag for shock, deposition and emission layers.
 - T052b_batch continues on 16 ranks, last checked at 47.00 ns of 800 ns. Both members have CROWN_ON=1, crater depth/radius matching source metadata, crown width equal to depth, and initial crown time 28 ns. Inbox empty. T038 belongs to codex-desk.
@@ -131,7 +135,3 @@
 ## 2026-11-30T01:31:23+08:00 (UTC+8)
 - T048: verified that the decision record uses pre-quantization L_radiance while the original report tables use camera L. Added 18 explicitly labeled radiance-ratio rows without changing the camera readings or raw files. Pushed ws 6e51ad70; verified the synchronized report hash. G0w batch still running: high_u_G0w: 5.324918e+002 ns; high_wf_G0w: 5.419782e+002 ns.
 - T051: both imaging queues are still on the first (10 ns) configuration with five active workers each; no complete set yet. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
-
-## 2026-11-30T01:01:55+08:00 (UTC+8)
-- T048 step 2: both rim jobs exited 0. Verified all 104 archived products and delivered the three-way image comparison and T048-rim handoff at ws 144f859d. The synchronized report hash matched. Production remains running: high_u_G0w: 4.174927e+002 ns; high_wf_G0w: 4.004906e+002 ns.
-- T051: both imaging queues still running on the 10 ns sets; no new products to accept. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
