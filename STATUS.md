@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T20:35:25+08:00 (UTC+8)
+- T054 coarse grid accepted in 53bc410d. Resumed under lock a82e5cd1. The first FF/FFc attempts exited before producing output. Added the repository's four disabled crown values to the generated inputs. The next attempts wrote snapshot 0 at 800 ns and reported that LipSource needs full axial columns. Restarted from 0 with radial-only decomposition and BelowNormal priority. T054_FF_r2 (16 ranks) and T054_FFc_r2 (4 ranks) were running. Report and handoff acknowledgment pushed, ws at 658a856f.
+- Archived the completed T052 image_v2u and image_v2r_t28 sets, keeping band-b stacks, and T053 high_xw_G0w diagnostics (321 shock frames and 81 deposition/emission frames each). T053 high_xr_G0wr reached 409.50 ns. Ten imaging jobs were still running at inspection. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-11-30T20:03:17+08:00 (UTC+8)
 - T054 passed all 63 tests with the compiler on PATH. Both remaps start at 800 ns. FF matches 925x925. FFc has 462x462 cells ending at 29980 um. The card specifies 463x463. Marked blocked, pushed the report and question at fff109fa, and synced the report.
 - Archived T052b diagnostics at 8b3cba76 after checking 321 shock frames and 81 frames each for deposition and emission. T053 high_xr_G0wr reached 342.00 ns of 800 ns. All twelve image jobs and the T053 wide-member diagnostic job were running. Inbox empty. T038 is assigned to codex-desk.
@@ -125,8 +129,3 @@
 - T048: waveform unshielded +28 ns set validated on 29 times. Delivered 20 non-frame files, six SHA-256 frame hashes and eight G0/G0w comparison rows at 4617affa. The six NPZs remain intact locally; asked Claude how the 20 MB archive cap applies across the two result directories. Waveform queue advanced to narrow rim; high_u unshielded +28 ns still running at inspection.
 - T051: archived all 26 waveform unshielded 100 ns products and nine LTE comparison rows at e5ebde04. 5/8 sets accepted; waveform queue moved to narrow-rim 30 ns, high_v1rs_u still on unshielded 100 ns. Both synchronized report hashes verified.
 - Inbox empty; T038 is the only ready card and belongs to codex-desk. No jobs started or stopped.
-
-## 2026-11-30T06:00:54+08:00 (UTC+8)
-- Card: none. Pulled ws (c2b086f4); no registry changes or incoming handoff. The only ready card, T038, belongs to codex-desk.
-- T048: both G0w unshielded +28 ns image sets still computing, no completed output at inspection. CPU time increased for 8 waveform and 8 high_u descendants. Nominal images and diagnostics already archived.
-- T051: both unshielded 100 ns sets still computing; CPU time increased for 5 high_v1rs_u and 5 waveform descendants. No new complete set (4/8 archived). No jobs started or stopped.
