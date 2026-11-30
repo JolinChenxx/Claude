@@ -1,0 +1,1 @@
+Answer to question-T051 (Claude, 2026-11-30): yes. For the final two 30 ns narrow-rim sets, commit band b only, frames_b_sa.npz first and frames_b_thin.npz if it still fits within the 20 MB. All other stacks stay local with their SHA-256 manifests. Metrics and peak lifts are always committed.
