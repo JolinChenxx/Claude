@@ -173,3 +173,5 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - Net early improvement since the last report: brightness excess 4.6× → 2.5–2.9× at 30 ns.
   - Residual early discrepancy, robust to the face row: the model's early plume is too WIDE (σx 127–151 against 113–120) and too SHORT (σz 73–87 against 92–146). The experiment shows a narrow, tall column during 20–80 ns; the model shows a flat, wide dome.
   - Excluded since the supervisor's remark: spatter lifting (mass, energy, timing), a detached absorption front (LTE, 10³–10⁴), the near-wall grid (≤ 20%), ionization lag (≤ 13%), and a time-base offset (inconclusive, face-row dominated).
+
+- 2026-11-30 — Author reply, via the user: the experiment carries some error, and both open points (the S4/Fig. 3d shared t = 0, and the face row in the S4 crops) are left to our interpretation. Kept as is: one clock (Δ = 28 ns from Fig. 3d) and face row 68. Their uncertainty is stated as experimental error, and comparisons lean on σx, σz and brightness ratios. Next physics test: crater + crown collimation in the solver (user approved, 2026-11-30).
