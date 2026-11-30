@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T16:31:01+08:00 (UTC+8)
+- T052b high_wfx_G0w reached 202.00 ns. T053 high_xr_G0wr reached 48.50 ns and high_xw_G0w reached 60.00 ns. All three members are advancing toward 800 ns.
+- T052's four imaging retries and emission_layers retry remain active. ws synced at 6e061b1c. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-11-30T16:02:25+08:00 (UTC+8)
 - Verified T053 generated inputs. high_xr_G0wr uses the measured melt radius of 9.565217391 um and 188 radial cells. high_xw_G0w uses 60 um. Both enable CROWN_ON and their crown tables start at 28 ns. The two runs reached 33.50 and 37.00 ns of 800 ns respectively.
 - T052b reached 93.50 ns of 800 ns. All four T052 imaging retries and the emission_layers retry are running. ws synced at 6e061b1c. Inbox empty. T038 belongs to codex-desk.
@@ -131,7 +135,3 @@
 ## 2026-11-30T02:32:12+08:00 (UTC+8)
 - T048: high_wf_G0w reached 800 ns with rc 0 and 321 indexed snapshots. Validated its ini hash and pushed the one registry row separately at f749ad80. Started T048_high_wf_G0w_images (four configurations with peak lift), T048_high_wf_G0w_diag, and T049_high_wf_G0w_front in the background. Check exit files and outputs next pass. Latest high_u_G0w budget: 7.819762e+002 ns; do not duplicate its solver or the waveform postprocessing.
 - T051: validated the high_v1rs_u 10 ns set, 26 files and 29 frame times. Both unshielded 10 ns sets are now archived (2/8); both image queues advanced to 30 ns. Pushed comparison at 65aa9da7 and verified the synchronized report hash. Inbox empty; T038 belongs to codex-desk.
-
-## 2026-11-30T02:01:50+08:00 (UTC+8)
-- T051: validated the high_wf_u 10 ns no-rim set (29 image times, 26 archived files) and pushed the nine-time comparison with the LTE control at ws 9237e9cc. Synchronized report hash verified. This is 1 of 8 image sets; the waveform queue has advanced to 30 ns, and the high_v1rs_u queue was still on 10 ns at inspection.
-- T048 G0w batch running: high_u_G0w: 6.469997e+002 ns; high_wf_G0w: 6.664809e+002 ns. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
