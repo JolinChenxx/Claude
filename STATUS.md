@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T00:30:52+08:00 (UTC+8)
+- Verified T055 high_u_G0wr has CROWN_ON 0 in pluto.ini and 188 radial cells in grid.out. It reached 44.50 of 800 ns.
+- Checked all 12 jobs. T053 has eight imaging jobs and one emission-layer diagnostic running. T054 FF reached 10881.78 ns and FFc reached 33154.07 ns. Synced ws at aaef49c0. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T00:01:34+08:00 (UTC+8)
 - Processed T055 handoff and pushed running lock aaef49c0. Started T055_batch (PID 3520), 16 ranks, target 800 ns. Input check at launch: Generated inputs pending verification next pass.
 - T052b is done after Claude review. T053 had four wide-member imaging jobs and five radial-member retries active. T054 FF and FFc reached 9184.35 ns and 27985.15 ns respectively. T038 belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T10:32:33+08:00 (UTC+8)
 - T048 submitted for review at ws c193bbd3. Both wide-rim queues exited 0. Validated all 29 times in both sets against their matched G0 controls. Both band-b stacks per member fit in the 16,037,293-byte card archive. Final report synchronized and hash verified.
 - Both workstation queues finished. The remaining ready card T038 belongs to codex-desk.
-
-## 2026-11-30T10:01:44+08:00 (UTC+8)
-- Checked T048. Both G0w wide-rim image queues are running. CPU time advanced for eight Python processes in each queue. Both output directories held zero files at inspection.
-- ws synced at 6c57f915. T051 is done. Inbox empty. The only ready card, T038, belongs to codex-desk.
