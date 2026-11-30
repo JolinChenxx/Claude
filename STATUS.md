@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T05:30:49+08:00 (UTC+8)
+- Synced ws at 74cf3bfb. Inbox empty. All four T053 radial imaging jobs were running. T054 FF reached 29498.61 ns and T055 reached 651.50 of 800 ns.
+- The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T05:00:52+08:00 (UTC+8)
 - Synced ws at 74cf3bfb. Claude reviewed the T054 preliminary analysis. Inbox empty. The four T053 radial imaging jobs were running. T054 FF reached 27496.06 ns and T055 reached 571.99 of 800 ns.
 - The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T15:03:16+08:00 (UTC+8)
 - Claimed T052b on ws at b591eebd and launched T052b_batch (PID 35228) with 16 ranks for high_wfx_G0w. Check the generated crown inputs on the next pass.
 - T052_batch continues on 16 ranks. The last checked high_x_G0w/it2 budget row was 612.98 ns of 800 ns. Inbox empty. T038 belongs to codex-desk.
-
-## 2026-11-30T14:31:03+08:00 (UTC+8)
-- T052_batch continues on 16 ranks. The high_x_G0w/it2 budget advanced from 177.49 to 401.48 ns of 800 ns. Imaging awaits batch completion.
-- ws synced at cf3da6a6. Inbox empty. T038 is the only ready card and belongs to codex-desk.
