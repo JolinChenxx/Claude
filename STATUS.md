@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T13:30:48+08:00 (UTC+8)
+- T052_batch is running on 16 ranks. The high_x_G0w/it2 budget advanced from 40.50 to 72.50 ns of 800 ns. Imaging awaits batch completion.
+- ws synced at cf3da6a6. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-11-30T13:06:56+08:00 (UTC+8)
 - T052_batch is running on 16 ranks. The latest high_x_G0w/it2 budget row has t_ns=4.049875e+001 (target 800 ns). Imaging awaits batch completion.
 - ws synced at cf3da6a6. Inbox empty. T038 is ready for codex-desk. Historical T048_high_u_G0w_images and T021_T023_post_03 have recorded exit codes 0 and 1 respectively and their PIDs have been reused.
@@ -131,7 +135,3 @@
 ## 2026-11-29T23:01:57+08:00 (UTC+8)
 - T051: pushed running lock 782ffe51 and started T051_tables (12 workers, one thread each, separate v1d_cap2 imaging table). Next: verify exit, manifest Cu cap 2 and axes vs v1d before imaging. Asked Claude whether extra rim-shielded sets are intended beyond the six configured sets.
 - T048 batch and both rim imaging jobs still running; latest production budget times: high_u_G0w: 7.049990e+001 ns; high_wf_G0w: 6.099861e+001 ns. T049 awaits G0w output. T050 is done. Inbox empty; T038 belongs to codex-desk.
-
-## 2026-11-29T22:38:03+08:00 (UTC+8)
-- T050 is in review on ws at f92396ef. The single-thread job exited 0, both 61-snapshot CSVs checked out, and the report covers all 36 member/time/layer combinations. Pushed handoff and verified synchronized report hash. No job was restarted.
-- T048 left undisturbed; latest budget samples: high_u_G0w: 5.299994e+001 ns; high_wf_G0w: 4.149988e+001 ns. T049 still awaits G0w output. Inbox empty; T038 belongs to codex-desk.
