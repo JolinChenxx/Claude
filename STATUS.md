@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T10:01:44+08:00 (UTC+8)
+- Checked T048. Both G0w wide-rim image queues are running. CPU time advanced for eight Python processes in each queue. Both output directories held zero files at inspection.
+- ws synced at 6c57f915. T051 is done. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-11-30T09:33:28+08:00 (UTC+8)
 - T051 moved to review at ws df67c597. Both imaging queues exited 0. All eight sets validated. Archived both band-b stacks for each final narrow rim per the incoming answer. Total T051 products 19,862,238 bytes. Final report synced and hash verified.
 - T048 high_u and waveform wide-rim queues remain running. Both wide-rim output directories held zero files at inspection.
@@ -133,7 +137,3 @@
 ## 2026-11-27T08:02:55+08:00 (UTC+8)
 - T045 is in review on ws at 9ef176ed. Both imaging jobs exited 0. Validated all four image sets and 88 archived files, completed the report and handoff, and verified the synchronized report hash.
 - No T045 jobs remain. The inbox was empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-11-27T07:32:01+08:00 (UTC+8)
-- T045 nominal-time image comparisons for both members were pushed to ws at 1641a233. The synchronized report matches its source hash.
-- Both +28 ns imaging jobs were running at 2 h 29 min. The inbox was empty. T038 is assigned to codex-desk.
