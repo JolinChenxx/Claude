@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T07:00:52+08:00 (UTC+8)
+- Synced ws at 1880de52. Inbox empty. All four T053 radial imaging jobs and all four T055 imaging jobs were running. T055 emission-layer diagnostic was still running. T054 FF reached 35757.64 of 80000 ns.
+- The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T06:31:16+08:00 (UTC+8)
 - T055 shock tracking and laser deposition finished. Verified 321 shock samples through 800 ns and 81 deposition samples through 199.99 ns against the solver snapshot index. Archived both at ws 1880de52. T055 had four imaging jobs and the emission-layer diagnostic running.
 - All four T053 radial imaging jobs were running. T054 FF reached 33636.99 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T16:02:25+08:00 (UTC+8)
 - Verified T053 generated inputs. high_xr_G0wr uses the measured melt radius of 9.565217391 um and 188 radial cells. high_xw_G0w uses 60 um. Both enable CROWN_ON and their crown tables start at 28 ns. The two runs reached 33.50 and 37.00 ns of 800 ns respectively.
 - T052b reached 93.50 ns of 800 ns. All four T052 imaging retries and the emission_layers retry are running. ws synced at 6e061b1c. Inbox empty. T038 belongs to codex-desk.
-
-## 2026-11-30T15:51:21+08:00 (UTC+8)
-- Claimed T053 on ws at 6e061b1c after pulling 5df09ffc (wide mode). Started T053_batch (2 x 16 ranks, existing build_v1x, repo src on PYTHONPATH). Next pass checks both member inputs and radial grid. T052b_batch reached 74.50 ns at last check. T038 belongs to codex-desk.
-- Four initial T052 imaging pools failed with BrokenProcessPool. Diagnostic chain exited after writing shock and deposition CSVs. Started four imaging retries with the conda DLL path and 3 workers each, and a single emission_layers retry. The T052/T052b/T053 reports use the amended S4 80-300 ns primary table.
