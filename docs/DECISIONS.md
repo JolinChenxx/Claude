@@ -189,3 +189,17 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 
 ## 2026-11-30: provenance fix (unblocks T054)
 - The six v1r size-scan cases used bare droplet_size values. This violation dates from 11-25 and was known. Registered as droplet_size_scan_10n/30n/100n (grade F, the scan declared under droplet_size_model) and referenced by '@'. The values are unchanged and the full test suite passes (63). T054 is ready again.
+
+## 2026-11-30: T052 done. v1x (narrow crown) improves height and wall-hugging but is not adopted under the PREREG rule
+- **Primary window 80–300 ns** (image_v2r_t28, band b, sa, 8 frames): σz and σz/σx are closer to the experiment in 8/8 frames.
+  - Mean |Δσz| 72 → 48 µm.
+  - Mean |Δ(σz/σx)| 0.42 → 0.21.
+  - σx unchanged (−1% at 150 and 300 ns).
+- **No-spoil checks:**
+  - Shock log-RMSE at +28 ns: 0.136 > 0.10, FAIL. The front is about 11% too far; best offset +21 ns gives 0.099.
+  - σx at 730 ns: +25% against T048, FAIL. Against the experiment both models miss by a similar amount: exp 110, T048 98, T052 123.
+  - L730/L300 0.257 → 0.235: pass.
+  - After 300 ns, σz overshoots the experiment (165 µm against 90–150 µm).
+- **Reading:** the collimation mechanism is real and goes in the supervisor's direction. A rigid crown that stays up indefinitely over-collimates: the shock is pushed forward and the late plume is held too tall.
+- **Numerics:** 77k ConsToPrim messages are in wall cells, as expected. 399 sit at r < R_c during the pulse (steps 719–7881) in the near-face ablation cells. The wall-free smoke reference shows the same kind (280 at the same place), so they are not caused by the walls.
+- **Pending:** the decision on the v1x family waits for T052b (waveform), T053 wide crown and T053 G0wr convergence. No parameter is changed to fit.
