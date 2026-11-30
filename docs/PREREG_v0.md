@@ -418,3 +418,19 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
 
 ### 2026-11-30: T052b waveform member (declared before any T052 result)
 - Same as T052 but with case v1rswfx_high (the waveform scenario of v1rswf plus crater/crown walls), as the T048 pair high_u/high_wf. Comparison reference: T048 high_wf_G0w. Same adoption rule. It is only a robustness check: it decides nothing alone, and if it disagrees with T052 the more conservative conclusion counts.
+
+## Evaluation window amendment (user / paper author, 2026-11-30), declared before any T052/T052b result
+- The author says the S4 frames before 80 ns may not be stable. The research target remains the plume's wall-hugging shape and its height.
+- **Primary window for T052, T052b, T053 and later mechanisms:** S4 frames with 80 ≤ t ≤ 300 ns (plume clock, Δ = 28 ns).
+  - Height: σz.
+  - Wall-hugging: the aspect ratio σz/σx (face-row independent).
+  - Secondary, with the face-row bracket 60.4–69.3: the height of the brightness-weighted centroid and of the row-sum peak.
+- **Frames < 80 ns:** still reported, but they no longer enter any adoption decision. This replaces "early σx down AND σz up" in the T052 rule.
+- **New T052 adoption rule:**
+  - Over the primary-window frames, σz and σz/σx both move toward the experiment, on average and in at least 2/3 of the frames.
+  - No spoiling: ≥ 150 ns σx within ±10% of the reference run; L730/L300 not worse by more than 0.05; shock log-RMSE ≤ 0.10.
+  - The same rule holds for T052b (robustness member) and T053.
+
+## T053 v1x bracket and convergence (declared 2026-11-30, before any T052 result)
+- **high_xr_G0wr:** v1rsx_high on G0wr (0.5 µm radial cells to 30 µm; the wall is about 9 cells thick instead of 2). This is the radial convergence check of T052. If the primary-window σz or σz/σx differ from T052 by more than 10%, T052 is not converged and G0wr becomes the v1x grid.
+- **high_xw_G0w:** v1rsxw_high, with the crown at the wide-rim radius (60 µm, the same single value as imaging v2_rimw) and the rest as T052. This is the wide end of the crown-radius bracket; T052 (crown at the melt radius) is the narrow end. Both ends are reported. If adopted, the bracket is reported, not a chosen radius.

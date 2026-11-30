@@ -110,10 +110,16 @@ def write_pulse_table(case_cfg: dict, path: Path):
 def crater_params(case_cfg: dict, melt_depth_m: float, melt_radius_m: float) -> list:
     """v1x crater + crown walls (PREREG 2026-11-30 'crater collimation'): depth = model melt depth (mean), radius = model
     melt radius, wall thickness = depth (declared); crown height from crown.txt (write_crown_table). Off unless requested."""
-    on = bool((case_cfg.get("target") or {}).get("crater_collimation", False))
+    mode = (case_cfg.get("target") or {}).get("crater_collimation", False)
+    on = bool(mode)
     if on and not (melt_depth_m > 0 and melt_radius_m > 0):
         raise ValueError("crater_collimation needs melt_depth_mean_m and melt_radius_m in source_meta")
     d_um, r_um = melt_depth_m * 1e6, melt_radius_m * 1e6  # math (m -> um, solver length unit)
+    if mode == "wide":  # T053 bracket (PREREG 2026-11-30): crown at the wide-rim radius of imaging v2_rimw (single source)
+        import yaml
+        r_um = float(yaml.safe_load((REPO / "configs/imaging/v2_rimw.yaml").read_text())["numerics"]["rim_occlusion"]["half_width_um"])
+    elif on and mode is not True:
+        raise ValueError(f"crater_collimation must be true or 'wide', got {mode!r}")
     return [("CROWN_ON", 1 if on else 0), ("CRATER_D", d_um if on else 0.0), ("CRATER_R", r_um if on else 0.0),
             ("CROWN_W", d_um if on else 0.0)]
 

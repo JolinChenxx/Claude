@@ -179,3 +179,7 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 ## 2026-11-30: T052 issued (crater + crown collimation, v1x)
 - Cloud smoke result (not the adoption metric; it only shows the direction): with the walls the early σx falls clearly, from 37 to 22 µm at solver time 60 ns, but σz does not rise (31 against 33 µm). The PREREG adoption rule needs σx down AND σz up. The smoke suggests that collimation alone may only meet half of it. The workstation G0w run, with full imaging, decides.
 - The ConsToPrim warnings appear only inside the solid cells, which the mirror overwrites, so they are accepted. The wall is about 2 cells wide in r. This geometric resolution limit is recorded.
+
+## 2026-11-30: evaluation window moved to ≥ 80 ns; T053 issued
+- User, relaying the paper author: the experimental frames before 80 ns may not be stable. The target remains the plume's wall-hugging shape and its height. The PREREG "Evaluation window amendment" was written before any T052 result: the primary window is 80–300 ns, judged on σz and σz/σx. Frames < 80 ns are reported but do not decide adoption.
+- The workstation is idle, so T053 was added: a v1x radial convergence check (G0wr) and the wide-crown bracket. It runs in parallel with T052/T052b, 64 ranks in total.
