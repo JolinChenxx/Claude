@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T07:30:51+08:00 (UTC+8)
+- Synced ws at 1880de52. Inbox empty. The four T053 radial imaging jobs, four T055 imaging jobs and T055 emission-layer diagnostic were running. T054 FF reached 37887.12 of 80000 ns.
+- The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T07:00:52+08:00 (UTC+8)
 - Synced ws at 1880de52. Inbox empty. All four T053 radial imaging jobs and all four T055 imaging jobs were running. T055 emission-layer diagnostic was still running. T054 FF reached 35757.64 of 80000 ns.
 - The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T16:31:01+08:00 (UTC+8)
 - T052b high_wfx_G0w reached 202.00 ns. T053 high_xr_G0wr reached 48.50 ns and high_xw_G0w reached 60.00 ns. All three members are advancing toward 800 ns.
 - T052's four imaging retries and emission_layers retry remain active. ws synced at 6e061b1c. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-11-30T16:02:25+08:00 (UTC+8)
-- Verified T053 generated inputs. high_xr_G0wr uses the measured melt radius of 9.565217391 um and 188 radial cells. high_xw_G0w uses 60 um. Both enable CROWN_ON and their crown tables start at 28 ns. The two runs reached 33.50 and 37.00 ns of 800 ns respectively.
-- T052b reached 93.50 ns of 800 ns. All four T052 imaging retries and the emission_layers retry are running. ws synced at 6e061b1c. Inbox empty. T038 belongs to codex-desk.
