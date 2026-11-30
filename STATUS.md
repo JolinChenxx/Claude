@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T21:31:00+08:00 (UTC+8)
+- Synced ws at 2e0c43e7. Claude completed the T052 review and marked the card done. Inbox empty. The only ready card, T038, belongs to codex-desk.
+- All four T052b image jobs and all four T053 wide-member image jobs were running. T053 high_xr_G0wr reached 551.99 ns of 800 ns. T054 FF and FFc reached 2485.25 ns and 5405.86 ns, respectively.
+
 ## 2026-11-30T21:06:18+08:00 (UTC+8)
 - T052 final two images completed. Delivered all four sets, the matched T048 tables, numerical warning split, diagnostics and report at ws 7a9dea3a. Marked blocked for physics review: 399 inner-region warnings after initialization and fixed-offset shock log-RMSE 0.13594 against the 0.10 threshold. Report and comparison figure synced.
 - T052b and T053 wide each had four imaging jobs running at inspection. T053 high_xr_G0wr reached 477.48 ns. T054 FF and FFc reached 1483.30 ns and 2653.18 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -123,8 +127,3 @@
 - Card: none. Pulled ws to f857a9ec. Registry unchanged, inbox empty. T038 belongs to codex-desk; no ready card for this workstation.
 - T048: both G0w image jobs report running on the narrow-rim +28 ns sets. Neither set has output files or peak lift yet. Both nominal and unshielded +28 ns sets and the diagnostics were already delivered.
 - T051: both jobs report running on the final narrow-rim 30 ns sets. Neither set has output files or peak lift yet; 6/8 sets accepted. No jobs started or stopped.
-
-## 2026-11-30T07:04:19+08:00 (UTC+8)
-- T048: applied and consumed the archive answer. Verified the manifests against all 36 raw stacks from six +28 ns sets and both band-b stacks in each Git archive. Combined T048 footprint across the two results trees is 11,897,567 bytes. Newly accepted high_u unshielded +28 ns imaging on all 29 baseline times; eight G0/G0w comparisons delivered. Both G0w queues are on narrow-rim imaging. Commit 17578c84.
-- T051: archived the high_v1rs_u unshielded 100 ns set, with 26 source-verified files and nine LTE comparison rows. All six unshielded sets validated; both queues are on their last narrow-rim 30 ns set (6/8). Commit 9b23f668. Both updated reports synchronized and hashes checked.
-- No Codex-owned ready card; T038 belongs to codex-desk. No jobs started, stopped or restarted.
