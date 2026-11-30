@@ -164,3 +164,12 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - Questions for the authors, through the user: (1) do the S4 plume images and the Fig. 3d pump–probe share t = 0; (2) where is the target surface in the S4 crops.
 
 - 2026-11-30 — T051 done. Ionization-lag imaging bracket v2n (t_dyn 10/30/100 ns; with and without the rim shield) on the T045 production runs: image L/L300 at 0–150 ns changes by ≤ 13%, σz by ≤ 2 µm, and late decay by ≤ 0.02. The early σz gap (model 72–88 µm against 92–146 µm) is unchanged. Ionization lag is EXCLUDED as the cause of the early morphology and is not pursued in the solver.
+
+- 2026-11-30 — T048 done. The reported configuration is now v1rs+v1u on G0w with imaging v2r (rim shield, narrow/wide bracket), Δ = 28 ns, D = 500 µm.
+  - High fluence, L/L300 / σx / σz at exp 20/30/50 ns (experiment 0.83/113/92, 1.00/117/146, 1.23/120/145):
+    - G0w narrow shield: 2.13/131/73, 2.90/139/79, 3.74/149/86;
+    - G0w wide shield: 1.74/127/74, 2.45/138/80, 3.32/151/87.
+  - ≥ 150 ns stays good: σx 141–148 against 132–145; late decay L730/L300 0.25–0.27 against 0.11, slightly worse than G0's 0.23. The shock log-RMSE is 0.083 (best Δ 26 ns).
+  - Net early improvement since the last report: brightness excess 4.6× → 2.5–2.9× at 30 ns.
+  - Residual early discrepancy, robust to the face row: the model's early plume is too WIDE (σx 127–151 against 113–120) and too SHORT (σz 73–87 against 92–146). The experiment shows a narrow, tall column during 20–80 ns; the model shows a flat, wide dome.
+  - Excluded since the supervisor's remark: spatter lifting (mass, energy, timing), a detached absorption front (LTE, 10³–10⁴), the near-wall grid (≤ 20%), ionization lag (≤ 13%), and a time-base offset (inconclusive, face-row dominated).
