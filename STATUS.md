@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T23:35:08+08:00 (UTC+8)
+- Delivered T052b report, handoff and four matched image sets at ws 72024402. Report synced. Card blocked for physics review. Shock log-RMSE 0.27020 and late width deviations 12.2–16.8% exceed the limits.
+- T053 radial image pools exited 1 (BrokenProcessPool). Diagnostic chain exited -1066598273. Verified and archived 321 shock and 81 laser-deposition rows at 5e0f44ef. Started four radial imaging retries and emission_layers alone with conda Library/bin on PATH. New jobs have the _retry1 suffix and original logs are preserved. Four wide-member imaging jobs still running at inspection.
+- T054 FF reached 7588.63 ns and FFc reached 22796.91 ns. Inbox empty. T038 belongs to codex-desk.
+
 ## 2026-11-30T23:01:30+08:00 (UTC+8)
 - T053 batch finished with both members at 800 ns and rc 0. Verified and pushed the high_xr_G0wr registry row at ws 8a1bdf14. Started four radial-member imaging jobs (each followed by peak_lift) and one diagnostics job via job.ps1.
 - The four T052b and four T053 wide-member imaging jobs were still running. T054 FF reached 6076.18 ns and FFc reached 17641.51 ns. Inbox empty. T038 is assigned to codex-desk.
@@ -120,8 +125,3 @@
 - T051 moved to review at ws df67c597. Both imaging queues exited 0. All eight sets validated. Archived both band-b stacks for each final narrow rim per the incoming answer. Total T051 products 19,862,238 bytes. Final report synced and hash verified.
 - T048 high_u and waveform wide-rim queues remain running. Both wide-rim output directories held zero files at inspection.
 - T038 is ready for codex-desk. No ready workstation card. No job started or stopped.
-
-## 2026-11-30T09:03:40+08:00 (UTC+8)
-- T048 high_u narrow rim passed all 29-time checks. Both G0w narrow-rim sets have been delivered. Both wide-rim queues are running. ws commit 1f8ab095.
-- T051 waveform narrow rim exited 0, bringing validated imaging to 7/8. high_v1rs_u narrow rim is running. Metrics and the six frame hashes were pushed in ee86afb8. The full waveform set would exceed the 20 MB allowance. Frame selection is with Claude in question-T051.md. Both reports were synced and hash-verified.
-- Inbox empty at inspection. T038 belongs to codex-desk. No jobs started or stopped.
