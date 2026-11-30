@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T11:01:33+08:00 (UTC+8)
+- Card: none. ws synced at edb7f936. Inbox empty. T048 is done and both imaging queues finished. T052 is draft. T038 is ready for codex-desk.
+- The historical T021_T023_post_03 job has a recorded exit code of 1. Its saved PID now belongs to svchost, explaining the running flag in the job list. No active workstation simulation identified.
+
 ## 2026-11-30T10:32:33+08:00 (UTC+8)
 - T048 submitted for review at ws c193bbd3. Both wide-rim queues exited 0. Validated all 29 times in both sets against their matched G0 controls. Both band-b stacks per member fit in the 16,037,293-byte card archive. Final report synchronized and hash verified.
 - Both workstation queues finished. The remaining ready card T038 belongs to codex-desk.
@@ -133,7 +137,3 @@
 ## 2026-11-27T09:00:47+08:00 (UTC+8)
 - Card: none. Synced ws at 776bd193. The inbox was empty. T038, the only ready card, belongs to codex-desk.
 - No active workstation jobs. Checked both historical PID matches. The T016h PID was reused and T016i_catchup_01 has a recorded exit code of 0.
-
-## 2026-11-27T08:31:17+08:00 (UTC+8)
-- Card: none. Synced ws to 776bd193. T045 is done and both imaging jobs have finished. The inbox is empty. The only ready card, T038, belongs to codex-desk.
-- Checked two historical job PID matches. The process using the T016h PID started six days after the recorded launch. T016i_catchup_01 has exit code 0. There are no active workstation cards.
