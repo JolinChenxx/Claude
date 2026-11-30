@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T08:31:55+08:00 (UTC+8)
+- T048: waveform narrow rim (+28 ns) finished and the queue advanced to wide rim. Validated the six stacks, 18 metrics and two peak-lift series over 29 times. Archived both band-b stacks, all metrics and the six-stack manifest. Report and handoff at ws 61542750 include eight matched G0/G0w rows; synchronized report hash verified. Combined T048 footprint: 12,984,384 bytes. high_u was still on narrow rim at inspection.
+- T051: both final narrow-rim 30 ns sets are running, without completed products at inspection; 6/8 accepted. Inbox empty; only ready card T038 belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-11-30T08:01:00+08:00 (UTC+8)
 - Card: none. ws synced at f857a9ec; no registry changes or incoming handoff. Only T038 is ready, assigned to codex-desk.
 - T048: both G0w queues still on narrow-rim +28 ns imaging. CPU time advanced for 8 waveform and 8 high_u workers. Neither set has a completed output or peak-lift file.
@@ -131,7 +135,3 @@
 ## 2026-11-27T06:31:44+08:00 (UTC+8)
 - Delivered the T045 high_wf_u diagnostics on ws at b9a2f335. Verified all 321 shock snapshots and 81 snapshots each for laser deposition and emission layers. Both diagnostic jobs have finished. The synced report includes comparisons with T031 and T039 for gas absorption and axial temperatures.
 - Both imaging jobs completed nominal peak lift and reached +28 ns imaging after 1 h 29 min. The inbox was empty. T038 belongs to codex-desk.
-
-## 2026-11-27T06:03:07+08:00 (UTC+8)
-- T040 submitted for review at ws b90eba2c. The final G1 job exited 0. All six iteration receipts cover 42 successful postprocessing stages and 282 verified products. Synced the final report and checked its hash.
-- T045 high_v1rs_u diagnostics delivered at b53aa61c. Verified 321 shock snapshots and 81 snapshots each for laser deposition and emission layers. Synced the report and checked its hash. Both T045 imaging jobs and the high_wf_u diagnostic were running at inspection. The inbox was empty. T038 belongs to codex-desk.
