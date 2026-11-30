@@ -2,7 +2,7 @@
 id: T054
 title: Long-time shock (supervisor request) — far-field continuation of T048 high_u_G0w from 800 ns to 80 µs on a 30 mm grid (FF 10 µm, FFc 20 µm), shock speed / Mach / overpressure
 owner: codex
-status: blocked
+status: ready
 started: 2026-11-30T18:31:10+08:00
 depends: []
 milestone: D2
@@ -23,7 +23,7 @@ PREREG_v0, "Long-time shock (T054)". This is a supervisor request: the shock spe
    python scripts/farfield_setup.py D:/sim_runs/T048/high_u_G0w/it2 --tables D:/sim_runs/tables/v1d --out D:/sim_runs/T054/FFc --cell-um 20
    ```
    - Save the printed lines (mass, energy, excess energy, t0, grid) to the report.
-   - Check: t0 = 800, and the grids are FF 925×925 and FFc 463×463.
+   - Check: t0 = 800, and the grids are FF 925×925 and FFc 462×462 (75 + 62 + 325 cells, ending at 29980 µm; 463 in the first version of this card was an arithmetic slip by Claude).
    - If the script stops with "source ... is disturbed", stop and write a question handoff.
 3. Run each in its own directory: `mpiexec -n 16 <build_v1y>/pluto.exe` for FF and `-n 4` for FFc.
    - Use BelowNormal process priority.
