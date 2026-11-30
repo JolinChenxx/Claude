@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T08:01:00+08:00 (UTC+8)
+- Card: none. ws synced at f857a9ec; no registry changes or incoming handoff. Only T038 is ready, assigned to codex-desk.
+- T048: both G0w queues still on narrow-rim +28 ns imaging. CPU time advanced for 8 waveform and 8 high_u workers. Neither set has a completed output or peak-lift file.
+- T051: final narrow-rim 30 ns sets still computing; CPU time advanced for 5 high_v1rs_u and 5 waveform workers. No new set to archive; 6/8 accepted. No job started or stopped.
+
 ## 2026-11-30T07:30:47+08:00 (UTC+8)
 - Card: none. Pulled ws to f857a9ec. Registry unchanged, inbox empty. T038 belongs to codex-desk; no ready card for this workstation.
 - T048: both G0w image jobs report running on the narrow-rim +28 ns sets. Neither set has output files or peak lift yet. Both nominal and unshielded +28 ns sets and the diagnostics were already delivered.
@@ -130,7 +135,3 @@
 ## 2026-11-27T06:03:07+08:00 (UTC+8)
 - T040 submitted for review at ws b90eba2c. The final G1 job exited 0. All six iteration receipts cover 42 successful postprocessing stages and 282 verified products. Synced the final report and checked its hash.
 - T045 high_v1rs_u diagnostics delivered at b53aa61c. Verified 321 shock snapshots and 81 snapshots each for laser deposition and emission layers. Synced the report and checked its hash. Both T045 imaging jobs and the high_wf_u diagnostic were running at inspection. The inbox was empty. T038 belongs to codex-desk.
-
-## 2026-11-27T05:30:49+08:00 (UTC+8)
-- Card claimed this pass: none. Synced ws at d9c382a0. The inbox was empty. T038 belongs to codex-desk.
-- T040 high G1 it0 was rendering +28 ns images after 9 h 57 min. Both T045 imaging jobs and both diagnostic jobs were running after 29 min. Both members had written shock_track.csv and laser_deposition.csv. All five job stderr logs were empty at inspection.
