@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T14:00:53+08:00 (UTC+8)
+- T052_batch continues on 16 ranks. The high_x_G0w/it2 budget advanced from 72.50 to 177.49 ns of 800 ns. Imaging awaits batch completion.
+- ws synced at cf3da6a6. Inbox empty. T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-11-30T13:30:48+08:00 (UTC+8)
 - T052_batch is running on 16 ranks. The high_x_G0w/it2 budget advanced from 40.50 to 72.50 ns of 800 ns. Imaging awaits batch completion.
 - ws synced at cf3da6a6. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -131,7 +135,3 @@
 ## 2026-11-29T23:32:24+08:00 (UTC+8)
 - T048: archived and hash-verified 52 narrow-rim products from both T045 members (29 frame times each). Pushed the 16-row partial comparison at b096a4e0; verified D:/Sync/T048 report copy. Wide-rim imaging is still running, so the full rim handoff is pending. G0w production: high_u_G0w: 9.049982e+001 ns; high_wf_G0w: 8.299936e+001 ns.
 - T051_tables still running. Updated card now calls for one additional 30 ns narrow-rim set per member, to compare against image_v2r_t28. After table validation, run the six no-rim plus two rim sets. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk.
-
-## 2026-11-29T23:01:57+08:00 (UTC+8)
-- T051: pushed running lock 782ffe51 and started T051_tables (12 workers, one thread each, separate v1d_cap2 imaging table). Next: verify exit, manifest Cu cap 2 and axes vs v1d before imaging. Asked Claude whether extra rim-shielded sets are intended beyond the six configured sets.
-- T048 batch and both rim imaging jobs still running; latest production budget times: high_u_G0w: 7.049990e+001 ns; high_wf_G0w: 6.099861e+001 ns. T049 awaits G0w output. T050 is done. Inbox empty; T038 belongs to codex-desk.
