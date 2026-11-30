@@ -213,3 +213,16 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - Wide crown, high_xw_G0w: log-RMSE 0.082 and R(800 ns) 737 µm, the same as T048. A crown at 60 µm does not push the shock.
   - G0wr, high_xr_G0wr: 0.265 and 925 µm against 812 µm on G0w, so v1x is not radially converged on G0w.
 - **T055 issued:** a wall-free control on G0wr, to separate plume from wall resolution. It takes priority over T054 FF.
+
+## 2026-12-01: T054 preliminary (FFc 80 µs + FF to 25 µs) reviewed
+- **Speed estimators:**
+  - The 5-snapshot speed fit (M_v) is dominated by cell quantisation after 1 µs: the front moves in 40–80 µm cells over 250 ns samples. Its M < 1.2 crossings (~64 µs on FFc) are artefacts.
+  - Reported instead, both pre-registered quantities: M_RH from the pressure jump, which is smooth; and, as a robustness view, a kinematic speed fitted over a log-time window t/1.25–1.25t. This window was chosen after seeing the noise; it is a diagnostic presentation choice, not a model change.
+  - The two bracket the truth. The kinematic front (p > 1.002 p0) leads the smeared jump, and numerical dissipation lowers Δp.
+- **Axis results** (plume clock ≈ solver clock at µs scale):
+  - Peak speed about 5 km/s at shock formation (about 2 ns after the plume-clock zero).
+  - About 2.0 km/s at 100 ns, 0.8 km/s at 300 ns, 0.5 km/s at 800 ns.
+  - M = 1.1 at 2.5–4.5 µs (R about 1.7–2.1 mm).
+  - M = 1.05 at 3.8–4.5 µs (M_RH) to about 12 µs (kinematic).
+  - Δp/p0 = 5% at 7.5–9.1 µs (3.3–3.9 mm); Δp/p0 = 1% at 21 µs on FFc (8.2 mm). On FF Δp/p0 is 1.1% at 25 µs, still running.
+- **Resolution:** FF and FFc differ by about 20–25% in the late Δp crossing times, at the PREREG limit. The finer grid gives later times, so the final numbers wait for FF. The front positions agree with Fig. 3d over 0–1 µs.
