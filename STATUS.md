@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T16:02:25+08:00 (UTC+8)
+- Verified T053 generated inputs. high_xr_G0wr uses the measured melt radius of 9.565217391 um and 188 radial cells. high_xw_G0w uses 60 um. Both enable CROWN_ON and their crown tables start at 28 ns. The two runs reached 33.50 and 37.00 ns of 800 ns respectively.
+- T052b reached 93.50 ns of 800 ns. All four T052 imaging retries and the emission_layers retry are running. ws synced at 6e061b1c. Inbox empty. T038 belongs to codex-desk.
+
 ## 2026-11-30T15:51:21+08:00 (UTC+8)
 - Claimed T053 on ws at 6e061b1c after pulling 5df09ffc (wide mode). Started T053_batch (2 x 16 ranks, existing build_v1x, repo src on PYTHONPATH). Next pass checks both member inputs and radial grid. T052b_batch reached 74.50 ns at last check. T038 belongs to codex-desk.
 - Four initial T052 imaging pools failed with BrokenProcessPool. Diagnostic chain exited after writing shock and deposition CSVs. Started four imaging retries with the conda DLL path and 3 workers each, and a single emission_layers retry. The T052/T052b/T053 reports use the amended S4 80-300 ns primary table.
@@ -131,7 +135,3 @@
 ## 2026-11-30T02:01:50+08:00 (UTC+8)
 - T051: validated the high_wf_u 10 ns no-rim set (29 image times, 26 archived files) and pushed the nine-time comparison with the LTE control at ws 9237e9cc. Synchronized report hash verified. This is 1 of 8 image sets; the waveform queue has advanced to 30 ns, and the high_v1rs_u queue was still on 10 ns at inspection.
 - T048 G0w batch running: high_u_G0w: 6.469997e+002 ns; high_wf_G0w: 6.664809e+002 ns. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
-
-## 2026-11-30T01:31:23+08:00 (UTC+8)
-- T048: verified that the decision record uses pre-quantization L_radiance while the original report tables use camera L. Added 18 explicitly labeled radiance-ratio rows without changing the camera readings or raw files. Pushed ws 6e51ad70; verified the synchronized report hash. G0w batch still running: high_u_G0w: 5.324918e+002 ns; high_wf_G0w: 5.419782e+002 ns.
-- T051: both imaging queues are still on the first (10 ns) configuration with five active workers each; no complete set yet. T049 awaits completed G0w runs. Inbox empty; T038 belongs to codex-desk. No jobs started or stopped.
