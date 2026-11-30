@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T00:01:34+08:00 (UTC+8)
+- Processed T055 handoff and pushed running lock aaef49c0. Started T055_batch (PID 3520), 16 ranks, target 800 ns. Input check at launch: Generated inputs pending verification next pass.
+- T052b is done after Claude review. T053 had four wide-member imaging jobs and five radial-member retries active. T054 FF and FFc reached 9184.35 ns and 27985.15 ns respectively. T038 belongs to codex-desk.
+
 ## 2026-11-30T23:35:08+08:00 (UTC+8)
 - Delivered T052b report, handoff and four matched image sets at ws 72024402. Report synced. Card blocked for physics review. Shock log-RMSE 0.27020 and late width deviations 12.2–16.8% exceed the limits.
 - T053 radial image pools exited 1 (BrokenProcessPool). Diagnostic chain exited -1066598273. Verified and archived 321 shock and 81 laser-deposition rows at 5e0f44ef. Started four radial imaging retries and emission_layers alone with conda Library/bin on PATH. New jobs have the _retry1 suffix and original logs are preserved. Four wide-member imaging jobs still running at inspection.
@@ -120,8 +124,3 @@
 ## 2026-11-30T10:01:44+08:00 (UTC+8)
 - Checked T048. Both G0w wide-rim image queues are running. CPU time advanced for eight Python processes in each queue. Both output directories held zero files at inspection.
 - ws synced at 6c57f915. T051 is done. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-11-30T09:33:28+08:00 (UTC+8)
-- T051 moved to review at ws df67c597. Both imaging queues exited 0. All eight sets validated. Archived both band-b stacks for each final narrow rim per the incoming answer. Total T051 products 19,862,238 bytes. Final report synced and hash verified.
-- T048 high_u and waveform wide-rim queues remain running. Both wide-rim output directories held zero files at inspection.
-- T038 is ready for codex-desk. No ready workstation card. No job started or stopped.
