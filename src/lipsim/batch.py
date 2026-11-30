@@ -107,8 +107,29 @@ def write_pulse_table(case_cfg: dict, path: Path):
     np.savetxt(path, np.column_stack([t, las.power(t)]), fmt="%.10e", header=f"{len(t)}", comments="")
 
 
+def crater_params(case_cfg: dict, melt_depth_m: float, melt_radius_m: float) -> list:
+    """v1x crater + crown walls (PREREG 2026-11-30 'crater collimation'): depth = model melt depth (mean), radius = model
+    melt radius, wall thickness = depth (declared); crown height from crown.txt (write_crown_table). Off unless requested."""
+    on = bool((case_cfg.get("target") or {}).get("crater_collimation", False))
+    if on and not (melt_depth_m > 0 and melt_radius_m > 0):
+        raise ValueError("crater_collimation needs melt_depth_mean_m and melt_radius_m in source_meta")
+    d_um, r_um = melt_depth_m * 1e6, melt_radius_m * 1e6  # math (m -> um, solver length unit)
+    return [("CROWN_ON", 1 if on else 0), ("CRATER_D", d_um if on else 0.0), ("CRATER_R", r_um if on else 0.0),
+            ("CROWN_W", d_um if on else 0.0)]
+
+
+def write_crown_table(path: Path):
+    """Measured spatter-top height (paper Fig. 4e1, data/exp/paper/spatter_top_fig4e1.csv, plume-image clock) on the solver
+    clock: t_model = t_exp + t0_offset_shock. Two columns, t [ns] and h [um]."""
+    import pandas as pd
+    sp = pd.read_csv(REPO / "data/exp/paper/spatter_top_fig4e1.csv", comment="#")
+    off = float(P.get("t0_offset_shock"))  # registry unit: ns
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(f"{t + off:.3f} {h:.3f}\n" for t, h in zip(sp.t_ns, sp.h_um)))
+
+
 def make_ini(case_cfg: dict, level: str, nec: str, tstop_ns: float, src_on: int, rmax_par: float | None = None,
-             vaporised_mass_kg: float = 0.0, melt_depth_m: float = 0.0) -> str:
+             vaporised_mass_kg: float = 0.0, melt_depth_m: float = 0.0, melt_radius_m: float = 0.0) -> str:
     """pluto.ini with every physical number taken from the registry via the resolved case config."""
     num = yaml.safe_load((REPO / "configs/grids/levels.yaml").read_text())["numerics"]
     from lipsim.target.model import Laser
@@ -126,7 +147,7 @@ def make_ini(case_cfg: dict, level: str, nec: str, tstop_ns: float, src_on: int,
               ("DROP_A0", droplet_radius(case_cfg, melt_depth_m)), ("DROP_RL", P.get("cu_rho_liquid")),
               ("COND_SIG", P.get("cu_condensation_coeff") if (case_cfg.get("target") or {}).get("recondensation", False) else 0.0),
               ("COND_TB", P.get("cu_T_boil")),
-              ("PULSE_TAB", 1 if las.waveform else 0)]
+              ("PULSE_TAB", 1 if las.waveform else 0)] + crater_params(case_cfg, melt_depth_m, melt_radius_m)
     L = ["[Grid]", "", *grid_lines(level), "", "[Chombo Refinement]", "", "Levels 4", "Ref_ratio 2 2 2 2 2",
          "Regrid_interval 2 2 2 2", "Refine_thresh 0.3", "Tag_buffer_size 3", "Block_factor 8", "Max_grid_size 64",
          "Fill_ratio 0.75", "", "[Time]", "", f"CFL {num['cfl']}", "CFL_max_var 1.1", f"tstop {tstop_ns}",
@@ -207,12 +228,15 @@ def run_one(spec: dict, batch: dict, dry: bool = False) -> dict:
         if not dry:
             subprocess.run(cmd, check=True, cwd=REPO, env=sub_env)
             shutil.copy2(src_out / "target_source.bin", rd / "lip_tables/target_source.bin")
-        mvap, hmelt = 0.0, 0.0
+        mvap, hmelt, rmelt = 0.0, 0.0, 0.0
         if not dry and (src_out / "source_meta.json").exists():
             sm = json.loads((src_out / "source_meta.json").read_text())
             mvap, hmelt = float(sm.get("vaporised_mass_kg", 0.0)), float(sm.get("melt_depth_mean_m", 0.0))
+            rmelt = float(sm.get("melt_radius_m", 0.0))
         (rd / "pluto.ini").write_text(make_ini(case_cfg, spec["grid"], spec["nec"], spec["tstop_ns"], spec.get("src_on", 1),
-                                                spec.get("rmax_par"), mvap, hmelt))
+                                                spec.get("rmax_par"), mvap, hmelt, rmelt))
+        if (case_cfg.get("target") or {}).get("crater_collimation", False):
+            write_crown_table(rd / "lip_tables" / "crown.txt")
         if ov:
             (rd / "overrides.json").write_text(json.dumps(ov, indent=1, sort_keys=True))
         if case_cfg["laser"].get("waveform"):

@@ -398,3 +398,20 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - Find the clock offsets δ (S4 label + δ = Fig. 3d time) for which this bound stays ≤ the Fig. 3d shock radius, interpolated, at every S4 frame with t ≤ 150 ns.
   - D ∈ {475, 500} µm, from the calibration. Face row 68.
 - **Use:** δ_min > 0 means the S4 frames are later on the physical clock than their labels relative to Fig. 3d. That would be reported to the user as a question for the authors, and model–S4 comparisons would be shown at Δ_S4 = 28 + δ as a declared bracket.
+
+## Crater + crown collimation (v1x, T052) declared 2026-11-30 (UTC+8), before any result
+- **Observation (robust to the face row):** at exp 20–80 ns the experimental plume is narrow and tall (σx 113–131, σz 92–148 µm). The model, v1rs+v1u on G0w with the shield, is wide and short (σx 127–154, σz 73–89 µm).
+- **Mechanism:** the recoil-pressure crater and the melt crown around it (paper: "milk crown", Fig. 4e1 spatter top) form a cup that confines the early lateral expansion of the dense vapour and turns it upward.
+- **Implementation (solver build v1x):**
+  - The z = 0 face of the domain is the crater floor.
+  - The solid region is (r ≥ R_c and z < D) or (R_c ≤ r < R_c + W and z < D + h(t)).
+  - D = model melt depth (source_meta melt_depth_mean_m), R_c = model melt radius (melt_radius_m), W = D (declared, not tuned).
+  - h(t) = the measured spatter-top height (data/exp/paper/spatter_top_fig4e1.csv) on the solver clock, t_model = t_exp + t0_offset_shock.
+  - Solid cells mirror the nearest fluid cell across the nearest wall face with the normal velocity reversed (reflective wall; PLUTO internal boundary). They are transparent to the laser, which reaches the unchanged target-surface model. No new parameter.
+  - Known limitations: static rim of depth D from t = 0 (an upper bound on the early confinement); mass and energy that enter wall cells are not booked.
+- **Runs (T052, workstation):** v1rsx_high (= v1rs+v1u + walls) on G0w, seeded as T048. Compare with T048 high_u_G0w. Imaging v2r and v2rw (shield), Δ = 28 ns, D_defocus = 500 µm.
+- **Readings:**
+  - σx, σz and L/L300 at exp 0/20/30/50/80/150/300/500/730 ns;
+  - the shock log-RMSE at Δ = 28 ns and at the best Δ;
+  - emission_layers z50/z90.
+- **Use:** adopted only if it moves the early σx down AND σz up toward the experiment without spoiling ≥ 150 ns (σx within ±10%, L730/L300 not worse by more than 0.05) or the shock (log-RMSE ≤ 0.10). Otherwise it is reported as a tested-and-rejected mechanism.

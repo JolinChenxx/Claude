@@ -299,6 +299,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       double rho = v[RHO] * LIP_RHO_SI, Y = lip_Y(v);
       dz[j - JBEG] = grid->dx[JDIR][j] * LIP_LEN_SI;
       al[j - JBEG] = lip_interp(&lip_opt, i_alpha, log10(rho), log10(T), Y, 1);
+      if (lip_is_solid(grid->x[IDIR][i], grid->x[JDIR][j], g_time)) al[j - JBEG] = 0.0;  /* v1x: the beam crosses the solid to the target surface model */
       Te_cell[j][i] = T;
 #if NTRACER > 1
       if (bd_active) {
@@ -557,6 +558,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     printLog("! lip dt-limit: step %ld kind %d (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=%d,%d] rho=%.3e T=%.3e rhoe=%.3e q=%.3e dt_src=%.3e s\n",
              g_stepNumber, lim_kind, lim_i, lim_j, lim_rho, lim_T, lim_rhoe, lim_q, 1.0 / inv_src);
   Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl);
+  lip_apply_walls(d, grid);   /* v1x crater/crown (no-op unless CROWN_ON) */
 }
 
 double lip_uservar(const char *name, int k, int j, int i)

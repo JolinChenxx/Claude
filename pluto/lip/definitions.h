@@ -10,7 +10,7 @@
 #define  TIME_STEPPING                  RK2
 #define  NTRACER                        2   /* tr1 = Y_Cu; tr2 = v1m non-equilibrium electrons per Cu-atom mass (BD_ON) */
 #define  PARTICLES                      NO
-#define  USER_DEF_PARAMETERS            27
+#define  USER_DEF_PARAMETERS            31
 
 /* -- physics dependent declarations -- */
 #define  DUST_FLUID                     NO
@@ -47,6 +47,10 @@
 #define  COND_SIG                       24  /* v1s: Cu condensation coefficient on the target (Hertz-Knudsen net flux); 0 = no recondensation */
 #define  COND_TB                        25  /* K, normal boiling point for p_sat(T_s) (registry cu_T_boil; p0 = P_AMB, L_v = DROP_LV) */
 #define  PULSE_TAB                      26  /* 1 = laser power P(t) from lip_tables/pulse.txt (measured-waveform scenario); 0 = Gaussian */
+#define  CROWN_ON                       27  /* v1x (PREREG 2026-11-30 'crater collimation'): 1 = solid crater rim + melt crown as reflective internal walls */
+#define  CRATER_D                       28  /* um, crater depth below the original surface (model melt depth, source_meta melt_depth_mean_m) */
+#define  CRATER_R                       29  /* um, crater radius (model melt radius, source_meta melt_radius_m) */
+#define  CROWN_W                        30  /* um, crown wall thickness (declared = CRATER_D) */
 #define  DROP_RL                        23  /* kg/m^3, liquid Cu density (registry cu_rho_liquid), v1r droplet number */
 
 /* -- supplementary constants (user editable) -- */

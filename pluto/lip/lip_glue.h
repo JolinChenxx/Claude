@@ -20,6 +20,8 @@ void   lip_init(void);                                  /* loads lip_tables/{eos
 double lip_T_from_prim(double *v);                      /* K, from (rho, prs, Y) */
 double lip_Y(const double *v);
 void   LipSource(Data *d, double dt, timeStep *Dts, Grid *grid);
+int    lip_is_solid(double r_um, double z_um, double t_ns);   /* v1x crater/crown solid (init.c); 0 unless CROWN_ON */
+void   lip_apply_walls(Data *d, Grid *grid);               /* v1x: mirror solid cells (init.c), end of LipSource */
 void   lip_analysis(const Data *d, Grid *grid);
 double lip_uservar(const char *name, int k, int j, int i);
 double lip_kappa_SI(double *v);                         /* W/m/K from opt.bin "kappa" */

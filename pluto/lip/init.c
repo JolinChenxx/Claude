@@ -34,5 +34,78 @@ void InitDomain(Data *d, Grid *grid) { (void)d; (void)grid; }
 
 void Analysis(const Data *d, Grid *grid) { lip_analysis(d, grid); }
 
+/* v1x crater + melt crown (PREREG 2026-11-30 'crater collimation'). The z = 0 face of the domain is the crater floor.
+ * Solid: (r >= R_c and z < D) or (R_c <= r < R_c + W and z < D + h(t)), with h(t) the measured spatter-top height on the
+ * solver clock (lip_tables/crown.txt: t_ns h_um). Solid cells mirror the nearest fluid cell across the nearest wall face
+ * with the normal velocity reversed (reflective wall) and are flagged as internal boundary. */
+static int crown_n = -1;
+static double crown_t[1024], crown_h[1024];
+
+static double crown_height(double t_ns)
+{
+  if (crown_n < 0) {
+    crown_n = 0;
+    FILE *fp = fopen("lip_tables/crown.txt", "r");
+    if (fp != NULL) {
+      while (crown_n < 1024 && fscanf(fp, "%lf %lf", &crown_t[crown_n], &crown_h[crown_n]) == 2) crown_n++;
+      fclose(fp);
+    }
+    if (crown_n == 0) { printLog("! v1x: CROWN_ON but lip_tables/crown.txt missing or empty\n"); QUIT_PLUTO(1); }
+  }
+  if (t_ns <= crown_t[0]) return crown_h[0];
+  for (int n = 1; n < crown_n; n++)
+    if (t_ns <= crown_t[n]) return crown_h[n - 1] + (crown_h[n] - crown_h[n - 1]) * (t_ns - crown_t[n - 1]) / (crown_t[n] - crown_t[n - 1]);
+  return crown_h[crown_n - 1];
+}
+
+int lip_is_solid(double r, double z, double t_ns)
+{
+  if (g_inputParam[CROWN_ON] < 0.5) return 0;
+  double D = g_inputParam[CRATER_D], Rc = g_inputParam[CRATER_R], W = g_inputParam[CROWN_W];
+  if (r < Rc) return 0;
+  if (z < D) return 1;
+  return (r < Rc + W && z < D + crown_height(t_ns));
+}
+
+static int nearest_index(const double *x, int lo, int hi, double v)
+{
+  int best = lo;
+  for (int n = lo; n <= hi; n++) if (fabs(x[n] - v) < fabs(x[best] - v)) best = n;
+  return best;
+}
+
 void UserDefBoundary(const Data *d, RBox *box, int side, Grid *grid)
 { (void)d; (void)box; (void)side; (void)grid; }
+
+/* Called at the end of every LipSource step (operator split): solid cells take the mirrored state, so the next hydro
+ * step sees a reflective wall at the crater and crown faces. Domain cells only; the z = 0 floor keeps X2-beg reflective. */
+void lip_apply_walls(Data *d, Grid *grid)
+{
+  if (g_inputParam[CROWN_ON] < 0.5) return;
+  double D = g_inputParam[CRATER_D], Rc = g_inputParam[CRATER_R], W = g_inputParam[CROWN_W];
+  double H = D + crown_height(g_time);
+  int i, j, k, nv;
+  double *xr = grid->x[IDIR], *xz = grid->x[JDIR];
+  int ilo = IBEG, ihi = IEND, jlo = JBEG, jhi = JEND;
+  DOM_LOOP(k, j, i) {
+    double r = xr[i], z = xz[j];
+    if (!lip_is_solid(r, z, g_time)) continue;
+    double top = (r < Rc + W) ? H : D;          /* wall surface above this column */
+    double dz_top = top - z;                    /* distance to the top face */
+    double dr_in = r - Rc;                      /* distance to the inner crater face (r = Rc), only below H */
+    double dr_out = (z >= D && z < H) ? (Rc + W) - r : 1e30;   /* outer crown face, only above D */
+    int mi = i, mj = j, flip = JDIR;
+    if (dr_in <= dz_top && dr_in <= dr_out && z < H) { mi = nearest_index(xr, ilo, ihi, 2.0 * Rc - r); flip = IDIR; }
+    else if (dr_out < dz_top) { mi = nearest_index(xr, ilo, ihi, 2.0 * (Rc + W) - r); flip = IDIR; }
+    else { mj = nearest_index(xz, jlo, jhi, 2.0 * top - z); }
+    if (lip_is_solid(xr[mi], xz[mj], g_time)) {   /* mirror lands in solid (corner / outside the local domain): rest at ambient */
+      double v0[NVAR];
+      Init(v0, r, z, 0.0);
+      NVAR_LOOP(nv) d->Vc[nv][k][j][i] = v0[nv];
+    } else {
+      NVAR_LOOP(nv) d->Vc[nv][k][j][i] = d->Vc[nv][k][mj][mi];
+      if (flip == IDIR) d->Vc[VX1][k][j][i] = -d->Vc[VX1][k][mj][mi];
+      else d->Vc[VX2][k][j][i] = -d->Vc[VX2][k][mj][mi];
+    }
+  }
+}
