@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T09:33:28+08:00 (UTC+8)
+- T051 moved to review at ws df67c597. Both imaging queues exited 0. All eight sets validated. Archived both band-b stacks for each final narrow rim per the incoming answer. Total T051 products 19,862,238 bytes. Final report synced and hash verified.
+- T048 high_u and waveform wide-rim queues remain running. Both wide-rim output directories held zero files at inspection.
+- T038 is ready for codex-desk. No ready workstation card. No job started or stopped.
+
 ## 2026-11-30T09:03:40+08:00 (UTC+8)
 - T048 high_u narrow rim passed all 29-time checks. Both G0w narrow-rim sets have been delivered. Both wide-rim queues are running. ws commit 1f8ab095.
 - T051 waveform narrow rim exited 0, bringing validated imaging to 7/8. high_v1rs_u narrow rim is running. Metrics and the six frame hashes were pushed in ee86afb8. The full waveform set would exceed the 20 MB allowance. Frame selection is with Claude in question-T051.md. Both reports were synced and hash-verified.
@@ -132,7 +137,3 @@
 ## 2026-11-27T07:32:01+08:00 (UTC+8)
 - T045 nominal-time image comparisons for both members were pushed to ws at 1641a233. The synchronized report matches its source hash.
 - Both +28 ns imaging jobs were running at 2 h 29 min. The inbox was empty. T038 is assigned to codex-desk.
-
-## 2026-11-27T07:01:37+08:00 (UTC+8)
-- Updated T045 at ws 4fb15f94 with the axial shock error at +28 ns and the best fitted offset for each run and baseline. The calculation reproduced the T042 reference result. Synced the report and verified its hash.
-- Both T045 jobs were rendering +28 ns images after 1 h 59 min. The inbox was empty. The only ready card, T038, belongs to codex-desk.
