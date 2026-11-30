@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T01:01:58+08:00 (UTC+8)
+- T053 high_xw_G0w zero-offset imaging and peak_lift exited 0. Verified 29 frame times and archived 22 files at ws b03ea9f7. Three wide-member imaging jobs, four radial imaging retries and the radial emission diagnostic were running at inspection.
+- T054 FF reached 12596.18 ns and FFc reached 38449.92 ns. T055 reached 60.00 of 800 ns. Inbox empty. T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-12-01T00:30:52+08:00 (UTC+8)
 - Verified T055 high_u_G0wr has CROWN_ON 0 in pluto.ini and 188 radial cells in grid.out. It reached 44.50 of 800 ns.
 - Checked all 12 jobs. T053 has eight imaging jobs and one emission-layer diagnostic running. T054 FF reached 10881.78 ns and FFc reached 33154.07 ns. Synced ws at aaef49c0. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T11:01:33+08:00 (UTC+8)
 - Card: none. ws synced at edb7f936. Inbox empty. T048 is done and both imaging queues finished. T052 is draft. T038 is ready for codex-desk.
 - The historical T021_T023_post_03 job has a recorded exit code of 1. Its saved PID now belongs to svchost, explaining the running flag in the job list. No active workstation simulation identified.
-
-## 2026-11-30T10:32:33+08:00 (UTC+8)
-- T048 submitted for review at ws c193bbd3. Both wide-rim queues exited 0. Validated all 29 times in both sets against their matched G0 controls. Both band-b stacks per member fit in the 16,037,293-byte card archive. Final report synchronized and hash verified.
-- Both workstation queues finished. The remaining ready card T038 belongs to codex-desk.
