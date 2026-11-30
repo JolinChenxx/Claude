@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T22:01:20+08:00 (UTC+8)
+- Synced ws at 2e0c43e7. Inbox empty. T038 is the only ready card and belongs to codex-desk.
+- Checked all 11 active jobs. All four T052b and all four T053 wide-member imaging jobs are running. T053 high_xr_G0wr reached 637.00 of 800 ns. T054 FF reached 3582.10 ns and FFc reached 8795.83 ns. No new job started.
+
 ## 2026-11-30T21:31:00+08:00 (UTC+8)
 - Synced ws at 2e0c43e7. Claude completed the T052 review and marked the card done. Inbox empty. The only ready card, T038, belongs to codex-desk.
 - All four T052b image jobs and all four T053 wide-member image jobs were running. T053 high_xr_G0wr reached 551.99 ns of 800 ns. T054 FF and FFc reached 2485.25 ns and 5405.86 ns, respectively.
@@ -122,8 +126,3 @@
 - Card: none. ws synced at f857a9ec; no registry changes or incoming handoff. Only T038 is ready, assigned to codex-desk.
 - T048: both G0w queues still on narrow-rim +28 ns imaging. CPU time advanced for 8 waveform and 8 high_u workers. Neither set has a completed output or peak-lift file.
 - T051: final narrow-rim 30 ns sets still computing; CPU time advanced for 5 high_v1rs_u and 5 waveform workers. No new set to archive; 6/8 accepted. No job started or stopped.
-
-## 2026-11-30T07:30:47+08:00 (UTC+8)
-- Card: none. Pulled ws to f857a9ec. Registry unchanged, inbox empty. T038 belongs to codex-desk; no ready card for this workstation.
-- T048: both G0w image jobs report running on the narrow-rim +28 ns sets. Neither set has output files or peak lift yet. Both nominal and unshielded +28 ns sets and the diagnostics were already delivered.
-- T051: both jobs report running on the final narrow-rim 30 ns sets. Neither set has output files or peak lift yet; 6/8 sets accepted. No jobs started or stopped.
