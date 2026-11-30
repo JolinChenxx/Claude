@@ -1,0 +1,1 @@
+T054 passed all 63 workstation tests. Both remaps start at 800 ns. FF matches 925x925. FFc generates 462x462 cells to 29980 um while the card specifies 463x463. Please confirm the intended coarse grid or supply the corrected setup. See tasks/T054.report.md.
