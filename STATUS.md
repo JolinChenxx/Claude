@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T04:32:14+08:00 (UTC+8)
+- Delivered the requested preliminary T054 shock analysis and handoff at ws 53914cb2. Each ray has 318 FFc samples through 80000 ns and 100 FF samples through 25498.9 ns. The preliminary PNG was synced. FF was running at 25520.24 ns at inspection.
+- All four T053 radial imaging jobs were running. T055 reached 495.48 of 800 ns. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T04:01:41+08:00 (UTC+8)
 - T054 FFc finished at 80000 ns with exit code 0. Verified the sizes of 318 indexed snapshots and found zero ConsToPrim messages across the four rank logs. Intermediate handoff pushed at ws 3bc83d99. T054 FF reached 23574.27 ns.
 - All four T053 radial imaging jobs were running. T055 reached 419.49 of 800 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T14:00:53+08:00 (UTC+8)
 - T052_batch continues on 16 ranks. The high_x_G0w/it2 budget advanced from 72.50 to 177.49 ns of 800 ns. Imaging awaits batch completion.
 - ws synced at cf3da6a6. Inbox empty. T038 is the only ready card and belongs to codex-desk.
-
-## 2026-11-30T13:30:48+08:00 (UTC+8)
-- T052_batch is running on 16 ranks. The high_x_G0w/it2 budget advanced from 40.50 to 72.50 ns of 800 ns. Imaging awaits batch completion.
-- ws synced at cf3da6a6. Inbox empty. The only ready card, T038, belongs to codex-desk.
