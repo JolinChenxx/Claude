@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T10:32:33+08:00 (UTC+8)
+- T048 submitted for review at ws c193bbd3. Both wide-rim queues exited 0. Validated all 29 times in both sets against their matched G0 controls. Both band-b stacks per member fit in the 16,037,293-byte card archive. Final report synchronized and hash verified.
+- Both workstation queues finished. The remaining ready card T038 belongs to codex-desk.
+
 ## 2026-11-30T10:01:44+08:00 (UTC+8)
 - Checked T048. Both G0w wide-rim image queues are running. CPU time advanced for eight Python processes in each queue. Both output directories held zero files at inspection.
 - ws synced at 6c57f915. T051 is done. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -133,7 +137,3 @@
 ## 2026-11-27T08:31:17+08:00 (UTC+8)
 - Card: none. Synced ws to 776bd193. T045 is done and both imaging jobs have finished. The inbox is empty. The only ready card, T038, belongs to codex-desk.
 - Checked two historical job PID matches. The process using the T016h PID started six days after the recorded launch. T016i_catchup_01 has exit code 0. There are no active workstation cards.
-
-## 2026-11-27T08:02:55+08:00 (UTC+8)
-- T045 is in review on ws at 9ef176ed. Both imaging jobs exited 0. Validated all four image sets and 88 archived files, completed the report and handoff, and verified the synchronized report hash.
-- No T045 jobs remain. The inbox was empty. The only ready card, T038, belongs to codex-desk.
