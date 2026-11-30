@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T19:31:27+08:00 (UTC+8)
+- Resumed T054 at ws 46afbbb2 after the registry fix in dd037a63. Started T054_retest_setup at BelowNormal priority using the existing v1y build. The job runs the full workstation test suite, then prepares FF and FFc if tests pass. D: had 1975.9 GiB free. Verify both remaps before starting MPI.
+- T053 high_xr_G0wr reached 283.99 ns of 800 ns. The twelve image jobs for T052, T052b and T053 high_xw_G0w and the two outstanding diagnostic jobs were running. Inbox empty. T038 is assigned to codex-desk.
+
 ## 2026-11-30T19:02:53+08:00 (UTC+8)
 - T053 high_xw_G0w reached 800 ns with registered rc 0. Registry pushed at aca81a8d. Started four imaging sets (2 workers each) with peak lift and one diagnostic job. high_xr_G0wr reached 217.49 ns of 800 ns. All eight T052/T052b image jobs and the T052b diagnostic job were running.
 - T054 v1y compiled successfully. Full pytest recorded 62 passes and one provenance failure across six size-scan configs. Marked blocked, pushed report and handoff at 4d11ed32 and copied the report to Sync. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -127,7 +131,3 @@
 - Card: none. Synced ws at c2b086f4; inbox empty, registry unchanged. No Codex-owned ready card; T038 is assigned to codex-desk.
 - T048: both G0w queues still on unshielded +28 ns imaging; no new completed set. CPU time advanced for 8 waveform and 8 high_u Python descendants during sampling. Both nominal sets and diagnostic suites were already archived.
 - T051: both unshielded 100 ns sets still in progress; neither has new completed products. CPU time advanced for 5 high_v1rs_u and 5 waveform Python descendants. 4/8 sets archived. No jobs started or stopped.
-
-## 2026-11-30T05:02:24+08:00 (UTC+8)
-- T048: high_u_G0w diagnostic job finished with exit 0. Archived the three diagnostics (321 shock snapshots; 81 deposition and 81 emission samples) and 26 nominal-image products, with verified source hashes. The report includes the eight nominal G0/G0w comparisons and Fig. 3d log RMSE: 0.08341 at +28 ns, 0.08254 at best +26 ns. G0 control reproduced. Report and handoff pushed at ws 7b69db66; synchronized report hash verified. Both nominal sets and both diagnostic suites are archived. Both queues were computing unshielded +28 ns images.
-- T051: both queues were on unshielded 100 ns configurations. Neither set had complete products at inspection; 4/8 sets archived. Inbox empty. No Codex-owned ready card (T038 belongs to codex-desk). No job was started or stopped.
