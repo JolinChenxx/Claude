@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T13:06:56+08:00 (UTC+8)
+- T052_batch is running on 16 ranks. The latest high_x_G0w/it2 budget row has t_ns=4.049875e+001 (target 800 ns). Imaging awaits batch completion.
+- ws synced at cf3da6a6. Inbox empty. T038 is ready for codex-desk. Historical T048_high_u_G0w_images and T021_T023_post_03 have recorded exit codes 0 and 1 respectively and their PIDs have been reused.
+
 ## 2026-11-30T12:53:27+08:00 (UTC+8)
 - T052 build and test passed: make rc=0 and 21 pytest tests passed. The first batch launch failed before simulation because the background job lacked PYTHONPATH=src. It was restarted with PYTHONPATH set as T052_batch, 16 ranks, and is running from commit cf3da6a6.
 - The scheduled half-hour patrol tasks are enabled. No other active workstation simulation identified. T038 remains ready for codex-desk.
@@ -131,8 +135,3 @@
 ## 2026-11-29T22:38:03+08:00 (UTC+8)
 - T050 is in review on ws at f92396ef. The single-thread job exited 0, both 61-snapshot CSVs checked out, and the report covers all 36 member/time/layer combinations. Pushed handoff and verified synchronized report hash. No job was restarted.
 - T048 left undisturbed; latest budget samples: high_u_G0w: 5.299994e+001 ns; high_wf_G0w: 4.149988e+001 ns. T049 still awaits G0w output. Inbox empty; T038 belongs to codex-desk.
-
-## 2026-11-29T22:31:10+08:00 (UTC+8)
-- T050: pushed the running lock (b97042de) and launched T050_T045_emission on one thread. It processes both T045 members in sequence and writes to results/T050. Check exit code and both CSVs before reporting.
-- T048: the production batch and both T045 rim jobs are still running. Latest G0w budget times: high_u_G0w: 4.799980e+001 ns; high_wf_G0w: 3.549939e+001 ns. T049: T045 diagnostic exit file is 0 and the results were already delivered; waiting for the G0w runs.
-- Inbox empty; the only other ready card, T038, belongs to codex-desk.
