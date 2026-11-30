@@ -455,3 +455,11 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - "Disappears": Δp/p0 < 0.01, primary (weak acoustic wave), with 0.05 and 0.02 also reported.
   - Times are given on the solver clock and on the plume clock (−28 ns).
 - **Reliability:** if FF and FFc differ by more than 20% in a reported time, that time is marked resolution-limited. Δp at the far end is the quantity most sensitive to numerical dissipation.
+
+## T055 radial-resolution control (declared 2026-11-30, after the T053 G0wr shock and before its images)
+- **Observation:** T053 high_xr_G0wr (walls, 0.5 µm radial cells to 30 µm) gives a much faster axial shock than T052 on G0w: R(800 ns) 925 against 812 µm, log-RMSE 0.265 against 0.136. G0wr refines the near-axis plume as well as the wall, so this conflates wall resolution with plume resolution. The radial resolution of the base model was never tested; T046 only refined z.
+- **T055:** v1rs_high (no walls) on G0wr, otherwise as T048 high_u_G0w (build v1x with CROWN_ON 0, which equals v1w).
+- **Reading:**
+  - If T055 differs from T048 by more than 10% in R(800 ns), the primary σz or σz/σx, then the base model is not radially converged, and G0wr becomes the comparison grid for every mechanism.
+  - Otherwise the T053 G0wr change is a wall-resolution effect, and v1x is judged on G0wr.
+  - Either way, no parameter is tuned.

@@ -1,0 +1,9 @@
+# T055: radial-resolution control (PREREG 2026-11-30), base model without walls on G0wr. Was T053: v1x radial convergence (G0wr) and wide-crown bracket (v1rsxw), PREREG 2026-11-30; seeded and run as T052.
+name: T055
+pluto_exe: D:/sim_tools/pluto_lip/build_v1x/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d
+root: D:/sim_runs/T055
+numerics:
+  runs:
+    - {id: high_u_G0wr, case: configs/cases/v1rs_high.yaml, grid: G0wr, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}

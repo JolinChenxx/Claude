@@ -2,7 +2,7 @@
 id: T052b
 title: Crater + crown collimation, waveform member (v1rswfx_high on G0w, 800 ns), in parallel with T052
 owner: codex
-status: blocked
+status: done
 started: 2026-11-30T15:02:55+08:00
 depends: []
 milestone: D2

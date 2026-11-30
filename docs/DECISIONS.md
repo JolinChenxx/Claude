@@ -203,3 +203,13 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - **Reading:** the collimation mechanism is real and goes in the supervisor's direction. A rigid crown that stays up indefinitely over-collimates: the shock is pushed forward and the late plume is held too tall.
 - **Numerics:** 77k ConsToPrim messages are in wall cells, as expected. 399 sit at r < R_c during the pulse (steps 719–7881) in the near-face ablation cells. The wall-free smoke reference shows the same kind (280 at the same place), so they are not caused by the walls.
 - **Pending:** the decision on the v1x family waits for T052b (waveform), T053 wide crown and T053 G0wr convergence. No parameter is changed to fit.
+
+## 2026-11-30: T052b done; T053 shocks; T055 issued
+- **T052b (waveform member):** the same verdict as T052.
+  - Primary window 8/8 closer for both σz and σz/σx: |Δσz| 66 → 51 µm; |Δ(σz/σx)| 0.36 → 0.28.
+  - Shock log-RMSE 0.270 (reference 0.192) FAIL; late σx +12–17% FAIL.
+  - All 1476 ConsToPrim messages are in wall cells. Not adopted.
+- **T053 shocks** (images pending):
+  - Wide crown, high_xw_G0w: log-RMSE 0.082 and R(800 ns) 737 µm, the same as T048. A crown at 60 µm does not push the shock.
+  - G0wr, high_xr_G0wr: 0.265 and 925 µm against 812 µm on G0w, so v1x is not radially converged on G0w.
+- **T055 issued:** a wall-free control on G0wr, to separate plume from wall resolution. It takes priority over T054 FF.
