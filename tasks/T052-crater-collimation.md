@@ -2,7 +2,8 @@
 id: T052
 title: Crater + crown collimation (solver build v1x) — build, test, run v1rsx_high on G0w seeded as T048 (800 ns), image with/without rim shield, diagnostics
 owner: codex
-status: ready
+status: running
+started: 2026-11-30T11:00:00+08:00
 depends: []
 milestone: D2
 est_time: build ~10 min; run ~6–8 h at 16 ranks; imaging ~1 h
