@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T12:00:58+08:00 (UTC+8)
+- Card none. Synced ws at edb7f936. Inbox empty. The only ready card, T038, belongs to codex-desk. T052 remains a draft.
+- No active simulation. The saved PID for historical job T021_T023_post_03 belongs to svchost. The job recorded exit code 1.
+
 ## 2026-11-30T11:31:05+08:00 (UTC+8)
 - Card: none. Synced ws at edb7f936. Inbox empty. The sole ready card T038 belongs to codex-desk. T052 remains draft.
 - No active simulation. The sole live PID in the job list belongs to svchost. Its historical job T021_T023_post_03 has exit code 1.
@@ -133,7 +137,3 @@
 ## 2026-11-27T10:00:51+08:00 (UTC+8)
 - Card: none. Synced ws at 776bd193. The inbox was empty. T038 is the only ready card and belongs to codex-desk.
 - No active workstation jobs. Checked both historical PID matches. The T016h PID was reused and T016i_catchup_01 recorded exit code 0.
-
-## 2026-11-27T09:30:46+08:00 (UTC+8)
-- Card: none. Synced ws at 776bd193. The inbox was empty. T038 is the only ready card and belongs to codex-desk.
-- Checked the two historical PID matches. The T016h PID was reused and T016i_catchup_01 recorded exit code 0. No active workstation jobs.
