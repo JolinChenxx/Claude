@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T12:41:31+08:00 (UTC+8)
+- T052 claimed at ws d8c24e91 and build/test job restarted in the background as T052_build at cf3da6a6 after correcting the PATH to the recorded MinGW/MS-MPI tools. The first attempt failed before compilation because mingw32-make was not on PATH.
+- T052_build is running. No other workstation simulation identified. T038 remains ready for codex-desk. T012 and T013 remain draft.
+
 ## 2026-11-30T12:00:58+08:00 (UTC+8)
 - Card none. Synced ws at edb7f936. Inbox empty. The only ready card, T038, belongs to codex-desk. T052 remains a draft.
 - No active simulation. The saved PID for historical job T021_T023_post_03 belongs to svchost. The job recorded exit code 1.
@@ -133,7 +137,3 @@
 - Restored the 48 scheduled passes. Locked T048 and T049 on ws. Inbox empty; T038 belongs to codex-desk.
 - T048: started T048_high_v1rs_u_rim and T048_high_wf_u_rim first (narrow then wide, +28 ns, peak lift after each), then T048 (both G0w members, 16 ranks each). Verified both X2 grids and PULSE_TAB 0/1. Latest budget entries: high_u_G0w: 1.949572e+001 ns; high_wf_G0w: 8.994070e+000 ns. Check all three jobs next pass and hand off the rim results when ready.
 - T049_T045_front exited 0. Both T045 CSVs and the seven-time on-axis tables were handed off at ws 36d75e9d; report sync hash matched. Keep T049 running to repeat the diagnostic on the completed G0w outputs.
-
-## 2026-11-27T10:00:51+08:00 (UTC+8)
-- Card: none. Synced ws at 776bd193. The inbox was empty. T038 is the only ready card and belongs to codex-desk.
-- No active workstation jobs. Checked both historical PID matches. The T016h PID was reused and T016i_catchup_01 recorded exit code 0.
