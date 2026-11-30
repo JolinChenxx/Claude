@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T19:02:53+08:00 (UTC+8)
+- T053 high_xw_G0w reached 800 ns with registered rc 0. Registry pushed at aca81a8d. Started four imaging sets (2 workers each) with peak lift and one diagnostic job. high_xr_G0wr reached 217.49 ns of 800 ns. All eight T052/T052b image jobs and the T052b diagnostic job were running.
+- T054 v1y compiled successfully. Full pytest recorded 62 passes and one provenance failure across six size-scan configs. Marked blocked, pushed report and handoff at 4d11ed32 and copied the report to Sync. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-11-30T18:31:34+08:00 (UTC+8)
 - Claimed T054 on ws at 29a31698. Started T054_build (PID 30428) to build v1y and run pytest at BelowNormal priority. The next pass checks the build and test results before far-field setup.
 - The four T052 imaging jobs, four T052b imaging jobs and T052b diagnostics are running. T053 high_xr_G0wr and high_xw_G0w reached 166.99 and 646.99 ns of 800 ns. Inbox empty. T038 belongs to codex-desk.
@@ -127,8 +131,3 @@
 ## 2026-11-30T05:02:24+08:00 (UTC+8)
 - T048: high_u_G0w diagnostic job finished with exit 0. Archived the three diagnostics (321 shock snapshots; 81 deposition and 81 emission samples) and 26 nominal-image products, with verified source hashes. The report includes the eight nominal G0/G0w comparisons and Fig. 3d log RMSE: 0.08341 at +28 ns, 0.08254 at best +26 ns. G0 control reproduced. Report and handoff pushed at ws 7b69db66; synchronized report hash verified. Both nominal sets and both diagnostic suites are archived. Both queues were computing unshielded +28 ns images.
 - T051: both queues were on unshielded 100 ns configurations. Neither set had complete products at inspection; 4/8 sets archived. Inbox empty. No Codex-owned ready card (T038 belongs to codex-desk). No job was started or stopped.
-
-## 2026-11-30T04:32:55+08:00 (UTC+8)
-- T048: high_wf_G0w diagnostic job exited 0. Verified 321 shock and 81 deposition/emission times per diagnostic, archived all three CSVs and 26 nominal imaging products. Report and handoff at dbccf49d: waveform shock log RMSE 0.19200 at +28 ns and 0.07307 at best +7 ns; the existing G0 control was reproduced. Waveform imaging moved to +28 ns; high_u_G0w nominal imaging and diagnostics were still running at inspection.
-- T051: archived the 26 high_v1rs_u unshielded 30 ns products and nine matched baseline comparisons at a4a73ea6. All 55 new T048/T051 products matched their source SHA-256 hashes; verified both synchronized reports. 4/8 T051 image sets accepted, both queues on 100 ns.
-- Inbox empty. No Codex-owned ready card; T038 belongs to codex-desk. No jobs started or stopped.
