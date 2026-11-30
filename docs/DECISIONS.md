@@ -162,3 +162,5 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - The result is dominated by the uncertainty of the face row (bracket 60.4–69.3): δ_min = 0 / 6 / 24 / 28 ns for rows 60.4 / 64 / 68 / 69.3.
   - The same face-row uncertainty (about ±80 µm) applies to every absolute height above the face at high fluence (zc, peak lift). Only σz (second moment) and σx are robust. The robust early discrepancy is therefore σz: about 146 µm in the experiment at 30 ns against 78–88 µm in the model.
   - Questions for the authors, through the user: (1) do the S4 plume images and the Fig. 3d pump–probe share t = 0; (2) where is the target surface in the S4 crops.
+
+- 2026-11-30 — T051 done. Ionization-lag imaging bracket v2n (t_dyn 10/30/100 ns; with and without the rim shield) on the T045 production runs: image L/L300 at 0–150 ns changes by ≤ 13%, σz by ≤ 2 µm, and late decay by ≤ 0.02. The early σz gap (model 72–88 µm against 92–146 µm) is unchanged. Ionization lag is EXCLUDED as the cause of the early morphology and is not pursued in the solver.
