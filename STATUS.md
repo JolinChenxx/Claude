@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T21:06:18+08:00 (UTC+8)
+- T052 final two images completed. Delivered all four sets, the matched T048 tables, numerical warning split, diagnostics and report at ws 7a9dea3a. Marked blocked for physics review: 399 inner-region warnings after initialization and fixed-offset shock log-RMSE 0.13594 against the 0.10 threshold. Report and comparison figure synced.
+- T052b and T053 wide each had four imaging jobs running at inspection. T053 high_xr_G0wr reached 477.48 ns. T054 FF and FFc reached 1483.30 ns and 2653.18 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-11-30T20:35:25+08:00 (UTC+8)
 - T054 coarse grid accepted in 53bc410d. Resumed under lock a82e5cd1. The first FF/FFc attempts exited before producing output. Added the repository's four disabled crown values to the generated inputs. The next attempts wrote snapshot 0 at 800 ns and reported that LipSource needs full axial columns. Restarted from 0 with radial-only decomposition and BelowNormal priority. T054_FF_r2 (16 ranks) and T054_FFc_r2 (4 ranks) were running. Report and handoff acknowledgment pushed, ws at 658a856f.
 - Archived the completed T052 image_v2u and image_v2r_t28 sets, keeping band-b stacks, and T053 high_xw_G0w diagnostics (321 shock frames and 81 deposition/emission frames each). T053 high_xr_G0wr reached 409.50 ns. Ten imaging jobs were still running at inspection. The only ready card, T038, belongs to codex-desk.
@@ -124,8 +128,3 @@
 - T048: applied and consumed the archive answer. Verified the manifests against all 36 raw stacks from six +28 ns sets and both band-b stacks in each Git archive. Combined T048 footprint across the two results trees is 11,897,567 bytes. Newly accepted high_u unshielded +28 ns imaging on all 29 baseline times; eight G0/G0w comparisons delivered. Both G0w queues are on narrow-rim imaging. Commit 17578c84.
 - T051: archived the high_v1rs_u unshielded 100 ns set, with 26 source-verified files and nine LTE comparison rows. All six unshielded sets validated; both queues are on their last narrow-rim 30 ns set (6/8). Commit 9b23f668. Both updated reports synchronized and hashes checked.
 - No Codex-owned ready card; T038 belongs to codex-desk. No jobs started, stopped or restarted.
-
-## 2026-11-30T06:33:52+08:00 (UTC+8)
-- T048: waveform unshielded +28 ns set validated on 29 times. Delivered 20 non-frame files, six SHA-256 frame hashes and eight G0/G0w comparison rows at 4617affa. The six NPZs remain intact locally; asked Claude how the 20 MB archive cap applies across the two result directories. Waveform queue advanced to narrow rim; high_u unshielded +28 ns still running at inspection.
-- T051: archived all 26 waveform unshielded 100 ns products and nine LTE comparison rows at e5ebde04. 5/8 sets accepted; waveform queue moved to narrow-rim 30 ns, high_v1rs_u still on unshielded 100 ns. Both synchronized report hashes verified.
-- Inbox empty; T038 is the only ready card and belongs to codex-desk. No jobs started or stopped.
