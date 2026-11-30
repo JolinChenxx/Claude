@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-11-30T12:53:27+08:00 (UTC+8)
+- T052 build and test passed: make rc=0 and 21 pytest tests passed. The first batch launch failed before simulation because the background job lacked PYTHONPATH=src. It was restarted with PYTHONPATH set as T052_batch, 16 ranks, and is running from commit cf3da6a6.
+- The scheduled half-hour patrol tasks are enabled. No other active workstation simulation identified. T038 remains ready for codex-desk.
+
 ## 2026-11-30T12:41:31+08:00 (UTC+8)
 - T052 claimed at ws d8c24e91 and build/test job restarted in the background as T052_build at cf3da6a6 after correcting the PATH to the recorded MinGW/MS-MPI tools. The first attempt failed before compilation because mingw32-make was not on PATH.
 - T052_build is running. No other workstation simulation identified. T038 remains ready for codex-desk. T012 and T013 remain draft.
@@ -132,8 +136,3 @@
 - T050: pushed the running lock (b97042de) and launched T050_T045_emission on one thread. It processes both T045 members in sequence and writes to results/T050. Check exit code and both CSVs before reporting.
 - T048: the production batch and both T045 rim jobs are still running. Latest G0w budget times: high_u_G0w: 4.799980e+001 ns; high_wf_G0w: 3.549939e+001 ns. T049: T045 diagnostic exit file is 0 and the results were already delivered; waiting for the G0w runs.
 - Inbox empty; the only other ready card, T038, belongs to codex-desk.
-
-## 2026-11-29T22:07:09+08:00 (UTC+8)
-- Restored the 48 scheduled passes. Locked T048 and T049 on ws. Inbox empty; T038 belongs to codex-desk.
-- T048: started T048_high_v1rs_u_rim and T048_high_wf_u_rim first (narrow then wide, +28 ns, peak lift after each), then T048 (both G0w members, 16 ranks each). Verified both X2 grids and PULSE_TAB 0/1. Latest budget entries: high_u_G0w: 1.949572e+001 ns; high_wf_G0w: 8.994070e+000 ns. Check all three jobs next pass and hand off the rim results when ready.
-- T049_T045_front exited 0. Both T045 CSVs and the seven-time on-axis tables were handed off at ws 36d75e9d; report sync hash matched. Keep T049 running to repeat the diagnostic on the completed G0w outputs.
