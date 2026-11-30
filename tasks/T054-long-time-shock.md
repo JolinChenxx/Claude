@@ -2,7 +2,7 @@
 id: T054
 title: Long-time shock (supervisor request) — far-field continuation of T048 high_u_G0w from 800 ns to 80 µs on a 30 mm grid (FF 10 µm, FFc 20 µm), shock speed / Mach / overpressure
 owner: codex
-status: blocked
+status: ready
 started: 2026-11-30T18:31:10+08:00
 depends: []
 milestone: D2

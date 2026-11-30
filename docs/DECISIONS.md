@@ -186,3 +186,6 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 
 ## 2026-11-30: T054 long-time shock (supervisor request)
 - The supervisor asked for the shock speed over a long time (initial speed, decay to the sound speed, disappearance) with the current best model, T048 high_u_G0w. A far-field continuation was chosen: a conservative remap at 800 ns onto a 30 mm grid, run to 80 µs. Running the fine grid to tens of µs would take days. The physics after 800 ns is plain blast-wave hydro with radiation; the target, droplet and breakdown sources are switched off. Definitions were pre-registered. T054 runs at low priority and does not delay T052/T052b/T053.
+
+## 2026-11-30: provenance fix (unblocks T054)
+- The six v1r size-scan cases used bare droplet_size values. This violation dates from 11-25 and was known. Registered as droplet_size_scan_10n/30n/100n (grade F, the scan declared under droplet_size_model) and referenced by '@'. The values are unchanged and the full test suite passes (63). T054 is ready again.
