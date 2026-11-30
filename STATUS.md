@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T06:31:16+08:00 (UTC+8)
+- T055 shock tracking and laser deposition finished. Verified 321 shock samples through 800 ns and 81 deposition samples through 199.99 ns against the solver snapshot index. Archived both at ws 1880de52. T055 had four imaging jobs and the emission-layer diagnostic running.
+- All four T053 radial imaging jobs were running. T054 FF reached 33636.99 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T06:01:29+08:00 (UTC+8)
 - T055 high_u_G0wr reached 800 ns and exited 0. Verified and pushed its single registry row at ws 6f03d8a9. Started four image sets with peak_lift and one diagnostics job (shock_track, laser_deposition and emission_layers).
 - All four T053 radial imaging jobs were running. T054 FF reached 31574.49 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T15:51:21+08:00 (UTC+8)
 - Claimed T053 on ws at 6e061b1c after pulling 5df09ffc (wide mode). Started T053_batch (2 x 16 ranks, existing build_v1x, repo src on PYTHONPATH). Next pass checks both member inputs and radial grid. T052b_batch reached 74.50 ns at last check. T038 belongs to codex-desk.
 - Four initial T052 imaging pools failed with BrokenProcessPool. Diagnostic chain exited after writing shock and deposition CSVs. Started four imaging retries with the conda DLL path and 3 workers each, and a single emission_layers retry. The T052/T052b/T053 reports use the amended S4 80-300 ns primary table.
-
-## 2026-11-30T15:32:59+08:00 (UTC+8)
-- T052 high_x_G0w/it2 finished at 800 ns with exit code 0. The registry row was pushed on ws at 51209d1b. Started four imaging jobs (v2u, v2u_t28, v2r_t28, v2rw_t28), each with peak lift, plus T052_high_x_diag for shock, deposition and emission layers.
-- T052b_batch continues on 16 ranks, last checked at 47.00 ns of 800 ns. Both members have CROWN_ON=1, crater depth/radius matching source metadata, crown width equal to depth, and initial crown time 28 ns. Inbox empty. T038 belongs to codex-desk.
