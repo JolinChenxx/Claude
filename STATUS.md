@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T09:33:39+08:00 (UTC+8)
+- T053 final three radial imaging retries exited 0. Verified all eight image sets and archived band-b stacks. Pushed the comparison report and handoff at ws 00694076 and synced the report. Card blocked for physics review. The matched rim-shield primary frames differ from T052 by up to 16.6% in height and 13.0% in aspect ratio on the refined grid.
+- T054 FF reached 49313.24 of 80000 ns. Four T055 imaging jobs were running. Inbox empty. T038 is ready for codex-desk.
+
 ## 2026-12-01T09:01:16+08:00 (UTC+8)
 - T053 radial zero-offset imaging and peak_lift exited 0. Verified 29 frame times, both band-b stacks and 22 archived files. Pushed results at ws ad117952. Three T053 offset imaging jobs and four T055 imaging jobs were running.
 - T054 FF reached 46240.16 of 80000 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T18:31:34+08:00 (UTC+8)
 - Claimed T054 on ws at 29a31698. Started T054_build (PID 30428) to build v1y and run pytest at BelowNormal priority. The next pass checks the build and test results before far-field setup.
 - The four T052 imaging jobs, four T052b imaging jobs and T052b diagnostics are running. T053 high_xr_G0wr and high_xw_G0w reached 166.99 and 646.99 ns of 800 ns. Inbox empty. T038 belongs to codex-desk.
-
-## 2026-11-30T18:01:58+08:00 (UTC+8)
-- T052b high_wfx_G0w finished at 800 ns with exit code 0. Registry row pushed on ws at d4532296. Launched four T052b imaging sets with peak lift (3 workers each) and one diagnostic job.
-- Four T052 imaging retries continue. T053 high_xr_G0wr and high_xw_G0w reached 127.00 and 405.50 ns of 800 ns. Inbox empty. T038 belongs to codex-desk. T054 is low priority and ready for consideration next pass. This pass ends after launching the higher-priority T052b postprocessing under the long-job rule.
