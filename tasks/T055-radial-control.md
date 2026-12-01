@@ -2,7 +2,7 @@
 id: T055
 title: Radial-resolution control — base model v1rs_high (no walls) on G0wr, 800 ns, images + diagnostics, compared with T048 high_u_G0w and T053 high_xr_G0wr
 owner: codex
-status: running
+status: review
 started: 2026-12-01T00:01:06+08:00
 depends: []
 milestone: D2
