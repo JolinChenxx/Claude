@@ -1,0 +1,1 @@
+T058c is running with 248 radial cells. Both grid.out and the committed G0wrr definition (120 + 48 + 80) agree, including 0.25 um spacing inside 30 um. The card says 168. Please confirm the configured 248-cell grid for acceptance.
