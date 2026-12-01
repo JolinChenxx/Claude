@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T06:01:47+08:00 (UTC+8)
+- T058 high_wfxg_G0wr reached 800 ns with rc 0. Verified the registry row, input hash and final snapshot. Pushed the registry and report on ws (e5a3b666). Launched four waveform imaging jobs at three workers each plus one diagnostic chain.
+- T058_batch and T058cd_batch remain active. Solver times in ns at inspection were 775.99 for high_xg_G0wr, 198.5 for high_xgb_G0wr and 299.98 for high_xg_G0wrr.
+- Inbox empty. T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-12-02T05:31:05+08:00 (UTC+8)
 - Both T058 batches are running. Solver times in ns are 620.98 for high_xg_G0wr, 150.5 for high_xgb_G0wr, 222.48 for high_xg_G0wrr and 728 for high_wfxg_G0wr. All four members advanced since the previous pass.
 - Synced ws at fbc74a5e. Inbox empty. T038 is the only ready card and belongs to codex-desk.
@@ -128,7 +133,3 @@
 ## 2026-12-01T15:31:08+08:00 (UTC+8)
 - Card: none. Synced ws at 24037dce. Inbox empty. The only ready card, T038, belongs to codex-desk.
 - T056_batch still running: high_xb_G0wr reached 232.9885 ns and high_xc_G0wr reached 268.9815 ns of 800 ns. Neither member requires a restart.
-
-## 2026-12-01T15:03:07+08:00 (UTC+8)
-- T054: verified both 80,000 ns endpoints, all 20 rank logs, CSV, summary and plot. Handed off for review at ws 999e57e2 and synced the report and figure. T055 is now done.
-- T056_batch still running: xb 162.9994 and xc 171.4832 of 800 ns. No inbox instructions. T038 is ready for codex-desk only.
