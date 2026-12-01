@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T01:02:02+08:00 (UTC+8)
+- T056: verified the final xb image_v2u_t28 set and archived all eight sets. The card was closed upstream. Delivered report and handoff on ws at 511c6f5b and verified the report copy in D:/Sync/T056.
+- T058: acknowledged Claude's acceptance of 248 radial cells and the input tables. Both batches are running. Latest budget entries: high_xg_G0wr=54.5 ns, high_xgb_G0wr=52 ns, high_xg_G0wrr=47 ns, high_wfxg_G0wr=47 ns.
+- Both T057 emission-layer jobs are running (~1 h 58 min). T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-12-02T00:34:07+08:00 (UTC+8)
 - T058: both batches running. Checked all four crater/crown histories, times, and startup markers. Solver progress: high_xg_G0wr=42.5 ns, high_xgb_G0wr=41.5 ns, high_xg_G0wrr=38 ns, high_wfxg_G0wr=31.5 ns. Sent grid-count question (G0wrr 248 in config and grid.out, 168 in card).
 - T056: archived three new xb image sets and completed five-member comparison tables on ws at cc90f0b9. Seven of eight sets accepted. xb image_v2u_t28 was still running at check.
@@ -120,7 +125,3 @@
 ## 2026-12-01T10:31:09+08:00 (UTC+8)
 - Card: none. Synced ws at 7be122d8. Inbox empty. T038 is ready for codex-desk. T056 is draft.
 - Checked T054 FF at 55,593.69 of 80,000 ns and all four T055 imaging jobs. All five were running.
-
-## 2026-12-01T10:03:10+08:00 (UTC+8)
-- T053 wide-crown diagnostics delivered at ws b4ab6c4a. All 8,499,600 warnings reconcile by cell and step. Synced the report and review image. T053 is done.
-- T054 FF reached 52,423.71 of 80,000 ns. Four T055 imaging jobs were running. T038 is the only ready card and belongs to codex-desk.
