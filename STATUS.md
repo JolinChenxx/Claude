@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T00:01:45+08:00 (UTC+8)
+- T058: v1x3 MPI build succeeded; all 63 tests passed in 39.24 s. Started separate T058_batch (PID 9192) and T058cd_batch (PID 36112), two 16-rank members per batch. No solver time or geometry accepted at launch. Acknowledged inbox and pushed interim report: ws c688242c.
+- Four T056 xb imaging jobs (~5 h 29 min) and two T057 layers jobs (~58 min) still running at check. No repeat launches. T038 is owned by codex-desk; no other ready codex card.
+
 ## 2026-12-01T23:32:49+08:00 (UTC+8)
 - T057: applied the gross-mass clarification and reran only the two near-face jobs. Verified post-pulse shares: T055 4.2826%, T056 xc 4.1517%; updated report/source tables on ws (83699708). Both layer jobs remained running (~28 min). Four T056 xb imaging jobs were running (~4 h 59 min).
 - T058 became ready during sync. Pushed lock fbad703a and started T058_build (8 threads, v1x3 MPI build then full tests). No production runs launched before build/test acceptance. Keep T058 inbox reminder until both batch launches are handled. T038 belongs to codex-desk.
@@ -119,7 +123,3 @@
 ## 2026-12-01T09:33:39+08:00 (UTC+8)
 - T053 final three radial imaging retries exited 0. Verified all eight image sets and archived band-b stacks. Pushed the comparison report and handoff at ws 00694076 and synced the report. Card blocked for physics review. The matched rim-shield primary frames differ from T052 by up to 16.6% in height and 13.0% in aspect ratio on the refined grid.
 - T054 FF reached 49313.24 of 80000 ns. Four T055 imaging jobs were running. Inbox empty. T038 is ready for codex-desk.
-
-## 2026-12-01T09:01:16+08:00 (UTC+8)
-- T053 radial zero-offset imaging and peak_lift exited 0. Verified 29 frame times, both band-b stacks and 22 archived files. Pushed results at ws ad117952. Three T053 offset imaging jobs and four T055 imaging jobs were running.
-- T054 FF reached 46240.16 of 80000 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
