@@ -495,3 +495,7 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - The best-offset shock RMSE and the signed residuals.
   - The axial and surface shock radii.
   - The cumulative injected mass and energy (budget.csv).
+
+### 2026-12-02 00:xx: T058c/T058d robustness members (declared before any T058 result; user asked for full overnight use of the workstation)
+- **T058c high_xg_G0wrr:** T058a on G0wrr (0.25 µm radial cells to 30 µm). This is a radial convergence check. If T058a passes the rule and T058c differs from it by more than 10% in primary-window σz or σz/σx, or by more than 5% in R(800 ns), then T058a is not converged and cannot be adopted on G0wr alone.
+- **T058d high_wfxg_G0wr:** T058a with the measured comparable waveform (as T052b). Reference: T048 high_wf_G0w; the base model is converged between G0w and G0wr (T055). Robustness only: it decides nothing alone.
