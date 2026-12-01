@@ -246,3 +246,9 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - They sit in two places: the crater-floor face cells (z = 0.4–1.4 µm, r = 18–34 µm, inside the 60 µm pocket), and a small patch on the axis at z = 6.4–7.1 µm. In the narrow-crown runs the same face region has only about 400 messages, all during the pulse.
 - Reading: the late, cold, rarefied gas in the wide pocket is reflected by the r = 60 µm wall while recondensation removes mass from the face cells, so the repairs fire.
 - The wide run is rejected for physics reasons anyway (no morphology effect), so this changes no decision. Any future crater geometry has to watch the face cells of a closed pocket at late times.
+
+## 2026-12-01: T056 issued after the v1x2 cloud smoke
+- v1x2 build: 63 tests pass.
+- CROWN_TB from the declared criterion is 150.49 ns on the solver clock (122.5 ns plume clock) with the T053 melt dimensions.
+- The smoke run (crown removed at a forced 35 ns) is stable. The removal gives a fluid repair transient of about 5 ns just outside the old crown, which then stops.
+- T056 (breakup, and crater-only) is ready on G0wr, above T054 FF in priority.

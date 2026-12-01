@@ -2,7 +2,7 @@
 id: T056
 title: v1x2 crown breakup (high_xb_G0wr) + crater-only split (high_xc_G0wr) on G0wr, 800 ns, images + diagnostics
 owner: codex
-status: draft
+status: ready
 depends: []
 milestone: D2
 est_time: build ~10 min; runs ~8 h each at 16 ranks (parallel); imaging ~2 h each
@@ -13,6 +13,11 @@ priority: high (next mechanism); above T054 FF
 PREREG_v0, "Crown breakup and crater-only split (v1x2, T056)". The new build v1x2 adds solver parameter 31, CROWN_TB (ns, solver clock): the crown wall is removed for t ≥ CROWN_TB, and 0 means never (identical to v1x).
 - lipsim.batch computes CROWN_TB for crater_collimation: breakup from the melt dimensions and the measured spatter curve. With the T053 melt dimensions (D 4.790 µm, R 9.565 µm) it is about 150.5 ns.
 - crater_collimation: crater_only writes a crown table of zeros, so the crater is present but the crown is not.
+
+Cloud smoke run (smokew, 1 rank, CROWN_TB forced to 35 ns, run to 50 ns): rc 0.
+- Removing the crown gives a short transient: about 24k ConsToPrim repairs in fluid cells, in the first column outside the old crown just above the outer face, over about 5 ns.
+- After that there are no fluid warnings. The remaining warnings are all in one solid corner cell, which is overwritten every step.
+- In the report, give the fluid-region step histogram around CROWN_TB.
 
 ## Steps
 1. `git pull` on ws. Build into D:\sim_tools\pluto_lip\build_v1x2\mpi with the T039 build command; only the output dir changes. Run the full pytest.
