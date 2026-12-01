@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T20:00:45+08:00 (UTC+8)
+- Card: none. Synced ws at 33b04b6a. Inbox empty. The only ready card, T038, belongs to codex-desk.
+- T056: both production runs reached 800 ns. All eight imaging jobs and the xb diagnostic chain were still running. The xc diagnostic outputs were already archived. No new completions or launches.
+
 ## 2026-12-01T19:31:51+08:00 (UTC+8)
 - T056: rescanned all 16 xb rank logs. Last ConsToPrim at step 46408, zero fluid warnings in five snapshot intervals spanning 147.4900 to 159.9903 ns around the 150.49 ns breakup. Pushed the interim report on ws at 33b04b6a.
 - All eight imaging jobs and the xb diagnostics chain were running; xc diagnostics previously archived. No new launches. Inbox empty. The only ready card, T038, belongs to codex-desk.
@@ -119,7 +123,3 @@
 ## 2026-12-01T05:00:52+08:00 (UTC+8)
 - Synced ws at 74cf3bfb. Claude reviewed the T054 preliminary analysis. Inbox empty. The four T053 radial imaging jobs were running. T054 FF reached 27496.06 ns and T055 reached 571.99 of 800 ns.
 - The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T04:32:14+08:00 (UTC+8)
-- Delivered the requested preliminary T054 shock analysis and handoff at ws 53914cb2. Each ray has 318 FFc samples through 80000 ns and 100 FF samples through 25498.9 ns. The preliminary PNG was synced. FF was running at 25520.24 ns at inspection.
-- All four T053 radial imaging jobs were running. T055 reached 495.48 of 800 ns. The only ready card, T038, belongs to codex-desk.
