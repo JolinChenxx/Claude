@@ -226,3 +226,17 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - M = 1.05 at 3.8–4.5 µs (M_RH) to about 12 µs (kinematic).
   - Δp/p0 = 5% at 7.5–9.1 µs (3.3–3.9 mm); Δp/p0 = 1% at 21 µs on FFc (8.2 mm). On FF Δp/p0 is 1.1% at 25 µs, still running.
 - **Resolution:** FF and FFc differ by about 20–25% in the late Δp crossing times, at the PREREG limit. The finer grid gives later times, so the final numbers wait for FF. The front positions agree with Fig. 3d over 0–1 µs.
+
+## 2026-12-01: T053 done. The v1x rigid crown family is rejected as is
+- **Radial convergence (high_xr_G0wr against T052):**
+  - Primary-window σz is +10–21% per frame and the aspect ratio about +13%, above the 10% PREREG limit. So v1x is not converged on G0w, and G0wr is its grid.
+  - The shock does not converge either: 0.136 → 0.265.
+  - The wall-free control T055 shows the base-model shock is converged (R(800 ns) −3%; log-RMSE 0.092). The shock change is therefore a wall-resolution effect: a resolved rigid crown collimates harder.
+- **On G0wr, the narrow crown:**
+  - Primary window: |Δσz| 31 µm (T048 72) and |Δ(σz/σx)| 0.16 (0.42). It is the closest any run has come.
+  - Shock 0.265: FAIL.
+  - σx at 300 and 730 ns: 134 and 148 µm, against 108 and 98 (T048) and exp 141 and 110. 730 ns fails.
+  - L730/L300 0.290.
+  - Not adopted. The final reference for G0wr is T055, whose images are pending.
+- **Wide crown (60 µm):** no morphology effect (|Δσz| 71 against 72) and the shock equals T048, so not adopted. Its run logged 8.5 M ConsToPrim messages at r < 60 µm and none in the wall. The location has been asked for. It is not decision-relevant, but its numerics are flagged.
+- **Conclusion:** collimation by the crater and crown is the first mechanism that moves the early wall-hugging plume toward the experiment, which supports the supervisor's hypothesis. A rigid, fully reflecting, permanent crown over-collimates: the shock is too fast and the late plume too wide and tall, and the effect grows with resolution. The next model must couple the spatter to the plume with finite momentum exchange instead of a rigid wall. Plan to be proposed to the user.

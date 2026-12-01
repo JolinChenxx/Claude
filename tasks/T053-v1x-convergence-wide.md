@@ -2,7 +2,7 @@
 id: T053
 title: v1x radial convergence (G0wr) + wide-crown bracket (v1rsxw_high), 2 runs x 16 ranks, 800 ns, in parallel with T052/T052b
 owner: codex
-status: blocked
+status: done
 started: 2026-11-30T15:50:58+08:00
 depends: []
 milestone: D2
