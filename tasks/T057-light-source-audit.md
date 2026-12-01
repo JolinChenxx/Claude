@@ -2,7 +2,8 @@
 id: T057
 title: N1 light and source audit (review_1202) — post-processing of T055 high_u_G0wr and T056 high_xc_G0wr (no solver runs)
 owner: codex
-status: ready
+status: running
+started: 2026-12-01T22:33:46+08:00
 depends: []
 milestone: D2
 est_time: about 2–4 h, single-threaded jobs in parallel
