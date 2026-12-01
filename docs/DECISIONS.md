@@ -280,3 +280,20 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - Kinematic speed (log-window fit, plotted only where Δp ≥ 0.004 = 2 eps; the cut is declared in report_1201): M < 1.1 at about 3.5 µs, < 1.05 at about 12 µs, < 1.02 at about 18 µs.
   - Δp/p0 < 5% at 9.1 µs (3.9 mm); < 1% at 27.1 µs (10.2 mm). Along the face: 31.5 µs (11.7 mm).
 - **Resolution:** the FF and FFc 1% crossings differ by 28% (27.1 against 21.2 µs), above the 20% PREREG limit. So the "disappearance" time is resolution-limited and a lower bound. Front positions and speeds agree between the grids and with Fig. 3d.
+
+## 2026-12-01 22:10: T056 results (crater-only images; breakup diagnostics; breakup images pending)
+- **T056b, crater only (G0wr, against T055):**
+  - Primary window 8/8 closer for both σz and σz/σx: |Δσz| 52.6 → 38.1 µm; |Δ(σz/σx)| 0.40 → 0.32. σz at 80/150/300 ns is 96/104/124 µm (T055 86/87/109; exp 148/144/151).
+  - σx +4/+3/+9/+9%: pass. L730/L300 +0.002: pass.
+  - Shock log-RMSE 0.105 (limit 0.10): FAIL by 0.005; R(800 ns) 786 µm against 714 µm.
+  - Not adopted under the rule. It is the closest any mechanism has come to passing.
+- **T056a, crown removed at the capillary breakup time (150.49 ns solver):**
+  - Shock (0.265; R(800 ns) 925 µm) and emission z90 at 80–170 ns plume clock (213/254/292/312 µm) are identical to T053's permanent crown, to within 1 µm.
+  - So the shock acceleration and the lift are set before about 120 ns plume clock, while the crown is only 5–7 µm high (a 10–12 µm wall with the crater). The late crown does not matter.
+  - The images are pending but cannot change this; the verdict is not adopted (shock).
+  - Fluid ConsToPrim count around the breakup: 0.
+- **Reading:**
+  - The crater (a 4.8 µm wall) gives about 60–70% of the crown's lift for a fraction of its shock effect.
+  - The early wall height trades lift against shock speed.
+  - The crater is imposed at full depth from t = 0, which is an upper bound for early collimation. The real crater grows during the pulse.
+- **Next:** a three-way independent analysis (desk PC: gpt-6.2-astra high, gemini-4-carbon high; and Claude), as requested by the user (12-01 21:xx).

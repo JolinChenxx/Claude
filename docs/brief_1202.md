@@ -84,7 +84,28 @@ In the model images, emission is concentrated in a dense, hot layer within about
 11. **T056, on G0wr, reference T055:** see section 5.
 
 ## 5. T056 results
-(To be filled in when available.)
+- **T056b, crater only:** crater depth 4.8 µm, radius 9.6 µm, at full depth from t = 0; no crown.
+
+  | metric | T056b | T055 (no walls) | experiment |
+  |---|---|---|---|
+  | mean \|Δσz\|, 80–300 ns | 38 µm | 53 µm | — |
+  | mean \|Δ(σz/σx)\| | 0.32 | 0.40 | — |
+  | frames closer (σz and σz/σx) | 8/8 | — | — |
+  | σz at 80 / 150 / 300 ns | 96 / 104 / 124 µm | 86 / 87 / 109 µm | 148 / 144 / 151 µm |
+  | σx change against T055 | +3 to +9% (pass) | — | — |
+  | L730/L300 | +0.002 against T055 (pass) | — | — |
+  | shock log-RMSE | 0.105 (fails the 0.10 limit by 0.005) | 0.092 | — |
+  | R(800 ns) | 786 µm | 714 µm | — |
+  | emission z90 at 80 / 110 / 150 / 170 ns | 166 / 184 / 219 / 237 µm | 138 / 133 / 143 / 168 µm | — |
+
+- **T056a, crown removed at the capillary breakup time** (122 ns plume clock; crater kept):
+  - Shock (log-RMSE 0.265, R(800 ns) 925 µm) and emission z90 (213 / 254 / 292 / 312 µm at 80–170 ns) are identical to the permanent crown (T053) to within 1 µm.
+  - So the lift and the shock acceleration are fixed before about 120 ns, while the crown is only 5–7 µm high (a 10–12 µm wall including the crater).
+  - The late crown is irrelevant. Images are pending but are expected to equal T053.
+- **Implication so far:**
+  - The early wall height trades plume lift against shock acceleration.
+  - The crater alone gives about 60–70% of the lift for a fraction of the shock change.
+  - A full-depth crater at t = 0 is an upper bound; the real crater forms during the pulse.
 
 ## 6. Long-time shock (side request; done)
 - Peak shock speed about 5 km/s.
