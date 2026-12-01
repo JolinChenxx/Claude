@@ -499,3 +499,20 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
 ### 2026-12-02 00:xx: T058c/T058d robustness members (declared before any T058 result; user asked for full overnight use of the workstation)
 - **T058c high_xg_G0wrr:** T058a on G0wrr (0.25 µm radial cells to 30 µm). This is a radial convergence check. If T058a passes the rule and T058c differs from it by more than 10% in primary-window σz or σz/σx, or by more than 5% in R(800 ns), then T058a is not converged and cannot be adopted on G0wr alone.
 - **T058d high_wfxg_G0wr:** T058a with the measured comparable waveform (as T052b). Reference: T048 high_wf_G0w; the base model is converged between G0w and G0wr (T055). Robustness only: it decides nothing alone.
+
+## B2 upper-bound radiative-loss bracket (v2u, T059), declared 2026-12-02 07:xx (UTC+8), before any result (user choice)
+- **Question:** could radiative loss from the hot Cu plasma, at its maximum thermodynamically allowed level, move the 80–300 ns height and wall-hugging toward the experiment? This is a falsification bracket, never adopted as a model.
+- **Background:** the existing thin NEC (Cu I–II lines plus hydrogenic continuum) gives 1–5% of the deposited laser power. Cu III+ line emission is missing from the data, so the true loss is unknown between thin-NEC and the blackbody bound.
+- **Definition (solver mode NEC_LIMIT = 2 or 3; 0/1 unchanged):**
+  - Per radial column, over the Cu-rich cells (Y > 0.5): the thin loss L_thin = Σ 4π nec_thin Δz, and the thin-weighted temperature T_col.
+  - The blackbody bound is L_bb = 2σ(T_col⁴ − T_amb⁴), two faces.
+  - If L_bb > L_thin, every Cu-rich cell's thin loss in that column is scaled by f = L_bb / L_thin. The column then radiates exactly the blackbody bound, distributed like its thin emissivity.
+  - Air cells keep the thin NEC; the existing floor and limiter are kept.
+- **Variants:**
+  - **UB-a** (NEC_LIMIT = 2): all radiated energy leaves the gas (maximum cooling).
+  - **UB-b** (NEC_LIMIT = 3): half of the extra loss (L_bb − L_thin)/2, the downward hemisphere, is deposited in the same column's dense cold layer. That is the Cu-rich cells below the column's emission-weighted height, in proportion to their mass. The rest escapes.
+- **Runs:** base model v1rs_high on G0wr (as T055), 800 ns. Reference T055.
+- **Reading (pre-declared):**
+  - Radiation is a viable lever only if UB-a or UB-b moves the primary-window mean |Δσz| or |Δ(σz/σx)| toward the experiment by at least 25% of the T055 gap (|Δσz| ≤ 39 µm or |Δ(σz/σx)| ≤ 0.30).
+  - Otherwise radiation is excluded as the main cause, and no full line-transport development follows.
+  - The shock and late metrics are reported, not judged.

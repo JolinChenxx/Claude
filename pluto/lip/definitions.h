@@ -25,7 +25,7 @@
 #define  D_BEAM                         1   /* m, 1/e2 diameter (registry D_beam_*) */
 #define  FWHM                           2   /* s        (registry tau_fwhm) */
 #define  T_PEAK                         3   /* s        (t0 convention: 10% of peak on leading edge) */
-#define  NEC_LIMIT                      4   /* 0 = thin, 1 = resonance lines trapped */
+#define  NEC_LIMIT                      4   /* 0 = thin, 1 = resonance lines trapped, 2/3 = v2u blackbody upper-bound bracket (escape / down-deposit) */
 #define  P_AMB                          5   /* Pa       (registry p_ambient) */
 #define  T_AMB                          6   /* K        (registry T_ambient) */
 #define  SRC_ON                         7   /* 1 = evaporation source from target table */

@@ -43,7 +43,7 @@ void lip_init(void)
   if (lip_eos_init(&lip_eos, "lip_tables/eos.bin")) { printLog("! lip: cannot read lip_tables/eos.bin\n"); QUIT_PLUTO(1); }
   if (lip_table_read("lip_tables/opt.bin", &lip_opt)) { printLog("! lip: cannot read lip_tables/opt.bin\n"); QUIT_PLUTO(1); }
   i_alpha = lip_table_field(&lip_opt, "alpha1064");
-  i_nec = lip_table_field(&lip_opt, g_inputParam[NEC_LIMIT] > 0.5 ? "nec_trap" : "nec_thin");
+  i_nec = lip_table_field(&lip_opt, (g_inputParam[NEC_LIMIT] > 0.5 && g_inputParam[NEC_LIMIT] < 1.5) ? "nec_trap" : "nec_thin");  /* 2/3: v2u bracket on thin */
   i_kappa = lip_table_field(&lip_opt, "kappa");
   i_D = lip_table_field(&lip_opt, "D_cuair"); i_dh = lip_table_field(&lip_opt, "dh_dY");
   if (lip_src_read("lip_tables/target_source.bin", &lip_src)) { printLog("! lip: cannot read target_source.bin\n"); QUIT_PLUTO(1); }
@@ -325,6 +325,53 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       I_cell[j][i] = al[j - JBEG] > 0.0 ? q[j - JBEG] / al[j - JBEG] : I_top;
     B[0] += I_top * ring * dt_SI; B[1] += absd * ring * dt_SI;
     B[2] += A_s * I_s * ring * dt_SI; B[3] += I_e * ring * dt_SI;
+    /* v2u (PREREG 2026-12-02 'B2 upper-bound bracket', NEC_LIMIT 2/3): per column, Cu-rich cells (Y > 0.5) radiate the
+       blackbody bound L_bb = 2 sigma (T_col^4 - T_amb^4) when it exceeds their thin loss, distributed like the thin
+       emissivity; mode 3 deposits the downward half of the extra loss in the column's dense cold layer (Cu cells below the
+       emission-weighted height, by mass). Air cells and modes 0/1 are unchanged. */
+    static double *Qc = NULL, *Qdep = NULL;
+    if (Qc == NULL) { Qc = ARRAY_1D(NX2_TOT, double); Qdep = ARRAY_1D(NX2_TOT, double); }
+    {
+      int mode = (int)(g_inputParam[NEC_LIMIT] + 0.5);
+      double Lth = 0.0, WT = 0.0, Wz = 0.0;
+      for (j = JBEG; j <= JEND; j++) {
+        double vv[NVAR]; int nv2;
+        NVAR_LOOP(nv2) vv[nv2] = d->Vc[nv2][k][j][i];
+        double rho = vv[RHO] * LIP_RHO_SI, Y = lip_Y(vv), T = T_cell[j][i];
+        Qc[j] = 4.0 * CONST_PI * lip_interp(&lip_opt, i_nec, log10(rho), log10(T), Y, 1);
+        Qdep[j] = 0.0;
+        if (mode >= 2 && Y > 0.5) {
+          double w = Qc[j] * dz[j - JBEG];
+          Lth += w; WT += w * T; Wz += w * grid->x[JDIR][j];
+        }
+      }
+      if (mode >= 2 && Lth > 0.0) {
+        const double sigma_sb = 5.670374419e-8;   /* CODATA Stefan-Boltzmann */
+        double Tc = WT / Lth, Ta = g_inputParam[T_AMB];
+        double Lbb = 2.0 * sigma_sb * (pow(Tc, 4) - pow(Ta, 4));
+        if (Lbb > Lth) {
+          double f = Lbb / Lth;
+          for (j = JBEG; j <= JEND; j++) {
+            double vv[NVAR]; int nv2;
+            NVAR_LOOP(nv2) vv[nv2] = d->Vc[nv2][k][j][i];
+            if (lip_Y(vv) > 0.5) Qc[j] *= f;
+          }
+          if (mode == 3) {
+            double ze = Wz / Lth, Msum = 0.0, extra = 0.5 * (Lbb - Lth);   /* W/m^2 deposited downward */
+            for (j = JBEG; j <= JEND; j++) {
+              double vv[NVAR]; int nv2;
+              NVAR_LOOP(nv2) vv[nv2] = d->Vc[nv2][k][j][i];
+              if (lip_Y(vv) > 0.5 && grid->x[JDIR][j] < ze) Msum += vv[RHO] * LIP_RHO_SI * dz[j - JBEG];
+            }
+            if (Msum > 0.0) for (j = JBEG; j <= JEND; j++) {
+              double vv[NVAR]; int nv2;
+              NVAR_LOOP(nv2) vv[nv2] = d->Vc[nv2][k][j][i];
+              if (lip_Y(vv) > 0.5 && grid->x[JDIR][j] < ze) Qdep[j] = extra * vv[RHO] * LIP_RHO_SI / Msum;   /* W/m^3 */
+            }
+          }
+        }
+      }
+    }
     /* 3./4. update cells */
     for (j = JBEG; j <= JEND; j++) {
       double v[NVAR];
@@ -337,7 +384,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         if (sp > vmax) { vmax = sp; vmax_i = i; vmax_j = j; vmax_rho = rho; vmax_T = T; vmax_vr = vr; vmax_vz = vz; } }
       double dV = ring * dz[j - JBEG];
       double ql = q[j - JBEG];
-      double Q = 4.0 * CONST_PI * lip_interp(&lip_opt, i_nec, log10(rho), log10(T), Y, 1);
+      double Q = Qc[j] - Qdep[j];   /* net radiative loss (v2u: scaled thin loss minus downward deposition) */
       double rhoe_floor = rho * lip_eos_e(&lip_eos, rho, g_inputParam[T_FLOOR], Y);
       double dE_rad = Q * dt_SI;
       if (rhoe + ql * dt_SI - dE_rad < rhoe_floor) {

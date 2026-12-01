@@ -34,7 +34,7 @@ import yaml
 from lipsim import params as P
 
 REPO = Path(__file__).resolve().parents[2]
-NEC = {"thin": 0, "trap": 1}
+NEC = {"thin": 0, "trap": 1, "ub": 2, "ubdep": 3}  # 2/3: v2u blackbody upper-bound bracket (PREREG 2026-12-02 B2)
 
 
 def _sha(p: Path) -> str:
