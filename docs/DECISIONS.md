@@ -259,3 +259,16 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - **Against the experiment** nothing changes: |Δσz| 72.1 → 72.5 µm; |Δ(σz/σx)| 0.42 → 0.38.
 - **Late time on G0wr:** σx is 90–115 µm (exp 110–145); L730/L300 0.213 (exp 0.107).
 - The T048 conclusions stand. T056 is judged against T055, as already declared.
+
+## 2026-12-01: CORRECTION. Image metrics in the T052/T052b/T053/T055 reviews used the wrong defocus set
+- **What went wrong:** my reviews of 11-30 and 12-01 read metrics_b_sa_baseline.csv. The declared morphology comparison (S4 defocus calibration, PREREG 2026-11-26; used by report_1130 and by the Codex T052/T053 tables) is metrics_b_sa_high.csv. All numbers below are recomputed with the declared set. The earlier entries stand as written, and this entry supersedes their image numbers.
+- **T052 (narrow crown, G0w, against T048):**
+  - Primary window 8/8 closer for both σz and σz/σx: |Δσz| 52 → 31 µm; |Δ(σz/σx)| 0.42 → 0.27.
+  - σx change −1/−1/0/+5% at 150/300/500/730 ns: PASS. The "+25% at 730 ns" was the baseline set.
+  - L730/L300 0.258 → 0.218: PASS.
+  - Shock 0.136: FAIL, the only failing check. Not adopted.
+- **T052b (waveform, against T048 wf):** 8/8 closer; |Δσz| 47 → 34 µm. σx at 730 ns +17%: FAIL. L730/L300 0.258 → 0.182. Shock 0.270: FAIL.
+- **T053 narrow on G0wr (against T055):** 8/8 closer; |Δσz| 53 → 19 µm; |Δ(σz/σx)| 0.40 → 0.25. σx change +8/+16/+11/+10%: FAIL at 300 and 500 ns. L730/L300 0.208 → 0.256 (+0.048): pass. Shock 0.265: FAIL.
+- **T053 wide (against T048):** σz closer in 6/8 frames, σz/σx in 5/8 (< 2/3): primary FAIL; the means barely move (|Δσz| 52 → 50). σx +3 to +9%, L730/L300 +0.02 and shock 0.082 all pass. Not adopted, as before.
+- **T055 (against T048):** σz −9 to +5% and σz/σx −6 to +10% per frame, so within the 10% limit. The base model is radially converged in shape as well as in the shock, and the T055 verdict "G0wr becomes the comparison grid" is withdrawn for the base model. v1x is still unconverged on G0w (T053r against T052: σz +3 to +17%), so wall mechanisms stay on G0wr with T055 as the reference, as T056 already declares.
+- **Unchanged:** no mechanism is adopted. The narrow crown fails only on the shock on G0w, and on the shock plus mid-time width on G0wr. The review figures sent on 11-30 and 12-01 (review_T052_vs_T048.png, review_crown_family.png) used the baseline set and are regenerated with the declared set in report_1201.
