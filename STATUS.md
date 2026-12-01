@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T14:00:47+08:00 (UTC+8)
+- Card: none. Synced ws at 19de50ad. Inbox empty. T038 is the only ready card and belongs to codex-desk.
+- T054 FF reached 78,185.33 of 80,000 ns. All four T055 imaging jobs were running. T056 xb reached 78.99801 ns and xc reached 72.49923 ns of 800 ns.
+
 ## 2026-12-01T13:32:12+08:00 (UTC+8)
 - Card: none. Synced ws at 19de50ad. Inbox empty. The only ready card, T038, belongs to codex-desk.
 - T054 FF reached 75,060.01 of 80,000 ns. All four T055 imaging jobs were running. T056 xb reached 61.49954 ns and xc reached 57.49950 ns of 800 ns. Both members continue in T056_batch.
@@ -120,7 +124,3 @@
 ## 2026-11-30T23:01:30+08:00 (UTC+8)
 - T053 batch finished with both members at 800 ns and rc 0. Verified and pushed the high_xr_G0wr registry row at ws 8a1bdf14. Started four radial-member imaging jobs (each followed by peak_lift) and one diagnostics job via job.ps1.
 - The four T052b and four T053 wide-member imaging jobs were still running. T054 FF reached 6076.18 ns and FFc reached 17641.51 ns. Inbox empty. T038 is assigned to codex-desk.
-
-## 2026-11-30T22:30:54+08:00 (UTC+8)
-- Synced ws at 2e0c43e7. Inbox empty. The only ready card, T038, belongs to codex-desk.
-- Checked 11 running jobs. The four T052b and four T053 wide-member imaging jobs remain active. T053 high_xr_G0wr reached 772.48 of 800 ns. T054 FF reached 4697.70 ns and FFc reached 12804.68 ns.
