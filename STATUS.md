@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T22:34:30+08:00 (UTC+8)
+- T057: pushed running lock 8c843739, then launched six single-threaded background diagnostics (T057_{T055,T056}_{nearface,species,layers}) on T055 high_u_G0wr and T056 high_xc_G0wr. No solver started. Inbox instruction acknowledged on ws at 4553f241.
+- Four T056 xb image jobs still running (~4 h). Leave 32 physical cores available for T058 (not on ws at launch); T038 is owned by codex-desk.
+
 ## 2026-12-01T22:31:05+08:00 (UTC+8)
 - T056: all four xb imaging jobs still running (~3 h 59 min); no output files yet. Four xc image sets and both diagnostic chains were already accepted. No new completions or launches.
 - ws synced at 5c2e8424; inbox empty. No ready card for this workstation: T038 belongs to codex-desk.
@@ -119,7 +123,3 @@
 ## 2026-12-01T08:01:12+08:00 (UTC+8)
 - T055 diagnostic chain exited 0. Verified all 81 emission-layer timestamps through 199.99 ns against the solver index and checked the ordering of the three emission heights. Archived the CSV at ws 282ecf4e. All three T055 diagnostics are now available.
 - Four T053 radial imaging jobs and four T055 imaging jobs were running. T054 FF reached 40280.58 of 80000 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T07:30:51+08:00 (UTC+8)
-- Synced ws at 1880de52. Inbox empty. The four T053 radial imaging jobs, four T055 imaging jobs and T055 emission-layer diagnostic were running. T054 FF reached 37887.12 of 80000 ns.
-- The only ready card, T038, belongs to codex-desk.
