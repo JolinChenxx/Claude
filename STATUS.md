@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T09:01:16+08:00 (UTC+8)
+- T053 radial zero-offset imaging and peak_lift exited 0. Verified 29 frame times, both band-b stacks and 22 archived files. Pushed results at ws ad117952. Three T053 offset imaging jobs and four T055 imaging jobs were running.
+- T054 FF reached 46240.16 of 80000 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T08:30:53+08:00 (UTC+8)
 - Synced ws at 282ecf4e. Inbox empty. All four T053 radial imaging jobs and four T055 imaging jobs were running. T054 FF reached 43247.51 of 80000 ns.
 - The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T18:01:58+08:00 (UTC+8)
 - T052b high_wfx_G0w finished at 800 ns with exit code 0. Registry row pushed on ws at d4532296. Launched four T052b imaging sets with peak lift (3 workers each) and one diagnostic job.
 - Four T052 imaging retries continue. T053 high_xr_G0wr and high_xw_G0w reached 127.00 and 405.50 ns of 800 ns. Inbox empty. T038 belongs to codex-desk. T054 is low priority and ready for consideration next pass. This pass ends after launching the higher-priority T052b postprocessing under the long-job rule.
-
-## 2026-11-30T17:31:56+08:00 (UTC+8)
-- T052 emission_layers finished with exit code 0. Archived all three diagnostic CSVs on ws at 171a3d25 after checking the timestamps against dbl.out (321 shock frames, 81 deposition and emission frames each). Four imaging jobs are still running.
-- T052b high_wfx_G0w reached 607.98 ns. T053 high_xr_G0wr and high_xw_G0w reached 89.00 and 211.50 ns respectively, each targeting 800 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
