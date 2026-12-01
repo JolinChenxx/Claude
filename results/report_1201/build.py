@@ -1,6 +1,16 @@
 import markdown, pathlib
 d=pathlib.Path(__file__).parent
 md=(d/"report.md").read_text(encoding="utf-8")
+import re as _re
+_out=[]; _prev=""
+for _ln in md.split("\n"):
+    _ln=_re.sub(r"^(  )(?=\S)", "    ", _ln)              # 2-space continuation -> 4 (python-markdown nesting)
+    _ln=_re.sub(r"^(  )(  )(?=[-|])", "        ", _ln) if _ln.startswith("    ") and False else _ln
+    _isl=bool(_re.match(r"^\s*([-*] |\d+\. |\|)", _ln))
+    _pl=bool(_re.match(r"^\s*([-*] |\d+\. |\|)", _prev))
+    if _isl and _prev.strip() and not _pl and not _prev.startswith("    "): _out.append("")
+    _out.append(_ln); _prev=_ln
+md="\n".join(_out)
 body=markdown.markdown(md,extensions=["tables","fenced_code","sane_lists"])
 css="""body{font-family:'WenQuanYi Zen Hei','Noto Sans CJK SC',sans-serif;max-width:980px;margin:2em auto;padding:0 1em;line-height:1.7;font-size:14px;color:#222}
 h1{font-size:24px}h2{font-size:20px;border-bottom:2px solid #ddd;padding-bottom:4px;margin-top:1.8em}h3{font-size:16px}
