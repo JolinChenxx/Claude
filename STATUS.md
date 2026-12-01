@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T01:31:06+08:00 (UTC+8)
+- T057: both emission-layer diagnostics are running after 2 h 28 min.
+- T058: both batches are running. Solver times in ns are 67.5 for high_xg_G0wr, 60.5 for high_xgb_G0wr, 55.0 for high_xg_G0wrr and 61.5 for high_wfxg_G0wr.
+- Synced ws at 0524e9de. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-02T01:02:02+08:00 (UTC+8)
 - T056: verified the final xb image_v2u_t28 set and archived all eight sets. The card was closed upstream. Delivered report and handoff on ws at 511c6f5b and verified the report copy in D:/Sync/T056.
 - T058: acknowledged Claude's acceptance of 248 radial cells and the input tables. Both batches are running. Latest budget entries: high_xg_G0wr=54.5 ns, high_xgb_G0wr=52 ns, high_xg_G0wrr=47 ns, high_wfxg_G0wr=47 ns.
@@ -121,7 +126,3 @@
 ## 2026-12-01T11:01:27+08:00 (UTC+8)
 - Card: none. Synced ws at 7be122d8. Inbox empty. The only ready card, T038, belongs to codex-desk. T056 is draft.
 - T054 FF reached 58,725.77 of 80,000 ns. All four T055 imaging jobs were running.
-
-## 2026-12-01T10:31:09+08:00 (UTC+8)
-- Card: none. Synced ws at 7be122d8. Inbox empty. T038 is ready for codex-desk. T056 is draft.
-- Checked T054 FF at 55,593.69 of 80,000 ns and all four T055 imaging jobs. All five were running.
