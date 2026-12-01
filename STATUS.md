@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T18:00:37+08:00 (UTC+8)
+- Card: none. Synced ws at 587d5716. No inbox instructions. T038 is ready for codex-desk only.
+- T056_batch: high_xb_G0wr reached 742.9904 of 800 ns. All four imaging jobs and the diagnostics job for the completed high_xc_G0wr member were running. No jobs started or stopped.
+
 ## 2026-12-01T17:30:40+08:00 (UTC+8)
 - Card: none. Synced ws at 587d5716. No inbox instructions. The only ready card, T038, belongs to codex-desk.
 - T056_batch: high_xb_G0wr reached 582.997 of 800 ns. For high_xc_G0wr (800 ns), all four imaging jobs and the diagnostics job were still running; none restarted.
@@ -118,8 +122,4 @@
 
 ## 2026-12-01T03:01:21+08:00 (UTC+8)
 - Synced ws at 924943b2. Inbox empty. All four T053 radial imaging jobs were running. T054 FF reached 19830.85 ns and FFc reached 65625.70 ns. T055 reached 265.99 of 800 ns.
-- The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T02:30:56+08:00 (UTC+8)
-- Synced ws at 924943b2. Inbox empty. All four T053 radial imaging jobs were running. T054 FF reached 17984.46 ns and FFc reached 56917.60 ns. T055 reached 154.99 of 800 ns.
 - The only ready card, T038, belongs to codex-desk.
