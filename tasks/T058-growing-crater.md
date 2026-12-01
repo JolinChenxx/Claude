@@ -2,7 +2,7 @@
 id: T058
 title: v1x3 growing crater (high_xg_G0wr) + with crown breakup (high_xgb_G0wr), plus robustness members xg on G0wrr and the waveform member wfxg; 800 ns, images + diagnostics
 owner: codex
-status: draft
+status: ready
 depends: []
 milestone: D2
 est_time: build ~10 min; 2 runs × 16 ranks, about 8 h in parallel; imaging about 7 h
@@ -14,6 +14,13 @@ PREREG_v0, "Growing crater (v1x3, T058)".
 - The new build v1x3 switches to the growing crater when lip_tables/crater.txt exists; it has no new ini parameter, because PLUTO caps user parameters at 32. lipsim.batch writes crater.txt from the target model's melt_history.csv. The target build now writes melt_history.csv.
 - The crown wall thickness follows the depth.
 - The v1x2 crown-breakup top-face bug is fixed here.
+
+Cloud smoke (smokew, crater-only growing geometry from a target it0 melt history, to 50 ns): rc 0, log shows '> v1x3: growing crater'.
+- About 18k ConsToPrim repairs, 2–3.7k per 1000 steps after 35 ns.
+- Most are at cells on the rising rim top (solid/fluid transition, e.g. r = 11.25 µm, z = 1.4 µm).
+- About 4.5k are in fluid cells just inside the rim near the floor (the wall-free reference has about 280 there).
+- In the report, give ConsToPrim by location and step for every run, split into rim-transition cells (|z − D(t)| < Δz or |r − R(t)| < Δr), other wall cells, and other fluid.
+- Known simplification: gas in cells that turn solid is overwritten (a small mass loss at the rim). Report the M_total drift from budget.csv.
 
 ## Steps
 1. `git pull` on ws. Build into D:\sim_tools\pluto_lip\build_v1x3\mpi with the T039 command (PATH with MinGW, as T056). Run the full pytest.

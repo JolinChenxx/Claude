@@ -318,3 +318,9 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - Composition at 80–150 ns: Cu II 57–58%, Cu I 15–26%, continuum 10–22%.
   - At 730 ns Cu I is 90%, so the slow late decay is a Cu I temperature/cooling issue.
   - The early (30 ns) light is the near-face continuum, 50–70%.
+
+## 2026-12-02 00:xx: T058 issued (v1x3 smoke passed with caveats)
+- The smoke (crater only, growing) is stable to 50 ns.
+- ConsToPrim repairs are concentrated in cells on the rising rim (solid/fluid transitions) and in near-floor fluid cells next to the moving inner face: about 4.5k, against about 280 in the wall-free reference. This is accepted as a moving-wall transient on the coarse smoke grid. The production run is G0wr, and T058c is G0wrr.
+- Gas in cells that turn solid is overwritten (a small mass loss); the M_total drift is to be reported.
+- Four runs: xg, xgb, xg_G0wrr, wfxg, 64 cores, to use the workstation overnight as the user asked.
