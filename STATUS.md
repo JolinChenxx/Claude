@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T04:31:37+08:00 (UTC+8)
+- T057 is in review. The T055 layer job exited 0. Validated all eight CSVs, including both 305-row layer tables and the 81-row reference overlaps. Pushed the report and handoff at be25eaf5. Verified the report copy in D:/Sync/T057.
+- Both T058 batches are running. Solver times in ns are 409 for high_xg_G0wr, 121.5 for high_xgb_G0wr, 118.5 for high_xg_G0wrr and 437.49 for high_wfxg_G0wr.
+- Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-02T04:00:56+08:00 (UTC+8)
 - T057 has seven accepted CSVs. The remaining T055 emission-layer diagnostic is running after 4 h 58 min.
 - Both T058 batches are running. Solver times in ns are 332.49 for high_xg_G0wr, 119 for high_xgb_G0wr, 98.5 for high_xg_G0wrr and 320.99 for high_wfxg_G0wr.
@@ -127,7 +132,3 @@
 ## 2026-12-01T14:00:47+08:00 (UTC+8)
 - Card: none. Synced ws at 19de50ad. Inbox empty. T038 is the only ready card and belongs to codex-desk.
 - T054 FF reached 78,185.33 of 80,000 ns. All four T055 imaging jobs were running. T056 xb reached 78.99801 ns and xc reached 72.49923 ns of 800 ns.
-
-## 2026-12-01T13:32:12+08:00 (UTC+8)
-- Card: none. Synced ws at 19de50ad. Inbox empty. The only ready card, T038, belongs to codex-desk.
-- T054 FF reached 75,060.01 of 80,000 ns. All four T055 imaging jobs were running. T056 xb reached 61.49954 ns and xc reached 57.49950 ns of 800 ns. Both members continue in T056_batch.
