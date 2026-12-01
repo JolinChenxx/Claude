@@ -272,3 +272,11 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - **T053 wide (against T048):** σz closer in 6/8 frames, σz/σx in 5/8 (< 2/3): primary FAIL; the means barely move (|Δσz| 52 → 50). σx +3 to +9%, L730/L300 +0.02 and shock 0.082 all pass. Not adopted, as before.
 - **T055 (against T048):** σz −9 to +5% and σz/σx −6 to +10% per frame, so within the 10% limit. The base model is radially converged in shape as well as in the shock, and the T055 verdict "G0wr becomes the comparison grid" is withdrawn for the base model. v1x is still unconverged on G0w (T053r against T052: σz +3 to +17%), so wall mechanisms stay on G0wr with T055 as the reference, as T056 already declares.
 - **Unchanged:** no mechanism is adopted. The narrow crown fails only on the shock on G0w, and on the shock plus mid-time width on G0wr. The review figures sent on 11-30 and 12-01 (review_T052_vs_T048.png, review_crown_family.png) used the baseline set and are regenerated with the declared set in report_1201.
+
+## 2026-12-01: T054 done (long-time shock, final)
+- Both far-field grids reached 80 µs with 0 ConsToPrim messages.
+- **Axis, fine grid FF:**
+  - M_RH < 1.1 at 2.8 µs; < 1.05 at 4.5 µs; < 1.02 at 9.6 µs.
+  - Kinematic speed (log-window fit, plotted only where Δp ≥ 0.004 = 2 eps; the cut is declared in report_1201): M < 1.1 at about 3.5 µs, < 1.05 at about 12 µs, < 1.02 at about 18 µs.
+  - Δp/p0 < 5% at 9.1 µs (3.9 mm); < 1% at 27.1 µs (10.2 mm). Along the face: 31.5 µs (11.7 mm).
+- **Resolution:** the FF and FFc 1% crossings differ by 28% (27.1 against 21.2 µs), above the 20% PREREG limit. So the "disappearance" time is resolution-limited and a lower bound. Front positions and speeds agree between the grids and with Fig. 3d.
