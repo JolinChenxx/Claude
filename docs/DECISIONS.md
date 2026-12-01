@@ -297,3 +297,7 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - The early wall height trades lift against shock speed.
   - The crater is imposed at full depth from t = 0, which is an upper bound for early collimation. The real crater grows during the pulse.
 - **Next:** a three-way independent analysis (desk PC: gpt-6.2-astra high, gemini-4-carbon high; and Claude), as requested by the user (12-01 21:xx).
+
+## 2026-12-01 23:40: user approved the review plan N1 + N2 (docs/review_1202.md)
+- **N1 = T057:** light and source audit, post-processing only. The new scripts/nearface_budget.py has a smoke result (cloud smoke grid, 30–70 ns): the near-face layer has T_hot ≈ 1e5 K; its NEC loss is 1–2% of the local laser power; its thick-limit σT⁴ flux would be 14–39× the local laser power. This points to energy trapping near the face (no radiative transfer). To be confirmed on production runs.
+- **N2 = T058:** growing crater, v1x3. Code and a cloud smoke run tonight, then 2 G0wr runs.
