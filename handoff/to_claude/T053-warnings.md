@@ -1,0 +1,1 @@
+T053 wide crown: `tasks/T053.report.md` now lists the top 20 cells and all 84 step bins. Both totals reconcile to 8,499,600 messages. The most frequent cell (23.750000, 0.375000) contributed 26,441; steps 55000-55999 contributed 2,590,463.
