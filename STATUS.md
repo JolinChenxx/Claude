@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T23:32:49+08:00 (UTC+8)
+- T057: applied the gross-mass clarification and reran only the two near-face jobs. Verified post-pulse shares: T055 4.2826%, T056 xc 4.1517%; updated report/source tables on ws (83699708). Both layer jobs remained running (~28 min). Four T056 xb imaging jobs were running (~4 h 59 min).
+- T058 became ready during sync. Pushed lock fbad703a and started T058_build (8 threads, v1x3 MPI build then full tests). No production runs launched before build/test acceptance. Keep T058 inbox reminder until both batch launches are handled. T038 belongs to codex-desk.
+
 ## 2026-12-01T23:03:00+08:00 (UTC+8)
 - T057: accepted 6/8 CSVs and pushed interim audit plus source-definition question on ws (32f5e63a). Both original layers jobs exited with 0xC06D007F; T055 one-frame test passed with lipsim Library/bin on PATH. Started single-thread background replacements T057_{T055,T056}_layers_env1, preserving original logs. No solver runs.
 - Four T056 xb imaging jobs still running (~4 h 29 min). Inbox empty. T058 is draft: 32 cores kept available. T038 belongs to codex-desk.
@@ -119,7 +123,3 @@
 ## 2026-12-01T09:01:16+08:00 (UTC+8)
 - T053 radial zero-offset imaging and peak_lift exited 0. Verified 29 frame times, both band-b stacks and 22 archived files. Pushed results at ws ad117952. Three T053 offset imaging jobs and four T055 imaging jobs were running.
 - T054 FF reached 46240.16 of 80000 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T08:30:53+08:00 (UTC+8)
-- Synced ws at 282ecf4e. Inbox empty. All four T053 radial imaging jobs and four T055 imaging jobs were running. T054 FF reached 43247.51 of 80000 ns.
-- The only ready card, T038, belongs to codex-desk.
