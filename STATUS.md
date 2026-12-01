@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T12:31:07+08:00 (UTC+8)
+- T056 v1x2 retry finished with make rc 0 and 63 tests passed in 36.91 s. Started T056_batch (PID 39644) for high_xb_G0wr and high_xc_G0wr, 16 ranks each and 32 total. Next pass: check both solver inputs, crown tables and member progress.
+- Synced ws at 19de50ad. Inbox empty. T054 FF reached 68,436.85 of 80,000 ns. Four T055 imaging jobs were running. T038 is ready for codex-desk.
+
 ## 2026-12-01T12:01:39+08:00 (UTC+8)
 - T056_build exited 1 before compilation. The process PATH lacked make (WinError 2). Verified the T052 MinGW tools and launched T056_build_r1 (PID 35964) with the toolchain and conda runtime on its PATH. The retry builds v1x2, then runs the full tests. Record the first failure in the card report. Production awaits build and test acceptance.
 - Synced ws 19de50ad. Inbox empty. T054 FF reached 65,180.04 of 80,000 ns. All four T055 imaging jobs were running. T038 belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T21:31:00+08:00 (UTC+8)
 - Synced ws at 2e0c43e7. Claude completed the T052 review and marked the card done. Inbox empty. The only ready card, T038, belongs to codex-desk.
 - All four T052b image jobs and all four T053 wide-member image jobs were running. T053 high_xr_G0wr reached 551.99 ns of 800 ns. T054 FF and FFc reached 2485.25 ns and 5405.86 ns, respectively.
-
-## 2026-11-30T21:06:18+08:00 (UTC+8)
-- T052 final two images completed. Delivered all four sets, the matched T048 tables, numerical warning split, diagnostics and report at ws 7a9dea3a. Marked blocked for physics review: 399 inner-region warnings after initialization and fixed-offset shock log-RMSE 0.13594 against the 0.10 threshold. Report and comparison figure synced.
-- T052b and T053 wide each had four imaging jobs running at inspection. T053 high_xr_G0wr reached 477.48 ns. T054 FF and FFc reached 1483.30 ns and 2653.18 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
