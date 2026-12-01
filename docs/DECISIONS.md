@@ -240,3 +240,9 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - Not adopted. The final reference for G0wr is T055, whose images are pending.
 - **Wide crown (60 µm):** no morphology effect (|Δσz| 71 against 72) and the shock equals T048, so not adopted. Its run logged 8.5 M ConsToPrim messages at r < 60 µm and none in the wall. The location has been asked for. It is not decision-relevant, but its numerics are flagged.
 - **Conclusion:** collimation by the crater and crown is the first mechanism that moves the early wall-hugging plume toward the experiment, which supports the supervisor's hypothesis. A rigid, fully reflecting, permanent crown over-collimates: the shock is too fast and the late plume too wide and tall, and the effect grows with resolution. The next model must couple the spatter to the plume with finite momentum exchange instead of a rigid wall. Plan to be proposed to the user.
+
+## 2026-12-01: T053 wide-crown warnings located
+- The 8.5 M ConsToPrim messages are not spread through the plume. They come in two late bursts: steps 41k–46k (about 11k messages) and 51k–59k (8.5 M, peaking at 53k–56k).
+- They sit in two places: the crater-floor face cells (z = 0.4–1.4 µm, r = 18–34 µm, inside the 60 µm pocket), and a small patch on the axis at z = 6.4–7.1 µm. In the narrow-crown runs the same face region has only about 400 messages, all during the pulse.
+- Reading: the late, cold, rarefied gas in the wide pocket is reflected by the r = 60 µm wall while recondensation removes mass from the face cells, so the repairs fire.
+- The wide run is rejected for physics reasons anyway (no morphology effect), so this changes no decision. Any future crater geometry has to watch the face cells of a closed pocket at late times.
