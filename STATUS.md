@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T14:33:28+08:00 (UTC+8)
+- T055 finished at 800 ns. All four imaging jobs exited 0. Verified the frame axes, stacks and diagnostics, delivered the report and handoff at ws f7742dd3, and synced the report. Card is in review.
+- T054 FF and FFc reached 80,000 ns. Started the joint postprocessing job T054_shock_long (PID 42240). Next pass verify outputs and finish the report with rank warning counts and wall times. T056 xb reached 104.00 ns and xc 93.50 ns of 800 ns. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T14:00:47+08:00 (UTC+8)
 - Card: none. Synced ws at 19de50ad. Inbox empty. T038 is the only ready card and belongs to codex-desk.
 - T054 FF reached 78,185.33 of 80,000 ns. All four T055 imaging jobs were running. T056 xb reached 78.99801 ns and xc reached 72.49923 ns of 800 ns.
@@ -120,7 +124,3 @@
 - Delivered T052b report, handoff and four matched image sets at ws 72024402. Report synced. Card blocked for physics review. Shock log-RMSE 0.27020 and late width deviations 12.2–16.8% exceed the limits.
 - T053 radial image pools exited 1 (BrokenProcessPool). Diagnostic chain exited -1066598273. Verified and archived 321 shock and 81 laser-deposition rows at 5e0f44ef. Started four radial imaging retries and emission_layers alone with conda Library/bin on PATH. New jobs have the _retry1 suffix and original logs are preserved. Four wide-member imaging jobs still running at inspection.
 - T054 FF reached 7588.63 ns and FFc reached 22796.91 ns. Inbox empty. T038 belongs to codex-desk.
-
-## 2026-11-30T23:01:30+08:00 (UTC+8)
-- T053 batch finished with both members at 800 ns and rc 0. Verified and pushed the high_xr_G0wr registry row at ws 8a1bdf14. Started four radial-member imaging jobs (each followed by peak_lift) and one diagnostics job via job.ps1.
-- The four T052b and four T053 wide-member imaging jobs were still running. T054 FF reached 6076.18 ns and FFc reached 17641.51 ns. Inbox empty. T038 is assigned to codex-desk.
