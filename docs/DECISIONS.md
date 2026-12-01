@@ -252,3 +252,10 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - CROWN_TB from the declared criterion is 150.49 ns on the solver clock (122.5 ns plume clock) with the T053 melt dimensions.
 - The smoke run (crown removed at a forced 35 ns) is stable. The removal gives a fluid repair transient of about 5 ns just outside the old crown, which then stops.
 - T056 (breakup, and crater-only) is ready on G0wr, above T054 FF in priority.
+
+## 2026-12-01: T055 done. G0wr becomes the comparison grid
+- **Shock** (base model, no walls, G0wr against G0w): R(800 ns) −3.2%; log-RMSE 0.092 against 0.083. Converged.
+- **Primary-window shape:** σz changes −11% to +5% per frame (max 11%, at 150 ns); σz/σx −9% to +15% (above 10% in 4 of 8 frames). By the PREREG letter the base model is not radially converged in shape, so G0wr is the comparison grid for every mechanism from now on.
+- **Against the experiment** nothing changes: |Δσz| 72.1 → 72.5 µm; |Δ(σz/σx)| 0.42 → 0.38.
+- **Late time on G0wr:** σx is 90–115 µm (exp 110–145); L730/L300 0.213 (exp 0.107).
+- The T048 conclusions stand. T056 is judged against T055, as already declared.
