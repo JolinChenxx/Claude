@@ -346,3 +346,15 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 
   At 150 ns the crater creates a near-face dark layer (z10 = 54 µm, and only 0.3% of the light below 10 µm). This is a first detachment signature.
 - **Composition:** Cu II dominates band b at 80–150 ns and Cu I late (90% at 730 ns). The late decay is a Cu I cooling issue (B3 is tied to cooling and radiation).
+
+## 2026-12-02 07:xx: CORRECTION to the T057 "trapping" reading; B2 scope re-examined before any code
+- **Optically thin emission is an upper bound on radiative loss**; reabsorption can only reduce it. The thick (blackbody) limit is the other bound.
+- T057: the near-face layer's thin NEC loss (1–5% of the deposited laser power) is far below its blackbody bound (4–24×). So the layer is effectively thin and its loss is **emission-limited, not trapped**. Adding radiative transfer for the existing (continuum-dominated) emission can only redistribute or reduce at most a few % of the energy. The earlier statement that "trapping supports radiation transport" is withdrawn.
+- **Near-face structure (smoke grid, 60 ns, on the axis):**
+  - z < 1.5 µm: dense, cold vapour; ρ 480–690 kg/m³, T 1.1e4 K, Cu 84–91% neutral; the laser is absorbed here.
+  - z ≥ 2 µm: hot, thin plasma; T 7–10e4 K, ρ 2–22 kg/m³, Cu III–V dominant.
+- **The real gap is that line emission of Cu III+ is missing** (line lists exist only for stages I–II). NIST has only about 100 Cu III lines without A-values, and none for Cu IV+; physics.nist.gov is also blocked from the cloud.
+- **B2 options for the user:**
+  - continuum multigroup RT (about 1 day; small expected effect);
+  - complete high-ion line emission (atomic-data project, 1–3 days, uncertain);
+  - a pre-registered upper-bound bracket: the hot layer radiates at the blackbody limit with energy-conserving deposition (about half a day plus 1 run). This falsifies or confirms radiation as a lever before larger work.
