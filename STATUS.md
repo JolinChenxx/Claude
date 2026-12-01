@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T02:30:51+08:00 (UTC+8)
+- Both T057 emission-layer jobs are running after 3 h 28 min.
+- Both T058 batches are running. Solver times in ns are 105.5 for high_xg_G0wr, 91 for high_xgb_G0wr, 71 for high_xg_G0wrr and 103 for high_wfxg_G0wr.
+- Synced ws at 0524e9de. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-02T02:00:49+08:00 (UTC+8)
 - Both T057 emission-layer jobs are running after 2 h 58 min.
 - Both T058 batches are running. Solver times in ns are 82.5 for high_xg_G0wr, 74.5 for high_xgb_G0wr, 63.0 for high_xg_G0wrr and 78.5 for high_wfxg_G0wr.
@@ -123,7 +128,3 @@
 ## 2026-12-01T12:01:39+08:00 (UTC+8)
 - T056_build exited 1 before compilation. The process PATH lacked make (WinError 2). Verified the T052 MinGW tools and launched T056_build_r1 (PID 35964) with the toolchain and conda runtime on its PATH. The retry builds v1x2, then runs the full tests. Record the first failure in the card report. Production awaits build and test acceptance.
 - Synced ws 19de50ad. Inbox empty. T054 FF reached 65,180.04 of 80,000 ns. All four T055 imaging jobs were running. T038 belongs to codex-desk.
-
-## 2026-12-01T11:34:04+08:00 (UTC+8)
-- Claimed T056 and pushed its running lock at ws 19de50ad. Started T056_build (PID 26168) for the v1x2 MPI build followed by the full pytest suite. Check its exit code and test log before launching the two 16-rank production runs.
-- T054 FF reached 62,282.83 of 80,000 ns. All four T055 imaging jobs were running. T038 belongs to codex-desk.
