@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T16:31:00+08:00 (UTC+8)
+- Card: none. Synced ws at 24037dce. Inbox empty. The only ready card, T038, belongs to codex-desk.
+- T056_batch running (PID 39644). Latest budget times: high_xb_G0wr 365.4859 ns and high_xc_G0wr 620.4990 ns of 800 ns.
+
 ## 2026-12-01T16:00:50+08:00 (UTC+8)
 - Card: none. Synced ws at 24037dce. Inbox empty. T038 is ready for codex-desk, not this workstation.
 - T056_batch (PID 39644) running. Latest budget times: high_xb_G0wr 306.5000 ns and high_xc_G0wr 444.9984 ns of 800 ns.
@@ -119,7 +123,3 @@
 ## 2026-12-01T01:31:49+08:00 (UTC+8)
 - T053 completed all three +28 ns wide-crown image and peak-lift jobs and the radial emission-layer retry with exit code 0. Verified 29 frames per image set and 81 diagnostic snapshots. Archived 67 files at ws 924943b2. All four radial imaging jobs were running at inspection.
 - T054 FF reached 14379.66 ns and FFc reached 44036.73 ns. T055 reached 76.00 of 800 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T01:01:58+08:00 (UTC+8)
-- T053 high_xw_G0w zero-offset imaging and peak_lift exited 0. Verified 29 frame times and archived 22 files at ws b03ea9f7. Three wide-member imaging jobs, four radial imaging retries and the radial emission diagnostic were running at inspection.
-- T054 FF reached 12596.18 ns and FFc reached 38449.92 ns. T055 reached 60.00 of 800 ns. Inbox empty. T038 is the only ready card and belongs to codex-desk.
