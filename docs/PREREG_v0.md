@@ -463,3 +463,18 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - If T055 differs from T048 by more than 10% in R(800 ns), the primary σz or σz/σx, then the base model is not radially converged, and G0wr becomes the comparison grid for every mechanism.
   - Otherwise the T053 G0wr change is a wall-resolution effect, and v1x is judged on G0wr.
   - Either way, no parameter is tuned.
+
+## Crown breakup and crater-only split (v1x2, T056), declared 2026-12-01 (UTC+8), before any result
+- **Why:** T052/T053 show that a rigid, permanent crown over-collimates. The shock is too fast, and the plume is too wide and tall after 300 ns. It gets worse with resolution.
+- **Mass check:**
+  - The model melt volume is π R_c² D = 1.4e-15 m³ (1.1e-11 kg), with R_c 9.57 µm and D 4.79 µm.
+  - Spread as a sheet of thickness δ = V / (2π R_c h(t)) over the measured spatter-top height h(t): δ is 3–4.6 µm while h is 5–7 µm (t ≤ 90 ns, plume clock), 1.0 µm at h = 22 µm (130 ns) and 0.3 µm at 82 µm (300 ns).
+  - The capillary breakup time τ_c = sqrt(ρ_l δ³ / σ) (ρ_l = cu_rho_liquid; σ = cu_surface_tension_liquid, newly registered) falls from about 500–800 ns to 83 ns at 130 ns and 12 ns at 300 ns.
+  - So the sheet cannot survive beyond the time at which its age t − t_0 exceeds τ_c(t), about 110–130 ns plume clock, at h ≈ 15–20 µm. Above that the "spatter top" is a droplet cloud.
+  - The drag of that cloud is negligible: the projected area of all droplets is 1e-10 to 4e-9 m² (4 µm to 100 nm drops) against about 3e-8 m² of plume cross-section. So two-way droplet drag is not pursued.
+- **v1x2:** v1x with the crown wall removed at t_b. t_b is the first time with (t − t_0) ≥ τ_c(t), with t_0 the first nonzero h of the measured curve, computed by lipsim.batch from the curve and the source melt dimensions (no free parameter). The wall cells become fluid with their last mirrored state; the crater stays.
+- **Runs on G0wr (the v1x grid, T053):**
+  - T056a high_xb_G0wr: crown with breakup at t_b.
+  - T056b high_xc_G0wr: crater only, h ≡ 0. This separates the crater's effect on the shock from the crown's; T052 already accelerates the shock at 100 ns, while the crown is only 5–7 µm high.
+  - Bracket for T056a: t_b with σ ± 5% and the criterion at age = 3 τ_c. This is reported if T056a passes; one run is used per declared variant.
+- **Adoption:** the PREREG primary-window rule (σz and σz/σx closer in at least 2/3 of the 80–300 ns frames) plus the no-spoil checks. The references are T055 (G0wr, no walls) for σx and L730/L300, and shock log-RMSE ≤ 0.10.
