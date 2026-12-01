@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T03:01:28+08:00 (UTC+8)
+- T057 xc layers exited 0. Verified all 305 samples through 760 ns and matched the first 81 against the prior diagnostic. Seven of eight CSVs accepted. T055 layers still running after 3 h 58 min. Updated report and CSV pushed at a5fa55a2.
+- Both T058 batches are running. Solver times in ns are 185.99 for high_xg_G0wr, 102.5 for high_xgb_G0wr, 79 for high_xg_G0wrr and 165 for high_wfxg_G0wr.
+- Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-02T02:30:51+08:00 (UTC+8)
 - Both T057 emission-layer jobs are running after 3 h 28 min.
 - Both T058 batches are running. Solver times in ns are 105.5 for high_xg_G0wr, 91 for high_xgb_G0wr, 71 for high_xg_G0wrr and 103 for high_wfxg_G0wr.
@@ -124,7 +129,3 @@
 ## 2026-12-01T12:31:07+08:00 (UTC+8)
 - T056 v1x2 retry finished with make rc 0 and 63 tests passed in 36.91 s. Started T056_batch (PID 39644) for high_xb_G0wr and high_xc_G0wr, 16 ranks each and 32 total. Next pass: check both solver inputs, crown tables and member progress.
 - Synced ws at 19de50ad. Inbox empty. T054 FF reached 68,436.85 of 80,000 ns. Four T055 imaging jobs were running. T038 is ready for codex-desk.
-
-## 2026-12-01T12:01:39+08:00 (UTC+8)
-- T056_build exited 1 before compilation. The process PATH lacked make (WinError 2). Verified the T052 MinGW tools and launched T056_build_r1 (PID 35964) with the toolchain and conda runtime on its PATH. The retry builds v1x2, then runs the full tests. Record the first failure in the card report. Production awaits build and test acceptance.
-- Synced ws 19de50ad. Inbox empty. T054 FF reached 65,180.04 of 80,000 ns. All four T055 imaging jobs were running. T038 belongs to codex-desk.
