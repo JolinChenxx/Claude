@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T13:32:12+08:00 (UTC+8)
+- Card: none. Synced ws at 19de50ad. Inbox empty. The only ready card, T038, belongs to codex-desk.
+- T054 FF reached 75,060.01 of 80,000 ns. All four T055 imaging jobs were running. T056 xb reached 61.49954 ns and xc reached 57.49950 ns of 800 ns. Both members continue in T056_batch.
+
 ## 2026-12-01T13:06:19+08:00 (UTC+8)
 - T056_batch remains running (PID 39644). Validated both generated pluto.ini files and crown tables. Each uses 188 radial cells, CRATER_R=9.565217391 and CROWN_W=4.789533757. T056 xb has CROWN_TB=150.49 ns and the expected nonzero crown table. T056 xc has CROWN_TB=0 and all crown heights zero. Latest budgets are 44.999 ns (xb) and 44.499 ns (xc).
 - T054 FF reached 71,795.68 of 80,000 ns. All four T055 imaging jobs were running. T038 is ready for codex-desk. No new inbox note.
@@ -120,7 +124,3 @@
 ## 2026-11-30T22:30:54+08:00 (UTC+8)
 - Synced ws at 2e0c43e7. Inbox empty. The only ready card, T038, belongs to codex-desk.
 - Checked 11 running jobs. The four T052b and four T053 wide-member imaging jobs remain active. T053 high_xr_G0wr reached 772.48 of 800 ns. T054 FF reached 4697.70 ns and FFc reached 12804.68 ns.
-
-## 2026-11-30T22:01:20+08:00 (UTC+8)
-- Synced ws at 2e0c43e7. Inbox empty. T038 is the only ready card and belongs to codex-desk.
-- Checked all 11 active jobs. All four T052b and all four T053 wide-member imaging jobs are running. T053 high_xr_G0wr reached 637.00 of 800 ns. T054 FF reached 3582.10 ns and FFc reached 8795.83 ns. No new job started.
