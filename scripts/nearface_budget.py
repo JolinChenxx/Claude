@@ -81,9 +81,11 @@ def main(argv=None):
         src.append({"t_ns": float(r.t_ns), "M_src_kg": r.M_src, "E_src_J": r.E_src, "E_inc_J": r.E_inc, "E_gas_abs_J": r.E_gas_abs,
                     "E_rad_J": r.E_rad, "M_recondensed_kg": r.get("M_recondensed", np.nan)})
     s = pd.DataFrame(src)
+    # M_src is NET (evaporation minus Hertz-Knudsen recondensation, booked as a negative source); gross = net + recondensed
+    s["M_gross_kg"] = s.M_src_kg + s.M_recondensed_kg.fillna(0.0)
     fin = s.iloc[-1]
     pe = s.iloc[(s.t_ns - t_end).abs().argmin()]
-    s["post_pulse_share_M"] = (fin.M_src_kg - pe.M_src_kg) / fin.M_src_kg if fin.M_src_kg > 0 else np.nan
+    s["post_pulse_share_M"] = (fin.M_gross_kg - pe.M_gross_kg) / fin.M_gross_kg if fin.M_gross_kg > 0 else np.nan
     s["pulse_end_ns"] = t_end
     s.to_csv(a.out.with_name(a.out.stem + "_source.csv"), index=False, float_format="%.5g")
     with pd.option_context("display.width", 250):

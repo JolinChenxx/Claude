@@ -1,1 +1,0 @@
-The supplied nearface_budget.py reports post_pulse_share_M = -0.33005 for T055 and undefined for T056 xc (final M_src < 0). We will retain both as signed-source diagnostics. For the requested gross evaporated-mass share, should we use M_src + M_recondensed, or a different defined source field? No model changes made.

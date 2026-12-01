@@ -305,3 +305,16 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 ## 2026-12-02 00:xx: minor v1x2 bug found while writing v1x3
 - In lip_apply_walls, the top height H used for choosing the mirror face still included the crown after its breakup time. Cells under the old crown base (R_c ≤ r < R_c + W, z < D) were therefore mirrored radially instead of across the top face z = D.
 - It affects only T056a after 150 ns, on a ring 4.8 µm wide at the rim top. T056a's shock and z90 equal T053's, both set before the breakup, so no conclusion changes. Fixed in v1x3.
+
+## 2026-12-02 00:xx: T057 (N1 audit) first results
+- **Post-pulse evaporation (the "hot foot") is small.** The gross evaporated mass (net M_src plus recondensed) after the pulse end (144.7 ns) is 4.3% of the total for T055 and 4.2% for T056b. Recondensation dominates after the pulse. The hot-foot quench (B1) is therefore unlikely to matter by mass. Its energy effect is not excluded.
+- **Near-face energy trapping is confirmed during the pulse** (40–100 ns solver):
+  - About 97% of the laser power is deposited within 10 µm of the face.
+  - The NEC loss of that layer is 0.6–4.6% of the deposited power.
+  - Its axis T_hot is 37–108 kK.
+  - The thick-limit σT_hot⁴ π r_hot² is 4–24× the deposited power. This is an upper bound: the photosphere temperature can be lower than T_hot.
+  - This supports radiation transport (B2) as the next physics.
+- **Band-b thin power by layer (T055):** the share from z > 50 µm is 23 / 61 / 73 / 85 / 88% at 30 / 80 / 150 / 300 / 730 ns plume clock.
+  - Composition at 80–150 ns: Cu II 57–58%, Cu I 15–26%, continuum 10–22%.
+  - At 730 ns Cu I is 90%, so the slow late decay is a Cu I temperature/cooling issue.
+  - The early (30 ns) light is the near-face continuum, 50–70%.
