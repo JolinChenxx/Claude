@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T08:01:12+08:00 (UTC+8)
+- T055 diagnostic chain exited 0. Verified all 81 emission-layer timestamps through 199.99 ns against the solver index and checked the ordering of the three emission heights. Archived the CSV at ws 282ecf4e. All three T055 diagnostics are now available.
+- Four T053 radial imaging jobs and four T055 imaging jobs were running. T054 FF reached 40280.58 of 80000 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-01T07:30:51+08:00 (UTC+8)
 - Synced ws at 1880de52. Inbox empty. The four T053 radial imaging jobs, four T055 imaging jobs and T055 emission-layer diagnostic were running. T054 FF reached 37887.12 of 80000 ns.
 - The only ready card, T038, belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T17:01:13+08:00 (UTC+8)
 - T052b high_wfx_G0w reached 346.49 ns. T053 high_xr_G0wr reached 68.00 ns and high_xw_G0w reached 89.00 ns, each targeting 800 ns.
 - The four T052 imaging retries each have three worker processes and have accumulated over 7000 user CPU seconds per pool including the parent. The emission diagnostic has accumulated 2260 user CPU seconds. All five jobs remain active. Inbox empty at ws 6e061b1c. The only ready card, T038, belongs to codex-desk.
-
-## 2026-11-30T16:31:01+08:00 (UTC+8)
-- T052b high_wfx_G0w reached 202.00 ns. T053 high_xr_G0wr reached 48.50 ns and high_xw_G0w reached 60.00 ns. All three members are advancing toward 800 ns.
-- T052's four imaging retries and emission_layers retry remain active. ws synced at 6e061b1c. Inbox empty. The only ready card, T038, belongs to codex-desk.
