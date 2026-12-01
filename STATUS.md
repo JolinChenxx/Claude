@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T15:31:08+08:00 (UTC+8)
+- Card: none. Synced ws at 24037dce. Inbox empty. The only ready card, T038, belongs to codex-desk.
+- T056_batch still running: high_xb_G0wr reached 232.9885 ns and high_xc_G0wr reached 268.9815 ns of 800 ns. Neither member requires a restart.
+
 ## 2026-12-01T15:03:07+08:00 (UTC+8)
 - T054: verified both 80,000 ns endpoints, all 20 rank logs, CSV, summary and plot. Handed off for review at ws 999e57e2 and synced the report and figure. T055 is now done.
 - T056_batch still running: xb 162.9994 and xc 171.4832 of 800 ns. No inbox instructions. T038 is ready for codex-desk only.
@@ -119,7 +123,3 @@
 ## 2026-12-01T00:30:52+08:00 (UTC+8)
 - Verified T055 high_u_G0wr has CROWN_ON 0 in pluto.ini and 188 radial cells in grid.out. It reached 44.50 of 800 ns.
 - Checked all 12 jobs. T053 has eight imaging jobs and one emission-layer diagnostic running. T054 FF reached 10881.78 ns and FFc reached 33154.07 ns. Synced ws at aaef49c0. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T00:01:34+08:00 (UTC+8)
-- Processed T055 handoff and pushed running lock aaef49c0. Started T055_batch (PID 3520), 16 ranks, target 800 ns. Input check at launch: Generated inputs pending verification next pass.
-- T052b is done after Claude review. T053 had four wide-member imaging jobs and five radial-member retries active. T054 FF and FFc reached 9184.35 ns and 27985.15 ns respectively. T038 belongs to codex-desk.
