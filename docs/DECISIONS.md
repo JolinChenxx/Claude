@@ -324,3 +324,11 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - ConsToPrim repairs are concentrated in cells on the rising rim (solid/fluid transitions) and in near-floor fluid cells next to the moving inner face: about 4.5k, against about 280 in the wall-free reference. This is accepted as a moving-wall transient on the coarse smoke grid. The production run is G0wr, and T058c is G0wrr.
 - Gas in cells that turn solid is overwritten (a small mass loss); the M_total drift is to be reported.
 - Four runs: xg, xgb, xg_G0wrr, wfxg, 64 cores, to use the workstation overnight as the user asked.
+
+## 2026-12-02 00:4x: T056a images; T056 done
+- **T056a (crown removed at breakup, G0wr, against T055):**
+  - |Δσz| 19.4 µm, |Δ(σz/σx)| 0.246: the same as T053's permanent crown.
+  - σx 152/156/143/133 µm at 150/300/500/730 ns: +8 to +14%; fails at 300 and 500 ns.
+  - L730/L300 0.349 against 0.208: worse by 0.14, FAIL.
+  - Shock 0.265: FAIL. Not adopted.
+- **T056 done:** crater only is a near-miss (shock 0.105); breakup is the same as the permanent crown, with an even slower late decay.

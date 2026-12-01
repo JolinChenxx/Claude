@@ -29,7 +29,7 @@ Cloud smoke (smokew, crater-only growing geometry from a target it0 melt history
    - pluto.log contains '> v1x3: growing crater'; pluto.ini has CROWN_TB 0 for xg and about 150 for xgb.
    - lip_tables/crater.txt exists and its D column rises to the source melt depth. Record D and R at 30/60/100/150/300 ns.
    - lip_tables/crown.txt is all zero for xg and the measured curve for xgb.
-3. Imaging and diagnostics as T056 for both runs (four image sets, peak_lift, shock_track, laser_deposition, emission_layers). Archive to results/T058/<id>/it2/ (G0wrr has 168 radial cells and is slower).
+3. Imaging and diagnostics as T056 for both runs (four image sets, peak_lift, shock_track, laser_deposition, emission_layers). Archive to results/T058/<id>/it2/ (G0wrr has 248 radial cells = 120 + 48 + 80 and is slower; "168" in the first version was a Claude arithmetic slip).
 4. Write tasks/T058.report.md:
    - the T056 tables for xg and xgb, against T055, T056b and T053 high_xr;
    - cumulative M_src and E_src from budget.csv at 100/145/300/800 ns;

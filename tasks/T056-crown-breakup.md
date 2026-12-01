@@ -2,7 +2,7 @@
 id: T056
 title: v1x2 crown breakup (high_xb_G0wr) + crater-only split (high_xc_G0wr) on G0wr, 800 ns, images + diagnostics
 owner: codex
-status: running
+status: done
 started: 2026-12-01T11:31:21+08:00
 depends: []
 milestone: D2
