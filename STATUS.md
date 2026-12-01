@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T19:01:42+08:00 (UTC+8)
+- T056: xc diagnostics exited 0. Validated and archived all three tables. All-region ConsToPrim counts reconcile by cell and 1,000-step bin (xb 523,468; xc 142,203). The breakup fluid-region histogram is still pending.
+- Both production runs reached 800 ns. At inspection all eight imaging jobs and the xb diagnostics job were running. No new jobs started. Inbox empty. T038 belongs to codex-desk.
+
 ## 2026-12-01T18:31:56+08:00 (UTC+8)
 - T056_batch finished, both members rc 0 at 800 ns. Verified xb endpoint and all 16 Done records. Pushed its registry row (d5dabc42) and interim production report (f7a6d523). Started four T056_xb_image jobs and T056_xb_diag. All four xc imaging jobs and xc diagnostics were still running at inspection.
 - Card remains running pending postprocessing and comparisons. Inbox empty; the only ready card, T038, belongs to codex-desk.
@@ -119,7 +123,3 @@
 ## 2026-12-01T04:01:41+08:00 (UTC+8)
 - T054 FFc finished at 80000 ns with exit code 0. Verified the sizes of 318 indexed snapshots and found zero ConsToPrim messages across the four rank logs. Intermediate handoff pushed at ws 3bc83d99. T054 FF reached 23574.27 ns.
 - All four T053 radial imaging jobs were running. T055 reached 419.49 of 800 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T03:30:52+08:00 (UTC+8)
-- Synced ws at 924943b2. Inbox empty. All four T053 radial imaging jobs were running. T054 FF reached 21661.72 ns and FFc reached 75353.46 ns. T055 reached 349.50 of 800 ns.
-- The only ready card, T038, belongs to codex-desk.
