@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T10:03:10+08:00 (UTC+8)
+- T053 wide-crown diagnostics delivered at ws b4ab6c4a. All 8,499,600 warnings reconcile by cell and step. Synced the report and review image. T053 is done.
+- T054 FF reached 52,423.71 of 80,000 ns. Four T055 imaging jobs were running. T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-12-01T09:33:39+08:00 (UTC+8)
 - T053 final three radial imaging retries exited 0. Verified all eight image sets and archived band-b stacks. Pushed the comparison report and handoff at ws 00694076 and synced the report. Card blocked for physics review. The matched rim-shield primary frames differ from T052 by up to 16.6% in height and 13.0% in aspect ratio on the refined grid.
 - T054 FF reached 49313.24 of 80000 ns. Four T055 imaging jobs were running. Inbox empty. T038 is ready for codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T19:02:53+08:00 (UTC+8)
 - T053 high_xw_G0w reached 800 ns with registered rc 0. Registry pushed at aca81a8d. Started four imaging sets (2 workers each) with peak lift and one diagnostic job. high_xr_G0wr reached 217.49 ns of 800 ns. All eight T052/T052b image jobs and the T052b diagnostic job were running.
 - T054 v1y compiled successfully. Full pytest recorded 62 passes and one provenance failure across six size-scan configs. Marked blocked, pushed report and handoff at 4d11ed32 and copied the report to Sync. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-11-30T18:31:34+08:00 (UTC+8)
-- Claimed T054 on ws at 29a31698. Started T054_build (PID 30428) to build v1y and run pytest at BelowNormal priority. The next pass checks the build and test results before far-field setup.
-- The four T052 imaging jobs, four T052b imaging jobs and T052b diagnostics are running. T053 high_xr_G0wr and high_xw_G0w reached 166.99 and 646.99 ns of 800 ns. Inbox empty. T038 belongs to codex-desk.
