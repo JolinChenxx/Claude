@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T05:00:55+08:00 (UTC+8)
+- Both T058 batches are running. Solver times in ns are 497 for high_xg_G0wr, 128 for high_xgb_G0wr, 152.99 for high_xg_G0wrr and 595 for high_wfxg_G0wr.
+- Synced ws at fbc74a5e. T057 is now marked done. Inbox empty. T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-12-02T04:31:37+08:00 (UTC+8)
 - T057 is in review. The T055 layer job exited 0. Validated all eight CSVs, including both 305-row layer tables and the 81-row reference overlaps. Pushed the report and handoff at be25eaf5. Verified the report copy in D:/Sync/T057.
 - Both T058 batches are running. Solver times in ns are 409 for high_xg_G0wr, 121.5 for high_xgb_G0wr, 118.5 for high_xg_G0wrr and 437.49 for high_wfxg_G0wr.
@@ -128,7 +132,3 @@
 ## 2026-12-01T14:33:28+08:00 (UTC+8)
 - T055 finished at 800 ns. All four imaging jobs exited 0. Verified the frame axes, stacks and diagnostics, delivered the report and handoff at ws f7742dd3, and synced the report. Card is in review.
 - T054 FF and FFc reached 80,000 ns. Started the joint postprocessing job T054_shock_long (PID 42240). Next pass verify outputs and finish the report with rank warning counts and wall times. T056 xb reached 104.00 ns and xc 93.50 ns of 800 ns. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T14:00:47+08:00 (UTC+8)
-- Card: none. Synced ws at 19de50ad. Inbox empty. T038 is the only ready card and belongs to codex-desk.
-- T054 FF reached 78,185.33 of 80,000 ns. All four T055 imaging jobs were running. T056 xb reached 78.99801 ns and xc reached 72.49923 ns of 800 ns.
