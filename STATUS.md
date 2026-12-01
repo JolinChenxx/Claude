@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T02:00:49+08:00 (UTC+8)
+- Both T057 emission-layer jobs are running after 2 h 58 min.
+- Both T058 batches are running. Solver times in ns are 82.5 for high_xg_G0wr, 74.5 for high_xgb_G0wr, 63.0 for high_xg_G0wrr and 78.5 for high_wfxg_G0wr.
+- Synced ws at 0524e9de. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-02T01:31:06+08:00 (UTC+8)
 - T057: both emission-layer diagnostics are running after 2 h 28 min.
 - T058: both batches are running. Solver times in ns are 67.5 for high_xg_G0wr, 60.5 for high_xgb_G0wr, 55.0 for high_xg_G0wrr and 61.5 for high_wfxg_G0wr.
@@ -122,7 +127,3 @@
 ## 2026-12-01T11:34:04+08:00 (UTC+8)
 - Claimed T056 and pushed its running lock at ws 19de50ad. Started T056_build (PID 26168) for the v1x2 MPI build followed by the full pytest suite. Check its exit code and test log before launching the two 16-rank production runs.
 - T054 FF reached 62,282.83 of 80,000 ns. All four T055 imaging jobs were running. T038 belongs to codex-desk.
-
-## 2026-12-01T11:01:27+08:00 (UTC+8)
-- Card: none. Synced ws at 7be122d8. Inbox empty. The only ready card, T038, belongs to codex-desk. T056 is draft.
-- T054 FF reached 58,725.77 of 80,000 ns. All four T055 imaging jobs were running.
