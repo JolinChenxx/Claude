@@ -227,6 +227,7 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
     times = np.arange(nt + 1) * dt
     zface = np.concatenate([[0.0], np.cumsum(dz)])  # cell faces below the surface
     melt_max = np.zeros(nr)  # v1r: deepest liquid layer (contiguous T >= T_m from the surface) over the run, m
+    melt_hist = np.zeros((nt + 1, nr))
 
     def record(n, Ts, I, tau, A, mdot, Tv, rv, uv, qo):
         out["Ts"][n], out["mdot"][n], out["Tv"][n], out["rhov"][n], out["uv"][n] = Ts, mdot, Tv, rv, uv
@@ -274,6 +275,7 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
         liq = T >= mat.Tm
         nliq = np.where(liq.all(axis=1), nz, np.argmin(liq, axis=1))  # contiguous liquid cells from the surface
         melt_max = np.maximum(melt_max, zface[nliq])
+        melt_hist[n] = melt_max  # v1x3 (review_1202 N2): running deepest liquid layer per ring at each step
         mpe = np.zeros(nr)
         if phase_explosion and over.any():
             # registry phase_explosion_model: the over-cap enthalpy flux is not discarded. It drives explosive
@@ -301,7 +303,7 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
     TT = np.linspace(T0, 1.0, 2)  # placeholder to keep the namespace explicit
     del TT
     stored = (H * dz).sum(axis=1)
-    out.update({"t": times, "r": r, "E_area": E, "stored_area": stored, "dz": dz, "T_final": T, "melt_depth_max": melt_max})
+    out.update({"t": times, "r": r, "E_area": E, "stored_area": stored, "dz": dz, "T_final": T, "melt_depth_max": melt_max, "melt_depth_hist": melt_hist})
     return out
 
 

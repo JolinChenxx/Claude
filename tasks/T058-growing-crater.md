@@ -1,0 +1,35 @@
+---
+id: T058
+title: v1x3 growing crater (high_xg_G0wr) + growing crater with crown breakup (high_xgb_G0wr), G0wr, 800 ns, images + diagnostics
+owner: codex
+status: draft
+depends: []
+milestone: D2
+est_time: build ~10 min; 2 runs × 16 ranks, about 8 h in parallel; imaging about 7 h
+priority: high (user-approved N2)
+---
+
+## Background
+PREREG_v0, "Growing crater (v1x3, T058)".
+- The new build v1x3 adds solver parameter 32, CRATER_DYN. When it is 1, the crater depth and radius follow lip_tables/crater.txt, which lipsim.batch writes from the target model's melt_history.csv. The target build now writes melt_history.csv.
+- The crown wall thickness follows the depth.
+- The v1x2 crown-breakup top-face bug is fixed here.
+
+## Steps
+1. `git pull` on ws. Build into D:\sim_tools\pluto_lip\build_v1x3\mpi with the T039 command (PATH with MinGW, as T056). Run the full pytest.
+2. With PYTHONPATH=src, start `python -m lipsim.batch configs/batches/T058.yaml` in the background (radial-only decomposition as T053/T056). Check:
+   - pluto.ini: CRATER_DYN 1; CROWN_TB 0 for xg and about 150 for xgb.
+   - lip_tables/crater.txt exists and its D column rises to the source melt depth. Record D and R at 30/60/100/150/300 ns.
+   - lip_tables/crown.txt is all zero for xg and the measured curve for xgb.
+3. Imaging and diagnostics as T056 for both runs (four image sets, peak_lift, shock_track, laser_deposition, emission_layers). Archive to results/T058/<id>/it2/.
+4. Write tasks/T058.report.md:
+   - the T056 tables for xg and xgb, against T055, T056b and T053 high_xr;
+   - cumulative M_src and E_src from budget.csv at 100/145/300/800 ns;
+   - ConsToPrim by location and step.
+5. Write handoff/to_claude/T058.md and push.
+
+## Acceptance
+- The build and tests pass.
+- Both runs reach 800 ns with rc 0.
+- The imaging and diagnostics are present.
+- The report tables are complete.

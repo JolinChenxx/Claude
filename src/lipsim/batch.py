@@ -118,11 +118,12 @@ def crater_params(case_cfg: dict, melt_depth_m: float, melt_radius_m: float) -> 
     if mode == "wide":  # T053 bracket (PREREG 2026-11-30): crown at the wide-rim radius of imaging v2_rimw (single source)
         import yaml
         r_um = float(yaml.safe_load((REPO / "configs/imaging/v2_rimw.yaml").read_text())["numerics"]["rim_occlusion"]["half_width_um"])
-    elif on and mode not in (True, "breakup", "crater_only"):
-        raise ValueError(f"crater_collimation must be true, 'wide', 'breakup' or 'crater_only', got {mode!r}")
-    tb = crown_breakup_ns(melt_depth_m, melt_radius_m) if mode == "breakup" else 0.0
+    elif on and mode not in (True, "breakup", "crater_only", "growing", "growing_breakup"):
+        raise ValueError(f"crater_collimation must be true, 'wide', 'breakup', 'crater_only', 'growing' or 'growing_breakup', got {mode!r}")
+    tb = crown_breakup_ns(melt_depth_m, melt_radius_m) if mode in ("breakup", "growing_breakup") else 0.0
+    dyn = 1 if mode in ("growing", "growing_breakup") else 0  # v1x3 (review_1202 N2): geometry from lip_tables/crater.txt
     return [("CROWN_ON", 1 if on else 0), ("CRATER_D", d_um if on else 0.0), ("CRATER_R", r_um if on else 0.0),
-            ("CROWN_W", d_um if on else 0.0), ("CROWN_TB", tb)]
+            ("CROWN_W", d_um if on else 0.0), ("CROWN_TB", tb), ("CRATER_DYN", dyn)]
 
 
 def crown_breakup_ns(melt_depth_m: float, melt_radius_m: float) -> float:
@@ -144,6 +145,15 @@ def crown_breakup_ns(melt_depth_m: float, melt_radius_m: float) -> float:
     if not hit.size:
         raise ValueError("v1x2: crown never breaks within the measured curve")
     return float(tt[hit[0]] + float(P.get("t0_offset_shock")))
+
+
+def write_crater_table(melt_csv: Path, path: Path):
+    """v1x3 (review_1202 N2): crater depth and radius on the solver clock from the target model's melt history
+    (lipsim.target.build melt_history.csv; the target model runs on the solver clock). Columns: t [ns], D [um], R [um]."""
+    import pandas as pd
+    mh = pd.read_csv(melt_csv)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(f"{t:.4f} {d * 1e6:.5f} {r * 1e6:.5f}\n" for t, d, r in zip(mh.t_ns, mh.D_m, mh.R_m)))  # math (m -> um)
 
 
 def write_crown_table(path: Path, crater_only: bool = False):
@@ -265,7 +275,10 @@ def run_one(spec: dict, batch: dict, dry: bool = False) -> dict:
         (rd / "pluto.ini").write_text(make_ini(case_cfg, spec["grid"], spec["nec"], spec["tstop_ns"], spec.get("src_on", 1),
                                                 spec.get("rmax_par"), mvap, hmelt, rmelt))
         if (case_cfg.get("target") or {}).get("crater_collimation", False):
-            write_crown_table(rd / "lip_tables" / "crown.txt", crater_only=(case_cfg.get("target") or {}).get("crater_collimation") == "crater_only")
+            cmode = (case_cfg.get("target") or {}).get("crater_collimation")
+            write_crown_table(rd / "lip_tables" / "crown.txt", crater_only=cmode in ("crater_only", "growing"))
+            if cmode in ("growing", "growing_breakup"):
+                write_crater_table(src_out / "melt_history.csv", rd / "lip_tables" / "crater.txt")
         if ov:
             (rd / "overrides.json").write_text(json.dumps(ov, indent=1, sort_keys=True))
         if case_cfg["laser"].get("waveform"):

@@ -301,3 +301,7 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 ## 2026-12-01 23:40: user approved the review plan N1 + N2 (docs/review_1202.md)
 - **N1 = T057:** light and source audit, post-processing only. The new scripts/nearface_budget.py has a smoke result (cloud smoke grid, 30–70 ns): the near-face layer has T_hot ≈ 1e5 K; its NEC loss is 1–2% of the local laser power; its thick-limit σT⁴ flux would be 14–39× the local laser power. This points to energy trapping near the face (no radiative transfer). To be confirmed on production runs.
 - **N2 = T058:** growing crater, v1x3. Code and a cloud smoke run tonight, then 2 G0wr runs.
+
+## 2026-12-02 00:xx: minor v1x2 bug found while writing v1x3
+- In lip_apply_walls, the top height H used for choosing the mirror face still included the crown after its breakup time. Cells under the old crown base (R_c ≤ r < R_c + W, z < D) were therefore mirrored radially instead of across the top face z = D.
+- It affects only T056a after 150 ns, on a ring 4.8 µm wide at the rim top. T056a's shock and z90 equal T053's, both set before the breakup, so no conclusion changes. Fixed in v1x3.

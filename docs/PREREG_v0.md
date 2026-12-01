@@ -478,3 +478,20 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - T056b high_xc_G0wr: crater only, h ≡ 0. This separates the crater's effect on the shock from the crown's; T052 already accelerates the shock at 100 ns, while the crown is only 5–7 µm high.
   - Bracket for T056a: t_b with σ ± 5% and the criterion at age = 3 τ_c. This is reported if T056a passes; one run is used per declared variant.
 - **Adoption:** the PREREG primary-window rule (σz and σz/σx closer in at least 2/3 of the 80–300 ns frames) plus the no-spoil checks. The references are T055 (G0wr, no walls) for σx and L730/L300, and shock log-RMSE ≤ 0.10.
+
+## Growing crater (v1x3, T058), declared 2026-12-02 00:xx (UTC+8), before any result (review_1202 N2, user-approved)
+- **Why:** T056 shows the lift and the extra shock are locked in before about 120 ns. v1x imposes the final melt depth from t = 0, an upper bound on early confinement. All three independent analyses rank a time-dependent crater first.
+- **v1x3:**
+  - The crater depth D(t) and radius R(t) follow the 1D target model's own melt history in the same Picard iteration (lipsim.target.build melt_history.csv).
+  - D(t) is the area mean over the rings molten by t of each ring's running deepest contiguous liquid layer, kept non-decreasing. R(t) is the outermost molten ring by t. The crown wall thickness is D(t).
+  - Example (target it0, v1rs_high): D = 0.8 / 1.95 / 2.8 / 3.5 / 4.3 µm at 30 / 60 / 100 / 150 / 300 ns solver time.
+  - No free parameter.
+- **Runs (G0wr, reference T055):**
+  - T058a high_xg_G0wr: growing crater, no crown.
+  - T058b high_xgb_G0wr: growing crater plus the crown (measured spatter-top height) on the growing rim, removed at the capillary breakup time (as T056a).
+- **Adoption:** the current PREREG rule against T055 (primary window plus no-spoil checks, shock log-RMSE ≤ 0.10).
+- **Reported but not deciding:**
+  - The detachment metrics (z10/z50/z90, vertical skewness, row-sum peak height, with the face-row bracket) for the experiment and every run.
+  - The best-offset shock RMSE and the signed residuals.
+  - The axial and surface shock radii.
+  - The cumulative injected mass and energy (budget.csv).

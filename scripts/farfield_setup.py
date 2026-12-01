@@ -161,7 +161,7 @@ def main(argv=None):
             line = f"{w[0]:<12} 0"
         new.append(line)
     have = {ln.split()[0] for ln in new if ln.split()}
-    for k in ("CROWN_ON", "CRATER_D", "CRATER_R", "CROWN_W", "CROWN_TB"):  # v1x parameters absent from pre-v1x source inis (T054 workstation fix)
+    for k in ("CROWN_ON", "CRATER_D", "CRATER_R", "CROWN_W", "CROWN_TB", "CRATER_DYN"):  # v1x parameters absent from pre-v1x source inis (T054 workstation fix)
         if k not in have:
             new.append(f"{k:<12} 0")
     (o / "pluto.ini").write_text("\n".join(new) + "\n")

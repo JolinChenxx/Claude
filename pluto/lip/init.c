@@ -81,10 +81,38 @@ static double crown_height(double t_ns)
   return crown_h[crown_n - 1];
 }
 
+/* v1x3 (review_1202 N2): growing crater. lip_tables/crater.txt holds t_ns D_um R_um from the target model's melt history
+ * (lipsim.target.build melt_history.csv, written by lipsim.batch); depth, radius and crown wall thickness (= depth) follow it. */
+static int crater_n = -1;
+static double crater_t[4096], crater_D[4096], crater_R[4096];
+
+static void crater_geom(double t_ns, double *D, double *R)
+{
+  if (crater_n < 0) {
+    crater_n = 0;
+    FILE *fp = fopen("lip_tables/crater.txt", "r");
+    if (fp != NULL) {
+      while (crater_n < 4096 && fscanf(fp, "%lf %lf %lf", &crater_t[crater_n], &crater_D[crater_n], &crater_R[crater_n]) == 3) crater_n++;
+      fclose(fp);
+    }
+    if (crater_n == 0) { printLog("! v1x3: CRATER_DYN but lip_tables/crater.txt missing or empty\n"); QUIT_PLUTO(1); }
+  }
+  if (t_ns <= crater_t[0]) { *D = crater_D[0]; *R = crater_R[0]; return; }
+  for (int n = 1; n < crater_n; n++)
+    if (t_ns <= crater_t[n]) {
+      double f = (t_ns - crater_t[n - 1]) / (crater_t[n] - crater_t[n - 1]);
+      *D = crater_D[n - 1] + f * (crater_D[n] - crater_D[n - 1]);
+      *R = crater_R[n - 1] + f * (crater_R[n] - crater_R[n - 1]);
+      return;
+    }
+  *D = crater_D[crater_n - 1]; *R = crater_R[crater_n - 1];
+}
+
 int lip_is_solid(double r, double z, double t_ns)
 {
   if (g_inputParam[CROWN_ON] < 0.5) return 0;
   double D = g_inputParam[CRATER_D], Rc = g_inputParam[CRATER_R], W = g_inputParam[CROWN_W];
+  if (g_inputParam[CRATER_DYN] > 0.5) { crater_geom(t_ns, &D, &Rc); W = D; if (D <= 0.0 || Rc <= 0.0) return 0; }
   if (r < Rc) return 0;
   if (z < D) return 1;
   if (g_inputParam[CROWN_TB] > 0.0 && t_ns >= g_inputParam[CROWN_TB]) return 0;  /* v1x2: crown broken up (PREREG 2026-12-01) */
@@ -107,7 +135,8 @@ void lip_apply_walls(Data *d, Grid *grid)
 {
   if (g_inputParam[CROWN_ON] < 0.5) return;
   double D = g_inputParam[CRATER_D], Rc = g_inputParam[CRATER_R], W = g_inputParam[CROWN_W];
-  double H = D + crown_height(g_time);
+  if (g_inputParam[CRATER_DYN] > 0.5) { crater_geom(g_time, &D, &Rc); W = D; }   /* v1x3: same geometry as lip_is_solid */
+  double H = D + ((g_inputParam[CROWN_TB] > 0.0 && g_time >= g_inputParam[CROWN_TB]) ? 0.0 : crown_height(g_time));
   int i, j, k, nv;
   double *xr = grid->x[IDIR], *xz = grid->x[JDIR];
   int ilo = IBEG, ihi = IEND, jlo = JBEG, jhi = JEND;

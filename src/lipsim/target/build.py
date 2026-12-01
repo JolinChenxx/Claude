@@ -67,6 +67,18 @@ def main(argv=None):
     melt = {"melt_depth_axis_m": float(hm[0]),
             "melt_depth_mean_m": float((hm * A)[molten].sum() / A[molten].sum()) if molten.any() else 0.0,  # area mean over molten rings
             "melt_radius_m": float(r[molten].max()) if molten.any() else 0.0}
+    # v1x3 (review_1202 N2): melt history -> crater depth D(t) = area mean over the rings molten by t of their running
+    # deepest liquid layer, kept non-decreasing (a crater does not refill); crater radius R(t) = outermost molten ring by t
+    mh = o["melt_depth_hist"]
+    Dt, Rt = np.zeros(len(o["t"])), np.zeros(len(o["t"]))
+    for n in range(len(o["t"])):
+        mo = mh[n] > 0
+        if mo.any():
+            Dt[n] = (mh[n] * A)[mo].sum() / A[mo].sum()
+            Rt[n] = r[mo].max()
+    Dt, Rt = np.maximum.accumulate(Dt), np.maximum.accumulate(Rt)
+    keep = np.unique(np.linspace(0, len(o["t"]) - 1, min(len(o["t"]), 2001)).astype(int))  # num (table resolution)
+    (a.out / "melt_history.csv").write_text("t_ns,D_m,R_m\n" + "".join(f"{o['t'][k] * 1e9:.4f},{Dt[k]:.6e},{Rt[k]:.6e}\n" for k in keep))  # math (s -> ns)
     fields = {k: o[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A", "I_inc", "q_abs", "q_overcap", "mdot_bp")}
     np.savez_compressed(a.out / "target_source.npz", t=o["t"], r=r, trans_used=trans_used, **fields)
     write_bin(a.out / "target_source.bin", {"t": o["t"], "r": r}, {k: fields[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A")})
