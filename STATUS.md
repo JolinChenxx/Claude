@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T10:31:09+08:00 (UTC+8)
+- Card: none. Synced ws at 7be122d8. Inbox empty. T038 is ready for codex-desk. T056 is draft.
+- Checked T054 FF at 55,593.69 of 80,000 ns and all four T055 imaging jobs. All five were running.
+
 ## 2026-12-01T10:03:10+08:00 (UTC+8)
 - T053 wide-crown diagnostics delivered at ws b4ab6c4a. All 8,499,600 warnings reconcile by cell and step. Synced the report and review image. T053 is done.
 - T054 FF reached 52,423.71 of 80,000 ns. Four T055 imaging jobs were running. T038 is the only ready card and belongs to codex-desk.
@@ -120,7 +124,3 @@
 ## 2026-11-30T19:31:27+08:00 (UTC+8)
 - Resumed T054 at ws 46afbbb2 after the registry fix in dd037a63. Started T054_retest_setup at BelowNormal priority using the existing v1y build. The job runs the full workstation test suite, then prepares FF and FFc if tests pass. D: had 1975.9 GiB free. Verify both remaps before starting MPI.
 - T053 high_xr_G0wr reached 283.99 ns of 800 ns. The twelve image jobs for T052, T052b and T053 high_xw_G0w and the two outstanding diagnostic jobs were running. Inbox empty. T038 is assigned to codex-desk.
-
-## 2026-11-30T19:02:53+08:00 (UTC+8)
-- T053 high_xw_G0w reached 800 ns with registered rc 0. Registry pushed at aca81a8d. Started four imaging sets (2 workers each) with peak lift and one diagnostic job. high_xr_G0wr reached 217.49 ns of 800 ns. All eight T052/T052b image jobs and the T052b diagnostic job were running.
-- T054 v1y compiled successfully. Full pytest recorded 62 passes and one provenance failure across six size-scan configs. Marked blocked, pushed report and handoff at 4d11ed32 and copied the report to Sync. Inbox empty. The only ready card, T038, belongs to codex-desk.
