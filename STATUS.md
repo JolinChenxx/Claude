@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T22:31:05+08:00 (UTC+8)
+- T056: all four xb imaging jobs still running (~3 h 59 min); no output files yet. Four xc image sets and both diagnostic chains were already accepted. No new completions or launches.
+- ws synced at 5c2e8424; inbox empty. No ready card for this workstation: T038 belongs to codex-desk.
+
 ## 2026-12-01T22:01:55+08:00 (UTC+8)
 - T056: accepted all four xc imaging jobs, matched all 29 experimental times, checked offsets and finite band-b stacks. Archived 88 files; report and results pushed at f543e500 on ws.
 - Four xb imaging jobs still running (~3 h 29 min); both diagnostics already accepted. Inbox empty; the only ready card (T038) belongs to codex-desk. No new jobs started.
@@ -118,8 +122,4 @@
 
 ## 2026-12-01T07:30:51+08:00 (UTC+8)
 - Synced ws at 1880de52. Inbox empty. The four T053 radial imaging jobs, four T055 imaging jobs and T055 emission-layer diagnostic were running. T054 FF reached 37887.12 of 80000 ns.
-- The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T07:00:52+08:00 (UTC+8)
-- Synced ws at 1880de52. Inbox empty. All four T053 radial imaging jobs and all four T055 imaging jobs were running. T055 emission-layer diagnostic was still running. T054 FF reached 35757.64 of 80000 ns.
 - The only ready card, T038, belongs to codex-desk.
