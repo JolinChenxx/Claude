@@ -10,7 +10,7 @@
 #define  TIME_STEPPING                  RK2
 #define  NTRACER                        2   /* tr1 = Y_Cu; tr2 = v1m non-equilibrium electrons per Cu-atom mass (BD_ON) */
 #define  PARTICLES                      NO
-#define  USER_DEF_PARAMETERS            31
+#define  USER_DEF_PARAMETERS            32
 
 /* -- physics dependent declarations -- */
 #define  DUST_FLUID                     NO
@@ -51,6 +51,7 @@
 #define  CRATER_D                       28  /* um, crater depth below the original surface (model melt depth, source_meta melt_depth_mean_m) */
 #define  CRATER_R                       29  /* um, crater radius (model melt radius, source_meta melt_radius_m) */
 #define  CROWN_W                        30  /* um, crown wall thickness (declared = CRATER_D) */
+#define  CROWN_TB                       31  /* ns (solver clock), v1x2 crown breakup time: crown wall removed for t >= CROWN_TB; 0 = never (v1x) */
 #define  DROP_RL                        23  /* kg/m^3, liquid Cu density (registry cu_rho_liquid), v1r droplet number */
 
 /* -- supplementary constants (user editable) -- */

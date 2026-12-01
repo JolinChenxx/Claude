@@ -87,6 +87,7 @@ int lip_is_solid(double r, double z, double t_ns)
   double D = g_inputParam[CRATER_D], Rc = g_inputParam[CRATER_R], W = g_inputParam[CROWN_W];
   if (r < Rc) return 0;
   if (z < D) return 1;
+  if (g_inputParam[CROWN_TB] > 0.0 && t_ns >= g_inputParam[CROWN_TB]) return 0;  /* v1x2: crown broken up (PREREG 2026-12-01) */
   return (r < Rc + W && z < D + crown_height(t_ns));
 }
 

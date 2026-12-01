@@ -118,20 +118,43 @@ def crater_params(case_cfg: dict, melt_depth_m: float, melt_radius_m: float) -> 
     if mode == "wide":  # T053 bracket (PREREG 2026-11-30): crown at the wide-rim radius of imaging v2_rimw (single source)
         import yaml
         r_um = float(yaml.safe_load((REPO / "configs/imaging/v2_rimw.yaml").read_text())["numerics"]["rim_occlusion"]["half_width_um"])
-    elif on and mode is not True:
-        raise ValueError(f"crater_collimation must be true or 'wide', got {mode!r}")
+    elif on and mode not in (True, "breakup", "crater_only"):
+        raise ValueError(f"crater_collimation must be true, 'wide', 'breakup' or 'crater_only', got {mode!r}")
+    tb = crown_breakup_ns(melt_depth_m, melt_radius_m) if mode == "breakup" else 0.0
     return [("CROWN_ON", 1 if on else 0), ("CRATER_D", d_um if on else 0.0), ("CRATER_R", r_um if on else 0.0),
-            ("CROWN_W", d_um if on else 0.0)]
+            ("CROWN_W", d_um if on else 0.0), ("CROWN_TB", tb)]
 
 
-def write_crown_table(path: Path):
+def crown_breakup_ns(melt_depth_m: float, melt_radius_m: float) -> float:
+    """v1x2 (PREREG 2026-12-01): crown sheet of the melt volume V = pi R^2 D spread over the measured spatter-top height
+    h(t), thickness delta = V / (2 pi R h); it breaks at the first time its age t - t0 reaches the capillary time
+    sqrt(rho_l delta^3 / sigma) (t0 = first nonzero h). Returned on the solver clock (+ t0_offset_shock) in ns."""
+    import pandas as pd
+    sp = pd.read_csv(REPO / "data/exp/paper/spatter_top_fig4e1.csv", comment="#")
+    t, h = sp.t_ns.to_numpy(float), sp.h_um.to_numpy(float) * 1e-6  # math (um -> m)
+    V = np.pi * melt_radius_m ** 2 * melt_depth_m
+    rho, sig = float(P.get("cu_rho_liquid")), float(P.get("cu_surface_tension_liquid"))
+    t0 = float(t[np.argmax(h > 0)])
+    tt = np.linspace(t0, t[-1], 20001)  # num (fine time grid for the crossing)
+    hh = np.interp(tt, t, h)
+    ok = hh > 0
+    tc = np.full_like(tt, np.inf)
+    tc[ok] = np.sqrt(rho * (V / (2 * np.pi * melt_radius_m * hh[ok])) ** 3 / sig) * 1e9  # math (s -> ns)
+    hit = np.where((tt - t0) >= tc)[0]
+    if not hit.size:
+        raise ValueError("v1x2: crown never breaks within the measured curve")
+    return float(tt[hit[0]] + float(P.get("t0_offset_shock")))
+
+
+def write_crown_table(path: Path, crater_only: bool = False):
     """Measured spatter-top height (paper Fig. 4e1, data/exp/paper/spatter_top_fig4e1.csv, plume-image clock) on the solver
     clock: t_model = t_exp + t0_offset_shock. Two columns, t [ns] and h [um]."""
     import pandas as pd
     sp = pd.read_csv(REPO / "data/exp/paper/spatter_top_fig4e1.csv", comment="#")
     off = float(P.get("t0_offset_shock"))  # registry unit: ns
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(f"{t + off:.3f} {h:.3f}\n" for t, h in zip(sp.t_ns, sp.h_um)))
+    zero = crater_only  # v1x2 crater-only split (PREREG 2026-12-01): crown height 0 at all times
+    path.write_text("".join(f"{t + off:.3f} {0.0 if zero else h:.3f}\n" for t, h in zip(sp.t_ns, sp.h_um)))
 
 
 def make_ini(case_cfg: dict, level: str, nec: str, tstop_ns: float, src_on: int, rmax_par: float | None = None,
@@ -242,7 +265,7 @@ def run_one(spec: dict, batch: dict, dry: bool = False) -> dict:
         (rd / "pluto.ini").write_text(make_ini(case_cfg, spec["grid"], spec["nec"], spec["tstop_ns"], spec.get("src_on", 1),
                                                 spec.get("rmax_par"), mvap, hmelt, rmelt))
         if (case_cfg.get("target") or {}).get("crater_collimation", False):
-            write_crown_table(rd / "lip_tables" / "crown.txt")
+            write_crown_table(rd / "lip_tables" / "crown.txt", crater_only=(case_cfg.get("target") or {}).get("crater_collimation") == "crater_only")
         if ov:
             (rd / "overrides.json").write_text(json.dumps(ov, indent=1, sort_keys=True))
         if case_cfg["laser"].get("waveform"):
