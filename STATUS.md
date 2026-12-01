@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T22:01:55+08:00 (UTC+8)
+- T056: accepted all four xc imaging jobs, matched all 29 experimental times, checked offsets and finite band-b stacks. Archived 88 files; report and results pushed at f543e500 on ws.
+- Four xb imaging jobs still running (~3 h 29 min); both diagnostics already accepted. Inbox empty; the only ready card (T038) belongs to codex-desk. No new jobs started.
+
 ## 2026-12-01T21:31:18+08:00 (UTC+8)
 - T056: xb diagnostics finished (rc 0). Verified time coverage and file hashes for all three CSVs; both members' diagnostics are now archived. Updated interim report and pushed ws at e5e96e4d.
 - All eight image jobs still running (xb about 3 h, xc about 4 h 29 min). No new jobs launched. Inbox empty; T038 is ready but owned by codex-desk.
@@ -119,7 +123,3 @@
 ## 2026-12-01T07:00:52+08:00 (UTC+8)
 - Synced ws at 1880de52. Inbox empty. All four T053 radial imaging jobs and all four T055 imaging jobs were running. T055 emission-layer diagnostic was still running. T054 FF reached 35757.64 of 80000 ns.
 - The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T06:31:16+08:00 (UTC+8)
-- T055 shock tracking and laser deposition finished. Verified 321 shock samples through 800 ns and 81 deposition samples through 199.99 ns against the solver snapshot index. Archived both at ws 1880de52. T055 had four imaging jobs and the emission-layer diagnostic running.
-- All four T053 radial imaging jobs were running. T054 FF reached 33636.99 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
