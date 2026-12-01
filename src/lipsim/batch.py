@@ -121,9 +121,8 @@ def crater_params(case_cfg: dict, melt_depth_m: float, melt_radius_m: float) -> 
     elif on and mode not in (True, "breakup", "crater_only", "growing", "growing_breakup"):
         raise ValueError(f"crater_collimation must be true, 'wide', 'breakup', 'crater_only', 'growing' or 'growing_breakup', got {mode!r}")
     tb = crown_breakup_ns(melt_depth_m, melt_radius_m) if mode in ("breakup", "growing_breakup") else 0.0
-    dyn = 1 if mode in ("growing", "growing_breakup") else 0  # v1x3 (review_1202 N2): geometry from lip_tables/crater.txt
     return [("CROWN_ON", 1 if on else 0), ("CRATER_D", d_um if on else 0.0), ("CRATER_R", r_um if on else 0.0),
-            ("CROWN_W", d_um if on else 0.0), ("CROWN_TB", tb), ("CRATER_DYN", dyn)]
+            ("CROWN_W", d_um if on else 0.0), ("CROWN_TB", tb)]  # v1x3: growing geometry = lip_tables/crater.txt (write_crater_table)
 
 
 def crown_breakup_ns(melt_depth_m: float, melt_radius_m: float) -> float:
