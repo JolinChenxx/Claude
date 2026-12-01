@@ -332,3 +332,17 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - L730/L300 0.349 against 0.208: worse by 0.14, FAIL.
   - Shock 0.265: FAIL. Not adopted.
 - **T056 done:** crater only is a near-miss (shock 0.105); breakup is the same as the permanent crown, with an even slower late decay.
+
+## 2026-12-02 04:4x: T057 done (N1 audit)
+- **Post-pulse gross evaporation:** 4.28% (T055) and 4.15% (T056b). The hot foot is negligible by mass, so B1 is deprioritised.
+- **Near-face trapping during the pulse:** NEC loss is 0.6–4.6% of the deposited laser power; the thick-limit upper bound is 4–24×. This supports B2 (radiation transport) as the next physics.
+- **Self-absorbed emission height percentiles, unblurred (emission_layers):**
+
+  | plume clock | T055 z10 / z50 / z90 (µm) | T056b crater only z10 / z50 / z90 (µm) |
+  |---|---|---|
+  | 80 ns | 19 / 65 / 138 | 9 / 98 / 166 |
+  | 150 ns | 25 / 87 / 143 | 54 / 127 / 219 |
+  | 300 ns | 29 / 141 / 228 | 41 / 172 / 271 |
+
+  At 150 ns the crater creates a near-face dark layer (z10 = 54 µm, and only 0.3% of the light below 10 µm). This is a first detachment signature.
+- **Composition:** Cu II dominates band b at 80–150 ns and Cu I late (90% at 730 ns). The late decay is a Cu I cooling issue (B3 is tied to cooling and radiation).
