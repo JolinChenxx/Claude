@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T15:03:07+08:00 (UTC+8)
+- T054: verified both 80,000 ns endpoints, all 20 rank logs, CSV, summary and plot. Handed off for review at ws 999e57e2 and synced the report and figure. T055 is now done.
+- T056_batch still running: xb 162.9994 and xc 171.4832 of 800 ns. No inbox instructions. T038 is ready for codex-desk only.
+
 ## 2026-12-01T14:33:28+08:00 (UTC+8)
 - T055 finished at 800 ns. All four imaging jobs exited 0. Verified the frame axes, stacks and diagnostics, delivered the report and handoff at ws f7742dd3, and synced the report. Card is in review.
 - T054 FF and FFc reached 80,000 ns. Started the joint postprocessing job T054_shock_long (PID 42240). Next pass verify outputs and finish the report with rank warning counts and wall times. T056 xb reached 104.00 ns and xc 93.50 ns of 800 ns. The only ready card, T038, belongs to codex-desk.
@@ -119,8 +123,3 @@
 ## 2026-12-01T00:01:34+08:00 (UTC+8)
 - Processed T055 handoff and pushed running lock aaef49c0. Started T055_batch (PID 3520), 16 ranks, target 800 ns. Input check at launch: Generated inputs pending verification next pass.
 - T052b is done after Claude review. T053 had four wide-member imaging jobs and five radial-member retries active. T054 FF and FFc reached 9184.35 ns and 27985.15 ns respectively. T038 belongs to codex-desk.
-
-## 2026-11-30T23:35:08+08:00 (UTC+8)
-- Delivered T052b report, handoff and four matched image sets at ws 72024402. Report synced. Card blocked for physics review. Shock log-RMSE 0.27020 and late width deviations 12.2–16.8% exceed the limits.
-- T053 radial image pools exited 1 (BrokenProcessPool). Diagnostic chain exited -1066598273. Verified and archived 321 shock and 81 laser-deposition rows at 5e0f44ef. Started four radial imaging retries and emission_layers alone with conda Library/bin on PATH. New jobs have the _retry1 suffix and original logs are preserved. Four wide-member imaging jobs still running at inspection.
-- T054 FF reached 7588.63 ns and FFc reached 22796.91 ns. Inbox empty. T038 belongs to codex-desk.
