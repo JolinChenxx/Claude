@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T11:01:27+08:00 (UTC+8)
+- Card: none. Synced ws at 7be122d8. Inbox empty. The only ready card, T038, belongs to codex-desk. T056 is draft.
+- T054 FF reached 58,725.77 of 80,000 ns. All four T055 imaging jobs were running.
+
 ## 2026-12-01T10:31:09+08:00 (UTC+8)
 - Card: none. Synced ws at 7be122d8. Inbox empty. T038 is ready for codex-desk. T056 is draft.
 - Checked T054 FF at 55,593.69 of 80,000 ns and all four T055 imaging jobs. All five were running.
@@ -120,7 +124,3 @@
 ## 2026-11-30T20:03:17+08:00 (UTC+8)
 - T054 passed all 63 tests with the compiler on PATH. Both remaps start at 800 ns. FF matches 925x925. FFc has 462x462 cells ending at 29980 um. The card specifies 463x463. Marked blocked, pushed the report and question at fff109fa, and synced the report.
 - Archived T052b diagnostics at 8b3cba76 after checking 321 shock frames and 81 frames each for deposition and emission. T053 high_xr_G0wr reached 342.00 ns of 800 ns. All twelve image jobs and the T053 wide-member diagnostic job were running. Inbox empty. T038 is assigned to codex-desk.
-
-## 2026-11-30T19:31:27+08:00 (UTC+8)
-- Resumed T054 at ws 46afbbb2 after the registry fix in dd037a63. Started T054_retest_setup at BelowNormal priority using the existing v1y build. The job runs the full workstation test suite, then prepares FF and FFc if tests pass. D: had 1975.9 GiB free. Verify both remaps before starting MPI.
-- T053 high_xr_G0wr reached 283.99 ns of 800 ns. The twelve image jobs for T052, T052b and T053 high_xw_G0w and the two outstanding diagnostic jobs were running. Inbox empty. T038 is assigned to codex-desk.
