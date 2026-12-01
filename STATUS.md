@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T06:32:21+08:00 (UTC+8)
+- T058 high_xg_G0wr reached 800 ns with rc 0. Verified the input hash and final snapshot. Started four imaging and peak-lift jobs plus one diagnostic chain. All five waveform post-processing jobs were running.
+- T058_batch and T058cd_batch are active. At inspection high_xgb_G0wr had reached 258.4939 ns and high_xg_G0wrr 368.4829 ns. Two of four solvers have finished.
+- Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-02T06:01:47+08:00 (UTC+8)
 - T058 high_wfxg_G0wr reached 800 ns with rc 0. Verified the registry row, input hash and final snapshot. Pushed the registry and report on ws (e5a3b666). Launched four waveform imaging jobs at three workers each plus one diagnostic chain.
 - T058_batch and T058cd_batch remain active. Solver times in ns at inspection were 775.99 for high_xg_G0wr, 198.5 for high_xgb_G0wr and 299.98 for high_xg_G0wrr.
@@ -129,7 +134,3 @@
 ## 2026-12-01T16:00:50+08:00 (UTC+8)
 - Card: none. Synced ws at 24037dce. Inbox empty. T038 is ready for codex-desk, not this workstation.
 - T056_batch (PID 39644) running. Latest budget times: high_xb_G0wr 306.5000 ns and high_xc_G0wr 444.9984 ns of 800 ns.
-
-## 2026-12-01T15:31:08+08:00 (UTC+8)
-- Card: none. Synced ws at 24037dce. Inbox empty. The only ready card, T038, belongs to codex-desk.
-- T056_batch still running: high_xb_G0wr reached 232.9885 ns and high_xc_G0wr reached 268.9815 ns of 800 ns. Neither member requires a restart.
