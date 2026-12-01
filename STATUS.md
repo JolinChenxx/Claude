@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-01T23:03:00+08:00 (UTC+8)
+- T057: accepted 6/8 CSVs and pushed interim audit plus source-definition question on ws (32f5e63a). Both original layers jobs exited with 0xC06D007F; T055 one-frame test passed with lipsim Library/bin on PATH. Started single-thread background replacements T057_{T055,T056}_layers_env1, preserving original logs. No solver runs.
+- Four T056 xb imaging jobs still running (~4 h 29 min). Inbox empty. T058 is draft: 32 cores kept available. T038 belongs to codex-desk.
+
 ## 2026-12-01T22:34:30+08:00 (UTC+8)
 - T057: pushed running lock 8c843739, then launched six single-threaded background diagnostics (T057_{T055,T056}_{nearface,species,layers}) on T055 high_u_G0wr and T056 high_xc_G0wr. No solver started. Inbox instruction acknowledged on ws at 4553f241.
 - Four T056 xb image jobs still running (~4 h). Leave 32 physical cores available for T058 (not on ws at launch); T038 is owned by codex-desk.
@@ -119,7 +123,3 @@
 ## 2026-12-01T08:30:53+08:00 (UTC+8)
 - Synced ws at 282ecf4e. Inbox empty. All four T053 radial imaging jobs and four T055 imaging jobs were running. T054 FF reached 43247.51 of 80000 ns.
 - The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-01T08:01:12+08:00 (UTC+8)
-- T055 diagnostic chain exited 0. Verified all 81 emission-layer timestamps through 199.99 ns against the solver index and checked the ordering of the three emission heights. Archived the CSV at ws 282ecf4e. All three T055 diagnostics are now available.
-- Four T053 radial imaging jobs and four T055 imaging jobs were running. T054 FF reached 40280.58 of 80000 ns. Inbox empty. The only ready card, T038, belongs to codex-desk.
