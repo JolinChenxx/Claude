@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T04:00:56+08:00 (UTC+8)
+- T057 has seven accepted CSVs. The remaining T055 emission-layer diagnostic is running after 4 h 58 min.
+- Both T058 batches are running. Solver times in ns are 332.49 for high_xg_G0wr, 119 for high_xgb_G0wr, 98.5 for high_xg_G0wrr and 320.99 for high_wfxg_G0wr.
+- Synced ws at a5fa55a2. Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-02T03:30:50+08:00 (UTC+8)
 - T057 has seven accepted CSVs. The remaining T055 emission-layer diagnostic is running after 4 h 28 min.
 - Both T058 batches are running. Solver times in ns are 256.49 for high_xg_G0wr, 116.5 for high_xgb_G0wr, 88 for high_xg_G0wrr and 241.49 for high_wfxg_G0wr.
@@ -126,7 +131,3 @@
 ## 2026-12-01T13:32:12+08:00 (UTC+8)
 - Card: none. Synced ws at 19de50ad. Inbox empty. The only ready card, T038, belongs to codex-desk.
 - T054 FF reached 75,060.01 of 80,000 ns. All four T055 imaging jobs were running. T056 xb reached 61.49954 ns and xc reached 57.49950 ns of 800 ns. Both members continue in T056_batch.
-
-## 2026-12-01T13:06:19+08:00 (UTC+8)
-- T056_batch remains running (PID 39644). Validated both generated pluto.ini files and crown tables. Each uses 188 radial cells, CRATER_R=9.565217391 and CROWN_W=4.789533757. T056 xb has CROWN_TB=150.49 ns and the expected nonzero crown table. T056 xc has CROWN_TB=0 and all crown heights zero. Latest budgets are 44.999 ns (xb) and 44.499 ns (xc).
-- T054 FF reached 71,795.68 of 80,000 ns. All four T055 imaging jobs were running. T038 is ready for codex-desk. No new inbox note.
