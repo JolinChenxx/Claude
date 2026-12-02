@@ -435,3 +435,10 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - Physics: emission z50 rises 40 µm at 80–110 ns, but band-b brightness falls 20–160×. The upper-bound loss mostly removes heat instead of reshaping the plume.
 - **Reading:** the final verdict waits for UB-b, as the rule names "UB-a or UB-b". If UB-b also misses, radiation is excluded as the main cause and no full radiation-transport development follows.
 - Figures: results/report_1202n/figs/ (frames_window, frames_all, curves, window_bars, shock).
+
+## 2026-12-02 23:2x: independent review of the v1x4 code (desk PC, astra high)
+- docs/review_v1x4_astra.md. No finding invalidates T060/T061 at the pre-declared tolerances; the running builds stay as they are.
+- For the next build (v1x5), not to be applied to the running cards:
+  - a guard that logs and aborts when a hand-over finds no receiver;
+  - a ConsToPrim check on the receiver;
+  - a per-hand-over Cu counter to locate the −0.06% residual of the growing ring.
