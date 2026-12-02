@@ -1,0 +1,1 @@
+Speed audit in tasks/T061.report.md: at 50-90 ns T061 uses fewer steps, but takes 0.592 vs 0.246 wall seconds/step; this does not isolate contention. T058 imaging stopped as directed, leaving 28 solver ranks + 24 imaging workers = 52/64.
