@@ -421,3 +421,17 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   4. A growing ring thinner than one cell flickered on and off. It is now at least one cell wide, and swept gas is handed to the fluid cell above.
 - Energy note: with conservative walls the static crown keeps more energy than the wall-free run at 44.5 ns (E_int 6.16e-5 against 5.14e-5 code units). The mirror wall had lost energy as well as Cu (4.41e-5). So the mirror-wall results (T052–T058) understate wall confinement in mass and in energy. Their verdicts stay void; T060 replaces them.
 - T060 dispatched: high_xg4 (growing crater only, main), high_xc4 (static crater), high_x4 (static crown), all on G0wr with build_v1x4.
+
+## 2026-12-02 22:xx: T059 UB-a (radiation upper bound, thin-emission limiter) images; interim reading
+- Image set image_v2r_t28, metrics_b_sa_high. Primary window 80–300 ns, 8 frames:
+  - σz is closer to the experiment in 6/8 frames, σz/σx in 6/8.
+  - Mean |Δσz| 52.6 → 44.8 µm: −15% of the T055 gap.
+  - Mean |Δ(σz/σx)| 0.396 → 0.384: −3%.
+  - The pre-declared bar for radiation to be a viable lever is −25% (|Δσz| ≤ 39 µm or |Δ(σz/σx)| ≤ 0.30). **UB-a misses it.**
+- No-spoil checks:
+  - σx +15% at 150 ns (fails ±10%); +7% at 200 ns, −3% at 250 ns, −5% at 300 ns.
+  - L730/L300 0.208 → 0.260 (worse by 0.052, fails).
+  - Shock log-RMSE 0.171 (fails; T055 0.092). R(800 ns) is 649 µm against T055's 714.
+- Physics: emission z50 rises 40 µm at 80–110 ns, but band-b brightness falls 20–160×. The upper-bound loss mostly removes heat instead of reshaping the plume.
+- **Reading:** the final verdict waits for UB-b, as the rule names "UB-a or UB-b". If UB-b also misses, radiation is excluded as the main cause and no full radiation-transport development follows.
+- Figures: results/report_1202n/figs/ (frames_window, frames_all, curves, window_bars, shock).
