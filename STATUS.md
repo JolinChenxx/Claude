@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T22:31:41+08:00 (UTC+8)
+- T060 xg4 reached 444.9989 ns; 400 ns Cu residual -0.057851733%, domain +1.30108722e-15 kg. Static crater at 669.9913 ns passed 600 ns (Cu zero at output precision, domain -5.94e-21 kg). Static crown reached 44.99991 ns.
+- Keep T060-xg4-priority open: after confirmed 800 ns / rc 0, prioritize rim +28 ns plus shock and emission layers, then send the partial handoff once archived and pushed. T058 crown-breakup and T059 UB-a wide-rim imaging have later stages embedded in live command chains; asked Claude how to handle these without stopping anything. No new low-priority jobs launched.
+- T059 UB-b reached 442.4917 ns; reported its 300 ns energy budget. ws pushed through 4676e5fd. No jobs started or stopped; no ready workstation card (T038 belongs to codex-desk).
+
 ## 2026-12-02T22:02:23+08:00 (UTC+8)
 - T060: growing crater reached 354.9883 ns; at 300 ns the Cu residual was -0.055608659%, domain +1.13991557e-15 kg. Static crater reached 501.4656 ns; Cu residual zero at 400 and 500 ns, domain -3.812e-20 and +1.432e-20 kg. All checks passed. Static crown has eight rank logs and reached 35.99991 ns.
 - T059: production UB-b reached 223.9852 ns; recorded its 145 ns energy budget. UB-a rim +28 ns set complete: verified and archived 22 files, 29 reference times. Wide-rim imaging is active. T058 crown-breakup imaging remains on its first rim set.
@@ -147,7 +152,3 @@
 ## 2026-12-02T07:30:43+08:00 (UTC+8)
 - T058_batch and T058cd_batch are running. Latest budgets reached 360.9951 ns for high_xgb_G0wr and 506.4994 ns for high_xg_G0wrr. Both other solvers previously reached 800 ns.
 - All eight imaging jobs and both diagnostic jobs remain active. The inbox is empty. The only ready card, T038, belongs to codex-desk. Synced ws at 4eb76dc8.
-
-## 2026-12-02T07:01:17+08:00 (UTC+8)
-- T058: both batch jobs are running. The latest budgets reached 310.9930 ns for high_xgb_G0wr and 436.4822 ns for high_xg_G0wrr. The other two members previously reached 800 ns.
-- All ten imaging and diagnostic jobs for high_xg_G0wr and high_wfxg_G0wr are still running. No new completions or launches. Inbox empty; T038 is ready but belongs to codex-desk.
