@@ -2,7 +2,7 @@
 id: T058
 title: v1x3 growing crater (high_xg_G0wr) + with crown breakup (high_xgb_G0wr), plus robustness members xg on G0wrr and the waveform member wfxg; 800 ns, images + diagnostics
 owner: codex
-status: running
+status: blocked
 started: 2026-12-01T23:32:01+08:00
 depends: []
 milestone: D2
