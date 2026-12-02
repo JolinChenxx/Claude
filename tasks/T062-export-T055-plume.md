@@ -22,12 +22,9 @@ The user wants an export of the finished T055 wall-free high-fluence run for an 
    - T_valid, and whether the initial frame is flagged;
    - the crop sizes n_r, n_z and the extents;
    - p at the far corner of frame 0 ≈ 101325 Pa.
-3. Upload the zip, and separately the 300–700 ns npz, so the user can download them:
-   - preferred: a GitHub release on JolinChenxx/Claude, tag `data-T055-plume-v1`, target ws, with the two files as assets (`gh release create ... --notes-file MANIFEST.json`);
-   - if gh or the upload is not available, leave the files in D:/Sync/T062_T055_export/ and say so.
-   - Do not commit the large files to git.
+3. Where to put the files (user's choice, 2026-12-02): keep them only in D:/Sync/T062_T055_export/, which the --out of step 1 already writes. No GitHub release, no other upload. Do not commit the large files to git.
 4. Commit MANIFEST.json as results/T055/high_u_G0wr/it2/export_T062/MANIFEST.json. Write tasks/T062.report.md with:
-   - the download location(s);
+   - the folder path and the file list;
    - the zip's SHA-256 and size, and those of the subset file;
    - the coverage (frames, first/last time, dt range, crop extents);
    - the T_invalid frames and missing files;
@@ -37,5 +34,5 @@ The user wants an export of the finished T055 wall-free high-fluence run for an 
 ## Acceptance
 - The zip and MANIFEST exist.
 - The SHA-256 values in the report match the files.
-- The download location works, or the reason it could not be made is stated.
+- The files are in D:/Sync/T062_T055_export/.
 - Nothing in D:/sim_runs/T055 changed.
