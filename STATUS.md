@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T09:32:27+08:00 (UTC+8)
+- Claimed T059 and pushed the running lock at 6b6ce904. Started T059_build (PID 44936) with eight build workers and the full pytest suite queued after compilation. Check its exit status and core availability before starting the T059 solver runs.
+- T058_batch and T058cd_batch are running. Latest solver times were 538.9945 ns for high_xgb_G0wr and 541.4946 ns for high_xg_G0wrr. Eight imaging jobs are active across the two completed members. The two diagnostic chains have finished and their results were archived on earlier passes.
+- T038 belongs to codex-desk.
+
 ## 2026-12-02T09:02:05+08:00 (UTC+8)
 - T058 high_xg_G0wr diagnostics finished with exit code 0. Verified every output time against the solver snapshots and archived the three CSVs on ws at bfd99edf.
 - Both solver batches and eight imaging jobs are running. Latest solver times were 488.9930 ns for high_xgb_G0wr and 517.9990 ns for high_xg_G0wrr. The other two solvers reached 800 ns.
@@ -132,7 +137,3 @@
 ## 2026-12-01T19:01:42+08:00 (UTC+8)
 - T056: xc diagnostics exited 0. Validated and archived all three tables. All-region ConsToPrim counts reconcile by cell and 1,000-step bin (xb 523,468; xc 142,203). The breakup fluid-region histogram is still pending.
 - Both production runs reached 800 ns. At inspection all eight imaging jobs and the xb diagnostics job were running. No new jobs started. Inbox empty. T038 belongs to codex-desk.
-
-## 2026-12-01T18:31:56+08:00 (UTC+8)
-- T056_batch finished, both members rc 0 at 800 ns. Verified xb endpoint and all 16 Done records. Pushed its registry row (d5dabc42) and interim production report (f7a6d523). Started four T056_xb_image jobs and T056_xb_diag. All four xc imaging jobs and xc diagnostics were still running at inspection.
-- Card remains running pending postprocessing and comparisons. Inbox empty; the only ready card, T038, belongs to codex-desk.
