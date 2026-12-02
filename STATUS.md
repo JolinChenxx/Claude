@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T15:03:07+08:00 (UTC+8)
+- T058 copper audit completed for ten production runs at six requested times. Archived 22 files for high_xg_G0wr zero-offset imaging. Eight imaging jobs were running at inspection. The wall-model verdict awaits conservation review.
+- T059 UB-a reached 122.9937 ns and production UB-b reached 58.49995 ns. The eight-rank UB-b remains queued in the original batch. Its stop instruction stays open.
+- T038 belongs to codex-desk and is the only ready card.
+
 ## 2026-12-02T14:33:49+08:00 (UTC+8)
 - T058 report now includes the axial shock comparison for all four members, with four historical reference scores reproduced at +28 ns. Nine imaging jobs were active at inspection.
 - T059 UB-a reached 99.99992 ns and production UB-b reached 54.99996 ns. The original UB-b remains queued. Its stop instruction stays open.
@@ -143,7 +148,3 @@
 ## 2026-12-02T00:01:45+08:00 (UTC+8)
 - T058: v1x3 MPI build succeeded; all 63 tests passed in 39.24 s. Started separate T058_batch (PID 9192) and T058cd_batch (PID 36112), two 16-rank members per batch. No solver time or geometry accepted at launch. Acknowledged inbox and pushed interim report: ws c688242c.
 - Four T056 xb imaging jobs (~5 h 29 min) and two T057 layers jobs (~58 min) still running at check. No repeat launches. T038 is owned by codex-desk; no other ready codex card.
-
-## 2026-12-01T23:32:49+08:00 (UTC+8)
-- T057: applied the gross-mass clarification and reran only the two near-face jobs. Verified post-pulse shares: T055 4.2826%, T056 xc 4.1517%; updated report/source tables on ws (83699708). Both layer jobs remained running (~28 min). Four T056 xb imaging jobs were running (~4 h 59 min).
-- T058 became ready during sync. Pushed lock fbad703a and started T058_build (8 threads, v1x3 MPI build then full tests). No production runs launched before build/test acceptance. Keep T058 inbox reminder until both batch launches are handled. T038 belongs to codex-desk.
