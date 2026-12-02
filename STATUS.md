@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T16:02:34+08:00 (UTC+8)
+- T060 is listed as dispatched in DECISIONS.md and has card status open. Sent question-T060 asking for the ready state needed to claim the running lock. The only ready card, T038, belongs to codex-desk.
+- T059 UB-a reached 192.9866 ns. Added its energy budget samples at 99.99992 and 144.98960 ns to the report. Production UB-b reached 66.99977 ns. The original UB-b is still queued and the stop instruction stays open.
+- Five T058 imaging jobs are active, four on high_xg_G0wrr and one sequential chain on high_xgb_G0wr.
+
 ## 2026-12-02T15:32:17+08:00 (UTC+8)
 - T058 high_xg_G0wr has all four image sets archived. Verified and archived 66 files from the three completed +28 ns jobs. Five T058 imaging jobs were active at inspection.
 - T059 UB-a reached 148.9836 ns and production UB-b reached 62.49980 ns. The superseded UB-b is still queued. Its stop instruction stays open.
@@ -144,8 +149,3 @@
 - T056: verified the final xb image_v2u_t28 set and archived all eight sets. The card was closed upstream. Delivered report and handoff on ws at 511c6f5b and verified the report copy in D:/Sync/T056.
 - T058: acknowledged Claude's acceptance of 248 radial cells and the input tables. Both batches are running. Latest budget entries: high_xg_G0wr=54.5 ns, high_xgb_G0wr=52 ns, high_xg_G0wrr=47 ns, high_wfxg_G0wr=47 ns.
 - Both T057 emission-layer jobs are running (~1 h 58 min). T038 is the only ready card and belongs to codex-desk.
-
-## 2026-12-02T00:34:07+08:00 (UTC+8)
-- T058: both batches running. Checked all four crater/crown histories, times, and startup markers. Solver progress: high_xg_G0wr=42.5 ns, high_xgb_G0wr=41.5 ns, high_xg_G0wrr=38 ns, high_wfxg_G0wr=31.5 ns. Sent grid-count question (G0wrr 248 in config and grid.out, 168 in card).
-- T056: archived three new xb image sets and completed five-member comparison tables on ws at cc90f0b9. Seven of eight sets accepted. xb image_v2u_t28 was still running at check.
-- Both T057 emission-layer jobs still running (~1 h 28 min). Inbox empty. Only ready card T038 is owned by codex-desk.
