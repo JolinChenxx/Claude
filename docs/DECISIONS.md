@@ -392,3 +392,12 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - σx changes −1% to +3%.
   - L730/L300 0.258 → 0.172.
   - Shock 0.229 (its waveform base is 0.192).
+
+## 2026-12-02 15:xx: wall mirror is not mass-conservative (affects T052–T058)
+- Cloud smoke runs at 44.5 ns (smokew), M_Cu − M_src:
+  - wall-free: 0 (exact);
+  - static crown (v1x): −6.1e-14 of 1.41e-13 (43% of the evaporated Cu lost);
+  - growing crater v1x3 and v1x3b: about −3.8e-14 (24%).
+- **Cause:** solid cells are reset to mirror states only at the end of LipSource. During the RK hydro stages, fluid flows into solid cells, and that mass is deleted at the next reset. The v1x3b ring fix removes the outer-sweep defect but not this leak.
+- **Consequence:** all wall-model results (T052, T053, T056, T058) carry a numerical Cu sink of unknown production size. Their verdicts are on hold until the production M_Cu − M_src is known and a conservative wall exists. Plan: a stage-consistent mirror, i.e. PLUTO internal-boundary cells reset before every RK stage, so the HLLC normal mass flux at the wall is zero by symmetry.
+- T060 is not dispatched yet.
