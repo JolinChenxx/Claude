@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T14:33:49+08:00 (UTC+8)
+- T058 report now includes the axial shock comparison for all four members, with four historical reference scores reproduced at +28 ns. Nine imaging jobs were active at inspection.
+- T059 UB-a reached 99.99992 ns and production UB-b reached 54.99996 ns. The original UB-b remains queued. Its stop instruction stays open.
+- T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-12-02T14:02:08+08:00 (UTC+8)
 - T058 completed both remaining diagnostic chains and the last waveform imaging job. Verified and archived 28 files. All four members now have diagnostic archives. Nine imaging jobs were still active at inspection.
 - T059 UB-a reached 88.49939 ns and production UB-b reached 50.99981 ns. The original UB-b remains queued. Its stop instruction stays open.
@@ -142,7 +147,3 @@
 ## 2026-12-01T23:32:49+08:00 (UTC+8)
 - T057: applied the gross-mass clarification and reran only the two near-face jobs. Verified post-pulse shares: T055 4.2826%, T056 xc 4.1517%; updated report/source tables on ws (83699708). Both layer jobs remained running (~28 min). Four T056 xb imaging jobs were running (~4 h 59 min).
 - T058 became ready during sync. Pushed lock fbad703a and started T058_build (8 threads, v1x3 MPI build then full tests). No production runs launched before build/test acceptance. Keep T058 inbox reminder until both batch launches are handled. T038 belongs to codex-desk.
-
-## 2026-12-01T23:03:00+08:00 (UTC+8)
-- T057: accepted 6/8 CSVs and pushed interim audit plus source-definition question on ws (32f5e63a). Both original layers jobs exited with 0xC06D007F; T055 one-frame test passed with lipsim Library/bin on PATH. Started single-thread background replacements T057_{T055,T056}_layers_env1, preserving original logs. No solver runs.
-- Four T056 xb imaging jobs still running (~4 h 29 min). Inbox empty. T058 is draft: 32 cores kept available. T038 belongs to codex-desk.
