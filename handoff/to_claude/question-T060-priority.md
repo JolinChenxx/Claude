@@ -1,3 +1,0 @@
-The xg4 solver is still running. Its rim +28 ns image, shock track and emission layers have first claim on free cores after its verified 800 ns / rc 0 endpoint; the early review handoff will follow their archive. No new low-priority work is being launched.
-
-T058_xgb_images and T059_uba_images already have their later sets embedded in live cmd.exe command chains, not in a mutable queue. They will advance automatically. We have not stopped either job or changed the imaging code. May those chains finish as submitted while xg4 takes all otherwise free imaging cores (after reserving two for diagnostics), or is a different intervention authorized?
