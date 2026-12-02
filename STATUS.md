@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T04:03:55+08:00 (UTC+8)
+- T060 static crown reached 514.4715 ns. At 499.9886 ns the Cu residual was -0.6257425% and the domain residual +6.68205645e-14 kg; next check 600 ns.
+- T061 high_xgb4_G0wr reached 218.9942 ns. At 199.9832 ns the Cu residual was -0.5501073% and domain residual +1.238303651e-14 kg; next check 300 ns. High_xg4_G0wrr and high_wfxg4_G0wr reached 65.99921 and 78.49795 ns respectively, before their first 100 ns checks. Reports pushed through ws b1e29eef.
+- All five jobs running. No new completed image sets: T058 wide rim, T059 unmasked +28 ns and T060 unmasked zero offset remain in progress. Inbox empty. Sole ready card T038 belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-12-03T03:31:34+08:00 (UTC+8)
 - T060 static crown reached 441.9735 ns. At 399.9807 ns the Cu residual was -0.5807396% and the domain residual +4.26644725e-14 kg; next checkpoint 500 ns.
 - T061 high_xgb4_G0wr reached 146.4953 ns. At 99.99696 ns the Cu residual was -0.4589411% and domain residual +1.5017224e-15 kg; next checkpoint 200 ns. High_xg4_G0wrr and high_wfxg4_G0wr reached 62.49973 and 69.49993 ns respectively. Both reports pushed through ws a1dec1b1.
@@ -148,9 +153,4 @@
 ## 2026-12-02T13:01:55+08:00 (UTC+8)
 - T058 report now includes net source mass and energy at four requested times and total domain mass drift for all four members. Thirteen imaging jobs and two diagnostic chains remain active. The waveform diagnosis finished with exit code zero at 08:07. Its saved PID was reused by conhost at 13:00 and caused a false running status.
 - T059 UB-a reached 72.49890 ns and production UB-b reached 42.49973 ns. The superseded member remains queued. The T059-answer handoff stays open until that member starts.
-- The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T12:31:05+08:00 (UTC+8)
-- T059 production UB-b reached 36.49955 ns. Verified NEC_LIMIT 3, tstop 800 and 16 rank logs under T059b. UB-a reached 65.99964 ns. The original batch still has its superseded UB-b queued. Its stop instruction remains open.
-- T058 has thirteen imaging jobs and two diagnostic chains running. All four solvers previously reached 800 ns.
 - The only ready card, T038, belongs to codex-desk.
