@@ -118,11 +118,11 @@ def crater_params(case_cfg: dict, melt_depth_m: float, melt_radius_m: float) -> 
     if mode == "wide":  # T053 bracket (PREREG 2026-11-30): crown at the wide-rim radius of imaging v2_rimw (single source)
         import yaml
         r_um = float(yaml.safe_load((REPO / "configs/imaging/v2_rimw.yaml").read_text())["numerics"]["rim_occlusion"]["half_width_um"])
-    elif on and mode not in (True, "breakup", "crater_only", "growing", "growing_breakup"):
-        raise ValueError(f"crater_collimation must be true, 'wide', 'breakup', 'crater_only', 'growing' or 'growing_breakup', got {mode!r}")
+    elif on and mode not in (True, "breakup", "crater_only", "growing", "growing_breakup", "growing_sunk"):
+        raise ValueError(f"crater_collimation must be true, 'wide', 'breakup', 'crater_only', 'growing', 'growing_breakup' or 'growing_sunk', got {mode!r}")
     tb = crown_breakup_ns(melt_depth_m, melt_radius_m) if mode in ("breakup", "growing_breakup") else 0.0
     return [("CROWN_ON", 1 if on else 0), ("CRATER_D", d_um if on else 0.0), ("CRATER_R", r_um if on else 0.0),
-            ("CROWN_W", d_um if on else 0.0), ("CROWN_TB", tb)]  # v1x3: growing geometry = lip_tables/crater.txt (write_crater_table)
+            ("CROWN_W", (-1.0 if mode == "growing_sunk" else d_um) if on else 0.0), ("CROWN_TB", tb)]  # T063: CROWN_W < 0 = sunk crater (init.c)  # v1x3: growing geometry = lip_tables/crater.txt (write_crater_table)
 
 
 def crown_breakup_ns(melt_depth_m: float, melt_radius_m: float) -> float:
@@ -275,8 +275,8 @@ def run_one(spec: dict, batch: dict, dry: bool = False) -> dict:
                                                 spec.get("rmax_par"), mvap, hmelt, rmelt))
         if (case_cfg.get("target") or {}).get("crater_collimation", False):
             cmode = (case_cfg.get("target") or {}).get("crater_collimation")
-            write_crown_table(rd / "lip_tables" / "crown.txt", crater_only=cmode in ("crater_only", "growing"))
-            if cmode in ("growing", "growing_breakup"):
+            write_crown_table(rd / "lip_tables" / "crown.txt", crater_only=cmode in ("crater_only", "growing", "growing_sunk"))
+            if cmode in ("growing", "growing_breakup", "growing_sunk"):
                 write_crater_table(src_out / "melt_history.csv", rd / "lip_tables" / "crater.txt")
         if ov:
             (rd / "overrides.json").write_text(json.dumps(ov, indent=1, sort_keys=True))

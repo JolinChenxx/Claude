@@ -138,6 +138,10 @@ static int solid_w(double r, double dr, double z, double t_ns)
        v1x4 (num): a rim thinner than the local cell is widened to one cell (W >= dr), so the ring never flickers on and
        off between cell centres while R(t) grows. */
     double Wd = (W < dr) ? dr : W;
+    if (g_inputParam[CROWN_W] < 0.0) {   /* T063 (PREREG 2026-12-03): sunk crater, solid for all r >= R(t) below D(t); CROWN_W < 0 is the switch */
+      if (D <= 0.0 || Rc <= 0.0 || r < Rc) return 0;
+      return z < D + ((r < Rc + Wd) ? H : 0.0);
+    }
     if (D <= 0.0 || Rc <= 0.0 || r < Rc || r >= Rc + Wd) return 0;
     return z < D + H;
   }
