@@ -1,2 +1,0 @@
-Early review only (ws `3fd01465`): the growing-crater rim +28 ns image set is ready; judge `results/T060/high_xg4_G0wr/it2/image_v2r_t28/metrics_b_sa_high.csv` (29 frames).
-Both diagnostics are archived: `results/T060/high_xg4_G0wr/it2/diagnostics/shock_track.csv` (0-800 ns) and `results/T060/high_xg4_G0wr/it2/diagnostics/emission_layers.csv` (81 snapshots through 199.9877 ns). T060 remains running.

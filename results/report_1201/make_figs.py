@@ -25,7 +25,10 @@ ONLY = os.environ.get("FIG_SETS")  # optional comma list of labels to restrict r
 for lab, p, c, ls in [("液冠破裂\nT056 (G0wr)", "results/T056/high_xb_G0wr/it2", "#2b8a3e", "-"), ("只有凹坑\nT056 (G0wr)", "results/T056/high_xc_G0wr/it2", "#e8a400", "-"),
                       ("长大凹坑\nT058a (G0wr)", "results/T058/high_xg_G0wr/it2", "#c2255c", "-"), ("长大凹坑+液冠\nT058b (G0wr)", "results/T058/high_xgb_G0wr/it2", "#c2255c", "--"),
                       ("长大凹坑·细网格\nT058c (G0wrr)", "results/T058/high_xg_G0wrr/it2", "#c2255c", ":"), ("长大凹坑·实测波形\nT058d (G0wr)", "results/T058/high_wfxg_G0wr/it2", "#862e9c", "-"),
-                      ("辐射上限 UB-a\nT059 (G0wr)", "results/T059/high_uba_G0wr/it2", "#0b7285", "-"), ("辐射上限 UB-b\nT059 (G0wr)", "results/T059/high_ubb_G0wr/it2", "#0b7285", "--")]:
+                      ("辐射上限 UB-a\nT059 (G0wr)", "results/T059/high_uba_G0wr/it2", "#0b7285", "-"), ("辐射上限 UB-b\nT059 (G0wr)", "results/T059/high_ubb_G0wr/it2", "#0b7285", "--"),
+                      ("守恒墙·长大凹坑\nT060 xg4 (G0wr)", "results/T060/high_xg4_G0wr/it2", "#e03131", "-"), ("守恒墙·静态凹坑\nT060 xc4 (G0wr)", "results/T060/high_xc4_G0wr/it2", "#f08c00", "-"),
+                      ("守恒墙·静态液冠\nT060 x4 (G0wr)", "results/T060/high_x4_G0wr/it2", "#9c36b5", "-"), ("守恒墙·长大凹坑·细网格\nT061 (G0wrr)", "results/T061/high_xg4_G0wrr/it2", "#e03131", ":"),
+                      ("守恒墙·长大凹坑+液冠\nT061 (G0wr)", "results/T061/high_xgb4_G0wr/it2", "#e03131", "--"), ("守恒墙·长大凹坑·实测波形\nT061 (G0wr)", "results/T061/high_wfxg4_G0wr/it2", "#862e9c", "--")]:
     if (ROOT / p / "image_v2r_t28" / "metrics_b_sa_high.csv").exists():
         SETS.append((lab, p, c, ls))
 if ONLY:

@@ -442,3 +442,19 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - a guard that logs and aborts when a hand-over finds no receiver;
   - a ConsToPrim check on the receiver;
   - a per-hand-over Cu counter to locate the −0.06% residual of the growing ring.
+
+## 2026-12-03 02:xx: T060 growing crater (v1x4, conservative walls) passes the adoption rule; adoption awaits the T061 G0wrr convergence member
+- **Primary window 80–300 ns, 8 frames, rim +28 ns, metrics_b_sa_high:**
+  - σz is closer to the experiment in 8/8 frames, σz/σx in 8/8.
+  - Mean |Δσz| 52.6 → 35.8 µm (T058a with the leaky walls: 41.2).
+  - Mean |Δ(σz/σx)| 0.396 → 0.281 (T058a: 0.316).
+- **No-spoil checks:**
+  - σx at ≥ 150 ns within −3.3 to +4.7% of T055 (limit ±10%). Pass.
+  - L730/L300 0.208 → 0.160 (better, not worse; experiment 0.107). Pass.
+  - Shock log-RMSE 0.082 (limit 0.10; T055 0.092). R(100/300/800 ns) = 226/476/786 µm. Pass.
+- **Conservation:** Cu −0.066% at 800 ns; domain drift +1.3e-15 kg. Pass.
+- **Emission heights** (z10/z50/z90, unblurred) at plume 80/110/150/170 ns: 16/100/162, 21/106/185, 27/119/206, 28/119/233 µm, against T055 19/65/138, 17/56/133, 25/87/143, 31/93/168. The emission centre sits 35–50 µm higher and the top 25–65 µm higher; there is no near-face dark layer yet.
+- **Conservative walls strengthen the effect** compared with the leaky v1x3 run (T058a). Cu that was being deleted at the rim now stays in the plume.
+- **Verdict:** passes every pre-declared criterion. Adoption is conditional on PREREG "T061": the G0wrr member high_xg4_G0wrr must give the same primary-window verdict. It runs now (50 ns at 02:00).
+- **Watch:** the static crown x4 shows Cu −0.29% at 200 ns. That is within 1% but 5× the growing crater; check at 300 ns.
+- **T062 export reviewed:** 321 frames, crop 125 × 230 cells, all T valid, hashes in tasks/T062.report.md. Done.
