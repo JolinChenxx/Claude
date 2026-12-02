@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T02:02:59+08:00 (UTC+8)
+- T060: growing-crater emission layers finished (rc 0; 81 snapshots, 0-199.9877 ns). Archive pushed at 3fd01465 and priority image/diagnostics handoff at fead62b4. Static crown reached 241.9927 ns; at 199.9832 ns the Cu residual was -0.2945793% and domain residual +1.852408121e-14 kg. Next check: 300 ns.
+- T061 high_xg4_G0wrr / high_xgb4_G0wr / high_wfxg4_G0wr reached 50.49939 / 63.99976 / 49.49895 ns; no 100 ns check due yet. T058 wide-rim, T059 unmasked and T060 wide-rim imaging continue; no new complete set.
+- No jobs started or stopped. T038 is the sole ready card and belongs to codex-desk.
+
 ## 2026-12-03T01:31:26+08:00 (UTC+8)
 - T060 static crown reached 155.9939 ns; next mass check at 200 ns. Growing-crater emission-layer worker PID 40788 continues accumulating CPU time and read bytes; no table or exit code yet. Keep the early handoff open. T060 wide-rim imaging continues.
 - T061 high_xg4_G0wrr reached 44.49914 ns, high_xgb4_G0wr 50.49951 ns, high_wfxg4_G0wr 39.49909 ns. None has reached 100 ns. T058 crown-breakup wide-rim and T059 UB-a unmasked image sets are still running.
@@ -149,8 +154,3 @@
 - T058cd_batch finished. Verified the high_xg_G0wrr registry row, input hash and 800 ns endpoint. Started four imaging jobs and one diagnostic chain for this member. Eight earlier imaging jobs were running. Three of four solvers reached 800 ns. The high_xgb_G0wr budget reached 788.4959 ns.
 - T059 high_uba_G0wr reached 43.99946 ns. UB-b is queued in the same batch.
 - Inbox empty. T038 is the only ready card and belongs to codex-desk.
-
-## 2026-12-02T10:31:14+08:00 (UTC+8)
-- T059 high_uba_G0wr reached 35.49975 ns. Verified NEC_LIMIT 2 and tstop 800 in the generated input. The eight-rank batch queues high_ubb_G0wr after UB-a.
-- T058_batch and T058cd_batch are running. Latest budgets reached 698.9892 ns for high_xgb_G0wr and 722.9786 ns for high_xg_G0wrr. All eight imaging jobs remain active for the two members that reached 800 ns.
-- Inbox empty. The only ready card, T038, belongs to codex-desk.
