@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T19:02:38+08:00 (UTC+8)
+- T059_uba_diag exited -1066598273 after shock tracking and laser deposition. Verified and archived their outputs (321 and 81 samples; ws e18baea6). Started T059_uba_diag_env1 (PID 41788, one core) for emission layers and near-face budget only, with the Conda runtime on PATH. UB-a imaging is pending. Production UB-b reached 94.99977 ns.
+- T058: five imaging jobs still running (14 workers). T060: growing crater at 71.49892 ns and static crater at 53.99938 ns, both before the first 100 ns checkpoint. Static crown awaits 16 free cores; 63 of 64 reserved.
+- Inbox empty; no ready workstation card. T038 belongs to codex-desk.
+
 ## 2026-12-02T18:32:14+08:00 (UTC+8)
 - T059: started T059_uba_diag (PID 43836, one core) for the finished UB-a run: shock track, laser deposition, emission layers and near-face budget. Results not yet accepted; UB-a imaging remains pending. Production UB-b reached 89.99979 ns.
 - T058: five imaging jobs remain active (14 workers). T060: growing crater reached 63.99996 ns, static crater 40.49923 ns; neither has a 100 ns checkpoint. With 48 solver ranks, 14 imaging workers and one diagnostic core reserved, the 16-rank static crown remains queued.
@@ -143,9 +148,4 @@
 ## 2026-12-02T04:00:56+08:00 (UTC+8)
 - T057 has seven accepted CSVs. The remaining T055 emission-layer diagnostic is running after 4 h 58 min.
 - Both T058 batches are running. Solver times in ns are 332.49 for high_xg_G0wr, 119 for high_xgb_G0wr, 98.5 for high_xg_G0wrr and 320.99 for high_wfxg_G0wr.
-- Synced ws at a5fa55a2. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T03:30:50+08:00 (UTC+8)
-- T057 has seven accepted CSVs. The remaining T055 emission-layer diagnostic is running after 4 h 28 min.
-- Both T058 batches are running. Solver times in ns are 256.49 for high_xg_G0wr, 116.5 for high_xgb_G0wr, 88 for high_xg_G0wrr and 241.49 for high_wfxg_G0wr.
 - Synced ws at a5fa55a2. Inbox empty. The only ready card, T038, belongs to codex-desk.
