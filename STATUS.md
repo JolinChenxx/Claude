@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T18:04:17+08:00 (UTC+8)
+- T059 UB-a reached 800 ns, rc 0. Recorded its endpoint budget. Stopped only the eight-rank queued UB-b at 30.99897 ns (rc 1, data retained). Production UB-b remains active at 84.49960 ns; both registry rows and report were pushed to ws (be32805a). UB-a post-processing pending.
+- T058: five imaging jobs still active (14 workers). T060 growing crater reached 54.99964 ns, below the first 100 ns check. Started static crater high_xc4_G0wr in T060_xc4_batch, PID 33316, 16 ranks. With 62 of 64 cores reserved, the 16-rank static crown remains queued.
+- No ready Codex card. T038 is owned by codex-desk.
+
 ## 2026-12-02T17:33:36+08:00 (UTC+8)
 - T059: UB-a reached 695.9968 ns; added its 300 ns energy checkpoint to the report (ws 9b18a30e). Production UB-b reached 79.99997 ns. The superseded eight-rank UB-b has no run directory yet; its stop instruction remains open.
 - T058: all five outstanding imaging jobs are running (14 workers reserved). T060: high_xg4 reached 43.49983 ns, before the first 100 ns checkpoint. With 40 active solver ranks and 14 imaging workers reserved, only 10 of 64 cores are available; high_xc4 and high_x4 each need 16.
@@ -144,8 +149,3 @@
 - T057 xc layers exited 0. Verified all 305 samples through 760 ns and matched the first 81 against the prior diagnostic. Seven of eight CSVs accepted. T055 layers still running after 3 h 58 min. Updated report and CSV pushed at a5fa55a2.
 - Both T058 batches are running. Solver times in ns are 185.99 for high_xg_G0wr, 102.5 for high_xgb_G0wr, 79 for high_xg_G0wrr and 165 for high_wfxg_G0wr.
 - Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T02:30:51+08:00 (UTC+8)
-- Both T057 emission-layer jobs are running after 3 h 28 min.
-- Both T058 batches are running. Solver times in ns are 105.5 for high_xg_G0wr, 91 for high_xgb_G0wr, 71 for high_xg_G0wrr and 103 for high_wfxg_G0wr.
-- Synced ws at 0524e9de. Inbox empty. The only ready card, T038, belongs to codex-desk.
