@@ -379,3 +379,6 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 
   The lift is about 60–70% of the static crater's; no near-face dark layer yet (z10 unchanged).
 - **The decision waits for:** the T058a images (primary window, σx, L730/L300) and the T058c convergence member.
+
+## 2026-12-02 11:3x: T059 scheduling
+- The batch controller cannot dequeue a member. To keep the user's full-use request without risking UB-a: UB-b now runs as T059b (16 ranks, separate root). The queued duplicate UB-b in T059_batch is stopped as superseded when it starts (standing authorization; data kept).
