@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T07:32:45+08:00 (UTC+8)
+- Acted on T061 speed handoff: stopped only T058_xgb_images after verifying the wide-rim child; partial outputs retained. T058 blocked and handed back for superseded closure (not accepted). No other stop, cap or launch. Counted 28 solver ranks + 24 imaging workers = 52/64 physical cores.
+- T061 refined G0wrr at 93.99987 ns. Over 50-90 ns it took fewer steps than T058c but 0.592 vs 0.246 wall s/step. Ten-ns dt bins and timing method handed off. Waveform at 446.9943 ns; 400 ns Cu residual +0.1276673%, domain +3.36241386e-15 kg. Crown-breakup solver finished at 800 ns; its rim +28 ns set is running.
+- T060 growing-crater final unmasked +28 ns archived (22 files, 29 times, chain rc 0). Other imaging: T060 static crater and static crown, T059 production UB-b and T061 crown breakup still on first rim +28 ns. Reports and handoffs pushed through ws 8c1955a0. Only ready card T038 belongs to codex-desk.
+
 ## 2026-12-03T07:03:46+08:00 (UTC+8)
 - None claimed. Synced ws at 1c3c3595; inbox empty. The only ready card is T038 (codex-desk). No launches, stops or new completed sets.
 - T061 batch: waveform high_wfxg4_G0wr reached 375.4859 ns; refined high_xg4_G0wrr reached 87.49862 ns. No new conservation checkpoint. Crown-breakup high_xgb4_G0wr solver remains complete at 800 ns; its first rim +28 ns set is running.
@@ -150,8 +155,3 @@
 - T058 high_xg_G0wr has all four image sets archived. Verified and archived 66 files from the three completed +28 ns jobs. Five T058 imaging jobs were active at inspection.
 - T059 UB-a reached 148.9836 ns and production UB-b reached 62.49980 ns. The superseded UB-b is still queued. Its stop instruction stays open.
 - T060 is a draft awaiting the cloud smoke verdict. T038 is ready and belongs to codex-desk.
-
-## 2026-12-02T15:03:07+08:00 (UTC+8)
-- T058 copper audit completed for ten production runs at six requested times. Archived 22 files for high_xg_G0wr zero-offset imaging. Eight imaging jobs were running at inspection. The wall-model verdict awaits conservation review.
-- T059 UB-a reached 122.9937 ns and production UB-b reached 58.49995 ns. The eight-rank UB-b remains queued in the original batch. Its stop instruction stays open.
-- T038 belongs to codex-desk and is the only ready card.
