@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T18:32:14+08:00 (UTC+8)
+- T059: started T059_uba_diag (PID 43836, one core) for the finished UB-a run: shock track, laser deposition, emission layers and near-face budget. Results not yet accepted; UB-a imaging remains pending. Production UB-b reached 89.99979 ns.
+- T058: five imaging jobs remain active (14 workers). T060: growing crater reached 63.99996 ns, static crater 40.49923 ns; neither has a 100 ns checkpoint. With 48 solver ranks, 14 imaging workers and one diagnostic core reserved, the 16-rank static crown remains queued.
+- ws synced at be32805a; inbox empty. No ready workstation card; T038 belongs to codex-desk.
+
 ## 2026-12-02T18:04:17+08:00 (UTC+8)
 - T059 UB-a reached 800 ns, rc 0. Recorded its endpoint budget. Stopped only the eight-rank queued UB-b at 30.99897 ns (rc 1, data retained). Production UB-b remains active at 84.49960 ns; both registry rows and report were pushed to ws (be32805a). UB-a post-processing pending.
 - T058: five imaging jobs still active (14 workers). T060 growing crater reached 54.99964 ns, below the first 100 ns check. Started static crater high_xc4_G0wr in T060_xc4_batch, PID 33316, 16 ranks. With 62 of 64 cores reserved, the 16-rank static crown remains queued.
@@ -144,8 +149,3 @@
 - T057 has seven accepted CSVs. The remaining T055 emission-layer diagnostic is running after 4 h 28 min.
 - Both T058 batches are running. Solver times in ns are 256.49 for high_xg_G0wr, 116.5 for high_xgb_G0wr, 88 for high_xg_G0wrr and 241.49 for high_wfxg_G0wr.
 - Synced ws at a5fa55a2. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T03:01:28+08:00 (UTC+8)
-- T057 xc layers exited 0. Verified all 305 samples through 760 ns and matched the first 81 against the prior diagnostic. Seven of eight CSVs accepted. T055 layers still running after 3 h 58 min. Updated report and CSV pushed at a5fa55a2.
-- Both T058 batches are running. Solver times in ns are 185.99 for high_xg_G0wr, 102.5 for high_xgb_G0wr, 79 for high_xg_G0wrr and 165 for high_wfxg_G0wr.
-- Inbox empty. The only ready card, T038, belongs to codex-desk.
