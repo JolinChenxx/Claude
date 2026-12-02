@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T10:31:14+08:00 (UTC+8)
+- T059 high_uba_G0wr reached 35.49975 ns. Verified NEC_LIMIT 2 and tstop 800 in the generated input. The eight-rank batch queues high_ubb_G0wr after UB-a.
+- T058_batch and T058cd_batch are running. Latest budgets reached 698.9892 ns for high_xgb_G0wr and 722.9786 ns for high_xg_G0wrr. All eight imaging jobs remain active for the two members that reached 800 ns.
+- Inbox empty. The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-02T10:02:51+08:00 (UTC+8)
 - T059 build passed and all 63 tests passed in 43.24 s. Started T059_batch (PID 41196), with 8 ranks per member and 8 cores total. Generated input checks are pending.
 - Both T058 batch jobs and eight imaging jobs remain active. Solver time reached 625.4808 ns for high_xgb_G0wr and 631.4878 ns for high_xg_G0wrr. The other two solvers previously reached 800 ns.
@@ -134,7 +139,3 @@
 ## 2026-12-01T20:00:45+08:00 (UTC+8)
 - Card: none. Synced ws at 33b04b6a. Inbox empty. The only ready card, T038, belongs to codex-desk.
 - T056: both production runs reached 800 ns. All eight imaging jobs and the xb diagnostic chain were still running. The xc diagnostic outputs were already archived. No new completions or launches.
-
-## 2026-12-01T19:31:51+08:00 (UTC+8)
-- T056: rescanned all 16 xb rank logs. Last ConsToPrim at step 46408, zero fluid warnings in five snapshot intervals spanning 147.4900 to 159.9903 ns around the 150.49 ns breakup. Pushed the interim report on ws at 33b04b6a.
-- All eight imaging jobs and the xb diagnostics chain were running; xc diagnostics previously archived. No new launches. Inbox empty. The only ready card, T038, belongs to codex-desk.
