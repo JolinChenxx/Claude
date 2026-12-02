@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T17:33:36+08:00 (UTC+8)
+- T059: UB-a reached 695.9968 ns; added its 300 ns energy checkpoint to the report (ws 9b18a30e). Production UB-b reached 79.99997 ns. The superseded eight-rank UB-b has no run directory yet; its stop instruction remains open.
+- T058: all five outstanding imaging jobs are running (14 workers reserved). T060: high_xg4 reached 43.49983 ns, before the first 100 ns checkpoint. With 40 active solver ranks and 14 imaging workers reserved, only 10 of 64 cores are available; high_xc4 and high_x4 each need 16.
+- No new workstation card: the only ready card is T038 (codex-desk). No jobs started or stopped.
+
 ## 2026-12-02T17:02:41+08:00 (UTC+8)
 - T060 build passed all 63 tests. Verified the internal-boundary configuration against the provenance hash. Started T060_xg4_batch (PID 14316) with 16 ranks. The two remaining members await capacity. Check the growing crater budgets at each 100 ns milestone.
 - Five T058 imaging jobs remain active. T059 UB-a reached 466.4851 ns and production UB-b reached 75.99975 ns. The duplicate UB-b remains queued. Its stop instruction stays open.
@@ -143,9 +148,4 @@
 ## 2026-12-02T02:30:51+08:00 (UTC+8)
 - Both T057 emission-layer jobs are running after 3 h 28 min.
 - Both T058 batches are running. Solver times in ns are 105.5 for high_xg_G0wr, 91 for high_xgb_G0wr, 71 for high_xg_G0wrr and 103 for high_wfxg_G0wr.
-- Synced ws at 0524e9de. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T02:00:49+08:00 (UTC+8)
-- Both T057 emission-layer jobs are running after 2 h 58 min.
-- Both T058 batches are running. Solver times in ns are 82.5 for high_xg_G0wr, 74.5 for high_xgb_G0wr, 63.0 for high_xg_G0wrr and 78.5 for high_wfxg_G0wr.
 - Synced ws at 0524e9de. Inbox empty. The only ready card, T038, belongs to codex-desk.
