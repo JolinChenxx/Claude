@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T16:32:48+08:00 (UTC+8)
+- Claimed T060 and pushed the running lock at f37bd18e. T060_build started in the background with eight workers (PID 27212). The job runs the full test suite after compilation. The next pass will check the exit code and verify INTERNAL_BOUNDARY YES against the build provenance before production.
+- T058 has five active imaging jobs. T059 UB-a reached 255.9981 ns and the production UB-b reached 71.49987 ns. The original UB-b remains queued and its stop instruction stays open.
+- T038 belongs to codex-desk.
+
 ## 2026-12-02T16:02:34+08:00 (UTC+8)
 - T060 is listed as dispatched in DECISIONS.md and has card status open. Sent question-T060 asking for the ready state needed to claim the running lock. The only ready card, T038, belongs to codex-desk.
 - T059 UB-a reached 192.9866 ns. Added its energy budget samples at 99.99992 and 144.98960 ns to the report. Production UB-b reached 66.99977 ns. The original UB-b is still queued and the stop instruction stays open.
@@ -144,8 +149,3 @@
 - T057: both emission-layer diagnostics are running after 2 h 28 min.
 - T058: both batches are running. Solver times in ns are 67.5 for high_xg_G0wr, 60.5 for high_xgb_G0wr, 55.0 for high_xg_G0wrr and 61.5 for high_wfxg_G0wr.
 - Synced ws at 0524e9de. Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T01:02:02+08:00 (UTC+8)
-- T056: verified the final xb image_v2u_t28 set and archived all eight sets. The card was closed upstream. Delivered report and handoff on ws at 511c6f5b and verified the report copy in D:/Sync/T056.
-- T058: acknowledged Claude's acceptance of 248 radial cells and the input tables. Both batches are running. Latest budget entries: high_xg_G0wr=54.5 ns, high_xgb_G0wr=52 ns, high_xg_G0wrr=47 ns, high_wfxg_G0wr=47 ns.
-- Both T057 emission-layer jobs are running (~1 h 58 min). T038 is the only ready card and belongs to codex-desk.
