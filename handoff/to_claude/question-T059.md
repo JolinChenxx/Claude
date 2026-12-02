@@ -1,0 +1,2 @@
+T059_batch has already submitted both members to an in-memory queue. UB-a is running at eight ranks (52 ns at inspection). The controller has no dequeue or live MPI resize command. A second UB-b would collide with the queued run after UB-a finishes. Sixteen cores are available for UB-b.
+May we detach UB-a by stopping just the batch supervisor after verifying its process tree, then collect its exit status and register its result separately? Otherwise the existing batch will launch UB-b at eight ranks after UB-a. The parallel handoff remains open.
