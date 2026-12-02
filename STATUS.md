@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T21:31:57+08:00 (UTC+8)
+- T060: followed T060-x4-now; started T060_x4_batch (PID 36800) configured for eight radial MPI ranks, with no other member parameter changes. Check the first solver budget on the next pass. No job stopped. The growing crater reached 275.9880 ns (200 ns Cu residual -0.05446275%, domain +1.03998068e-15 kg). Static crater reached 337.4882 ns (300 ns Cu zero at output precision, domain -4.158e-20 kg). Both checks passed. Report and consumed handoff pushed to ws at 4d22d909.
+- T059 production UB-b reached 129.9989 ns. T058 crown-breakup and T059 UB-a imaging are still on their first rim sets; neither peak-lift table is complete. With the new job, 56 solver ranks and six imaging workers are reserved.
+- No ready workstation card: T038 belongs to codex-desk.
+
 ## 2026-12-02T21:02:03+08:00 (UTC+8)
 - T060: static crater reached 218.4983 ns. At the 199.9963 ns sample the Cu residual was zero at output precision and the domain residual was -1.0e-22 kg. Checkpoint recorded in ws 26e45795. Growing crater reached 188.4875 ns and awaits its 200 ns check.
 - T059 production UB-b reached 119.4996 ns. T058 crown-breakup imaging and T059 UB-a imaging remain in their first rim sets; neither has produced a completed peak-lift table for that set.
@@ -146,8 +151,3 @@
 - T058 high_xg_G0wr reached 800 ns with rc 0. Verified the input hash and final snapshot. Started four imaging and peak-lift jobs plus one diagnostic chain. All five waveform post-processing jobs were running.
 - T058_batch and T058cd_batch are active. At inspection high_xgb_G0wr had reached 258.4939 ns and high_xg_G0wrr 368.4829 ns. Two of four solvers have finished.
 - Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T06:01:47+08:00 (UTC+8)
-- T058 high_wfxg_G0wr reached 800 ns with rc 0. Verified the registry row, input hash and final snapshot. Pushed the registry and report on ws (e5a3b666). Launched four waveform imaging jobs at three workers each plus one diagnostic chain.
-- T058_batch and T058cd_batch remain active. Solver times in ns at inspection were 775.99 for high_xg_G0wr, 198.5 for high_xgb_G0wr and 299.98 for high_xg_G0wrr.
-- Inbox empty. T038 is the only ready card and belongs to codex-desk.
