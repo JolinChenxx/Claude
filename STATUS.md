@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T01:01:58+08:00 (UTC+8)
+- T060 static crown reached 112.4928 ns. At 99.99756 ns its Cu residual was -0.0106698434% and domain residual +2.90313084e-15 kg; both passed. Growing-crater emission layers still running with a live Python worker; no output table yet. Keep priority handoff open. Remaining T060 image chain is on wide rim.
+- T061 startup verified by rank logs and budgets: high_xg4_G0wrr 16 ranks / 36.99920 ns; high_xgb4_G0wr 12 / 38.49991 ns; high_wfxg4_G0wr 12 / 25.49994 ns. No 100 ns checkpoint yet. T058 wide-rim and T059 UB-a unmasked imaging still running.
+- Reports pushed through ws 74ffe782. No new workstation card (T038 is codex-desk). No jobs started or stopped.
+
 ## 2026-12-03T00:32:05+08:00 (UTC+8)
 - T060 priority rim +28 ns imaging finished with rc 0. Verified 22 files and 29 reference times; the judged table and both band-b stacks are archived. Shock track already archived; emission layers were still running, so hold the early handoff until validated and pushed. Static crown reached 90.49771 ns, before its first 100 ns check.
 - Started T060_xg4_remaining_images (PID 43932): three sequential sets with nine workers. T061 build prerequisite verified; running lock pushed at cfe0d984 before launching T061_batch (PID 41740, 16+12+12 ranks, 40-core cap). Check member startup/budgets next pass. T058 wide-rim and T059 UB-a unmasked imaging continue as submitted.
@@ -149,8 +154,3 @@
 - T059 build passed and all 63 tests passed in 43.24 s. Started T059_batch (PID 41196), with 8 ranks per member and 8 cores total. Generated input checks are pending.
 - Both T058 batch jobs and eight imaging jobs remain active. Solver time reached 625.4808 ns for high_xgb_G0wr and 631.4878 ns for high_xg_G0wrr. The other two solvers previously reached 800 ns.
 - Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T09:32:27+08:00 (UTC+8)
-- Claimed T059 and pushed the running lock at 6b6ce904. Started T059_build (PID 44936) with eight build workers and the full pytest suite queued after compilation. Check its exit status and core availability before starting the T059 solver runs.
-- T058_batch and T058cd_batch are running. Latest solver times were 538.9945 ns for high_xgb_G0wr and 541.4946 ns for high_xg_G0wrr. Eight imaging jobs are active across the two completed members. The two diagnostic chains have finished and their results were archived on earlier passes.
-- T038 belongs to codex-desk.
