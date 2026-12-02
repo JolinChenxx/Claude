@@ -1,5 +1,11 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T05:33:05+08:00 (UTC+8)
+- T060 static crown finished at 800 ns (snapshot 320, rc 0). Verified and committed its single registry row. Final Cu residual -0.6309362%, domain residual +7.106859965e-14 kg; 600/700 ns checks also within limits. All three T060 solvers finished; post-processing remains open.
+- Archived T059 UB-a unmasked +28 ns (all four sets complete, job rc 0) and T060 growing-crater unmasked zero-offset; each set passed all 29 frame and 22 file checks. T060 growing-crater unmasked +28 ns and T058 crown-breakup wide-rim imaging continue.
+- T061 high_xgb4_G0wr reached 554.9959 ns (300/400/500 ns checks recorded); high_wfxg4_G0wr reached 200.4996 ns (100/200 ns checks passed); high_xg4_G0wrr reached 77.49901 ns, short of 100 ns. Registry and reports pushed through ws 53842aab.
+- Started via job.ps1: T060_xg4_laser (PID 44332, 1 core); T060_xc4_post (4152, 6 imaging workers), T060_x4_post (5844, 4), T059_ubb_prod_post (20416, 2; T059b 16-rank production data only). Each post chain starts with rim +28 ns, then remaining image sets, peak lift and diagnostics. No solver restart or stop. Inbox empty; only ready card T038 belongs to codex-desk.
+
 ## 2026-12-03T04:03:55+08:00 (UTC+8)
 - T060 static crown reached 514.4715 ns. At 499.9886 ns the Cu residual was -0.6257425% and the domain residual +6.68205645e-14 kg; next check 600 ns.
 - T061 high_xgb4_G0wr reached 218.9942 ns. At 199.9832 ns the Cu residual was -0.5501073% and domain residual +1.238303651e-14 kg; next check 300 ns. High_xg4_G0wrr and high_wfxg4_G0wr reached 65.99921 and 78.49795 ns respectively, before their first 100 ns checks. Reports pushed through ws b1e29eef.
@@ -149,8 +155,3 @@
 - T058 mass-drift request fulfilled. The report contains initial, intermediate and final domain mass for seven runs. Archived three completed waveform image sets with verified metrics, peak lift and band-b stacks. At inspection ten imaging jobs and two diagnostic chains were active.
 - UB-a reached 79.99899 ns and production UB-b reached 46.99997 ns. The superseded UB-b was still queued in the original batch. Keep its stop instruction open.
 - T038 belongs to codex-desk and is the only ready card.
-
-## 2026-12-02T13:01:55+08:00 (UTC+8)
-- T058 report now includes net source mass and energy at four requested times and total domain mass drift for all four members. Thirteen imaging jobs and two diagnostic chains remain active. The waveform diagnosis finished with exit code zero at 08:07. Its saved PID was reused by conhost at 13:00 and caused a false running status.
-- T059 UB-a reached 72.49890 ns and production UB-b reached 42.49973 ns. The superseded member remains queued. The T059-answer handoff stays open until that member starts.
-- The only ready card, T038, belongs to codex-desk.
