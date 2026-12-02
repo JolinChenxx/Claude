@@ -560,3 +560,23 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
 - **Use:**
   - Reported next to the current values. The adoption rule and all earlier verdicts stay as declared.
   - If the cropped experimental σz falls by ≥ 15 µm, the comparison window is a first-order systematic. A matched-window metric would then be proposed for future pre-registrations; it would not be applied retroactively.
+
+## 1203 review: secondary metrics, T063 and E1 (declared 2026-12-03 08:xx, before the pending images of T060 xc4/x4, T059 UB-b and T061)
+- **Secondary metrics, reported for every image set and not judged:**
+  - the σz increment σz(300) − σz(80) (experiment +3 µm);
+  - the absolute σz error at 80 ns;
+  - the near-face trough depth: the minimum of the column-integrated vertical brightness profile between the face and the peak, divided by the peak, on the unblurred and the blurred frame;
+  - the band-b species split by height (Cu I / Cu II / continuum; z < 50 µm against above).
+- **T063, sunk growing crater (v1x4 build, no code change other than the geometry switch):**
+  - solid where r ≥ R(t) and z < D(t), with the T060 melt history, no crown; swept gas is handed up conservatively;
+  - in imaging, the face knife edge is at z = D(t) outside the crater; the rim shield is as T060;
+  - G0wr, 16 ranks, judged with the same rule against T055 and reported against T060.
+  - If its mean σz is lower than T060's by more than 8 µm, T060's gain is declared partly a coordinate-lift artefact, and the sunk crater, if it still passes, becomes the reference geometry.
+- **E1, S4 PSF calibration (instrument model):**
+  - Only the experimental frames at 0, 20 and 30 ns are used, with Δ = 28 ns, against T060 xg4's unblurred frames.
+  - Candidate PSFs:
+    - uniform disk R = 218 µm (current);
+    - Gaussian core + exponential halo with the same σx(730) = 110 µm constraint;
+    - an elliptical disk (R_x, R_z).
+  - The candidate that best matches the early σx, σz and below-face fraction (equal-weight relative error) is selected, then fixed. If no candidate is within 10% on all three, the instrument model is declared unresolved and the early-window results are reported as instrument-limited.
+  - Every later verdict is reported under the current and the selected PSF. The adoption rule itself is unchanged.

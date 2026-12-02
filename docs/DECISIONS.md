@@ -458,3 +458,12 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - **Verdict:** passes every pre-declared criterion. Adoption is conditional on PREREG "T061": the G0wrr member high_xg4_G0wrr must give the same primary-window verdict. It runs now (50 ns at 02:00).
 - **Watch:** the static crown x4 shows Cu −0.29% at 200 ns. That is within 1% but 5× the growing crater; check at 300 ns.
 - **T062 export reviewed:** 321 frames, crop 125 × 230 cells, all T valid, hashes in tasks/T062.report.md. Done.
+
+## 2026-12-03 08:xx: 1203 three-way review consolidated (docs/review_1203.md)
+- Unanimous: T060 is adoptable as the effective rim model if the T061 G0wrr member agrees.
+- **R1 (new, PREREG before computing):** with the current S4 imaging model, no emission inside the measured shock can reach the experimental σz at 80 ns.
+  - The best single region gives 111 µm and an extreme two-layer split 116 µm, against 148.
+  - At 150–200 ns only an extreme bimodal split reaches it.
+  - The matched-window difference is only 3–7 µm.
+  - So the early primary window has an instrumental or metric component that hydro cannot close.
+- **Next steps** (E1–E4, pre-registered): PSF calibration from the 0–30 ns frames; T063 sunk growing crater; secondary metrics; absorption-front diagnostic. Deferred: spatter-curtain occlusion at 80 ns, radiation transport, 3D, CNT.
