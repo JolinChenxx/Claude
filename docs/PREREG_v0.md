@@ -516,3 +516,14 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - Radiation is a viable lever only if UB-a or UB-b moves the primary-window mean |Δσz| or |Δ(σz/σx)| toward the experiment by at least 25% of the T055 gap (|Δσz| ≤ 39 µm or |Δ(σz/σx)| ≤ 0.30).
   - Otherwise radiation is excluded as the main cause, and no full line-transport development follows.
   - The shock and late metrics are reported, not judged.
+
+## v1x3b ring-wall fix and T060 confirmation (declared 2026-12-02 14:xx, before any v1x3b result)
+- **Defect found:** v1x3 raised the whole outer surface (r ≥ R(t), z < D(t)) as D grows, deleting the gas of a layer up to 0.7 µm thick over the full 1.2 mm floor.
+  - Domain mass drift: T058a −4.4e-12 kg, against T055 +4.7e-13 (equal to its net source) and T056b −1.5e-12.
+  - Estimated swept air: π(1.2 mm)² × 0.7 µm × 1.2 kg/m³ ≈ 3.8e-12 kg, which matches.
+- **v1x3b:** a growing ring wall only, R(t) ≤ r < R(t) + W(t) and z < D(t), with W = D, plus the crown on top for the breakup variant. The surface outside the rim stays flat at z = 0, so the swept volume is negligible (2πRWD ~ 1e3 µm³).
+- **T060:** high_xgf_G0wr (crater only, v1x3b) on G0wr. If cores allow, also high_xgf_G0wrr for convergence.
+- **Rule:**
+  - T058 is not adopted on its own; T060 decides with the same PREREG rule against T055.
+  - Additional requirement: domain-mass drift beyond the net source must be ≤ 2e-13 kg; T055 shows 0.
+  - Agreement with T058a is reported.

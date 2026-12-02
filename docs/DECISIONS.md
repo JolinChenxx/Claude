@@ -382,3 +382,13 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 
 ## 2026-12-02 11:3x: T059 scheduling
 - The batch controller cannot dequeue a member. To keep the user's full-use request without risking UB-a: UB-b now runs as T059b (16 ranks, separate root). The queued duplicate UB-b in T059_batch is stopped as superseded when it starts (standing authorization; data kept).
+
+## 2026-12-02 14:xx: v1x3 mass-conservation defect; T058 verdict deferred to the v1x3b rerun (T060)
+- The seven-run mass comparison (tasks/T058.report.md) shows that v1x3 deletes about 3.7e-12 kg of near-floor gas, because the whole outer surface rises with D(t).
+  - Other domain-mass drifts: T055 +4.7e-13 kg (equal to its net source); T056b −1.5e-12; T053 −1.1e-12 (static-wall mirror losses).
+- **Consequence:** T058a's shock pass (0.077) and lift are not adoptable until the v1x3b ring-wall rerun reproduces them.
+- **T058d images** (waveform + growing crater, with the same defect), for the record:
+  - Primary window 8/8 closer; |Δσz| 47 → 36 µm; |Δ(σz/σx)| 0.38 → 0.31.
+  - σx changes −1% to +3%.
+  - L730/L300 0.258 → 0.172.
+  - Shock 0.229 (its waveform base is 0.192).
