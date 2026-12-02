@@ -2,7 +2,8 @@
 id: T060
 title: v1x4 conservative walls on G0wr: growing crater only (main), static crater, static crown; 800 ns, images + diagnostics + Cu budget
 owner: codex
-status: ready
+status: running
+started: 2026-12-02T16:31:30+08:00
 depends: []
 milestone: D2
 est_time: build ~10 min; 3 runs × 16 ranks, about 8 h in parallel; imaging about 7 h
