@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T01:31:26+08:00 (UTC+8)
+- T060 static crown reached 155.9939 ns; next mass check at 200 ns. Growing-crater emission-layer worker PID 40788 continues accumulating CPU time and read bytes; no table or exit code yet. Keep the early handoff open. T060 wide-rim imaging continues.
+- T061 high_xg4_G0wrr reached 44.49914 ns, high_xgb4_G0wr 50.49951 ns, high_wfxg4_G0wr 39.49909 ns. None has reached 100 ns. T058 crown-breakup wide-rim and T059 UB-a unmasked image sets are still running.
+- ws synced at 74ffe782. No new output ready for acceptance, no new workstation card (T038 belongs to codex-desk), no jobs started or stopped.
+
 ## 2026-12-03T01:01:58+08:00 (UTC+8)
 - T060 static crown reached 112.4928 ns. At 99.99756 ns its Cu residual was -0.0106698434% and domain residual +2.90313084e-15 kg; both passed. Growing-crater emission layers still running with a live Python worker; no output table yet. Keep priority handoff open. Remaining T060 image chain is on wide rim.
 - T061 startup verified by rank logs and budgets: high_xg4_G0wrr 16 ranks / 36.99920 ns; high_xgb4_G0wr 12 / 38.49991 ns; high_wfxg4_G0wr 12 / 25.49994 ns. No 100 ns checkpoint yet. T058 wide-rim and T059 UB-a unmasked imaging still running.
@@ -148,9 +153,4 @@
 ## 2026-12-02T10:31:14+08:00 (UTC+8)
 - T059 high_uba_G0wr reached 35.49975 ns. Verified NEC_LIMIT 2 and tstop 800 in the generated input. The eight-rank batch queues high_ubb_G0wr after UB-a.
 - T058_batch and T058cd_batch are running. Latest budgets reached 698.9892 ns for high_xgb_G0wr and 722.9786 ns for high_xg_G0wrr. All eight imaging jobs remain active for the two members that reached 800 ns.
-- Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T10:02:51+08:00 (UTC+8)
-- T059 build passed and all 63 tests passed in 43.24 s. Started T059_batch (PID 41196), with 8 ranks per member and 8 cores total. Generated input checks are pending.
-- Both T058 batch jobs and eight imaging jobs remain active. Solver time reached 625.4808 ns for high_xgb_G0wr and 631.4878 ns for high_xg_G0wrr. The other two solvers previously reached 800 ns.
 - Inbox empty. The only ready card, T038, belongs to codex-desk.
