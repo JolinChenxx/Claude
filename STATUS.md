@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T06:31:51+08:00 (UTC+8)
+- T061 high_xgb4_G0wr finished at 800 ns (12 ranks, snapshot 320, member rc 0). Registry row and ini hash verified; Cu residual -0.6516832%, domain residual +1.281036703e-14 kg. Started T061_xgb4_post (PID 12312) with 12 imaging workers on the released cores: rim +28 ns first, then remaining sets with peak lift and the three diagnostics. No solver restarted or stopped.
+- T061 high_wfxg4_G0wr reached 310.9965 ns; at 299.9853 ns the Cu residual was +0.1219870%, domain residual +2.95605007e-15 kg. High_xg4_G0wrr reached 83.99870 ns, before its first check. Report pushed through ws 6b093e5f.
+- Existing image jobs remain running: T058 crown-breakup wide rim, T060 growing-crater final unmasked +28 ns, and first rim +28 ns for T060 static crater, T060 static crown and T059 production UB-b. No newly complete sets. Inbox empty, no new workstation card (T038 belongs to codex-desk).
+
 ## 2026-12-03T06:02:27+08:00 (UTC+8)
 - T060 growing-crater laser deposition returned 0; archived 81 samples through 199.9877 ns. All three diagnostics now archived. T058-format Fig. 3d fixed +28 ns shock log-RMSE: 0.08222 (T055 0.09170, T058a 0.07749). Reports pushed through ws a4002828.
 - T061 high_xgb4_G0wr reached 719.9878 ns. Its 600/700 ns Cu residuals were -0.6138891% and -0.6343593%; both domain residuals were within limit. Next: 800 ns endpoint. High_wfxg4_G0wr and high_xg4_G0wrr reached 244.9882 and 80.49972 ns; next checks at 300 and 100 ns, respectively.
@@ -149,9 +154,4 @@
 ## 2026-12-02T14:33:49+08:00 (UTC+8)
 - T058 report now includes the axial shock comparison for all four members, with four historical reference scores reproduced at +28 ns. Nine imaging jobs were active at inspection.
 - T059 UB-a reached 99.99992 ns and production UB-b reached 54.99996 ns. The original UB-b remains queued. Its stop instruction stays open.
-- T038 is the only ready card and belongs to codex-desk.
-
-## 2026-12-02T14:02:08+08:00 (UTC+8)
-- T058 completed both remaining diagnostic chains and the last waveform imaging job. Verified and archived 28 files. All four members now have diagnostic archives. Nine imaging jobs were still active at inspection.
-- T059 UB-a reached 88.49939 ns and production UB-b reached 50.99981 ns. The original UB-b remains queued. Its stop instruction stays open.
 - T038 is the only ready card and belongs to codex-desk.
