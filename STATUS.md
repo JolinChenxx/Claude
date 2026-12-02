@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T21:02:03+08:00 (UTC+8)
+- T060: static crater reached 218.4983 ns. At the 199.9963 ns sample the Cu residual was zero at output precision and the domain residual was -1.0e-22 kg. Checkpoint recorded in ws 26e45795. Growing crater reached 188.4875 ns and awaits its 200 ns check.
+- T059 production UB-b reached 119.4996 ns. T058 crown-breakup imaging and T059 UB-a imaging remain in their first rim sets; neither has produced a completed peak-lift table for that set.
+- No new workstation card: T038 is owned by codex-desk, inbox empty. The 16-rank static crown remains queued (48 solver ranks plus six imaging workers, ten cores free). No jobs started or stopped.
+
 ## 2026-12-02T20:31:49+08:00 (UTC+8)
 - T060: both 100 ns checkpoints passed. Growing crater: Cu -0.0176032%, domain residual +1.00903075e-15 kg; static crater: Cu zero at output precision, domain residual -4.774e-20 kg. Latest measured times: 106.4951 ns and 109.9923 ns respectively; next check 200 ns.
 - T058: final G0wrr wide-rim +28 ns set returned 0; verified 29 times and 22 archive files. All four G0wrr sets archived. Crown-breakup imaging remains active (2 workers). T059 UB-a imaging continues (4 workers); production UB-b reached 111.9995 ns.
@@ -146,7 +151,3 @@
 - T058 high_wfxg_G0wr reached 800 ns with rc 0. Verified the registry row, input hash and final snapshot. Pushed the registry and report on ws (e5a3b666). Launched four waveform imaging jobs at three workers each plus one diagnostic chain.
 - T058_batch and T058cd_batch remain active. Solver times in ns at inspection were 775.99 for high_xg_G0wr, 198.5 for high_xgb_G0wr and 299.98 for high_xg_G0wrr.
 - Inbox empty. T038 is the only ready card and belongs to codex-desk.
-
-## 2026-12-02T05:31:05+08:00 (UTC+8)
-- Both T058 batches are running. Solver times in ns are 620.98 for high_xg_G0wr, 150.5 for high_xgb_G0wr, 222.48 for high_xg_G0wrr and 728 for high_wfxg_G0wr. All four members advanced since the previous pass.
-- Synced ws at fbc74a5e. Inbox empty. T038 is the only ready card and belongs to codex-desk.
