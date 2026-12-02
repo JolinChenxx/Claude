@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T08:31:28+08:00 (UTC+8)
+- T058 high_wfxg_G0wr diagnostics finished with rc 0. Verified time coverage, row counts and file hashes. Archived three CSVs and updated the report on ws at 3ce090be.
+- Both T058 batch jobs are running. Latest solver times were 447.9882 ns for high_xgb_G0wr and 515.4974 ns for high_xg_G0wrr. The other two solvers previously reached 800 ns. Eight imaging jobs and the high_xg_G0wr diagnostic chain remain active.
+- Inbox empty. The only ready card is T038, owned by codex-desk.
+
 ## 2026-12-02T08:00:45+08:00 (UTC+8)
 - Both T058 solver batches are active. The latest budget rows show 406.4928 ns for high_xgb_G0wr and 512.4965 ns for high_xg_G0wrr. Both advanced since 07:30.
 - The eight imaging jobs and two diagnostic jobs for the two completed 800 ns members are running. The inbox is empty. T038 is the only ready card and belongs to codex-desk.
@@ -130,7 +135,3 @@
 ## 2026-12-01T18:00:37+08:00 (UTC+8)
 - Card: none. Synced ws at 587d5716. No inbox instructions. T038 is ready for codex-desk only.
 - T056_batch: high_xb_G0wr reached 742.9904 of 800 ns. All four imaging jobs and the diagnostics job for the completed high_xc_G0wr member were running. No jobs started or stopped.
-
-## 2026-12-01T17:30:40+08:00 (UTC+8)
-- Card: none. Synced ws at 587d5716. No inbox instructions. The only ready card, T038, belongs to codex-desk.
-- T056_batch: high_xb_G0wr reached 582.997 of 800 ns. For high_xc_G0wr (800 ns), all four imaging jobs and the diagnostics job were still running; none restarted.
