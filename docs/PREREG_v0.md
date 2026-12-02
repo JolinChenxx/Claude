@@ -542,3 +542,12 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - The same PREREG adoption rule against T055.
   - |M_Cu − M_src| ≤ 1% of M_src at 100/300/800 ns, and the domain-mass drift beyond the net source ≤ 2e-13 kg.
   - Agreement with the leaky v1x/v1x3 counterparts is reported, not judged.
+
+## T061: v1x4 robustness members of the growing crater (declared 2026-12-02 23:xx, before any T060/T061 image)
+- **Members (build_v1x4, same physics as T060):**
+  - high_xg4_G0wrr: radial convergence of the T060 main member;
+  - high_xgb4_G0wr: growing crater plus crown, removed at breakup;
+  - high_wfxg4_G0wr: measured waveform with the growing crater.
+- **Use:**
+  - The adoption of the growing crater (T060 high_xg4_G0wr against T055, current rule) also requires that the G0wrr member gives the same verdict on the primary-window criterion. If the two disagree, the result is "not converged" and is not adopted.
+  - xgb4 and wfxg4 are reported, not judged. Same Cu-closure checks as T060.
