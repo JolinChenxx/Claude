@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T02:31:26+08:00 (UTC+8)
+- T060 static crown reached 313.9846 ns. At 299.9821 ns its Cu residual was -0.4735192% and domain residual +3.123552998e-14 kg; both passed. Report pushed to ws at 0f74f0cb. Next check: 400 ns.
+- T061 high_xg4_G0wrr / high_xgb4_G0wr / high_wfxg4_G0wr reached 55.49937 / 77.99890 / 56.49972 ns. No 100 ns checkpoint yet. T058 and T060 wide-rim imaging and T059 unmasked imaging are running; no newly completed sets.
+- Inbox empty. No new workstation card (T038 is assigned to codex-desk). No jobs started or stopped.
+
 ## 2026-12-03T02:02:59+08:00 (UTC+8)
 - T060: growing-crater emission layers finished (rc 0; 81 snapshots, 0-199.9877 ns). Archive pushed at 3fd01465 and priority image/diagnostics handoff at fead62b4. Static crown reached 241.9927 ns; at 199.9832 ns the Cu residual was -0.2945793% and domain residual +1.852408121e-14 kg. Next check: 300 ns.
 - T061 high_xg4_G0wrr / high_xgb4_G0wr / high_wfxg4_G0wr reached 50.49939 / 63.99976 / 49.49895 ns; no 100 ns check due yet. T058 wide-rim, T059 unmasked and T060 wide-rim imaging continue; no new complete set.
@@ -149,8 +154,3 @@
 - T058 high_xgb_G0wr reached 800 ns with rc 0. Verified the registry, input hash and final snapshot. All four solvers finished. Started T058_xgb_images (four sets sequentially) and T058_xgb_diag. Twelve earlier imaging jobs and the G0wrr diagnostic chain are still running.
 - T059 UB-a reached 51.99949 ns at eight ranks. The live batch has UB-b queued in memory. Sixteen cores are available for the parallel request. Sent question-T059 to coordinate release of the queued member and prevent duplicate output.
 - T038 is the only ready card and belongs to codex-desk.
-
-## 2026-12-02T11:01:50+08:00 (UTC+8)
-- T058cd_batch finished. Verified the high_xg_G0wrr registry row, input hash and 800 ns endpoint. Started four imaging jobs and one diagnostic chain for this member. Eight earlier imaging jobs were running. Three of four solvers reached 800 ns. The high_xgb_G0wr budget reached 788.4959 ns.
-- T059 high_uba_G0wr reached 43.99946 ns. UB-b is queued in the same batch.
-- Inbox empty. T038 is the only ready card and belongs to codex-desk.
