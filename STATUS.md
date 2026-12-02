@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T12:01:24+08:00 (UTC+8)
+- T059b_batch started production UB-b at 16 ranks in the separate T059b root (PID 26740). The generated UB-b input will be checked after source preparation. UB-a reached 59.99930 ns in the original eight-rank batch. Keep the answer handoff open to stop its superseded UB-b member once it starts.
+- All four T058 solvers reached 800 ns. Thirteen imaging jobs and the two remaining diagnostic chains were active at inspection. The other two diagnostics have already been archived.
+- T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-12-02T11:32:01+08:00 (UTC+8)
 - T058 high_xgb_G0wr reached 800 ns with rc 0. Verified the registry, input hash and final snapshot. All four solvers finished. Started T058_xgb_images (four sets sequentially) and T058_xgb_diag. Twelve earlier imaging jobs and the G0wrr diagnostic chain are still running.
 - T059 UB-a reached 51.99949 ns at eight ranks. The live batch has UB-b queued in memory. Sixteen cores are available for the parallel request. Sent question-T059 to coordinate release of the queued member and prevent duplicate output.
@@ -137,7 +142,3 @@
 ## 2026-12-01T21:31:18+08:00 (UTC+8)
 - T056: xb diagnostics finished (rc 0). Verified time coverage and file hashes for all three CSVs; both members' diagnostics are now archived. Updated interim report and pushed ws at e5e96e4d.
 - All eight image jobs still running (xb about 3 h, xc about 4 h 29 min). No new jobs launched. Inbox empty; T038 is ready but owned by codex-desk.
-
-## 2026-12-01T21:00:57+08:00 (UTC+8)
-- T056: all eight imaging jobs still running (xb ~2 h 29 min; xc ~3 h 59 min). xb shock and laser CSVs present; emission_layers.py still running. xc diagnostics previously archived. No new completions or launches.
-- ws synced at 33b04b6a; inbox empty. Only ready card T038 belongs to codex-desk.
