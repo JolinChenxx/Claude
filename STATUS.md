@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T20:31:49+08:00 (UTC+8)
+- T060: both 100 ns checkpoints passed. Growing crater: Cu -0.0176032%, domain residual +1.00903075e-15 kg; static crater: Cu zero at output precision, domain residual -4.774e-20 kg. Latest measured times: 106.4951 ns and 109.9923 ns respectively; next check 200 ns.
+- T058: final G0wrr wide-rim +28 ns set returned 0; verified 29 times and 22 archive files. All four G0wrr sets archived. Crown-breakup imaging remains active (2 workers). T059 UB-a imaging continues (4 workers); production UB-b reached 111.9995 ns.
+- ws pushed through bd5cc294. No new workstation card; T038 belongs to codex-desk. With 48 solver ranks and six imaging workers, only 10 cores are available for the 16-rank static crown. No jobs started or stopped; inbox empty.
+
 ## 2026-12-02T20:02:26+08:00 (UTC+8)
 - T059: UB-a diagnostic retry returned 0. Validated and archived emission layers, near-face layers and source checkpoints; UB-a imaging continues with four workers. Production UB-b reached 105 ns.
 - T058: G0wrr unmasked +28 ns imaging returned 0; verified 29 reference times and archived 22 files. G0wrr wide-rim imaging and the crown-breakup chain still run (five workers combined). Results/reports pushed to ws through a0126970.
@@ -145,7 +150,3 @@
 ## 2026-12-02T05:31:05+08:00 (UTC+8)
 - Both T058 batches are running. Solver times in ns are 620.98 for high_xg_G0wr, 150.5 for high_xgb_G0wr, 222.48 for high_xg_G0wrr and 728 for high_wfxg_G0wr. All four members advanced since the previous pass.
 - Synced ws at fbc74a5e. Inbox empty. T038 is the only ready card and belongs to codex-desk.
-
-## 2026-12-02T05:00:55+08:00 (UTC+8)
-- Both T058 batches are running. Solver times in ns are 497 for high_xg_G0wr, 128 for high_xgb_G0wr, 152.99 for high_xg_G0wrr and 595 for high_wfxg_G0wr.
-- Synced ws at fbc74a5e. T057 is now marked done. Inbox empty. T038 is the only ready card and belongs to codex-desk.
