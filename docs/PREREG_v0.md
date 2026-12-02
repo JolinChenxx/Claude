@@ -527,3 +527,18 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - T058 is not adopted on its own; T060 decides with the same PREREG rule against T055.
   - Additional requirement: domain-mass drift beyond the net source must be ≤ 2e-13 kg; T055 shows 0.
   - Agreement with T058a is reported.
+
+## v1x4 conservative walls; T060 runs on v1x4 (declared 2026-12-02 15:xx, before any v1x4 production result)
+- **Why:** the v1x mirror wall is not mass-conservative. In the cloud smoke runs at 44.5 ns, 24–43% of the evaporated Cu is lost (DECISIONS 2026-12-02 15:xx). v1x3b is superseded before it was dispatched.
+- **v1x4 (numerical change only, no physics parameter):**
+  - Solid cells are PLUTO internal-boundary cells (INTERNAL_BOUNDARY + INTERNAL_BOUNDARY_REFLECT). They get no hydro update. After reconstruction, every fluid/solid face gets the exact mirror state (pluto/lip/plm_states.c), so no mass, tracer or energy crosses a wall of any thickness. The upstream mirror fill corrupted walls thinner than NGHOST = 3 cells and is fixed in pluto/lip/fluid_interface_boundary.c.
+  - Conduction and Cu–air diffusion fluxes are zero across wall faces (adiabatic, Cu-tight, as the mirror cells effectively were). No laser, radiation or evaporation source is applied in solid cells.
+  - A cell that becomes solid while the wall grows hands its mass, Cu, momentum and energy to the first fluid cell above it. A released cell keeps cold ambient air, so no Cu is created.
+  - The growing ring (v1x3b geometry) is at least one radial cell wide.
+  - Fix: Init() now zeroes every primitive; vx3 (COMPONENTS 3) had been left unset, which only mattered for the v1x4 wall cells.
+- **Geometry:** unchanged from v1x (static), v1x2 (breakup) and v1x3b (growing ring).
+- **T060 members:** high_xgf_G0wr (growing crater only) on v1x4. If cores allow, also the static crater (T056b geometry) and the static crown on v1x4, to re-measure what the mirror leak did to T052–T058.
+- **Rule:**
+  - The same PREREG adoption rule against T055.
+  - |M_Cu − M_src| ≤ 1% of M_src at 100/300/800 ns, and the domain-mass drift beyond the net source ≤ 2e-13 kg.
+  - Agreement with the leaky v1x/v1x3 counterparts is reported, not judged.

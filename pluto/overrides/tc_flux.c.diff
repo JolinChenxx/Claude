@@ -1,5 +1,5 @@
---- Src/Thermal_Conduction/tc_flux.c
-+++ tc_flux.c
+--- /tmp/claude-0/-home-user-claude/ce8abfca-36f1-54f9-8ba5-d3e7edb31316/scratchpad/_pluto_src/PLUTO/Src/Thermal_Conduction/tc_flux.c	2024-02-29 20:51:45.000000000 +0000
++++ pluto/lip/tc_flux.c	2026-12-02 07:02:28.249622706 +0000
 @@ -40,6 +40,7 @@
  */
  /* ///////////////////////////////////////////////////////////////////// */
@@ -62,3 +62,18 @@
  
  #elif PHYSICS == MHD
  
+@@ -186,6 +223,14 @@
+     dcoeff[i] *= alpha;
+ #endif
+ 
++#if INTERNAL_BOUNDARY == YES
++    if (lip_wall_face(g_dir, i, grid)) {   /* lipsim v1x4: adiabatic, Cu-tight walls */
++      Fc = 0.0;
++  #if NTRACER > 0
++      sweep->tc_flux[i][TRC] = 0.0;
++  #endif
++    }
++#endif
+     sweep->tc_flux[i][ENG] = Fc;
+   }
+ }

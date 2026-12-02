@@ -299,7 +299,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       double rho = v[RHO] * LIP_RHO_SI, Y = lip_Y(v);
       dz[j - JBEG] = grid->dx[JDIR][j] * LIP_LEN_SI;
       al[j - JBEG] = lip_interp(&lip_opt, i_alpha, log10(rho), log10(T), Y, 1);
-      if (lip_is_solid(grid->x[IDIR][i], grid->x[JDIR][j], g_time)) al[j - JBEG] = 0.0;  /* v1x: the beam crosses the solid to the target surface model */
+      if (lip_solid_ij(grid, i, j)) al[j - JBEG] = 0.0;  /* v1x: the beam crosses the solid to the target surface model */
       Te_cell[j][i] = T;
 #if NTRACER > 1
       if (bd_active) {
@@ -376,6 +376,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     for (j = JBEG; j <= JEND; j++) {
       double v[NVAR];
       int nv;
+      if (lip_solid_ij(grid, i, j)) { q_las[j][i] = q_rad[j][i] = 0.0; continue; }  /* v1x4: no sources in walls */
       NVAR_LOOP(nv) v[nv] = d->Vc[nv][k][j][i];
       double rho = v[RHO] * LIP_RHO_SI, Y = lip_Y(v), T = T_cell[j][i];
       double vr = v[VX1] * LIP_VEL_SI, vz = v[VX2] * LIP_VEL_SI;

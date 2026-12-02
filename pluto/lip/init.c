@@ -20,6 +20,7 @@ void Init(double *v, double x1, double x2, double x3)
 {
   (void)x1; (void)x2; (void)x3;
   if (rho_amb < 0.0) rho_amb = ambient_density();
+  for (int nv = 0; nv < NVAR; nv++) v[nv] = 0.0;   /* v1x4 fix: vx3 (COMPONENTS 3) was left unset; wall cells took stack garbage */
   v[RHO] = rho_amb / LIP_RHO_SI;
   v[VX1] = 0.0;
   v[VX2] = 0.0;
@@ -116,65 +117,105 @@ static void crater_geom(double t_ns, double *D, double *R)
   *D = crater_D[crater_n - 1]; *R = crater_R[crater_n - 1];
 }
 
-int lip_is_solid(double r, double z, double t_ns)
+static int solid_w(double r, double dr, double z, double t_ns);
+int lip_is_solid(double r, double z, double t_ns) { return solid_w(r, 0.0, z, t_ns); }
+int lip_solid_ij(Grid *grid, int i, int j) { return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], g_time); }
+
+static int solid_w(double r, double dr, double z, double t_ns)
 {
   if (g_inputParam[CROWN_ON] < 0.5) return 0;
-  double D = g_inputParam[CRATER_D], Rc = g_inputParam[CRATER_R], W = g_inputParam[CROWN_W];
+  /* geometry at t_ns, cached (called per cell and per conduction face) */
+  static double tc = -1.0e300, D, Rc, W, H;
+  if (t_ns != tc) {
+    tc = t_ns;
+    D = g_inputParam[CRATER_D]; Rc = g_inputParam[CRATER_R]; W = g_inputParam[CROWN_W];
+    if (crater_dyn()) { crater_geom(t_ns, &D, &Rc); W = D; }
+    H = (g_inputParam[CROWN_TB] > 0.0 && t_ns >= g_inputParam[CROWN_TB]) ? 0.0 : crown_height(t_ns);  /* v1x2 breakup */
+  }
   if (crater_dyn()) {
     /* v1x3b (2026-12-02 fix): a growing RING wall R(t) <= r < R(t)+W(t), W = D, on a flat surface. The outer surface is
-       not raised, so no gas is overwritten outside the rim (v1x3 deleted a 0.7 um air layer over the whole floor). */
-    crater_geom(t_ns, &D, &Rc); W = D;
-    if (D <= 0.0 || Rc <= 0.0 || r < Rc || r >= Rc + W) return 0;
-    if (z < D) return 1;
-    if (g_inputParam[CROWN_TB] > 0.0 && t_ns >= g_inputParam[CROWN_TB]) return 0;
-    return z < D + crown_height(t_ns);
+       not raised, so no gas is overwritten outside the rim (v1x3 deleted a 0.7 um air layer over the whole floor).
+       v1x4 (num): a rim thinner than the local cell is widened to one cell (W >= dr), so the ring never flickers on and
+       off between cell centres while R(t) grows. */
+    double Wd = (W < dr) ? dr : W;
+    if (D <= 0.0 || Rc <= 0.0 || r < Rc || r >= Rc + Wd) return 0;
+    return z < D + H;
   }
   if (r < Rc) return 0;
   if (z < D) return 1;
-  if (g_inputParam[CROWN_TB] > 0.0 && t_ns >= g_inputParam[CROWN_TB]) return 0;  /* v1x2: crown broken up (PREREG 2026-12-01) */
-  return (r < Rc + W && z < D + crown_height(t_ns));
+  return (r < Rc + W && z < D + H);
 }
 
-static int nearest_index(const double *x, int lo, int hi, double v)
+/* v1x4: a conduction / Cu-diffusion face (direction dir, between cells i and i+1 of the current sweep line g_i or g_j)
+ * that touches a wall cell carries no flux: the walls are adiabatic and impermeable, as the former mirror cells were. */
+int lip_wall_face(int dir, int i, Grid *grid)
 {
-  int best = lo;
-  for (int n = lo; n <= hi; n++) if (fabs(x[n] - v) < fabs(x[best] - v)) best = n;
-  return best;
+  if (g_inputParam[CROWN_ON] < 0.5) return 0;
+  if (dir == IDIR) return lip_solid_ij(grid, i, g_j) || lip_solid_ij(grid, i + 1, g_j);
+  return lip_solid_ij(grid, g_i, i) || lip_solid_ij(grid, g_i, i + 1);
+}
+
+/* v1x4 (2026-12-02): conservative walls.
+ * Solid cells are flagged FLAG_INTERNAL_BOUNDARY (no update; PLUTO's INTERNAL_BOUNDARY_REFLECT mirrors the fluid states into
+ * them per sweep, so the normal mass flux at a wall face is zero) and hold cold ambient air (no light, constant mass).
+ * A cell that turns solid while the wall grows (crown height, growing crater) first hands its mass, Cu, momentum and total
+ * energy to the first fluid cell above it in its column (same rank: full z columns per rank), so nothing is deleted.
+ * A cell released by the wall keeps the cold ambient air it held (no Cu is created). wall_update() runs at the first call
+ * of each new time: the start of the hydro step (Boundary, before PrimToCons) or the end of LipSource, whichever comes
+ * first; both work on Vc, from which PLUTO rebuilds Uc. Pushed totals are booked in lip_wall_pushed[] (diagnostic). */
+static unsigned char **solid_prev = NULL;
+double lip_wall_pushed[3] = {0.0, 0.0, 0.0};   /* mass, Cu mass, total energy handed over (code units x 2pi-free volume) */
+
+static void wall_update(const Data *d, Grid *grid)
+{
+  static double t_done = -1.0;
+  int i, j, k = 0, nv;
+  double v0[NVAR];
+  if (solid_prev == NULL) {
+    solid_prev = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
+    for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) solid_prev[j][i] = 0;
+  }
+  int first = (t_done < 0.0), fresh = (g_time != t_done);   /* first call (initial Boundary): walls exist from the start, nothing to hand over */
+  t_done = g_time;
+  TOT_LOOP(k, j, i) {
+    int s = lip_solid_ij(grid, i, j);
+    if (s && !solid_prev[j][i] && fresh && !first && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND) {
+      int jj = j + 1;
+      while (jj <= JEND && lip_solid_ij(grid, i, jj)) jj++;
+      if (jj <= JEND) {
+        static double **vp = NULL, **up = NULL; static uint16_t fl[2];
+        if (vp == NULL) { vp = ARRAY_2D(2, NVAR, double); up = ARRAY_2D(2, NVAR, double); }
+        NVAR_LOOP(nv) { vp[0][nv] = d->Vc[nv][k][j][i]; vp[1][nv] = d->Vc[nv][k][jj][i]; }
+        PrimToCons(vp, up, 0, 1);
+        double V0 = grid->dV[k][j][i], V1 = grid->dV[k][jj][i];
+        lip_wall_pushed[0] += up[0][RHO] * V0; lip_wall_pushed[1] += up[0][TRC] * V0; lip_wall_pushed[2] += up[0][ENG] * V0;
+        NVAR_LOOP(nv) up[1][nv] = (up[1][nv] * V1 + up[0][nv] * V0) / V1;
+        fl[1] = 0;
+        ConsToPrim(up, vp, 1, 1, fl);
+        NVAR_LOOP(nv) d->Vc[nv][k][jj][i] = vp[1][nv];
+      }
+    }
+    if (fresh) solid_prev[j][i] = (unsigned char)s;
+    if (s) {
+      d->flag[k][j][i] |= FLAG_INTERNAL_BOUNDARY;
+      Init(v0, grid->x[IDIR][i], grid->x[JDIR][j], 0.0);
+      NVAR_LOOP(nv) d->Vc[nv][k][j][i] = v0[nv];
+    } else {
+      d->flag[k][j][i] &= ~FLAG_INTERNAL_BOUNDARY;
+    }
+  }
 }
 
 void UserDefBoundary(const Data *d, RBox *box, int side, Grid *grid)
-{ (void)d; (void)box; (void)side; (void)grid; }
+{
+  (void)box;
+  if (side != 0 || g_inputParam[CROWN_ON] < 0.5) return;
+  wall_update(d, grid);
+}
 
-/* Called at the end of every LipSource step (operator split): solid cells take the mirrored state, so the next hydro
- * step sees a reflective wall at the crater and crown faces. Domain cells only; the z = 0 floor keeps X2-beg reflective. */
+/* End of every LipSource step: same wall update (sources are already skipped in solid cells). */
 void lip_apply_walls(Data *d, Grid *grid)
 {
   if (g_inputParam[CROWN_ON] < 0.5) return;
-  double D = g_inputParam[CRATER_D], Rc = g_inputParam[CRATER_R], W = g_inputParam[CROWN_W];
-  if (crater_dyn()) { crater_geom(g_time, &D, &Rc); W = D; }   /* v1x3: same geometry as lip_is_solid */
-  double H = D + ((g_inputParam[CROWN_TB] > 0.0 && g_time >= g_inputParam[CROWN_TB]) ? 0.0 : crown_height(g_time));
-  int i, j, k, nv;
-  double *xr = grid->x[IDIR], *xz = grid->x[JDIR];
-  int ilo = IBEG, ihi = IEND, jlo = JBEG, jhi = JEND;
-  DOM_LOOP(k, j, i) {
-    double r = xr[i], z = xz[j];
-    if (!lip_is_solid(r, z, g_time)) continue;
-    double top = (r < Rc + W) ? H : D;          /* wall surface above this column */
-    double dz_top = top - z;                    /* distance to the top face */
-    double dr_in = r - Rc;                      /* distance to the inner crater face (r = Rc), only below H */
-    double dr_out = ((z >= D || crater_dyn()) && z < H) ? (Rc + W) - r : 1e30;   /* outer crown face (v1x3b ring: at all heights) */
-    int mi = i, mj = j, flip = JDIR;
-    if (dr_in <= dz_top && dr_in <= dr_out && z < H) { mi = nearest_index(xr, ilo, ihi, 2.0 * Rc - r); flip = IDIR; }
-    else if (dr_out < dz_top) { mi = nearest_index(xr, ilo, ihi, 2.0 * (Rc + W) - r); flip = IDIR; }
-    else { mj = nearest_index(xz, jlo, jhi, 2.0 * top - z); }
-    if (lip_is_solid(xr[mi], xz[mj], g_time)) {   /* mirror lands in solid (corner / outside the local domain): rest at ambient */
-      double v0[NVAR];
-      Init(v0, r, z, 0.0);
-      NVAR_LOOP(nv) d->Vc[nv][k][j][i] = v0[nv];
-    } else {
-      NVAR_LOOP(nv) d->Vc[nv][k][j][i] = d->Vc[nv][k][mj][mi];
-      if (flip == IDIR) d->Vc[VX1][k][j][i] = -d->Vc[VX1][k][mj][mi];
-      else d->Vc[VX2][k][j][i] = -d->Vc[VX2][k][mj][mi];
-    }
-  }
+  wall_update(d, grid);
 }

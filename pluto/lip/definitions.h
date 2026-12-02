@@ -60,6 +60,8 @@
 #define  UNIT_VELOCITY                  1.0e5    /* cm/s = 1 km/s  -> time 1 ns, pressure 1 MPa */
 #define  LIMITER                        VANLEER_LIM
 #define  SHOCK_FLATTENING               MULTID
+#define  INTERNAL_BOUNDARY              YES   /* v1x4 (2026-12-02): conservative walls; solid cells flagged in UserDefBoundary(side 0) */
+#define  INTERNAL_BOUNDARY_REFLECT      YES   /* PLUTO reflects fluid states into flagged cells per sweep: zero normal mass flux */
 #define  CHAR_LIMITING                  NO
 #define  T_CUT_RHOE                     1.0
 #define  TC_SATURATED_FLUX              NO

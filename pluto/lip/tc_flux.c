@@ -223,6 +223,14 @@ void TC_Flux (double ***T, const Sweep *sweep,
     dcoeff[i] *= alpha;
 #endif
 
+#if INTERNAL_BOUNDARY == YES
+    if (lip_wall_face(g_dir, i, grid)) {   /* lipsim v1x4: adiabatic, Cu-tight walls */
+      Fc = 0.0;
+  #if NTRACER > 0
+      sweep->tc_flux[i][TRC] = 0.0;
+  #endif
+    }
+#endif
     sweep->tc_flux[i][ENG] = Fc;
   }
 }
