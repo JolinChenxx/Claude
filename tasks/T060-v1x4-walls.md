@@ -2,7 +2,7 @@
 id: T060
 title: v1x4 conservative walls on G0wr: growing crater only (main), static crater, static crown; 800 ns, images + diagnostics + Cu budget
 owner: codex
-status: draft (not dispatched: waiting for the cloud smoke verdict; do not run)
+status: open
 depends: []
 milestone: D2
 est_time: build ~10 min; 3 runs × 16 ranks, about 8 h in parallel; imaging about 7 h
@@ -17,7 +17,7 @@ The v1x mirror wall loses 24–43% of the evaporated Cu by 45 ns in cloud smoke 
 - gas swept by a growing wall is handed to the fluid cell above it;
 - the growing ring is at least one cell wide.
 
-Cloud smoke runs (smokew, to 45 ns, static crown and growing crater): see DECISIONS 2026-12-02 for the M_Cu − M_src values.
+Cloud smoke runs (smokew, 44.5 ns): M_Cu − M_src is −0.032% of M_src for the static crown and for the growing crater, against −43% and −23% with the mirror walls. ConsToPrim: 280 for the static crown (the wall-free run has 280) and 2 for the growing crater. No NaN. Details in DECISIONS 2026-12-02 16:xx.
 
 New: Init() zeroes all primitives. Before, vx3 was left unset, which only affected v1x4 wall cells.
 

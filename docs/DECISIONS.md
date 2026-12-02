@@ -401,3 +401,23 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - **Cause:** solid cells are reset to mirror states only at the end of LipSource. During the RK hydro stages, fluid flows into solid cells, and that mass is deleted at the next reset. The v1x3b ring fix removes the outer-sweep defect but not this leak.
 - **Consequence:** all wall-model results (T052, T053, T056, T058) carry a numerical Cu sink of unknown production size. Their verdicts are on hold until the production M_Cu − M_src is known and a conservative wall exists. Plan: a stage-consistent mirror, i.e. PLUTO internal-boundary cells reset before every RK stage, so the HLLC normal mass flux at the wall is zero by symmetry.
 - T060 is not dispatched yet.
+
+## 2026-12-02 16:xx: v1x4 conservative walls verified in cloud smoke; T060 dispatched
+- Smoke (smokew, 44.5 ns), M_Cu − M_src as a share of M_src:
+
+  | run | Cu error | warnings |
+  |---|---|---|
+  | wall-free | 0 | 280 ConsToPrim |
+  | static crown, mirror v1x | −43.4% | |
+  | growing crater, mirror v1x3 | −23.3% | |
+  | static crown, v1x4 | −0.032% | 280 ConsToPrim (as wall-free), no NaN |
+  | growing crater, v1x4 | −0.032% | 2 ConsToPrim |
+
+  Domain-mass drift beyond the net source is +1.8e-15 and +0.9e-15 kg: ambient air in cells the walls claim or release, on the scale of the smoke grid.
+- Defects found and fixed on the way. Each is in pluto/lip; the overrides are registered in pluto/overrides/README.md:
+  1. Init() left vx3 unset (COMPONENTS 3). Only the v1x4 wall cells were affected, and it gave non-deterministic crashes. Production runs used mirror walls and PLUTO's zeroed startup array, so they are unaffected.
+  2. Conduction and Cu diffusion into 300 K wall cells cooled the gas next to the walls and removed Cu. Walls are now adiabatic and Cu-tight, as the mirror effectively was.
+  3. PLUTO's FluidInterfaceBoundary fills NGHOST = 3 cells from one side. It corrupts walls thinner than that and the fluid behind them, and it gives a non-zero mass flux at the wall face: the growing crater gained +42% Cu by 21 ns. Fixed with exact mirror face states after reconstruction, and the fill now stops at fluid cells.
+  4. A growing ring thinner than one cell flickered on and off. It is now at least one cell wide, and swept gas is handed to the fluid cell above.
+- Energy note: with conservative walls the static crown keeps more energy than the wall-free run at 44.5 ns (E_int 6.16e-5 against 5.14e-5 code units). The mirror wall had lost energy as well as Cu (4.41e-5). So the mirror-wall results (T052–T058) understate wall confinement in mass and in energy. Their verdicts stay void; T060 replaces them.
+- T060 dispatched: high_xg4 (growing crater only, main), high_xc4 (static crater), high_x4 (static crown), all on G0wr with build_v1x4.
