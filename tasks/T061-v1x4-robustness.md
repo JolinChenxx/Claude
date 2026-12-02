@@ -2,7 +2,8 @@
 id: T061
 title: v1x4 growing-crater robustness: G0wrr convergence (16 ranks), crown breakup and measured waveform (12 ranks each); 800 ns, images + diagnostics
 owner: codex
-status: ready
+status: running
+started: 2026-12-03T00:31:21+08:00
 depends: [T060 build_v1x4]
 milestone: D2
 est_time: 3 runs, about 8–10 h in parallel; imaging about 7 h
