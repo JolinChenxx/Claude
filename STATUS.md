@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T03:02:07+08:00 (UTC+8)
+- Archived T059 UB-a unmasked zero-offset and T060 growing-crater wide-rim +28 ns sets on ws through f6868f7e. Both passed 29-frame and 22-file checks. T059 now images unmasked +28 ns; T060 has moved to unmasked zero-offset. T058 wide-rim imaging continues.
+- T060 static crown reached 375.9996 ns (next check: 400 ns). T061 high_xg4_G0wrr / high_xgb4_G0wr / high_wfxg4_G0wr reached 59.49963 / 97.99894 / 63.49863 ns; no 100 ns checkpoint at inspection.
+- Five jobs running; none started or stopped. Inbox empty. T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-12-03T02:31:26+08:00 (UTC+8)
 - T060 static crown reached 313.9846 ns. At 299.9821 ns its Cu residual was -0.4735192% and domain residual +3.123552998e-14 kg; both passed. Report pushed to ws at 0f74f0cb. Next check: 400 ns.
 - T061 high_xg4_G0wrr / high_xgb4_G0wr / high_wfxg4_G0wr reached 55.49937 / 77.99890 / 56.49972 ns. No 100 ns checkpoint yet. T058 and T060 wide-rim imaging and T059 unmasked imaging are running; no newly completed sets.
@@ -148,9 +153,4 @@
 ## 2026-12-02T12:01:24+08:00 (UTC+8)
 - T059b_batch started production UB-b at 16 ranks in the separate T059b root (PID 26740). The generated UB-b input will be checked after source preparation. UB-a reached 59.99930 ns in the original eight-rank batch. Keep the answer handoff open to stop its superseded UB-b member once it starts.
 - All four T058 solvers reached 800 ns. Thirteen imaging jobs and the two remaining diagnostic chains were active at inspection. The other two diagnostics have already been archived.
-- T038 is the only ready card and belongs to codex-desk.
-
-## 2026-12-02T11:32:01+08:00 (UTC+8)
-- T058 high_xgb_G0wr reached 800 ns with rc 0. Verified the registry, input hash and final snapshot. All four solvers finished. Started T058_xgb_images (four sets sequentially) and T058_xgb_diag. Twelve earlier imaging jobs and the G0wrr diagnostic chain are still running.
-- T059 UB-a reached 51.99949 ns at eight ranks. The live batch has UB-b queued in memory. Sixteen cores are available for the parallel request. Sent question-T059 to coordinate release of the queued member and prevent duplicate output.
 - T038 is the only ready card and belongs to codex-desk.
