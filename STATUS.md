@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T20:02:26+08:00 (UTC+8)
+- T059: UB-a diagnostic retry returned 0. Validated and archived emission layers, near-face layers and source checkpoints; UB-a imaging continues with four workers. Production UB-b reached 105 ns.
+- T058: G0wrr unmasked +28 ns imaging returned 0; verified 29 reference times and archived 22 files. G0wrr wide-rim imaging and the crown-breakup chain still run (five workers combined). Results/reports pushed to ws through a0126970.
+- T060: growing crater 86.99840 ns, static crater 82.99993 ns; neither reached 100 ns. Static crown needs 16 cores; 48 solver ranks plus nine imaging workers leave seven free. No jobs started or stopped. Inbox empty; T038 is ready but belongs to codex-desk.
+
 ## 2026-12-02T19:33:52+08:00 (UTC+8)
 - T058: verified and archived the G0wrr rim +28 ns and unmasked zero-offset sets (44 files, 29 reference times per set). Three other imaging jobs were running at inspection (8 workers total).
 - T059: recorded production UB-b energies at 99.99978 ns. UB-a diagnostic retry still running; started T059_uba_images (PID 9056), four sequential sets with four workers, each followed by peak lift. ws pushed through fc3c6360.
@@ -144,8 +149,3 @@
 ## 2026-12-02T05:00:55+08:00 (UTC+8)
 - Both T058 batches are running. Solver times in ns are 497 for high_xg_G0wr, 128 for high_xgb_G0wr, 152.99 for high_xg_G0wrr and 595 for high_wfxg_G0wr.
 - Synced ws at fbc74a5e. T057 is now marked done. Inbox empty. T038 is the only ready card and belongs to codex-desk.
-
-## 2026-12-02T04:31:37+08:00 (UTC+8)
-- T057 is in review. The T055 layer job exited 0. Validated all eight CSVs, including both 305-row layer tables and the 81-row reference overlaps. Pushed the report and handoff at be25eaf5. Verified the report copy in D:/Sync/T057.
-- Both T058 batches are running. Solver times in ns are 409 for high_xg_G0wr, 121.5 for high_xgb_G0wr, 118.5 for high_xg_G0wrr and 437.49 for high_wfxg_G0wr.
-- Inbox empty. The only ready card, T038, belongs to codex-desk.
