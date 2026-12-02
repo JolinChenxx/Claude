@@ -358,3 +358,10 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - continuum multigroup RT (about 1 day; small expected effect);
   - complete high-ion line emission (atomic-data project, 1–3 days, uncertain);
   - a pre-registered upper-bound bracket: the hot layer radiates at the blackbody limit with energy-conserving deposition (about half a day plus 1 run). This falsifies or confirms radiation as a lever before larger work.
+
+## 2026-12-02 09:xx: T058d (waveform member) diagnostics; T059 issued
+- **T058d (waveform + growing crater, G0wr):**
+  - Shock log-RMSE 0.229, against 0.192 for its base (T048 wf) and 0.270 for the static crown (T052b); R(800 ns) 812 µm.
+  - Emission z90 is 178/209/236/250 µm at 80/110/150/170 ns, against 138/166/204/218 µm for the base.
+  - Robustness member; the images are pending. The main T058a diagnostics are pending.
+- **T059 issued (B2 upper-bound bracket, user-approved):** the UB-a cloud smoke is stable. At 70 ns it radiated 18× the base, about 50% of the gas-absorbed energy. The thin-emission plume is more compact: σx 30 against 47 µm, σz 35 against 41 µm (unblurred, smoke grid).
