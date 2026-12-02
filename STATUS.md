@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T23:32:23+08:00 (UTC+8)
+- T060 growing crater verified at 800 ns, rc 0 (Cu -0.06550511%, domain +1.30110438e-15 kg); recorded 700/800 ns checks and registry row. Started priority rim +28 ns imaging T060_xg4_rim28 (PID 8056, 47 workers), shock tracking (15168) and emission layers (20416), one core each. Partial handoff awaits validated and pushed products. Static crown at 65.99934 ns, eight ranks. Existing T058/T059 wide-rim chains continue (six workers).
+- T062 running lock pushed before starting T062_export (PID 40896, one core); output only to D:/Sync/T062_T055_export, no release/upload. Verify export, source inventory, manifest and checksums before handoff. ws pushed through ed8f4c57.
+- T061 ready but needs 40 ranks; deferred behind priority T060 imaging, both diagnostics and T062. Current allocation reserves all 64 physical cores. T038 belongs to codex-desk. No jobs stopped.
+
 ## 2026-12-02T23:02:53+08:00 (UTC+8)
 - T060 static crater and T059 production UB-b both reached 800 ns with member rc 0, verified registry ini hashes and snapshot 320. Both registry rows pushed. Post-processing is pending, not whole-card acceptance.
 - T060 growing crater reached 645.9962 ns: 500/600 ns Cu residuals -0.05951%/-0.06136%; both domain residuals within limit. Static crater passed 700/800 ns with zero Cu residual at output precision. Static crown reached 54.99877 ns. Keep the live chains running as clarified. On xg4 rc 0 at 800 ns, reserve two diagnostic cores and use the remaining free cores for rim +28 ns; send the early handoff after archive/push.
@@ -149,7 +154,3 @@
 - T058 high_wfxg_G0wr diagnostics finished with rc 0. Verified time coverage, row counts and file hashes. Archived three CSVs and updated the report on ws at 3ce090be.
 - Both T058 batch jobs are running. Latest solver times were 447.9882 ns for high_xgb_G0wr and 515.4974 ns for high_xg_G0wrr. The other two solvers previously reached 800 ns. Eight imaging jobs and the high_xg_G0wr diagnostic chain remain active.
 - Inbox empty. The only ready card is T038, owned by codex-desk.
-
-## 2026-12-02T08:00:45+08:00 (UTC+8)
-- Both T058 solver batches are active. The latest budget rows show 406.4928 ns for high_xgb_G0wr and 512.4965 ns for high_xg_G0wrr. Both advanced since 07:30.
-- The eight imaging jobs and two diagnostic jobs for the two completed 800 ns members are running. The inbox is empty. T038 is the only ready card and belongs to codex-desk.
