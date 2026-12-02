@@ -551,3 +551,12 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
 - **Use:**
   - The adoption of the growing crater (T060 high_xg4_G0wr against T055, current rule) also requires that the G0wrr member gives the same verdict on the primary-window criterion. If the two disagree, the result is "not converged" and is not adopted.
   - xgb4 and wfxg4 are reported, not judged. Same Cu-closure checks as T060.
+
+## R1 metric-consistency audit (declared 2026-12-03 07:5x, before computing it; diagnostic, does not change the adoption rule)
+- **Finding that motivates it** (scripts/sigma_reach.py on T060 xg4, high defocus):
+  - The model frame has every pixel row above the face (face = bottom row). The experimental S4 crops have the face at row 68 of 81, so 12 rows (~130 µm) lie below the face.
+  - With the model's frame geometry, no source reaches σz = 148 µm: a uniform source 100–300 µm tall centred 250 µm up gives at most ~126 µm. A near-face dark gap up to 100 µm raises the model σz by only 2–6 µm.
+- **Audit:** recompute the experimental σz, σx, σz/σx and L with the same frame_metrics, on the experimental frames cropped to the rows at and above the face row. Use the transferred row 68 and both bracket ends (60.4, 69.3), so the experiment and the model see the same vertical window.
+- **Use:**
+  - Reported next to the current values. The adoption rule and all earlier verdicts stay as declared.
+  - If the cropped experimental σz falls by ≥ 15 µm, the comparison window is a first-order systematic. A matched-window metric would then be proposed for future pre-registrations; it would not be applied retroactively.
