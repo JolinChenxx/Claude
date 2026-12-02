@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T11:01:50+08:00 (UTC+8)
+- T058cd_batch finished. Verified the high_xg_G0wrr registry row, input hash and 800 ns endpoint. Started four imaging jobs and one diagnostic chain for this member. Eight earlier imaging jobs were running. Three of four solvers reached 800 ns. The high_xgb_G0wr budget reached 788.4959 ns.
+- T059 high_uba_G0wr reached 43.99946 ns. UB-b is queued in the same batch.
+- Inbox empty. T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-12-02T10:31:14+08:00 (UTC+8)
 - T059 high_uba_G0wr reached 35.49975 ns. Verified NEC_LIMIT 2 and tstop 800 in the generated input. The eight-rank batch queues high_ubb_G0wr after UB-a.
 - T058_batch and T058cd_batch are running. Latest budgets reached 698.9892 ns for high_xgb_G0wr and 722.9786 ns for high_xg_G0wrr. All eight imaging jobs remain active for the two members that reached 800 ns.
@@ -135,7 +140,3 @@
 ## 2026-12-01T20:30:46+08:00 (UTC+8)
 - Card: T056 (monitoring). Synced ws at 33b04b6a; inbox empty. T038 is ready but owned by codex-desk.
 - Both simulations reached 800 ns. All eight image jobs and xb diagnostics are still running (last printed diagnostic time: 199.99780 ns). xc diagnostics previously verified. No new completions or launches.
-
-## 2026-12-01T20:00:45+08:00 (UTC+8)
-- Card: none. Synced ws at 33b04b6a. Inbox empty. The only ready card, T038, belongs to codex-desk.
-- T056: both production runs reached 800 ns. All eight imaging jobs and the xb diagnostic chain were still running. The xc diagnostic outputs were already archived. No new completions or launches.
