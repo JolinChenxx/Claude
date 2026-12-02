@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T15:32:17+08:00 (UTC+8)
+- T058 high_xg_G0wr has all four image sets archived. Verified and archived 66 files from the three completed +28 ns jobs. Five T058 imaging jobs were active at inspection.
+- T059 UB-a reached 148.9836 ns and production UB-b reached 62.49980 ns. The superseded UB-b is still queued. Its stop instruction stays open.
+- T060 is a draft awaiting the cloud smoke verdict. T038 is ready and belongs to codex-desk.
+
 ## 2026-12-02T15:03:07+08:00 (UTC+8)
 - T058 copper audit completed for ten production runs at six requested times. Archived 22 files for high_xg_G0wr zero-offset imaging. Eight imaging jobs were running at inspection. The wall-model verdict awaits conservation review.
 - T059 UB-a reached 122.9937 ns and production UB-b reached 58.49995 ns. The eight-rank UB-b remains queued in the original batch. Its stop instruction stays open.
@@ -144,7 +149,3 @@
 - T058: both batches running. Checked all four crater/crown histories, times, and startup markers. Solver progress: high_xg_G0wr=42.5 ns, high_xgb_G0wr=41.5 ns, high_xg_G0wrr=38 ns, high_wfxg_G0wr=31.5 ns. Sent grid-count question (G0wrr 248 in config and grid.out, 168 in card).
 - T056: archived three new xb image sets and completed five-member comparison tables on ws at cc90f0b9. Seven of eight sets accepted. xb image_v2u_t28 was still running at check.
 - Both T057 emission-layer jobs still running (~1 h 28 min). Inbox empty. Only ready card T038 is owned by codex-desk.
-
-## 2026-12-02T00:01:45+08:00 (UTC+8)
-- T058: v1x3 MPI build succeeded; all 63 tests passed in 39.24 s. Started separate T058_batch (PID 9192) and T058cd_batch (PID 36112), two 16-rank members per batch. No solver time or geometry accepted at launch. Acknowledged inbox and pushed interim report: ws c688242c.
-- Four T056 xb imaging jobs (~5 h 29 min) and two T057 layers jobs (~58 min) still running at check. No repeat launches. T038 is owned by codex-desk; no other ready codex card.
