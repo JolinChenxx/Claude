@@ -191,3 +191,5 @@ time,batch,run,picard_it,grid,nec,case,procs,returncode,seconds,commit,registry_
 2026-12-02T00:02:30,T058,high_xgb_G0wr,2,G0wr,thin,configs/cases/v1rsxgb_high.yaml,16,0,39902.0,eeb91cfb,d27dc2099646dd54,dbcf00f0bb895d59,D:\sim_runs\T058\high_xgb_G0wr\it2
 2026-12-02T10:03:29,T059,high_uba_G0wr,2,G0wr,ub,configs/cases/v1rs_high.yaml,8,0,27845.4,9b18a30e,d27dc2099646dd54,0142ba2df53930f4,D:\sim_runs\T059\high_uba_G0wr\it2
 2026-12-02T17:48:39,T059,high_ubb_G0wr,2,G0wr,ubdep,configs/cases/v1rs_high.yaml,8,1,809.1,da4b09fd,d27dc2099646dd54,f109ea19fbcc07ed,D:\sim_runs\T059\high_ubb_G0wr\it2
+2026-12-02T18:04:57,T060,high_xc4_G0wr,2,G0wr,thin,configs/cases/v1rsxc_high.yaml,16,0,17099.2,4676e5fd,d27dc2099646dd54,019101698e8e56cb,D:\sim_runs\T060\high_xc4_G0wr\it2
+2026-12-02T12:02:02,T059b,high_ubb_G0wr,2,G0wr,ubdep,configs/cases/v1rs_high.yaml,16,0,39478.1,4676e5fd,d27dc2099646dd54,f109ea19fbcc07ed,D:\sim_runs\T059b\high_ubb_G0wr\it2
