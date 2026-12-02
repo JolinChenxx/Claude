@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T00:32:05+08:00 (UTC+8)
+- T060 priority rim +28 ns imaging finished with rc 0. Verified 22 files and 29 reference times; the judged table and both band-b stacks are archived. Shock track already archived; emission layers were still running, so hold the early handoff until validated and pushed. Static crown reached 90.49771 ns, before its first 100 ns check.
+- Started T060_xg4_remaining_images (PID 43932): three sequential sets with nine workers. T061 build prerequisite verified; running lock pushed at cfe0d984 before launching T061_batch (PID 41740, 16+12+12 ranks, 40-core cap). Check member startup/budgets next pass. T058 wide-rim and T059 UB-a unmasked imaging continue as submitted.
+- No jobs stopped. No further ready workstation card; T038 belongs to codex-desk.
+
 ## 2026-12-03T00:02:42+08:00 (UTC+8)
 - T062: export rc 0; verified zip and individual payload hashes, all 321 actual timestamps, 160 subset frames, all valid temperatures and initial far-corner pressure 101325 Pa. Marked review and pushed manifest/report/handoff (ws 3dd02e87); export payload remains exclusively in D:/Sync/T062_T055_export/.
 - T060: shock track archived (321 samples to 800 ns); priority rim imaging and emission layers still running, so early handoff is pending. Static crown reached 76.49790 ns. T059 UB-a wide-rim +28 ns set archived (22 verified files); unmasked imaging active. T058 crown-breakup wide-rim set running.
@@ -149,8 +154,3 @@
 - Claimed T059 and pushed the running lock at 6b6ce904. Started T059_build (PID 44936) with eight build workers and the full pytest suite queued after compilation. Check its exit status and core availability before starting the T059 solver runs.
 - T058_batch and T058cd_batch are running. Latest solver times were 538.9945 ns for high_xgb_G0wr and 541.4946 ns for high_xg_G0wrr. Eight imaging jobs are active across the two completed members. The two diagnostic chains have finished and their results were archived on earlier passes.
 - T038 belongs to codex-desk.
-
-## 2026-12-02T09:02:05+08:00 (UTC+8)
-- T058 high_xg_G0wr diagnostics finished with exit code 0. Verified every output time against the solver snapshots and archived the three CSVs on ws at bfd99edf.
-- Both solver batches and eight imaging jobs are running. Latest solver times were 488.9930 ns for high_xgb_G0wr and 517.9990 ns for high_xg_G0wrr. The other two solvers reached 800 ns.
-- Inbox empty. T038 is ready and belongs to codex-desk.
