@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T14:02:08+08:00 (UTC+8)
+- T058 completed both remaining diagnostic chains and the last waveform imaging job. Verified and archived 28 files. All four members now have diagnostic archives. Nine imaging jobs were still active at inspection.
+- T059 UB-a reached 88.49939 ns and production UB-b reached 50.99981 ns. The original UB-b remains queued. Its stop instruction stays open.
+- T038 is the only ready card and belongs to codex-desk.
+
 ## 2026-12-02T13:34:41+08:00 (UTC+8)
 - T058 mass-drift request fulfilled. The report contains initial, intermediate and final domain mass for seven runs. Archived three completed waveform image sets with verified metrics, peak lift and band-b stacks. At inspection ten imaging jobs and two diagnostic chains were active.
 - UB-a reached 79.99899 ns and production UB-b reached 46.99997 ns. The superseded UB-b was still queued in the original batch. Keep its stop instruction open.
@@ -141,7 +146,3 @@
 ## 2026-12-01T23:03:00+08:00 (UTC+8)
 - T057: accepted 6/8 CSVs and pushed interim audit plus source-definition question on ws (32f5e63a). Both original layers jobs exited with 0xC06D007F; T055 one-frame test passed with lipsim Library/bin on PATH. Started single-thread background replacements T057_{T055,T056}_layers_env1, preserving original logs. No solver runs.
 - Four T056 xb imaging jobs still running (~4 h 29 min). Inbox empty. T058 is draft: 32 cores kept available. T038 belongs to codex-desk.
-
-## 2026-12-01T22:34:30+08:00 (UTC+8)
-- T057: pushed running lock 8c843739, then launched six single-threaded background diagnostics (T057_{T055,T056}_{nearface,species,layers}) on T055 high_u_G0wr and T056 high_xc_G0wr. No solver started. Inbox instruction acknowledged on ws at 4553f241.
-- Four T056 xb image jobs still running (~4 h). Leave 32 physical cores available for T058 (not on ws at launch); T038 is owned by codex-desk.
