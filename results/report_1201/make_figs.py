@@ -1,5 +1,5 @@
 """报告 1201 图。只读 results/T0xx 与 data/exp；成像指标统一用声明的 S4 散焦标定（metrics_b_sa_high）。"""
-import sys
+import os, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT / "src"))
@@ -7,7 +7,8 @@ import plot_full_comparison as M
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np, pandas as pd
 plt.rcParams["font.sans-serif"] = ["WenQuanYi Zen Hei"]; plt.rcParams["axes.unicode_minus"] = False
-OUT = Path(__file__).parent / "figs"
+OUT = Path(os.environ.get("FIG_OUT", str(Path(__file__).parent / "figs")))
+OUT.mkdir(parents=True, exist_ok=True)
 M.OCCLUDE = True; M.GAIN_MODE = "peak150"; M.DEFOCUS["high"] = "high"
 M.img_of = lambda p: M.IMG
 srow = M.surface_rows()["high"]
@@ -19,9 +20,17 @@ SETS = [("原最佳模型\nT048 (G0w)", "results/T048/high_u_G0w/it2", "#2a6fdb"
         ("窄液冠\nT052 (G0w)", "results/T052/high_x_G0w/it2", "#d9480f", "-"),
         ("窄液冠·加密网格\nT053 (G0wr)", "results/T053/high_xr_G0wr/it2", "#d9480f", "--"),
         ("宽液冠 60 µm\nT053 (G0w)", "results/T053/high_xw_G0w/it2", "#7b3fbf", "-")]
-for lab, p, c, ls in [("液冠破裂\nT056 (G0wr)", "results/T056/high_xb_G0wr/it2", "#2b8a3e", "-"), ("只有凹坑\nT056 (G0wr)", "results/T056/high_xc_G0wr/it2", "#e8a400", "-")]:
+import os
+ONLY = os.environ.get("FIG_SETS")  # optional comma list of labels to restrict rows (e.g. "T055,T056b,T058a")
+for lab, p, c, ls in [("液冠破裂\nT056 (G0wr)", "results/T056/high_xb_G0wr/it2", "#2b8a3e", "-"), ("只有凹坑\nT056 (G0wr)", "results/T056/high_xc_G0wr/it2", "#e8a400", "-"),
+                      ("长大凹坑\nT058a (G0wr)", "results/T058/high_xg_G0wr/it2", "#c2255c", "-"), ("长大凹坑+液冠\nT058b (G0wr)", "results/T058/high_xgb_G0wr/it2", "#c2255c", "--"),
+                      ("长大凹坑·细网格\nT058c (G0wrr)", "results/T058/high_xg_G0wrr/it2", "#c2255c", ":"), ("长大凹坑·实测波形\nT058d (G0wr)", "results/T058/high_wfxg_G0wr/it2", "#862e9c", "-"),
+                      ("辐射上限 UB-a\nT059 (G0wr)", "results/T059/high_uba_G0wr/it2", "#0b7285", "-"), ("辐射上限 UB-b\nT059 (G0wr)", "results/T059/high_ubb_G0wr/it2", "#0b7285", "--")]:
     if (ROOT / p / "image_v2r_t28" / "metrics_b_sa_high.csv").exists():
         SETS.append((lab, p, c, ls))
+if ONLY:
+    keep = [k.strip() for k in ONLY.split(",")]
+    SETS = [x for x in SETS if any(k in x[0] for k in keep)]
 IMG = "image_v2r_t28"
 M.IMG = IMG
 rows = [("实验", ex)] + [(n, M.model_frames(ROOT / p, "sa", srow, L_ref)[0]) for n, p, _, _ in SETS]
