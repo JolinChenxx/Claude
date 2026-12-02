@@ -120,7 +120,15 @@ int lip_is_solid(double r, double z, double t_ns)
 {
   if (g_inputParam[CROWN_ON] < 0.5) return 0;
   double D = g_inputParam[CRATER_D], Rc = g_inputParam[CRATER_R], W = g_inputParam[CROWN_W];
-  if (crater_dyn()) { crater_geom(t_ns, &D, &Rc); W = D; if (D <= 0.0 || Rc <= 0.0) return 0; }
+  if (crater_dyn()) {
+    /* v1x3b (2026-12-02 fix): a growing RING wall R(t) <= r < R(t)+W(t), W = D, on a flat surface. The outer surface is
+       not raised, so no gas is overwritten outside the rim (v1x3 deleted a 0.7 um air layer over the whole floor). */
+    crater_geom(t_ns, &D, &Rc); W = D;
+    if (D <= 0.0 || Rc <= 0.0 || r < Rc || r >= Rc + W) return 0;
+    if (z < D) return 1;
+    if (g_inputParam[CROWN_TB] > 0.0 && t_ns >= g_inputParam[CROWN_TB]) return 0;
+    return z < D + crown_height(t_ns);
+  }
   if (r < Rc) return 0;
   if (z < D) return 1;
   if (g_inputParam[CROWN_TB] > 0.0 && t_ns >= g_inputParam[CROWN_TB]) return 0;  /* v1x2: crown broken up (PREREG 2026-12-01) */
@@ -154,7 +162,7 @@ void lip_apply_walls(Data *d, Grid *grid)
     double top = (r < Rc + W) ? H : D;          /* wall surface above this column */
     double dz_top = top - z;                    /* distance to the top face */
     double dr_in = r - Rc;                      /* distance to the inner crater face (r = Rc), only below H */
-    double dr_out = (z >= D && z < H) ? (Rc + W) - r : 1e30;   /* outer crown face, only above D */
+    double dr_out = ((z >= D || crater_dyn()) && z < H) ? (Rc + W) - r : 1e30;   /* outer crown face (v1x3b ring: at all heights) */
     int mi = i, mj = j, flip = JDIR;
     if (dr_in <= dz_top && dr_in <= dr_out && z < H) { mi = nearest_index(xr, ilo, ihi, 2.0 * Rc - r); flip = IDIR; }
     else if (dr_out < dz_top) { mi = nearest_index(xr, ilo, ihi, 2.0 * (Rc + W) - r); flip = IDIR; }
