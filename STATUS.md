@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T19:33:52+08:00 (UTC+8)
+- T058: verified and archived the G0wrr rim +28 ns and unmasked zero-offset sets (44 files, 29 reference times per set). Three other imaging jobs were running at inspection (8 workers total).
+- T059: recorded production UB-b energies at 99.99978 ns. UB-a diagnostic retry still running; started T059_uba_images (PID 9056), four sequential sets with four workers, each followed by peak lift. ws pushed through fc3c6360.
+- T060: growing crater at 78.99909 ns and static crater at 67.99885 ns, before the first 100 ns checkpoint. Static crown needs 16 cores; 48 solver ranks, 12 imaging workers and one diagnostic core are reserved. No new workstation card; T038 belongs to codex-desk. Inbox empty.
+
 ## 2026-12-02T19:02:38+08:00 (UTC+8)
 - T059_uba_diag exited -1066598273 after shock tracking and laser deposition. Verified and archived their outputs (321 and 81 samples; ws e18baea6). Started T059_uba_diag_env1 (PID 41788, one core) for emission layers and near-face budget only, with the Conda runtime on PATH. UB-a imaging is pending. Production UB-b reached 94.99977 ns.
 - T058: five imaging jobs still running (14 workers). T060: growing crater at 71.49892 ns and static crater at 53.99938 ns, both before the first 100 ns checkpoint. Static crown awaits 16 free cores; 63 of 64 reserved.
@@ -144,8 +149,3 @@
 - T057 is in review. The T055 layer job exited 0. Validated all eight CSVs, including both 305-row layer tables and the 81-row reference overlaps. Pushed the report and handoff at be25eaf5. Verified the report copy in D:/Sync/T057.
 - Both T058 batches are running. Solver times in ns are 409 for high_xg_G0wr, 121.5 for high_xgb_G0wr, 118.5 for high_xg_G0wrr and 437.49 for high_wfxg_G0wr.
 - Inbox empty. The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T04:00:56+08:00 (UTC+8)
-- T057 has seven accepted CSVs. The remaining T055 emission-layer diagnostic is running after 4 h 58 min.
-- Both T058 batches are running. Solver times in ns are 332.49 for high_xg_G0wr, 119 for high_xgb_G0wr, 98.5 for high_xg_G0wrr and 320.99 for high_wfxg_G0wr.
-- Synced ws at a5fa55a2. Inbox empty. The only ready card, T038, belongs to codex-desk.
