@@ -365,3 +365,17 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - Emission z90 is 178/209/236/250 µm at 80/110/150/170 ns, against 138/166/204/218 µm for the base.
   - Robustness member; the images are pending. The main T058a diagnostics are pending.
 - **T059 issued (B2 upper-bound bracket, user-approved):** the UB-a cloud smoke is stable. At 70 ns it radiated 18× the base, about 50% of the gas-absorbed energy. The thin-emission plume is more compact: σx 30 against 47 µm, σz 35 against 41 µm (unblurred, smoke grid).
+
+## 2026-12-02 09:xx: T058a diagnostics. The growing crater passes the shock check
+- **Shock:** log-RMSE 0.077 (limit 0.10; T055 0.092, static crater 0.105). Bias +0.025; best offset 24 ns gives 0.067. R(100/300/800 ns) is 226/462/761 µm (T055 216/435/714).
+- **Emission heights (self-absorbed, unblurred),** z10/z50/z90 at 80/110/150/170 ns:
+
+  | plume clock | T058a growing crater | T055 no walls |
+  |---|---|---|
+  | 80 ns | 17/95/155 | 19/65/138 |
+  | 110 ns | 20/92/157 | 17/56/133 |
+  | 150 ns | 24/105/198 | 25/87/143 |
+  | 170 ns | 25/109/218 | 31/93/168 |
+
+  The lift is about 60–70% of the static crater's; no near-face dark layer yet (z10 unchanged).
+- **The decision waits for:** the T058a images (primary window, σx, L730/L300) and the T058c convergence member.
