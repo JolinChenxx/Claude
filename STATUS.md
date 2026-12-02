@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T12:31:05+08:00 (UTC+8)
+- T059 production UB-b reached 36.49955 ns. Verified NEC_LIMIT 3, tstop 800 and 16 rank logs under T059b. UB-a reached 65.99964 ns. The original batch still has its superseded UB-b queued. Its stop instruction remains open.
+- T058 has thirteen imaging jobs and two diagnostic chains running. All four solvers previously reached 800 ns.
+- The only ready card, T038, belongs to codex-desk.
+
 ## 2026-12-02T12:01:24+08:00 (UTC+8)
 - T059b_batch started production UB-b at 16 ranks in the separate T059b root (PID 26740). The generated UB-b input will be checked after source preparation. UB-a reached 59.99930 ns in the original eight-rank batch. Keep the answer handoff open to stop its superseded UB-b member once it starts.
 - All four T058 solvers reached 800 ns. Thirteen imaging jobs and the two remaining diagnostic chains were active at inspection. The other two diagnostics have already been archived.
@@ -138,7 +143,3 @@
 ## 2026-12-01T22:01:55+08:00 (UTC+8)
 - T056: accepted all four xc imaging jobs, matched all 29 experimental times, checked offsets and finite band-b stacks. Archived 88 files; report and results pushed at f543e500 on ws.
 - Four xb imaging jobs still running (~3 h 29 min); both diagnostics already accepted. Inbox empty; the only ready card (T038) belongs to codex-desk. No new jobs started.
-
-## 2026-12-01T21:31:18+08:00 (UTC+8)
-- T056: xb diagnostics finished (rc 0). Verified time coverage and file hashes for all three CSVs; both members' diagnostics are now archived. Updated interim report and pushed ws at e5e96e4d.
-- All eight image jobs still running (xb about 3 h, xc about 4 h 29 min). No new jobs launched. Inbox empty; T038 is ready but owned by codex-desk.
