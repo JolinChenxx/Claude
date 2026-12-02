@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-02T13:34:41+08:00 (UTC+8)
+- T058 mass-drift request fulfilled. The report contains initial, intermediate and final domain mass for seven runs. Archived three completed waveform image sets with verified metrics, peak lift and band-b stacks. At inspection ten imaging jobs and two diagnostic chains were active.
+- UB-a reached 79.99899 ns and production UB-b reached 46.99997 ns. The superseded UB-b was still queued in the original batch. Keep its stop instruction open.
+- T038 belongs to codex-desk and is the only ready card.
+
 ## 2026-12-02T13:01:55+08:00 (UTC+8)
 - T058 report now includes net source mass and energy at four requested times and total domain mass drift for all four members. Thirteen imaging jobs and two diagnostic chains remain active. The waveform diagnosis finished with exit code zero at 08:07. Its saved PID was reused by conhost at 13:00 and caused a false running status.
 - T059 UB-a reached 72.49890 ns and production UB-b reached 42.49973 ns. The superseded member remains queued. The T059-answer handoff stays open until that member starts.
@@ -140,7 +145,3 @@
 ## 2026-12-01T22:34:30+08:00 (UTC+8)
 - T057: pushed running lock 8c843739, then launched six single-threaded background diagnostics (T057_{T055,T056}_{nearface,species,layers}) on T055 high_u_G0wr and T056 high_xc_G0wr. No solver started. Inbox instruction acknowledged on ws at 4553f241.
 - Four T056 xb image jobs still running (~4 h). Leave 32 physical cores available for T058 (not on ws at launch); T038 is owned by codex-desk.
-
-## 2026-12-01T22:31:05+08:00 (UTC+8)
-- T056: all four xb imaging jobs still running (~3 h 59 min); no output files yet. Four xc image sets and both diagnostic chains were already accepted. No new completions or launches.
-- ws synced at 5c2e8424; inbox empty. No ready card for this workstation: T038 belongs to codex-desk.
