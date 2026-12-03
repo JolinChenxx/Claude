@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T19:14:33+08:00 (UTC+8)
+- T065 running lock 10d42edb pushed first; job T065_pipeline PID 1396 started: fresh v1y build -> full pytest -> 2 x 16 ranks only on success. Older same-name build preserved as build_v1y_pre_T065_20261203. Next check both K files/logs and Cu budgets; no solver progress claimed yet.
+- T061 waveform rc0; emission layers and primary comparison delivered for review (G0wrr stopped at 630.17 ns, data retained). T059b wide-rim +28 ns and T060 xc4 unmasked +28 ns archived, both 22 hashes; ongoing postprocessing not disturbed. Reports synced, ws 2c022946; no other eligible ready card.
+
 ## 2026-12-03T19:11:12+08:00 (UTC+8)
 - Monitor: T061_wfxg4_post finished; new T059b/T060 image metrics. No running jobs listed; last T061 budgets 800/630/800 ns.
 - T065 eligible (T064 done); inbox empty. Alerted main; routine does not claim cards. Next check at 19:40 UTC+8.
@@ -126,9 +130,3 @@
 - T060 growing-crater laser deposition returned 0; archived 81 samples through 199.9877 ns. All three diagnostics now archived. T058-format Fig. 3d fixed +28 ns shock log-RMSE: 0.08222 (T055 0.09170, T058a 0.07749). Reports pushed through ws a4002828.
 - T061 high_xgb4_G0wr reached 719.9878 ns. Its 600/700 ns Cu residuals were -0.6138891% and -0.6343593%; both domain residuals were within limit. Next: 800 ns endpoint. High_wfxg4_G0wr and high_xg4_G0wrr reached 244.9882 and 80.49972 ns; next checks at 300 and 100 ns, respectively.
 - Six jobs running: T061 batch; T058 crown-breakup wide-rim; T060 growing-crater last unmasked +28 ns set; T060 static crater, static crown and T059 production UB-b first rim +28 ns sets. No new finished image sets; no job started or stopped. Inbox empty; sole ready card T038 is assigned to codex-desk.
-
-## 2026-12-03T05:33:05+08:00 (UTC+8)
-- T060 static crown finished at 800 ns (snapshot 320, rc 0). Verified and committed its single registry row. Final Cu residual -0.6309362%, domain residual +7.106859965e-14 kg; 600/700 ns checks also within limits. All three T060 solvers finished; post-processing remains open.
-- Archived T059 UB-a unmasked +28 ns (all four sets complete, job rc 0) and T060 growing-crater unmasked zero-offset; each set passed all 29 frame and 22 file checks. T060 growing-crater unmasked +28 ns and T058 crown-breakup wide-rim imaging continue.
-- T061 high_xgb4_G0wr reached 554.9959 ns (300/400/500 ns checks recorded); high_wfxg4_G0wr reached 200.4996 ns (100/200 ns checks passed); high_xg4_G0wrr reached 77.49901 ns, short of 100 ns. Registry and reports pushed through ws 53842aab.
-- Started via job.ps1: T060_xg4_laser (PID 44332, 1 core); T060_xc4_post (4152, 6 imaging workers), T060_x4_post (5844, 4), T059_ubb_prod_post (20416, 2; T059b 16-rank production data only). Each post chain starts with rim +28 ns, then remaining image sets, peak lift and diagnostics. No solver restart or stop. Inbox empty; only ready card T038 belongs to codex-desk.
