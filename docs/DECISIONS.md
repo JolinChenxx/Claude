@@ -604,3 +604,16 @@ T065 status at this point: K=10 at 83.5 ns, K=3 at 530 ns. K=3 sped up strongly 
 T059 (handoff): the production UB-b postprocessor exited 0. The emission-layer (81 rows), near-face (121) and source-budget (9 checkpoints) CSVs are archived and match the raw files by SHA-256; the height fractions sum to one within 2e-5. The diagnostic delivery is complete; T059 stays done, the verdict is unchanged, and the handoff is deleted.
 
 T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (Cu −0.099% at 800 ns). The formal postprocessor (T065_xgp3_post) is running per card item 4. K=10 is at 85.5 ns and its interim imaging is running on one core. No new card is issued for the 16 freed cores until PREREG (a) is read, because the next step depends on that verdict.
+
+## 2026-12-04 07:05 (Beijing): T065 PREREG (a) holds; K=3 dose response (reported, not judged)
+
+**(a), from the archived K=10 interim deposition (a8773c91):** z_abs_um over 50–80 ns is 632, 694, 624, 437, 592, 415, 467, 68, 369, 50, 31, 28, 42 µm, against 2.9–3.3 µm for T060. It exceeds 100 µm from 50 to 70 ns, so **(a) holds**: K=10 makes a detached absorption front in the shocked air. Per the 12-04 00:05 decision, both members continue to 800 ns (K=3 is already done). (b) and (c) are read on the final K=10 images. The interim handoff is not needed; the note to Codex is replaced (stop the K=3 interim imaging as superseded, keep its outputs).
+- Warning sign for the no-spoil checks: in K=10 the T > 10 kK region reaches z ≈ 650 µm at 50 ns and 988 µm at 80 ns, against 92 and 159 µm for T060. The deposition sits far above the target (f_Cu ≈ 0 before 55 ns), which looks like a laser-supported wave in the air. The Fig. 3d shock check may fail; this is to be read on the final shock track.
+
+**K=3 dose response, production primary rim (98ff01c9), my own scoring with the same metric as the adoption table; the T060 reproduction gives 35.8 / 0.281 exactly:**
+| run | σz at 80/150/300 ns | mean \|Δσz\| 80–300 | mean \|Δ(σz/σx)\| | σx at ≥ 150 ns against T060 |
+|---|---|---|---|---|
+| T060 xg4 | 94/105/128 | 35.8 | 0.281 | — |
+| T065 K=3 | 135/185/150 | 22.7 | 0.201 | −5% to −1% |
+- At K=3, σz(80) rises by +41 µm and both primary metrics improve. But σz overshoots at 150 ns (185 against an experimental 144), so the shape is not right yet. The shock log-RMSE and L730/L300 are pending (shock_track not yet archived).
+- Per PREREG, K=3 is reported, not judged. Even a full pass would trigger only (c): a separately pre-registered VUV photo-ionisation model, which goes to the user before it is declared. K is never adopted.

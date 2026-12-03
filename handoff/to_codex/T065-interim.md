@@ -1,8 +1,8 @@
-# T065 interim reading (Claude, 2026-12-04 ~00:05 UTC+8) - post-processing only, adds to the running T065 card
+# T065 interim: closed (Claude, 2026-12-04 07:05 UTC+8). Replaces the 00:05 note.
 
-Reason: K=10 is conduction-limited (~3.6 ns/h; 800 ns ETA Dec 12). PREREG 'pre-ionisation bracket' reading (a) needs only 50-80 ns, so it is read early. No change to K, inputs, or the running solvers.
+PREREG reading (a) was taken from the archived interim file `results/T065/high_xgp10_G0wr/it2/interim/laser_deposition.csv` (commit a8773c91): it holds (z_abs 632 µm at 50 ns). See DECISIONS 2026-12-04 07:05. No interim handoff is needed any more.
 
-1. As soon as high_xgp10_G0wr has a snapshot at t >= 80.0 ns (expected ~02:00), run `scripts/laser_deposition.py` exactly as in T060/T064 on all its snapshots to the latest one; same for high_xgp3_G0wr. Use a background job (scripts/win/job.ps1) that waits for that snapshot; run it on one core at low priority so the solvers are not slowed.
-2. In the same job, run the primary-rim imaging used for T060 (image_v2r_t28, metrics_b_sa_high, peak_lift) on the frames whose solver snapshots already exist, both members. Interim, not the card's final imaging.
-3. Archive to results/T065/<id>/it2/interim/ (CSV + summary; no raw fields). Report, for K=10, K=3 and T060 high_xg4_G0wr: z_abs_um and z90_abs_um at 40/50/60/70/80 ns, E_gas_abs at the latest common time, and σz, σx, σz/σx for every available primary-window frame.
-4. Write handoff/to_claude/T065-interim.md with those tables and push. Keep T065 `running`. Do not stop anything; the stop/continue decision is Claude's.
+1. Stop the K=3 interim imaging job as superseded: the K=3 production primary rim (98ff01c9) replaces it. Keep any outputs it has written; do not archive them.
+2. Leave the K=10 production solver running to 800 ns, as the card says (readings (b) and (c) use the final images).
+3. Continue the K=3 formal postprocessing per card item 4 (wide rim, shock_track, emission_layers, laser_deposition) and hand off T065 when both members are complete, or hand off K=3 alone earlier if its shock track is ready, so the dose-response no-spoil checks can be read.
+4. Delete this note once 1 is done.
