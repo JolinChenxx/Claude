@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04T00:13:39+08:00 (UTC+8)
+- T065 K=10/3 budgets: 74.00/94.00 ns; interim waiting for a completed K=10 snapshot >=80 ns. No new monitor events.
+- Remote T065 interim note queued to main; no eligible workstation card (T038 is desk-owned).
+
 ## 2026-12-04T00:01:56+08:00 (UTC+8)
 - T065_interim launched once (PID 29996, ws e70cccb9). Worker confirmed idle priority and one logical CPU; waiting for a complete K=10 snapshot >=80 ns. Latest complete K=10/3 snapshots: 72.49998/92.49834 ns; production solvers untouched.
 - Inbox T065-interim is in progress, not a second launch request. On completion verify CSVs, common-time energy, frame coverage and gain reference; archive interim CSV/summary only, push requested handoff and consume note. No other eligible ready card.
@@ -121,8 +125,3 @@
 - T060/T061: four priority shock tracks at 800 ns verified, reported and handed off (all miss fixed +28 ns threshold); refined early track verified through snapshot 250 only (17/21 observations). Reports synced; ws 98d9cf51.
 - T061 refined solver still advancing (budget 628.9996 ns, snapshot 251); original early rim and emission jobs failed with native DLL exception. After a matrix-multiply probe, started T061_xg4_early_rim_retry1 (10 workers) and T061_xg4_early_emission_retry1 (1) on the exact frozen inputs with process-local conda DLL paths. No stops or solver relaunch. Early image handoff awaits output.
 - Existing T060 static crater/crown, T061 crown-breakup/waveform and closed T059 UB-b postprocessing jobs running. No new complete image set. Sole ready card T038 is owned by codex-desk.
-
-## 2026-12-03T13:34:24+08:00 (UTC+8)
-- T061: checked six existing jobs, all running. Solver snapshot 250 at 624.9945 ns; dt recovered locally after 621.51 ns. Archived waveform wide rim +28 ns; waveform now on unmasked zero offset. Shock slowdown audit and synced report on ws 5fd0c5e6.
-- On Claude's note started T061_xg4_early_rim (10 workers), T061_xg4_early_shock and T061_xg4_early_emission on snapshots 0-250; 25 fully covered plume gates through 580 ns. No solver stopped. Other four shock checks deferred at the 64-core launch budget; early-set handoff pending validation.
-- T060 static crater unmasked zero offset and static crown wide rim, T061 crown breakup unmasked +28, and closed T059's existing UB-b wide-rim job continue. Only ready T038 belongs to codex-desk.
