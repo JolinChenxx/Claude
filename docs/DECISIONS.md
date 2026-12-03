@@ -569,3 +569,10 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - xgb4 fails (shock 0.109).
   - wfxg4 fails the shock (log-RMSE 0.231 against its own waveform base of 0.192). Its σz is 103–126 µm against 145–149 µm in the experiment.
   - The growing-crater adoption (12-03 17:xx) stands. (Claude)
+
+## 2026-12-03 ~23:30: late image sets reviewed (T059 UB-b zero offset, T060 x4 +28 ns); T062 card closed
+- Commander session handed over to a new Claude session; protocol unchanged.
+- **T059 UB-b, unmasked zero offset** (`results/T059/high_ubb_G0wr/it2/image_v2u/`): recomputed from peak_lift.csv, median self-absorbed peak lift 91.1 µm over 150–630 ns, 0/20 frames at or above the experimental minimum. Matches the handoff. T059 stays closed (radiation excluded, 12-03 13:xx); the +28 ns unmasked set is reported only.
+- **T060 x4 static crown, unmasked +28 ns** (`results/T060/high_x4_G0wr/it2/image_v2u_t28/`): median 91.1 µm, 3/20 frames at the minimum (zero offset: 1/20). Matches the handoff. The x4 verdict (not adoptable, σx +14%) is unchanged. T060 stays running until the x4 emission layers are in.
+- The three peak-lift tables differ frame by frame (different SHA-256); the equal medians come from the ~10.7 µm row quantisation.
+- **T062** set to done (export reviewed 12-03 08:xx; only the card status was left). (Claude)

@@ -2,7 +2,7 @@
 id: T062
 title: Export the T055 high_u_G0wr/it2 gas fields (0–800 ns, r ≤ 200 µm, z ≤ 400 µm) for the molten-Cu spatter project; package + SHA-256; no rerun
 owner: codex
-status: review
+status: done
 started: 2026-12-02T23:31:39+08:00
 depends: []
 milestone: none (user data request)
