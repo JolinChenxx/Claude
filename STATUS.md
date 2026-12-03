@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04T01:43:55+08:00 (UTC+8)
+- T065 batch flagged STALL? (known); K=10/3 budgets 79.50/222.48 ns. Interim running; no new events.
+- T065-interim.md queued to main; no eligible Codex card.
+
 ## 2026-12-04T01:13:50+08:00 (UTC+8)
 - T065 K=10/3 budgets: 78.00/127.50 ns; interim waits for completed K=10 snapshot >=80 ns. No new events.
 - T065 interim note queued to main; no eligible workstation card (T038 is desk-owned).
@@ -119,7 +123,3 @@
 ## 2026-12-03T15:31:23+08:00 (UTC+8)
 - T060/T061 monitoring: all eight jobs reported running. Latest refined-grid log remains at step 99000 (629.50 ns), unchanged since the 15:24 ad hoc check. No new completed image set or emission-layer output. The requested early-image handoff is pending the running rim job.
 - No jobs started or stopped. No eligible ready card: T038 belongs to codex-desk.
-
-## 2026-12-03T15:25:46+08:00 (UTC+8)
-- Urgent PPT transfer blocked: D:/Sync/26.12.3/ does not exist. Sent requested top-level listing in fetch-ppt handoff on ws 1dfdee97; no PPT copied or modified.
-- Normal monitoring resumed: eight jobs running, no starts or stops. Archived verified T061 waveform unmasked zero-offset images (22 files); waveform now on unmasked +28 ns. Refined solver at step 99000, 629.50 ns; early rim/emission still running. Other jobs remain active. Only ready card T038 belongs to codex-desk.
