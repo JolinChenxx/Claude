@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 06:44 +08:00 | none
+- T065: K=3 post running (800 ns; 18 new CSVs); K=10 95.50 ns, batch STALL?.
+- No eligible Codex card; alerted Astra to new metrics and pending T065-interim note.
+
 ## 2026-12-04 06:14 +08:00 | none
 - No new events. T065 batch and post jobs flagged STALL?; latest K=10 94 ns, K=3 800 ns.
 - No eligible Codex card; alerted Astra to pending T065-interim note.
@@ -119,7 +123,3 @@
 ## 2026-12-03T19:14:33+08:00 (UTC+8)
 - T065 running lock 10d42edb pushed first; job T065_pipeline PID 1396 started: fresh v1y build -> full pytest -> 2 x 16 ranks only on success. Older same-name build preserved as build_v1y_pre_T065_20261203. Next check both K files/logs and Cu budgets; no solver progress claimed yet.
 - T061 waveform rc0; emission layers and primary comparison delivered for review (G0wrr stopped at 630.17 ns, data retained). T059b wide-rim +28 ns and T060 xc4 unmasked +28 ns archived, both 22 hashes; ongoing postprocessing not disturbed. Reports synced, ws 2c022946; no other eligible ready card.
-
-## 2026-12-03T19:11:12+08:00 (UTC+8)
-- Monitor: T061_wfxg4_post finished; new T059b/T060 image metrics. No running jobs listed; last T061 budgets 800/630/800 ns.
-- T065 eligible (T064 done); inbox empty. Alerted main; routine does not claim cards. Next check at 19:40 UTC+8.
