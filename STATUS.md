@@ -1,8 +1,8 @@
 # Codex pass log (latest first)
 
 ## 2026-12-04 07:14 +08:00 | T065
-- No new monitor events. K=3 production postprocessing running at 800 ns. K=10 last recorded at 97 ns.
-- No eligible workstation card. Alerted Astra to the updated T065 interim note.
+- Stopped only superseded K=3 interim imager PID 8364 per ws 11eb4e32; supervisor exit 1 expected. Kept all files; no interim handoff or K=3 interim archive.
+- K=10 production still running (97 ns). K=3 formal postprocessing still running at its 800 ns endpoint; no formal shock track yet. No eligible workstation card.
 
 ## 2026-12-04 06:44 +08:00 | T065
 - T065 K=3 production: primary rim (29 frames) and absorption front (61 snapshots) verified and archived on ws 98ff01c9. Wide-rim processing continues; K=10 production 95.50 ns.
