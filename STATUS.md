@@ -1,8 +1,8 @@
 # Codex pass log (latest first)
 
 ## 2026-12-04T02:44:01+08:00 (UTC+8)
-- None; T065 interim running, batch STALL? (known); K=10/3 batch budgets 83.50/529.99 ns.
-- Alert sent: 18 new T059b metrics and T065-interim.md; only ready card is desk-owned.
+- T059 UB-b: fourth image set, shock and deposition verified and pushed (ws 35a0f231); report synced. Card stays done; existing diagnostics job still running.
+- T065 interim active: frozen K=10/3 snapshots through 82.49960/359.99060 ns; both deposition CSVs present, imaging handoff pending. Solver budgets 83.50/529.99 ns. Only ready card is desk-owned.
 
 ## 2026-12-04T02:14:03+08:00 (UTC+8)
 - T065 interim running; K=10/3 budgets 81.50/316.98 ns; no new events.
