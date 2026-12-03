@@ -1,1 +1,0 @@
-Priority shock tracks: crown breakup 0.10918 and waveform 0.23130 both miss the fixed +28 ns 0.10 check. Refined grid is partial (17/21, 0.09051); solver continues and the early rim/emission jobs were relaunched with the runtime DLL path restored. See tasks/T061.report.md.

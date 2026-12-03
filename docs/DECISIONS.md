@@ -534,3 +534,13 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - **UB-a:** |Δσz| 44.8 (−15%), |Δ(σz/σx)| 0.384 (−3%).
 - The pre-declared bar was −25% for UB-a or UB-b, and neither reaches it. **Per the rule, radiation is excluded as the main cause of the wall-hugging shape, and no full radiation-transport development follows.** T059 is closed.
 - The UB-a near-face dark-gap signature (E3) is kept as a qualitative hint for a selective near-wall quench; it is not an adoption.
+
+## 2026-12-03 14:xx: shock verdicts for the other conservative-wall members
+- Log-RMSE against Fig. 3d at fixed +28 ns (limit 0.10):
+  - T060 xc4 static crater 0.109 (fail);
+  - T060 x4 static crown 0.142 (fail);
+  - T061 xgb4 growing crater + crown 0.109 (fail);
+  - T061 wfxg4 measured waveform 0.231 (fail; its wall-free waveform base T048 wf was already 0.192).
+- T061 xg4_G0wrr, partial (17/21 points, to the current snapshot): 0.091.
+- **Verdicts:** xc4, x4 and xgb4 are not adoptable; each fails the shock and/or σx. wfxg4 is reported as the waveform sensitivity: the shape gain holds, while the shock offset is a property of the waveform input.
+- **T060 xg4 (growing crater only) is the only conservative-wall member that passes every pre-declared check.** Adoption still waits for the G0wrr primary-window images. The early imaging job was relaunched after a runtime-DLL path failure.
