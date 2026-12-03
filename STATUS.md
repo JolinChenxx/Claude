@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04T01:13:50+08:00 (UTC+8)
+- T065 K=10/3 budgets: 78.00/127.50 ns; interim waits for completed K=10 snapshot >=80 ns. No new events.
+- T065 interim note queued to main; no eligible workstation card (T038 is desk-owned).
+
 ## 2026-12-04T00:51:12+08:00 (UTC+8)
 - T060 handed off for review (ws 9a491fbc); 12 image sets and 9 diagnostics verified. xg4 adopted; xc4/x4 miss the shock threshold. Final report synced.
 - T065 K=10/3 budgets 76.50/101.50 ns; K=3 passed the 100 ns mass check (ws 9ac837ce). Existing interim job awaits complete K=10 snapshot >=80 ns (latest 74.99912); note retained. Only ready card T038 is desk-owned.
@@ -119,9 +123,3 @@
 ## 2026-12-03T15:25:46+08:00 (UTC+8)
 - Urgent PPT transfer blocked: D:/Sync/26.12.3/ does not exist. Sent requested top-level listing in fetch-ppt handoff on ws 1dfdee97; no PPT copied or modified.
 - Normal monitoring resumed: eight jobs running, no starts or stops. Archived verified T061 waveform unmasked zero-offset images (22 files); waveform now on unmasked +28 ns. Refined solver at step 99000, 629.50 ns; early rim/emission still running. Other jobs remain active. Only ready card T038 belongs to codex-desk.
-
-## 2026-12-03T15:01:26+08:00 (UTC+8)
-- T060/T061 monitoring; ws synchronized to 9987f8c1. All eight background jobs report running. Refined solver advanced from step 97000 to 98000 (629.40 ns, dt 0.000091115 ns, Nrkl 62); latest budget 628.9996 ns and snapshot 251 unchanged. No 700 ns check due.
-- Refined early rim and emission retries still running; requested handoff pending the verified image set. Crown-breakup emission, waveform imaging, both T060 imaging chains and the pre-existing closed-T059 imaging chain continue. No new complete image set or diagnostic to archive; no jobs started or stopped. Sole ready card T038 belongs to codex-desk.
-
-
