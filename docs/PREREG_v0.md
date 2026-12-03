@@ -580,3 +580,14 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
     - an elliptical disk (R_x, R_z).
   - The candidate that best matches the early σx, σz and below-face fraction (equal-weight relative error) is selected, then fixed. If no candidate is within 10% on all three, the instrument model is declared unresolved and the early-window results are reported as instrument-limited.
   - Every later verdict is reported under the current and the selected PSF. The adoption rule itself is unchanged.
+
+## T063 withdrawn before any production run (2026-12-03 08:xx)
+- **Cloud smoke** (sm_x4sg, 45 ns): Cu −0.27%, no NaN. But the sunk geometry raises the outer surface over the whole floor as D(t) grows. Each new solid row hands a full row of ambient air to the row above, which sets off a pressure pulse and adiabatic cooling of the air on the wall to 200–213 K, below the table floor.
+  - The result is 1.85 million ConsToPrim repairs and a collapsed dt.
+  - The domain mass bookkeeping also gains 8.5e-14 kg per row (solid placeholder air).
+  - This is an artefact of representing a sinking floor as a rising surface.
+- **Why it is withdrawn, not fixed:** the two effects it was meant to test are covered or negligible.
+  - The knife-edge lift is ≤ D ≤ 4.8 µm (< 0.5 px), negligible for σz.
+  - The "sunk step against flat face" contrast is covered by comparing T060 xc4 (conservative static crater, a sunk geometry) with xg4, as Carbon itself proposed.
+  - A physically correct sunk crater (fixed outer surface at D_max, receding floor, source at the first fluid cell) would need source-placement code. It is listed as a possible later item.
+- The switch (CROWN_W < 0, case v1rsxgs) stays in the code and is marked not for production.

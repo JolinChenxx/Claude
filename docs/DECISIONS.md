@@ -467,3 +467,7 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - The matched-window difference is only 3–7 µm.
   - So the early primary window has an instrumental or metric component that hydro cannot close.
 - **Next steps** (E1–E4, pre-registered): PSF calibration from the 0–30 ns frames; T063 sunk growing crater; secondary metrics; absorption-front diagnostic. Deferred: spatter-curtain occlusion at 80 ns, radiation transport, 3D, CNT.
+
+## 2026-12-03 08:xx: T063 (sunk growing crater) withdrawn after its cloud smoke
+- The rising-surface representation cools the ambient air on the wall below the EOS table (1.85 million repairs).
+- The question is covered by T060 xc4 against xg4, and the knife-edge lift is < 0.5 px. Reason in PREREG. Nothing was sent to the workstation.

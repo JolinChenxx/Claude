@@ -1,4 +1,4 @@
-# v1rsxgs: T063 sunk growing crater (PREREG 2026-12-03, review_1203): as v1rsxg but every r >= R(t) is solid below D(t) (v1x4 conservative hand-over). Base v1rsxg.
+# NOT FOR PRODUCTION (T063 withdrawn, PREREG 2026-12-03): rising-surface artefact. v1rsxgs: T063 sunk growing crater (PREREG 2026-12-03, review_1203): as v1rsxg but every r >= R(t) is solid below D(t) (v1x4 conservative hand-over). Base v1rsxg.
 # v1rs: v1r (melt-depth droplets) + recondensation on the target (PREREG 2026-11-25 v1s). Base: v1r: v1n + droplets launched over the v1n window fly at the measured spatter speed and evaporate by gas heat transfer (PREREG 2026-11-25, user decision 2026-11-25).
 name: v1rsxg_high
 laser:
