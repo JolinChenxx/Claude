@@ -497,3 +497,17 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - The shock tracks of xc4 and xgb4 are still pending, so no verdict on those two yet.
 - With conservative walls the three geometries give nearly the same primary-window gain (|Δσz| 36–37 µm). So the gain is robust to the geometry detail: the growing ring against the sunk static crater answers the coordinate-lift question (Carbon), with xc4 better than xg4 by only 0.5 µm.
 - The static crater fails σx (+12%). The crown adds nothing to the shape and makes the late ratio slightly worse. **xg4 remains the best and the only fully passing member.**
+
+## 2026-12-03 09:xx: instrument facts from the user and the author (via the user)
+- **S4 is the published pseudo-colour figure.** The raw frames are not available until the author returns, in a few days. Our frames come from inverting the colour LUT to 8-bit.
+- **Imaging objective NA 0.4**, as already used. **Focus:** set on the camera-side front edge of the sample (SI p. 2, lines 41–44). The plume is therefore defocused by d, the distance from the ablation spot to that front edge; our "high" scenario assumes d = 500 µm (disk R = 218 µm).
+- **Face line:** the author found the surface line from a separate background frame taken with the probe light only. That frame is not published, so our face row 68 stays an estimate from the emission edge.
+- **Consequences for the forward model (checked):**
+  1. With the focus on the front edge, rays from a plume point that would cross the focal plane below the edge hit the target surface first. That is exactly an image-plane cut at the face row, which the current pipeline already applies (no rows below the face). The model's occlusion is therefore geometrically consistent.
+  2. A polished-Cu specular reflection would fold that cut part of the disk back above the face row. That adds light near the face, the wrong direction for the dark gap; it stays low priority.
+  3. The camera is a cooled CCD (Bitran BU-55), not an ICCD, so Carbon's ICCD core-plus-halo PSF does not apply. A geometric defocus disk is the right PSF form.
+  4. σx(730 ns) = 110 µm already equals R/2 for R = 218 µm, so d cannot be much larger than 500 µm. Together with R1 this means the 80–200 ns experimental σz cannot be reached by emission inside the measured shock with the stated optics.
+- **Remaining instrument candidates:**
+  - the pseudo-colour inversion, whose faint-end compression can widen the wings; this needs the raw frames;
+  - the unknown spot-to-edge distance d.
+- **Asked of the author when available:** the raw frames, the probe background frame, and d.
