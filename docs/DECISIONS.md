@@ -592,3 +592,9 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - xg4 adopted (12-03 17:xx), with shock log-RMSE 0.0822;
   - xc4 (0.109) and x4 (0.142) fail the shock and σx.
 - ConsToPrim: xg4 has 3875 of 21945 rank-log lines in fluid cells next to the moving wall, 9 unresolved, and none in solid cells. Recorded as a known near-wall repair load; not a closure issue (Cu −0.066% at 800 ns). (Claude)
+
+## 2026-12-04 ~02:50 (Beijing): T059 final UB-b set received (handoff T059)
+
+Codex delivered the fourth UB-b image set, `results/T059/high_ubb_G0wr/it2/image_v2u_t28/` (unmasked, +28 ns; summary `t_offset_ns` = 28 confirmed), plus the completed shock track (321 rows through 800 ns) and laser deposition (81 rows). Median self-absorbed peak lift over 150–630 ns is 91.1 µm; 0/20 frames reach the experimental minimum, the same as at zero offset. The radiation upper-bound verdict (T059: radiation is excluded as the cause of the σz gap) is unchanged. T059 stays done. Emission layers and near-face budgets are still being postprocessed; Codex may archive them when ready without a new handoff, and no decision depends on them. Handoff deleted.
+
+T065 status at this point: K=10 at 83.5 ns, K=3 at 530 ns. K=3 sped up strongly once the pulse window ended and passed the 300 ns conservation check (Cu −0.091%). The PREREG (a) interim imaging for K=10 is pending.
