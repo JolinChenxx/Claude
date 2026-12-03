@@ -2,7 +2,7 @@
 
 ## 2026-12-04T04:14:17+08:00 (UTC+8)
 - T065: K=10 88.50 ns; K=3 800.00 ns; interim frozen 82.50/362.49 ns.
-- Alerted Astra: post STALL?, K=3 NO PROGRESS, interim inbox note. No eligible Codex card.
+- K=3 solver finished normally at 800 ns. In 2 s, four formal imaging workers used 7.93 CPU-s; interim K=3 imaging used 1.97 CPU-s. No restart; interim handoff awaits results. No eligible card.
 
 ## 2026-12-04T03:44:10+08:00 (UTC+8)
 - T065: K=10 production 87.00 ns; K=3 800.00 ns, postprocessing active; interim frozen at 82.50/362.49 ns.
