@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T12:01:28+08:00 (UTC+8)
+- T061 refined growing crater reached 616.9957 ns; at 599.9916 ns Cu residual +0.1427246%, domain +2.20321950e-15 kg. Both passed. Matched dt bins through 610 ns. Report synced and pushed to ws at 6fd67e31.
+- Six jobs running: T061 batch; T061 crown-breakup unmasked and waveform wide rim; T060 static crater and static crown wide rim; T059 production UB-b primary rim. No newly complete image sets. Inbox empty; only ready card T038 belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-12-03T11:32:00+08:00 (UTC+8)
 - T060 static crown and T061 waveform primary rim +28 ns sets archived: 22 files and 29 reference times verified per set. Both imaging chains advanced to wide rim. T061 refined growing crater reached 542.4946 ns; at 499.9958 ns Cu residual +0.1380528%, domain +2.20317330e-15 kg. Both passed. Matched dt bins through 540 ns. Reports synced; ws at edde60a9.
 - Six jobs running: T061 solver batch; T061 crown-breakup unmasked and waveform wide rim; T060 static crater and static crown wide rim; T059 production UB-b primary rim. Inbox empty. T038 is the only ready card and belongs to codex-desk. No jobs started or stopped.
@@ -141,8 +145,3 @@
 - T059: UB-a diagnostic retry returned 0. Validated and archived emission layers, near-face layers and source checkpoints; UB-a imaging continues with four workers. Production UB-b reached 105 ns.
 - T058: G0wrr unmasked +28 ns imaging returned 0; verified 29 reference times and archived 22 files. G0wrr wide-rim imaging and the crown-breakup chain still run (five workers combined). Results/reports pushed to ws through a0126970.
 - T060: growing crater 86.99840 ns, static crater 82.99993 ns; neither reached 100 ns. Static crown needs 16 cores; 48 solver ranks plus nine imaging workers leave seven free. No jobs started or stopped. Inbox empty; T038 is ready but belongs to codex-desk.
-
-## 2026-12-02T19:33:52+08:00 (UTC+8)
-- T058: verified and archived the G0wrr rim +28 ns and unmasked zero-offset sets (44 files, 29 reference times per set). Three other imaging jobs were running at inspection (8 workers total).
-- T059: recorded production UB-b energies at 99.99978 ns. UB-a diagnostic retry still running; started T059_uba_images (PID 9056), four sequential sets with four workers, each followed by peak lift. ws pushed through fc3c6360.
-- T060: growing crater at 78.99909 ns and static crater at 67.99885 ns, before the first 100 ns checkpoint. Static crown needs 16 cores; 48 solver ranks, 12 imaging workers and one diagnostic core are reserved. No new workstation card; T038 belongs to codex-desk. Inbox empty.
