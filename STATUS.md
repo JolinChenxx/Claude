@@ -2,7 +2,7 @@
 
 ## 2026-12-04T02:14:03+08:00 (UTC+8)
 - T065 interim running; K=10/3 budgets 81.50/316.98 ns; no new events.
-- T065-interim.md queued to main; no eligible Codex card.
+- K=3 passed the 300 ns conservation check (ws 560be5bd). Existing interim job waits for a complete K=10 snapshot >=80 ns (latest 79.99961); note retained. No eligible Codex card.
 
 ## 2026-12-04T01:43:55+08:00 (UTC+8)
 - T065 batch flagged STALL? (known); K=10/3 budgets 79.50/222.48 ns. Interim running; no new events.
