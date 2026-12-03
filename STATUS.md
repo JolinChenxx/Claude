@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04T00:43:43+08:00 (UTC+8)
+- T065 K=10/3 budgets: 76.00/99.50 ns; interim waits for a completed K=10 snapshot >=80 ns.
+- T060_x4_post finished; T065 interim inbox note queued to main. No eligible workstation card.
+
 ## 2026-12-04T00:13:39+08:00 (UTC+8)
 - T065 K=10/3 budgets: 74.00/94.00 ns; interim waiting for a completed K=10 snapshot >=80 ns. No new monitor events.
 - Remote T065 interim note queued to main; no eligible workstation card (T038 is desk-owned).
@@ -121,7 +125,3 @@
 - Refined solver: budget 628.9996 ns unchanged, but rank log advanced to step 97000, 629.31 ns. Early rim and early emission retries running. Retained incoming note pending early-image handoff. No 700 ns checkpoint yet.
 - Checked all eight ongoing jobs. T060 static crater and T061 waveform on unmasked zero offset; T060 static crown and closed T059 UB-b on wide rim. No starts/stops. T038, the only ready card, belongs to codex-desk.
 
-## 2026-12-03T14:03:29+08:00 (UTC+8)
-- T060/T061: four priority shock tracks at 800 ns verified, reported and handed off (all miss fixed +28 ns threshold); refined early track verified through snapshot 250 only (17/21 observations). Reports synced; ws 98d9cf51.
-- T061 refined solver still advancing (budget 628.9996 ns, snapshot 251); original early rim and emission jobs failed with native DLL exception. After a matrix-multiply probe, started T061_xg4_early_rim_retry1 (10 workers) and T061_xg4_early_emission_retry1 (1) on the exact frozen inputs with process-local conda DLL paths. No stops or solver relaunch. Early image handoff awaits output.
-- Existing T060 static crater/crown, T061 crown-breakup/waveform and closed T059 UB-b postprocessing jobs running. No new complete image set. Sole ready card T038 is owned by codex-desk.
