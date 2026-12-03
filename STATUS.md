@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T18:41:07+08:00 (UTC+8)
+- None: monitor exited 1 (GBK stdout encoding); T060/T061 progress unverified. One alert sent to main; next check 19:10 UTC+8.
+- Remote inbox empty; no eligible Codex card (T038: codex-desk; T065: draft).
+
 ## 2026-12-03T18:10:33+08:00 (UTC+8)
 - Rebuilt monitor baseline once on ws 6e7bb3e3: rc 10, 11 DEAD, 4 STALL?, 6 FINISHED, 1 CU CHECK; exact list: [baseline EVENTS](monitor-baseline-6e7bb3e3.txt). Already-reported events are KNOWN; only new events trigger 10.
 - Routine schedule unbound, fresh sessions, alert only; next 18:40 UTC+8 for T065 (still draft). Scheduler has no model field; routine thread instructed to set Sol/low for later runs, not verified for first run. Main remains Astra.
@@ -131,7 +135,3 @@
 - T061 high_xgb4_G0wr reached 146.4953 ns. At 99.99696 ns the Cu residual was -0.4589411% and domain residual +1.5017224e-15 kg; next checkpoint 200 ns. High_xg4_G0wrr and high_wfxg4_G0wr reached 62.49973 and 69.49993 ns respectively. Both reports pushed through ws a1dec1b1.
 - All five jobs running. No new complete image sets (T058 wide rim, T059 unmasked +28 ns and T060 unmasked zero offset still in progress). Inbox empty; sole ready card T038 belongs to codex-desk. No jobs started or stopped.
 
-## 2026-12-03T03:02:07+08:00 (UTC+8)
-- Archived T059 UB-a unmasked zero-offset and T060 growing-crater wide-rim +28 ns sets on ws through f6868f7e. Both passed 29-frame and 22-file checks. T059 now images unmasked +28 ns; T060 has moved to unmasked zero-offset. T058 wide-rim imaging continues.
-- T060 static crown reached 375.9996 ns (next check: 400 ns). T061 high_xg4_G0wrr / high_xgb4_G0wr / high_wfxg4_G0wr reached 59.49963 / 97.99894 / 63.49863 ns; no 100 ns checkpoint at inspection.
-- Five jobs running; none started or stopped. Inbox empty. T038 is the only ready card and belongs to codex-desk.
