@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T20:11:06+08:00 (UTC+8)
+- T060_xc4_post finished (exit 0); 18 new T060 x4 metrics CSVs. Alerted main; retaining 30 min cadence for follow-up.
+- T065_batch running: xgp10 33 ns, xgp3 47 ns. Remote inbox empty; no eligible workstation card (T038 is desk-owned).
+
 ## 2026-12-03T19:43:33+08:00 (UTC+8)
 - T065: original pipeline stopped before MPI at provenance gate (63 pass, 1 fail). Registered predeclared K=10 and 3 without changing resolved cases; 88 registry entries, zero violations; full suite 64 passed. Verified v1y executable and build inputs; fix/report pushed on ws f13932a5.
 - T065_batch started in background, PID 37196, 2 x 16 ranks requested. Next pass: verify preion.txt and both solver banners, then Cu checks. No solver time or startup success claimed; no duplicate launch or job stopped.
@@ -123,8 +127,3 @@
 - Acted on T061 speed handoff: stopped only T058_xgb_images after verifying the wide-rim child; partial outputs retained. T058 blocked and handed back for superseded closure (not accepted). No other stop, cap or launch. Counted 28 solver ranks + 24 imaging workers = 52/64 physical cores.
 - T061 refined G0wrr at 93.99987 ns. Over 50-90 ns it took fewer steps than T058c but 0.592 vs 0.246 wall s/step. Ten-ns dt bins and timing method handed off. Waveform at 446.9943 ns; 400 ns Cu residual +0.1276673%, domain +3.36241386e-15 kg. Crown-breakup solver finished at 800 ns; its rim +28 ns set is running.
 - T060 growing-crater final unmasked +28 ns archived (22 files, 29 times, chain rc 0). Other imaging: T060 static crater and static crown, T059 production UB-b and T061 crown breakup still on first rim +28 ns. Reports and handoffs pushed through ws 8c1955a0. Only ready card T038 belongs to codex-desk.
-
-## 2026-12-03T07:03:46+08:00 (UTC+8)
-- None claimed. Synced ws at 1c3c3595; inbox empty. The only ready card is T038 (codex-desk). No launches, stops or new completed sets.
-- T061 batch: waveform high_wfxg4_G0wr reached 375.4859 ns; refined high_xg4_G0wrr reached 87.49862 ns. No new conservation checkpoint. Crown-breakup high_xgb4_G0wr solver remains complete at 800 ns; its first rim +28 ns set is running.
-- All seven job supervisors report running. Six imaging chains have live Python descendants: T058 crown-breakup wide rim; T060 growing-crater final unmasked +28 ns; first rim +28 ns sets for T060 static crater, T060 static crown, T059 production UB-b and T061 crown breakup. No current set has a completed peak-lift table yet.
