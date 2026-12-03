@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T16:02:44+08:00 (UTC+8)
+- T060 static crater: archived the unmasked zero-offset image set (22 verified files, 29 times); the job now computes unmasked +28 ns. Synced report; ws 5a44c83b.
+- All eight background jobs running. T061 refined solver progressed to step 101000 at 629.69 ns (Nrkl 61); early rim and emission still running, handoff pending. Crown-breakup emission, waveform imaging, T060 static crown and closed T059 UB-b jobs continue. No job started or stopped. Only ready T038 belongs to codex-desk.
+
 ## 2026-12-03T15:31:23+08:00 (UTC+8)
 - T060/T061 monitoring: all eight jobs reported running. Latest refined-grid log remains at step 99000 (629.50 ns), unchanged since the 15:24 ad hoc check. No new completed image set or emission-layer output. The requested early-image handoff is pending the running rim job.
 - No jobs started or stopped. No eligible ready card: T038 belongs to codex-desk.
@@ -136,8 +140,3 @@
 - T060 priority rim +28 ns imaging finished with rc 0. Verified 22 files and 29 reference times; the judged table and both band-b stacks are archived. Shock track already archived; emission layers were still running, so hold the early handoff until validated and pushed. Static crown reached 90.49771 ns, before its first 100 ns check.
 - Started T060_xg4_remaining_images (PID 43932): three sequential sets with nine workers. T061 build prerequisite verified; running lock pushed at cfe0d984 before launching T061_batch (PID 41740, 16+12+12 ranks, 40-core cap). Check member startup/budgets next pass. T058 wide-rim and T059 UB-a unmasked imaging continue as submitted.
 - No jobs stopped. No further ready workstation card; T038 belongs to codex-desk.
-
-## 2026-12-03T00:02:42+08:00 (UTC+8)
-- T062: export rc 0; verified zip and individual payload hashes, all 321 actual timestamps, 160 subset frames, all valid temperatures and initial far-corner pressure 101325 Pa. Marked review and pushed manifest/report/handoff (ws 3dd02e87); export payload remains exclusively in D:/Sync/T062_T055_export/.
-- T060: shock track archived (321 samples to 800 ns); priority rim imaging and emission layers still running, so early handoff is pending. Static crown reached 76.49790 ns. T059 UB-a wide-rim +28 ns set archived (22 verified files); unmasked imaging active. T058 crown-breakup wide-rim set running.
-- No jobs started or stopped. T061's 40 ranks remain deferred behind priority imaging: 47 image workers, eight solver ranks, six other image workers and one layer diagnostic reserve 62 of 64 cores. T038 belongs to codex-desk.
