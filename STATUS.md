@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T23:55:11+08:00 (UTC+8)
+- T065 read-only dt audit pushed to ws 79ecc2cc. K=10/3 budgets 73.00/91.00 ns, recent rates 3.60/8.76 ns per wall hour; latest logged RKL stage counts 63/45. Global limiting cell not printed.
+- Since 60 ns: 3791/0 ConsToPrim lines (60/0 distinct steps); no other warning or NaN lines found. Both members below first 100 ns check. T065 remains running; no input, job or card state changed.
+
 ## 2026-12-03T23:43:49+08:00 (UTC+8)
 - T060 x4 post running (budget 800 ns); T065 known stall (K=10/3: 72/90 ns).
 - No new events or inbox notes; only ready card T038 is desk-owned.
@@ -123,9 +127,3 @@
 - T059/T060/T061: checked all six jobs with job.ps1 status; all running. Production UB-b, static crown and waveform are imaging wide rim +28 ns; static crater is imaging unmasked zero offset and crown breakup unmasked +28 ns. No newly completed image set to archive.
 - T061 refined solver advanced: latest budget 620.9997 ns; log step 92000 at 621.03 ns, dt 0.00070117 ns, Nrkl 63. Latest snapshot still #248 at 619.9991 ns; advancing slowly, not stalled. Next conservation checkpoint 700 ns.
 - Inbox empty; only ready card T038 belongs to codex-desk. No jobs started or stopped.
-
-## 2026-12-03T12:32:15+08:00 (UTC+8)
-- Archived T059 production UB-b primary rim +28 ns, T060 static crater wide rim +28 ns, and T061 crown-breakup unmasked zero-offset (22 files/29 times each). Reports synced and pushed through ws 43b4c055. These jobs now compute wide rim, unmasked zero offset, and unmasked +28 ns, respectively.
-- T061 refined solver reached 619.9991 ns (snapshot 248, step 91022), up from 616.9957 ns last pass. Its logged dt decreased and Nrkl increased; still advancing, no 700 ns checkpoint. T060 static crown and T061 waveform continue wide-rim imaging. All six jobs running; no starts or stops. Inbox empty; sole ready card T038 belongs to codex-desk.
-
-
