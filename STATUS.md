@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T09:02:02+08:00 (UTC+8)
+- T061 waveform reached 800 ns with member rc 0, snapshot 320 and verified registry ini hash. Final Cu residual +0.1397371%, domain +3.36235718e-15 kg. Started T061_wfxg4_post via job.ps1 (PID 18940, 12 imaging workers on released cores; rim +28 ns first, then other images and diagnostics). No jobs stopped. Refined growing crater reached 161.9930 ns (next mass check 200 ns); timestep comparison extended through 160 ns. Crown-breakup wide rim in progress.
+- T060 static crater primary rim +28 ns archived (29 matching times, 22 files); now on wide rim. T060 static crown and T059 production UB-b first rim sets still running. Reports and registry pushed through ws 896bfec0. Inbox empty; sole ready card T038 belongs to codex-desk.
+
 ## 2026-12-03T08:31:42+08:00 (UTC+8)
 - T061 crown-breakup primary rim +28 ns archived (22 files, 29 times); wide-rim +28 ns now running. Waveform reached 703.9879 ns: Cu residual +0.1338134% at 600 ns, +0.1363216% at 700 ns; domain residuals below limit. Next endpoint 800 ns. Refined growing crater reached 121.9915 ns; appended matched dt bins through 120 ns. Report and image set pushed through ws d50d6741.
 - Five jobs running: T061 batch, T061 crown-breakup wide-rim imaging, and first rim +28 ns sets for T060 static crater, T060 static crown and T059 production UB-b. Inbox empty. No new workstation card (T038 belongs to codex-desk). No jobs started or stopped.
@@ -148,8 +152,3 @@
 - T060 build passed all 63 tests. Verified the internal-boundary configuration against the provenance hash. Started T060_xg4_batch (PID 14316) with 16 ranks. The two remaining members await capacity. Check the growing crater budgets at each 100 ns milestone.
 - Five T058 imaging jobs remain active. T059 UB-a reached 466.4851 ns and production UB-b reached 75.99975 ns. The duplicate UB-b remains queued. Its stop instruction stays open.
 - The only ready card, T038, belongs to codex-desk.
-
-## 2026-12-02T16:32:48+08:00 (UTC+8)
-- Claimed T060 and pushed the running lock at f37bd18e. T060_build started in the background with eight workers (PID 27212). The job runs the full test suite after compilation. The next pass will check the exit code and verify INTERNAL_BOUNDARY YES against the build provenance before production.
-- T058 has five active imaging jobs. T059 UB-a reached 255.9981 ns and the production UB-b reached 71.49987 ns. The original UB-b remains queued and its stop instruction stays open.
-- T038 belongs to codex-desk.
