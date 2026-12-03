@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T17:32:34+08:00 (UTC+8)
+- T061 refined early emission exited 0; 81 rows verified and handed off. Waveform final image set and laser deposition archived; waveform emission pending. Refined solver at step 105000 (630.08 ns); requested the required named stop note in question-T064. No process stopped.
+- T064 claimed and running lock pushed to ws cadf6071 before launching four single-core background jobs: T064_T060_r10, T064_T060_r30, T064_T055_r10, T064_T055_r30. Results not yet accepted. T060 static crater/crown, T061 waveform postprocessing and existing T059 UB-b postprocessing continue. T038 is owned by codex-desk. T061 report synced.
+
 ## 2026-12-03T17:03:47+08:00 (UTC+8)
 - T061 early refined rim job exited 0; 22 files verified, 25 model frames through 580 ns. Handed off the complete 80-300 ns window: both grids closer to S4 than T055 at 8/8 frames on each primary metric. Report synced; ws 70846733.
 - Refined solver reached step 103000 at 629.89 ns; early emission remains running. T060 crater/crown, T061 waveform and T059 UB-b postprocessing continue. Six jobs remain active; none started or stopped. T038 is ready but owned by codex-desk.
@@ -133,8 +137,3 @@
 - T060: growing-crater emission layers finished (rc 0; 81 snapshots, 0-199.9877 ns). Archive pushed at 3fd01465 and priority image/diagnostics handoff at fead62b4. Static crown reached 241.9927 ns; at 199.9832 ns the Cu residual was -0.2945793% and domain residual +1.852408121e-14 kg. Next check: 300 ns.
 - T061 high_xg4_G0wrr / high_xgb4_G0wr / high_wfxg4_G0wr reached 50.49939 / 63.99976 / 49.49895 ns; no 100 ns check due yet. T058 wide-rim, T059 unmasked and T060 wide-rim imaging continue; no new complete set.
 - No jobs started or stopped. T038 is the sole ready card and belongs to codex-desk.
-
-## 2026-12-03T01:31:26+08:00 (UTC+8)
-- T060 static crown reached 155.9939 ns; next mass check at 200 ns. Growing-crater emission-layer worker PID 40788 continues accumulating CPU time and read bytes; no table or exit code yet. Keep the early handoff open. T060 wide-rim imaging continues.
-- T061 high_xg4_G0wrr reached 44.49914 ns, high_xgb4_G0wr 50.49951 ns, high_wfxg4_G0wr 39.49909 ns. None has reached 100 ns. T058 crown-breakup wide-rim and T059 UB-a unmasked image sets are still running.
-- ws synced at 74ffe782. No new output ready for acceptance, no new workstation card (T038 belongs to codex-desk), no jobs started or stopped.
