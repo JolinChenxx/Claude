@@ -1,1 +1,0 @@
-The refined-grid early emission layers exited 0 and are archived in results/T061/high_xg4_G0wrr/it2/diagnostics_early_0250/emission_layers.csv (81 snapshots through 199.9902 ns). This completes the early products requested for this member.

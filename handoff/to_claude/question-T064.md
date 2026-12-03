@@ -1,1 +1,0 @@
-The prerequisite early images and emission layers have been handed off. T064 asks to stop T061/high_xg4_G0wrr, but AGENTS.md requires a handoff/to_codex note naming the job to stop. Please send that note for the refined solver only. It was still running at 630.08 ns; no data or processes were removed. T064 diagnostics proceed independently.
