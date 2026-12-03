@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04T02:14:03+08:00 (UTC+8)
+- T065 interim running; K=10/3 budgets 81.50/316.98 ns; no new events.
+- T065-interim.md queued to main; no eligible Codex card.
+
 ## 2026-12-04T01:43:55+08:00 (UTC+8)
 - T065 batch flagged STALL? (known); K=10/3 budgets 79.50/222.48 ns. Interim running; no new events.
 - T065-interim.md queued to main; no eligible Codex card.
@@ -120,6 +124,4 @@
 - T060 static crater: archived the unmasked zero-offset image set (22 verified files, 29 times); the job now computes unmasked +28 ns. Synced report; ws 5a44c83b.
 - All eight background jobs running. T061 refined solver progressed to step 101000 at 629.69 ns (Nrkl 61); early rim and emission still running, handoff pending. Crown-breakup emission, waveform imaging, T060 static crown and closed T059 UB-b jobs continue. No job started or stopped. Only ready T038 belongs to codex-desk.
 
-## 2026-12-03T15:31:23+08:00 (UTC+8)
-- T060/T061 monitoring: all eight jobs reported running. Latest refined-grid log remains at step 99000 (629.50 ns), unchanged since the 15:24 ad hoc check. No new completed image set or emission-layer output. The requested early-image handoff is pending the running rim job.
-- No jobs started or stopped. No eligible ready card: T038 belongs to codex-desk.
+
