@@ -1,5 +1,8 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T10:00:40+08:00 (UTC+8)
+- Blocked before inspection: ws pull failed with Schannel CRYPT_E_REVOCATION_OFFLINE (0x80092013). No inbox or card processed, no job status verified, and no jobs started or stopped. Not an idle pass.
+
 ## 2026-12-03T09:31:24+08:00 (UTC+8)
 - T061 refined growing crater reached 221.4860 ns. At 199.9902 ns the Cu residual was +0.1172727% and the domain residual +1.76480282e-15 kg. Both passed; next check 300 ns. Updated matched dt bins through 220 ns. Report pushed through ws 40d153e8.
 - Six jobs running: T061 batch (only the refined solver remains); T061 crown-breakup and T060 static-crater wide rim; T061 waveform, T060 static crown and T059 production UB-b primary rim +28 ns. No new complete image set. Inbox empty. Only ready card T038 belongs to codex-desk. No jobs started or stopped.
@@ -146,8 +149,3 @@
 - T059 UB-a reached 800 ns, rc 0. Recorded its endpoint budget. Stopped only the eight-rank queued UB-b at 30.99897 ns (rc 1, data retained). Production UB-b remains active at 84.49960 ns; both registry rows and report were pushed to ws (be32805a). UB-a post-processing pending.
 - T058: five imaging jobs still active (14 workers). T060 growing crater reached 54.99964 ns, below the first 100 ns check. Started static crater high_xc4_G0wr in T060_xc4_batch, PID 33316, 16 ranks. With 62 of 64 cores reserved, the 16-rank static crown remains queued.
 - No ready Codex card. T038 is owned by codex-desk.
-
-## 2026-12-02T17:33:36+08:00 (UTC+8)
-- T059: UB-a reached 695.9968 ns; added its 300 ns energy checkpoint to the report (ws 9b18a30e). Production UB-b reached 79.99997 ns. The superseded eight-rank UB-b has no run directory yet; its stop instruction remains open.
-- T058: all five outstanding imaging jobs are running (14 workers reserved). T060: high_xg4 reached 43.49983 ns, before the first 100 ns checkpoint. With 40 active solver ranks and 14 imaging workers reserved, only 10 of 64 cores are available; high_xc4 and high_x4 each need 16.
-- No new workstation card: the only ready card is T038 (codex-desk). No jobs started or stopped.
