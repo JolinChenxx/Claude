@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 06:14 +08:00 | none
+- No new events. T065 batch and post jobs flagged STALL?; latest K=10 94 ns, K=3 800 ns.
+- No eligible Codex card; alerted Astra to pending T065-interim note.
+
 ## 2026-12-04 05:44 +08:00 | none
 - No new events. T065: K=10 92.50 ns, K=3 800 ns; interim frozen at 82.50/362.49 ns.
 - No eligible Codex card. Alerted Astra to pending T065-interim note.
@@ -119,7 +123,3 @@
 ## 2026-12-03T19:11:12+08:00 (UTC+8)
 - Monitor: T061_wfxg4_post finished; new T059b/T060 image metrics. No running jobs listed; last T061 budgets 800/630/800 ns.
 - T065 eligible (T064 done); inbox empty. Alerted main; routine does not claim cards. Next check at 19:40 UTC+8.
-
-## 2026-12-03T18:42:43+08:00 (UTC+8)
-- Monitor: retained GBK stdout and escaped unencodable characters; strict-GBK CLI regression passed (10 then 0). Production monitor rc10 without resetting state: 13 new NO PROGRESS budget alerts (T058 x4, T059 family x3, T060 x3, T061 x3); 16 KNOWN.
-- Eleven budgets at 800 ns; closed T059 original UB-b at 31 ns; intentionally stopped T061 G0wrr budget at 630 ns (last solver log 630.17 ns, data kept). No new FINISHED or FAIL; budget inactivity is not evidence of a stalled postprocessor. No eligible ready card or inbox note; no jobs changed.
