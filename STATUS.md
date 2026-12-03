@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T23:13:47+08:00 (UTC+8)
+- T065_batch flagged STALL?; xgp10/xgp3 at 70.50/85.50 ns.
+- Alerted Astra: monitor exit 1, 18 new T060 metrics; inbox empty, no eligible ready card.
+
 ## 2026-12-03T22:44:35+08:00 (UTC+8)
 - T059b production UB-b: unmasked zero-offset image set archived and handed off (22 files; 29 times). Report synced; ws 441f7674. Postprocessor running; fourth (+28 ns) set pending.
 - T060 x4 post and T065 batch running; K=10/3 budgets 69.00/81.00 ns. Inbox empty; no eligible ready card. No starts or stops.
@@ -124,6 +128,3 @@
 - T060 static crown and T061 waveform primary rim +28 ns sets archived: 22 files and 29 reference times verified per set. Both imaging chains advanced to wide rim. T061 refined growing crater reached 542.4946 ns; at 499.9958 ns Cu residual +0.1380528%, domain +2.20317330e-15 kg. Both passed. Matched dt bins through 540 ns. Reports synced; ws at edde60a9.
 - Six jobs running: T061 solver batch; T061 crown-breakup unmasked and waveform wide rim; T060 static crater and static crown wide rim; T059 production UB-b primary rim. Inbox empty. T038 is the only ready card and belongs to codex-desk. No jobs started or stopped.
 
-## 2026-12-03T11:01:28+08:00 (UTC+8)
-- T061 refined growing crater reached 427.9801 ns; at 399.9820 ns Cu residual +0.1329286%, domain residual +2.20314997e-15 kg. Both passed. Matched dt bins now extend through 420 ns. Report synced and pushed to ws at ec81ee3a.
-- All six jobs running: T061 batch plus five imaging chains (T061 crown-breakup unmasked; T060 static crater wide rim; T060 static crown, T059 production UB-b and T061 waveform primary rim). No newly complete image sets. Inbox empty. Sole ready card T038 is assigned to codex-desk. No jobs started or stopped.
