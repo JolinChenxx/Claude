@@ -2,7 +2,7 @@
 id: T065
 title: v1y pre-ionisation bracket on the T060 growing crater (K = 10, 3), G0wr, 800 ns; images + diagnostics + Cu budget
 owner: codex
-status: draft
+status: ready
 depends: [T064]
 milestone: D2
 est_time: build ~10 min; 2 runs × 16 ranks, ~8 h in parallel; imaging ~7 h
@@ -13,7 +13,7 @@ started:
 ## Background
 T064 put the required electron density in the shocked air at 3.8–7.9 × LTE, below the declared threshold of 10. v1y multiplies n_e in shocked air (Y < 0.5, p > 1.2 p_amb) by K while the pulse is on, so α1064 is multiplied by K². K is read from `lip_tables/preion.txt`, which lipsim.batch writes when the case has `plasma.preion_k > 1`. If the file is absent, v1y is identical to v1x4. PLUTO's user-parameter array is full (32), so K does not go in pluto.ini.
 
-Cloud smoke run (sm_y10, K = 10, smoke grid, 46 ns): see DECISIONS 2026-12-03 18:xx.
+Cloud smoke run (sm_y10, K = 10, smoke grid, 46 ns): clean (no ConsToPrim, Cu −0.05%); detached absorption at the shock front from 37 ns. See DECISIONS 2026-12-03 ~18:55.
 
 ## Steps
 1. `git pull` on ws. Build into `D:\sim_tools\pluto_lip\build_v1y\mpi` with the T060 build command; only the output dir changes. Run the full pytest.

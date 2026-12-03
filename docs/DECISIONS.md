@@ -555,3 +555,12 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - Cu closure +0.14% at 600 ns.
 - **Per PREREG "T061" the growing crater (v1x4, crater only, melt-history geometry) is adopted.** The reported model is now v1rs + v1u + growing crater, T060 high_xg4_G0wr.
 - The G0wrr solver stalled near 630 ns (conduction-limited dt), so its late metrics (L730/L300, the 800 ns shock) are not available. It is stopped under T064 after its early products (standing authority; data kept).
+- 2026-12-03 ~18:55: T064 reviewed and marked done. E4 rule triggered (minimum ne_req/ne 3.78–7.85 < 10), so the pre-ionisation bracket was pre-registered (PREREG 'pre-ionisation bracket', v1y) before any v1y result.
+  - PLUTO caps user parameters at 32, and all are taken, so K is read from lip_tables/preion.txt. The first try added a 33rd parameter and segfaulted at start-up. The cloud test caught it.
+  - Cloud smoke sm_y10 (K = 10, smoke grid, 0–46 ns, serial) against sm_x4fg (v1x4 growing crater, K off):
+    - identical to 28 ns;
+    - gas absorption 4.67e-5 → 8.66e-5 J at 46 ns; target absorption 7.6e-6 → 3.0e-6 J (shielding);
+    - τ = 0.1 is reached at 247–344 µm over 37–42 ns, at the shock front, where the shocked air heats to 4–10e4 K;
+    - no ConsToPrim repairs, no NaN; Cu −0.048% at 46 ns; domain drift −3.4e-15 kg.
+    - The smoke grid is coarse. The 1e5 K shock-front cells point to a fast absorption wave at K = 10 and are only a numerical-health check, not a result. CSV: results/T065/smoke/.
+  - T065 set ready. (Claude)
