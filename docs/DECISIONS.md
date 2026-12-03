@@ -598,3 +598,9 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 Codex delivered the fourth UB-b image set, `results/T059/high_ubb_G0wr/it2/image_v2u_t28/` (unmasked, +28 ns; summary `t_offset_ns` = 28 confirmed), plus the completed shock track (321 rows through 800 ns) and laser deposition (81 rows). Median self-absorbed peak lift over 150–630 ns is 91.1 µm; 0/20 frames reach the experimental minimum, the same as at zero offset. The radiation upper-bound verdict (T059: radiation is excluded as the cause of the σz gap) is unchanged. T059 stays done. Emission layers and near-face budgets are still being postprocessed; Codex may archive them when ready without a new handoff, and no decision depends on them. Handoff deleted.
 
 T065 status at this point: K=10 at 83.5 ns, K=3 at 530 ns. K=3 sped up strongly once the pulse window ended and passed the 300 ns conservation check (Cu −0.091%). The PREREG (a) interim imaging for K=10 is pending.
+
+## 2026-12-04 ~03:20 (Beijing): T059 diagnostics complete; T065 K=3 endpoint
+
+T059 (handoff): the production UB-b postprocessor exited 0. The emission-layer (81 rows), near-face (121) and source-budget (9 checkpoints) CSVs are archived and match the raw files by SHA-256; the height fractions sum to one within 2e-5. The diagnostic delivery is complete; T059 stays done, the verdict is unchanged, and the handoff is deleted.
+
+T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (Cu −0.099% at 800 ns). The formal postprocessor (T065_xgp3_post) is running per card item 4. K=10 is at 85.5 ns and its interim imaging is running on one core. No new card is issued for the 16 freed cores until PREREG (a) is read, because the next step depends on that verdict.
