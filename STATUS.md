@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T08:31:42+08:00 (UTC+8)
+- T061 crown-breakup primary rim +28 ns archived (22 files, 29 times); wide-rim +28 ns now running. Waveform reached 703.9879 ns: Cu residual +0.1338134% at 600 ns, +0.1363216% at 700 ns; domain residuals below limit. Next endpoint 800 ns. Refined growing crater reached 121.9915 ns; appended matched dt bins through 120 ns. Report and image set pushed through ws d50d6741.
+- Five jobs running: T061 batch, T061 crown-breakup wide-rim imaging, and first rim +28 ns sets for T060 static crater, T060 static crown and T059 production UB-b. Inbox empty. No new workstation card (T038 belongs to codex-desk). No jobs started or stopped.
+
 ## 2026-12-03T08:01:16+08:00 (UTC+8)
 - T061 refined growing crater reached 103.9996 ns. At its first 100 ns check the Cu residual was +0.1894264% and the domain residual +2.04719314e-15 kg. Mean dt over 90-100 ns: 0.0023323 ns versus 0.0020231 ns for T058c. Waveform reached 562.9987 ns; 500 ns Cu residual +0.1317248%, domain +3.36237064e-15 kg. Both mass checks passed. Report pushed to ws at e134f137.
 - Five jobs running: T061 batch and four imaging chains, all four on rim +28 ns (T060 static crater and static crown, T059 production UB-b, T061 crown breakup). No new completed image set. Inbox empty; T038 is the only ready card and belongs to codex-desk. No jobs started or stopped.
@@ -149,8 +153,3 @@
 - Claimed T060 and pushed the running lock at f37bd18e. T060_build started in the background with eight workers (PID 27212). The job runs the full test suite after compilation. The next pass will check the exit code and verify INTERNAL_BOUNDARY YES against the build provenance before production.
 - T058 has five active imaging jobs. T059 UB-a reached 255.9981 ns and the production UB-b reached 71.49987 ns. The original UB-b remains queued and its stop instruction stays open.
 - T038 belongs to codex-desk.
-
-## 2026-12-02T16:02:34+08:00 (UTC+8)
-- T060 is listed as dispatched in DECISIONS.md and has card status open. Sent question-T060 asking for the ready state needed to claim the running lock. The only ready card, T038, belongs to codex-desk.
-- T059 UB-a reached 192.9866 ns. Added its energy budget samples at 99.99992 and 144.98960 ns to the report. Production UB-b reached 66.99977 ns. The original UB-b is still queued and the stop instruction stays open.
-- Five T058 imaging jobs are active, four on high_xg_G0wrr and one sequential chain on high_xgb_G0wr.
