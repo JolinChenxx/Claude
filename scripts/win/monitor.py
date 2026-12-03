@@ -12,6 +12,8 @@ What it does, read-only (never starts, stops or deletes anything):
 Prints a short table and one line per event. Exit code: 0 = nothing changed that needs judgement (routine pass may end
 with a STATUS entry); 10 = something finished, failed, stalled, a Cu check is off by > 1 %, or a new result appeared
 (escalate: do the card's handoff work with the full model).
+Each event is reported once: the next call lists it under KNOWN and does not escalate on it again.
+Delete the state file to re-report everything.
 """
 from __future__ import annotations
 
@@ -149,12 +151,19 @@ def main(argv=None):
     for p in sorted(new)[:20]:
         events.append(f"NEW {p.relative_to(a.root)}")
 
+    # report each event once: an event already reported by an earlier call is "known" and does not escalate
+    seen = set(prev.get("seen", []))
+    fresh = [e for e in events if e.split(":")[0] not in seen or e.startswith("NEW ")]
+    known = [e for e in events if e not in fresh]
+    state["seen"] = sorted(seen | {e.split(":")[0] for e in events if not e.startswith("NEW ")})
     a.state.parent.mkdir(parents=True, exist_ok=True)
     a.state.write_text(json.dumps(state))
-    print("\nEVENTS:" if events else "\nEVENTS: none")
-    for e in events:
+    print("\nEVENTS:" if fresh else "\nEVENTS: none")
+    for e in fresh:
         print("  " + e)
-    return 10 if events else 0
+    if known:
+        print(f"KNOWN (reported before, not escalated): {len(known)}")
+    return 10 if fresh else 0
 
 
 if __name__ == "__main__":
