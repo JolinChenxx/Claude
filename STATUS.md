@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 05:14 +08:00 | none
+- No new monitor events. T065 latest budgets: K=10 91.50 ns, K=3 800 ns. Interim frozen at 82.50/362.49 ns.
+- No eligible Codex card. Sent pending T065-interim inbox alert to Astra.
+
 ## 2026-12-04 04:44 +08:00 | none
 - No new monitor events. T065 last budgets: xgp10 90 ns, xgp3 800 ns; interim 82.50/362.49 ns.
 - No eligible ready card. Queued T065-interim inbox alert to Astra.
@@ -119,7 +123,3 @@
 ## 2026-12-03T18:41:07+08:00 (UTC+8)
 - None: monitor exited 1 (GBK stdout encoding); T060/T061 progress unverified. One alert sent to main; next check 19:10 UTC+8.
 - Remote inbox empty; no eligible Codex card (T038: codex-desk; T065: draft).
-
-## 2026-12-03T18:10:33+08:00 (UTC+8)
-- Rebuilt monitor baseline once on ws 6e7bb3e3: rc 10, 11 DEAD, 4 STALL?, 6 FINISHED, 1 CU CHECK; exact list: [baseline EVENTS](monitor-baseline-6e7bb3e3.txt). Already-reported events are KNOWN; only new events trigger 10.
-- Routine schedule unbound, fresh sessions, alert only; next 18:40 UTC+8 for T065 (still draft). Scheduler has no model field; routine thread instructed to set Sol/low for later runs, not verified for first run. Main remains Astra.
