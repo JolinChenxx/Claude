@@ -1,0 +1,1 @@
+Priority shock tracks complete (21/21 observations): fixed +28 ns log-RMSE 0.10885 for static crater and 0.14152 for static crown; both miss the 0.10 no-spoil check. Imaging continues; see tasks/T060.report.md.
