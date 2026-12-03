@@ -99,6 +99,8 @@ fig, ax = plt.subplots(1, 2, figsize=(13, 4.4))
 ax[0].plot(ex3.t_ns, ex3.R_um, "o", ms=4, mfc="none", color="k", label="实验 Fig. 3d")
 rm = []
 for n, p, c, ls in SETS:
+    if not (ROOT / p / "diagnostics/shock_track.csv").exists():
+        continue  # shock diagnostics not archived yet
     s = pd.read_csv(ROOT / p / "diagnostics/shock_track.csv").dropna()
     ax[0].plot(s.t_ns - 28, s.R_axis_um, ls, color=c, lw=1.6, label=n.replace("\n", " "))
     m = (ex3.t_ns + 28 <= s.t_ns.max()); r = np.interp(ex3.t_ns[m] + 28, s.t_ns, s.R_axis_um)

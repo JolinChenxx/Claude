@@ -486,3 +486,14 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - The wall runs lift the peak but keep about 45% of the peak brightness at the face, so they make no dark gap. Their σz growth (+30 to +34 µm) is the opposite of the experiment's flat σz.
   - The radiation upper bound UB-a is the only run with a flat σz(t) (−3 µm) and a deep near-face dark gap (trough 0.02–0.04), but it loses 20–160× in brightness, σx and the shock.
   - So near-face cooling or quenching reproduces the experiment's shape signature, while its magnitude is wrong. This supports a selective near-wall quench (Carbon rank 1b: cold-wall conduction or absorption-front rise) over a global radiative loss. To be checked with E4 and UB-b.
+
+## 2026-12-03 09:xx: conservative static crater (T060 xc4) and growing crater + crown (T061 xgb4), primary rim sets
+| run | σz at 80/150/300 ns | mean \|Δσz\| | mean \|Δ(σz/σx)\| | frames closer | σx at ≥ 150 ns against T055 | L730/L300 | σz(300) − σz(80) | Cu at 800 ns |
+|---|---|---|---|---|---|---|---|---|
+| T055 | 86/87/109 | 52.6 | 0.396 | — | — | 0.208 | +23 | 0 |
+| T060 xg4 growing | 94/105/128 | 35.8 | 0.281 | 8/8, 8/8 | −3.3 to +4.7% | 0.160 | +34 | −0.07% |
+| T060 xc4 static | 97/106/124 | 36.3 | 0.294 | 8/8, 8/8 | +0.8 to **+12.4% (fail)** | 0.186 | +28 | ≈0 |
+| T061 xgb4 growing + crown | 100/109/121 | 36.7 | 0.325 | 8/8, 8/8 | +4.3 to +8.3% | 0.214 (+0.006, ok) | +20 | −0.65% |
+- The shock tracks of xc4 and xgb4 are still pending, so no verdict on those two yet.
+- With conservative walls the three geometries give nearly the same primary-window gain (|Δσz| 36–37 µm). So the gain is robust to the geometry detail: the growing ring against the sunk static crater answers the coordinate-lift question (Carbon), with xc4 better than xg4 by only 0.5 µm.
+- The static crater fails σx (+12%). The crown adds nothing to the shape and makes the late ratio slightly worse. **xg4 remains the best and the only fully passing member.**
