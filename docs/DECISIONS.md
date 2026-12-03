@@ -564,3 +564,8 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
     - no ConsToPrim repairs, no NaN; Cu −0.048% at 46 ns; domain drift −3.4e-15 kg.
     - The smoke grid is coarse. The 1e5 K shock-front cells point to a fast absorption wave at K = 10 and are only a numerical-health check, not a result. CSV: results/T065/smoke/.
   - T065 set ready. (Claude)
+- 2026-12-03 ~19:15: T061 closed (done).
+  - G0wrr agrees with G0wr over the full 80–300 ns window: per-frame differences ≤ 5%, |Δσz| 36.9 µm. It was stopped at 630 ns by Claude because it was conduction-limited and stalled. The 800 ns acceptance and the late ratio are not available for it, and are not counted as a pass.
+  - xgb4 fails (shock 0.109).
+  - wfxg4 fails the shock (log-RMSE 0.231 against its own waveform base of 0.192). Its σz is 103–126 µm against 145–149 µm in the experiment.
+  - The growing-crater adoption (12-03 17:xx) stands. (Claude)
