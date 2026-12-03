@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T18:42:43+08:00 (UTC+8)
+- Monitor: retained GBK stdout and escaped unencodable characters; strict-GBK CLI regression passed (10 then 0). Production monitor rc10 without resetting state: 13 new NO PROGRESS budget alerts (T058 x4, T059 family x3, T060 x3, T061 x3); 16 KNOWN.
+- Eleven budgets at 800 ns; closed T059 original UB-b at 31 ns; intentionally stopped T061 G0wrr budget at 630 ns (last solver log 630.17 ns, data kept). No new FINISHED or FAIL; budget inactivity is not evidence of a stalled postprocessor. No eligible ready card or inbox note; no jobs changed.
+
 ## 2026-12-03T18:41:07+08:00 (UTC+8)
 - None: monitor exited 1 (GBK stdout encoding); T060/T061 progress unverified. One alert sent to main; next check 19:10 UTC+8.
 - Remote inbox empty; no eligible Codex card (T038: codex-desk; T065: draft).
@@ -129,9 +133,3 @@
 - T060 static crown reached 514.4715 ns. At 499.9886 ns the Cu residual was -0.6257425% and the domain residual +6.68205645e-14 kg; next check 600 ns.
 - T061 high_xgb4_G0wr reached 218.9942 ns. At 199.9832 ns the Cu residual was -0.5501073% and domain residual +1.238303651e-14 kg; next check 300 ns. High_xg4_G0wrr and high_wfxg4_G0wr reached 65.99921 and 78.49795 ns respectively, before their first 100 ns checks. Reports pushed through ws b1e29eef.
 - All five jobs running. No new completed image sets: T058 wide rim, T059 unmasked +28 ns and T060 unmasked zero offset remain in progress. Inbox empty. Sole ready card T038 belongs to codex-desk. No jobs started or stopped.
-
-## 2026-12-03T03:31:34+08:00 (UTC+8)
-- T060 static crown reached 441.9735 ns. At 399.9807 ns the Cu residual was -0.5807396% and the domain residual +4.26644725e-14 kg; next checkpoint 500 ns.
-- T061 high_xgb4_G0wr reached 146.4953 ns. At 99.99696 ns the Cu residual was -0.4589411% and domain residual +1.5017224e-15 kg; next checkpoint 200 ns. High_xg4_G0wrr and high_wfxg4_G0wr reached 62.49973 and 69.49993 ns respectively. Both reports pushed through ws a1dec1b1.
-- All five jobs running. No new complete image sets (T058 wide rim, T059 unmasked +28 ns and T060 unmasked zero offset still in progress). Inbox empty; sole ready card T038 belongs to codex-desk. No jobs started or stopped.
-
