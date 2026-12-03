@@ -35,6 +35,7 @@ static int    np_par = 0, par_j[LIP_NPAR], par_next[LIP_NPAR], *row_head = NULL;
 static double par_tL[LIP_NPAR], par_m0[LIP_NPAR], par_m[LIP_NPAR], par_ev[LIP_NPAR], par_W[2 * LIP_NPAR];
 static double par_a[LIP_NPAR], par_C[LIP_NPAR], **qfm_c = NULL, **K_c = NULL;
 static double B_par[2];  /* v1r: launched, evaporated droplet mass (kg, global) */
+static double preion_K_in = 0.0;  /* v1y bracket (PREREG 2026-12-03): K from lip_tables/preion.txt; absent = off */
 static double B[9];   /* budget: inc, gas_abs, targ_abs, esc, rad, rad_limited, mass_src, energy_src, wall (gas->target) */
 
 void lip_init(void)
@@ -43,6 +44,9 @@ void lip_init(void)
   if (lip_eos_init(&lip_eos, "lip_tables/eos.bin")) { printLog("! lip: cannot read lip_tables/eos.bin\n"); QUIT_PLUTO(1); }
   if (lip_table_read("lip_tables/opt.bin", &lip_opt)) { printLog("! lip: cannot read lip_tables/opt.bin\n"); QUIT_PLUTO(1); }
   i_alpha = lip_table_field(&lip_opt, "alpha1064");
+  { FILE *fk = fopen("lip_tables/preion.txt", "r");
+    if (fk) { if (fscanf(fk, "%lf", &preion_K_in) != 1 || preion_K_in < 1.0) { printLog("! lip: lip_tables/preion.txt unreadable or K < 1\n"); QUIT_PLUTO(1); }
+              fclose(fk); printLog("> lip: v1y pre-ionisation bracket K = %g\n", preion_K_in); } }
   i_nec = lip_table_field(&lip_opt, (g_inputParam[NEC_LIMIT] > 0.5 && g_inputParam[NEC_LIMIT] < 1.5) ? "nec_trap" : "nec_thin");  /* 2/3: v2u bracket on thin */
   i_kappa = lip_table_field(&lip_opt, "kappa");
   i_D = lip_table_field(&lip_opt, "D_cuair"); i_dh = lip_table_field(&lip_opt, "dh_dY");
@@ -201,6 +205,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
 #if NTRACER > 1
   bd_active = g_inputParam[BD_ON] > 0.5 && t_SI < g_inputParam[T_PEAK] + 1.5 * g_inputParam[FWHM];
 #endif
+  /* v1y (PREREG 2026-12-03 'pre-ionisation bracket'): absorption multiplier for shocked air while the pulse is on */
+  const double preion_K = (t_SI < g_inputParam[T_PEAK] + 1.5 * g_inputParam[FWHM]) ? preion_K_in : 0.0;
   double *dz = ARRAY_1D(nz, double), *al = ARRAY_1D(nz, double), *q = ARRAY_1D(nz, double);
   /* v1j droplet release: mass for this step (global, identical on all ranks) and the global weight sum */
   static double drop_done = 0.0;
@@ -300,6 +306,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       dz[j - JBEG] = grid->dx[JDIR][j] * LIP_LEN_SI;
       al[j - JBEG] = lip_interp(&lip_opt, i_alpha, log10(rho), log10(T), Y, 1);
       if (lip_solid_ij(grid, i, j)) al[j - JBEG] = 0.0;  /* v1x: the beam crosses the solid to the target surface model */
+      if (preion_K > 1.0 && Y < 0.5 && v[PRS] * LIP_PRS_SI > 1.2 * g_inputParam[P_AMB])
+        al[j - JBEG] *= preion_K * preion_K;  /* v1y bracket: n_e x K in shocked air, inverse bremsstrahlung alpha ~ n_e^2 */
       Te_cell[j][i] = T;
 #if NTRACER > 1
       if (bd_active) {

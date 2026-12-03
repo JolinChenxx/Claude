@@ -282,6 +282,9 @@ def run_one(spec: dict, batch: dict, dry: bool = False) -> dict:
             (rd / "overrides.json").write_text(json.dumps(ov, indent=1, sort_keys=True))
         if case_cfg["laser"].get("waveform"):
             write_pulse_table(case_cfg, rd / "lip_tables" / "pulse.txt")
+        pk = float((case_cfg.get("plasma") or {}).get("preion_k", 0.0) or 0.0)  # v1y bracket (PREREG 2026-12-03)
+        if pk > 1.0:
+            (rd / "lip_tables" / "preion.txt").write_text(f"{pk:.6g}\n")
         procs = int(spec.get("procs", 1))
         exe = str(Path(batch["pluto_exe"]).resolve())
         pcmd = ([batch["mpiexec"], "-n", str(procs), exe, "-dec", str(procs), "1"] if procs > 1 and batch.get("mpiexec")

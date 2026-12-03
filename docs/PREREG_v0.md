@@ -600,3 +600,20 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   3. any instrument data the author can supply: the lens NA, the focus position, the raw bit depth, the face row and the ICCD–shadowgraph delay.
 - A candidate PSF is admissible only if it reproduces (1) and (2) when applied to a source whose shape is free but confined inside the measured shock. If no admissible PSF reaches the 80 ns experimental σz with emission inside the shock, the early primary window is declared instrument-limited and reported as such.
 - Until then every verdict uses the current PSF, as declared.
+
+## Pre-ionisation bracket (v1y, T065) declared 2026-12-03 ~18:10 (UTC+8), before any v1y hydro result (the cloud smoke was at 28 ns, still identical to v1x4)
+- **Why:** the E4 diagnostic (T064, reading rule declared in review_1203 §3.5 before it ran) gives a minimum ne_req/ne over 30–110 ns of 3.78 (T060, r < 10 µm), 6.91 (T060, r < 30 µm), 4.27 and 7.85 (T055). All are below the declared threshold of 10, so the rule calls for a pre-ionisation bracket.
+  - The layer that reaches the minimum is the shocked air just above the Cu contact: it rises 50 → 150 µm over 37–75 ns, at T ≈ 2–3.5 eV and LTE ne ≈ 0.6–1.5e25 m⁻³.
+  - In the model the plume stays optically thin to 1064 nm (τ_total ≤ 1.03, τ = 0.1 reached within 4.4 µm of the face), so the laser deposits at the face.
+- **Model (build v1y; lip_tables/preion.txt; cases v1rsxgp{3,10}_high = v1rsxg + plasma.preion_k):**
+  - While the pulse is on (t < t_peak + 1.5 FWHM, the v1m window), cells with Y < 0.5 and p > 1.2 p_amb ("shocked air") have n_e multiplied by K. The 1064 nm absorption is therefore α_LTE × K² (inverse bremsstrahlung, α ∝ n_e² at fixed T).
+  - The absorbed energy is heat. The extra ionisation energy is not stored. This is a declared simplification: it overstates the heating by at most K·n_e·χ_N ≈ 10 × 1.5e25 × 14.5 eV ≈ 0.35 MJ/m³ per absorbing cell, below the shocked-air internal energy at 2–3 eV.
+  - After the pulse, LTE as before. Nothing else changes.
+- **K values:** K = 10, the declared threshold and the ceiling of "modest pre-ionisation"; and K = 3, the dose response. K is a bracket, never fitted. Neither member can be adopted as physics.
+- **Declared readings:** base T060 high_xg4_G0wr, same imaging (image_v2r_t28, metrics_b_sa_high), the same adoption-rule metrics.
+  - **(a) Absorption front:** for K = 10, the power-weighted absorption height of the laser (laser_deposition z_abs_um; T060: 2.9–3.3 µm) exceeds 100 µm at some time in 50–80 ns. If not, the bracket did not make a detached front. Then the route is **excluded** at this level whatever the images show.
+  - **(b) Reach:** if (a) holds but σz(80 ns) rises by < +10 µm against T060, or |Δσz| over 80–300 ns does not improve, the route is **excluded as a cause of the σz gap**.
+  - **(c) Reachable:** if (a) holds, |Δσz| and |Δ(σz/σx)| improve against T060, and the no-spoil checks pass (σx after 150 ns within ±10%, L730/L300 not worse by more than 0.05, shock log-RMSE ≤ 0.10), then a physical pre-ionisation model (VUV photo-ionisation of the shocked air by the Cu plume) is declared separately before it is run. That model is the candidate for adoption, not K.
+  - Also reported, not judged: the secondary metrics (the 80–300 ns σz increment, the 80 ns absolute error, the trough depth), the Cu I / Cu II split, the coupled gas energy at 85 ns against T060, and the K = 3 dose response.
+  - The Fig. 3d shock is a consistency constraint, as before. A K that wrecks the shock is reported as such.
+- **Conservation:** the same Cu and domain-mass checks as T060 (≤ 1% and ≤ 2e-13 kg at 100/300/800 ns).
