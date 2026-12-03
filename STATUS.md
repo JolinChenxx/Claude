@@ -1,8 +1,8 @@
 # Codex pass log (latest first)
 
-## 2026-12-04 06:44 +08:00 | none
-- T065: K=3 post running (800 ns; 18 new CSVs); K=10 95.50 ns, batch STALL?.
-- No eligible Codex card; alerted Astra to new metrics and pending T065-interim note.
+## 2026-12-04 06:44 +08:00 | T065
+- T065 K=3 production: primary rim (29 frames) and absorption front (61 snapshots) verified and archived on ws 98ff01c9. Wide-rim processing continues; K=10 production 95.50 ns.
+- K=3 interim imaging still running with no metrics yet; interim inbox note retained. No eligible workstation card or new job launch.
 
 ## 2026-12-04 06:14 +08:00 | none
 - No new events. T065 batch and post jobs flagged STALL?; latest K=10 94 ns, K=3 800 ns.
