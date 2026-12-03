@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T11:01:28+08:00 (UTC+8)
+- T061 refined growing crater reached 427.9801 ns; at 399.9820 ns Cu residual +0.1329286%, domain residual +2.20314997e-15 kg. Both passed. Matched dt bins now extend through 420 ns. Report synced and pushed to ws at ec81ee3a.
+- All six jobs running: T061 batch plus five imaging chains (T061 crown-breakup unmasked; T060 static crater wide rim; T060 static crown, T059 production UB-b and T061 waveform primary rim). No newly complete image sets. Inbox empty. Sole ready card T038 is assigned to codex-desk. No jobs started or stopped.
+
 ## 2026-12-03T10:31:45+08:00 (UTC+8)
 - ws sync recovered. T061 refined growing crater reached 351.4852 ns; at 299.9878 ns Cu residual +0.1248713%, domain +2.09654785e-15 kg. Both passed. Matched dt bins through 350 ns. Crown-breakup wide-rim +28 ns archived (29 frames, 22 files); this chain is now on unmasked zero offset. Report and results pushed through ws 53530c18.
 - All six jobs running: T061 batch, T061 crown-breakup unmasked, T060 static crater wide rim, and primary rim +28 ns for T059 production UB-b, T060 static crown and T061 waveform. Inbox empty. Sole ready card T038 belongs to codex-desk. No jobs started or stopped.
@@ -143,8 +147,3 @@
 - T059_uba_diag exited -1066598273 after shock tracking and laser deposition. Verified and archived their outputs (321 and 81 samples; ws e18baea6). Started T059_uba_diag_env1 (PID 41788, one core) for emission layers and near-face budget only, with the Conda runtime on PATH. UB-a imaging is pending. Production UB-b reached 94.99977 ns.
 - T058: five imaging jobs still running (14 workers). T060: growing crater at 71.49892 ns and static crater at 53.99938 ns, both before the first 100 ns checkpoint. Static crown awaits 16 free cores; 63 of 64 reserved.
 - Inbox empty; no ready workstation card. T038 belongs to codex-desk.
-
-## 2026-12-02T18:32:14+08:00 (UTC+8)
-- T059: started T059_uba_diag (PID 43836, one core) for the finished UB-a run: shock track, laser deposition, emission layers and near-face budget. Results not yet accepted; UB-a imaging remains pending. Production UB-b reached 89.99979 ns.
-- T058: five imaging jobs remain active (14 workers). T060: growing crater reached 63.99996 ns, static crater 40.49923 ns; neither has a 100 ns checkpoint. With 48 solver ranks, 14 imaging workers and one diagnostic core reserved, the 16-rank static crown remains queued.
-- ws synced at be32805a; inbox empty. No ready workstation card; T038 belongs to codex-desk.
