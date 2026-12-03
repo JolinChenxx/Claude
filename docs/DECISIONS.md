@@ -586,7 +586,7 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 ## 2026-12-04 ~00:55: T060 closed (done)
 - Final handoff reviewed against the card's acceptance:
   - three runs at 800 ns, rc 0;
-  - 12 image sets and 9 diagnostics hash-verified (x4 emission_layers SHA-256 checked here, 81 snapshots to 199.98 ns);
+  - 12 image sets and 9 diagnostics hash-verified (x4 emission_layers SHA-256 matches the report once CRLF is restored; git stores CSVs as LF per .gitattributes; 81 snapshots to 199.98 ns);
   - Cu closure max |0.63|% (x4 at 800 ns) ≤ 1%; domain drift max 7.1e-14 kg ≤ 2e-13. All pass.
 - Verdicts unchanged:
   - xg4 adopted (12-03 17:xx), with shock log-RMSE 0.0822;
