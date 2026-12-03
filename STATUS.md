@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 07:14 +08:00 | T065
+- No new monitor events. K=3 production postprocessing running at 800 ns. K=10 last recorded at 97 ns.
+- No eligible workstation card. Alerted Astra to the updated T065 interim note.
+
 ## 2026-12-04 06:44 +08:00 | T065
 - T065 K=3 production: primary rim (29 frames) and absorption front (61 snapshots) verified and archived on ws 98ff01c9. Wide-rim processing continues; K=10 production 95.50 ns.
 - K=3 interim imaging still running with no metrics yet; interim inbox note retained. No eligible workstation card or new job launch.
@@ -120,6 +124,3 @@
 - T065 monitor: pipeline exit 1 (1 test failed, 63 passed); alerted main. T059_ubb_prod_post running; T059b UBB solver budget last 800 ns.
 - Remote inbox empty; no eligible workstation card (T065 running, T038 desk-owned). Kept 30 min cadence for pending review.
 
-## 2026-12-03T19:14:33+08:00 (UTC+8)
-- T065 running lock 10d42edb pushed first; job T065_pipeline PID 1396 started: fresh v1y build -> full pytest -> 2 x 16 ranks only on success. Older same-name build preserved as build_v1y_pre_T065_20261203. Next check both K files/logs and Cu budgets; no solver progress claimed yet.
-- T061 waveform rc0; emission layers and primary comparison delivered for review (G0wrr stopped at 630.17 ns, data retained). T059b wide-rim +28 ns and T060 xc4 unmasked +28 ns archived, both 22 hashes; ongoing postprocessing not disturbed. Reports synced, ws 2c022946; no other eligible ready card.
