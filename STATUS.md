@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04T04:14:17+08:00 (UTC+8)
+- T065: K=10 88.50 ns; K=3 800.00 ns; interim frozen 82.50/362.49 ns.
+- Alerted Astra: post STALL?, K=3 NO PROGRESS, interim inbox note. No eligible Codex card.
+
 ## 2026-12-04T03:44:10+08:00 (UTC+8)
 - T065: K=10 production 87.00 ns; K=3 800.00 ns, postprocessing active; interim frozen at 82.50/362.49 ns.
 - Alerted Astra: T059 post finished, 18 new interim CSVs, T065 inbox note. No workstation-ready card; T038 is desk-owned.
@@ -119,7 +123,3 @@
 ## 2026-12-03T17:57:09+08:00 (UTC+8)
 - stop-T061-g0wrr followed at 17:54:42: only the 16 verified solver ranks stopped (last logged 630.17 ns); all 253 snapshots and logs kept. T064: four rc0, handed off for review; reports synced.
 - monitor smoke rc10: 11 DEAD, 5 STALL?, 6 FINISHED, 1 CU CHECK, 20 NEW; no Windows fix needed. Hourly fresh-context monitor-first schedule active, legacy slots disabled. T038 belongs to codex-desk.
-
-## 2026-12-03T17:32:34+08:00 (UTC+8)
-- T061 refined early emission exited 0; 81 rows verified and handed off. Waveform final image set and laser deposition archived; waveform emission pending. Refined solver at step 105000 (630.08 ns); requested the required named stop note in question-T064. No process stopped.
-- T064 claimed and running lock pushed to ws cadf6071 before launching four single-core background jobs: T064_T060_r10, T064_T060_r30, T064_T055_r10, T064_T055_r30. Results not yet accepted. T060 static crater/crown, T061 waveform postprocessing and existing T059 UB-b postprocessing continue. T038 is owned by codex-desk. T061 report synced.
