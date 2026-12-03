@@ -1,2 +1,0 @@
-Refined G0wrr primary rim +28 ns images verified and archived under results/T061/high_xg4_G0wrr/it2/image_v2r_t28: both widths-based criteria improve on T055 at 8/8 primary frames, agreeing with T060 G0wr. See tasks/T061.report.md for all eight rows and errors.
-Early set only (25 plume labels through 580 ns); solver and emission layers still running. Do not treat missing late labels as zero or the 800 ns run as complete.

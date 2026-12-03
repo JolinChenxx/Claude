@@ -544,3 +544,14 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - T061 xg4_G0wrr, partial (17/21 points, to the current snapshot): 0.091.
 - **Verdicts:** xc4, x4 and xgb4 are not adoptable; each fails the shock and/or σx. wfxg4 is reported as the waveform sensitivity: the shape gain holds, while the shock offset is a property of the waveform input.
 - **T060 xg4 (growing crater only) is the only conservative-wall member that passes every pre-declared check.** Adoption still waits for the G0wrr primary-window images. The early imaging job was relaunched after a runtime-DLL path failure.
+
+## 2026-12-03 17:xx: growing crater ADOPTED (T060 xg4; convergence member T061 xg4_G0wrr agrees)
+- **G0wrr (Δr 0.25 µm near the axis) against G0wr in the primary window:**
+  - σz differs by −2.5% to +1.8% per frame and σz/σx by −4.9% to +0.7%, inside the 10% limit;
+  - 8/8 frames closer than T055 on both, the same verdict;
+  - |Δσz| 36.9 against 35.8 µm; |Δ(σz/σx)| 0.296 against 0.281;
+  - σx −2.6 to +3.3% (frames to 580 ns);
+  - partial shock log-RMSE 0.091 (17/21 points);
+  - Cu closure +0.14% at 600 ns.
+- **Per PREREG "T061" the growing crater (v1x4, crater only, melt-history geometry) is adopted.** The reported model is now v1rs + v1u + growing crater, T060 high_xg4_G0wr.
+- The G0wrr solver stalled near 630 ns (conduction-limited dt), so its late metrics (L730/L300, the 800 ns shock) are not available. It is stopped under T064 after its early products (standing authority; data kept).
