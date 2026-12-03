@@ -1,0 +1,23 @@
+EVENTS:
+  DEAD T016: pid gone, no exitcode.txt
+  DEAD T016e_r_low_G1_01: pid gone, no exitcode.txt
+  DEAD T016h: pid gone, no exitcode.txt
+  DEAD T016r: pid gone, no exitcode.txt
+  DEAD T016r2: pid gone, no exitcode.txt
+  DEAD T018: pid gone, no exitcode.txt
+  DEAD T023: pid gone, no exitcode.txt
+  DEAD T024: pid gone, no exitcode.txt
+  DEAD T026_T027_post_07: pid gone, no exitcode.txt
+  DEAD T027: pid gone, no exitcode.txt
+  DEAD T058_xgb_images: pid gone, no exitcode.txt
+  STALL? T059_ubb_prod_post: no file written for 352 min
+  STALL? T060_x4_post: no file written for 101 min
+  STALL? T060_xc4_post: no file written for 133 min
+  FINISHED T061_batch: exit 0
+  STALL? T061_wfxg4_post: no file written for 61 min
+  FINISHED T061_xg4_early_emission_retry1: exit 0
+  FINISHED T064_T055_r10: exit 0
+  FINISHED T064_T055_r30: exit 0
+  FINISHED T064_T060_r10: exit 0
+  FINISHED T064_T060_r30: exit 0
+  CU CHECK T058\high_xg_G0wrr\it2: M_Cu/M_src = 1.5354
