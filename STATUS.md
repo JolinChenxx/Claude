@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04T03:44:10+08:00 (UTC+8)
+- T065: K=10 production 87.00 ns; K=3 800.00 ns, postprocessing active; interim frozen at 82.50/362.49 ns.
+- Alerted Astra: T059 post finished, 18 new interim CSVs, T065 inbox note. No workstation-ready card; T038 is desk-owned.
+
 ## 2026-12-04T03:14:12+08:00 (UTC+8)
 - T065 interim clocks are frozen by design; K=10 imaging used 2 CPU seconds in 2 wall seconds. No restart. K=10 production 85.50 ns; interim handoff awaits images.
 - K=3 finished at 800 ns (rc 0; all mass checks pass). Formal postprocessor T065_xgp3_post started once, PID 45728, separate from interim. T059 final diagnostics delivered; ws e427fc6e. Only ready card is desk-owned.
@@ -119,7 +123,3 @@
 ## 2026-12-03T17:32:34+08:00 (UTC+8)
 - T061 refined early emission exited 0; 81 rows verified and handed off. Waveform final image set and laser deposition archived; waveform emission pending. Refined solver at step 105000 (630.08 ns); requested the required named stop note in question-T064. No process stopped.
 - T064 claimed and running lock pushed to ws cadf6071 before launching four single-core background jobs: T064_T060_r10, T064_T060_r30, T064_T055_r10, T064_T055_r30. Results not yet accepted. T060 static crater/crown, T061 waveform postprocessing and existing T059 UB-b postprocessing continue. T038 is owned by codex-desk. T061 report synced.
-
-## 2026-12-03T17:03:47+08:00 (UTC+8)
-- T061 early refined rim job exited 0; 22 files verified, 25 model frames through 580 ns. Handed off the complete 80-300 ns window: both grids closer to S4 than T055 at 8/8 frames on each primary metric. Report synced; ws 70846733.
-- Refined solver reached step 103000 at 629.89 ns; early emission remains running. T060 crater/crown, T061 waveform and T059 UB-b postprocessing continue. Six jobs remain active; none started or stopped. T038 is ready but owned by codex-desk.
