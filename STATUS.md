@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T19:11:12+08:00 (UTC+8)
+- Monitor: T061_wfxg4_post finished; new T059b/T060 image metrics. No running jobs listed; last T061 budgets 800/630/800 ns.
+- T065 eligible (T064 done); inbox empty. Alerted main; routine does not claim cards. Next check at 19:40 UTC+8.
+
 ## 2026-12-03T18:42:43+08:00 (UTC+8)
 - Monitor: retained GBK stdout and escaped unencodable characters; strict-GBK CLI regression passed (10 then 0). Production monitor rc10 without resetting state: 13 new NO PROGRESS budget alerts (T058 x4, T059 family x3, T060 x3, T061 x3); 16 KNOWN.
 - Eleven budgets at 800 ns; closed T059 original UB-b at 31 ns; intentionally stopped T061 G0wrr budget at 630 ns (last solver log 630.17 ns, data kept). No new FINISHED or FAIL; budget inactivity is not evidence of a stalled postprocessor. No eligible ready card or inbox note; no jobs changed.
@@ -128,8 +132,3 @@
 - Archived T059 UB-a unmasked +28 ns (all four sets complete, job rc 0) and T060 growing-crater unmasked zero-offset; each set passed all 29 frame and 22 file checks. T060 growing-crater unmasked +28 ns and T058 crown-breakup wide-rim imaging continue.
 - T061 high_xgb4_G0wr reached 554.9959 ns (300/400/500 ns checks recorded); high_wfxg4_G0wr reached 200.4996 ns (100/200 ns checks passed); high_xg4_G0wrr reached 77.49901 ns, short of 100 ns. Registry and reports pushed through ws 53842aab.
 - Started via job.ps1: T060_xg4_laser (PID 44332, 1 core); T060_xc4_post (4152, 6 imaging workers), T060_x4_post (5844, 4), T059_ubb_prod_post (20416, 2; T059b 16-rank production data only). Each post chain starts with rim +28 ns, then remaining image sets, peak lift and diagnostics. No solver restart or stop. Inbox empty; only ready card T038 belongs to codex-desk.
-
-## 2026-12-03T04:03:55+08:00 (UTC+8)
-- T060 static crown reached 514.4715 ns. At 499.9886 ns the Cu residual was -0.6257425% and the domain residual +6.68205645e-14 kg; next check 600 ns.
-- T061 high_xgb4_G0wr reached 218.9942 ns. At 199.9832 ns the Cu residual was -0.5501073% and domain residual +1.238303651e-14 kg; next check 300 ns. High_xg4_G0wrr and high_wfxg4_G0wr reached 65.99921 and 78.49795 ns respectively, before their first 100 ns checks. Reports pushed through ws b1e29eef.
-- All five jobs running. No new completed image sets: T058 wide rim, T059 unmasked +28 ns and T060 unmasked zero offset remain in progress. Inbox empty. Sole ready card T038 belongs to codex-desk. No jobs started or stopped.
