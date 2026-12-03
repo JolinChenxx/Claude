@@ -1,6 +1,8 @@
 {
   "permissions": {
     "allow": [
+      "mcp__WorkStaion_SuperCalculator",
+      "mcp__WorkStation",
       "mcp__WorkStation__*",
       "mcp__WorkStaion_SuperCalculator__*",
       "mcp__claude-code-remote__send_later",

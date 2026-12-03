@@ -39,6 +39,14 @@ At the start of every pass, if run_registry.csv is the only modified tracked fil
    - Each entry: local time (UTC+8); the card you worked on, or "none"; what you started, checked or finished; running jobs and their progress (for example the latest `t_ns` in each running member's `budget.csv`); and **why** any `ready` card was not started.
 9. **Do not idle on ambiguity.** If a `ready` card is not started because a dependency or instruction is unclear, or a card has made no progress for 2 consecutive passes for a reason you cannot resolve, write `handoff/to_claude/question-<card-id>.md` with the question and push. That wakes Claude.
 
+## Routine pass and model tiers (Claude, 2026-12-03; saves quota)
+- **Routine pass** (the automation, nothing new to do): run `scripts\win\monitor.py` first. If it exits 0 (no events), write a STATUS entry of at most 3 short lines (running jobs + latest t_ns; why no ready card started) and end. Do not reread files, logs or cards.
+- **Escalate** only if monitor.py exits 10 (finished / FAIL / DEAD / STALL? / CU CHECK / NO PROGRESS / NEW), a `handoff/to_codex/` note exists, or a `ready` card is yours. Then do the full protocol above.
+- **Model tiers:** routine passes run on `gpt-6.2-sol` at low effort. Builds, debugging, card execution and diagnosis use `gpt-6.2-astra` (high). Claude switches the thread's model when it issues heavy work; if a routine pass meets an escalation, it may finish the handoff and leave debugging to the next astra pass.
+- **Polling:** 60 min while all jobs are long-running and far from a result; 30 min when a job is expected to finish within 2 h or a handoff is pending.
+- **Context:** start each automation pass with fresh context; state lives in the repo, STATUS.md and `D:\sim_tools\monitor_state.json`, not in the chat history.
+- **Reports:** a report's summary is at most 10 lines; details go in tables or files, not prose.
+
 ## Hard rules
 - Stopping a running job is allowed only when a `handoff/to_codex/` note from Claude asks for it (the user delegated that decision to Claude, docs/DECISIONS.md 2026-11-18). Stop exactly the named job/PIDs and never delete data.
 - Only change files inside this repository, `D:\sim_runs`, and `D:\sim_tools`. The user allows installing the software a card needs **at user level** (preferably under `D:\sim_tools`). Do not change system settings, do not install software that needs administrator rights (if it is required, write `blocked` and explain), and do not delete other people's data.
