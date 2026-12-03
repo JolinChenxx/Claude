@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04T03:14:12+08:00 (UTC+8)
+- T065 interim: STALL? 50 min; frozen budgets unchanged at 82.50/362.49 ns. T065 batch remains flagged STALL?; budgets 85.50/800.00 ns.
+- Alerted main about the new events and pending T065-interim.md; no eligible Codex card.
+
 ## 2026-12-04T02:44:01+08:00 (UTC+8)
 - T059 UB-b: fourth image set, shock and deposition verified and pushed (ws 35a0f231); report synced. Card stays done; existing diagnostics job still running.
 - T065 interim active: frozen K=10/3 snapshots through 82.49960/359.99060 ns; both deposition CSVs present, imaging handoff pending. Solver budgets 83.50/529.99 ns. Only ready card is desk-owned.
@@ -119,7 +123,3 @@
 ## 2026-12-03T17:03:47+08:00 (UTC+8)
 - T061 early refined rim job exited 0; 22 files verified, 25 model frames through 580 ns. Handed off the complete 80-300 ns window: both grids closer to S4 than T055 at 8/8 frames on each primary metric. Report synced; ws 70846733.
 - Refined solver reached step 103000 at 629.89 ns; early emission remains running. T060 crater/crown, T061 waveform and T059 UB-b postprocessing continue. Six jobs remain active; none started or stopped. T038 is ready but owned by codex-desk.
-
-## 2026-12-03T16:32:29+08:00 (UTC+8)
-- T061 crown-breakup post-processing exited 0; verified and archived the 81-row emission-layer diagnostic, and handed off the member with four image sets and three diagnostics. Refined solver step 102000, 629.79 ns; early rim and emission still running, refined image handoff pending. Waveform imaging continues.
-- T060 static crown wide rim +28 ns archived (22 files, 29 times); now imaging unmasked zero offset. Static crater and the existing T059 UB-b job continue. Seven jobs running, none started or stopped by this pass. Only ready T038 belongs to codex-desk. Both reports synced; ws 14b03ec6.
