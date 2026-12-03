@@ -471,3 +471,18 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 ## 2026-12-03 08:xx: T063 (sunk growing crater) withdrawn after its cloud smoke
 - The rising-surface representation cools the ambient air on the wall below the EOS table (1.85 million repairs).
 - The question is covered by T060 xc4 against xg4, and the knife-edge lift is < 0.5 px. Reason in PREREG. Nothing was sent to the workstation.
+
+## 2026-12-03 08:xx: E3 secondary metrics (reported, not judged; PREREG 1203)
+- The trough is computed on the unblurred, column-integrated band-b profile: its minimum between the face and the peak, divided by the peak. "no trough" means the peak is at the face.
+
+  | run | σz(300) − σz(80) | σz(80) | trough at 80 / 150 / 300 ns | peak height at 80 / 150 / 300 ns (µm) |
+  |---|---|---|---|---|
+  | experiment | +3 | 148 | (blurred only) | — |
+  | T055 | +23 | 86 | 0.46 / 0.37 / 0.37 | 64 / 86 / 193 |
+  | T058a (leaky walls, void) | +30 | 92 | no trough / 0.49 / 0.39 | 0 / 139 / 268 |
+  | T060 xg4 | +34 | 94 | no trough / 0.47 / 0.42 | 0 / 193 / 322 |
+  | T059 UB-a | −3 | 105 | 0.04 / 0.02 / 0.27 | 54 / 86 / 75 |
+- **Observation:**
+  - The wall runs lift the peak but keep about 45% of the peak brightness at the face, so they make no dark gap. Their σz growth (+30 to +34 µm) is the opposite of the experiment's flat σz.
+  - The radiation upper bound UB-a is the only run with a flat σz(t) (−3 µm) and a deep near-face dark gap (trough 0.02–0.04), but it loses 20–160× in brightness, σx and the shock.
+  - So near-face cooling or quenching reproduces the experiment's shape signature, while its magnitude is wrong. This supports a selective near-wall quench (Carbon rank 1b: cold-wall conduction or absorption-front rise) over a global radiative loss. To be checked with E4 and UB-b.

@@ -591,3 +591,12 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - The "sunk step against flat face" contrast is covered by comparing T060 xc4 (conservative static crater, a sunk geometry) with xg4, as Carbon itself proposed.
   - A physically correct sunk crater (fixed outer surface at D_max, receding floor, source at the first fluid cell) would need source-placement code. It is listed as a possible later item.
 - The switch (CROWN_W < 0, case v1rsxgs) stays in the code and is marked not for production.
+
+## E1 amended before any computation (2026-12-03 08:xx)
+- The declared E1 would calibrate the PSF on the 0–30 ns model frames. Those frames are where the model physics is least trusted, so that would turn a model error into an instrument parameter (a disguised fit). It is withdrawn in that form.
+- **E1′:** the PSF is constrained only by experiment-internal or instrument information:
+  1. the vertical edge response of the experimental frames at the face (the occluding target edge), using the 10/50/90% edge rows over 150–740 ns;
+  2. σx at 730 ns;
+  3. any instrument data the author can supply: the lens NA, the focus position, the raw bit depth, the face row and the ICCD–shadowgraph delay.
+- A candidate PSF is admissible only if it reproduces (1) and (2) when applied to a source whose shape is free but confined inside the measured shock. If no admissible PSF reaches the 80 ns experimental σz with emission inside the shock, the early primary window is declared instrument-limited and reported as such.
+- Until then every verdict uses the current PSF, as declared.
