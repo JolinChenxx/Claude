@@ -2,7 +2,8 @@
 id: T064
 title: E4 absorption-front diagnostic on T060 xg4 and T055 snapshots (post-processing only); stop the stalled G0wrr solver after its early images
 owner: codex
-status: ready
+status: running
+started: 2026-12-03T17:31:30+08:00
 depends: []
 milestone: D2
 est_time: about 10–20 min per run, one core each
