@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T11:32:00+08:00 (UTC+8)
+- T060 static crown and T061 waveform primary rim +28 ns sets archived: 22 files and 29 reference times verified per set. Both imaging chains advanced to wide rim. T061 refined growing crater reached 542.4946 ns; at 499.9958 ns Cu residual +0.1380528%, domain +2.20317330e-15 kg. Both passed. Matched dt bins through 540 ns. Reports synced; ws at edde60a9.
+- Six jobs running: T061 solver batch; T061 crown-breakup unmasked and waveform wide rim; T060 static crater and static crown wide rim; T059 production UB-b primary rim. Inbox empty. T038 is the only ready card and belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-12-03T11:01:28+08:00 (UTC+8)
 - T061 refined growing crater reached 427.9801 ns; at 399.9820 ns Cu residual +0.1329286%, domain residual +2.20314997e-15 kg. Both passed. Matched dt bins now extend through 420 ns. Report synced and pushed to ws at ec81ee3a.
 - All six jobs running: T061 batch plus five imaging chains (T061 crown-breakup unmasked; T060 static crater wide rim; T060 static crown, T059 production UB-b and T061 waveform primary rim). No newly complete image sets. Inbox empty. Sole ready card T038 is assigned to codex-desk. No jobs started or stopped.
@@ -142,8 +146,3 @@
 - T058: verified and archived the G0wrr rim +28 ns and unmasked zero-offset sets (44 files, 29 reference times per set). Three other imaging jobs were running at inspection (8 workers total).
 - T059: recorded production UB-b energies at 99.99978 ns. UB-a diagnostic retry still running; started T059_uba_images (PID 9056), four sequential sets with four workers, each followed by peak lift. ws pushed through fc3c6360.
 - T060: growing crater at 78.99909 ns and static crater at 67.99885 ns, before the first 100 ns checkpoint. Static crown needs 16 cores; 48 solver ranks, 12 imaging workers and one diagnostic core are reserved. No new workstation card; T038 belongs to codex-desk. Inbox empty.
-
-## 2026-12-02T19:02:38+08:00 (UTC+8)
-- T059_uba_diag exited -1066598273 after shock tracking and laser deposition. Verified and archived their outputs (321 and 81 samples; ws e18baea6). Started T059_uba_diag_env1 (PID 41788, one core) for emission layers and near-face budget only, with the Conda runtime on PATH. UB-a imaging is pending. Production UB-b reached 94.99977 ns.
-- T058: five imaging jobs still running (14 workers). T060: growing crater at 71.49892 ns and static crater at 53.99938 ns, both before the first 100 ns checkpoint. Static crown awaits 16 free cores; 63 of 64 reserved.
-- Inbox empty; no ready workstation card. T038 belongs to codex-desk.
