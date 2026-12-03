@@ -167,4 +167,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # A redirected Windows console may not encode every character in a job log.
+    sys.stdout.reconfigure(errors="backslashreplace")
     sys.exit(main())
