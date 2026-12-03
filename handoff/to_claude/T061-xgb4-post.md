@@ -1,1 +1,0 @@
-The crown-breakup member's post-processing exited 0: all four image sets and all three diagnostics are archived, including the 81-row emission-layer table. This does not change the fixed-offset shock miss (0.10918); the refined-grid solver and its early imaging are still running.
