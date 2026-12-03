@@ -198,3 +198,4 @@ time,batch,run,picard_it,grid,nec,case,procs,returncode,seconds,commit,registry_
 2026-12-03T00:32:53,T061,high_xgb4_G0wr,2,G0wr,thin,configs/cases/v1rsxgb_high.yaml,12,0,20542.7,a4002828,d27dc2099646dd54,dbcf00f0bb895d59,D:\sim_runs\T061\high_xgb4_G0wr\it2
 2026-12-03T00:32:54,T061,high_wfxg4_G0wr,2,G0wr,thin,configs/cases/v1rswfxg_high.yaml,12,0,29654.5,d50d6741,d27dc2099646dd54,588b0a1e750c10f2,D:\sim_runs\T061\high_wfxg4_G0wr\it2
 2026-12-03T00:32:51,T061,high_xg4_G0wrr,2,G0wrr,thin,configs/cases/v1rsxg_high.yaml,16,4294967293,62511.2,ae30a868,d27dc2099646dd54,d5446a34974e964a,D:\sim_runs\T061\high_xg4_G0wrr\it2
+2026-12-03T19:44:24,T065,high_xgp3_G0wr,2,G0wr,thin,configs/cases/v1rsxgp3_high.yaml,16,0,26898.3,35a0f231,323f57605476fd5b,019101698e8e56cb,D:\sim_runs\T065\high_xgp3_G0wr\it2
