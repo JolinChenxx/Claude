@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 04:44 +08:00 | none
+- No new monitor events. T065 last budgets: xgp10 90 ns, xgp3 800 ns; interim 82.50/362.49 ns.
+- No eligible ready card. Queued T065-interim inbox alert to Astra.
+
 ## 2026-12-04T04:14:17+08:00 (UTC+8)
 - T065: K=10 88.50 ns; K=3 800.00 ns; interim frozen 82.50/362.49 ns.
 - K=3 solver finished normally at 800 ns. In 2 s, four formal imaging workers used 7.93 CPU-s; interim K=3 imaging used 1.97 CPU-s. No restart; interim handoff awaits results. No eligible card.
@@ -119,7 +123,3 @@
 ## 2026-12-03T18:10:33+08:00 (UTC+8)
 - Rebuilt monitor baseline once on ws 6e7bb3e3: rc 10, 11 DEAD, 4 STALL?, 6 FINISHED, 1 CU CHECK; exact list: [baseline EVENTS](monitor-baseline-6e7bb3e3.txt). Already-reported events are KNOWN; only new events trigger 10.
 - Routine schedule unbound, fresh sessions, alert only; next 18:40 UTC+8 for T065 (still draft). Scheduler has no model field; routine thread instructed to set Sol/low for later runs, not verified for first run. Main remains Astra.
-
-## 2026-12-03T17:57:09+08:00 (UTC+8)
-- stop-T061-g0wrr followed at 17:54:42: only the 16 verified solver ranks stopped (last logged 630.17 ns); all 253 snapshots and logs kept. T064: four rc0, handed off for review; reports synced.
-- monitor smoke rc10: 11 DEAD, 5 STALL?, 6 FINISHED, 1 CU CHECK, 20 NEW; no Windows fix needed. Hourly fresh-context monitor-first schedule active, legacy slots disabled. T038 belongs to codex-desk.
