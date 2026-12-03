@@ -1,5 +1,10 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T13:01:25+08:00 (UTC+8)
+- T059/T060/T061: checked all six jobs with job.ps1 status; all running. Production UB-b, static crown and waveform are imaging wide rim +28 ns; static crater is imaging unmasked zero offset and crown breakup unmasked +28 ns. No newly completed image set to archive.
+- T061 refined solver advanced: latest budget 620.9997 ns; log step 92000 at 621.03 ns, dt 0.00070117 ns, Nrkl 63. Latest snapshot still #248 at 619.9991 ns; advancing slowly, not stalled. Next conservation checkpoint 700 ns.
+- Inbox empty; only ready card T038 belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-12-03T12:32:15+08:00 (UTC+8)
 - Archived T059 production UB-b primary rim +28 ns, T060 static crater wide rim +28 ns, and T061 crown-breakup unmasked zero-offset (22 files/29 times each). Reports synced and pushed through ws 43b4c055. These jobs now compute wide rim, unmasked zero offset, and unmasked +28 ns, respectively.
 - T061 refined solver reached 619.9991 ns (snapshot 248, step 91022), up from 616.9957 ns last pass. Its logged dt decreased and Nrkl increased; still advancing, no 700 ns checkpoint. T060 static crown and T061 waveform continue wide-rim imaging. All six jobs running; no starts or stops. Inbox empty; sole ready card T038 belongs to codex-desk.
@@ -139,8 +144,3 @@
 - T060: static crater reached 218.4983 ns. At the 199.9963 ns sample the Cu residual was zero at output precision and the domain residual was -1.0e-22 kg. Checkpoint recorded in ws 26e45795. Growing crater reached 188.4875 ns and awaits its 200 ns check.
 - T059 production UB-b reached 119.4996 ns. T058 crown-breakup imaging and T059 UB-a imaging remain in their first rim sets; neither has produced a completed peak-lift table for that set.
 - No new workstation card: T038 is owned by codex-desk, inbox empty. The 16-rank static crown remains queued (48 solver ranks plus six imaging workers, ten cores free). No jobs started or stopped.
-
-## 2026-12-02T20:31:49+08:00 (UTC+8)
-- T060: both 100 ns checkpoints passed. Growing crater: Cu -0.0176032%, domain residual +1.00903075e-15 kg; static crater: Cu zero at output precision, domain residual -4.774e-20 kg. Latest measured times: 106.4951 ns and 109.9923 ns respectively; next check 200 ns.
-- T058: final G0wrr wide-rim +28 ns set returned 0; verified 29 times and 22 archive files. All four G0wrr sets archived. Crown-breakup imaging remains active (2 workers). T059 UB-a imaging continues (4 workers); production UB-b reached 111.9995 ns.
-- ws pushed through bd5cc294. No new workstation card; T038 belongs to codex-desk. With 48 solver ranks and six imaging workers, only 10 cores are available for the 16-rank static crown. No jobs started or stopped; inbox empty.
