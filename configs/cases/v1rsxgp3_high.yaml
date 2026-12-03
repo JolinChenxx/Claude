@@ -16,7 +16,7 @@ target:
   droplet_size: melt_rp    # v1r: registry droplet_size_model (Rayleigh-Plateau of the melt layer)
   crater_collimation: growing   # v1x3: geometry from the target model's melt history (lipsim.batch.write_crater_table)
 plasma:
-  preion_k: 3     # v1y: shocked air (Y < 0.5, p > 1.2 p_amb) n_e x K while the pulse is on (alpha1064 x K^2); lip_tables/preion.txt
+  preion_k: '@preion_bracket_k3'     # v1y: shocked air (Y < 0.5, p > 1.2 p_amb) n_e x K while the pulse is on (alpha1064 x K^2); lip_tables/preion.txt
 numerics:
   rings: 24
   r_max_over_w: 2.5

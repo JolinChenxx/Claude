@@ -142,3 +142,7 @@ filter_scenarios_nm: {value: {a: [515, 5], b: [510, 12], c: [500, 20]}, unit: "n
 defocus_um_scenarios: {value: {baseline: 250, low: 0, high: 500}, unit: um, grade: F,
                source: "PLAN v2 §1.3: SI says focus on the camera-side front edge; 0.5 mm wide end face, spot centred", uncertainty: scenario, date: 2026-11-15, verified: true}
 t_ref_norm:   {value: 300.0e-9, unit: s, grade: F, source: "PLAN v2 §1.3/§8.4: earliest time at which the experimental frames are no longer clipped", uncertainty: 0, date: 2026-11-15, verified: true}
+
+# T065: declared sensitivity scenarios, not measured ionisation factors.
+preion_bracket_k3: {value: 3, unit: "1", grade: F, source: "docs/PREREG_v0.md, Pre-ionisation bracket (v1y, T065), 2026-12-03; fixed scenario, not fitted", uncertainty: scenario, date: 2026-12-03, verified: true}
+preion_bracket_k10: {value: 10, unit: "1", grade: F, source: "docs/PREREG_v0.md, Pre-ionisation bracket (v1y, T065), 2026-12-03; fixed scenario, not fitted", uncertainty: scenario, date: 2026-12-03, verified: true}
