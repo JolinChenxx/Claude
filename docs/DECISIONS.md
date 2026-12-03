@@ -511,3 +511,17 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - the pseudo-colour inversion, whose faint-end compression can widen the wings; this needs the raw frames;
   - the unknown spot-to-edge distance d.
 - **Asked of the author when available:** the raw frames, the probe background frame, and d.
+
+## 2026-12-03 12:xx: static crown (T060 x4) and measured waveform + growing crater (T061 wfxg4), primary rim sets
+- **x4 static crown:**
+  - σz 104/112/124 µm; |Δσz| 33.1, |Δ(σz/σx)| 0.299; 8/8 frames closer on both σz and σz/σx.
+  - σx +3.7 to **+14.4% (fails)**; L730/L300 0.233 (+0.025, within the limit).
+  - Cu −0.63% at 800 ns.
+  - It narrows the σz gap slightly more than xg4 but widens σx beyond the limit, as the leaky crown runs did. Not adoptable.
+- **wfxg4 growing crater with the measured laser waveform:**
+  - σz 103/105/126 µm; |Δσz| 36.7, |Δ(σz/σx)| 0.318; 8/8 frames closer on both.
+  - σx +1.3 to +6.2%; L730/L300 0.189; σz increment +23 µm.
+  - Cu +0.14%.
+  - It keeps the sign and size of the xg4 gain under the measured pulse shape.
+- The shock tracks of xc4, xgb4, x4 and wfxg4 are still pending.
+- **Ranking:** xg4 is still the only member that passes every check with its shock known. All four conservative-wall variants agree on a |Δσz| gain of 16–20 µm over T055.
