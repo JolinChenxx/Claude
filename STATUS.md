@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T10:31:45+08:00 (UTC+8)
+- ws sync recovered. T061 refined growing crater reached 351.4852 ns; at 299.9878 ns Cu residual +0.1248713%, domain +2.09654785e-15 kg. Both passed. Matched dt bins through 350 ns. Crown-breakup wide-rim +28 ns archived (29 frames, 22 files); this chain is now on unmasked zero offset. Report and results pushed through ws 53530c18.
+- All six jobs running: T061 batch, T061 crown-breakup unmasked, T060 static crater wide rim, and primary rim +28 ns for T059 production UB-b, T060 static crown and T061 waveform. Inbox empty. Sole ready card T038 belongs to codex-desk. No jobs started or stopped.
+
 ## 2026-12-03T10:00:40+08:00 (UTC+8)
 - Blocked before inspection: ws pull failed with Schannel CRYPT_E_REVOCATION_OFFLINE (0x80092013). No inbox or card processed, no job status verified, and no jobs started or stopped. Not an idle pass.
 
@@ -144,8 +148,3 @@
 - T059: started T059_uba_diag (PID 43836, one core) for the finished UB-a run: shock track, laser deposition, emission layers and near-face budget. Results not yet accepted; UB-a imaging remains pending. Production UB-b reached 89.99979 ns.
 - T058: five imaging jobs remain active (14 workers). T060: growing crater reached 63.99996 ns, static crater 40.49923 ns; neither has a 100 ns checkpoint. With 48 solver ranks, 14 imaging workers and one diagnostic core reserved, the 16-rank static crown remains queued.
 - ws synced at be32805a; inbox empty. No ready workstation card; T038 belongs to codex-desk.
-
-## 2026-12-02T18:04:17+08:00 (UTC+8)
-- T059 UB-a reached 800 ns, rc 0. Recorded its endpoint budget. Stopped only the eight-rank queued UB-b at 30.99897 ns (rc 1, data retained). Production UB-b remains active at 84.49960 ns; both registry rows and report were pushed to ws (be32805a). UB-a post-processing pending.
-- T058: five imaging jobs still active (14 workers). T060 growing crater reached 54.99964 ns, below the first 100 ns check. Started static crater high_xc4_G0wr in T060_xc4_batch, PID 33316, 16 ranks. With 62 of 64 cores reserved, the 16-rank static crown remains queued.
-- No ready Codex card. T038 is owned by codex-desk.
