@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T21:41:11+08:00 (UTC+8)
+- T065_batch: xgp10 64.50 ns, xgp3 72.00 ns; T060_x4 postprocessing still flagged as a known stall.
+- No new events or remote inbox notes; no ready workstation Codex card.
+
 ## 2026-12-03T21:11:17+08:00 (UTC+8)
 - T065_batch: xgp10 61.00 ns, xgp3 67.00 ns; T060_x4 postprocessing pending (solver 800 ns).
 - No new monitor events; remote inbox empty and no eligible Codex card. No alert; 30-min follow-up for pending T060 postprocessing.
@@ -122,7 +126,3 @@
 
 ## 2026-12-03T10:00:40+08:00 (UTC+8)
 - Blocked before inspection: ws pull failed with Schannel CRYPT_E_REVOCATION_OFFLINE (0x80092013). No inbox or card processed, no job status verified, and no jobs started or stopped. Not an idle pass.
-
-## 2026-12-03T09:31:24+08:00 (UTC+8)
-- T061 refined growing crater reached 221.4860 ns. At 199.9902 ns the Cu residual was +0.1172727% and the domain residual +1.76480282e-15 kg. Both passed; next check 300 ns. Updated matched dt bins through 220 ns. Report pushed through ws 40d153e8.
-- Six jobs running: T061 batch (only the refined solver remains); T061 crown-breakup and T060 static-crater wide rim; T061 waveform, T060 static crown and T059 production UB-b primary rim +28 ns. No new complete image set. Inbox empty. Only ready card T038 belongs to codex-desk. No jobs started or stopped.
