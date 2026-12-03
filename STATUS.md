@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T19:41:02+08:00 (UTC+8)
+- T065 monitor: pipeline exit 1 (1 test failed, 63 passed); alerted main. T059_ubb_prod_post running; T059b UBB solver budget last 800 ns.
+- Remote inbox empty; no eligible workstation card (T065 running, T038 desk-owned). Kept 30 min cadence for pending review.
+
 ## 2026-12-03T19:14:33+08:00 (UTC+8)
 - T065 running lock 10d42edb pushed first; job T065_pipeline PID 1396 started: fresh v1y build -> full pytest -> 2 x 16 ranks only on success. Older same-name build preserved as build_v1y_pre_T065_20261203. Next check both K files/logs and Cu budgets; no solver progress claimed yet.
 - T061 waveform rc0; emission layers and primary comparison delivered for review (G0wrr stopped at 630.17 ns, data retained). T059b wide-rim +28 ns and T060 xc4 unmasked +28 ns archived, both 22 hashes; ongoing postprocessing not disturbed. Reports synced, ws 2c022946; no other eligible ready card.
@@ -126,7 +130,3 @@
 - T061 high_wfxg4_G0wr reached 310.9965 ns; at 299.9853 ns the Cu residual was +0.1219870%, domain residual +2.95605007e-15 kg. High_xg4_G0wrr reached 83.99870 ns, before its first check. Report pushed through ws 6b093e5f.
 - Existing image jobs remain running: T058 crown-breakup wide rim, T060 growing-crater final unmasked +28 ns, and first rim +28 ns for T060 static crater, T060 static crown and T059 production UB-b. No newly complete sets. Inbox empty, no new workstation card (T038 belongs to codex-desk).
 
-## 2026-12-03T06:02:27+08:00 (UTC+8)
-- T060 growing-crater laser deposition returned 0; archived 81 samples through 199.9877 ns. All three diagnostics now archived. T058-format Fig. 3d fixed +28 ns shock log-RMSE: 0.08222 (T055 0.09170, T058a 0.07749). Reports pushed through ws a4002828.
-- T061 high_xgb4_G0wr reached 719.9878 ns. Its 600/700 ns Cu residuals were -0.6138891% and -0.6343593%; both domain residuals were within limit. Next: 800 ns endpoint. High_wfxg4_G0wr and high_xg4_G0wrr reached 244.9882 and 80.49972 ns; next checks at 300 and 100 ns, respectively.
-- Six jobs running: T061 batch; T058 crown-breakup wide-rim; T060 growing-crater last unmasked +28 ns set; T060 static crater, static crown and T059 production UB-b first rim +28 ns sets. No new finished image sets; no job started or stopped. Inbox empty; sole ready card T038 is assigned to codex-desk.
