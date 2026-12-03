@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T15:31:23+08:00 (UTC+8)
+- T060/T061 monitoring: all eight jobs reported running. Latest refined-grid log remains at step 99000 (629.50 ns), unchanged since the 15:24 ad hoc check. No new completed image set or emission-layer output. The requested early-image handoff is pending the running rim job.
+- No jobs started or stopped. No eligible ready card: T038 belongs to codex-desk.
+
 ## 2026-12-03T15:25:46+08:00 (UTC+8)
 - Urgent PPT transfer blocked: D:/Sync/26.12.3/ does not exist. Sent requested top-level listing in fetch-ppt handoff on ws 1dfdee97; no PPT copied or modified.
 - Normal monitoring resumed: eight jobs running, no starts or stops. Archived verified T061 waveform unmasked zero-offset images (22 files); waveform now on unmasked +28 ns. Refined solver at step 99000, 629.50 ns; early rim/emission still running. Other jobs remain active. Only ready card T038 belongs to codex-desk.
@@ -137,8 +141,3 @@
 - T062: export rc 0; verified zip and individual payload hashes, all 321 actual timestamps, 160 subset frames, all valid temperatures and initial far-corner pressure 101325 Pa. Marked review and pushed manifest/report/handoff (ws 3dd02e87); export payload remains exclusively in D:/Sync/T062_T055_export/.
 - T060: shock track archived (321 samples to 800 ns); priority rim imaging and emission layers still running, so early handoff is pending. Static crown reached 76.49790 ns. T059 UB-a wide-rim +28 ns set archived (22 verified files); unmasked imaging active. T058 crown-breakup wide-rim set running.
 - No jobs started or stopped. T061's 40 ranks remain deferred behind priority imaging: 47 image workers, eight solver ranks, six other image workers and one layer diagnostic reserve 62 of 64 cores. T038 belongs to codex-desk.
-
-## 2026-12-02T23:32:23+08:00 (UTC+8)
-- T060 growing crater verified at 800 ns, rc 0 (Cu -0.06550511%, domain +1.30110438e-15 kg); recorded 700/800 ns checks and registry row. Started priority rim +28 ns imaging T060_xg4_rim28 (PID 8056, 47 workers), shock tracking (15168) and emission layers (20416), one core each. Partial handoff awaits validated and pushed products. Static crown at 65.99934 ns, eight ranks. Existing T058/T059 wide-rim chains continue (six workers).
-- T062 running lock pushed before starting T062_export (PID 40896, one core); output only to D:/Sync/T062_T055_export, no release/upload. Verify export, source inventory, manifest and checksums before handoff. ws pushed through ed8f4c57.
-- T061 ready but needs 40 ranks; deferred behind priority T060 imaging, both diagnostics and T062. Current allocation reserves all 64 physical cores. T038 belongs to codex-desk. No jobs stopped.
