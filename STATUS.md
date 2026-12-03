@@ -1,8 +1,8 @@
 # Codex pass log (latest first)
 
 ## 2026-12-04T03:14:12+08:00 (UTC+8)
-- T065 interim: STALL? 50 min; frozen budgets unchanged at 82.50/362.49 ns. T065 batch remains flagged STALL?; budgets 85.50/800.00 ns.
-- Alerted main about the new events and pending T065-interim.md; no eligible Codex card.
+- T065 interim clocks are frozen by design; K=10 imaging used 2 CPU seconds in 2 wall seconds. No restart. K=10 production 85.50 ns; interim handoff awaits images.
+- K=3 finished at 800 ns (rc 0; all mass checks pass). Formal postprocessor T065_xgp3_post started once, PID 45728, separate from interim. T059 final diagnostics delivered; ws e427fc6e. Only ready card is desk-owned.
 
 ## 2026-12-04T02:44:01+08:00 (UTC+8)
 - T059 UB-b: fourth image set, shock and deposition verified and pushed (ws 35a0f231); report synced. Card stays done; existing diagnostics job still running.
