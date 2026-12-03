@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T19:43:33+08:00 (UTC+8)
+- T065: original pipeline stopped before MPI at provenance gate (63 pass, 1 fail). Registered predeclared K=10 and 3 without changing resolved cases; 88 registry entries, zero violations; full suite 64 passed. Verified v1y executable and build inputs; fix/report pushed on ws f13932a5.
+- T065_batch started in background, PID 37196, 2 x 16 ranks requested. Next pass: verify preion.txt and both solver banners, then Cu checks. No solver time or startup success claimed; no duplicate launch or job stopped.
+
 ## 2026-12-03T19:41:02+08:00 (UTC+8)
 - T065 monitor: pipeline exit 1 (1 test failed, 63 passed); alerted main. T059_ubb_prod_post running; T059b UBB solver budget last 800 ns.
 - Remote inbox empty; no eligible workstation card (T065 running, T038 desk-owned). Kept 30 min cadence for pending review.
@@ -124,9 +128,3 @@
 - None claimed. Synced ws at 1c3c3595; inbox empty. The only ready card is T038 (codex-desk). No launches, stops or new completed sets.
 - T061 batch: waveform high_wfxg4_G0wr reached 375.4859 ns; refined high_xg4_G0wrr reached 87.49862 ns. No new conservation checkpoint. Crown-breakup high_xgb4_G0wr solver remains complete at 800 ns; its first rim +28 ns set is running.
 - All seven job supervisors report running. Six imaging chains have live Python descendants: T058 crown-breakup wide rim; T060 growing-crater final unmasked +28 ns; first rim +28 ns sets for T060 static crater, T060 static crown, T059 production UB-b and T061 crown breakup. No current set has a completed peak-lift table yet.
-
-## 2026-12-03T06:31:51+08:00 (UTC+8)
-- T061 high_xgb4_G0wr finished at 800 ns (12 ranks, snapshot 320, member rc 0). Registry row and ini hash verified; Cu residual -0.6516832%, domain residual +1.281036703e-14 kg. Started T061_xgb4_post (PID 12312) with 12 imaging workers on the released cores: rim +28 ns first, then remaining sets with peak lift and the three diagnostics. No solver restarted or stopped.
-- T061 high_wfxg4_G0wr reached 310.9965 ns; at 299.9853 ns the Cu residual was +0.1219870%, domain residual +2.95605007e-15 kg. High_xg4_G0wrr reached 83.99870 ns, before its first check. Report pushed through ws 6b093e5f.
-- Existing image jobs remain running: T058 crown-breakup wide rim, T060 growing-crater final unmasked +28 ns, and first rim +28 ns for T060 static crater, T060 static crown and T059 production UB-b. No newly complete sets. Inbox empty, no new workstation card (T038 belongs to codex-desk).
-
