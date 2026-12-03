@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T20:12:26+08:00 (UTC+8)
+- T060 xc4 post rc0: 4 image sets and 3 diagnostics verified, handoff pushed. T060 x4 unmasked 0 ns archived (22 files); +28 ns and diagnostics pending. Reports synced; ws 54a508b7.
+- T065 running: input/banners confirm K=10/3 with 16 rank logs each; latest budgets 33.4998/47.9962 ns, both below first 100 ns check. No eligible ready card; no jobs started/stopped.
+
 ## 2026-12-03T20:11:06+08:00 (UTC+8)
 - T060_xc4_post finished (exit 0); 18 new T060 x4 metrics CSVs. Alerted main; retaining 30 min cadence for follow-up.
 - T065_batch running: xgp10 33 ns, xgp3 47 ns. Remote inbox empty; no eligible workstation card (T038 is desk-owned).
@@ -122,8 +126,3 @@
 ## 2026-12-03T08:01:16+08:00 (UTC+8)
 - T061 refined growing crater reached 103.9996 ns. At its first 100 ns check the Cu residual was +0.1894264% and the domain residual +2.04719314e-15 kg. Mean dt over 90-100 ns: 0.0023323 ns versus 0.0020231 ns for T058c. Waveform reached 562.9987 ns; 500 ns Cu residual +0.1317248%, domain +3.36237064e-15 kg. Both mass checks passed. Report pushed to ws at e134f137.
 - Five jobs running: T061 batch and four imaging chains, all four on rim +28 ns (T060 static crater and static crown, T059 production UB-b, T061 crown breakup). No new completed image set. Inbox empty; T038 is the only ready card and belongs to codex-desk. No jobs started or stopped.
-
-## 2026-12-03T07:32:45+08:00 (UTC+8)
-- Acted on T061 speed handoff: stopped only T058_xgb_images after verifying the wide-rim child; partial outputs retained. T058 blocked and handed back for superseded closure (not accepted). No other stop, cap or launch. Counted 28 solver ranks + 24 imaging workers = 52/64 physical cores.
-- T061 refined G0wrr at 93.99987 ns. Over 50-90 ns it took fewer steps than T058c but 0.592 vs 0.246 wall s/step. Ten-ns dt bins and timing method handed off. Waveform at 446.9943 ns; 400 ns Cu residual +0.1276673%, domain +3.36241386e-15 kg. Crown-breakup solver finished at 800 ns; its rim +28 ns set is running.
-- T060 growing-crater final unmasked +28 ns archived (22 files, 29 times, chain rc 0). Other imaging: T060 static crater and static crown, T059 production UB-b and T061 crown breakup still on first rim +28 ns. Reports and handoffs pushed through ws 8c1955a0. Only ready card T038 belongs to codex-desk.
