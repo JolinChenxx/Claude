@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T20:41:17+08:00 (UTC+8)
+- T065_batch: new STALL? after 56 min without writes; xgp10 53.00 ns, xgp3 61.50 ns. Alerted main; keeping 30 min for follow-up.
+- T060_x4_post running (37 min idle; solver 800 ns). Remote inbox empty; no eligible Codex card.
+
 ## 2026-12-03T20:12:26+08:00 (UTC+8)
 - T060 xc4 post rc0: 4 image sets and 3 diagnostics verified, handoff pushed. T060 x4 unmasked 0 ns archived (22 files); +28 ns and diagnostics pending. Reports synced; ws 54a508b7.
 - T065 running: input/banners confirm K=10/3 with 16 rank logs each; latest budgets 33.4998/47.9962 ns, both below first 100 ns check. No eligible ready card; no jobs started/stopped.
@@ -123,6 +127,3 @@
 - T061 crown-breakup primary rim +28 ns archived (22 files, 29 times); wide-rim +28 ns now running. Waveform reached 703.9879 ns: Cu residual +0.1338134% at 600 ns, +0.1363216% at 700 ns; domain residuals below limit. Next endpoint 800 ns. Refined growing crater reached 121.9915 ns; appended matched dt bins through 120 ns. Report and image set pushed through ws d50d6741.
 - Five jobs running: T061 batch, T061 crown-breakup wide-rim imaging, and first rim +28 ns sets for T060 static crater, T060 static crown and T059 production UB-b. Inbox empty. No new workstation card (T038 belongs to codex-desk). No jobs started or stopped.
 
-## 2026-12-03T08:01:16+08:00 (UTC+8)
-- T061 refined growing crater reached 103.9996 ns. At its first 100 ns check the Cu residual was +0.1894264% and the domain residual +2.04719314e-15 kg. Mean dt over 90-100 ns: 0.0023323 ns versus 0.0020231 ns for T058c. Waveform reached 562.9987 ns; 500 ns Cu residual +0.1317248%, domain +3.36237064e-15 kg. Both mass checks passed. Report pushed to ws at e134f137.
-- Five jobs running: T061 batch and four imaging chains, all four on rim +28 ns (T060 static crater and static crown, T059 production UB-b, T061 crown breakup). No new completed image set. Inbox empty; T038 is the only ready card and belongs to codex-desk. No jobs started or stopped.
