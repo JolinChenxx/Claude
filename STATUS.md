@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T15:01:26+08:00 (UTC+8)
+- T060/T061 monitoring; ws synchronized to 9987f8c1. All eight background jobs report running. Refined solver advanced from step 97000 to 98000 (629.40 ns, dt 0.000091115 ns, Nrkl 62); latest budget 628.9996 ns and snapshot 251 unchanged. No 700 ns check due.
+- Refined early rim and emission retries still running; requested handoff pending the verified image set. Crown-breakup emission, waveform imaging, both T060 imaging chains and the pre-existing closed-T059 imaging chain continue. No new complete image set or diagnostic to archive; no jobs started or stopped. Sole ready card T038 belongs to codex-desk.
+
 ## 2026-12-03T14:31:50+08:00 (UTC+8)
 - T061 crown breakup: fourth image set (unmasked +28 ns) and 81-row laser deposition verified and archived; repeated shock track matches the priority result. Now on emission layers. T061 report synced and pushed on ws 56b7043c.
 - Refined solver: budget 628.9996 ns unchanged, but rank log advanced to step 97000, 629.31 ns. Early rim and early emission retries running. Retained incoming note pending early-image handoff. No 700 ns checkpoint yet.
@@ -139,8 +143,3 @@
 - T060 static crater and T059 production UB-b both reached 800 ns with member rc 0, verified registry ini hashes and snapshot 320. Both registry rows pushed. Post-processing is pending, not whole-card acceptance.
 - T060 growing crater reached 645.9962 ns: 500/600 ns Cu residuals -0.05951%/-0.06136%; both domain residuals within limit. Static crater passed 700/800 ns with zero Cu residual at output precision. Static crown reached 54.99877 ns. Keep the live chains running as clarified. On xg4 rc 0 at 800 ns, reserve two diagnostic cores and use the remaining free cores for rim +28 ns; send the early handoff after archive/push.
 - T058 crown-breakup rim +28 ns set archived (22 files at 29 times); T058 and T059 UB-a chains now both on wide-rim sets. Reports and artifacts pushed through ws f514a66d. No jobs started or stopped. No ready workstation card: T038 belongs to codex-desk.
-
-## 2026-12-02T22:31:41+08:00 (UTC+8)
-- T060 xg4 reached 444.9989 ns; 400 ns Cu residual -0.057851733%, domain +1.30108722e-15 kg. Static crater at 669.9913 ns passed 600 ns (Cu zero at output precision, domain -5.94e-21 kg). Static crown reached 44.99991 ns.
-- Keep T060-xg4-priority open: after confirmed 800 ns / rc 0, prioritize rim +28 ns plus shock and emission layers, then send the partial handoff once archived and pushed. T058 crown-breakup and T059 UB-a wide-rim imaging have later stages embedded in live command chains; asked Claude how to handle these without stopping anything. No new low-priority jobs launched.
-- T059 UB-b reached 442.4917 ns; reported its 300 ns energy budget. ws pushed through 4676e5fd. No jobs started or stopped; no ready workstation card (T038 belongs to codex-desk).
