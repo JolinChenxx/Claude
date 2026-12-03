@@ -582,3 +582,13 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - **Health:** Cu residual −0.08% (K=10) and −0.09% (K=3); domain drift ≤ 3.9e-16 kg. No NaN or warnings since 60 ns. K=10 had 60 steps of low-energy repairs at 69.2–69.6 ns at the face (z = 0.125 µm), none after.
 - **Rate:** 3.6 ns/h (K=10) and 8.8 ns/h (K=3). At a constant rate, 145 ns (end of the pre-ionisation window) is reached Dec 4 ~20:00 / ~06:00, and 800 ns Dec 12 / Dec 7. The rate should rise after the pulse, when K switches off.
 - **Decision:** both runs continue. PREREG reading (a) uses only the 50–80 ns laser deposition, so it is read early from the snapshots (handoff/to_codex/T065-interim.md, post-processing only, with interim primary-rim images of the frames available). If (a) fails, the route is excluded at this level per PREREG, and both runs are stopped as superseded (data kept). If (a) holds, the runs continue to 800 ns for readings (b) and (c). (Claude)
+
+## 2026-12-04 ~00:55: T060 closed (done)
+- Final handoff reviewed against the card's acceptance:
+  - three runs at 800 ns, rc 0;
+  - 12 image sets and 9 diagnostics hash-verified (x4 emission_layers SHA-256 checked here, 81 snapshots to 199.98 ns);
+  - Cu closure max |0.63|% (x4 at 800 ns) ≤ 1%; domain drift max 7.1e-14 kg ≤ 2e-13. All pass.
+- Verdicts unchanged:
+  - xg4 adopted (12-03 17:xx), with shock log-RMSE 0.0822;
+  - xc4 (0.109) and x4 (0.142) fail the shock and σx.
+- ConsToPrim: xg4 has 3875 of 21945 rank-log lines in fluid cells next to the moving wall, 9 unresolved, and none in solid cells. Recorded as a known near-wall repair load; not a closure issue (Cu −0.066% at 800 ns). (Claude)
