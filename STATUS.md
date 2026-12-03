@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T23:43:49+08:00 (UTC+8)
+- T060 x4 post running (budget 800 ns); T065 known stall (K=10/3: 72/90 ns).
+- No new events or inbox notes; only ready card T038 is desk-owned.
+
 ## 2026-12-03T23:15:27+08:00 (UTC+8)
 - T060 x4 post running: fourth image set (+28 ns) and 81-row laser deposition verified and handed off; emission layers pending. Report synced; ws b06996bc. T065 K=10/3 at 70.50/86.00 ns; no eligible card or new inbox note.
 - Isolated test reproduced PowerShell reporting native rc10 as 1; explicit exit preserved rc10. Existing schedule prompt corrected; production state untouched, no jobs started/stopped.
@@ -124,6 +128,4 @@
 - Archived T059 production UB-b primary rim +28 ns, T060 static crater wide rim +28 ns, and T061 crown-breakup unmasked zero-offset (22 files/29 times each). Reports synced and pushed through ws 43b4c055. These jobs now compute wide rim, unmasked zero offset, and unmasked +28 ns, respectively.
 - T061 refined solver reached 619.9991 ns (snapshot 248, step 91022), up from 616.9957 ns last pass. Its logged dt decreased and Nrkl increased; still advancing, no 700 ns checkpoint. T060 static crown and T061 waveform continue wide-rim imaging. All six jobs running; no starts or stops. Inbox empty; sole ready card T038 belongs to codex-desk.
 
-## 2026-12-03T12:01:28+08:00 (UTC+8)
-- T061 refined growing crater reached 616.9957 ns; at 599.9916 ns Cu residual +0.1427246%, domain +2.20321950e-15 kg. Both passed. Matched dt bins through 610 ns. Report synced and pushed to ws at 6fd67e31.
-- Six jobs running: T061 batch; T061 crown-breakup unmasked and waveform wide rim; T060 static crater and static crown wide rim; T059 production UB-b primary rim. No newly complete image sets. Inbox empty; only ready card T038 belongs to codex-desk. No jobs started or stopped.
+
