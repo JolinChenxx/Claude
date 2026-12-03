@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T20:41:28+08:00 (UTC+8)
+- T065_batch STALL? was wrapper-directory inactivity, not a solver stall: job running, 32 v1y solver processes. Both member budgets advanced after the alert: K=10 to 53.49881 ns (20:40:46), K=3 to 61.99870 ns (20:41:07).
+- Neither has reached the first 100 ns conservation check. Monitor member budget times rather than wrapper stdout for progress. No ready Codex card or inbox note; no job or parameter changed.
+
 ## 2026-12-03T20:41:17+08:00 (UTC+8)
 - T065_batch: new STALL? after 56 min without writes; xgp10 53.00 ns, xgp3 61.50 ns. Alerted main; keeping 30 min for follow-up.
 - T060_x4_post running (37 min idle; solver 800 ns). Remote inbox empty; no eligible Codex card.
@@ -122,8 +126,3 @@
 ## 2026-12-03T09:02:02+08:00 (UTC+8)
 - T061 waveform reached 800 ns with member rc 0, snapshot 320 and verified registry ini hash. Final Cu residual +0.1397371%, domain +3.36235718e-15 kg. Started T061_wfxg4_post via job.ps1 (PID 18940, 12 imaging workers on released cores; rim +28 ns first, then other images and diagnostics). No jobs stopped. Refined growing crater reached 161.9930 ns (next mass check 200 ns); timestep comparison extended through 160 ns. Crown-breakup wide rim in progress.
 - T060 static crater primary rim +28 ns archived (29 matching times, 22 files); now on wide rim. T060 static crown and T059 production UB-b first rim sets still running. Reports and registry pushed through ws 896bfec0. Inbox empty; sole ready card T038 belongs to codex-desk.
-
-## 2026-12-03T08:31:42+08:00 (UTC+8)
-- T061 crown-breakup primary rim +28 ns archived (22 files, 29 times); wide-rim +28 ns now running. Waveform reached 703.9879 ns: Cu residual +0.1338134% at 600 ns, +0.1363216% at 700 ns; domain residuals below limit. Next endpoint 800 ns. Refined growing crater reached 121.9915 ns; appended matched dt bins through 120 ns. Report and image set pushed through ws d50d6741.
-- Five jobs running: T061 batch, T061 crown-breakup wide-rim imaging, and first rim +28 ns sets for T060 static crater, T060 static crown and T059 production UB-b. Inbox empty. No new workstation card (T038 belongs to codex-desk). No jobs started or stopped.
-
