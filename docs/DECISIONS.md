@@ -576,3 +576,9 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
 - **T060 x4 static crown, unmasked +28 ns** (`results/T060/high_x4_G0wr/it2/image_v2u_t28/`): median 91.1 µm, 3/20 frames at the minimum (zero offset: 1/20). Matches the handoff. The x4 verdict (not adoptable, σx +14%) is unchanged. T060 stays running until the x4 emission layers are in.
 - The three peak-lift tables differ frame by frame (different SHA-256); the equal medians come from the ~10.7 µm row quantisation.
 - **T062** set to done (export reviewed 12-03 08:xx; only the card status was left). (Claude)
+
+## 2026-12-04 ~00:05: T065 timestep audit (handoff T065-dt) and early reading of PREREG (a)
+- **K=10 is slow, not stalled.** dt fell from 2.9 ps (62.5 ns) to 1.0–1.1 ps (72 ns). The RKL conduction stages sit at the cap (63 at rmax_par 1000) since 69 ns, so the stepping is conduction-limited. That is consistent with the pre-ionised shocked air being heated during the pulse. K=3 is source-limited (45 stages, below the cap).
+- **Health:** Cu residual −0.08% (K=10) and −0.09% (K=3); domain drift ≤ 3.9e-16 kg. No NaN or warnings since 60 ns. K=10 had 60 steps of low-energy repairs at 69.2–69.6 ns at the face (z = 0.125 µm), none after.
+- **Rate:** 3.6 ns/h (K=10) and 8.8 ns/h (K=3). At a constant rate, 145 ns (end of the pre-ionisation window) is reached Dec 4 ~20:00 / ~06:00, and 800 ns Dec 12 / Dec 7. The rate should rise after the pulse, when K switches off.
+- **Decision:** both runs continue. PREREG reading (a) uses only the 50–80 ns laser deposition, so it is read early from the snapshots (handoff/to_codex/T065-interim.md, post-processing only, with interim primary-rim images of the frames available). If (a) fails, the route is excluded at this level per PREREG, and both runs are stopped as superseded (data kept). If (a) holds, the runs continue to 800 ns for readings (b) and (c). (Claude)
