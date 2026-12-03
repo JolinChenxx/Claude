@@ -2,7 +2,7 @@
 id: T059
 title: B2 upper-bound radiative-loss bracket — base model on G0wr with NEC_LIMIT 2 (UB-a escape) and 3 (UB-b down-deposit), 800 ns, images + diagnostics
 owner: codex
-status: running
+status: done
 started: 2026-12-02T09:31:46+08:00
 depends: []
 milestone: D2

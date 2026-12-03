@@ -525,3 +525,12 @@ PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by 
   - It keeps the sign and size of the xg4 gain under the measured pulse shape.
 - The shock tracks of xc4, xgb4, x4 and wfxg4 are still pending.
 - **Ranking:** xg4 is still the only member that passes every check with its shock known. All four conservative-wall variants agree on a |Δσz| gain of 16–20 µm over T055.
+
+## 2026-12-03 13:xx: T059 final verdict (B2 radiation upper bound): radiation excluded as the main cause
+- **UB-b** (half the extra blackbody loss deposited into the dense cold layer), primary rim set:
+  - σz 100/97/94 µm at 80/150/300 ns; |Δσz| 53.6 µm (T055 52.6); |Δ(σz/σx)| 0.419 (T055 0.396);
+  - σx −6.6 to +8.7%; L730/L300 0.215.
+  - It moves the window the wrong way.
+- **UB-a:** |Δσz| 44.8 (−15%), |Δ(σz/σx)| 0.384 (−3%).
+- The pre-declared bar was −25% for UB-a or UB-b, and neither reaches it. **Per the rule, radiation is excluded as the main cause of the wall-hugging shape, and no full radiation-transport development follows.** T059 is closed.
+- The UB-a near-face dark-gap signature (E3) is kept as a qualitative hint for a selective near-wall quench; it is not an adoption.
