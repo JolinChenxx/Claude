@@ -2,12 +2,12 @@
 id: T065
 title: v1y pre-ionisation bracket on the T060 growing crater (K = 10, 3), G0wr, 800 ns; images + diagnostics + Cu budget
 owner: codex
-status: ready
+status: running
 depends: [T064]
 milestone: D2
 est_time: build ~10 min; 2 runs × 16 ranks, ~8 h in parallel; imaging ~7 h
 priority: high (PREREG 2026-12-03 'pre-ionisation bracket'; E4 rule triggered)
-started:
+started: 2026-12-03T19:13:03+08:00
 ---
 
 ## Background
