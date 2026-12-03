@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-03T22:42:30+08:00 (UTC+8)
+- T065_batch: xgp10 69 ns, xgp3 81 ns; previously reported stall.
+- Alerted Astra: 18 new T059b metrics CSVs. Inbox empty; no eligible workstation card.
+
 ## 2026-12-03T21:41:11+08:00 (UTC+8)
 - T065_batch: xgp10 64.50 ns, xgp3 72.00 ns; T060_x4 postprocessing still flagged as a known stall.
 - No new events or remote inbox notes; no ready workstation Codex card.
@@ -123,6 +127,3 @@
 ## 2026-12-03T10:31:45+08:00 (UTC+8)
 - ws sync recovered. T061 refined growing crater reached 351.4852 ns; at 299.9878 ns Cu residual +0.1248713%, domain +2.09654785e-15 kg. Both passed. Matched dt bins through 350 ns. Crown-breakup wide-rim +28 ns archived (29 frames, 22 files); this chain is now on unmasked zero offset. Report and results pushed through ws 53530c18.
 - All six jobs running: T061 batch, T061 crown-breakup unmasked, T060 static crater wide rim, and primary rim +28 ns for T059 production UB-b, T060 static crown and T061 waveform. Inbox empty. Sole ready card T038 belongs to codex-desk. No jobs started or stopped.
-
-## 2026-12-03T10:00:40+08:00 (UTC+8)
-- Blocked before inspection: ws pull failed with Schannel CRYPT_E_REVOCATION_OFFLINE (0x80092013). No inbox or card processed, no job status verified, and no jobs started or stopped. Not an idle pass.
