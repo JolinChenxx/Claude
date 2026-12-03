@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04T00:51:12+08:00 (UTC+8)
+- T060 handed off for review (ws 9a491fbc); 12 image sets and 9 diagnostics verified. xg4 adopted; xc4/x4 miss the shock threshold. Final report synced.
+- T065 K=10/3 budgets 76.50/101.50 ns; K=3 passed the 100 ns mass check (ws 9ac837ce). Existing interim job awaits complete K=10 snapshot >=80 ns (latest 74.99912); note retained. Only ready card T038 is desk-owned.
+
 ## 2026-12-04T00:43:43+08:00 (UTC+8)
 - T065 K=10/3 budgets: 76.00/99.50 ns; interim waits for a completed K=10 snapshot >=80 ns.
 - T060_x4_post finished; T065 interim inbox note queued to main. No eligible workstation card.
@@ -120,8 +124,4 @@
 - T060/T061 monitoring; ws synchronized to 9987f8c1. All eight background jobs report running. Refined solver advanced from step 97000 to 98000 (629.40 ns, dt 0.000091115 ns, Nrkl 62); latest budget 628.9996 ns and snapshot 251 unchanged. No 700 ns check due.
 - Refined early rim and emission retries still running; requested handoff pending the verified image set. Crown-breakup emission, waveform imaging, both T060 imaging chains and the pre-existing closed-T059 imaging chain continue. No new complete image set or diagnostic to archive; no jobs started or stopped. Sole ready card T038 belongs to codex-desk.
 
-## 2026-12-03T14:31:50+08:00 (UTC+8)
-- T061 crown breakup: fourth image set (unmasked +28 ns) and 81-row laser deposition verified and archived; repeated shock track matches the priority result. Now on emission layers. T061 report synced and pushed on ws 56b7043c.
-- Refined solver: budget 628.9996 ns unchanged, but rank log advanced to step 97000, 629.31 ns. Early rim and early emission retries running. Retained incoming note pending early-image handoff. No 700 ns checkpoint yet.
-- Checked all eight ongoing jobs. T060 static crater and T061 waveform on unmasked zero offset; T060 static crown and closed T059 UB-b on wide rim. No starts/stops. T038, the only ready card, belongs to codex-desk.
 
