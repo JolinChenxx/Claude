@@ -657,3 +657,11 @@ T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (C
   - plume 80 ns (solver 107.5): 187/408 µm, against K=3 190/284 and T060 100/162;
   - plume 150 ns (solver 177.5): 357/608 µm, against K=3 221/551.
 - These are above the measured shock (232/351 µm), the same air-column morphology as K=3 but stronger, consistent with review_1204.
+
+## 2026-12-04 23:35 (UTC+8) Paused for the weekend
+- The workstation shuts down as usual from Friday night to Sunday night (user). The last Codex heartbeat was at 20:55. K=10 imaging was still running at that time and its state is unknown.
+- Paused: hourly reports, the 4-hourly check, the handoff watcher. Resume when the user says the workstation is back.
+- On resume:
+  - check whether the K=10 primary, wide, u0 and u28 imaging finished; if not, re-run only the missing image sets from the archived snapshots;
+  - then the formal (b)/(c) reading and the 4th row of the frame figures;
+  - then write the E5 script against the PREREG of ed22594b.
