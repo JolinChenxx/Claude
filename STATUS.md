@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 08:14 +08:00 | none
+- No new monitor events. T065 K=10: 100.00 ns; K=3: 800.00 ns, formal postprocessing pending.
+- Remote inbox empty; no eligible workstation card. Polling remains 30 min.
+
 ## 2026-12-04 07:44 +08:00 | none
 - Alerted Astra: T065 interim exited 1 after the authorized stop. T065 K=10: 98.50 ns; K=3: 800.00 ns, formal postprocessing pending.
 - Remote inbox empty; no eligible workstation card. Polling remains 30 min.
@@ -119,8 +123,4 @@
 ## 2026-12-03T20:11:06+08:00 (UTC+8)
 - T060_xc4_post finished (exit 0); 18 new T060 x4 metrics CSVs. Alerted main; retaining 30 min cadence for follow-up.
 - T065_batch running: xgp10 33 ns, xgp3 47 ns. Remote inbox empty; no eligible workstation card (T038 is desk-owned).
-
-## 2026-12-03T19:43:33+08:00 (UTC+8)
-- T065: original pipeline stopped before MPI at provenance gate (63 pass, 1 fail). Registered predeclared K=10 and 3 without changing resolved cases; 88 registry entries, zero violations; full suite 64 passed. Verified v1y executable and build inputs; fix/report pushed on ws f13932a5.
-- T065_batch started in background, PID 37196, 2 x 16 ranks requested. Next pass: verify preion.txt and both solver banners, then Cu checks. No solver time or startup success claimed; no duplicate launch or job stopped.
 
