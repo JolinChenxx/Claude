@@ -1,3 +1,7 @@
+## 2026-12-04 18:55:13 +08:00 | T065 routine alert
+- New DEAD: T065_xgp10_post; Astra notified. Primary finish, layers, wide, U0 and U28 running; both solver members at 800.00 ns.
+- Inbox empty; no eligible workstation card (T038 is desk-owned).
+
 ## 2026-12-04 18:27 +08:00 | T065 running
 - Both solvers finished at 800 ns. Authorized wrapper-only stop (44288); original K10 primary 26732 alive with four workers. Primary completion watcher 35428.
 - Wide, unmasked 0/+28 and layers running independently (supervisors 10376/1700/11940/45848). No duplicate writer; primary handoff pending. Inbox cleared; no eligible card. ws 86e9b27f.
