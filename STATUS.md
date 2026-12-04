@@ -1,3 +1,7 @@
+## 2026-12-04 19:25 +08:00 | T065 running
+- Five no-write STALL? alerts: over 4.0 s each of the 16 verified image workers used 3.86-4.02 CPU s; layers PID 39056 used 3.94 CPU s. Primary completion watcher is waiting for imager 26732.
+- Both solvers ended at 800 ns. No image metrics, peak lifts or emission-layer CSV yet; no new inbox note or eligible workstation card. No job starts/stops.
+
 ## 2026-12-04 19:25:14 +08:00 | T065 routine alert
 - Five new K10 follow-up stall warnings (58 min); main thread notified. Both solvers reached 800 ns.
 - Remote inbox empty; no eligible workstation card (T038 is desk-owned).
@@ -117,11 +121,3 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04T04:14:17+08:00 (UTC+8)
 - T065: K=10 88.50 ns; K=3 800.00 ns; interim frozen 82.50/362.49 ns.
 - K=3 solver finished normally at 800 ns. In 2 s, four formal imaging workers used 7.93 CPU-s; interim K=3 imaging used 1.97 CPU-s. No restart; interim handoff awaits results. No eligible card.
-
-## 2026-12-04T03:44:10+08:00 (UTC+8)
-- T065: K=10 production 87.00 ns; K=3 800.00 ns, postprocessing active; interim frozen at 82.50/362.49 ns.
-- Alerted Astra: T059 post finished, 18 new interim CSVs, T065 inbox note. No workstation-ready card; T038 is desk-owned.
-
-## 2026-12-04T03:14:12+08:00 (UTC+8)
-- T065 interim clocks are frozen by design; K=10 imaging used 2 CPU seconds in 2 wall seconds. No restart. K=10 production 85.50 ns; interim handoff awaits images.
-- K=3 finished at 800 ns (rc 0; all mass checks pass). Formal postprocessor T065_xgp3_post started once, PID 45728, separate from interim. T059 final diagnostics delivered; ws e427fc6e. Only ready card is desk-owned.
