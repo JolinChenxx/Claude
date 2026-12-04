@@ -1,3 +1,7 @@
+## 2026-12-04 18:55 +08:00 | T065 running
+- DEAD is the authorized stop of old wrapper 44288; no exitcode expected. K3/K10 solvers finished at 800 ns. All five K10 follow-up jobs running; four image sets each have one producer and four workers.
+- No image metrics or primary peak lift yet. Inbox empty; no eligible workstation card. No jobs started or stopped.
+
 ## 2026-12-04 18:55:13 +08:00 | T065 routine alert
 - New DEAD: T065_xgp10_post; Astra notified. Primary finish, layers, wide, U0 and U28 running; both solver members at 800.00 ns.
 - Inbox empty; no eligible workstation card (T038 is desk-owned).
@@ -117,11 +121,3 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04T03:14:12+08:00 (UTC+8)
 - T065 interim clocks are frozen by design; K=10 imaging used 2 CPU seconds in 2 wall seconds. No restart. K=10 production 85.50 ns; interim handoff awaits images.
 - K=3 finished at 800 ns (rc 0; all mass checks pass). Formal postprocessor T065_xgp3_post started once, PID 45728, separate from interim. T059 final diagnostics delivered; ws e427fc6e. Only ready card is desk-owned.
-
-## 2026-12-04T02:44:01+08:00 (UTC+8)
-- T059 UB-b: fourth image set, shock and deposition verified and pushed (ws 35a0f231); report synced. Card stays done; existing diagnostics job still running.
-- T065 interim active: frozen K=10/3 snapshots through 82.49960/359.99060 ns; both deposition CSVs present, imaging handoff pending. Solver budgets 83.50/529.99 ns. Only ready card is desk-owned.
-
-## 2026-12-04T02:14:03+08:00 (UTC+8)
-- T065 interim running; K=10/3 budgets 81.50/316.98 ns; no new events.
-- K=3 passed the 300 ns conservation check (ws 560be5bd). Existing interim job waits for a complete K=10 snapshot >=80 ns (latest 79.99961); note retained. No eligible Codex card.
