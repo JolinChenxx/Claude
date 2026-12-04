@@ -630,3 +630,9 @@ T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (C
 | σx at ≥ 150 ns | ±10% | — | −5% to −1% (pass) |
 - The absorbed gas energy at 85 ns rises 1.56× (2.35e-4 J against 1.50e-4 J). The detached absorption drives a laser-supported wave in the air that more than triples the early shock radius. Even K=3 wrecks the Fig. 3d shock, so the σz gain from 35.8 to 22.7 µm comes with a shock that is grossly wrong.
 - Expected outcome for K=10, to be confirmed on its final images: (b) may pass, but (c) fails on the shock, so no VUV model would be triggered. The formal reading waits for the K=10 handoff.
+
+## 2026-12-04 18:05 (Beijing): T065 K=10 boundary timing confirmed; postprocessing parallelised
+
+- Boundary check (50781e19): the K=10 axial shock reaches 1450 µm (within 50 µm of the 1500 µm edge) at 622.5 ns, 42.5 ns after the ~580 ns drift onset and within the 50 ns margin. This is consistent with the outflow reading of fbefb5b1, which stands. Frames shown but excluded from verdicts: 630/730/740 ns at zero offset and 610/630/730/740 ns at +28 ns. No primary-window frame is affected; no K=3 frame is excluded.
+- K=10 formal diagnostics: z_abs 632 µm at 50 ns (PREREG (a) confirmed on the formal file). E_gas_abs at 85 ns is 2.57e-4 J, against 2.35e-4 J for K=3 and 1.50e-4 J for T060. The K=10 axial shock reaches 1475 µm at 800 ns (K=3: 1205 µm), so the shock spoil is worse than for K=3.
+- Codex question (question-T065): authorised stopping only the sequential wrapper (PID 44288) while keeping its running primary-rim child, then running the three remaining image sets and the emission layers as separate parallel jobs (one writer per output). The reason is time: the user wants the full frame-by-frame result soon, and the workstation is otherwise idle. Data are kept. The question handoff is deleted.
