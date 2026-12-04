@@ -39,8 +39,8 @@ You are asked for an independent expert analysis. All the information you need i
 | frames closer than T060 (σz, σz/σx) | — | — | 5/8, 6/8 (rule needs ≥ 6/8 for each) | pending |
 | shock log-RMSE (≤ 0.10); axial R at solver 100/300/800 ns (µm) | — | 0.082; 226/476/786 | **0.929**; 737/988/1205 | pending; axial 1475 µm at 800 ns |
 | L730/L300 (≤ 0.160 + 0.05) | 0.107 | 0.160 | **0.230** | pending |
-| band-b emission z10/z50/z90 on axis, solver 52 ns (plume 80) (µm, unblurred) | — | 7/52/82 | 12/271/468 | pending |
-| same, solver 122 ns (plume 150) | — | 21/106/174 | 56/224/337 | pending |
+| band-b emission z10/z50/z90 on axis, solver 108 ns (plume 80) (µm, unblurred) [corrected, see erratum] | — | 16/100/162 | 31/190/284 | pending |
+| same, solver 178 ns (plume 150) [corrected] | — | 27/119/206 | 60/221/551 | pending |
 | Cu conservation | — | −0.07% | −0.10% | −0.09% (domain mass leaves through the open boundary after the shock reaches it at ~620 ns) |
 
    - Images (by eye): K = 3 at 20–30 ns shows a second bright blob high above the plume (absorption in the shocked air). At 150–200 ns the K = 3 emission is a tall vertical column (σz/σx ≈ 1.4), not the experiment's round detached blob. From 300 ns on K = 3 looks like T060 and like the experiment. The dark gap near the face is still not reproduced (the image is cut at the face row and the brightest part stays at the bottom).
@@ -57,3 +57,6 @@ The supervisor reviewed the results today: the current model performance (crown,
 5. Any methodology risks you see (e.g. reading K = 3 at all, the boundary outflow at K = 10, the adoption rule's ≥ 2/3 criterion, the use of bracket results in communication with the supervisor).
 
 Please answer in Chinese, about 1–2 pages, quantitative where possible.
+
+## Erratum (added 2026-12-04 ~18:40 UTC+8, after both reviews were in)
+The two emission-height rows were first sent with the clock offset applied in the wrong direction: solver 52 and 122 ns were labelled as plume 80 and 150 ns. The correct mapping is solver = plume + 28 ns (image_v2r_t28 selects snapshots at frame time + 28 ns; T060 shock 244 µm at solver 108 ns against Fig. 3d 232 µm at plume 80 ns). carbon flagged this. The rows above are corrected. As first sent they read: solver 52 ns, T060 7/52/82 and K=3 12/271/468; solver 122 ns, T060 21/106/174 and K=3 56/224/337. The qualitative reading is unchanged. At plume 80 ns the K=3 z90 (284 µm) is above the measured shock (232 µm) while z50 (190 µm) is inside; at plume 150 ns z90 is 551 µm against a measured 351 µm. The K=3 shock is at 737 µm at plume 80 ns, and K=10's at 1091 µm.

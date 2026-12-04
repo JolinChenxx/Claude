@@ -636,3 +636,14 @@ T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (C
 - Boundary check (50781e19): the K=10 axial shock reaches 1450 µm (within 50 µm of the 1500 µm edge) at 622.5 ns, 42.5 ns after the ~580 ns drift onset and within the 50 ns margin. This is consistent with the outflow reading of fbefb5b1, which stands. Frames shown but excluded from verdicts: 630/730/740 ns at zero offset and 610/630/730/740 ns at +28 ns. No primary-window frame is affected; no K=3 frame is excluded.
 - K=10 formal diagnostics: z_abs 632 µm at 50 ns (PREREG (a) confirmed on the formal file). E_gas_abs at 85 ns is 2.57e-4 J, against 2.35e-4 J for K=3 and 1.50e-4 J for T060. The K=10 axial shock reaches 1475 µm at 800 ns (K=3: 1205 µm), so the shock spoil is worse than for K=3.
 - Codex question (question-T065): authorised stopping only the sequential wrapper (PID 44288) while keeping its running primary-rim child, then running the three remaining image sets and the emission layers as separate parallel jobs (one writer per output). The reason is time: the user wants the full frame-by-frame result soon, and the workstation is otherwise idle. Data are kept. The question handoff is deleted.
+
+## 2026-12-04 18:45 (Beijing): 1204 three-way review consolidated (docs/review_1204.md)
+- Requested by the user after the supervisor meeting: the supervisor rates the current model highly and wants the shock pre-ionisation line completed. Frame-by-frame figures: results/figures/frames_T065_{early,late}.png (bab691a9).
+- Unanimous:
+  - (a) holds, but the K = 3 σz gain is the wrong morphology (an air column) and must not be quoted as a gain;
+  - direct Cu-VUV photo-ionisation gives K − 1 ≈ 0.01–0.1 in the hot layer (three independent estimates);
+  - ≥ 32–37 µm of the 80 ns σz gap is instrumental (R1);
+  - next is an offline photon budget on T060 (E5) before any coupled run, and no K scan.
+- Accepted from Carbon: the measured Fig. 3d shock rejects strong detached air absorption on energy grounds (an LSD wave at ≳ 10 µm/ns against a measured 1.7–2.9 µm/ns). Both bracket members confirm it.
+- Erratum: brief_1204 quoted two emission-height rows at solver 52/122 ns as plume 80/150 ns; the correct values are at solver 108/178 ns (carbon found it). Corrected in the brief and in analysis_1204_claude; no conclusion changes.
+- Decision: finish T065 as declared; pre-register E5 (VUV ray budget with a blackbody upper bound, Δn_e with recombination, extra τ₁₀₆₄ in air, re-deposition heating, K = 3 band-b source split), using Carbon's internal gate (τ < 0.05 means excluded at physical magnitude; τ ≥ 0.2 means a T066 model, shown to the user first). E5 script in the cloud, run as a workstation card.
