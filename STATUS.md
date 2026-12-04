@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 11:19 +08:00 | none
+- No new events; known T065 stall flags. Latest t_ns: K=10 109.00; K=3 800.00.
+- Remote inbox empty; only ready card T038 is owned by codex-desk.
+
 ## 2026-12-04 10:47 +08:00 | none
 - T065: K=10 107.00 ns; K=3 800.00 ns; 18 new image metrics sent to main.
 - Remote inbox empty; no eligible workstation card.
@@ -119,7 +123,3 @@
 ## 2026-12-03T21:41:11+08:00 (UTC+8)
 - T065_batch: xgp10 64.50 ns, xgp3 72.00 ns; T060_x4 postprocessing still flagged as a known stall.
 - No new events or remote inbox notes; no ready workstation Codex card.
-
-## 2026-12-03T21:11:17+08:00 (UTC+8)
-- T065_batch: xgp10 61.00 ns, xgp3 67.00 ns; T060_x4 postprocessing pending (solver 800 ns).
-- No new monitor events; remote inbox empty and no eligible Codex card. No alert; 30-min follow-up for pending T060 postprocessing.
