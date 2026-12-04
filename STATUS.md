@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 13:52 +08:00 | none
+- No new events. T065: known stall flags; K=10 121.50 ns, K=3 800.00 ns.
+- Remote inbox empty; only ready card T038 belongs to codex-desk.
+
 ## 2026-12-04 13:22 +08:00 | T065
 - K=3 at 800 ns; unmasked 0 ns set archived (22 files, ws fd0f157a). Formal postprocessing continues; shock track pending.
 - K=10 at 117.50 ns. Inbox empty; no eligible ready card. No jobs started or stopped.
@@ -120,6 +124,3 @@
 - T060 x4 post running: fourth image set (+28 ns) and 81-row laser deposition verified and handed off; emission layers pending. Report synced; ws b06996bc. T065 K=10/3 at 70.50/86.00 ns; no eligible card or new inbox note.
 - Isolated test reproduced PowerShell reporting native rc10 as 1; explicit exit preserved rc10. Existing schedule prompt corrected; production state untouched, no jobs started/stopped.
 
-## 2026-12-03T23:13:47+08:00 (UTC+8)
-- T065_batch flagged STALL?; xgp10/xgp3 at 70.50/85.50 ns.
-- Alerted Astra: monitor exit 1, 18 new T060 metrics; inbox empty, no eligible ready card.
