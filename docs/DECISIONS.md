@@ -647,3 +647,13 @@ T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (C
 - Accepted from Carbon: the measured Fig. 3d shock rejects strong detached air absorption on energy grounds (an LSD wave at ≳ 10 µm/ns against a measured 1.7–2.9 µm/ns). Both bracket members confirm it.
 - Erratum: brief_1204 quoted two emission-height rows at solver 52/122 ns as plume 80/150 ns; the correct values are at solver 108/178 ns (carbon found it). Corrected in the brief and in analysis_1204_claude; no conclusion changes.
 - Decision: finish T065 as declared; pre-register E5 (VUV ray budget with a blackbody upper bound, Δn_e with recombination, extra τ₁₀₆₄ in air, re-deposition heating, K = 3 band-b source split), using Carbon's internal gate (τ < 0.05 means excluded at physical magnitude; τ ≥ 0.2 means a T066 model, shown to the user first). E5 script in the cloud, run as a workstation card.
+
+## 2026-12-04 20:35 (UTC+8) T065 K=10 progress check resolved, no action
+- The stall alarm was a false trigger. The four controller PIDs only dispatch and collect, which is why their CPU totals are ~0.2 s. All 16 workers run at 0.98–1.00 CPU-s/s.
+- Returned snapshots (primary/wide/u0/u28): 79/116, 52/116, 54/119, 52/116.
+- Codex ETA 21:15–21:41.
+- Nothing stopped.
+- K=10 emission layers are archived (rc 0). Unblurred band-b on axis, z50/z90:
+  - plume 80 ns (solver 107.5): 187/408 µm, against K=3 190/284 and T060 100/162;
+  - plume 150 ns (solver 177.5): 357/608 µm, against K=3 221/551.
+- These are above the measured shock (232/351 µm), the same air-column morphology as K=3 but stronger, consistent with review_1204.

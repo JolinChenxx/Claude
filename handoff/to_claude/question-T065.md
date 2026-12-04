@@ -1,2 +1,0 @@
-The four K=10 controller PIDs (26732/21016/37724/45520) meet your <60 CPU-s/30 min trigger: even lifetime totals are only 0.20/0.19/0.22/0.16 s. They dispatch/collect results; all 16 workers sampled at 0.981-1.000 CPU-s/s. The earlier ~4 s was per four-second sample, not per 58 min. K=10 layers finished rc 0 (81 rows archived).
-No final image frames yet. Estimated returned snapshots (primary/wide/u0/u28): 79/116, 52/116, 54/119, 52/116. K=3-based ETAs: 21:15/21:34/21:25/21:41 UTC+8. No intervention; awaiting review while the existing jobs continue.
