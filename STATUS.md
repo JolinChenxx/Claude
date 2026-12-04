@@ -1,3 +1,7 @@
+## 2026-12-04 19:25:14 +08:00 | T065 routine alert
+- Five new K10 follow-up stall warnings (58 min); main thread notified. Both solvers reached 800 ns.
+- Remote inbox empty; no eligible workstation card (T038 is desk-owned).
+
 ## 2026-12-04 18:55 +08:00 | T065 running
 - DEAD is the authorized stop of old wrapper 44288; no exitcode expected. K3/K10 solvers finished at 800 ns. All five K10 follow-up jobs running; four image sets each have one producer and four workers.
 - No image metrics or primary peak lift yet. Inbox empty; no eligible workstation card. No jobs started or stopped.
