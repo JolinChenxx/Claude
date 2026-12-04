@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 12:20 +08:00 | none
+- No new events; T065 known stall flags, latest t_ns: K=10 113.00; K=3 800.00.
+- Inbox empty; only ready card T038 is owned by codex-desk.
+
 ## 2026-12-04 11:19 +08:00 | none
 - No new events; known T065 stall flags. Latest t_ns: K=10 109.00; K=3 800.00.
 - Remote inbox empty; only ready card T038 is owned by codex-desk.
@@ -120,6 +124,3 @@
 - T065_batch: xgp10 69 ns, xgp3 81 ns; previously reported stall.
 - Alerted Astra: 18 new T059b metrics CSVs. Inbox empty; no eligible workstation card.
 
-## 2026-12-03T21:41:11+08:00 (UTC+8)
-- T065_batch: xgp10 64.50 ns, xgp3 72.00 ns; T060_x4 postprocessing still flagged as a known stall.
-- No new events or remote inbox notes; no ready workstation Codex card.
