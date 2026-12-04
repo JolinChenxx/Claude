@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 08:44 +08:00 | none
+- No new events. T065 K=10: 101.50 ns; K=3: 800.00 ns. Both job stall flags already known.
+- Remote inbox empty; no eligible workstation card. Polling remains 30 min.
+
 ## 2026-12-04 08:14 +08:00 | none
 - No new monitor events. T065 K=10: 100.00 ns; K=3: 800.00 ns, formal postprocessing pending.
 - Remote inbox empty; no eligible workstation card. Polling remains 30 min.
@@ -119,8 +123,3 @@
 ## 2026-12-03T20:12:26+08:00 (UTC+8)
 - T060 xc4 post rc0: 4 image sets and 3 diagnostics verified, handoff pushed. T060 x4 unmasked 0 ns archived (22 files); +28 ns and diagnostics pending. Reports synced; ws 54a508b7.
 - T065 running: input/banners confirm K=10/3 with 16 rank logs each; latest budgets 33.4998/47.9962 ns, both below first 100 ns check. No eligible ready card; no jobs started/stopped.
-
-## 2026-12-03T20:11:06+08:00 (UTC+8)
-- T060_xc4_post finished (exit 0); 18 new T060 x4 metrics CSVs. Alerted main; retaining 30 min cadence for follow-up.
-- T065_batch running: xgp10 33 ns, xgp3 47 ns. Remote inbox empty; no eligible workstation card (T038 is desk-owned).
-
