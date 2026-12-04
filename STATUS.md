@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 14:22 +08:00 | none
+- No new events; T065 known stall flags, K=10 127.50 ns and K=3 800.00 ns.
+- Remote inbox empty; no ready Codex card.
+
 ## 2026-12-04 13:52 +08:00 | none
 - No new events. T065: known stall flags; K=10 121.50 ns, K=3 800.00 ns.
 - Remote inbox empty; only ready card T038 belongs to codex-desk.
@@ -119,8 +123,4 @@
 ## 2026-12-03T23:43:49+08:00 (UTC+8)
 - T060 x4 post running (budget 800 ns); T065 known stall (K=10/3: 72/90 ns).
 - No new events or inbox notes; only ready card T038 is desk-owned.
-
-## 2026-12-03T23:15:27+08:00 (UTC+8)
-- T060 x4 post running: fourth image set (+28 ns) and 81-row laser deposition verified and handed off; emission layers pending. Report synced; ws b06996bc. T065 K=10/3 at 70.50/86.00 ns; no eligible card or new inbox note.
-- Isolated test reproduced PowerShell reporting native rc10 as 1; explicit exit preserved rc10. Existing schedule prompt corrected; production state untouched, no jobs started/stopped.
 
