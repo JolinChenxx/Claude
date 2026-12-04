@@ -1,3 +1,7 @@
+2026-12-04 16:53:33 UTC+8 | none | Alerted Astra: T024 stall, 18 new T065 metrics.
+T065 xgp3 post: 199.99760 ns; it2 xgp3/xgp10: 800.00/788.50 ns.
+Inbox empty; only ready card T038 belongs to codex-desk.
+
 # Codex pass log (latest first)
 
 ## 2026-12-04 15:53 +08:00 | none
@@ -115,11 +119,3 @@
 ## 2026-12-04T00:43:43+08:00 (UTC+8)
 - T065 K=10/3 budgets: 76.00/99.50 ns; interim waits for a completed K=10 snapshot >=80 ns.
 - T060_x4_post finished; T065 interim inbox note queued to main. No eligible workstation card.
-
-## 2026-12-04T00:13:39+08:00 (UTC+8)
-- T065 K=10/3 budgets: 74.00/94.00 ns; interim waiting for a completed K=10 snapshot >=80 ns. No new monitor events.
-- Remote T065 interim note queued to main; no eligible workstation card (T038 is desk-owned).
-
-## 2026-12-04T00:01:56+08:00 (UTC+8)
-- T065_interim launched once (PID 29996, ws e70cccb9). Worker confirmed idle priority and one logical CPU; waiting for a complete K=10 snapshot >=80 ns. Latest complete K=10/3 snapshots: 72.49998/92.49834 ns; production solvers untouched.
-- Inbox T065-interim is in progress, not a second launch request. On completion verify CSVs, common-time energy, frame coverage and gain reference; archive interim CSV/summary only, push requested handoff and consume note. No other eligible ready card.
