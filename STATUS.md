@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 13:22 +08:00 | T065
+- K=3 at 800 ns; unmasked 0 ns set archived (22 files, ws fd0f157a). Formal postprocessing continues; shock track pending.
+- K=10 at 117.50 ns. Inbox empty; no eligible ready card. No jobs started or stopped.
+
 ## 2026-12-04 13:20 +08:00 | none
 - T065 xgp3 post running; 18 new metrics CSVs. Latest t_ns: K=3 800.00; K=10 117.50.
 - Astra notified; inbox empty; only ready card T038 belongs to codex-desk.
@@ -119,7 +123,3 @@
 ## 2026-12-03T23:13:47+08:00 (UTC+8)
 - T065_batch flagged STALL?; xgp10/xgp3 at 70.50/85.50 ns.
 - Alerted Astra: monitor exit 1, 18 new T060 metrics; inbox empty, no eligible ready card.
-
-## 2026-12-03T22:44:35+08:00 (UTC+8)
-- T059b production UB-b: unmasked zero-offset image set archived and handed off (22 files; 29 times). Report synced; ws 441f7674. Postprocessor running; fourth (+28 ns) set pending.
-- T060 x4 post and T065 batch running; K=10/3 budgets 69.00/81.00 ns. Inbox empty; no eligible ready card. No starts or stops.
