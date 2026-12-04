@@ -1,3 +1,7 @@
+## 2026-12-04 18:27 +08:00 | T065 running
+- Both solvers finished at 800 ns. Authorized wrapper-only stop (44288); original K10 primary 26732 alive with four workers. Primary completion watcher 35428.
+- Wide, unmasked 0/+28 and layers running independently (supervisors 10376/1700/11940/45848). No duplicate writer; primary handoff pending. Inbox cleared; no eligible card. ws 86e9b27f.
+
 ## 2026-12-04 18:24:58 +08:00 | T065 routine alert
 - K10 post running; solver it2 unchanged at 800.00 ns (NO PROGRESS).
 - Two T065 inbox notes alerted to Astra; no eligible workstation card (T038 is desk-owned).
@@ -117,11 +121,3 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04T02:14:03+08:00 (UTC+8)
 - T065 interim running; K=10/3 budgets 81.50/316.98 ns; no new events.
 - K=3 passed the 300 ns conservation check (ws 560be5bd). Existing interim job waits for a complete K=10 snapshot >=80 ns (latest 79.99961); note retained. No eligible Codex card.
-
-## 2026-12-04T01:43:55+08:00 (UTC+8)
-- T065 batch flagged STALL? (known); K=10/3 budgets 79.50/222.48 ns. Interim running; no new events.
-- T065-interim.md queued to main; no eligible Codex card.
-
-## 2026-12-04T01:13:50+08:00 (UTC+8)
-- T065 K=10/3 budgets: 78.00/127.50 ns; interim waits for completed K=10 snapshot >=80 ns. No new events.
-- T065 interim note queued to main; no eligible workstation card (T038 is desk-owned).
