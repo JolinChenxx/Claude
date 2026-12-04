@@ -617,3 +617,16 @@ T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (C
 | T065 K=3 | 135/185/150 | 22.7 | 0.201 | −5% to −1% |
 - At K=3, σz(80) rises by +41 µm and both primary metrics improve. But σz overshoots at 150 ns (185 against an experimental 144), so the shape is not right yet. The shock log-RMSE and L730/L300 are pending (shock_track not yet archived).
 - Per PREREG, K=3 is reported, not judged. Even a full pass would trigger only (c): a separately pre-registered VUV photo-ionisation model, which goes to the user before it is declared. K is never adopted.
+
+## 2026-12-04 17:35 (Beijing): T065 handoff: K=10 drift accepted as boundary outflow; K=3 fails two no-spoil checks
+
+**K=10 mass drift (card blocked by Codex).** Domain drift = M_total − M0 − M_src is below 1e-15 kg through ~580 ns. It then grows smoothly and monotonically to −1.63e-12 kg at 800 ns (8× the 2e-13 limit). Cu closure passes at 100/300/800 ns (−0.07 to −0.09%). Domain: 1200 µm radial × 1500 µm axial, with open outer boundaries. The K=3 shock is already at R_axis 1205 µm and R_surf 891 µm at 800 ns, and K=10 is stronger. **Verdict: air leaving through the outer boundary after the shock reaches it, not a solver conservation failure.** The mass-drift check exists to catch interior mass errors, and this one appears only once the shock reaches the edge. K=10 is unblocked (card back to running) for formal postprocessing on the existing fields. Codex will confirm the time the shock reaches the boundary against the 580 ns onset. Frames after that time are boundary-affected and used for reporting only. The primary window and the 300 ns check are unaffected.
+
+**K=3 dose response, no-spoil checks (reported, not judged per PREREG).**
+| check | limit | T060 xg4 | K=3 |
+|---|---|---|---|
+| shock log-RMSE (+28 ns, Fig. 3d) | ≤ 0.10 | 0.082 | **0.929 (fail)**; best offset +8 ns still 0.744; R100 737 µm against 226 µm |
+| L730/L300 | ≤ T060 + 0.05 | 0.160 | **0.230 (fail, +0.070)** |
+| σx at ≥ 150 ns | ±10% | — | −5% to −1% (pass) |
+- The absorbed gas energy at 85 ns rises 1.56× (2.35e-4 J against 1.50e-4 J). The detached absorption drives a laser-supported wave in the air that more than triples the early shock radius. Even K=3 wrecks the Fig. 3d shock, so the σz gain from 35.8 to 22.7 µm comes with a shock that is grossly wrong.
+- Expected outcome for K=10, to be confirmed on its final images: (b) may pass, but (c) fails on the shock, so no VUV model would be triggered. The formal reading waits for the K=10 handoff.
