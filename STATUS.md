@@ -1,3 +1,7 @@
+## 2026-12-04 17:58 +08:00 | T065 running
+- Both solvers at 800 ns, K3 formal post complete. K10 post started (PID 44288); primary rim first. K10 boundary proximity 622.4972 ns; K3 never crossed. Diagnostics and report pushed (ws 50781e19).
+- Parallelism addendum arrived after launch. Question sent; awaiting explicit wrapper-switch instructions, no duplicate starts. No eligible ready workstation card.
+
 ## 2026-12-04 17:53:34 UTC+8 | T065 alert
 - Monitor: batch and K=3 post finished (exit 0); both solver members reached 800 ns. No running jobs reported.
 - Queued T065-K10-post inbox alert to Astra; only ready card T038 belongs to codex-desk.
@@ -117,7 +121,3 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04T01:13:50+08:00 (UTC+8)
 - T065 K=10/3 budgets: 78.00/127.50 ns; interim waits for completed K=10 snapshot >=80 ns. No new events.
 - T065 interim note queued to main; no eligible workstation card (T038 is desk-owned).
-
-## 2026-12-04T00:51:12+08:00 (UTC+8)
-- T060 handed off for review (ws 9a491fbc); 12 image sets and 9 diagnostics verified. xg4 adopted; xc4/x4 miss the shock threshold. Final report synced.
-- T065 K=10/3 budgets 76.50/101.50 ns; K=3 passed the 100 ns mass check (ws 9ac837ce). Existing interim job awaits complete K=10 snapshot >=80 ns (latest 74.99912); note retained. Only ready card T038 is desk-owned.
