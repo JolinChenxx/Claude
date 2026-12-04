@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 09:44 +08:00 | none
+- No new events; known T065 stall flags. Latest t_ns: K=10 104.50; K=3 800.00.
+- Remote inbox empty; no eligible workstation card.
+
 ## 2026-12-04 09:15 +08:00 | none
 - No new events; T065 K=10 at 103.00 ns, K=3 at 800.00 ns; stall flags already known.
 - Remote inbox empty; no eligible workstation card. Polling stays at 30 min with T065 postprocessing pending.
@@ -120,6 +124,3 @@
 - T065_batch STALL? was wrapper-directory inactivity, not a solver stall: job running, 32 v1y solver processes. Both member budgets advanced after the alert: K=10 to 53.49881 ns (20:40:46), K=3 to 61.99870 ns (20:41:07).
 - Neither has reached the first 100 ns conservation check. Monitor member budget times rather than wrapper stdout for progress. No ready Codex card or inbox note; no job or parameter changed.
 
-## 2026-12-03T20:41:17+08:00 (UTC+8)
-- T065_batch: new STALL? after 56 min without writes; xgp10 53.00 ns, xgp3 61.50 ns. Alerted main; keeping 30 min for follow-up.
-- T060_x4_post running (37 min idle; solver 800 ns). Remote inbox empty; no eligible Codex card.
