@@ -1,3 +1,7 @@
+## 2026-12-04 17:53:34 UTC+8 | T065 alert
+- Monitor: batch and K=3 post finished (exit 0); both solver members reached 800 ns. No running jobs reported.
+- Queued T065-K10-post inbox alert to Astra; only ready card T038 belongs to codex-desk.
+
 ## 2026-12-04 16:56 +08:00 | T065 blocked
 - K=3 and K=10 finished at 800 ns (rc 0). K=3 fourth imaging set and shock/deposition handed off; emission-layer postprocessing continues. K=10 domain drift -1.6293e-12 kg exceeds 2e-13 kg; no K=10 postprocessing or rerun pending review (ws 7402f987).
 - T024 stall is PID reuse: original wrapper stopped Nov 24; PID 37412 now belongs to Edge (Dec 4). No start/stop or eligible ready card; inbox empty.
@@ -5,8 +9,6 @@
 2026-12-04 16:53:33 UTC+8 | none | Alerted Astra: T024 stall, 18 new T065 metrics.
 T065 xgp3 post: 199.99760 ns; it2 xgp3/xgp10: 800.00/788.50 ns.
 Inbox empty; only ready card T038 belongs to codex-desk.
-
-# Codex pass log (latest first)
 
 ## 2026-12-04 15:53 +08:00 | none
 - No new events; T065 known stalls: K=10 at 335.49 ns, K=3 at 800.00 ns.
@@ -119,7 +121,3 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04T00:51:12+08:00 (UTC+8)
 - T060 handed off for review (ws 9a491fbc); 12 image sets and 9 diagnostics verified. xg4 adopted; xc4/x4 miss the shock threshold. Final report synced.
 - T065 K=10/3 budgets 76.50/101.50 ns; K=3 passed the 100 ns mass check (ws 9ac837ce). Existing interim job awaits complete K=10 snapshot >=80 ns (latest 74.99912); note retained. Only ready card T038 is desk-owned.
-
-## 2026-12-04T00:43:43+08:00 (UTC+8)
-- T065 K=10/3 budgets: 76.00/99.50 ns; interim waits for a completed K=10 snapshot >=80 ns.
-- T060_x4_post finished; T065 interim inbox note queued to main. No eligible workstation card.
