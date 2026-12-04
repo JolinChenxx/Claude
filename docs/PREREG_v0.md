@@ -617,3 +617,38 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - Also reported, not judged: the secondary metrics (the 80–300 ns σz increment, the 80 ns absolute error, the trough depth), the Cu I / Cu II split, the coupled gas energy at 85 ns against T060, and the K = 3 dose response.
   - The Fig. 3d shock is a consistency constraint, as before. A K that wrecks the shock is reported as such.
 - **Conservation:** the same Cu and domain-mass checks as T060 (≤ 1% and ≤ 2e-13 kg at 100/300/800 ns).
+
+## E5: offline VUV photon and ionisation budget, declared 2026-12-04 ~23:10 (UTC+8), before any E5 code or computation
+- **Why:** review_1204 §4.2 (unanimous). It is the parameter-free closure of the shock pre-ionisation hypothesis. The T065 bracket showed reachability, (a), but not the physical magnitude.
+- **Input:** T060 high_xg4_G0wr it2 snapshots, solver 20–145 ns, every stored snapshot. Post-processing only, no hydro. The T065 K=3 snapshots are used only for part (iv).
+- **Fixed physics inputs, frozen and committed as data files before the first run:**
+  - N₂ and O₂ total photo-absorption and photo-ionisation cross sections on the Fennelly & Torr (1992) grid.
+  - N and O atom photo-ionisation from Verner et al. (1996).
+  - Cu emissivity: the same LTE Kramers free–free and free–bound expressions and NIST lines as `optics.props` (thin NEC), on the same EOS.
+  - Rates:
+    - three-body recombination α₃ = 8.75e-39 · T_e[eV]^-4.5 m⁶ s⁻¹;
+    - dissociative recombination α_DR = 2e-13 · (300 K / T_e)^0.5 m³ s⁻¹ for N₂⁺ and O₂⁺;
+    - three-body O₂ attachment k_att = 2e-42 m⁶ s⁻¹ (M = N₂, O₂), applied only below 1 eV.
+  - No constant may change after the first result.
+- **(i) Photon budget.** Two sources, photon energy grid 12.07–40 eV, resolved at the O₂ and N₂ thresholds and in the 12.07–13.62 eV O₂ window:
+  - (UB) every cell with Y_Cu > 0.5 that faces air radiates as a blackbody surface B_ν(T) over its outward hemisphere. This is the absolute upper bound.
+  - (LTE) j_ν = κ_ν B_ν from the Cu emissivity, with Cu self-absorption along each ray.
+  - **Transport:** straight rays in the axisymmetric domain, attenuation exp(−∫ Σ n_i σ_i ds) through the local air composition, no scattering, no re-emission.
+- **(ii) Electrons.** Per air cell (Y_Cu < 0.5):
+  - The source is S_ph = absorbed photons × ionisation branching.
+  - The excess Δn_e follows dΔn/dt = S_ph − Δn·(2α₃ n_e,LTE² + α_DR n_+ + ν_att), integrated in time over the snapshot sequence, starting from Δn = 0 at 20 ns.
+  - Outputs:
+    - K_eff = 1 + Δn/n_e,LTE;
+    - the extra 1064 nm absorption coefficient α_IB(n_LTE + Δn) − α_IB(n_LTE), using the solver's own inverse-bremsstrahlung expression;
+    - its column τ_extra along the beam (r ≤ beam 1/e² radius) in air cells above the Cu contact.
+  - The static re-computed absorption height z_abs′ comes from the T060 deposition plus the extra α, power-weighted as in laser_deposition.py.
+  - Also reported, not judged: a run with α₃ × 0.1, as a conservative case for Δn.
+- **(iii) Heating.** The map of re-deposited VUV power per volume.
+  - Report the energy re-deposited in air within 100 µm of the contact over 40–100 ns, against the energy needed to raise that air to the T at which Saha n_e reaches the E4 ne_req.
+  - This is reported, not part of the gate.
+- **(iv) Band-b source split** for T065 K=3 at solver 108 and 178 ns (plume 80/150): Cu lines, air lines (N II, O II, N I, O I) and continuum, with the Cu mass fraction overlaid.
+- **Gate:** internal, no experiment data, evaluated on (UB) and (LTE) over solver 40–100 ns.
+  - **Excluded at physical magnitude:** max τ_extra < 0.05 under (UB). The shock pre-ionisation hypothesis is closed.
+  - **Open:** max τ_extra ≥ 0.2 under (UB) or (LTE), or z_abs′ − z_abs ≥ 20 µm. Then the coupled zero-parameter multigroup model T066 (analysis_1204_carbon §4.2) is declared and **shown to the user before it runs**.
+  - **In between (0.05 ≤ τ < 0.2):** reported to the user as inconclusive. Nothing runs automatically.
+- **Checks:** the photon-number closure (emitted = absorbed in air + escaped + absorbed by Cu) is within 1% per snapshot. Under (UB) the result is insensitive to the ray count (doubling it changes max τ_extra by < 10%).
