@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 14:51 +08:00 | none
+- No new events; T065 known stalls, K=10 136.50 ns and K=3 800.00 ns.
+- Remote inbox empty; no ready workstation card.
+
 ## 2026-12-04 14:22 +08:00 | none
 - No new events; T065 known stall flags, K=10 127.50 ns and K=3 800.00 ns.
 - Remote inbox empty; no ready Codex card.
@@ -119,8 +123,4 @@
 ## 2026-12-03T23:55:11+08:00 (UTC+8)
 - T065 read-only dt audit pushed to ws 79ecc2cc. K=10/3 budgets 73.00/91.00 ns, recent rates 3.60/8.76 ns per wall hour; latest logged RKL stage counts 63/45. Global limiting cell not printed.
 - Since 60 ns: 3791/0 ConsToPrim lines (60/0 distinct steps); no other warning or NaN lines found. Both members below first 100 ns check. T065 remains running; no input, job or card state changed.
-
-## 2026-12-03T23:43:49+08:00 (UTC+8)
-- T060 x4 post running (budget 800 ns); T065 known stall (K=10/3: 72/90 ns).
-- No new events or inbox notes; only ready card T038 is desk-owned.
 
