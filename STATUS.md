@@ -1,5 +1,9 @@
 # Codex pass log (latest first)
 
+## 2026-12-04 15:53 +08:00 | none
+- No new events; T065 known stalls: K=10 at 335.49 ns, K=3 at 800.00 ns.
+- Remote inbox empty; no ready workstation card.
+
 ## 2026-12-04 14:51 +08:00 | none
 - No new events; T065 known stalls, K=10 136.50 ns and K=3 800.00 ns.
 - Remote inbox empty; no ready workstation card.
@@ -119,8 +123,3 @@
 ## 2026-12-04T00:01:56+08:00 (UTC+8)
 - T065_interim launched once (PID 29996, ws e70cccb9). Worker confirmed idle priority and one logical CPU; waiting for a complete K=10 snapshot >=80 ns. Latest complete K=10/3 snapshots: 72.49998/92.49834 ns; production solvers untouched.
 - Inbox T065-interim is in progress, not a second launch request. On completion verify CSVs, common-time energy, frame coverage and gain reference; archive interim CSV/summary only, push requested handoff and consume note. No other eligible ready card.
-
-## 2026-12-03T23:55:11+08:00 (UTC+8)
-- T065 read-only dt audit pushed to ws 79ecc2cc. K=10/3 budgets 73.00/91.00 ns, recent rates 3.60/8.76 ns per wall hour; latest logged RKL stage counts 63/45. Global limiting cell not printed.
-- Since 60 ns: 3791/0 ConsToPrim lines (60/0 distinct steps); no other warning or NaN lines found. Both members below first 100 ns check. T065 remains running; no input, job or card state changed.
-
