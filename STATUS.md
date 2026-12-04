@@ -1,3 +1,7 @@
+## 2026-12-04 16:56 +08:00 | T065 blocked
+- K=3 and K=10 finished at 800 ns (rc 0). K=3 fourth imaging set and shock/deposition handed off; emission-layer postprocessing continues. K=10 domain drift -1.6293e-12 kg exceeds 2e-13 kg; no K=10 postprocessing or rerun pending review (ws 7402f987).
+- T024 stall is PID reuse: original wrapper stopped Nov 24; PID 37412 now belongs to Edge (Dec 4). No start/stop or eligible ready card; inbox empty.
+
 2026-12-04 16:53:33 UTC+8 | none | Alerted Astra: T024 stall, 18 new T065 metrics.
 T065 xgp3 post: 199.99760 ns; it2 xgp3/xgp10: 800.00/788.50 ns.
 Inbox empty; only ready card T038 belongs to codex-desk.
