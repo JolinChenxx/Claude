@@ -1,3 +1,6 @@
+## 2026-12-05 20:47:12 +08:00 | T068 imaging
+- T068_e6ub_primary completed (exit 0); main thread notified to verify outputs. T038 paused; remote inbox empty.
+
 ## 2026-12-05 20:20 +08:00 | T068 imaging check
 - 20:17:52 sample: 60/60 workers survived 9.65 s; 56 accumulated CPU time, 49.45 cores combined. No job exit code or verified images yet; T038 remains paused.
 - Monitor NEW entries were pytest artifacts. PowerShell mapped native event exit 10 to 1 (reproduced); use explicit exit $LASTEXITCODE. No restart or baseline reset.
@@ -118,7 +121,4 @@
 - Both solvers finished at 800 ns. Authorized wrapper-only stop (44288); original K10 primary 26732 alive with four workers. Primary completion watcher 35428.
 - Wide, unmasked 0/+28 and layers running independently (supervisors 10376/1700/11940/45848). No duplicate writer; primary handoff pending. Inbox cleared; no eligible card. ws 86e9b27f.
 
-## 2026-12-04 18:24:58 +08:00 | T065 routine alert
-- K10 post running; solver it2 unchanged at 800.00 ns (NO PROGRESS).
-- Two T065 inbox notes alerted to Astra; no eligible workstation card (T038 is desk-owned).
 
