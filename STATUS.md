@@ -1,3 +1,7 @@
+## 2026-12-05 14:32:54 +08:00 | T065 routine
+- No new events; resumed K10 primary/wide/u0/u28 retain known STALL? flags. K10/K3 solver budgets: 800 ns; primary rim completion not observed.
+- Remote inbox empty; no eligible Codex card.
+
 ## 2026-12-05 14:02:49 +08:00 | T065 routine
 - No new events; resumed K10 primary/wide/u0/u28 retain known STALL? flags. K10/K3 solver budgets: 800 ns; primary rim completion not observed.
 - Remote inbox empty; no eligible Codex card.
@@ -121,8 +125,3 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04 12:20 +08:00 | none
 - No new events; T065 known stall flags, latest t_ns: K=10 113.00; K=3 800.00.
 - Inbox empty; only ready card T038 is owned by codex-desk.
-
-## 2026-12-04 11:19 +08:00 | none
-- No new events; known T065 stall flags. Latest t_ns: K=10 109.00; K=3 800.00.
-- Remote inbox empty; only ready card T038 is owned by codex-desk.
-
