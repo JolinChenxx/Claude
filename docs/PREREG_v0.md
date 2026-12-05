@@ -695,3 +695,19 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - The unclipped L_radiance trend, next to the 8-bit L. Reported.
 - **(e) T068 late-tail note:** E6 bound metrics at 450–740 ns, reported as "at most this much" and never as an improvement.
 - **Output:** one audit table plus a figure in the final report. No verdict is changed. If (a) or (b) is unresolved (bracket too wide, PSF wings unresolvable in 8-bit JPEG), say so; that is an acceptable result.
+
+## P1 polish: bug fixes and completeness, declared 2026-12-06 (UTC+8) before any rerun (review_1206)
+- **Nature:** corrections, not mechanisms.
+  - **Bug fixes (I1–I6, S1–S8, P1 in review_1206):** adopted regardless of the direction they move any metric. The legacy paths stay available (`spectral: v2`, no trace_linear, and so on) only to reproduce the old numbers.
+  - **N1 (complete Cu line data):** the completeness item pre-declared in PLAN v3 §3.2 (v1, "Kurucz supplement"). Adopted as the new baseline regardless of direction. Both thin and trap NEC limits are rebuilt with it; the thin limit stays the hydro baseline, as in T060.
+- **Unchanged:**
+  - primary metric definitions (8 frames 80–300 ns, metrics_b_sa_high, R = 218 µm, current face row, clock +28 ns), gain convention and filter;
+  - every past mechanism verdict. A mechanism rejected earlier is not re-opened by these fixes unless a new declaration is made.
+- **Stage A:** T060/T061 it2 re-imaged with v3_rim. Reported next to v2r frame by frame: unblurred radiance, camera L, σx, σz, zc, peak lift.
+  - **Acceptance checks of the new imaging:** pixelwise I_sa ≤ I_thin; profile-area convergence (du/5 changes the band radiance < 1%); the uniform LTE slab tends to B_λ·Δλ.
+- **Stage B:** v1x5 build plus target and table fixes. The adopted configuration (v1rsxg_high, G0wr) gets a same-configuration Picard chain.
+  - **Convergence:** target-model vs PLUTO absorbed energy within 10%, and vaporised mass within 10% between successive iterations. If this is not reached in 4 iterations, report the last two as a bracket.
+  - G0wrr member at the converged iteration.
+- **Stage C:** as Stage B plus complete Cu I–III lines (data: Kurucz gfall Cu I–III, frozen with SHA-256 under data/atomic/kurucz/; download only with user approval).
+  - **Check:** NEC thin must be monotone non-decreasing in T at fixed ρ over 5–60 kK for Y = 1, or the remaining dip is reported with its cause.
+- **Report:** final_report_S4.md is rewritten from Stage B (and C, if run) with review_1206 R1 and R2. Until then the current report is marked provisional.

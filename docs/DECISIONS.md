@@ -858,3 +858,16 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - Workstation paused: PAUSE-1205b.
   - No crons, no watcher.
   - Resume entry: this entry, review_1205.md, final_report_S4.md.
+
+## 2026-12-06 Review 1206 (code and derivation audit); P1 polish declared
+- **Why:** the user asked for a three-way audit of the best model's code and derivations and to polish the model into a complete state. Reviewers astra and carbon, plus the commander's independent analysis (committed before reading the others).
+- **Result (docs/review_1206.md):**
+  - real bugs in imaging (I1–I6; the T060 frames show self-absorbed > thin, up to ×1.62 at 50 ns), in the target source (S1–S3; T_s frozen after 400 ns, cap bypass, axis rings) and in the source and wall coupling (S4–S8);
+  - Picard not self-consistent for T060 (P1);
+  - NEC non-monotone in T from missing Cu line data (N1);
+  - the audit (f) optics interpretation is too strong (R1).
+- **Cloud fixes committed** (code and tests only, no rerun): 2dc402ed, 99464e37, 9d6f1578. 71 tests pass.
+- **Decision:**
+  - final_report_S4.md is provisional;
+  - P1 polish is declared in PREREG_v0 (Stages A, B, C);
+  - the workstation stays paused, and Kurucz data is not downloaded, until the user approves (the user paused computation on 12-05; downloading needs explicit permission).
