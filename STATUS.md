@@ -1,3 +1,7 @@
+## 2026-12-05 12:32:36 +08:00 | T065 routine
+- No new events; resumed K10 primary/wide/u0/u28 still show known STALL? flags. K10/K3 solver budgets: 800 ns; primary rim completion not observed.
+- Remote inbox empty; no eligible Codex card.
+
 ## 2026-12-05 12:03 +08:00 | T065 stall check
 - All four resume1205 imagers match their wrappers and output paths; 16 workers active. Five-second CPU sample (primary/wide/u0/u28): 3.97/3.98/3.95/3.96 cores; cumulative worker writes 20/20/29/20 (IPC, not saved frames).
 - All four outputs and stderr logs empty; primary rim not ready. K10/K3 solvers ended at 800 ns. No stop or restart; inbox empty and no eligible card. Continue 30-minute checks.
@@ -121,8 +125,4 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04 09:15 +08:00 | none
 - No new events; T065 K=10 at 103.00 ns, K=3 at 800.00 ns; stall flags already known.
 - Remote inbox empty; no eligible workstation card. Polling stays at 30 min with T065 postprocessing pending.
-
-## 2026-12-04 08:44 +08:00 | none
-- No new events. T065 K=10: 101.50 ns; K=3: 800.00 ns. Both job stall flags already known.
-- Remote inbox empty; no eligible workstation card. Polling remains 30 min.
 
