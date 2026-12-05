@@ -1,3 +1,7 @@
+## 2026-12-05 11:32:49 +08:00 | T065 routine
+- No new events; resumed K10 primary/wide/u0/u28 running. K10/K3 solver budgets: 800 ns.
+- Remote inbox empty; no eligible card (T038 is codex-desk-owned).
+
 ## 2026-12-05 11:12 +08:00 | T065 alert checked
 - The 11:05 DEAD events refer to pre-reboot jobs. All four 11:09 K10 replacement imagers have distinct output paths and four live workers each; 0 files per set. Both solvers ended at 800 ns; primary rim handoff pending.
 - T016r2 was stopped by instruction on Nov 18; PID 38008 now belongs to codex.exe started Dec 5 at 11:01, not the batch. No jobs restarted or stopped. Inbox empty; no eligible card.
@@ -122,6 +126,3 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 - Alerted Astra: T065 interim exited 1 after the authorized stop. T065 K=10: 98.50 ns; K=3: 800.00 ns, formal postprocessing pending.
 - Remote inbox empty; no eligible workstation card. Polling remains 30 min.
 
-## 2026-12-04 07:14 +08:00 | T065
-- Stopped only superseded K=3 interim imager PID 8364 per ws 11eb4e32; supervisor exit 1 expected. Kept all files; no interim handoff or K=3 interim archive.
-- K=10 production still running (97 ns). K=3 formal postprocessing still running at its 800 ns endpoint; no formal shock track yet. No eligible workstation card.
