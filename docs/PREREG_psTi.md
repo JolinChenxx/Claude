@@ -62,3 +62,15 @@ Each section is frozen when committed. Changes are appended as dated amendments 
 
 ## 7. First scope
 - P = 10 and 30 mW (fallback 20 mW if 30 mW was not imaged), n = 1.
+
+## Amendments
+### A1 (2026-12-05, before any source run; no experimental image has been viewed)
+Reason: the literature check (docs/G1_literature_psTi.md) found no fully readable N = 1 Ti/Ti6Al4V reference at ~10 ps and ~1 µm, and a first-principles two-temperature data set specific to Ti6Al4V (Hobmaier et al. 2026) appeared.
+1. **G1 is run at each reference's own conditions** (λ, τ, w0, N = 1, fluence convention), not only at 10 ps / 1030 nm. The fixed list and the pass rule are in docs/G1_literature_psTi.md.
+   - If only fs references are usable, G1 is reported as "passed at fs conditions only".
+   - Multi-pulse thresholds are excluded from G1, because converting them to N = 1 would need a fitted incubation exponent.
+2. **Two-temperature parameters.**
+   - Baseline: Hobmaier et al., Phys. Rev. Mater. 10, 105002 (2026), Ti6Al4V set (C_e, G, κ_e).
+   - Sensitivity member in G1 only: Lin, Zhigilei & Celli (2008), elemental Ti.
+   - The baseline is not switched after G1. If the baseline fails and Lin passes, this is reported, and the source falls under the G1 failure rule (§3).
+3. **Fluence convention:** peak fluence F0 = 2E/(π w0²), which reproduces Table 1 at w0 = 31 µm. Literature values are converted to peak fluence before comparison, using the convention each paper states.
