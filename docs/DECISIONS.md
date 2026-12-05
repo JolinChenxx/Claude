@@ -740,3 +740,26 @@ Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames
 ## 2026-12-05 16:05 (UTC+8) T065 closed
 - Final handoff 65e4bec5: the K=10 wide-rim and both unmasked image sets are verified and archived. Both members have all four image sets and all formal diagnostics.
 - Archive only: the formal reading (15:50 entry) rests on the primary rim and is unchanged. T065 → done.
+
+## 2026-12-05 16:15 (UTC+8) T067 closed: E5 robust; band split confirms the air-column reading
+- **Declared ray-count check:** np2x changes UB max τ by +1.1% (limit 10%), so the gate stands: **EXCLUDED**.
+- **UB max τ over 40–100 ns in every member,** all far below 0.05:
+
+  | member | max τ (UB) |
+  |---|---|
+  | main | 1.23e-3 |
+  | np2x | 1.25e-3 |
+  | np5x | 1.25e-3 |
+  | dx 1.25 µm | 0.90e-3 |
+  | T061 G0wrr | 1.91e-3 |
+  | T055 base | 1.58e-3 |
+  | α₃ × 0.1 | 5.96e-3 |
+
+  - The z_abs lift is ≤ 1.1 µm in every member.
+  - LTE max τ is about 1e-6 throughout.
+  - Worst photon closure over 500 rows is 2.4e-15.
+- **K=3 band-b source split** (self-absorbed, each part transferred separately):
+  - at plume 80 ns (solver 107.5): air lines 35% (z50 234 µm, at or above the measured shock of 232 µm), continuum 32% (z50 176 µm), Cu lines 32% (z50 82 µm);
+  - at plume 150 ns: Cu lines 49% (z50 147 µm), air lines 31% (z50 325 µm), continuum 19%.
+  - The K=3 σz gain therefore comes from air-line and continuum light high in the air column. The Cu-line emission is not lifted (Cu z50 82 µm, against the T060 total of 100 µm). This confirms the review_1204 reading.
+- T067 → done. The shock pre-ionisation line of work is complete. The next physics direction awaits the user and supervisor.
