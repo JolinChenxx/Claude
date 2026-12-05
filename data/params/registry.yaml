@@ -173,9 +173,11 @@ psTi_nk_1030: {value: {n: 3.50, k: 3.99}, unit: "1", grade: C, source: "k = 3.99
                note: "absorptance 1 - R = 0.386; optical depth lambda/(4 pi k) = 20.5 nm. Hot-state absorptance comes from the two-temperature Drude response (PREREG_psTi §2)"}
 
 # ---------------------------------------------------------------- C: two-temperature parameters
-psTi_ttm_hobmaier2026: {value: "Zenodo 10.5281/zenodo.23043355 (Data.zip, 88.5 MB, CC BY 4.0, md5 3d8efe4a8e51136f7865fcb301303a27)", unit: "-", grade: C,
-               source: "Hobmaier et al., Phys. Rev. Mater. 10, 105002 (2026), doi:10.1103/6sn3-ltl4: first-principles C_e(T_e), G(T_e), kappa_e(T_e,T_l) for Ti and Ti-6Al-4V", uncertainty: "G for Ti ~1.5x below Lin 2008", date: 2026-12-05, verified: false,
-               note: "Not downloaded (needs the user's approval). From the text: C_e peak 2.29 (Ti) / 2.19 (alloy) MJ m^-3 K^-1 near 12 kK; gamma_e(Ti) 318 J m^-3 K^-2; G peak ~25e17 (Ti) / ~19e17 (alloy) W m^-3 K^-1; kappa_e peak 2.97 (Ti) / 0.47 (alloy) kW m^-1 K^-1 (abstract, verified); alloy residual resistivity 120.3 uOhm cm. Only the abstract numbers are verified."}
+psTi_ttm_hobmaier2026: {value: "data/ttm/hobmaier2026_TiAlV.npz (baseline), data/ttm/hobmaier2026_Ti.npz", unit: "SI (see data/ttm/README.md)", grade: C,
+               source: "Hobmaier et al., Phys. Rev. Mater. 10, 105002 (2026), doi:10.1103/6sn3-ltl4; Zenodo 10.5281/zenodo.23043355 (CC BY 4.0, md5 3d8efe4a8e51136f7865fcb301303a27, SHA-256 in data/ttm/hobmaier2026_sources.json)", uncertainty: "G for Ti ~1.5x below Lin 2008; kappa_e above T_l = 2100 K extrapolated by the authors, none above 2500 K", date: 2026-12-05, verified: true,
+               note: "Downloaded 2026-12-05 with the user's approval; data read only, code not run. C_e, G, kappa_e only; lattice side from our EOS. At 10 ps the published threshold sensitivity to G is -0.045 (C_l 0.74, d_opt 0.59)."}
+psTi_Tc_literature_spread: {value: [8980, 12000, 15500], unit: K, grade: C, source: "8980 K: Hobmaier 2026 TTM inputs (Ti); 12 kK: Levashov/Povarnitsyn; 15.5 kK: Kerley 2003", uncertainty: spread, date: 2026-12-05, verified: true,
+               note: "the EOS bracket stays {12, 15.5} kK (PREREG_psTi §2); 8980 K recorded as literature spread only"}
 psTi_ttm_lin2008: {value: "Lin, Zhigilei & Celli, PRB 77, 075133 (2008), Ti tables", unit: "-", grade: C, source: "PRB 77, 075133 (2008)", uncertainty: "G ~1.5x above Hobmaier 2026 for Ti", date: 2026-12-05, verified: false,
                note: "elemental Ti; sensitivity member for G1 only (PREREG_psTi amendment A1)"}
 
