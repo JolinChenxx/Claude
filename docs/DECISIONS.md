@@ -665,3 +665,8 @@ T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (C
   - check whether the K=10 primary, wide, u0 and u28 imaging finished; if not, re-run only the missing image sets from the archived snapshots;
   - then the formal (b)/(c) reading and the 4th row of the frame figures;
   - then write the E5 script against the PREREG of ed22594b.
+
+## 2026-12-05 11:10 (UTC+8) Resumed
+- The user restarted the workstation early, by hand.
+- Codex was told to follow handoff/to_codex/T065-K10-resume.md (36ce5160): inventory first, then rerun only the missing K=10 image sets, primary rim first, and restart the heartbeat.
+- Handoff watcher, hourly reports and the 4-hourly check are re-armed.
