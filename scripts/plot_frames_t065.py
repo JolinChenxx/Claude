@@ -51,6 +51,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--members", nargs="*", help="name=path pairs; default T060, K=3, K=10 (those present)")
     ap.add_argument("--out", default="results/figures")
+    ap.add_argument("--tag", default="T065", help="output name frames_<tag>_{early,late}.png")
     a = ap.parse_args(argv)
     members = dict(m.split("=", 1) for m in a.members) if a.members else DEFAULT
     members = {k: ROOT / v for k, v in members.items() if (ROOT / v / "frames_b_sa.npz").exists()}
@@ -101,9 +102,9 @@ def main(argv=None):
         span = "0–300 ns" if part == "early" else "310–740 ns"
         fig.suptitle(f"图 S4 逐帧对照，{span}（波段 b，自吸收，散焦盘 R = 218 µm，+28 ns，增益在 300 ns 对齐；左下角为 σz/µm）", fontsize=10)
         fig.tight_layout()
-        fig.savefig(out / f"frames_T065_{part}.png", dpi=170)
+        fig.savefig(out / f"frames_{a.tag}_{part}.png", dpi=170)
         plt.close(fig)
-        print(out / f"frames_T065_{part}.png")
+        print(out / f"frames_{a.tag}_{part}.png")
 
 
 if __name__ == "__main__":

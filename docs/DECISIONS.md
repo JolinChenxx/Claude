@@ -810,3 +810,22 @@ Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames
   - Full pytest 67 passed (cloud, rebuilt low-res tables).
 - **Observation while testing:** at the bound the 4p-lower lines (515/521) are optically thick even at the table's lowest density, because the bound raises n(4p) by ~1e4 at 4000 K. Phase A is therefore a very strong bound; a null result under it would be decisive.
 - Card T068 issued (ready). Hourly reports and the watcher are resumed.
+
+## 2026-12-05 21:05 (UTC+8) E6 Phase A (T068): (A0) EXCLUDED at physical magnitude; Phase B not done
+The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g_l n/Q) was imaged on T060 xg4, primary rim at +28 ns. Readings against T060 (LTE), 150–300 ns:
+
+| reading | T060 | E6 bound | change | declared threshold |
+|---|---|---|---|---|
+| peak lift (self-absorbed), median | 112.6 µm | 112.6 µm | 0 | ≥ 10 µm |
+| face/peak (high defocus, row sum) | 0.55–0.73 | 0.57–0.74 | +1.5 to +6% (face relatively brighter: away from the experiment) | ≥ 10% |
+| mean abs. Δσz, 80–300 ns | 35.8 | 38.1 | +2.3 (worse) | ≥ 3 µm |
+
+- **Centroid zc:** lower by up to 12 µm at 300 ns (205 against 217; experiment 392), so away from the experiment.
+- **Peak lift meeting the experimental lower bound** over 150–630 ns: 14/20 in both.
+- **No-spoil:** σx −3.7 to +2.5% against T060 after 150 ns.
+- **L730/L300:** 0.099 against T060 0.160 (experiment 0.107). This is a secondary, no-spoil quantity. It is reported but not used: the bound is not a model, and it cannot be adopted.
+- **Verdict by the declared rule (A0):** even the absolute statistical-weight bound on the lower levels cannot open a near-face dark gap or lift the core. Every morphology change is below threshold and goes away from the experiment.
+  - **Cu I non-LTE self-absorption is excluded as the dark-gap mechanism at physical magnitude.** The collisional-radiative Phase B is not done.
+  - The late dimming, which moves L730/L300 toward the experiment, is noted for the record only.
+- **Figures:** results/figures/frames_E6A_{early,late}.png. T068 → done.
+- **What is left for the dark gap and the detached core:** the instrument (E1′: author's raw frames, PSF wings, face row, spatter occlusion). That waits for data.
