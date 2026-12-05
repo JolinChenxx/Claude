@@ -240,7 +240,9 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
         Told = T.copy()
         Tn = T.copy()
         for _ in range(n_inner):
-            Ts = Tn[:, 0]
+            # P1 polish (PREREG 2026-12-06): fluxes and the exported vapour state are evaluated at the capped surface
+            # temperature, so the gas never receives a Knight state hotter than the declared cap
+            Ts = np.minimum(Tn[:, 0], mat.T_cap)
             A = mat.absorptance(Ts)
             mdot, Tv, rv, uv = mat.knight(Ts)
             mdot_bp = mdot if wall_pressure is None else mat.knight(Ts, np.maximum(wall_pressure(r, t), 0.0))[0]

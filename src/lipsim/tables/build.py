@@ -40,6 +40,8 @@ def grid(cfg) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
 
 EOS_FIELDS = ["e", "p", "ne", "dchi_eV"]
 DIFF_MODEL = "v2"  # diffusion model for D_cuair: "v2" (Coulomb/polarisation, v1e tables) or "hs" (v1b tables)
+TRACE_D = True     # P1 polish: D_cuair at the Y = 0 node from the trace limit (False reproduces v1d/v1e tables)
+TRACE_Y = 1.0e-6   # num: Cu mass fraction of the trace state
 OPT_FIELDS = ["alpha1064", "nec_thin", "nec_trap", "kappa", "D_cuair", "dh_dY"]
 
 
@@ -57,6 +59,11 @@ def _row(args):
         d = {"e": s.e, "p": s.p, "ne": s.ne, "dchi_eV": s.dchi_eV,
              "alpha1064": op.alpha_at(s, wl)["total"], "nec_thin": op.nec(s, "thin"), "nec_trap": op.nec(s, "trap"), "kappa": kappa(s)["total"],
              "D_cuair": D_binary_v2(s) if DIFF_MODEL == "v2" else D_binary(s), "dh_dY": dh_dY(rho, 10.0 ** lt, float(Y))}
+        if TRACE_D and float(Y) == 0.0:
+            # P1 polish (PREREG 2026-12-06): the Cu tracer diffusion coefficient stays finite as Y -> 0 (Chapman–Enskog
+            # trace limit); evaluate it on the state with a trace of Cu instead of returning 0 for "no Cu species".
+            st = mx.equilibrium(rho, 10.0 ** lt, TRACE_Y)
+            d["D_cuair"] = D_binary_v2(st) if DIFF_MODEL == "v2" else D_binary(st)
         d.update(op.pop_fields(s))
         rows.append(d)
     return rows

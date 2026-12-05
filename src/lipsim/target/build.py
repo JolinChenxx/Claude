@@ -24,6 +24,17 @@ from lipsim.tables.build import write_bin
 from lipsim.target import model as tm
 
 
+def _even_r(f, tg, rg):
+    """P1 polish (PREREG 2026-12-06, review_1206): PLUTO's feedback starts at the first cell centre (r > 0), so target
+    rings at smaller r fell outside the interpolator and received the fill value (transmission 1, wall pressure 0).
+    Axisymmetry requires an even continuation (d/dr = 0 at r = 0): clamp r to the first feedback point."""
+    def g(pts):
+        p = np.array(pts, float, copy=True)
+        p[..., 1] = np.maximum(p[..., 1], rg[0])
+        return f(p)
+    return g
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", type=Path, required=True)
@@ -39,7 +50,7 @@ def main(argv=None):
         d = np.load(a.shielding / "surface_transmission.npz")
         prev_meta = json.loads((a.shielding / "source" / "source_meta.json").read_text())
         it = prev_meta["picard_iteration"] + 1
-        new = RegularGridInterpolator((d["t"], d["r"]), d["trans"], bounds_error=False, fill_value=1.0)
+        new = _even_r(RegularGridInterpolator((d["t"], d["r"]), d["trans"], bounds_error=False, fill_value=1.0), d["t"], d["r"])
         prev = np.load(a.shielding / "source" / "target_source.npz")
         tg, rg = prev["t"], prev["r"]
         T_, R_ = np.meshgrid(tg, rg, indexing="ij")
@@ -53,7 +64,7 @@ def main(argv=None):
     pwall = None
     if bp and a.shielding is not None and "pwall" in d.files:
         # v1k: wall-cell gas pressure of the previous run (unrelaxed; the solver applies the current pressure itself)
-        pint = RegularGridInterpolator((d["t"], d["r"]), d["pwall"], bounds_error=False, fill_value=0.0)
+        pint = _even_r(RegularGridInterpolator((d["t"], d["r"]), d["pwall"], bounds_error=False, fill_value=0.0), d["t"], d["r"])
         pwall = lambda rr, tt: pint(np.stack([np.full_like(rr, tt), rr], -1))  # noqa: E731
     o = tm.run(las, mat, r, t_end=num["t_end_ns"] * 1e-9, dt=num["dt_ns"] * 1e-9, shielding=shield, phase_explosion=pe,  # math (ns -> s)
                wall_pressure=pwall)

@@ -404,7 +404,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       }
       B[4] += dE_rad * dV;
       q_las[j][i] = ql; q_rad[j][i] = dE_rad / dt_SI;
-      double m = rho, mY = rho * Y, pz = rho * vz;
+      double m = rho, mY = rho * Y, pz = rho * vz, pr = rho * vr;   /* P1 polish: radial momentum tracked too */
       double E = rhoe + 0.5 * rho * (vr * vr + vz * vz) + (ql * dt_SI - dE_rad);
 #if THERMAL_CONDUCTION != NO
       /* v1: conductive exchange between the first gas cell and the target surface at T_s(t,r) (one-way):
@@ -491,8 +491,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           double dmc = jc * dt_SI / dz[0];
           if (dmc > 0.5 * mY) dmc = 0.5 * mY;
           double eps = lip_eos_e(&lip_eos, rc, T, 1.0) + 0.5 * lip_eos_p(&lip_eos, rc, T, 1.0) / rc;
-          double vzc = pz / m, ek = eps + 0.5 * (vr * vr + vzc * vzc);
-          m -= dmc; mY -= dmc; pz -= dmc * vzc; E -= dmc * ek;
+          double vzc = pz / m, vrc = pr / m, ek = eps + 0.5 * (vrc * vrc + vzc * vzc);
+          m -= dmc; mY -= dmc; pz -= dmc * vzc; pr -= dmc * vrc; E -= dmc * ek;
           B[6] -= dmc * dV; B[7] -= dmc * ek * dV; B_cd[0] += dmc * dV;
           LIP_LIM(3, jc / (dz[0] * rc * F_M), -jc / dz[0]);
         }
@@ -552,7 +552,10 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         }
       }
       double vz_new = pz / m;
-      double vr_new = (m_pre_drop != m) ? vr * m_pre_drop / m : vr;        /* = vr exactly unless droplets were added */
+      /* P1 polish (PREREG 2026-12-06, review_1206): vapour and droplet mass arrive with zero radial momentum, so
+         (rho u_r)' = rho u_r and u_r' = pr / m (before: u_r was kept for the vapour source, creating radial momentum) */
+      double vr_new = pr / m;
+      (void)m_pre_drop;
       double rhoe_new = E - 0.5 * m * (vr_new * vr_new + vz_new * vz_new);
       double Y_new = mY / m, T_new;
       lip_eos_T_from_e(&lip_eos, m, rhoe_new / m, Y_new, &T_new);
@@ -589,7 +592,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       double p_new = lip_eos_p(&lip_eos, m, T_new, Y_new);
       d->Vc[RHO][k][j][i] = m / LIP_RHO_SI;
       d->Vc[VX2][k][j][i] = vz_new / LIP_VEL_SI;
-      if (m_pre_drop != m) d->Vc[VX1][k][j][i] = vr_new / LIP_VEL_SI;
+      d->Vc[VX1][k][j][i] = vr_new / LIP_VEL_SI;
       d->Vc[PRS][k][j][i] = p_new / LIP_PRS_SI;
       d->Vc[TRC][k][j][i] = Y_new;
       T_cell[j][i] = T_new;
