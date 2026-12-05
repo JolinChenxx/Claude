@@ -1,3 +1,7 @@
+## 2026-12-05 20:51 +08:00 | T068 handed off
+- Imaging and peak lift exited 0. Six finite 29-frame stacks; both sets of lifts reproduced; 26 SHA-256 matches. T068 review and handoff pushed on ws at 2d68bb87; synced report hash verified.
+- T068 finished: 0 active job cores. T038 remains paused; no further work authorized. Keep the 30-minute heartbeat.
+
 ## 2026-12-05 20:47:12 +08:00 | T068 imaging
 - T068_e6ub_primary completed (exit 0); main thread notified to verify outputs. T038 paused; remote inbox empty.
 
@@ -116,9 +120,5 @@
 ## 2026-12-04 18:55:13 +08:00 | T065 routine alert
 - New DEAD: T065_xgp10_post; Astra notified. Primary finish, layers, wide, U0 and U28 running; both solver members at 800.00 ns.
 - Inbox empty; no eligible workstation card (T038 is desk-owned).
-
-## 2026-12-04 18:27 +08:00 | T065 running
-- Both solvers finished at 800 ns. Authorized wrapper-only stop (44288); original K10 primary 26732 alive with four workers. Primary completion watcher 35428.
-- Wide, unmasked 0/+28 and layers running independently (supervisors 10376/1700/11940/45848). No duplicate writer; primary handoff pending. Inbox cleared; no eligible card. ws 86e9b27f.
 
 
