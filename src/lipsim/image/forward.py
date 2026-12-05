@@ -67,15 +67,26 @@ def planck_lambda(lam, T):
 class Tables:
     """Trilinear interpolation of log10 fields from LIPTAB01 tables on (log10 ρ, log10 T, Y)."""
 
-    def __init__(self, table_dir):
+    def __init__(self, table_dir, trace_linear=False):
+        """trace_linear (P1 polish, PREREG 2026-12-06): interpolate log10 in (ρ, T) at the two bracketing Y nodes and
+        LINEARLY in Y. A species absent at a Y node (Cu at Y = 0, air at Y = 1) then goes to zero in proportion to its
+        abundance, instead of following the log of the 1e-300 placeholder (1e-140 m^-3 halfway to the first node)."""
         from lipsim.tables.build import read_bin
         ax, pop = read_bin(f"{table_dir}/pop.bin")
         _, eos = read_bin(f"{table_dir}/eos.bin")
         self.axes = (ax["log10_rho"], ax["log10_T"], ax["Y_cu"])
+        self.trace_linear = bool(trace_linear)
         self.f = {}
-        for k, v in {**pop, "ne": eos["ne"]}.items():
+        fields = {**pop, "ne": eos["ne"]}
+        if "dchi_eV" in eos:
+            fields["dchi_eV"] = eos["dchi_eV"]
+        self.raw = {}
+        for k, v in fields.items():
             self.f[k] = RegularGridInterpolator(self.axes, np.log10(np.maximum(v, 1e-300)),  # num (log floor)
                                                 bounds_error=False, fill_value=None)
+            if self.trace_linear:
+                self.raw[k] = [RegularGridInterpolator(self.axes[:2], np.log10(np.maximum(v[:, :, j], 1e-300)),  # num (log floor)
+                                                       bounds_error=False, fill_value=None) for j in range(v.shape[2])]
 
     def with_cap(self, cap_dir, t_dyn_s):
         """v2n ionization-lag bracket (PREREG 2026-11-29): where Cu III -> IV collisional ionization (Lotz, registry
@@ -96,7 +107,23 @@ class Tables:
         pts = np.stack([np.log10(rho), np.log10(T), Y], -1)
         lo = [a[0] for a in self.axes]
         hi = [a[-1] for a in self.axes]
-        return 10.0 ** f[name](np.clip(pts, lo, hi))
+        pts = np.clip(pts, lo, hi)
+        if not (self.trace_linear and f is self.f and name in self.raw):
+            return 10.0 ** f[name](pts)
+        ya = self.axes[2]
+        y = pts[..., 2]
+        j = np.clip(np.searchsorted(ya, y, side="right") - 1, 0, len(ya) - 2)
+        w = (y - ya[j]) / (ya[j + 1] - ya[j])
+        out = np.zeros(y.shape)
+        p2 = pts[..., :2]
+        for jj in np.unique(j):
+            m = j == jj
+            a = 10.0 ** self.raw[name][jj](p2[m])
+            b = 10.0 ** self.raw[name][jj + 1](p2[m])
+            a = np.where(a <= 1e-299, 0.0, a)  # num (placeholder of an absent species is zero)
+            b = np.where(b <= 1e-299, 0.0, b)  # num
+            out[m] = (1.0 - w[m]) * a + w[m] * b
+        return out
 
     def ion_charges(self):
         return sorted(int(k[6:]) for k in self.f if k.startswith("nion_z"))  # num (len("nion_z"))
@@ -153,8 +180,35 @@ def stark_fwhm_m(lam0: float, ne: np.ndarray) -> np.ndarray:
     return st["w_fwhm_pm"][k] * 1e-12 * ne / st["ne_ref_m3"]  # math (pm -> m)
 
 
+SINH_DU = 0.15     # num: step in u of the per-line grid lam0 + a sinh(u) (v3); centre spacing 0.15 a = 0.3 HWHM_min
+RT_MIN = 1e-6      # num: lines below this fraction of the row's thin band power are dropped (v3; bounded, negligible)
+REL_CUT = 1e-6     # num: cells below this fraction of the row maximum (emissivity and opacity) do not set HWHM_min
+
+
+def voigt_hwhm(sig, gam):
+    """Voigt HWHM from the Gaussian σ and Lorentz HWHM γ (Olivero & Longbothum 1977, 0.02% accuracy)."""
+    fG = 2 * np.sqrt(2 * np.log(2)) * sig  # math
+    fL = 2 * gam
+    return 0.5 * (0.5346 * fL + np.sqrt(0.2166 * fL ** 2 + fG ** 2))  # math
+
+
+def line_grid(lam0, lmin, lmax, hw_min, du=None):
+    """v3 wavelength nodes for one line, restricted to the filter band [lmin, lmax]: lam0 + a sinh(u), u uniform,
+    a = 2 HWHM_min (centre spacing 0.3 HWHM of the narrowest relevant profile), endpoints exactly at the band edges.
+    Resolves every cell's profile near line centre and reaches the band edges in O(log) points."""
+    du = SINH_DU if du is None else du
+    a = 2.0 * max(hw_min, 1e-16)  # num (guard)
+    ul = np.arcsinh(max(lam0 - lmin, 0.0) / a)
+    uh = np.arcsinh(max(lmax - lam0, 0.0) / a)
+    nl, nh = max(int(np.ceil(ul / du)), 1), max(int(np.ceil(uh / du)), 1)
+    u = np.concatenate([np.linspace(-ul, 0.0, nl + 1), np.linspace(0.0, uh, nh + 1)[1:]])
+    g = lam0 + a * np.sinh(u)
+    g[0], g[-1] = max(lmin, min(g[0], lam0)), min(lmax, max(g[-1], lam0))
+    return g
+
+
 def band_image(r_edges, z_c, rho, T, Y, tables: Tables, filt, x, self_absorption=True, stark=False, components="all",
-               lower_ub=None):
+               lower_ub=None, spectral="v2"):
     """Band-integrated radiance [W/m^2/sr] on (z_c rows) × (x columns) for one snapshot.
     rho, T, Y: [nz, nr] on shells r_edges; filt = (centre_nm, halfwidth_nm), rectangular transmission.
     components: "all" (default), or "continuum" / "lines" for a diagnostic split. Each part is transferred on
@@ -165,6 +219,10 @@ def band_image(r_edges, z_c, rho, T, Y, tables: Tables, filt, x, self_absorption
     these lines are always transferred exactly. Diagnostic bound only."""
     if components not in ("all", "continuum", "lines"):
         raise ValueError(components)
+    if spectral not in ("v2", "v3"):
+        raise ValueError(spectral)
+    if spectral == "v3":
+        return _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, components, lower_ub)
     lmin, lmax = (filt[0] - filt[1]), (filt[0] + filt[1])
     bl = band_lines(float(lmin), float(lmax))
     ub_set = set() if lower_ub is None else {(str(e), int(z)) for e, z in lower_ub}
@@ -237,5 +295,104 @@ def band_image(r_edges, z_c, rho, T, Y, tables: Tables, filt, x, self_absorption
                 I_l += np.trapezoid(Iv, lg, axis=1)
         else:
             I_l = thin_cols.sum(1)
+        img[iz] = (I_c if components != "lines" else 0.0) + (I_l if components != "continuum" else 0.0)
+    return img
+
+
+FCHUNK = 48        # num: wavelength nodes per formal-solution chunk (memory bound only)
+
+
+def _formal_chunked(kap, S, ds):
+    out = np.empty((ds.shape[0], kap.shape[1]))
+    for k0 in range(0, kap.shape[1], FCHUNK):
+        out[:, k0:k0 + FCHUNK] = _formal(kap[:, k0:k0 + FCHUNK], S[:, k0:k0 + FCHUNK], ds)
+    return out
+
+
+def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, components, lower_ub):
+    """P1 polish spectral treatment (PREREG 2026-12-06, review_1206). Differences from v2:
+    (1) per-line wavelength nodes lam0 + a sinh(u) that resolve the narrowest relevant Voigt profile in the row and end
+        exactly at the filter edges, so line power outside the rectangular filter is not counted (v2: uniform grid set
+        by the row's broadest Stark profile, ±25 HWHM, integrated beyond the band);
+    (2) every exactly transferred line is transferred together with the continuum (κ = κ_c + κ_l, LTE source B_λ),
+        and only the excess over the continuum-only intensity is added, so lines and continuum absorb each other;
+    (3) levels at or above the lowered ionisation limit (E_u ≥ χ_z − (z+1)Δχ, the hydro NEC rule) neither emit nor
+        absorb;
+    (4) every profile is a Voigt (Gaussian when there is no Stark width).
+    (5) every line above RT_MIN of the row's thin band power is transferred exactly; weaker lines are dropped (v2 added
+        lines beyond 99% of the thin power thin, which diverges in optically thick rows)."""
+    from scipy.special import voigt_profile
+    from lipsim.eos import mixture as mx
+    lmin, lmax = (filt[0] - filt[1]) * 1e-9, (filt[0] + filt[1]) * 1e-9  # math (nm -> m)
+    bl = band_lines(float(filt[0] - filt[1]), float(filt[0] + filt[1]))
+    ub_set = set() if lower_ub is None else {(str(e), int(z)) for e, z in lower_ub}
+    ub_lines = [i for i in range(len(bl.wl)) if (bl.el[i], int(bl.z[i])) in ub_set and bl.El[i] > 0]
+    ds = chord_matrix(r_edges, x)
+    lam_c = filt[0] * 1e-9  # math
+    width = lmax - lmin
+    nz, nr = T.shape
+    img = np.zeros((nz, len(x)))
+    nQ = {(el, z): tables(f"nQ_{el}{z}", rho, T, Y) for el in sorted(set(bl.el)) for z in (0, 1)}
+    ne = tables("ne", rho, T, Y)
+    dchi = tables("dchi_eV", rho, T, Y) if "dchi_eV" in tables.f else np.zeros_like(T)
+    nion = {k: tables(f"nion_z{k}", rho, T, Y) for k in tables.ion_charges()}
+    kT = K_B * T
+    e = P.get("e")
+    nu_c = C / lam_c
+    kc = sum(_K(nu_c, T, k) * ne * nion[k] for k in nion) * np.expm1(H * nu_c / kT)
+    Bc = planck_lambda(lam_c, T)
+    jl = np.zeros((len(bl.wl),) + T.shape)
+    alive = np.zeros((len(bl.wl),) + T.shape, bool)
+    chi = {el: mx.species(el).chi_eV for el in set(bl.el)}
+    for i in range(len(bl.wl)):
+        lim = chi[bl.el[i]][int(bl.z[i])] - (int(bl.z[i]) + 1) * dchi
+        alive[i] = bl.Eu[i] < lim
+        nq = nQ[(bl.el[i], bl.z[i])]
+        jl[i] = np.where(alive[i], H * C / bl.wl[i] * bl.A[i] * nq * bl.gu[i] * np.exp(-bl.Eu[i] * e / kT) / (4 * np.pi), 0.0)  # math
+    for iz in range(nz):
+        if self_absorption:
+            I_c = _formal(kc[iz][:, None], Bc[iz][:, None], ds)[:, 0] * width
+        else:
+            I_c = 2 * (ds * (kc[iz] * Bc[iz])[None]).sum(1) * width
+        thin_cols = 2 * ds @ jl[:, iz, :].T
+        tot = thin_cols.sum(0)
+        if not (self_absorption and tot.sum() > 0):
+            I_l = thin_cols.sum(1)
+        else:
+            # every line with emission or opacity in this row is transferred exactly (v2 added the residual lines
+            # thin, which diverges in optically thick rows)
+            rt = np.array([i for i in range(len(bl.wl)) if tot[i] >= RT_MIN * tot.sum() or i in ub_lines], int)
+            I_l = np.zeros(len(x))
+            Ti = T[iz]
+            for i in rt:
+                lam0 = bl.wl[i]
+                if not (lmin <= lam0 <= lmax):
+                    continue
+                sig = lam0 * np.sqrt(K_B * Ti / (bl.mass[i] * C ** 2))
+                gam = 0.5 * stark_fwhm_m(lam0, ne[iz]) if stark else np.zeros_like(Ti)  # math
+                nq = nQ[(bl.el[i], bl.z[i])][iz]
+                if i in ub_lines:
+                    n_l = nq * bl.gl[i]
+                    xu = np.minimum(bl.Eu[i] * e / kT[iz], 700.0)  # num
+                    kint = lam0 ** 4 / (8 * np.pi * C) * bl.A[i] * bl.gu[i] / bl.gl[i] * n_l * (-np.expm1(-xu))  # math
+                    S_l = 2 * H * C ** 2 / lam0 ** 5 / np.expm1(xu)  # math
+                else:
+                    n_l = nq * bl.gl[i] * np.exp(-bl.El[i] * e / kT[iz])
+                    kint = lam0 ** 4 / (8 * np.pi * C) * bl.A[i] * bl.gu[i] / bl.gl[i] * n_l * (-np.expm1(-H * C / (lam0 * kT[iz])))  # math
+                    S_l = planck_lambda(lam0, Ti)
+                kint = np.where(alive[i, iz], kint, 0.0)
+                if kint.max() <= 0.0:
+                    continue
+                hw = voigt_hwhm(sig, gam)
+                rel = (jl[i, iz] >= REL_CUT * jl[i, iz].max()) | (kint >= REL_CUT * kint.max())
+                lg = line_grid(lam0, lmin, lmax, hw[rel].min())
+                phi = voigt_profile(lg[None] - lam0, sig[:, None], gam[:, None])
+                Bl = planck_lambda(lam0, Ti)
+                kl = kint[:, None] * phi
+                kap = kc[iz][:, None] + kl
+                Seff = np.where(kap > 0, (kc[iz][:, None] * Bl[:, None] + kl * S_l[:, None]) / np.where(kap > 0, kap, 1.0), 0.0)
+                I_tot = _formal_chunked(kap, Seff, ds)
+                I_cont = _formal(kc[iz][:, None], Bl[:, None], ds)[:, 0]
+                I_l += np.trapezoid(I_tot - I_cont[:, None], lg, axis=1)
         img[iz] = (I_c if components != "lines" else 0.0) + (I_l if components != "continuum" else 0.0)
     return img

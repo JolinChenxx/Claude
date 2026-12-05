@@ -86,6 +86,8 @@ def _snapshot_images(args):
     if cap and not getattr(_W["tab"], "cap", None):  # v2n bracket (PREREG 2026-11-29 'ionization lag')
         # capped tables live next to the LTE tables, under the name given in the scenario file
         _W["tab"].with_cap(str(Path(_W["tables_dir"]).parent / cap["tables_name"]), float(cap["t_dyn_ns"]) * 1e-9)  # math
+    if num.get("trace_linear") and not getattr(_W["tab"], "trace_linear", False):  # P1 polish (PREREG 2026-12-06)
+        _W["tab"] = forward.Tables(_W["tables_dir"], trace_linear=True)
     grid = _W["grid"]
     h, w = hw_px
     _, rho, T, Y = snapshot_fields(_W["run"], n, grid)
@@ -137,7 +139,7 @@ def _native_images(grid, rho, T, Y, filters, sa_opts, num, px, row_edges, w):
         for sa in sa_opts:
             img_n = forward.band_image(re, zc, rho[:, :nr], Tn, np.clip(Y[:, :nr], 0.0, 1.0), _W["tab"], (c, hwid), x,
                                        self_absorption=sa, stark=bool(num.get("stark", False)),
-                                       components=num.get("components", "all"),
+                                       components=num.get("components", "all"), spectral=num.get("spectral", "v2"),
                                        **({"lower_ub": [tuple(v) for v in num["lower_ub"]]} if num.get("lower_ub") else {}))
             hide = num.get("rim_hide_m")  # v2r (PREREG 2026-11-28 'rim occlusion'): crater + melt-crown line-of-sight shield
             if hide is not None and hide[0] > 0:
@@ -175,7 +177,16 @@ def main(argv=None):
     snap_t = np.array([t for _, t, _, _ in idx]) * 1e-9  # math
     gate = P.get("gate_width")
     off = a.t_offset_ns * 1e-9  # math (ns -> s)
-    need = sorted({k for t in times for k, ts in enumerate(snap_t) if t * 1e-9 + off - 1e-12 <= ts <= t * 1e-9 + off + gate + 1e-12})  # math/num
+    exact = bool(num.get("gate_exact", False))  # P1 polish (PREREG 2026-12-06): integrate exactly over [t, t + gate]
+    def _gate_sel(t):
+        a0, b0 = t * 1e-9 + off, t * 1e-9 + off + gate  # math
+        sel = [k for k, ts in enumerate(snap_t) if a0 - 1e-12 <= ts <= b0 + 1e-12]  # num
+        if exact:
+            lo = [k for k, ts in enumerate(snap_t) if ts < a0 - 1e-12]
+            hi = [k for k, ts in enumerate(snap_t) if ts > b0 + 1e-12]
+            sel = ([lo[-1]] if lo else []) + sel + ([hi[0]] if hi else [])
+        return sel
+    need = sorted({k for t in times for k in _gate_sel(t)})
     a.out.mkdir(parents=True, exist_ok=True)
     rim = num.get("rim_occlusion")
     if rim:
@@ -210,8 +221,11 @@ def main(argv=None):
             key = f"{fname}_{'sa' if sa else 'thin'}"
             frames = []
             for t in times:
-                sel = [k for k in need if t * 1e-9 + off - 1e-12 <= snap_t[k] <= t * 1e-9 + off + gate + 1e-12]  # math/num
-                if len(sel) >= 2:  # num
+                sel = _gate_sel(t)
+                if exact and len(sel) >= 2 and snap_t[sel[0]] <= t * 1e-9 + off + 1e-12 and snap_t[sel[-1]] >= t * 1e-9 + off + gate - 1e-12:  # num
+                    stack = np.array([imgs[idx[k][0]][(fname, sa)] for k in sel])
+                    frames.append(camera.gate_exact(snap_t[sel], stack, t * 1e-9 + off, gate))  # math
+                elif not exact and len(sel) >= 2:  # num
                     stack = np.array([imgs[idx[k][0]][(fname, sa)] for k in sel])
                     ts = snap_t[sel]
                     frames.append(np.trapezoid(stack, ts, axis=0) / (ts[-1] - ts[0]))

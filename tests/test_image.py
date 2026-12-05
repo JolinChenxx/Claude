@@ -114,3 +114,73 @@ def test_e6_lower_ub_thin_limit_unchanged_and_thick_darker():
     a = fw.band_image(r_edges, [0], rho, T, Y, tab, (510.0, 12.0), x, **kw)
     b = fw.band_image(r_edges, [0], rho, T, Y, tab, (510.0, 12.0), x, lower_ub=[("Cu", 0)], **kw)
     assert (b <= a * (1 + 1e-9)).all() and (b < a).any()
+
+
+# ---------------------------------------------------------------- P1 polish (PREREG 2026-12-06, review_1206)
+def _p1_rows():
+    dr = 5e-6
+    r_edges = np.arange(0, 450e-6 + dr / 2, dr)
+    rc = 0.5 * (r_edges[1:] + r_edges[:-1])
+    x = (np.arange(41) - 20) * 10.7e-6
+    out = []
+    for rho_core, rho_halo, T_halo in ((1.0, 3e-3, 8000), (0.1, 1e-3, 9000), (1e-3, 1e-4, 9000)):
+        core, halo = np.exp(-(rc / 40e-6) ** 4), np.exp(-(rc / 220e-6) ** 4)
+        T = 300 + (T_halo - 300) * halo + 12000 * core
+        Y = np.clip(halo, 0, 1)
+        out.append((1.2 * (1 - Y) + rho_halo * halo + rho_core * core, T, Y))
+    rho, T, Y = (np.array([o[k] for o in out]) for k in range(3))
+    return r_edges, x, rho, T, Y
+
+
+def test_p1_v3_spectral_grid_converged_and_bounded_by_thin():
+    tab = fw.Tables(ROOT / "verify" / "ref" / "tables_v0_lowres", trace_linear=True)
+    r_edges, x, rho, T, Y = _p1_rows()
+    kw = dict(stark=True, spectral="v3")
+    a = fw.band_image(r_edges, np.zeros(3), rho, T, Y, tab, (510.0, 12.0), x, **kw)
+    old = fw.SINH_DU
+    try:
+        fw.SINH_DU = old / 5
+        ref = fw.band_image(r_edges, np.zeros(3), rho, T, Y, tab, (510.0, 12.0), x, **kw)
+    finally:
+        fw.SINH_DU = old
+    thin = fw.band_image(r_edges, np.zeros(3), rho, T, Y, tab, (510.0, 12.0), x, self_absorption=False, **kw)
+    assert np.abs(a / ref - 1).max() < 0.01
+    assert (a <= thin * (1 + 1e-9)).all()        # absorption can only lower the emergent band radiance
+
+
+def test_p1_v3_dilute_limit_equals_thin_without_stark():
+    tab = fw.Tables(ROOT / "verify" / "ref" / "tables_v0_lowres", trace_linear=True)
+    r_edges, x, rho, T, Y = _p1_rows()
+    s = 1e-6
+    kw = dict(stark=False, spectral="v3")
+    a = fw.band_image(r_edges * s, [0], rho[2:], T[2:], Y[2:], tab, (510.0, 12.0), x * s, **kw)
+    b = fw.band_image(r_edges * s, [0], rho[2:], T[2:], Y[2:], tab, (510.0, 12.0), x * s, self_absorption=False, **kw)
+    assert abs(a[0, 20] / b[0, 20] - 1) < 0.01
+
+
+def test_p1_uniform_lte_slab_tends_to_planck_times_band():
+    tab = fw.Tables(ROOT / "verify" / "ref" / "tables_v0_lowres", trace_linear=True)
+    r_edges = np.linspace(0, 0.05, 41)            # 5 cm: optically thick in lines and continuum
+    rho = np.full((1, 40), 1.0); T = np.full((1, 40), 2.0e4); Y = np.ones((1, 40))
+    a = fw.band_image(r_edges, [0], rho, T, Y, tab, (510.0, 12.0), np.array([0.0]), stark=True, spectral="v3")
+    B = fw.planck_lambda(510e-9, 2.0e4) * 24e-9
+    assert 0.9 < a[0, 0] / B <= 1.02
+
+
+def test_p1_trace_linear_population_proportional_to_Y():
+    tab = fw.Tables(ROOT / "verify" / "ref" / "tables_v0_lowres", trace_linear=True)
+    ya = tab.axes[2]
+    y1 = ya[1]
+    rho, T = np.array([1.0]), np.array([1.0e4])
+    full = tab("n_Cu0", rho, T, np.array([y1]))[0]
+    half = tab("n_Cu0", rho, T, np.array([0.5 * y1]))[0]
+    assert abs(half / full - 0.5) < 1e-9
+    assert tab("n_Cu0", rho, T, np.array([0.0]))[0] == 0.0
+
+
+def test_p1_gate_exact_linear_history():
+    from lipsim.image import camera
+    ts = np.array([0.0, 2.5, 5.0, 7.5, 10.0, 12.5]) * 1e-9
+    fr = (3.0 + 2.0e9 * ts)[:, None, None] * np.ones((1, 2, 2))
+    g = camera.gate_exact(ts, fr, 1.0e-9, 10e-9)
+    assert np.allclose(g, 3.0 + 2.0e9 * 6.0e-9)
