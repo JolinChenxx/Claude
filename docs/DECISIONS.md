@@ -695,3 +695,26 @@ T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (C
   - Declared checks (np2x, a3x0.1).
   - Robustness set R1–R4, reported only, declared before any result: dx 1.25 µm, T061 G0wrr, 1e6 packets, T055 base model.
   - Target: about 70 busy cores including the K=10 imaging.
+
+## 2026-12-05 15:50 (UTC+8) T065 K=10 primary rim: formal PREREG reading; the bracket is closed
+Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames 610/630/730/740 ns are shown but not judged.
+
+| | σz 80…300 ns (µm) | mean abs. Δσz | mean abs. Δ(σz/σx) | closer than T060 (σz / ratio) |
+|---|---|---|---|---|
+| experiment | 148 144 145 147 148 153 153 151 | | | |
+| T060 | 94 105 107 111 114 121 123 128 | 35.8 | 0.281 | |
+| K=3 | 135 185 185 188 181 161 157 150 | 22.7 | 0.201 | 5/8 / 6/8 |
+| K=10 | 167 205 208 214 216 216 215 210 | 58.0 | 0.502 | 1/8 / 1/8 |
+
+- **(a) holds:** z_abs is 632 µm at 50 ns.
+- **(b) triggered:** σz(80) rises by +72.7 µm, but mean |Δσz| gets worse (35.8 → 58.0). By the declared rule, the route is **excluded as a cause of the σz gap**. K=10 overshoots: σz 205–216 µm against 144–153 µm, σz/σx 1.6 against 1.07.
+- **(c) not reached:**
+  - |Δσz| and the ratio are both worse;
+  - shock log-RMSE 1.305 over solver < 600 ns (1.214 over all), 13× the 0.10 limit, which fails whatever the boundary does;
+  - σx after 150 ns is −8 to +7% against T060, a pass;
+  - L730/L300 = 0.322 is boundary-affected and not judged.
+  No automatic VUV model follows. E5 (T067) runs independently as the physical-magnitude closure.
+- **K=3** (dose response, reported only): improves |Δσz| (22.7), but the shock (0.929) and L730/L300 (0.230) fail and the morphology is an air column (review_1204).
+- **Bracket conclusion:** strong pre-ionisation of the shocked air can detach the absorption. It produces an elongated air column and a laser-supported shock that the measurement forbids. It does not reproduce the detached round core.
+- Frame figures regenerated with the K=10 row: results/figures/frames_T065_{early,late}.png.
+- The wide-rim and unmasked K=10 sets are still running; they are archive only and do not change this reading.
