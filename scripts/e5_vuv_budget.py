@@ -84,7 +84,7 @@ class XSec:
             self.sion[s] = np.minimum(self.sion[s], self.sabs[s])
 
     @classmethod
-    def read(cls, path, nbins=120):
+    def read(cls, path, nbins=400):  # num: ~5 A bins at 16 eV, finer than the 10 A GLOW bins
         lines = [ln for ln in Path(path).read_text().splitlines() if ln.strip() and not ln.startswith("#")]
         head = lines[0].split()
         data = np.array([[float(v) for v in ln.split()] for ln in lines[1:]])

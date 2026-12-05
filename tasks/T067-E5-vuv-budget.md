@@ -2,15 +2,16 @@
 id: T067
 title: E5 offline VUV photon and ionisation budget on T060 snapshots (UB + LTE), plus K=3 band-b split
 owner: codex
-status: blocked
+status: ready
 depends: [T060, T065]
-blocked_on: data/atomic/vuv/xsec.tsv (Claude: frozen N2/O2/N/O/N+/O+/Ar photo-absorption and ionisation table, committed before any run)
 milestone: D2
 est_time: ~1-3 h single process per source (51 snapshots, 2e5 packets each); band split ~10 min
 priority: high (PREREG_v0 'E5', ed22594b; review_1204 §4.2)
 ---
 
 ## Background
+Cross sections: data/atomic/vuv/xsec.tsv (frozen 2026-12-05, provenance and SHA-256 in data/atomic/vuv/README.md); 410 energy bins 12.07–60 eV.
+
 E5 is the parameter-free closure of the shock pre-ionisation hypothesis. Its reading rule was declared before any code (PREREG_v0 'E5'). The gate is internal; no experiment data is used. Script: `scripts/e5_vuv_budget.py`, cloud self-test PASS (slab against analytic E3 within 0.3%, photon closure 1e-9, electron balance exact).
 
 ## Steps (only after the status changes to ready)

@@ -670,3 +670,15 @@ T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (C
 - The user restarted the workstation early, by hand.
 - Codex was told to follow handoff/to_codex/T065-K10-resume.md (36ce5160): inventory first, then rerun only the missing K=10 image sets, primary rim first, and restart the heartbeat.
 - Handoff watcher, hourly reports and the 4-hourly check are re-armed.
+
+## 2026-12-05 15:30 (UTC+8) E5 cross sections frozen; T067 ready
+- Downloaded with the user's approval:
+  - GLOW ephoto_x{n2,o2,o}.dat (Fennelly & Torr 1992 bins);
+  - Verner phfit2.f (fit parameters parsed as text; the Fortran is not compiled or run).
+- Built data/atomic/vuv/xsec.tsv (scripts/build_vuv_xsec.py); SHA-256 of all files in data/atomic/vuv/README.md.
+- Spot checks against the reviewers' numbers, 1-atm absorption lengths:
+  - 12.07–12.65 eV: median 0.59 mm (0.08–1.4 mm);
+  - 12.65–15.58 eV: ~27 µm;
+  - > 15.58 eV: ~17 µm.
+- Thresholds: N 14.53, Ar 15.76, N+ 29.6, O+ 35.1 eV. Verner O I agrees with GLOW O I within 1% at 25–40 eV.
+- The table is frozen from here on. T067 is now ready (cloud self-test PASS with 410 bins).
