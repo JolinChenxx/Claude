@@ -1,6 +1,7 @@
 # Imaging scenarios v3r (P1 polish, PREREG 2026-12-06, review_1206): v2r with the spectral bug fixes. spectral v3 = per-line sinh grid
 # resolving the narrowest Voigt profile and ending at the filter edges, joint line+continuum transfer, dissolved levels
-# removed; trace_linear = populations linear in Y between table nodes; gate_exact = exact 10 ns gate integral.
+# removed; trace_linear = populations linear in Y between table nodes; gate_exact = exact 10 ns gate integral;
+# T_from_p = T from the saved (rho, p, Y) with the solver EOS inverse (the uservar T predates the RKL step).
 # Base v2r: v2 + crater/melt-crown line-of-sight shield (PREREG 2026-11-28 'rim occlusion'). Bracket member:
 # shield height = model melt depth (crater-depth upper bound) + measured spatter-top height; half-width = model melt radius.
 filters: '@filter_scenarios_nm'
@@ -20,3 +21,4 @@ numerics:
   spectral: v3
   trace_linear: true
   gate_exact: true
+  T_from_p: true

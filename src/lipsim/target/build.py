@@ -40,9 +40,14 @@ def main(argv=None):
     ap.add_argument("--case", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--shielding", type=Path, default=None)
+    ap.add_argument("--t-end-ns", type=float, default=None,
+                    help="P1 polish: run the target at least to this time (the solver's tstop); the source table must "
+                         "cover the whole hydro run, otherwise PLUTO holds the last row (T_s frozen) to the end")
     a = ap.parse_args(argv)
     cfg = P.resolve(yaml.safe_load(a.case.read_text(encoding="utf-8")))
     num = cfg["numerics"]
+    if a.t_end_ns is not None:
+        num["t_end_ns"] = max(float(num["t_end_ns"]), float(a.t_end_ns))
     las = tm.Laser(cfg["laser"]["energy"], cfg["laser"]["diameter_1e2"], cfg["laser"]["fwhm"], cfg["laser"].get("waveform"))
     r = np.linspace(0.0, num["r_max_over_w"] * las.w, num["rings"])
     it, shield, tau_grid = 0, None, None

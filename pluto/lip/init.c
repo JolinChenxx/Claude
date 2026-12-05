@@ -119,7 +119,12 @@ static void crater_geom(double t_ns, double *D, double *R)
 
 static int solid_w(double r, double dr, double z, double t_ns);
 int lip_is_solid(double r, double z, double t_ns) { return solid_w(r, 0.0, z, t_ns); }
-int lip_solid_ij(Grid *grid, int i, int j) { return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], g_time); }
+/* P1 polish (PREREG 2026-12-06, review_1206): the wall geometry is frozen over each full step at t_wall, set once per
+   step at the end of LipSource (lip_apply_walls). Before, every Boundary() call re-evaluated it at g_time, and RKL moves
+   g_time through its sub-stages: a cell that turned solid at a sub-stage had its mass, Cu, momentum and energy pushed
+   into Vc, which RKL then overwrote from Uc (pushed content lost); the geometry also flickered between sub-stage times. */
+static double t_wall = -1.0;
+int lip_solid_ij(Grid *grid, int i, int j) { return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], t_wall < 0.0 ? g_time : t_wall); }
 
 static int solid_w(double r, double dr, double z, double t_ns)
 {
@@ -221,5 +226,6 @@ void UserDefBoundary(const Data *d, RBox *box, int side, Grid *grid)
 void lip_apply_walls(Data *d, Grid *grid)
 {
   if (g_inputParam[CROWN_ON] < 0.5) return;
+  t_wall = g_time;   /* the only place the wall geometry advances (once per full step; Vc -> Uc follows in RKL/hydro) */
   wall_update(d, grid);
 }

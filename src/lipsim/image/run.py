@@ -45,10 +45,41 @@ def rebin_r(r_edges, field, dr):
     return new, out / np.where(w > 0, w, 1.0)
 
 
-def snapshot_fields(run_dir, n, grid):
+_PINV = {}
+
+
+def T_from_p(tables_dir, rho, p, Y, iters=60):  # num (bisection steps)
+    """T(ρ, p, Y) from eos.bin exactly as the solver inverts it (lip_eos_T_from_p): log10 p trilinear in
+    (log10 ρ, log10 T, Y), monotone in log10 T, inverted by bisection. ρ [kg/m^3], p [Pa]."""
+    from scipy.interpolate import RegularGridInterpolator
+    from lipsim.tables.build import read_bin
+    key = str(tables_dir)
+    if key not in _PINV:
+        ax, f = read_bin(f"{tables_dir}/eos.bin")
+        axes = (ax["log10_rho"], ax["log10_T"], ax["Y_cu"])
+        _PINV[key] = (axes, RegularGridInterpolator(axes, np.log10(f["p"]), bounds_error=False, fill_value=None))
+    axes, lp = _PINV[key]
+    lr = np.clip(np.log10(rho), axes[0][0], axes[0][-1])
+    y = np.clip(Y, axes[2][0], axes[2][-1])
+    target = np.log10(np.maximum(p, 1e-300))  # num
+    lo = np.full(lr.shape, axes[1][0])
+    hi = np.full(lr.shape, axes[1][-1])
+    for _ in range(iters):
+        mid = 0.5 * (lo + hi)
+        up = lp(np.stack([lr, mid, y], -1)) < target
+        lo, hi = np.where(up, mid, lo), np.where(up, hi, mid)
+    return 10.0 ** (0.5 * (lo + hi))
+
+
+def snapshot_fields(run_dir, n, grid, tables_dir=None):
+    """tables_dir (P1 polish, PREREG 2026-12-06): when given, T is recomputed from the saved (ρ, p, Y) with the solver's
+    EOS inverse. The saved uservar T is the LipSource value, before the RKL conduction/diffusion of the same step."""
     s = pluto.read_snapshot(run_dir, n, grid)
     v = s.vars
-    return s.t * 1e-9, v["rho"], v["T"], np.clip(v["tr1"], 0.0, 1.0)  # math (ns -> s; code density = kg/m^3)
+    Y = np.clip(v["tr1"], 0.0, 1.0)
+    if tables_dir is None:
+        return s.t * 1e-9, v["rho"], v["T"], Y  # math (ns -> s; code density = kg/m^3)
+    return s.t * 1e-9, v["rho"], T_from_p(tables_dir, v["rho"], v["prs"] * 1.0e6, Y), Y  # math (code pressure = MPa)
 
 
 def rebin_z(z_edges, field, row_edges):
@@ -90,7 +121,7 @@ def _snapshot_images(args):
         _W["tab"] = forward.Tables(_W["tables_dir"], trace_linear=True)
     grid = _W["grid"]
     h, w = hw_px
-    _, rho, T, Y = snapshot_fields(_W["run"], n, grid)
+    _, rho, T, Y = snapshot_fields(_W["run"], n, grid, _W["tables_dir"] if num.get("T_from_p") else None)
     px = um * 1e-6  # math
     row_edges = np.arange(h + 1) * px                     # pixel rows above the target (bottom row = 0..px)
     z_edges = grid.x2_edges * 1e-6  # math

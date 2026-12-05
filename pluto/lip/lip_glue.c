@@ -171,6 +171,20 @@ static double drop_energy_limit(double m, double mY, double ei, double dmd, doub
   return lo;
 }
 
+/* P1 polish (PREREG 2026-12-06, review_1206): specific energy that evaporated droplet mass brings into the gas, on the
+   gas EOS reference. The droplet is liquid at DROP_TCAP; its vapour is evaluated at the saturated-vapour density at that
+   temperature (Clausius-Clapeyron through (COND_TB, P_AMB), as the recondensation source), where Cu is essentially
+   neutral. Before: e(rho_cell, T_cap, Y = 1), which at plume densities is LTE-ionised vapour (+4 to +12 MJ/kg of
+   ionisation energy that a liquid droplet does not carry). */
+static double drop_einj(void)
+{
+  const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;   /* registry k_B, A_Cu, amu */
+  double Tc = g_inputParam[DROP_TCAP], Tb = g_inputParam[COND_TB] > 0.0 ? g_inputParam[COND_TB] : 2835.0;
+  double psat = g_inputParam[P_AMB] * exp(mCu * g_inputParam[DROP_LV] / kB * (1.0 / Tb - 1.0 / Tc));
+  double rs = psat * mCu / (kB * Tc);
+  return lip_eos_e(&lip_eos, rs, Tc, 1.0) - g_inputParam[DROP_LV];
+}
+
 void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
 {
   int i, j, k = 0;
@@ -490,7 +504,10 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         if (jc > 0.0) {
           double dmc = jc * dt_SI / dz[0];
           if (dmc > 0.5 * mY) dmc = 0.5 * mY;
-          double eps = lip_eos_e(&lip_eos, rc, T, 1.0) + 0.5 * lip_eos_p(&lip_eos, rc, T, 1.0) / rc;
+          /* P1 polish: p/rho of the Cu partial gas at a density inside the table (p is clamped at the table's lowest
+             density while rc can be far below it, which inflated p/rc by up to 1e3-1e4 in trace-Cu cells) */
+          double rcc = fmax(rc, pow(10.0, lip_eos.tab.ax[0][0]));
+          double eps = lip_eos_e(&lip_eos, rcc, T, 1.0) + 0.5 * lip_eos_p(&lip_eos, rcc, T, 1.0) / rcc;
           double vzc = pz / m, vrc = pr / m, ek = eps + 0.5 * (vrc * vrc + vzc * vzc);
           m -= dmc; mY -= dmc; pz -= dmc * vzc; pr -= dmc * vrc; E -= dmc * ek;
           B[6] -= dmc * dV; B[7] -= dmc * ek * dV; B_cd[0] += dmc * dV;
@@ -506,7 +523,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       }
       if (!v1r && drop_dm > 0.0 && Y > 0.5 && drop_row) {
         double dmd = drop_dm * rho * Y / drop_W;                          /* kg/m^3 this step */
-        double einj = lip_eos_e(&lip_eos, rho, g_inputParam[DROP_TCAP], 1.0) - g_inputParam[DROP_LV];
+        double einj = drop_einj();
         if (g_inputParam[DROP_TB] > 0.0) {
           /* v1n (PREREG 2026-11-24): energy-limited release. Droplets evaporate only as far as the mixture stays at or
              above T_boil (it cannot pay L_v below that); the rest stays condensed (booked, removed from the bound). */
@@ -532,7 +549,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         double dmd = 0.0;
         for (int p = row_head[j]; p >= 0; p = par_next[p]) dmd += par_C[p] * rho * Y * lip_drop_q(qfm_c[j][i], K_c[j][i], par_a[p]);
         if (dmd > 0.0) {
-          double einj = lip_eos_e(&lip_eos, rho, g_inputParam[DROP_TCAP], 1.0) - g_inputParam[DROP_LV];
+          double einj = drop_einj();
           double ok = drop_energy_limit(m, mY, E - 0.5 * m * (vr * vr + vz * vz), dmd, einj);
           double sc = ok / dmd;
           for (int p = row_head[j]; p >= 0; p = par_next[p])
@@ -638,6 +655,7 @@ void lip_analysis(const Data *d, Grid *grid)
   DOM_LOOP(k, j, i) {
     double v[NVAR];
     int nv;
+    if (lip_solid_ij(grid, i, j)) continue;   /* P1 polish: wall cells (constant cold air) are not gas inventory */
     NVAR_LOOP(nv) v[nv] = d->Vc[nv][k][j][i];
     double rho = v[RHO] * LIP_RHO_SI, Y = lip_Y(v), T = lip_T_from_prim(v);
     double dV = 2.0 * CONST_PI * grid->x[IDIR][i] * grid->dx[IDIR][i] * grid->dx[JDIR][j] * pow(LIP_LEN_SI, 3);

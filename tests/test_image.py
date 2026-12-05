@@ -184,3 +184,15 @@ def test_p1_gate_exact_linear_history():
     fr = (3.0 + 2.0e9 * ts)[:, None, None] * np.ones((1, 2, 2))
     g = camera.gate_exact(ts, fr, 1.0e-9, 10e-9)
     assert np.allclose(g, 3.0 + 2.0e9 * 6.0e-9)
+
+
+def test_p1_T_from_p_inverts_the_eos_table():
+    from scipy.interpolate import RegularGridInterpolator
+    from lipsim.image.run import T_from_p
+    from lipsim.tables.build import read_bin
+    d = ROOT / "verify" / "ref" / "tables_v0_lowres"
+    ax, f = read_bin(f"{d}/eos.bin")
+    lp = RegularGridInterpolator((ax["log10_rho"], ax["log10_T"], ax["Y_cu"]), np.log10(f["p"]))
+    rho = np.array([1e-3, 0.1, 3.0]); T = np.array([800.0, 1.2e4, 4.0e4]); Y = np.array([0.0, 0.5, 0.97])
+    p = 10.0 ** lp(np.stack([np.log10(rho), np.log10(T), Y], -1))
+    assert np.allclose(T_from_p(d, rho, p, Y), T, rtol=1e-8)

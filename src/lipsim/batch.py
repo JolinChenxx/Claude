@@ -260,7 +260,8 @@ def run_one(spec: dict, batch: dict, dry: bool = False) -> dict:
         for f in ("eos.bin", "opt.bin"):
             shutil.copy2(Path(spec.get("tables", batch["tables"])) / f, rd / "lip_tables" / f)
         src_out = rd / "source"
-        cmd = [sys.executable, "-m", "lipsim.target.build", "--case", str(REPO / spec["case"]), "--out", str(src_out)]
+        cmd = [sys.executable, "-m", "lipsim.target.build", "--case", str(REPO / spec["case"]), "--out", str(src_out),
+               "--t-end-ns", str(spec["tstop_ns"])]   # P1 polish: the target source covers the whole hydro run
         if prev is not None:
             cmd += ["--shielding", str(prev)]
         if not dry:
