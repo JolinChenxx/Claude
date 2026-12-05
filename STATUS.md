@@ -1,3 +1,7 @@
+## 2026-12-05 16:05 +0800 | T067 final handoff
+- T067 review pushed to ws cd05e6b7; 7 transport runs and K3 DLL retry exited 0. All 500 closure rows passed (worst 2.44e-15); 10 map hashes and both band-split times verified. Report sync hash matched.
+- T065 already handed off; both K solvers ended at 800 ns. T065/T067 jobs finished, 0 active compute workers. No eligible workstation card in the routine poll; T038 belongs to codex-desk.
+
 ## 2026-12-05 16:03:18 +08:00 | T067 routine
 - No active jobs reported. T067 DLL retry and R2/R3/R4 exited 0; original band split failed. K10/K3 budgets: 800 ns. Main notified.
 - Remote inbox empty; T038 is desk-owned, so no eligible card started.
@@ -120,9 +124,5 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 
 ## 2026-12-04 15:53 +08:00 | none
 - No new events; T065 known stalls: K=10 at 335.49 ns, K=3 at 800.00 ns.
-- Remote inbox empty; no ready workstation card.
-
-## 2026-12-04 14:51 +08:00 | none
-- No new events; T065 known stalls, K=10 136.50 ns and K=3 800.00 ns.
 - Remote inbox empty; no ready workstation card.
 
