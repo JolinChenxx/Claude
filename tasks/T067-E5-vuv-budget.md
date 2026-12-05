@@ -2,7 +2,8 @@
 id: T067
 title: E5 offline VUV photon and ionisation budget on T060 snapshots (UB + LTE), plus K=3 band-b split
 owner: codex
-status: ready
+status: running
+started: 2026-12-05T15:08:47.2937933+08:00
 depends: [T060]   # the K=3 snapshots for step 4 already exist; do NOT wait for T065 imaging
 milestone: D2
 est_time: main run ~20-40 min with --workers 24; full weekend set ~3-5 h on ~60 cores
