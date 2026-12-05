@@ -795,3 +795,8 @@ Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames
 - No readable 10 ps N = 1 Ti reference was found (Cheng 2009 ×2 are closed access). G1 therefore runs at each reference's conditions (PREREG A1).
 - The TTM baseline is Hobmaier 2026 (Ti6Al4V, first principles). Lin 2008 is a sensitivity member.
 - Asked the user for: the Cheng 2009 PDFs, approval to download the Zenodo Data.zip, and the experimenters' D² data if any.
+
+## 2026-12-05 (UTC+8) ps-Ti split into its own repository
+- At the user's request, the ps-Ti6Al4V work moves to a separate repository, PlasmaPlume-psTi (initial commit 3ac1b43, made from this repository at 8d7ca3bc).
+- The ps-Ti files already committed here stay in place, with their history; nothing is deleted. New ps-Ti work goes only to the new repository.
+- Cheng et al., Appl. Phys. A 95, 739 (2009) was read in full: Ti6Al4V, 10 ps, 1064 nm, single pulse, F_th = 0.24 J/cm², depth ≈ 40 nm at 1 J/cm². It is now G1's primary 10 ps reference (recorded in the new repository).
