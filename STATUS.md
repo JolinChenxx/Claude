@@ -1,3 +1,7 @@
+## 2026-12-05 20:20 +08:00 | T068 imaging check
+- 20:17:52 sample: 60/60 workers survived 9.65 s; 56 accumulated CPU time, 49.45 cores combined. No job exit code or verified images yet; T038 remains paused.
+- Monitor NEW entries were pytest artifacts. PowerShell mapped native event exit 10 to 1 (reproduced); use explicit exit $LASTEXITCODE. No restart or baseline reset.
+
 ## 2026-12-05 20:17:34 +08:00 | T068 imaging
 - Primary running, no exit code; 60 worker processes, 0 CPU-active in 3 s (0.0 CPU equivalents).
 - T038 paused; remote inbox empty. NEW preflight CSVs reported to main thread.
@@ -117,8 +121,4 @@
 ## 2026-12-04 18:24:58 +08:00 | T065 routine alert
 - K10 post running; solver it2 unchanged at 800.00 ns (NO PROGRESS).
 - Two T065 inbox notes alerted to Astra; no eligible workstation card (T038 is desk-owned).
-
-## 2026-12-04 17:58 +08:00 | T065 running
-- Both solvers at 800 ns, K3 formal post complete. K10 post started (PID 44288); primary rim first. K10 boundary proximity 622.4972 ns; K3 never crossed. Diagnostics and report pushed (ws 50781e19).
-- Parallelism addendum arrived after launch. Question sent; awaiting explicit wrapper-switch instructions, no duplicate starts. No eligible ready workstation card.
 
