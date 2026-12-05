@@ -1,3 +1,7 @@
+## 2026-12-05 11:12 +08:00 | T065 alert checked
+- The 11:05 DEAD events refer to pre-reboot jobs. All four 11:09 K10 replacement imagers have distinct output paths and four live workers each; 0 files per set. Both solvers ended at 800 ns; primary rim handoff pending.
+- T016r2 was stopped by instruction on Nov 18; PID 38008 now belongs to codex.exe started Dec 5 at 11:01, not the batch. No jobs restarted or stopped. Inbox empty; no eligible card.
+
 ## 2026-12-05 11:10 +08:00 | T065 resumed
 - Both solvers at 800 ns. Fully read 321/321 K10 snapshots; all four image sets missing. Preserved empty directories as .partial_1204. Primary/wide/u0/u28 resumed at 11:09, four workers each (supervisors 36804/13152/21008/28920).
 - Primary handoff pending; no solver/diagnostic reruns. Existing 30-minute heartbeat, remote inbox and eligible-card poll enabled; next 11:31:53 UTC+8. Resume note archived; ws 943d4bc1.
