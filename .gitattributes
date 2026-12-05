@@ -4,3 +4,4 @@
 *.png binary
 *.jpg binary
 *.pdf binary
+data/thermo/src/thermo.inp -text
