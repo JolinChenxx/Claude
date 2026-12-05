@@ -1,3 +1,7 @@
+## 2026-12-05 15:34:10 +08:00 | T065/T067 routine
+- K10 primary rim, U0/U28/wide and four T067 jobs exited 0; K10/K3 budgets 800 ns. Main notified to verify K10 primary first.
+- Remote inbox empty; only ready card T038 belongs to codex-desk. No workload or ws changes.
+
 ## 2026-12-05 15:11 +08:00 | T067 running; T065 imaging
 - T067 lock ecde6e80; SELFTEST PASS. Main 24, np2x 8, a3x01 8, R1 12; four unchanged K10 imagers 4 each. Observed 68 workers, 65.2 CPU-s/s total over 3 s, 140.4 GiB available; K10/K3 solvers ended at 800 ns.
 - Verify and hand off T067_main separately; R2/R3/R4 and band split await capacity. Keep K10 first, target ~70 busy cores, and report actual usage in each 30-minute heartbeat. No new inbox note.
@@ -121,8 +125,4 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04 13:52 +08:00 | none
 - No new events. T065: known stall flags; K=10 121.50 ns, K=3 800.00 ns.
 - Remote inbox empty; only ready card T038 belongs to codex-desk.
-
-## 2026-12-04 13:22 +08:00 | T065
-- K=3 at 800 ns; unmasked 0 ns set archived (22 files, ws fd0f157a). Formal postprocessing continues; shock track pending.
-- K=10 at 117.50 ns. Inbox empty; no eligible ready card. No jobs started or stopped.
 
