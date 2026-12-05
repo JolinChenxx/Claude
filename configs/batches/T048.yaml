@@ -1,0 +1,11 @@
+# T048 (workstation): reported model v1rs+v1u on the near-wall-refined grid G0w (DECISIONS 2026-11-29: G0 not converged near
+# the wall), seeded as T045 (prev_run T026 high it1, start_it 2), tables v1d. Plus the waveform scenario on G0w.
+name: T048
+pluto_exe: D:/sim_tools/pluto_lip/build_v1w/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d
+root: D:/sim_runs/T048
+numerics:
+  runs:
+    - {id: high_u_G0w,  case: configs/cases/v1rs_high.yaml,  grid: G0w, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}
+    - {id: high_wf_G0w, case: configs/cases/v1rswf_high.yaml, grid: G0w, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}

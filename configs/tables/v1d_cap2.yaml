@@ -1,0 +1,10 @@
+# Imaging-only tables for the ionization-lag bracket v2n (PREREG 2026-11-29 'ionization lag'): v1d grid, Cu ionization capped
+# at Cu III (charge 2; Cu III partition function = its ground level). N, O, Ar as v1d. Not for the solver.
+name: v1d_cap2
+eos:
+  species: [Cu, N, O, Ar]
+numerics:
+  eos_charge_cap: {Cu: 2}                         # Cu III->IV relaxation time >> plume dynamic time (Lotz; PREREG), not a fit
+  log10_rho: {min: -5.0, max: 3.0, n: 81}
+  log10_T: {min: 2.30103, max: 5.475664, n: 160}
+  Y_cu: [0.0, 0.001, 0.01, 0.03, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 0.97, 0.99, 1.0]

@@ -1,0 +1,10 @@
+# T056: v1x2 crown breakup (high_xb) and crater-only split (high_xc) on G0wr, PREREG 2026-12-01; seeded and run as T053.
+name: T056
+pluto_exe: D:/sim_tools/pluto_lip/build_v1x2/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d
+root: D:/sim_runs/T056
+numerics:
+  runs:
+    - {id: high_xb_G0wr, case: configs/cases/v1rsxb_high.yaml, grid: G0wr, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}
+    - {id: high_xc_G0wr, case: configs/cases/v1rsxc_high.yaml, grid: G0wr, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}

@@ -1,0 +1,713 @@
+# PREREG_v0 — pre-registration of the v0 quick baseline (non-frozen, PLAN v3 §1.8)
+
+Status: **committed before any model–experiment comparison of the v0 batch (T011).** Git timestamp is the evidence.
+v0 is a *non-frozen quick baseline*; its results are all reported, and the v1 upgrade list below is fixed now.
+
+## 1. Model (as implemented at the commit of this file)
+- Gas: PLUTO 4.4-patch4 core unmodified (HLLC, linear reconstruction, van Leer limiter, RK2, CFL 0.3), 2D axisymmetric r–z,
+  Euler + Cu mass-fraction tracer. Replaced upstream files: only those in `pluto/overrides/` (with diffs).
+- EOS: LTE Cu–air tables (`src/lipsim/eos/mixture.py`): Cu I–V, N/O I–IV, Ar I–III levels from NIST (T007), N2/O2/NO RRHO,
+  Debye–Hückel IP lowering with the screening length bounded below by the ion-sphere radius. Tables `configs/tables/v0.yaml`.
+- Laser: Gaussian pulse (FWHM 60 ns, t0 at 10% of peak), Gaussian beam, 1/e² diameter 22 / 31 µm, energy 0.4 / 0.32 mJ,
+  collimated column marching with inverse bremsstrahlung (e–i Kramers–Unsöld ff+bf, e–n Drude) + specular return of
+  the part not absorbed by the target (1 − A(T_s)).
+- Target: 1D conduction per ring with enthalpy correction, A(T) from RT optical constants + Drude/Matula resistivity,
+  Clausius–Clapeyron + Knight sonic layer, T_s ≤ 0.9 T_c. One-way coupling with Picard iterations it0–it2 (relaxation 0.5).
+- Radiation: Q = 4π NEC, two parameter-free limits run side by side: `thin` (all NIST lines with A + continuum) and `trap`
+  (resonance lines removed). Neither is the baseline.
+- Imaging: NIST in-band lines (Boltzmann from the tables) with Doppler self-absorption and Kramers–Unsöld continuum;
+  rectangular filters a 515±5 / b 510±12 / c 500±20 nm; gate [t, t+10 ns]; defocus disk 0 / 250 / 500 µm; one gain scalar per
+  series × scenario at t_ref = 300 ns (secondary metrics only).
+
+## 2. Declared batch (T011, `configs/batches/T011.yaml`)
+G0 Picard chains it0→it2: {high, low} × {thin, trap}; G1 it0: high × {thin, trap}. All 14 PLUTO runs are reported.
+Branch B (semi-empirical fallback): **not run** — the cloud smoke run (G=smoke, high fluence) already ignites
+self-consistently (gas absorption 135 µJ by 60 ns). If the T011 high-fluence G0 runs do *not* meet ignition gate G1
+(§4.3: gas absorption ≥ 5% of the pulse by 150 ns and T_max ≥ 1.5×10⁴ K), branch B is added as a labelled variant.
+
+## 3. Metrics and pass criteria
+As PLAN v3 §8 with DECISIONS 2026-11-15 (trend first): P1 τ_L (300–630 ns), P2 Δt10, P3 growth→shrink turning time,
+P4 shock trajectory, P5 centroid rise, P6 fluence ordering. Frames before 60 ns: reported, not judged.
+Experimental values: `data/exp/meta.yaml` (P1: high 182 ns, low 218 ns; P2: 433 / 542 ns).
+
+## 4. Expectations stated in advance
+- v0 has no molecular transport and no wall heat loss → late emission may still decay **too slowly** (τ_L too long).
+- `thin` NEC cools faster than `trap`; the experimental τ_L is expected between or near them if radiation dominates.
+- P5 (centroid rise) likely fails (no spatter in the model).
+- NIST Cu I has only 37 A-values → `thin` NEC is a lower bound on Cu line cooling.
+
+## 5. v1 upgrade list (fixed now; added in D1–D4 regardless of v0 agreement)
+Molecular transport (conduction incl. reactive, viscosity); wall heat exchange; two-way target coupling with back pressure
+and recondensation; Kurucz line list for Cu I/II NEC; Voigt line shapes with Stark widths; V3/V5/V8b/V13 verification cases.
+
+## v1 extension declared 2026-11-19 13:30 (UTC+8), before any hydro result: energy-limited phase explosion
+- Motivation: (i) v0 discarded the over-cap enthalpy flux (23 µJ at high fluence, it0), so the target model did not conserve energy; (ii) the core-energy diagnostic (STATE 08:35) and Gojani 2008 crater depths point to an under-predicted vapour mass.
+- Model (registry phase_explosion_model): m_pe = q_over/L_v at T_cap, injected with the Knight state at T_cap. This is an upper bound on the vapour, because droplets are not modelled. The v1e results (pe off) are the lower bound, and both bracket the vapour fraction.
+- Target-model effect, unshielded: high fluence 3.2 → 8.1 ng, low fluence 1.0 → 1.6 ng; the energy budget closes exactly.
+- Expectation, declared now: a lower specific energy of the emitting core at t_ref and a faster late decay at high fluence. This is reported whatever the outcome.
+
+### Outcome of the 2026-11-19 v1 extension (recorded 2026-11-20 03:00, after the results)
+As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v u_v(T_cap), which is inconsistent with its own sonic boundary condition (STATE 2026-11-20 03:00). Read consistently, with vapour capped at the choked flux and the excess as droplets, it reduces to PE off for the gas. Its declared expectations are therefore untestable, and its results are withdrawn. No replacement model is fitted to the data.
+
+## Diagnostic declared 2026-11-20 06:50 (UTC+8), before the data: is LTE ionisation balance valid in the emitting core?
+- Question: the model's Cu I line emission stays flat at high fluence because LTE Saha balance turns Cu II into Cu I as the core cools (STATE 2026-11-20 06:00). In an expanding plasma, recombination can lag (frozen ionisation), which would leave fewer Cu I atoms and a faster line decay.
+- Test (T020): emission-weighted n_e and T of the band emission per frame (scripts/diag_emission.py, existing). Three-body recombination time τ_3br = 1/(α_3 n_e²), α_3 = 8.75e-39 T_e[eV]^-4.5 m⁶ s⁻¹ (NRL Plasma Formulary). Flow time t_fl = t (time since the pulse). McWhirter bound n_e ≥ 1.6e18 √T[K] ΔE[eV]³ m⁻³, with ΔE = 3.82 eV (Cu I 510.6 nm upper level).
+- Declared reading: if τ_3br > 0.1 t_fl at the high-fluence frames ≥ 400 ns, LTE ionisation balance is not justified there, and the next step is a separately pre-registered time-dependent ionisation post-processing. If τ_3br ≪ 0.1 t_fl at all frames, LTE stands and the plume cooling and dilution in the hydro is the remaining suspect. No emissivity change and no parameter choice follow from this card.
+
+## v1j extension declared 2026-11-24 08:20 (UTC+8), before any hydro result: droplet evaporation bounds (user choice "1", 2026-11-24)
+- Motivation: the high-fluence emitting core stays 16–25 kK (T020), because its specific energy is high (≈ 44 MJ/kg, ≈ 1 ng of Cu). Explosive boiling ejects mostly condensed droplets (STATE 2026-11-20 03:00), which the model has none of. If the droplets evaporate in the plume, they take latent heat from the gas and add Cu atoms.
+- Bracket, no free parameter fitted:
+  - **Lower bound:** no droplets (the existing v1i/v1e results).
+  - **Upper bound (v1j, case v1dr_*):** droplet mass m_d = removal − vapour. Removal = cu_removal_efficiency × E_pulse × ρ_solid, with 2000 µm³/mJ from Semerok 2001 (grade C, order of magnitude; other λ/τ/spot). Vapour = this iteration's target-model vaporised mass. This gives m_d ≈ 6.4 ng (high) and 5.2 ng (low). All of m_d evaporates instantly inside the Cu core (Y > 0.5), in proportion to ρY, uniformly in time from the end of the pulse (t_peak + FWHM/2 = 85 ns) to t_ref = 300 ns. **Window revised before any production run:** the first draft used the pulse FWHM (25–85 ns). A cloud smoke test (smoke grid, 0–300 ns, no comparison with experiment) showed that dumping ~6 ng into the ~0.05 ng early vapour during the pulse suppresses breakdown (gas absorption at 60 ns 0.07 µJ vs 156 µJ) and floor-clamps the cold cells. That confounds ignition with the late-cooling question this test asks. Explosive-boiling droplets are slow (10–100 m/s) and reach the plume after the pulse anyway. The droplets arrive at rest with e_vap(ρ, T_cap, Y=1) − L_v(T_b), so the gas pays L_v. L_v at T_b overstates the latent heat near T_cap, which keeps this an upper bound on the cooling.
+- Runs: high G0 Picard it0–it2 (thin) and low G0 it0–it1 (thin), v1j build, tables v1c, image_v2, core_energy, shock_track, diag_emission. Picard as before.
+- **Declared expectations, read whatever the outcome:**
+  - (a) Lower specific energy and T_emw of the core at t_ref = 300 ns than the lower bound, at both fluences.
+  - (b) A faster late decay: L(700)/L(300) at high fluence below the lower bound's 0.66 (experiment 0.13).
+  - (c) Shock radius at 500–700 ns within 10% of the lower bound, because the energy sink is ≲ 30 µJ of ~260 µJ absorbed.
+- Reading: if (b) brings high fluence within a factor 2 of the experiment, condensed-phase loading is a sufficient mechanism within the bracket. If not, even the upper bound cannot explain the slow decay, and the remaining explanation is outside this 2-D LTE model (mixing/turbulence). That would be reported as a model limitation. No intermediate droplet fraction is fitted.
+
+## v1k extension declared 2026-11-24 (UTC+8), before any v1k hydro result: Knight evaporation with back pressure; plume lift metric
+- **Model change (pre-declared v1 item, §5 above and PLAN v3 §3.2):** the Knudsen-layer jump uses Knight's relations at the exit Mach number M set by the gas pressure of the wall cell, p_w: sonic (M = 1) for p_w ≤ 0.206 p_sat(T_s), subsonic for 0.206 p_sat < p_w < p_sat, and ṁ = 0 for p_w ≥ p_sat. No new parameter (kinetic theory, γ = 5/3). The solver applies it with the current p_w each step; the target model uses p_w(t, r) of the previous Picard iteration for the latent cooling (it0: sonic, as before). Recondensation is not modelled: this keeps the vapour an upper bound. Build v1k, user parameter BACKP; BACKP = 0 must be bit-identical to v1j (droplets off). Cases v1bp_high / v1bp_low.
+- **Why now:** a model-internal pathology, found in the T018c 62 ns field extract (high, it2; thin and trap): the wall cell on the beam (r < 10 µm) holds 6–7×10³ kg/m³ of Cu at 7–11 kK, under 72–89 kK gas at ~14 kbar, and > 90% of the absorbed laser power is deposited within 2 µm of the face. A sonic Knight source feeding a cell whose pressure is 10–100× p_sat is inconsistent with the Knight relation itself. The prompt for looking was the shape comparison with S4 (user, 2026-11-24); the fix is the pre-declared model item, not chosen to match the frames.
+- **Surface row of the S4 crops, from the frames alone (scripts/exp_surface_rows.py, results/surface/):** the lower emission edge stays fixed while the plume grows upward (high: 10% edge at row 71.0 ± 1.2 over 150–740 ns; low: 50.8 ± 3.1), so it is the occluding face. Bracket for the face row: [lower50, lower10] (blurred step; intensity at the face ≤ peak). Paper Fig. 2 to be checked on the workstation (network policy blocks the publisher here); if it gives a surface position outside the bracket, that is reported and the metric below is recomputed with it.
+- **New shape metric S1 (descriptive, gain-free), declared now:** emission-peak lift above the face. Experiment per frame: lift_min = (lower50 − peak)·px, lift_max = (lower10 − peak)·px. Model: band-b image, thin and sa, baseline defocus, face at the bottom edge (scripts/peak_lift.py). Pass if the model lift ≥ lift_min in ≥ 70% of the frames 150–630 ns. Current v1j-equivalent baseline (T016e): 0/20 (high, median 91 vs 178 µm), 0/11 (low, 60 vs 101 µm).
+- **Declared expectations, read whatever the outcome:**
+  - (a) Model-internal: the wall-cell density on the beam at 40–80 ns stays below 500 kg/m³, and the absorbed laser power in z < 5 µm at the pulse peak falls below 50% of the column total (T018c: > 90%).
+  - (b) S1 lift rises above the baseline at both fluences (direction only; no size promised).
+  - (c) Report as before: L(700)/L(300) (high), shock radius vs Fig. 3d, core specific energy and T_emw at t_ref, ConsToPrim count.
+- **Reading:** if (a) holds but S1 stays < 50% of lift_min, the face-pinned emission is not caused by the source layer alone; the next pre-declared candidates are the converging beam ("会聚射线管", PLAN §3.2 sensitivity) and the 3-D end-face effect (PLAN §3.3), each declared separately before it is run. If (a) fails, the near-wall resolution is the suspect (G1 member in T023). Nothing is tuned to S1.
+
+## v1m extension declared 2026-11-24 ~15:40 (UTC+8), before any v1m hydro result: two-temperature avalanche breakdown (user choice)
+- **Why:** STATE 2026-11-24 15:00. The model diverges during the pulse: it ignites late (~30 ns) and at the face, while the experiment shows an early, elevated emitting core and an early shock about 20 ns ahead. The 0-D prototype (fresh Knight vapour, 68 kg/m³, 4.7 kK, 1.7 GW/cm²) does not ignite in 30 ns under single-T LTE (α = 2.8 m⁻¹), but ignites in about 3 ns by Cu electron avalanche (T_e ≈ 1.2 eV). The user chose this upgrade (2026-11-24) over radiative transfer. It is outside PLAN v3 §3.4, which is recorded as a scope change by the user.
+- **Model (build v1m, BD_ON, cases v1bd_*):** while the pulse is on (t < t_peak + 1.5 FWHM), the Cu cells (Y > 1e-3) carry non-equilibrium electrons n_e,neq ≥ n_e,LTE (tracer 2).
+  - Quasi-steady T_e: inverse-bremsstrahlung power per electron = elastic loss 3(m_e/M)ν_m·(3/2)k(T_e − T_h) + ionisation power k_i n_0 χ.
+  - Electron–neutral momentum-transfer cross-section σ_en_Cu = 1e-19 m², registry grade C.
+  - Lotz electron-impact ionisation of Cu I: registry lotz_a_cu, grade B.
+  - Three-body recombination by detailed balance with Saha(T_e). Cu I partition function from the 2S + 2D levels; Cu II ground state only.
+  - The 1064 nm absorption is max(α_LTE, α(n_e,neq, T_e)).
+  - Ionisation above LTE holds χ per electron outside the LTE EOS; the transfer is energy-conserving and booked as E_bd_store.
+  - After the pulse the store relaxes to LTE.
+  - Declared simplifications: only Cu avalanches (air ionisation at 12–15 eV is slower and ignored); electron thermal energy above T_h is neglected in the EOS; a quasi-steady T_e; the local intensity is lagged one step.
+- **Sensitivity, not tuning:** σ_en_Cu at the registry bounds (3e-20, 3e-19) for high it0 only, reported whatever the outcome.
+- **Declared expectations, read whatever the outcome:**
+  - (a) Gas-absorption onset earlier than v1k. Onset = E_gas_abs reaching 1 µJ; prototype estimate 5–10 ns earlier, bounded by the vapour appearing at about 20 ns.
+  - (b) Shock radius at 25–70 ns closer to Fig. 3d than v1k. Direction only.
+  - (c) S1 lift and the second-moment height σ_z at 150–630 ns: report the change from v1k. No pass expected from (a) alone.
+  - (d) Report L(700)/L(300) (high), T_emw and core specific energy at t_ref, and the late shock.
+- **Reading:**
+  - If (a) and (b) hold but S1 and σ_z do not move, ignition timing is not what sets the morphology, and radiative transfer (the user's alternative) is next.
+  - If (a) fails (no earlier onset), the 2-D ignition is limited by vapour supply, not by electron kinetics.
+
+### Outcome readings recorded 2026-11-24 ~16:10 (after the results)
+- **v1j droplet upper bound (T021):**
+  - High it2: T_emw at 300/500/700 ns is 8.7/7.6/7.1 kK against 25.3/19.9/16.9 kK, and the core specific energy is 4.5 against ≈ 44 MJ/kg. (a) holds.
+  - L(730)/L(300) (sa) is 0.155 against 0.636; the experiment is 0.107. (b) holds: within a factor 2, a sufficient mechanism inside the bracket.
+  - Axial shock at 500–700 ns: ±0.0% against the lower bound. (c) holds.
+  - S1 (sa): median 177 µm. High: 7/20 frames (fails the 70% rule). Low it1: 8/11 frames (passes).
+  - Low it1 L(1035)/L(300) is 0.193 against 0.113 for the lower bound (experiment 0.027). The late decay at low fluence gets slower; see the low-it1 energy-floor note.
+  - σ_z at 300 ns: 79 µm (high), 65 µm (low), against 151 / 94 µm in the experiment. Still small.
+- **v1m two-temperature breakdown (T024 high it0, early fields):**
+  - Onset (1 µJ) at 27.5 ns against 29.0 ns: (a) holds, but small.
+  - From 35 ns on, E_gas_abs, E_kin, E_wall and the near-wall fields match v1k within 2%. (b) is not met; the early shock is unchanged.
+  - Reading: ignition timing does not set the morphology. T024 is stopped as uninformative; the data is kept.
+
+## Combination declared 2026-11-24 ~16:10 (UTC+8), before any result: v1k back pressure + v1j droplet upper bound (cases v1bpdr_*)
+- Both components were pre-declared separately. This is their joint run; no new parameter.
+- Expectations, read whatever the outcome:
+  - (a) High L(730)/L(300) within a factor 2 of the experiment, as T021.
+  - (b) S1: report the frame fractions, high and low.
+  - (c) σ_z: report it; no pass expected.
+  - (d) Shock at 500–700 ns within 10% of T023 v1k.
+- Low-fluence decay: report it against T021 low. If the low-it1 energy-floor clamp recurs, report it; no fix mid-test.
+
+## v1n correction declared 2026-11-24 ~17:15 (UTC+8), before any v1n result: energy-limited droplet release
+- **Why:** the v1j release is time-uniform, so it does not check whether the gas can pay L_v. At low fluence the core is too cold, and the floor clamp adds energy: T021 low it1 +1.74 µJ, T025 low it0 +1.14 µJ, both inside the window. The bound then holds more cooling than the energy allows, and it is not energy-consistent.
+- **Model (DROP_TB > 0, cases v1bpde_*):** in each cell, the droplet mass released in a step evaporates only as far as the mixture stays at or above T_boil (registry cu_T_boil, 2835 K, grade C). It arrives at rest with e_vap(T_cap) − L_v, as in v1j. The rest stays condensed: it is removed from the bound and booked as M_drop_condensed. No new parameter. With DROP_TB = 0 the results are bit-identical to v1j/v1k.
+- **Declared expectations, read whatever the outcome:**
+  - (a) The droplet-window energy residual at low fluence is < 0.2 µJ, against 1.1–1.7 µJ.
+  - (b) Low fluence: report L(1035)/L(300) and M_drop_condensed. The direction is not predicted. Less cooling could slow the decay, while the absence of the spurious floor energy could speed it up.
+  - (c) High fluence: L(730)/L(300) within a factor 2 of the experiment is expected to survive, because the high core can pay.
+  - (d) S1 and σ_z: report them.
+- This is a consistency correction of the v1j bound. It is not chosen from the comparison: the trigger was the closure residual.
+
+## v1p correction declared 2026-11-24 ~20:25 (UTC+8), before any v1p result: vapour exit momentum (user choice "先做第1个", with the instruction: no tuning, physics only)
+- **Physics:** the vapour leaves the Knudsen layer with the Knight exit velocity u_v = M·c_v, normal to the face. M is set by the back pressure (v1k), and c_v = √(γkT_v/m) with γ = 5/3. Its momentum flux ṁu_v has been left out since the 11-17 engineering correction, which injected only mass and stagnation enthalpy. That correction was made under the sonic, uncapped source; the ConsToPrim repairs then arose with the PE source at 21× the choked flux. With back pressure the flux is choked or subsonic. v1p restores the dm·u_v momentum in the wall cell. The energy is unchanged, since h_v already contains u_v²/2. No new parameter. VMOM = 0 is bit-identical to v1n. Cases v1bpdem_* = v1bpde_* + vapour_momentum.
+- **Motivation (descriptive, from the comparison):** the experimental emission aspect ratio σ_z/σ_x is ≈ 1.07, against ≈ 0.63 in the model. Blur cannot explain both widths. This motivated looking at the missing forward momentum, which is a known omission and not a fitted quantity.
+- **Declared expectations, read whatever the outcome:**
+  - (a) Momentum injected (P_vap_mom) is reported. ConsToPrim count and closure no worse than v1n (T026).
+  - (b) σ_z/σ_x at 300 ns: report the change from T026. The direction is expected up, but the size is not predicted and may be negligible, because ṁu_v ~ p_v is small against the plume pressure.
+  - (c) S1, L(730)/L(300) (high), L(715)/L(300) (low), shock at 500–700 ns: report them.
+- **Reading:** if (b) changes by < 5%, vapour momentum is not the missing elongation mechanism. The next candidate is then droplet kinematics, with the measured 344 m/s as an independent input (declared separately), then radiative transfer.
+
+### Reading recorded 2026-11-24 23:40 (after the results): T026 v1n high it1
+- L(730)/L(300) (sa) is 0.146 against 0.107 in the experiment; T021 gave 0.155. The energy-consistent bound keeps the high-fluence decay within a factor 2. PREREG v1n (c) holds.
+- S1 median 166 µm, 1/20 frames. σ_z/σ_x at 300 ns: 77/117 µm.
+
+## v1q extension declared 2026-11-24 ~23:45 (UTC+8), before any v1q result: droplets evaporate at the measured spatter top
+- **Source (an independent measurement, not the S4 comparison data):** the paper's pump-probe shadowgraphy gives the rise speed of the molten-copper spatter top as 344 m/s (high) and ≈190 m/s (low). At high fluence the height is stable after 500 ns. The authors find the bright high-temperature plume centre coincides with the spatter top and interpret it as evaporation on entry. Verbatim quotes are in data/exp/paper/droplets_notes.md; registry cu_spatter_speed_high/low and cu_spatter_plateau_high, grade B.
+- **Model (DROP_VD, DROP_TPL; cases v1bpdk_* = v1bpde_* + spatter kinematics):** the v1n droplet mass and window are unchanged: launch at t_peak + FWHM/2 from the face, release until t_ref, energy-limited. The release is restricted to the grid row that holds the spatter top z_d = v_s (t − t_launch), which stops at the plateau time where one is measured. Within that row the mass is spread over Cu-core cells (Y > 0.5) in proportion to ρY. No free parameter. The cell-row placement is the spatial discretisation. The window is kept so that only the location changes against v1n.
+- **Caveat, declared:** the spatter-top speed is an edge speed, not a droplet speed distribution. Placing all droplets at the front is the extreme of "evaporation on entry to the hot core". The opposite extreme is v1n, release throughout the core. The two bracket the location.
+- **Plan change, recorded:** the overnight rule ran v1q only after T027 (b) failed. It runs now in parallel because 16 cores are idle. It is an independent mechanism, and its reading does not depend on T027.
+- **Declared expectations, read whatever the outcome:**
+  - (a) Closure and the droplet-window residual as in v1n (< 0.2 µJ).
+  - (b) σ_z/σ_x and S1 against T026: the direction is expected up, the size is not predicted.
+  - (c) L ratios and shock: report them.
+- **Reading:** if σ_z/σ_x moves by < 5%, the location of the droplet sink does not set the elongation either. The remaining candidate is then radiative transfer (absorption front up the beam), which is declared separately and decided by the user.
+
+## v1r extension declared 2026-11-25 ~09:25 (UTC+8), before any v1r hydro result: droplet location from flight time and evaporation time (user decision 2026-11-25 "先做液滴空间分布的折中，按飞行时间和蒸发时间定")
+- **Model (DROP_A0, DROP_RL; cases v1r_* and the scan v1r{10,30,100}n_*):** the v1n droplet mass, launch window and energetics are unchanged (launch from the face at a constant rate from t_peak + FWHM/2 to t_ref; vapour enters with e_vap(T_cap) − L_v; mixture energy-limited at T_boil). Each 1-ns launch bin is one parcel of equal droplets of radius a0. It flies drag-free at the measured spatter speed (Stokes time ≫ 1 µs). In the grid row it is in, the droplets are spread over the Cu-core cells (Y > 0.5) in proportion to ρY, as in v1n/v1q. Each droplet is held at T_boil and loses mass at Q/L_v. Q = 4πa²q, with 1/q = 1/q_FM + a/K. q_FM = ¼ ρ v̄_heavy [ε(T) − ε(T_b)], with ε = e + p/(2ρ) and accommodation 1 (an upper bound). K = ∫_{T_b}^{T} κ dT (continuum, Nu = 2, opt.bin κ). Mass the gas cannot pay for (the T_boil limit) stays on the droplets. Droplets leaving the domain or surviving to the end are booked airborne (budget M_drop_airborne; droplets.csv). Registry: droplet_heat_model, droplet_size_model, rp_drop_over_jet.
+- **Droplet size, the one physical input that is not measured:** a0 = 0.945 × h_melt. This is Rayleigh–Plateau breakup of a crown rim whose diameter equals the area-mean maximum melt depth of the target model of the same Picard iteration. No size is taken from the plume images. Unshielded high-fluence target model: h_melt = 4.4 µm (axis 6.9 µm), so a0 ≈ 4 µm. The shielded value is computed per run.
+- **Sensitivity scan, declared now and reported whatever the outcome:** fixed radii of 10, 30 and 100 nm. These are not fits. The reported v1r member is v1r_* (melt_rp). No scan member will be adopted because it matches the experiment better. A scan member that matches better would only show which droplet size the observed decay needs; that size is a prediction to test against the deposited-NP sizes (to be extracted from the paper by Codex).
+- **A-priori estimate (scripts/droplet_evap_estimate.py, results/droplets/evap_estimate.csv; core states of T023/T026):**
+  - Full evaporation takes 0.1–1 µs for a = 10 nm (high, 100–200 ns), about 10–500 µs for a = 1 µm, and longer for a = 4 µm.
+  - The integral ∫q dt over 100–500 ns gives an evaporated fraction of ≈ 3×10⁻⁸ m / a.
+- **Expectations, declared:**
+  - (a) Mass closure: M_launched = M_evaporated + M_airborne to 1e-6. Energy closure as in v1n.
+  - (b) For the melt_rp member: evaporated droplet mass ≲ 2% of the launched mass, so L(t)/L(300) close to T023 (v1k, no droplets), not to T026. If this holds, the v1n fast decay is physical only if the ejecta are ≲ 30 nm fragments. Report that plainly; do not adopt v1n as the physical model on the decay alone.
+  - (c) Scan: the evaporated fraction falls with a. For 10 nm the decay is expected between T026 and T029. Report σz/σx, S1 and L ratios for every member.
+  - (d) Independent check against the measured spatter top: the model's highest parcel that still holds more than half its mass, against the measured rise (344 m/s) and the high-fluence plateau after 500 ns. A plateau that the model does not produce is reported as a mismatch, not adjusted.
+- **Runs:** one Picard iteration seeded with the T026 shielding of the same fluence (high: T026 it1 → v1r it2; low: T026 it0 → v1r it1), so that each v1r member and T026 at that iteration differ only in the droplet location rule.
+- **Limitation, declared:** the parcel state is not in the restart files. A v1r run that stops is restarted from t = 0.
+
+## v1s extension declared 2026-11-25 ~14:40 (UTC+8), before any v1s hydro result: recondensation of Cu vapour on the target
+- **Why (diagnosis, not a fit):**
+  - In every model the emitting core sits on the face as a half-dome.
+  - A uniform emitting hemisphere on a wall projects to σz/σx = √(19/64) ≈ 0.55, about 0.6 after the 250 µm blur. That is the model value: 0.60–0.69 across all 18 imaging scenarios of T026 high it2, so the imaging choices are not the cause.
+  - The experiment's core is detached from the face, with aspect 1.07.
+  - The models have evaporation but no return flux. After the pulse the face cools to about T_m, p_sat(T_s) collapses, and kinetic theory then requires the dense near-wall Cu vapour to condense.
+  - Estimate: at 5 kK the effusive speed is √(kT/2πm) ≈ 320 m/s, so a 100 µm layer empties in ~0.3 µs.
+- **Model (COND_SIG, COND_TB; registry recondensation_model, cu_condensation_coeff = 1):**
+  - Net Hertz–Knudsen Cu mass flux from the first gas cell into the face: j = σ[ρY √(kT/2πm_Cu) − p_sat(T_s) √(m_Cu/2πkT_s)], applied when j > 0.
+  - p_sat uses the same Clausius–Clapeyron as the target model.
+  - It is applied only in steps where the Knight source does not evaporate, so the two are not double-counted.
+  - Each kg removed takes e_Cu + p_Cu/(2ρ_Cu) plus its kinetic energy out of the gas, booked as a negative source.
+  - The latent heat released into the target is not fed back: the estimated surface rise is < 10 K for 300 ns at 1.5e8 W/m².
+  - σ = 1 is the measured value for clean liquid metals and the kinetic upper bound. No value of σ will be chosen from the results.
+- **Runs (T031):**
+  - v1s = v1n + recondensation (cases v1s_*).
+  - v1rs = v1r with melt-depth droplets + recondensation (cases v1rs_*); this one is physically consistent with T030.
+  - Both are seeded with the T026 shielding as in T030: high it1 → it2, low it0 → it1.
+- **Expectations, declared, read whatever the outcome:**
+  - (a) Mass and energy closure as before. M_recondensed is booked in budget.csv.
+  - (b) σz/σx rises against the same-iteration base (T026 for v1s, T030 rp for v1rs), and S1 lift rises. A rise < 5% means recondensation does not detach the core.
+  - (c) L ratios: direction not predicted. Removing Cu lowers late emission, but the near-wall gas was dim anyway.
+  - (d) Report the recondensed mass against the evaporated mass.
+
+## T033 OAT declared 2026-11-25 ~18:30 (UTC+8), before any result: sensitivity of the reported model v1n over declared registry uncertainties
+- **Purpose:** an uncertainty band for the reported model, and a test of whether any input within its declared range can change the morphology (σz/σx). This is not a fit. No value from these runs will be adopted or reported as "best".
+- **Members, one input moved at a time.** Cases v1bpde_high and v1bpde_low, one Picard iteration seeded as in T030. Ranges are the registry's, except where stated:
+  - cu_removal_efficiency (droplet mass): ×1/3 and ×3. The registry says "order of magnitude"; half an order is declared.
+  - cu_A1064_RT: 0.015 and 0.05.
+  - f_Tcap: 0.85 and 0.95 (registry: scenario).
+  - sigma_en_Cu: 3e-20 and 3e-19 (variant tables).
+  - gaunt_ff: 1.5 (variant tables).
+- **Mechanism:** `overrides:` in the batch spec. The values are recorded in overrides.json next to pluto.ini, and the run's registry hash changes.
+- **Reading, declared:**
+  - For each member report the change against T026 at the same iteration in L500/L300, L730/L300 (high) or L715/L300, L1035/L300 (low), σz/σx at 300 ns, and S1.
+  - If no member moves σz/σx by more than 10%, the half-dome morphology is insensitive to the model's uncertain inputs, which points to missing physics (radiative transfer is declared next).
+
+## 2026-11-25 ~21:30 — Radiative-transfer candidate deprioritised (a-priori estimate); T034/T035 v1rs OAT declared before any result
+- **Estimate (scripts/vuv_estimate.py).**
+  - Below 175 nm the cold O2 absorbs (Schumann–Runge continuum), so emission there can preheat the ambient gas.
+  - In the thin limit this VUV band carries 13–24% of the emission at 20–30 kK and 3% at 12 kK. It is mostly resonance lines, which the plume largely traps itself.
+  - With the T026 core P_rad of 30–240 W, 0.2 × P_rad × 50 ns deposited in the air within 0.2 mm heats it by only tens of K.
+  - Radiative preheating therefore cannot move the absorption front, and radiative transfer is not pursued as the morphology mechanism now.
+- **Remaining candidates for size and morphology:** laser absorption in the vapour and the energy coupling into the gas. The model plume is about half the experimental size, and half of the incident energy escapes. T033 (v1n) and T034/T035 (v1rs) test whether the declared ranges of the absorption inputs move them: sigma_en_Cu, gaunt_ff, cu_A1064_RT, f_Tcap, and for v1rs also cu_condensation_coeff = 0.3.
+- **T034:** workstation, high fluence, v1rs, seeded from T026 it1 → compare with T031 high_v1rs.
+- **T035:** desk node, low fluence, v1rs, Picard it0 unseeded, with its own baseline on the same node, so compiler differences cancel.
+- **Reading as T033:** sensitivity only, no value adopted. For each input report Δ(L ratios), Δ(σz/σx), Δ(S1), Δ(plume size σx). If no member changes σx by more than 20% or σz/σx by more than 10%, size and shape are structural, and the next step is to audit the energy coupling (laser absorption model and t0 alignment), not to add a new sink.
+
+## t0 alignment declared 2026-11-26 ~00:15 (UTC+8), before any shifted image is made
+- **Evidence that the experimental t = 0 is not the 10%-of-peak point:**
+  - High fluence: the experimental t = 0 frame already emits, and at 20 ns the threshold radius is 236 µm (data/exp/metrics_high.csv). The model has no gas absorption before 25 ns.
+  - Low fluence: the 10 ns frame is saturated, with a radius of 65 µm.
+  - The paper gives no optical definition of t = 0; its delays are set by delay generators and checked on an oscilloscope (data/exp/paper/timing_laser_notes.md, T036).
+  - The registry's t0_convention already declares ±30 ns.
+- **Determination of the offset:**
+  - It comes from an observable independent of the plume images, the high-fluence pump–probe shock radius (main-text Fig. 3d).
+  - Log least squares over all 23 points against the model shock gives Δ = 28 ns, the same for v1n and v1rs (registry t0_offset_shock).
+  - High fluence is used because its ignition is the most robust. Low fluence then tests the same Δ.
+- **Use:** image_v2_t28 renders the experimental frame at t from the model over [t + 28, t + 38] ns (`lipsim.image --t-offset-ns 28`). Δ = 0 is kept as the bracket, and both are reported.
+- **Declared readings:**
+  - Early frames (≤ 150 ns) and the L(t)/L(150) trend against the experiment, for both Δ.
+  - At low fluence the same Δ leaves the shock about 25% small (pre-computed), which is a real deficit in ignition and coupling.
+  - No Δ other than 28 ns will be tried on the images.
+
+## T038 low-fluence ignition sensitivity declared 2026-11-26 ~00:55 (UTC+8), before any result
+- **Problem:** v1rs ignites the low-fluence plume at about 55 ns and couples about 3× too little energy into the gas (shock about 25% small at any t0 offset). The experiment emits by its 10 ns frame.
+- **Members (desk node, Picard it0; baseline T035 low_base on the same node):**
+  - (1) v1m two-temperature avalanche breakdown during the pulse, added to v1rs (case v1rsbd_low). It was declared on 2026-11-24 and judged ineffective on v1k; this is a retest on the reported model.
+  - (2) Pulse-duration reading: "60 ns" in SI Table 1 is not defined as FWHM (T036 found no convention). The alternative reading, a 1/e² full width, gives FWHM = 60 × √(ln2/2) = 35 ns.
+  - (3) Both together.
+- **Readings, declared:**
+  - ignition time, meaning the first time E_gas_abs exceeds 1 µJ;
+  - E_gas_abs at 150 ns;
+  - the shock radius against Fig. 3d with Δ = 28 ns;
+  - σx and the L(t)/L(140) trend.
+- **Use of the results:** no member is adopted for being closer. An interpretation of 60 ns would be adopted only on documentary evidence, such as the laser datasheet's definition of pulse width.
+
+## Waveform scenario declared 2026-11-26 ~02:20 (UTC+8), before any waveform result
+- **Source:** T036 (data/exp/laser/waveform_ipg_ylp_hp_T3_fig6.csv/.json) is a measured oscilloscope trace of an IPG YLP-HP fiber laser (61.7 ns scope width, 22.5 ns rise), digitised point by point without fitting. It is a comparable device of the same family, not the paper's YLPN-1-30×240-100-R; no trace of that laser was found.
+- **Shape:** relative to a Gaussian of 60 ns FWHM (10%-point convention), 10% of the energy arrives at 13 ns instead of 22 ns, and 50% at 42 ns instead of 55 ns. The peak is at 40.5 ns instead of 54.7 ns.
+- **Use:** a scenario under PLAN's pulse-shape row ("MOPA waveform"). Because it is a comparable device, it is reported as a bracket and does not replace the Gaussian baseline.
+- **Implementation:** Laser(waveform=…) in the target model, plus PULSE_TAB with lip_tables/pulse.txt in the solver. The table is shifted so that t = 0 is the 10%-of-peak leading-edge crossing and is normalised to the pulse energy.
+- **Runs (T039, workstation):** v1rswf_high/low, seeded as T031, against T031 v1rs.
+- **Readings, declared:**
+  - the ignition time, meaning the first time E_gas_abs exceeds 1 µJ;
+  - E_gas_abs at 150 ns;
+  - the shock against Fig. 3d (Δ = 28 ns, and Δ refitted for this scenario reported separately);
+  - σx, σz/σx and the L(t)/L(150) trend.
+- **Expected:** ignition about 10 ns earlier. The low-fluence coupling deficit (about 3×) is not expected to close fully.
+
+## S4 defocus calibration (high fluence), recorded 2026-11-26 ~10:30 (UTC+8)
+- **What:** the imaging defocus D is an instrument property, not a model parameter. It is fixed from the earliest high-fluence frames (0 / 20 / 30 ns, σx = 108 / 113 / 117 µm), where the emitting region is far smaller than the blur disc and the frame is PSF-dominated.
+- **Method:** re-blur the unblurred model frames for D = 250…600 µm and match σx of those three frames only. Result: D ≈ 475–500 µm for both T031 (v1rs, Δ = 28 ns) and T039 (waveform). That equals the declared `high` scenario (500 µm), so the declared value is used; no new value is introduced.
+- **Low fluence:** its 10 ns frame (σ = 33 µm) is consistent with the declared `low` scenario (0 µm). The two series use different settings, consistent with the two series being recorded separately.
+- **Transparency:** the d500 images and later-time metrics of T031/T039 had already been computed as part of the declared scenario bracket before this calibration. The calibration uses only the three earliest frames, and the later-time agreement is not used to choose D.
+- **Experimental saturation:** high-fluence frames at 50–160 ns are saturated (n_sat 17–139, peak 255); 180 ns onward is unsaturated. The experimental L at 50–160 ns is therefore a lower bound, and brightness-trend comparisons are normalised at 300 ns (L(t)/L(300)), not at 150 ns.
+
+## T042 high-fluence vertical extent declared 2026-11-26 ~11:40 (UTC+8), before any result
+- **Observation that motivates it (experiment only):** at high fluence the experimental emission grows vertically while it is still PSF-limited sideways. At 0 / 20 / 30 ns, σz = 78 / 92 / 146 µm and σx = 108 / 113 / 117 µm, and the frames are unsaturated. A narrow, tall luminous column forms along the beam during the pulse.
+- **Model fact (T041):** ≥ 99% of the laser energy is deposited within 3.5–6 µm of the face, and the gas above is transparent. With D = 500 µm, the model σz (100–111 µm) is close to the occluded PSF alone, so its intrinsic vertical extent is small.
+- **Members (workstation, seeded and with Picard iteration as in T039):**
+  - (1) v1m two-temperature avalanche on v1rs (v1rsbd_high). Non-equilibrium ionization is the declared candidate for absorption in the plume above the dense layer.
+  - (2) The same on the waveform scenario (v1rsbdwf_high).
+  - (3) The alternative pulse-width reading, FWHM 35 ns (as T038), at high fluence.
+- **Readings, declared:**
+  - the absorbed-power height z90_abs and the Cu fraction (scripts/laser_deposition.py);
+  - σx and σz at D = 500 µm;
+  - L(t)/L(300) from 300 to 730 ns;
+  - the shock against Fig. 3d with Δ = 28 ns, plus a refitted Δ reported separately.
+- **Use:** v1m is adopted into the reported model only if it is physically active (it raises z90_abs above 20 µm during the half-peak window), not because σz moves closer. Member (3) is adopted only on documentary evidence about the pulse-width convention. Otherwise all three are reported as sensitivity.
+- **Ruled out before running (estimate, not implemented):**
+  - Thermal emission from droplets: the v1r droplets stay below z ≈ 225 µm, which is below the emission centroid, so they cannot raise the plume.
+  - A missing wall conduction sink: it is already in the model and removes about 35% of the absorbed energy.
+
+## Occlusion geometry of the synthetic image declared 2026-11-26 ~19:45 (UTC+8), before computing it
+- **Motivation (experiment only):** in every high-fluence frame from 0 to 160 ns the experimental emission reaches 40–60 µm *below* the transferred face row (thr_bottom 97–107 µm above the crop bottom; face row 68, bracket 60.4–69.3). The imaging pipeline instead zero-pads below the face before blurring: no light at all can appear below the face (option O1, a hard cut). O1 is a convention and was never calibrated.
+- **Options:**
+  - O1, hard cut at the face (current).
+  - O2, no cut: light blurred below the face reaches the sensor, as when the target's extent along the line of sight is too short to vignette the cone.
+  - Partial vignetting lies between the two.
+- **Calibration:** use only the earliest frames (0 / 20 / 30 ns, unsaturated, PSF-dominated) with D = 500 µm and Δ = 28 ns, for the T031 and T039 unblurred frames. Readings: σz/σx, and the fraction of light below the face row, compared with the experiment. The option (or the O1–O2 interval) consistent with those frames is used for all later frames.
+- **Use:** later-time σz is reported under the selected convention and under both bracket ends. Later-time agreement is not used to choose.
+
+## T043 emission-height decomposition declared 2026-11-26 ~20:20 (UTC+8), diagnostic only, before any result
+- **Question:** why the model's band-b emission sits in the first ~10 µm above the face until about 50 ns, while the experiment's lifts about 100 µm within 30 ns. Is the near-wall dense layer too bright, or the lifted plume too dim?
+- **Tool:** scripts/emission_layers.py, which uses the imaging's native-cell transfer with self-absorption. Outputs, per snapshot ≤ 200 ns:
+  - emission height percentiles;
+  - the fractions from z < 10, 10–50 and > 50 µm;
+  - the line/continuum split in the near-wall layer;
+  - axial T, ρ, Y, n_e profiles.
+- **Runs:** T031 high_v1rs/it2, T039 high_wf/it2, T026 high_thin_G0/it2.
+- **Use:** the result only identifies the layer and the emission channel. Any physics change it suggests is declared separately, before implementation.
+
+## Continuum charge states in the imaging (v2.1 imaging fix) declared 2026-11-26 ~22:50 (UTC+8), before any re-imaged result
+- **Defect:** forward.band_image builds the continuum (Kramers ff+bf, ∝ z² n_e n_z) from the ions with z = 1–3 only, through the pop-table fields nion_z1..3. The EOS carries Cu up to z = 5 and N/O up to z = 4. The laser absorption (props.alpha_at) and the radiative loss (NEC) already sum over every charge.
+- **Size, from the EOS (Y = 1):** the continuum is understated by ×17 000 at (0.02 kg/m³, 140 kK), ×56 at (0.2, 100 kK) and ×4.9 at (1.5, 90 kK); the error is ≤ 1.1 below 60 kK. T043 shows the plume above the face at 50–135 kK during and just after the pulse, so the lifted hot plume has been rendered too dark.
+- **Fix:** pop.bin carries nion_z1..5 (props.pop_fields), and band_image sums every nion_z it finds; old tables give the old result. The solver inputs (eos.bin, opt.bin) are unchanged, so no simulation is repeated, only re-imaged.
+- **Use:** this is a correctness fix, adopted whatever the outcome. All high-fluence production runs are re-imaged (image_v2c) and reported against the old images.
+- **Known companion defect, declared separately (v1u):** the Cu charge ladder stops at a bare Cu⁵⁺ (Q = 1), and the table ceiling is 150 kK. At 100–140 kK in the low-density plume, 15–69% of the Cu sits in that top stage, and the NIST IPs of Cu VI–IX (103–198 eV) are missing energy sinks. The plume temperature is therefore probably overestimated. v1u extends Cu to Cu IX (bare Cu X), with NIST levels where available and the ground level otherwise, and raises the table ceiling to 3×10⁵ K. It requires new tables and new simulations. It is declared now and run after the imaging fix.
+- **v1u implementation (2026-11-26 ~01:50 UTC+8 on 11-27, before any v1u run):**
+  - Table config configs/tables/v1d.yaml: numerics.eos_stages {Cu: 9}, with the log10 T spacing of v0 extended to 2.99×10⁵ K.
+  - mixture.species uses the NIST levels file of a stage when it exists, otherwise the ground level only (nist_io.read_ground_level, g = 2J+1), which is a lower bound on Q.
+  - scripts/fetch_nist.py now requests the Cu VI–IX levels.
+  - EOS check, Y = 1: e(0.02 kg/m³, 140 kK) goes from 4.3 to 8.0×10⁸ J/kg (Z̄ 4.69 → 6.58); e(0.2, 100 kK) rises 7%; at 1.5 kg/m³, 90 kK, and everywhere below 60 kK, it is unchanged. The change is therefore confined to the hot low-density plume.
+  - Runs (T045): v1rs high and the waveform scenario, seeded as T039, on tables v1d, imaged with v1d.
+  - Use: a completeness fix, adopted whatever the outcome.
+
+## Supervisor feedback 2026-11-27 and T046 near-wall resolution test, declared 2026-11-28 (UTC+8), before any result
+- **Feedback:** the morphology after 150 ns is good. The remaining problem is the early (0–150 ns) plume, which hugs the wall and is too low. The supervisor's hypothesis is that the splashed molten Cu is not coupled to the plume (paper Fig. 4: the spatter top coincides with the plume bottom).
+- **Pre-computed checks (no run):**
+  - Fig. 4e1, high fluence: the spatter top is ≤ 5 µm until 100 ns and 20 µm at 150 ns. The plume bottom is already 25–35 µm at 50–80 ns. The coincidence holds from about 150 ns to 450 ns.
+  - With the model melt mass (≈ 12 ng; ≈ 100 ng if the crown is wide), the kinetic energy at 344 m/s is 0.7–6 µJ, against ≈ 190 µJ absorbed in the gas, and the melt moves at 344 m/s while the plume moves at km/s. The melt cannot lift the plume.
+  - Treating everything below the measured spatter top as opaque, in object space before the blur, on T045 v1rs+v1u: no change at 0–80 ns (the spatter top is < 1 px). At 150–500 ns the centroid rises by 5–42 µm and σz by 2–4 µm, and L falls by 11–49%.
+  - So the spatter can shape the plume bottom after 150 ns (a candidate improvement there), but it cannot produce the early lifted emission. This conclusion is shared by an independent analysis (desk assistant).
+- **T046 (desk; the workstation is off over the weekend):**
+  - The model's brightest early emitter is a 60–100 kK dense layer within about 10 µm of the face, which receives ≥ 99% of the laser energy within 3.5–6 µm, i.e. 3–6 cells of G0 (1 µm).
+  - Test: a paired run of v1rs+v1u at Picard it0, G0 against G0w (0.25 µm cells in the first 20 µm, otherwise G0), to 320 ns.
+  - Readings:
+    - z50, f_lt10 and the near-wall T_5 and Tmax (emission_layers);
+    - z90_abs (laser_deposition);
+    - band-b L(t)/L(300) at 0–80 ns, σz and zc at 0–150 ns (D = 500 µm, Δ = 28 ns);
+    - E_gas_abs(150 ns).
+  - Decision rule:
+    - If G0w moves the 0–80 ns readings by more than 20% (z50, f_lt10, L(t)/L(300)), the early discrepancy is at least partly numerical. Production then moves to near-wall-refined grids.
+    - Otherwise the near-wall layer is resolved and physics must be added. The first candidate is the melt-surface-coupled vapour source (the vapour source rides on the deforming/rising melt, using the measured spatter-height curve as the only input), declared separately.
+
+## Rim occlusion (crater + melt crown line-of-sight shield, imaging v2r) declared 2026-11-28 (UTC+8), before any production result
+- **Physics:** the recoil pressure depresses the melt in the irradiated spot (a crater, as in the paper's "milk crown") and pushes a liquid crown up at its circumference. Seen from the side, the dense hot vapour layer inside the crater, below the crown top, is hidden by the liquid ring. The model starts its gas at a flat face (z = 0) and therefore shows that layer.
+- **Inputs, none fitted to plume images:**
+  - Shield height = crater depth + crown height. The crater depth is the model melt depth (source_meta melt_depth_mean_m, an upper bound on the depth of liquid that can be displaced). The crown height is the measured spatter-top height of paper Fig. 4e1 (shadowgraphy; data/exp/paper/spatter_top_fig4e1.csv, read visually, ±5 µm), on the plume-image clock.
+  - Shield half-width: bracket between the model melt radius (configs/imaging/v2_rim.yaml) and 60 µm, a wide crown (v2_rimw.yaml).
+- **Implementation:** native-grid transfer. Pixels with z < shield height and |x| < half-width are set to zero in object space, before the defocus blur.
+- **Pre-computed bracket (T045 pixel frames, hiding the bottom 10.7 µm row over the full width):** L(t)/L(300) at 0–50 ns falls by 2.0–3.5× (at 30 ns: 4.61 → 1.93, exp 1.00), and the centroid rises by 5–17 µm.
+- **Use:** a geometric completeness fix bracketed by its two ends; reported at both ends. It is not tuned. If adopted, v2r applies to all frames.
+- **Also noted:** the independent analysis (desk assistant) ranks absorption-front detachment (laser-supported detonation) and delayed recombination (non-LTE, over-ionization during the pulse) as the leading physical candidates for the early height and brightness. T042 found no detachment with the avalanche model; T046 tests whether the 1 µm grid anchors the absorption front.
+
+## Absorption-front diagnostic (T049) declared 2026-11-29 (UTC+8), diagnostic only
+- **Question:** why the laser stays at the wall. The experiment's emission core is at 150–220 µm by exp 20–30 ns; in the model ≥ 99% of the laser is absorbed within 6 µm of the face.
+- **Tool:** scripts/absorption_front.py, which reads the solver's own opt table alpha1064 (LTE). Per snapshot ≤ 120 ns, on the columns r = 0, 5, 10 µm, it gives:
+  - the optical depth from the top, and the τ = 1 height;
+  - the optical depth above 20 µm, split into Cu and air;
+  - the state of the upper plume (T, ρ, n_e, Y);
+  - the coefficient it would need for τ ≈ 1 over its own length (α_need = 1/L).
+- **Smoke result (low-res cloud run, before any production result):**
+  - In the upper plume T ≈ 50 kK, ρ ≈ 0.01–0.04 kg/m³, n_e ≈ 4×10²³–1×10²⁴ m⁻³, so α ≈ 1–10 m⁻¹, against α_need ≈ 6–9×10³ m⁻¹.
+  - τ above 20 µm is 0.003–0.008.
+  - So in LTE the upper plume is about 10³ times too transparent for a detached front. Inverse bremsstrahlung scales roughly as n_e n_i T^-3/2, so a detached front at 100–200 µm needs either about 30–100× more mass aloft (n_e ~ 10²⁵) or a much colder, denser upper plume.
+- **Runs (workstation):** T045 high_v1rs_u it2 and high_wf_u it2; the T048 G0w runs when they are ready.
+- **Use:** this decides which physics is examined next. Candidates, each to be declared separately before implementation:
+  - (a) more mass aloft early: ejecta fragments or explosive evaporation of the melt feeding the plume, using measured masses only;
+  - (b) non-LTE effects that raise the absorption at a given density (frozen ionization) or that delay recombination;
+  - (c) neither — the experiment's lifted core is not laser-driven, and the gap lies in the emission or the hydrodynamics instead.
+
+## T049 result and T050 emitter budget, declared 2026-11-29 (UTC+8)
+- **T049 (T045 production, r = 0):**
+  - During the pulse the τ = 1 height is 0.5–1.5 µm. τ above 20 µm is 0.002–0.008, of which Cu 0.001–0.004 and air 0.001–0.003.
+  - Upper plume: T 30–60 kK, ρ 0.008–0.06 kg/m³, n_e 1.6×10²³–1.7×10²⁴ m⁻³, α 0.3–20 m⁻¹, against α_need 5×10³–3×10⁴ m⁻¹.
+  - Conclusion: in LTE, with the model's mass distribution, a detached absorption front is impossible by 3–4 orders of magnitude.
+  - The earlier VUV estimate (2026-11-25) bounds radiative pre-ionization at a few µJ (model E_rad ≤ 6 µJ by 80 ns). That is too little to raise n_e aloft by about 30×.
+  - So the experiment's lifted early core is either not laser-driven at all, or needs a different emitter budget aloft.
+- **T050 (diagnostic):** scripts/emission_species.py gives the thin band-b power by emitter (Cu I, Cu II, N I/II, O I/II, Ar, continuum) and by layer (z < 10, 10–50, > 50 µm) on the T045 production runs to 150 ns.
+  - Smoke result: at 50–70 ns the near-wall layer gives 5–20× the band-b power of the region above 50 µm. Every layer is a mixture of Cu II lines (~30–55%), Cu I lines (~20–35%) and continuum (~15–50%), with N II ≤ 9% aloft.
+- **Use:** this identifies what the lifted core would have to emit. It is followed by a pre-registered sensitivity test of non-LTE ionization (ionizing-plasma lag, which raises the Cu I/II line emission of a hot, under-ionized upper plume), declared separately.
+
+## Ionization lag (imaging bracket v2n, T051) declared 2026-11-29 (UTC+8), before any production result
+- **Basis (Lotz rates, registry lotz_a_cu with NIST IPs):**
+  - Upper plume (30–60 kK, n_e 2×10²³–1.5×10²⁴ m⁻³, from T049): the collisional ionization times are Cu II→III 0.25–120 ns, Cu III→IV 21 ns–260 µs and Cu IV→V ≥ 3 µs, against a dynamic time of about 30 ns.
+  - Near-wall layer (90 kK, 5×10²⁵ m⁻³): Cu III→IV takes about 0.04 ns, so LTE holds there.
+  - LTE puts the upper-plume Cu at Z̄ ≈ 3–4.7, which it cannot reach in time.
+- **Bracket:**
+  - Cells where n_e(LTE)·S_III→IV(T)·t_dyn < 1 take their populations from charge-capped imaging tables v1d_cap2: Cu ladder stopped at Cu III, Cu III partition function set to its ground level.
+  - Other cells keep LTE.
+  - t_dyn ∈ {10, 30, 100} ns (configs/imaging/v2n_t*.yaml).
+  - Effect at fixed state: Cu II rises ×5 at 35 kK, ×30 at 45 kK and ×750 at 60 kK (Y = 1, plume densities).
+  - Imaging only: the solver EOS and energy are unchanged, so this is an emission-side bracket. If it matters, a kinetic ionization model in the solver follows, declared separately.
+  - The Lotz a for the Cu III 3d shell is taken equal to the registered 4.5×10⁻¹⁴ cm² eV² (Lotz's value for most subshells; factor ~1.5 uncertainty).
+- **Smoke test (9×21×3 tables, too coarse to judge):** total L changes by 1–2%.
+- **Readings:**
+  - Band-b L(t)/L(300), σz and zc at 0–150 ns, and from 300 to 730 ns (D = 500 µm, Δ = 28 ns, with and without the rim shield);
+  - the emitter budget above 50 µm (emission_species with --cap-tables).
+- **Use:** a physics bracket. It is not adopted unless a kinetic model in the solver reproduces it.
+
+## S4 vs Fig. 3d time-base consistency (data only) declared 2026-11-29 (UTC+8), before computing it
+- **Fact:** the plume images (S4; image intensifier with its own delay-generator chain) and the shock (Fig. 3d; fs pump–probe with another chain) need not share t = 0. Δ = 28 ns aligned the model to Fig. 3d only.
+- **Test (experiment only, no model):**
+  - The luminous source must lie inside the shock. Blur cannot move light further than the disc radius R = 0.436·D, so a lower bound on the source top is thr_top(above face) − R.
+  - Find the clock offsets δ (S4 label + δ = Fig. 3d time) for which this bound stays ≤ the Fig. 3d shock radius, interpolated, at every S4 frame with t ≤ 150 ns.
+  - D ∈ {475, 500} µm, from the calibration. Face row 68.
+- **Use:** δ_min > 0 means the S4 frames are later on the physical clock than their labels relative to Fig. 3d. That would be reported to the user as a question for the authors, and model–S4 comparisons would be shown at Δ_S4 = 28 + δ as a declared bracket.
+
+## Crater + crown collimation (v1x, T052) declared 2026-11-30 (UTC+8), before any result
+- **Observation (robust to the face row):** at exp 20–80 ns the experimental plume is narrow and tall (σx 113–131, σz 92–148 µm). The model, v1rs+v1u on G0w with the shield, is wide and short (σx 127–154, σz 73–89 µm).
+- **Mechanism:** the recoil-pressure crater and the melt crown around it (paper: "milk crown", Fig. 4e1 spatter top) form a cup that confines the early lateral expansion of the dense vapour and turns it upward.
+- **Implementation (solver build v1x):**
+  - The z = 0 face of the domain is the crater floor.
+  - The solid region is (r ≥ R_c and z < D) or (R_c ≤ r < R_c + W and z < D + h(t)).
+  - D = model melt depth (source_meta melt_depth_mean_m), R_c = model melt radius (melt_radius_m), W = D (declared, not tuned).
+  - h(t) = the measured spatter-top height (data/exp/paper/spatter_top_fig4e1.csv) on the solver clock, t_model = t_exp + t0_offset_shock.
+  - Solid cells mirror the nearest fluid cell across the nearest wall face with the normal velocity reversed (reflective wall; PLUTO internal boundary). They are transparent to the laser, which reaches the unchanged target-surface model. No new parameter.
+  - Known limitations: static rim of depth D from t = 0 (an upper bound on the early confinement); mass and energy that enter wall cells are not booked.
+- **Runs (T052, workstation):** v1rsx_high (= v1rs+v1u + walls) on G0w, seeded as T048. Compare with T048 high_u_G0w. Imaging v2r and v2rw (shield), Δ = 28 ns, D_defocus = 500 µm.
+- **Readings:**
+  - σx, σz and L/L300 at exp 0/20/30/50/80/150/300/500/730 ns;
+  - the shock log-RMSE at Δ = 28 ns and at the best Δ;
+  - emission_layers z50/z90.
+- **Use:** adopted only if it moves the early σx down AND σz up toward the experiment without spoiling ≥ 150 ns (σx within ±10%, L730/L300 not worse by more than 0.05) or the shock (log-RMSE ≤ 0.10). Otherwise it is reported as a tested-and-rejected mechanism.
+
+### 2026-11-30: T052b waveform member (declared before any T052 result)
+- Same as T052 but with case v1rswfx_high (the waveform scenario of v1rswf plus crater/crown walls), as the T048 pair high_u/high_wf. Comparison reference: T048 high_wf_G0w. Same adoption rule. It is only a robustness check: it decides nothing alone, and if it disagrees with T052 the more conservative conclusion counts.
+
+## Evaluation window amendment (user / paper author, 2026-11-30), declared before any T052/T052b result
+- The author says the S4 frames before 80 ns may not be stable. The research target remains the plume's wall-hugging shape and its height.
+- **Primary window for T052, T052b, T053 and later mechanisms:** S4 frames with 80 ≤ t ≤ 300 ns (plume clock, Δ = 28 ns).
+  - Height: σz.
+  - Wall-hugging: the aspect ratio σz/σx (face-row independent).
+  - Secondary, with the face-row bracket 60.4–69.3: the height of the brightness-weighted centroid and of the row-sum peak.
+- **Frames < 80 ns:** still reported, but they no longer enter any adoption decision. This replaces "early σx down AND σz up" in the T052 rule.
+- **New T052 adoption rule:**
+  - Over the primary-window frames, σz and σz/σx both move toward the experiment, on average and in at least 2/3 of the frames.
+  - No spoiling: ≥ 150 ns σx within ±10% of the reference run; L730/L300 not worse by more than 0.05; shock log-RMSE ≤ 0.10.
+  - The same rule holds for T052b (robustness member) and T053.
+
+## T053 v1x bracket and convergence (declared 2026-11-30, before any T052 result)
+- **high_xr_G0wr:** v1rsx_high on G0wr (0.5 µm radial cells to 30 µm; the wall is about 9 cells thick instead of 2). This is the radial convergence check of T052. If the primary-window σz or σz/σx differ from T052 by more than 10%, T052 is not converged and G0wr becomes the v1x grid.
+- **high_xw_G0w:** v1rsxw_high, with the crown at the wide-rim radius (60 µm, the same single value as imaging v2_rimw) and the rest as T052. This is the wide end of the crown-radius bracket; T052 (crown at the melt radius) is the narrow end. Both ends are reported. If adopted, the bracket is reported, not a chosen radius.
+
+## Long-time shock (T054) declared 2026-11-30 (UTC+8), before any far-field result. Diagnostic for the supervisor, not a fit
+- **Request:** the paper author asked for the shock speed over a long time with the current best model: the initial speed, when it decays to the sound speed, and when it disappears.
+- **Model:** T048 high_u_G0w (v1rs + v1u, G0w; the reported best model; the rim shield only affects imaging) for 0–800 ns as it stands.
+- **Far-field continuation (solver build v1y = v1x + an optional remap start; identical without remap_in/):**
+  - At the 800 ns snapshot the state is conservatively remapped by scripts/farfield_setup.py (mass, momentum, total energy, tracer mass) onto a piecewise-uniform grid of 30 mm × 30 mm. Cells are 10 µm up to 1.5 mm, 20 µm up to 4 mm and 40 µm beyond (FF). FFc doubles every cell, as a resolution check.
+  - The run continues to 80 µs on the solver clock.
+  - Switched off, because they are clocked from t = 0 or need the target model after 800 ns: the target source (SRC_ON), recondensation (COND_SIG), droplets (DROP_M), breakdown (BD_ON) and the crown. The face stays a reflecting wall. The laser has long ended. Hydro, EOS and the thin radiation loss are unchanged.
+  - The 800 ns snapshot must still contain the whole disturbance; the script checks this.
+- **Definitions** (scripts/shock_long.py), along the axis and along the face:
+  - Front: the outermost cell with p > 1.002 p_amb. For continuity with Fig. 3d, also p > 1.2 p_amb.
+  - Peak overpressure Δp/p0: over [0.7 R, R].
+  - Speed: local linear fit over 5 snapshots.
+  - c0: isentropic, from the EOS table at the ambient state.
+  - Mach number: both M_v = v/c0 and M_RH from Δp/p0.
+- **Answers:**
+  - Initial speed: the maximum front speed (p > 1.2 p_amb) and the speed at fixed times.
+  - "Decays to the sound speed": M = 1.05, primary, with 1.1 and 1.02 also reported. A shock only approaches c0 asymptotically.
+  - "Disappears": Δp/p0 < 0.01, primary (weak acoustic wave), with 0.05 and 0.02 also reported.
+  - Times are given on the solver clock and on the plume clock (−28 ns).
+- **Reliability:** if FF and FFc differ by more than 20% in a reported time, that time is marked resolution-limited. Δp at the far end is the quantity most sensitive to numerical dissipation.
+
+## T055 radial-resolution control (declared 2026-11-30, after the T053 G0wr shock and before its images)
+- **Observation:** T053 high_xr_G0wr (walls, 0.5 µm radial cells to 30 µm) gives a much faster axial shock than T052 on G0w: R(800 ns) 925 against 812 µm, log-RMSE 0.265 against 0.136. G0wr refines the near-axis plume as well as the wall, so this conflates wall resolution with plume resolution. The radial resolution of the base model was never tested; T046 only refined z.
+- **T055:** v1rs_high (no walls) on G0wr, otherwise as T048 high_u_G0w (build v1x with CROWN_ON 0, which equals v1w).
+- **Reading:**
+  - If T055 differs from T048 by more than 10% in R(800 ns), the primary σz or σz/σx, then the base model is not radially converged, and G0wr becomes the comparison grid for every mechanism.
+  - Otherwise the T053 G0wr change is a wall-resolution effect, and v1x is judged on G0wr.
+  - Either way, no parameter is tuned.
+
+## Crown breakup and crater-only split (v1x2, T056), declared 2026-12-01 (UTC+8), before any result
+- **Why:** T052/T053 show that a rigid, permanent crown over-collimates. The shock is too fast, and the plume is too wide and tall after 300 ns. It gets worse with resolution.
+- **Mass check:**
+  - The model melt volume is π R_c² D = 1.4e-15 m³ (1.1e-11 kg), with R_c 9.57 µm and D 4.79 µm.
+  - Spread as a sheet of thickness δ = V / (2π R_c h(t)) over the measured spatter-top height h(t): δ is 3–4.6 µm while h is 5–7 µm (t ≤ 90 ns, plume clock), 1.0 µm at h = 22 µm (130 ns) and 0.3 µm at 82 µm (300 ns).
+  - The capillary breakup time τ_c = sqrt(ρ_l δ³ / σ) (ρ_l = cu_rho_liquid; σ = cu_surface_tension_liquid, newly registered) falls from about 500–800 ns to 83 ns at 130 ns and 12 ns at 300 ns.
+  - So the sheet cannot survive beyond the time at which its age t − t_0 exceeds τ_c(t), about 110–130 ns plume clock, at h ≈ 15–20 µm. Above that the "spatter top" is a droplet cloud.
+  - The drag of that cloud is negligible: the projected area of all droplets is 1e-10 to 4e-9 m² (4 µm to 100 nm drops) against about 3e-8 m² of plume cross-section. So two-way droplet drag is not pursued.
+- **v1x2:** v1x with the crown wall removed at t_b. t_b is the first time with (t − t_0) ≥ τ_c(t), with t_0 the first nonzero h of the measured curve, computed by lipsim.batch from the curve and the source melt dimensions (no free parameter). The wall cells become fluid with their last mirrored state; the crater stays.
+- **Runs on G0wr (the v1x grid, T053):**
+  - T056a high_xb_G0wr: crown with breakup at t_b.
+  - T056b high_xc_G0wr: crater only, h ≡ 0. This separates the crater's effect on the shock from the crown's; T052 already accelerates the shock at 100 ns, while the crown is only 5–7 µm high.
+  - Bracket for T056a: t_b with σ ± 5% and the criterion at age = 3 τ_c. This is reported if T056a passes; one run is used per declared variant.
+- **Adoption:** the PREREG primary-window rule (σz and σz/σx closer in at least 2/3 of the 80–300 ns frames) plus the no-spoil checks. The references are T055 (G0wr, no walls) for σx and L730/L300, and shock log-RMSE ≤ 0.10.
+
+## Growing crater (v1x3, T058), declared 2026-12-02 00:xx (UTC+8), before any result (review_1202 N2, user-approved)
+- **Why:** T056 shows the lift and the extra shock are locked in before about 120 ns. v1x imposes the final melt depth from t = 0, an upper bound on early confinement. All three independent analyses rank a time-dependent crater first.
+- **v1x3:**
+  - The crater depth D(t) and radius R(t) follow the 1D target model's own melt history in the same Picard iteration (lipsim.target.build melt_history.csv).
+  - D(t) is the area mean over the rings molten by t of each ring's running deepest contiguous liquid layer, kept non-decreasing. R(t) is the outermost molten ring by t. The crown wall thickness is D(t).
+  - Example (target it0, v1rs_high): D = 0.8 / 1.95 / 2.8 / 3.5 / 4.3 µm at 30 / 60 / 100 / 150 / 300 ns solver time.
+  - No free parameter.
+- **Runs (G0wr, reference T055):**
+  - T058a high_xg_G0wr: growing crater, no crown.
+  - T058b high_xgb_G0wr: growing crater plus the crown (measured spatter-top height) on the growing rim, removed at the capillary breakup time (as T056a).
+- **Adoption:** the current PREREG rule against T055 (primary window plus no-spoil checks, shock log-RMSE ≤ 0.10).
+- **Reported but not deciding:**
+  - The detachment metrics (z10/z50/z90, vertical skewness, row-sum peak height, with the face-row bracket) for the experiment and every run.
+  - The best-offset shock RMSE and the signed residuals.
+  - The axial and surface shock radii.
+  - The cumulative injected mass and energy (budget.csv).
+
+### 2026-12-02 00:xx: T058c/T058d robustness members (declared before any T058 result; user asked for full overnight use of the workstation)
+- **T058c high_xg_G0wrr:** T058a on G0wrr (0.25 µm radial cells to 30 µm). This is a radial convergence check. If T058a passes the rule and T058c differs from it by more than 10% in primary-window σz or σz/σx, or by more than 5% in R(800 ns), then T058a is not converged and cannot be adopted on G0wr alone.
+- **T058d high_wfxg_G0wr:** T058a with the measured comparable waveform (as T052b). Reference: T048 high_wf_G0w; the base model is converged between G0w and G0wr (T055). Robustness only: it decides nothing alone.
+
+## B2 upper-bound radiative-loss bracket (v2u, T059), declared 2026-12-02 07:xx (UTC+8), before any result (user choice)
+- **Question:** could radiative loss from the hot Cu plasma, at its maximum thermodynamically allowed level, move the 80–300 ns height and wall-hugging toward the experiment? This is a falsification bracket, never adopted as a model.
+- **Background:** the existing thin NEC (Cu I–II lines plus hydrogenic continuum) gives 1–5% of the deposited laser power. Cu III+ line emission is missing from the data, so the true loss is unknown between thin-NEC and the blackbody bound.
+- **Definition (solver mode NEC_LIMIT = 2 or 3; 0/1 unchanged):**
+  - Per radial column, over the Cu-rich cells (Y > 0.5): the thin loss L_thin = Σ 4π nec_thin Δz, and the thin-weighted temperature T_col.
+  - The blackbody bound is L_bb = 2σ(T_col⁴ − T_amb⁴), two faces.
+  - If L_bb > L_thin, every Cu-rich cell's thin loss in that column is scaled by f = L_bb / L_thin. The column then radiates exactly the blackbody bound, distributed like its thin emissivity.
+  - Air cells keep the thin NEC; the existing floor and limiter are kept.
+- **Variants:**
+  - **UB-a** (NEC_LIMIT = 2): all radiated energy leaves the gas (maximum cooling).
+  - **UB-b** (NEC_LIMIT = 3): half of the extra loss (L_bb − L_thin)/2, the downward hemisphere, is deposited in the same column's dense cold layer. That is the Cu-rich cells below the column's emission-weighted height, in proportion to their mass. The rest escapes.
+- **Runs:** base model v1rs_high on G0wr (as T055), 800 ns. Reference T055.
+- **Reading (pre-declared):**
+  - Radiation is a viable lever only if UB-a or UB-b moves the primary-window mean |Δσz| or |Δ(σz/σx)| toward the experiment by at least 25% of the T055 gap (|Δσz| ≤ 39 µm or |Δ(σz/σx)| ≤ 0.30).
+  - Otherwise radiation is excluded as the main cause, and no full line-transport development follows.
+  - The shock and late metrics are reported, not judged.
+
+## v1x3b ring-wall fix and T060 confirmation (declared 2026-12-02 14:xx, before any v1x3b result)
+- **Defect found:** v1x3 raised the whole outer surface (r ≥ R(t), z < D(t)) as D grows, deleting the gas of a layer up to 0.7 µm thick over the full 1.2 mm floor.
+  - Domain mass drift: T058a −4.4e-12 kg, against T055 +4.7e-13 (equal to its net source) and T056b −1.5e-12.
+  - Estimated swept air: π(1.2 mm)² × 0.7 µm × 1.2 kg/m³ ≈ 3.8e-12 kg, which matches.
+- **v1x3b:** a growing ring wall only, R(t) ≤ r < R(t) + W(t) and z < D(t), with W = D, plus the crown on top for the breakup variant. The surface outside the rim stays flat at z = 0, so the swept volume is negligible (2πRWD ~ 1e3 µm³).
+- **T060:** high_xgf_G0wr (crater only, v1x3b) on G0wr. If cores allow, also high_xgf_G0wrr for convergence.
+- **Rule:**
+  - T058 is not adopted on its own; T060 decides with the same PREREG rule against T055.
+  - Additional requirement: domain-mass drift beyond the net source must be ≤ 2e-13 kg; T055 shows 0.
+  - Agreement with T058a is reported.
+
+## v1x4 conservative walls; T060 runs on v1x4 (declared 2026-12-02 15:xx, before any v1x4 production result)
+- **Why:** the v1x mirror wall is not mass-conservative. In the cloud smoke runs at 44.5 ns, 24–43% of the evaporated Cu is lost (DECISIONS 2026-12-02 15:xx). v1x3b is superseded before it was dispatched.
+- **v1x4 (numerical change only, no physics parameter):**
+  - Solid cells are PLUTO internal-boundary cells (INTERNAL_BOUNDARY + INTERNAL_BOUNDARY_REFLECT). They get no hydro update. After reconstruction, every fluid/solid face gets the exact mirror state (pluto/lip/plm_states.c), so no mass, tracer or energy crosses a wall of any thickness. The upstream mirror fill corrupted walls thinner than NGHOST = 3 cells and is fixed in pluto/lip/fluid_interface_boundary.c.
+  - Conduction and Cu–air diffusion fluxes are zero across wall faces (adiabatic, Cu-tight, as the mirror cells effectively were). No laser, radiation or evaporation source is applied in solid cells.
+  - A cell that becomes solid while the wall grows hands its mass, Cu, momentum and energy to the first fluid cell above it. A released cell keeps cold ambient air, so no Cu is created.
+  - The growing ring (v1x3b geometry) is at least one radial cell wide.
+  - Fix: Init() now zeroes every primitive; vx3 (COMPONENTS 3) had been left unset, which only mattered for the v1x4 wall cells.
+- **Geometry:** unchanged from v1x (static), v1x2 (breakup) and v1x3b (growing ring).
+- **T060 members:** high_xgf_G0wr (growing crater only) on v1x4. If cores allow, also the static crater (T056b geometry) and the static crown on v1x4, to re-measure what the mirror leak did to T052–T058.
+- **Rule:**
+  - The same PREREG adoption rule against T055.
+  - |M_Cu − M_src| ≤ 1% of M_src at 100/300/800 ns, and the domain-mass drift beyond the net source ≤ 2e-13 kg.
+  - Agreement with the leaky v1x/v1x3 counterparts is reported, not judged.
+
+## T061: v1x4 robustness members of the growing crater (declared 2026-12-02 23:xx, before any T060/T061 image)
+- **Members (build_v1x4, same physics as T060):**
+  - high_xg4_G0wrr: radial convergence of the T060 main member;
+  - high_xgb4_G0wr: growing crater plus crown, removed at breakup;
+  - high_wfxg4_G0wr: measured waveform with the growing crater.
+- **Use:**
+  - The adoption of the growing crater (T060 high_xg4_G0wr against T055, current rule) also requires that the G0wrr member gives the same verdict on the primary-window criterion. If the two disagree, the result is "not converged" and is not adopted.
+  - xgb4 and wfxg4 are reported, not judged. Same Cu-closure checks as T060.
+
+## R1 metric-consistency audit (declared 2026-12-03 07:5x, before computing it; diagnostic, does not change the adoption rule)
+- **Finding that motivates it** (scripts/sigma_reach.py on T060 xg4, high defocus):
+  - The model frame has every pixel row above the face (face = bottom row). The experimental S4 crops have the face at row 68 of 81, so 12 rows (~130 µm) lie below the face.
+  - With the model's frame geometry, no source reaches σz = 148 µm: a uniform source 100–300 µm tall centred 250 µm up gives at most ~126 µm. A near-face dark gap up to 100 µm raises the model σz by only 2–6 µm.
+- **Audit:** recompute the experimental σz, σx, σz/σx and L with the same frame_metrics, on the experimental frames cropped to the rows at and above the face row. Use the transferred row 68 and both bracket ends (60.4, 69.3), so the experiment and the model see the same vertical window.
+- **Use:**
+  - Reported next to the current values. The adoption rule and all earlier verdicts stay as declared.
+  - If the cropped experimental σz falls by ≥ 15 µm, the comparison window is a first-order systematic. A matched-window metric would then be proposed for future pre-registrations; it would not be applied retroactively.
+
+## 1203 review: secondary metrics, T063 and E1 (declared 2026-12-03 08:xx, before the pending images of T060 xc4/x4, T059 UB-b and T061)
+- **Secondary metrics, reported for every image set and not judged:**
+  - the σz increment σz(300) − σz(80) (experiment +3 µm);
+  - the absolute σz error at 80 ns;
+  - the near-face trough depth: the minimum of the column-integrated vertical brightness profile between the face and the peak, divided by the peak, on the unblurred and the blurred frame;
+  - the band-b species split by height (Cu I / Cu II / continuum; z < 50 µm against above).
+- **T063, sunk growing crater (v1x4 build, no code change other than the geometry switch):**
+  - solid where r ≥ R(t) and z < D(t), with the T060 melt history, no crown; swept gas is handed up conservatively;
+  - in imaging, the face knife edge is at z = D(t) outside the crater; the rim shield is as T060;
+  - G0wr, 16 ranks, judged with the same rule against T055 and reported against T060.
+  - If its mean σz is lower than T060's by more than 8 µm, T060's gain is declared partly a coordinate-lift artefact, and the sunk crater, if it still passes, becomes the reference geometry.
+- **E1, S4 PSF calibration (instrument model):**
+  - Only the experimental frames at 0, 20 and 30 ns are used, with Δ = 28 ns, against T060 xg4's unblurred frames.
+  - Candidate PSFs:
+    - uniform disk R = 218 µm (current);
+    - Gaussian core + exponential halo with the same σx(730) = 110 µm constraint;
+    - an elliptical disk (R_x, R_z).
+  - The candidate that best matches the early σx, σz and below-face fraction (equal-weight relative error) is selected, then fixed. If no candidate is within 10% on all three, the instrument model is declared unresolved and the early-window results are reported as instrument-limited.
+  - Every later verdict is reported under the current and the selected PSF. The adoption rule itself is unchanged.
+
+## T063 withdrawn before any production run (2026-12-03 08:xx)
+- **Cloud smoke** (sm_x4sg, 45 ns): Cu −0.27%, no NaN. But the sunk geometry raises the outer surface over the whole floor as D(t) grows. Each new solid row hands a full row of ambient air to the row above, which sets off a pressure pulse and adiabatic cooling of the air on the wall to 200–213 K, below the table floor.
+  - The result is 1.85 million ConsToPrim repairs and a collapsed dt.
+  - The domain mass bookkeeping also gains 8.5e-14 kg per row (solid placeholder air).
+  - This is an artefact of representing a sinking floor as a rising surface.
+- **Why it is withdrawn, not fixed:** the two effects it was meant to test are covered or negligible.
+  - The knife-edge lift is ≤ D ≤ 4.8 µm (< 0.5 px), negligible for σz.
+  - The "sunk step against flat face" contrast is covered by comparing T060 xc4 (conservative static crater, a sunk geometry) with xg4, as Carbon itself proposed.
+  - A physically correct sunk crater (fixed outer surface at D_max, receding floor, source at the first fluid cell) would need source-placement code. It is listed as a possible later item.
+- The switch (CROWN_W < 0, case v1rsxgs) stays in the code and is marked not for production.
+
+## E1 amended before any computation (2026-12-03 08:xx)
+- The declared E1 would calibrate the PSF on the 0–30 ns model frames. Those frames are where the model physics is least trusted, so that would turn a model error into an instrument parameter (a disguised fit). It is withdrawn in that form.
+- **E1′:** the PSF is constrained only by experiment-internal or instrument information:
+  1. the vertical edge response of the experimental frames at the face (the occluding target edge), using the 10/50/90% edge rows over 150–740 ns;
+  2. σx at 730 ns;
+  3. any instrument data the author can supply: the lens NA, the focus position, the raw bit depth, the face row and the ICCD–shadowgraph delay.
+- A candidate PSF is admissible only if it reproduces (1) and (2) when applied to a source whose shape is free but confined inside the measured shock. If no admissible PSF reaches the 80 ns experimental σz with emission inside the shock, the early primary window is declared instrument-limited and reported as such.
+- Until then every verdict uses the current PSF, as declared.
+
+## Pre-ionisation bracket (v1y, T065) declared 2026-12-03 ~18:10 (UTC+8), before any v1y hydro result (the cloud smoke was at 28 ns, still identical to v1x4)
+- **Why:** the E4 diagnostic (T064, reading rule declared in review_1203 §3.5 before it ran) gives a minimum ne_req/ne over 30–110 ns of 3.78 (T060, r < 10 µm), 6.91 (T060, r < 30 µm), 4.27 and 7.85 (T055). All are below the declared threshold of 10, so the rule calls for a pre-ionisation bracket.
+  - The layer that reaches the minimum is the shocked air just above the Cu contact: it rises 50 → 150 µm over 37–75 ns, at T ≈ 2–3.5 eV and LTE ne ≈ 0.6–1.5e25 m⁻³.
+  - In the model the plume stays optically thin to 1064 nm (τ_total ≤ 1.03, τ = 0.1 reached within 4.4 µm of the face), so the laser deposits at the face.
+- **Model (build v1y; lip_tables/preion.txt; cases v1rsxgp{3,10}_high = v1rsxg + plasma.preion_k):**
+  - While the pulse is on (t < t_peak + 1.5 FWHM, the v1m window), cells with Y < 0.5 and p > 1.2 p_amb ("shocked air") have n_e multiplied by K. The 1064 nm absorption is therefore α_LTE × K² (inverse bremsstrahlung, α ∝ n_e² at fixed T).
+  - The absorbed energy is heat. The extra ionisation energy is not stored. This is a declared simplification: it overstates the heating by at most K·n_e·χ_N ≈ 10 × 1.5e25 × 14.5 eV ≈ 0.35 MJ/m³ per absorbing cell, below the shocked-air internal energy at 2–3 eV.
+  - After the pulse, LTE as before. Nothing else changes.
+- **K values:** K = 10, the declared threshold and the ceiling of "modest pre-ionisation"; and K = 3, the dose response. K is a bracket, never fitted. Neither member can be adopted as physics.
+- **Declared readings:** base T060 high_xg4_G0wr, same imaging (image_v2r_t28, metrics_b_sa_high), the same adoption-rule metrics.
+  - **(a) Absorption front:** for K = 10, the power-weighted absorption height of the laser (laser_deposition z_abs_um; T060: 2.9–3.3 µm) exceeds 100 µm at some time in 50–80 ns. If not, the bracket did not make a detached front. Then the route is **excluded** at this level whatever the images show.
+  - **(b) Reach:** if (a) holds but σz(80 ns) rises by < +10 µm against T060, or |Δσz| over 80–300 ns does not improve, the route is **excluded as a cause of the σz gap**.
+  - **(c) Reachable:** if (a) holds, |Δσz| and |Δ(σz/σx)| improve against T060, and the no-spoil checks pass (σx after 150 ns within ±10%, L730/L300 not worse by more than 0.05, shock log-RMSE ≤ 0.10), then a physical pre-ionisation model (VUV photo-ionisation of the shocked air by the Cu plume) is declared separately before it is run. That model is the candidate for adoption, not K.
+  - Also reported, not judged: the secondary metrics (the 80–300 ns σz increment, the 80 ns absolute error, the trough depth), the Cu I / Cu II split, the coupled gas energy at 85 ns against T060, and the K = 3 dose response.
+  - The Fig. 3d shock is a consistency constraint, as before. A K that wrecks the shock is reported as such.
+- **Conservation:** the same Cu and domain-mass checks as T060 (≤ 1% and ≤ 2e-13 kg at 100/300/800 ns).
+
+## E5: offline VUV photon and ionisation budget, declared 2026-12-04 ~23:10 (UTC+8), before any E5 code or computation
+- **Why:** review_1204 §4.2 (unanimous). It is the parameter-free closure of the shock pre-ionisation hypothesis. The T065 bracket showed reachability, (a), but not the physical magnitude.
+- **Input:** T060 high_xg4_G0wr it2 snapshots, solver 20–145 ns, every stored snapshot. Post-processing only, no hydro. The T065 K=3 snapshots are used only for part (iv).
+- **Fixed physics inputs, frozen and committed as data files before the first run:**
+  - N₂ and O₂ total photo-absorption and photo-ionisation cross sections on the Fennelly & Torr (1992) grid.
+  - N and O atom photo-ionisation from Verner et al. (1996).
+  - Cu emissivity: the same LTE Kramers free–free and free–bound expressions and NIST lines as `optics.props` (thin NEC), on the same EOS.
+  - Rates:
+    - three-body recombination α₃ = 8.75e-39 · T_e[eV]^-4.5 m⁶ s⁻¹;
+    - dissociative recombination α_DR = 2e-13 · (300 K / T_e)^0.5 m³ s⁻¹ for N₂⁺ and O₂⁺;
+    - three-body O₂ attachment k_att = 2e-42 m⁶ s⁻¹ (M = N₂, O₂), applied only below 1 eV.
+  - No constant may change after the first result.
+- **(i) Photon budget.** Two sources, photon energy grid 12.07–40 eV, resolved at the O₂ and N₂ thresholds and in the 12.07–13.62 eV O₂ window:
+  - (UB) every cell with Y_Cu > 0.5 that faces air radiates as a blackbody surface B_ν(T) over its outward hemisphere. This is the absolute upper bound.
+  - (LTE) j_ν = κ_ν B_ν from the Cu emissivity, with Cu self-absorption along each ray.
+  - **Transport:** straight rays in the axisymmetric domain, attenuation exp(−∫ Σ n_i σ_i ds) through the local air composition, no scattering, no re-emission.
+- **(ii) Electrons.** Per air cell (Y_Cu < 0.5):
+  - The source is S_ph = absorbed photons × ionisation branching.
+  - The excess Δn_e follows dΔn/dt = S_ph − Δn·(2α₃ n_e,LTE² + α_DR n_+ + ν_att), integrated in time over the snapshot sequence, starting from Δn = 0 at 20 ns.
+  - Outputs:
+    - K_eff = 1 + Δn/n_e,LTE;
+    - the extra 1064 nm absorption coefficient α_IB(n_LTE + Δn) − α_IB(n_LTE), using the solver's own inverse-bremsstrahlung expression;
+    - its column τ_extra along the beam (r ≤ beam 1/e² radius) in air cells above the Cu contact.
+  - The static re-computed absorption height z_abs′ comes from the T060 deposition plus the extra α, power-weighted as in laser_deposition.py.
+  - Also reported, not judged: a run with α₃ × 0.1, as a conservative case for Δn.
+- **(iii) Heating.** The map of re-deposited VUV power per volume.
+  - Report the energy re-deposited in air within 100 µm of the contact over 40–100 ns, against the energy needed to raise that air to the T at which Saha n_e reaches the E4 ne_req.
+  - This is reported, not part of the gate.
+- **(iv) Band-b source split** for T065 K=3 at solver 108 and 178 ns (plume 80/150): Cu lines, air lines (N II, O II, N I, O I) and continuum, with the Cu mass fraction overlaid.
+- **Gate:** internal, no experiment data, evaluated on (UB) and (LTE) over solver 40–100 ns.
+  - **Excluded at physical magnitude:** max τ_extra < 0.05 under (UB). The shock pre-ionisation hypothesis is closed.
+  - **Open:** max τ_extra ≥ 0.2 under (UB) or (LTE), or z_abs′ − z_abs ≥ 20 µm. Then the coupled zero-parameter multigroup model T066 (analysis_1204_carbon §4.2) is declared and **shown to the user before it runs**.
+  - **In between (0.05 ≤ τ < 0.2):** reported to the user as inconclusive. Nothing runs automatically.
+- **Checks:** the photon-number closure (emitted = absorbed in air + escaped + absorbed by Cu) is within 1% per snapshot. Under (UB) the result is insensitive to the ray count (doubling it changes max τ_extra by < 10%).
+
+## E6 Phase A: upper bound on non-LTE lower-level populations of the band-b Cu I lines, declared 2026-12-05 ~19:50 (UTC+8), before any E6 code or image
+- **Why:** review_1204 §2.4 (Carbon). The model has no near-face dark gap at 150–300 ns, and the experiment's core is detached.
+  - Cu I 510.555 nm has a metastable lower level, 3d⁹4s² ²D₅/₂ at 1.389 eV. It has no allowed radiative decay. In the cooling near-face vapour stem this level can stay overpopulated relative to LTE, which raises the line's self-absorption where the gas is coolest.
+  - The other band-b Cu I lines, 515.324 and 521.820 nm, have the 4p ²P° lower levels (3.79/3.82 eV). These levels are radiatively trapped through the optically thick 324.7/327.4 nm resonance lines and may also be overpopulated.
+  - Imaging so far uses LTE populations with self-absorption.
+- **Model (imaging only, no hydro):** for every Cu I line in band b with E_l > 0, every cell gets the absolute upper bound n_l = g_l · n_Cu0/Q_Cu0. This is the T → ∞ statistical-weight limit relative to the LTE ground-state density.
+  - The upper level stays LTE, n_u = g_u · n/Q · exp(−E_u/kT).
+  - Opacity and source function follow from n_l and n_u: κ ∝ n_l (1 − n_u g_l/(n_l g_u)), and S = 2hc²/λ⁵ / (n_l g_u/(n_u g_l) − 1). The thin emissivity is unchanged.
+  - These lines are always transferred exactly, not added thin.
+  - Cu II and air lines stay LTE.
+  - Free parameters: none. It is a bound, not a model, and cannot be adopted.
+- **Run:** T060 high_xg4_G0wr it2, imaging v2r (rim, native transfer, Stark) at +28 ns, the same gain rule, PSF and metrics as the T060 primary rim.
+- **Readings:** primary window 80–300 ns, against T060 under the current PSF.
+  - **Primary:**
+    - the dark-gap morphology at 150–300 ns: the self-absorbed peak lift (peak_lift.csv), against the experimental lower bound and against T060's 18/20;
+    - the face/peak brightness ratio;
+    - the centroid height zc.
+  - **Secondary:** mean |Δσz| and |Δ(σz/σx)| over the 8 primary frames.
+  - **No-spoil:** σx after 150 ns within ±10% of T060; L730/L300 not worse than T060 + 0.05. The shock is unchanged by construction.
+- **Rule:**
+  - **(A0) Excluded at physical magnitude:** under the bound, the peak lift changes by < 10 µm in median over 150–300 ns, AND the face/peak ratio changes by < 10% relative, AND mean |Δσz| changes by < 3 µm. The mechanism cannot shape the image, so Phase B is not done.
+  - **(A1) Open:** any of the three changes by more than its threshold in the direction of the experiment. Then Phase B, a collisional-radiative Cu I model with cited electron-impact and quenching rates and time-dependent populations along the flow, is declared separately and **shown to the user before it runs**.
+  - **A change only away from the experiment:** reported. The mechanism cannot help, and Phase B is not done.
+- **Caveat** (review_1204 §3, R1): part of the early-window σz gap is instrumental. The reading therefore rests on 150–300 ns morphology. The 80 ns σz is reported only.
+
+## E1′b: offline image and metric audit, declared 2026-12-05 ~22:50 (UTC+8), before any of it is computed (review_1205 §3)
+- **Status:** a bound and audit only. The declared primary metric (8 frames, 80–300 ns, metrics_b_sa_high, R = 218 µm, current face row), the adoption rule and every past verdict are unchanged. Nothing here re-opens an adoption decision.
+- **(a) Face registration:**
+  - Find the face row in the high-fluence S4 frames from the t = 0 occluded step: the row where the vertical profile through the core column crosses 50% of the step (lower50), with the 10/90% rows. The result is a bracket. The transferred bracket of rows 60.4–69.3 is kept as an outer bound.
+  - Report zc and peak lift of experiment and model re-referenced to the face, as ranges over the bracket.
+- **(b) PSF / defocus range:**
+  - Admissible disk radii R are those for which T060's σx at 0 and 730 ns, and the face edge 10–90% width, match the experiment within the noise-truncation uncertainty. The model metric is evaluated with the experiment's own noise threshold.
+  - σz at 80–300 ns is not used to choose R.
+  - Re-score mean |Δσz| and |Δ(σz/σx)| at the ends of the admissible range. Report it.
+- **(c) Ghost lobe:**
+  - **Declared criteria.** Light is an artefact (acausal) if it lies above the causal horizon z > R_shock(t) + R, with R_shock from Fig. 3d. It must also persist at a fixed position (±2 px) in ≥ 5 frames, at ≥ 5% of the frame peak, and be separated from the plume by a valley at ≤ 70% of the lobe level.
+  - If confirmed, report experimental σz and σx with the acausal rows set to the background, next to the declared values (secondary).
+- **(d) Matched metrics:**
+  - T060 metrics recomputed with the experiment's per-frame noise and threshold (from metrics_high.csv). Secondary.
+  - The unclipped L_radiance trend, next to the 8-bit L. Reported.
+- **(e) T068 late-tail note:** E6 bound metrics at 450–740 ns, reported as "at most this much" and never as an improvement.
+- **Output:** one audit table plus a figure in the final report. No verdict is changed. If (a) or (b) is unresolved (bracket too wide, PSF wings unresolvable in 8-bit JPEG), say so; that is an acceptable result.
+
+## P1 polish: bug fixes and completeness, declared 2026-12-06 (UTC+8) before any rerun (review_1206)
+- **Nature:** corrections, not mechanisms.
+  - **Bug fixes (I1–I6, S1–S8, P1 in review_1206):** adopted regardless of the direction they move any metric. The legacy paths stay available (`spectral: v2`, no trace_linear, and so on) only to reproduce the old numbers.
+  - **N1 (complete Cu line data):** the completeness item pre-declared in PLAN v3 §3.2 (v1, "Kurucz supplement"). Adopted as the new baseline regardless of direction. Both thin and trap NEC limits are rebuilt with it; the thin limit stays the hydro baseline, as in T060.
+- **Unchanged:**
+  - primary metric definitions (8 frames 80–300 ns, metrics_b_sa_high, R = 218 µm, current face row, clock +28 ns), gain convention and filter;
+  - every past mechanism verdict. A mechanism rejected earlier is not re-opened by these fixes unless a new declaration is made.
+- **Stage A:** T060/T061 it2 re-imaged with v3_rim. Reported next to v2r frame by frame: unblurred radiance, camera L, σx, σz, zc, peak lift.
+  - **Acceptance checks of the new imaging:** pixelwise I_sa ≤ I_thin; profile-area convergence (du/5 changes the band radiance < 1%); the uniform LTE slab tends to B_λ·Δλ.
+- **Stage B:** v1x5 build plus target and table fixes. The adopted configuration (v1rsxg_high, G0wr) gets a same-configuration Picard chain.
+  - **Convergence:** target-model vs PLUTO absorbed energy within 10%, and vaporised mass within 10% between successive iterations. If this is not reached in 4 iterations, report the last two as a bracket.
+  - G0wrr member at the converged iteration.
+- **Stage C:** as Stage B plus complete Cu I–III lines (data: Kurucz gfall Cu I–III, frozen with SHA-256 under data/atomic/kurucz/; download only with user approval).
+  - **Check:** NEC thin must be monotone non-decreasing in T at fixed ρ over 5–60 kK for Y = 1, or the remaining dip is reported with its cause.
+- **Report:** final_report_S4.md is rewritten from Stage B (and C, if run) with review_1206 R1 and R2. Until then the current report is marked provisional.
