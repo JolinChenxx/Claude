@@ -789,3 +789,9 @@ Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames
   - Gate G1 (literature threshold ±30%, depth ×1.5) before any plume comparison; w0 locked bracket {27, 31, 32}.
   - PREREG before viewing images.
   - About 2.5–3 weeks to n = 1 at two powers.
+
+## 2026-12-05 20:00 (UTC+8) ps-Ti P0: registry, G1 references, PREREG A1
+- Registry entries psTi_* added (180b8220). Table 1 fluences are peak fluence at w0 = 31 µm.
+- No readable 10 ps N = 1 Ti reference was found (Cheng 2009 ×2 are closed access). G1 therefore runs at each reference's conditions (PREREG A1).
+- The TTM baseline is Hobmaier 2026 (Ti6Al4V, first principles). Lin 2008 is a sensitivity member.
+- Asked the user for: the Cheng 2009 PDFs, approval to download the Zenodo Data.zip, and the experimenters' D² data if any.
