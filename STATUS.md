@@ -1,3 +1,7 @@
+## 2026-12-05 19:50 +08:00 | T068 imaging
+- Scoped resume pushed on ws 2e14f470; T038 paused. Full pytest 67 passed in 33.55 s with GCC on process PATH (first pass 56 passed, 11 skipped: no C compiler). No hydro started.
+- T068_e6ub_primary started 19:49 (+28 ns, T060 it2, v1d; peak_lift chained on success). Verified wrapper 41860, imager 25528, 60 workers, 58.1 sampled CPU equivalents. 30-minute heartbeat restored; verify 29 frames and archive before handoff.
+
 ## 2026-12-05 16:32:54 +08:00 | none
 - No active jobs or new events; final K10/K3 budgets: 800 ns.
 - Remote inbox empty; T038 is desk-owned, so no eligible workstation card.
@@ -117,12 +121,4 @@
 ## 2026-12-04 17:53:34 UTC+8 | T065 alert
 - Monitor: batch and K=3 post finished (exit 0); both solver members reached 800 ns. No running jobs reported.
 - Queued T065-K10-post inbox alert to Astra; only ready card T038 belongs to codex-desk.
-
-## 2026-12-04 16:56 +08:00 | T065 blocked
-- K=3 and K=10 finished at 800 ns (rc 0). K=3 fourth imaging set and shock/deposition handed off; emission-layer postprocessing continues. K=10 domain drift -1.6293e-12 kg exceeds 2e-13 kg; no K=10 postprocessing or rerun pending review (ws 7402f987).
-- T024 stall is PID reuse: original wrapper stopped Nov 24; PID 37412 now belongs to Edge (Dec 4). No start/stop or eligible ready card; inbox empty.
-
-2026-12-04 16:53:33 UTC+8 | none | Alerted Astra: T024 stall, 18 new T065 metrics.
-T065 xgp3 post: 199.99760 ns; it2 xgp3/xgp10: 800.00/788.50 ns.
-Inbox empty; only ready card T038 belongs to codex-desk.
 
