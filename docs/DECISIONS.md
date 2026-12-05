@@ -682,3 +682,16 @@ T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (C
   - > 15.58 eV: ~17 µm.
 - Thresholds: N 14.53, Ar 15.76, N+ 29.6, O+ 35.1 eV. Verner O I agrees with GLOW O I within 1% at 25–40 eV.
 - The table is frozen from here on. T067 is now ready (cloud self-test PASS with 410 bins).
+
+## 2026-12-05 15:20 (UTC+8) E5 script fix before any real result; weekend compute plan
+- **Synthetic end-to-end smoke test** (fake PLUTO run plus fake tables, cloud): photo-electrons in 300 K air produced an absurd extra 1064 nm absorption. The solver's factor e^x − 1 (Kramers ff plus Unsöld bf from LTE-excited levels) is e^45 at 300 K.
+  - **Fix, declared now before any E5 result on real snapshots:** for the extra electrons, keep e^x − 1 where T ≥ 1 eV (LTE, the solver's expression); below 1 eV use ff only, (1 − e^−x).
+  - K_eff is reported only where the LTE n_e ≥ 1e20 m⁻³.
+  - The gate is unchanged.
+  - After the fix the synthetic case is sane: τ ~ 1e-6. Self-test PASS. 1- and 2-worker runs give identical output.
+- **Parallel phase 1:** `--workers`; per-snapshot seeds [seed, n].
+- **User (weekend):** nobody uses the workstation, so use it fully. T067 no longer waits for T065.
+  - Main run: 24 workers.
+  - Declared checks (np2x, a3x0.1).
+  - Robustness set R1–R4, reported only, declared before any result: dx 1.25 µm, T061 G0wrr, 1e6 packets, T055 base model.
+  - Target: about 70 busy cores including the K=10 imaging.

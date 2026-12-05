@@ -14,7 +14,9 @@ Diagnostic only; nothing here enters a run. Parts (PREREG numbering):
         a3 = 8.75e-39 Te[eV]^-4.5 m^6/s, a_DR = 2e-13 (300 K/Te)^0.5 m^3/s on the molecular-ion share f_mol of the
         photo-ions, nu_att = 2e-42 n_O2 (n_N2 + n_O2) only where T < 1 eV.
         K_eff = 1 + Dn/ne, extra 1064 nm absorption alpha(ne + Dn) - alpha(ne) with the optics.props expression
-        (e-ion Kramers with the extra singly charged ions, e-neutral Drude with unchanged neutrals: conservative),
+        (e-ion Kramers with the extra singly charged ions, e-neutral Drude with unchanged neutrals: conservative;
+        the Unsoeld bf factor e^x - 1 for the extra electrons only where T >= 1 eV, ff (1 - e^-x) below),
+        K_eff reported only where the LTE ne >= 1e20 m^-3,
         tau_extra = column integral over air cells per beam column r <= w (D_beam_high/2). Gate value: max over columns.
         z_abs': the snapshot's own absorbed laser power (uservar qlas) is used to reconstruct the column intensity
         (I_top = q/alpha + absorbed above, at the column's peak cell); the column is re-propagated with alpha and with
@@ -381,10 +383,15 @@ def alpha1064(comp: Comp, dne=None, dion1=None):
     T = np.maximum(comp.T, 300.0)
     x = H * nu / (K_B * T)
     ne = comp.ne + (0 if dne is None else dne)
+    # LTE (solver) factor e^x - 1 = Kramers ff + Unsoeld bf from LTE-excited levels, with stimulated emission.
+    # Where T < 1 eV the extra electrons are photo-electrons in cold gas: no LTE excited levels, ff only (1 - e^-x).
+    # Declared 2026-12-05 before any E5 result on real snapshots (synthetic smoke test showed e^45 at 300 K).
+    fac = np.where(T * K_B / EV >= 1.0, np.expm1(np.minimum(x, 700.0)), -np.expm1(-x))
+    fac_lte = np.expm1(np.minimum(x, 700.0))
     k_ei = 0.0
     for zq, nk in comp.nion.items():
         add = dion1 if (zq == 1 and dion1 is not None) else 0.0
-        k_ei = k_ei + kramers_K(nu, T, zq) * ne * (nk + add) * np.expm1(x)
+        k_ei = k_ei + kramers_K(nu, T, zq) * (comp.ne * nk * fac_lte + (ne * (nk + add) - comp.ne * nk) * fac)
     v_th = np.sqrt(8 * K_B * T / (np.pi * M_E))
     n_air0 = sum(comp.n[s] for s in ("N", "O", "Ar", "N2", "O2"))
     nu_en = v_th * (comp.n_cu0 * P.get("sigma_en_Cu") + n_air0 * P.get("sigma_en_air"))
@@ -456,32 +463,59 @@ def analysis_fields(run_dir, n, g, dx_um, rmax_um, zmax_um):
     return t, pick(rho), np.maximum(pick(T), 1.0), np.clip(pick(Y), 0, 1), (pick(q) if q is not None else None)
 
 
-def run(a):
+_W = {}
+
+
+def _init_worker(xsec, tables, run_dir):
     from lipsim.image.forward import Tables
     from lipsim.io import pluto
+    _W["xs"] = XSec.read(xsec)
+    _W["tab"] = Tables(str(tables))
+    _W["g"] = pluto.read_grid(Path(run_dir) / "grid.out")
+    _W["run_dir"] = Path(run_dir)
+
+
+def _phase1(args):
+    """Per snapshot, independent of the others: fields, composition, opacities, MC transport for each source."""
+    n, t_ns, dx_um, rmax_um, zmax_um, srcs, packets, seed = args
+    xs, tab = _W["xs"], _W["tab"]
+    _, rho, T, Y, q = analysis_fields(_W["run_dir"], n, _W["g"], dx_um, rmax_um, zmax_um)
+    comp = comp_from_tables(tab, rho, T, Y, q, dx_um * 1e-6)
+    kair, Rion, fmol = air_opacity(comp, xs)
+    kcu = cu_kappa(comp, xs) if "lte" in srcs else None
+    rng = np.random.default_rng([seed, n])
+    out = {}
+    for m in srcs:
+        out[m] = transport(comp, xs, m, packets, rng, kair, Rion, fmol, kcu)
+    return n, t_ns, comp, out
+
+
+def run(a):
+    from concurrent.futures import ProcessPoolExecutor
+    from lipsim.io import pluto
     from lipsim import params as P
-    xs = XSec.read(a.xsec)
-    tab = Tables(str(a.tables))
-    g = pluto.read_grid(a.run_dir / "grid.out")
     w_um = 0.5 * P.get("D_beam_high") * 1e6
-    dx = a.dx_um * 1e-6
-    rng = np.random.default_rng(a.seed)
     a.out.mkdir(parents=True, exist_ok=True)
     snaps = [(n, t) for n, t, _, _ in pluto.read_index(a.run_dir / "dbl.out") if a.tmin - 1e-6 <= t <= a.tmax + 1e-6]
     srcs = a.sources.split(",")
+    jobs = [(n, t, a.dx_um, a.rmax_um, a.zmax_um, srcs, a.packets, a.seed) for n, t in snaps]
+    if a.workers > 1:
+        with ProcessPoolExecutor(max_workers=a.workers, initializer=_init_worker,
+                                 initargs=(str(a.xsec), str(a.tables), str(a.run_dir))) as ex:
+            res = list(ex.map(_phase1, jobs))
+    else:
+        _init_worker(str(a.xsec), str(a.tables), str(a.run_dir))
+        res = [_phase1(j) for j in jobs]
+    res.sort(key=lambda r: r[1])
     rows = {m: [] for m in srcs}
     dn = {m: None for m in srcs}
     maps = {m: {k: [] for k in ("S_ion", "dn", "heat")} for m in srcs}
     t_prev = None
-    for n, t_ns in snaps:
-        _, rho, T, Y, q = analysis_fields(a.run_dir, n, g, a.dx_um, a.rmax_um, a.zmax_um)
-        comp = comp_from_tables(tab, rho, T, Y, q, dx)
-        kair, Rion, fmol = air_opacity(comp, xs)
-        kcu = cu_kappa(comp, xs) if "lte" in srcs else None
+    for n, t_ns, comp, out in res:          # phase 2: sequential in time (electron balance)
         a0 = alpha1064(comp)
         dt = 0.0 if t_prev is None else (t_ns - t_prev) * 1e-9
         for m in srcs:
-            tal, acc = transport(comp, xs, m, a.packets, rng, kair, Rion, fmol, kcu)
+            tal, acc = out[m]
             S = tal["ion"] / comp.V
             fm = np.where(tal["ion"] > 0, tal["ion_mol"] / np.where(tal["ion"] > 0, tal["ion"], 1), 0.0)
             if dn[m] is None:
@@ -492,7 +526,7 @@ def run(a):
             ax = np.maximum(a1 - a0, 0.0)
             tau = tau_extra(comp, ax, w_um)
             zl = zabs_lift(comp, a0, ax)
-            K = 1 + dn[m] / np.maximum(comp.ne, 1.0)
+            K = np.where(comp.ne >= 1e20, 1 + dn[m] / np.maximum(comp.ne, 1.0), 1.0)   # K only where LTE ne is meaningful
             near = near_cu(comp, 100e-6)
             heat = tal["heat"]
             row = {"t_ns": t_ns, **acc, "closure": (acc["N_air"] + acc["N_cu"] + acc["N_face"] + acc["N_esc"]) / acc["N_emit"]
@@ -511,7 +545,7 @@ def run(a):
                   f"dz_abs={row['dz_abs_um']:.2f} Keff_near={row['Keff_max_near100']:.4f}", flush=True)
         t_prev = t_ns
     import pandas as pd
-    summary = {"declared": "PREREG_v0 E5 (ed22594b)", "packets": a.packets, "dx_um": a.dx_um, "alpha3_scale": a.alpha3_scale,
+    summary = {"declared": "PREREG_v0 E5 (ed22594b)", "run_dir": str(a.run_dir), "packets": a.packets, "dx_um": a.dx_um, "alpha3_scale": a.alpha3_scale,
                "seed": a.seed, "beam_w_um": w_um}
     for m in srcs:
         d = pd.DataFrame(rows[m])
@@ -697,6 +731,7 @@ def main(argv=None):
     ap.add_argument("--zmax-um", type=float, default=1000.0)
     ap.add_argument("--alpha3-scale", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--workers", type=int, default=1, help="processes for the per-snapshot transport (phase 1)")
     ap.add_argument("--bandsplit", default=None, help="comma-separated solver times (ns): part (iv) only")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
