@@ -838,3 +838,23 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **E1′b audit pre-registered.** Output is secondary only; no verdict changes.
 - The workstation is paused (handoff/to_codex/PAUSE-1205b.md).
 - Then a final report for the supervisor, then pause.
+
+## 2026-12-05 ~23:50 (UTC+8) E1′b audit done; final report; S4 work paused
+- **Audit** (results/audit_e1b, scripts/audit_e1b.py; declared bd86c70e). The primary metric and all verdicts are unchanged.
+  - **(a) Face row:** internal lower bound 70.25 (t = 0 upper 76.05). This conflicts with the transferred bracket 60.4–69.3, so the face row is uncertain.
+  - **(b) PSF:** σx alone gives R ≈ 210 µm, consistent with 218. With the edge width (experiment 11 rows) as well, no R is admissible: "unresolved", as allowed.
+  - **(c) Ghost:**
+    - A lobe at 8–12% of the peak sits above the causal horizon at 0–160 ns.
+    - The fixed-position criterion is met in 4 frames, not 5, so it is not confirmed by the letter.
+    - With conservatively causal-masked experimental σz, the primary mean |Δσz| goes 35.8 → 31.0 µm.
+  - **(d) Matched metrics:** the noise-matched model barely changes the primary window. The unclipped brightness log-RMSE is 0.42 (8-bit 0.28). The decay time is 242 against 182 ns.
+  - **(f) Bottom-boundary bracket at R = 218, found during (b):**
+    - The production chain is the sharp in-focus occluder extreme (|Δσz| 35.8).
+    - The no-occlusion extreme, cropped to the experiment's rows, gives 8.3 / 15.8 / 27.2 µm for face rows 60.4 / 70.25 / 76.05.
+    - The S4 edge is not sharp (~60 µm), so the truth lies between the two extremes. Most of the remaining σz gap is within this instrument-model uncertainty. It cannot be pinned without author data.
+  - **(e) E6 bound at late times:** σz(730) 118 against 108; L730/L300 0.099 against 0.107. Upper bound only.
+- **Final report:** docs/final_report_S4.md (Chinese, for the supervisor).
+- **S4 work paused** (user: "if it is already good, pause"; review_1205 unanimous).
+  - Workstation paused: PAUSE-1205b.
+  - No crons, no watcher.
+  - Resume entry: this entry, review_1205.md, final_report_S4.md.
