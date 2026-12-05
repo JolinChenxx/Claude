@@ -718,3 +718,21 @@ Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames
 - **Bracket conclusion:** strong pre-ionisation of the shocked air can detach the absorption. It produces an elongated air column and a laser-supported shock that the measurement forbids. It does not reproduce the detached round core.
 - Frame figures regenerated with the K=10 row: results/figures/frames_T065_{early,late}.png.
 - The wide-rim and unmasked K=10 sets are still running; they are archive only and do not change this reading.
+
+## 2026-12-05 16:00 (UTC+8) E5 main run (T067, T060 xg4): gate = EXCLUDED at physical magnitude
+- **Declared gate** (PREREG_v0 E5): max τ_extra over 40–100 ns under UB is **1.2e-3**, against the exclusion limit 0.05, so 40× below it. Under LTE it is 1.0e-6. The static z_abs lift is 0.27 µm (UB) and 3e-4 µm (LTE), against the 20 µm open threshold.
+  - **The shock pre-ionisation hypothesis is excluded at physical magnitude.**
+  - The robustness set R1–R4 and the declared checks are still running; they are reported only and cannot reopen the gate unless the declared ray-count check moves τ by more than 10%.
+- **Checks:**
+  - photon closure 1.3e-15 (UB) and 1.8e-15 (LTE);
+  - beam reconstruction z_abs_rec within 20% of the solver's qlas z_abs in every defined row (4.5–5.5 against 4.2–5.2 µm).
+- **Magnitudes:**
+  - LTE VUV (> 12.07 eV) photon emission is 0.3–1.4e19 /s, about 45 W. That matches the review estimates of 50–200 W.
+  - The UB is about 3e21 /s, ~10 kW, above the 6.3 kW laser peak. It is energetically impossible, which is why it serves only as a bound.
+  - K_eff in cells with LTE n_e ≥ 1e20 reaches 1e3–1e4 (UB), but only in cool, dilute cells where α1064 stays negligible. In the hot contact layer recombination wins, as all three reviewers estimated.
+- **(iii) heating, reported only:** energy re-deposited in air within 100 µm of Cu over 40–100 ns, against the thermal proxy at 100 ns (2.3e-5 J):
+  - LTE 1.2e-6 J (5%);
+  - UB 2.9e-4 J (12×, but from an energetically impossible source).
+  - At physical magnitude, radiative pre-heating is a 5% effect.
+  - Residual caveat: the LTE source has no Cu VUV lines (only Cu I/II line lists exist, and their lines lie below 12 eV), so a Cu III line contribution is not counted. It would need to be ≥ 20× the continuum to matter for heating; for τ the UB covers it.
+- **Status:** T066 is not declared. The pre-ionisation route is closed. Next physics direction to be discussed with the user (supervisor) at the milestone.
