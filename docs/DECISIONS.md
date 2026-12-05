@@ -775,3 +775,17 @@ Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames
   - Phase B, collisional-radiative model, only if Phase A shows an effect: ~3–4 days, shown to the user before it runs.
   - No PREREG has been written for it yet.
 - Hourly reports, the 4-hourly check and the handoff watcher are stopped.
+
+## 2026-12-05 17:45 (UTC+8) New sub-project: 10 ps ablation of Ti6Al4V (LIPSS, multi-pulse); review and plan
+- **User:** migrate the adopted model to the experimenters' 10 ps / 1030 nm / w0 ≈ 30 µm (27–32) / 5–40 mW @ 1 kHz Ti6Al4V LIPSS series; plume 0–800 ns vs pulse n; images later.
+  - Confirmed: 10 ps; 1 atm air; same side-view system; 1–2 powers first.
+  - Supervisor: power is the input, not fluence.
+  - The ns-Cu project stays paused as it was.
+- **Three-way review:** docs/review_ps_ti.md.
+  - Decision: 10 and 30 mW, n = 1 first.
+  - Source is a per-ring 1D two-temperature + two-phase hydro (two EOS, T_c ≈ 12/14.5 kK) handed to PLUTO.
+  - TiO/AlO chemistry and bands are added (TiO α head at 516.7 nm in band b).
+  - NP phase booked and bounded.
+  - Gate G1 (literature threshold ±30%, depth ×1.5) before any plume comparison; w0 locked bracket {27, 31, 32}.
+  - PREREG before viewing images.
+  - About 2.5–3 weeks to n = 1 at two powers.
