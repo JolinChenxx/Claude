@@ -1,3 +1,7 @@
+## 2026-12-05 15:45 +08:00 | T065 final; T067 follow-ups
+- T065 primary handed off first (f3c66b15), final report and review card pushed (65e4bec5); both K runs 800 ns, 176 archive file hashes matched. T067 main delivered separately (0e609bad), both 50-row closure checks passed.
+- At 15:44 R2/R4 exited 0. R3 (16 workers) and K3 band split (1 process) sampled 15.8 + 1.0 busy cores; first band-split attempt hit 0xc06d007f, new job uses the environment DLL path. No eligible card; continue 30-minute polling.
+
 ## 2026-12-05 15:34:10 +08:00 | T065/T067 routine
 - K10 primary rim, U0/U28/wide and four T067 jobs exited 0; K10/K3 budgets 800 ns. Main notified to verify K10 primary first.
 - Remote inbox empty; only ready card T038 belongs to codex-desk. No workload or ws changes.
@@ -121,8 +125,4 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04 14:22 +08:00 | none
 - No new events; T065 known stall flags, K=10 127.50 ns and K=3 800.00 ns.
 - Remote inbox empty; no ready Codex card.
-
-## 2026-12-04 13:52 +08:00 | none
-- No new events. T065: known stall flags; K=10 121.50 ns, K=3 800.00 ns.
-- Remote inbox empty; only ready card T038 belongs to codex-desk.
 
