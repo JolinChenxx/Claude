@@ -1,3 +1,6 @@
+## 2026-12-05 22:17:14 +08:00 | T068 done
+- Primary complete; no new events or incoming notes. T038 paused; no work started.
+
 ## 2026-12-05 21:47:10 +08:00 | T068 done
 - Primary complete; no new events or incoming notes. T038 paused; no work started.
 
@@ -115,6 +118,3 @@
 - Five no-write STALL? alerts: over 4.0 s each of the 16 verified image workers used 3.86-4.02 CPU s; layers PID 39056 used 3.94 CPU s. Primary completion watcher is waiting for imager 26732.
 - Both solvers ended at 800 ns. No image metrics, peak lifts or emission-layer CSV yet; no new inbox note or eligible workstation card. No job starts/stops.
 
-## 2026-12-04 19:25:14 +08:00 | T065 routine alert
-- Five new K10 follow-up stall warnings (58 min); main thread notified. Both solvers reached 800 ns.
-- Remote inbox empty; no eligible workstation card (T038 is desk-owned).
