@@ -137,7 +137,8 @@ def _native_images(grid, rho, T, Y, filters, sa_opts, num, px, row_edges, w):
         for sa in sa_opts:
             img_n = forward.band_image(re, zc, rho[:, :nr], Tn, np.clip(Y[:, :nr], 0.0, 1.0), _W["tab"], (c, hwid), x,
                                        self_absorption=sa, stark=bool(num.get("stark", False)),
-                                       components=num.get("components", "all"))
+                                       components=num.get("components", "all"),
+                                       **({"lower_ub": [tuple(v) for v in num["lower_ub"]]} if num.get("lower_ub") else {}))
             hide = num.get("rim_hide_m")  # v2r (PREREG 2026-11-28 'rim occlusion'): crater + melt-crown line-of-sight shield
             if hide is not None and hide[0] > 0:
                 img_n[np.ix_(zc < hide[0], np.abs(x) < hide[1])] = 0.0

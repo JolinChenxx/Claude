@@ -800,3 +800,13 @@ Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames
 - At the user's request, the ps-Ti6Al4V work moves to a separate repository, PlasmaPlume-psTi (initial commit 3ac1b43, made from this repository at 8d7ca3bc).
 - The ps-Ti files already committed here stay in place, with their history; nothing is deleted. New ps-Ti work goes only to the new repository.
 - Cheng et al., Appl. Phys. A 95, 739 (2009) was read in full: Ti6Al4V, 10 ps, 1064 nm, single pulse, F_th = 0.24 J/cm², depth ≈ 40 nm at 1 J/cm². It is now G1's primary 10 ps reference (recorded in the new repository).
+
+## 2026-12-05 20:40 (UTC+8) Resumed (user): E6 Phase A
+- **User:** "Continue the paused work." The ns-Cu line resumes with E6, the Cu I 510 nm non-LTE self-absorption direction. The ps-Ti work lives in its own repository and is not touched here.
+- PREREG E6 Phase A declared before any code (b055af13).
+- **Code:**
+  - `band_image(lower_ub=...)` and scenario `v2_rim_e6ub.yaml`.
+  - Tests: default bit-identical; the three Cu I lines (510.555, 515.324, 521.820 nm) selected; thin limit equal to LTE; never brighter with real path lengths.
+  - Full pytest 67 passed (cloud, rebuilt low-res tables).
+- **Observation while testing:** at the bound the 4p-lower lines (515/521) are optically thick even at the table's lowest density, because the bound raises n(4p) by ~1e4 at 4000 K. Phase A is therefore a very strong bound; a null result under it would be decisive.
+- Card T068 issued (ready). Hourly reports and the watcher are resumed.

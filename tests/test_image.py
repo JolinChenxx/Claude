@@ -71,3 +71,46 @@ def test_component_split_is_additive_when_thin():
     li = fw.band_image(r_edges, [0], rho, T, Y, tab, (510.0, 12.0), x, components="lines", **kw)
     assert np.allclose(c + li, tot, rtol=1e-10)
     assert (c > 0).all() and (li > 0).all()
+
+
+def _e6_case(rho0):
+    r_edges = np.linspace(0, 300e-6, 61)
+    rc = 0.5 * (r_edges[1:] + r_edges[:-1])
+    T = (4000 + 8000 * np.exp(-(rc / 100e-6) ** 2))[None]
+    rho = np.full_like(T, rho0)
+    Y = np.full_like(T, 0.9)
+    x = np.linspace(-250e-6, 250e-6, 11)
+    return r_edges, rho, T, Y, x
+
+
+def test_e6_lower_ub_default_is_bit_identical():
+    """E6 Phase A option off (None or empty) reproduces the production image exactly."""
+    tab = fw.Tables(ROOT / "verify" / "ref" / "tables_v0_lowres")
+    r_edges, rho, T, Y, x = _e6_case(1e-2)
+    kw = dict(self_absorption=True, stark=True)
+    a = fw.band_image(r_edges, [0], rho, T, Y, tab, (510.0, 12.0), x, **kw)
+    b = fw.band_image(r_edges, [0], rho, T, Y, tab, (510.0, 12.0), x, lower_ub=None, **kw)
+    c = fw.band_image(r_edges, [0], rho, T, Y, tab, (510.0, 12.0), x, lower_ub=[], **kw)
+    assert np.array_equal(a, b) and np.array_equal(a, c)
+
+
+def test_e6_lower_ub_selects_cu_i_lines_with_excited_lower_level():
+    bl = fw.band_lines(498.0, 522.0)
+    sel = sorted(round(float(bl.wl[i]) * 1e9, 3) for i in range(len(bl.wl)) if bl.el[i] == "Cu" and bl.z[i] == 0 and bl.El[i] > 0)
+    assert 510.555 in sel and 515.324 in sel and 521.82 in sel
+
+
+def test_e6_lower_ub_thin_limit_unchanged_and_thick_darker():
+    """The bound leaves the thin emissivity unchanged: over a path so short that tau << 1 the image equals LTE.
+    (The tables clip density at their lower edge, so 'thin' is made by a tiny chord, not a tiny density.)
+    With real path lengths the bound can only absorb more and lower the source function: never brighter."""
+    tab = fw.Tables(ROOT / "verify" / "ref" / "tables_v0_lowres")
+    kw = dict(self_absorption=True, stark=True)
+    r_edges, rho, T, Y, x = _e6_case(1e-1)
+    s = 1e-7                                             # 0.03 nm radius: tau << 1 even for the bounded lines
+    a = fw.band_image(r_edges * s, [0], rho, T, Y, tab, (510.0, 12.0), x * s, **kw)
+    b = fw.band_image(r_edges * s, [0], rho, T, Y, tab, (510.0, 12.0), x * s, lower_ub=[("Cu", 0)], **kw)
+    assert np.allclose(a, b, rtol=0.01)
+    a = fw.band_image(r_edges, [0], rho, T, Y, tab, (510.0, 12.0), x, **kw)
+    b = fw.band_image(r_edges, [0], rho, T, Y, tab, (510.0, 12.0), x, lower_ub=[("Cu", 0)], **kw)
+    assert (b <= a * (1 + 1e-9)).all() and (b < a).any()

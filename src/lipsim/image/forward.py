@@ -153,15 +153,22 @@ def stark_fwhm_m(lam0: float, ne: np.ndarray) -> np.ndarray:
     return st["w_fwhm_pm"][k] * 1e-12 * ne / st["ne_ref_m3"]  # math (pm -> m)
 
 
-def band_image(r_edges, z_c, rho, T, Y, tables: Tables, filt, x, self_absorption=True, stark=False, components="all"):
+def band_image(r_edges, z_c, rho, T, Y, tables: Tables, filt, x, self_absorption=True, stark=False, components="all",
+               lower_ub=None):
     """Band-integrated radiance [W/m^2/sr] on (z_c rows) × (x columns) for one snapshot.
     rho, T, Y: [nz, nr] on shells r_edges; filt = (centre_nm, halfwidth_nm), rectangular transmission.
     components: "all" (default), or "continuum" / "lines" for a diagnostic split. Each part is transferred on
-    its own, so lines are not absorbed by the continuum and vice versa; the split is not additive under self-absorption."""
+    its own, so lines are not absorbed by the continuum and vice versa; the split is not additive under self-absorption.
+    lower_ub: None (default, LTE) or an iterable of (element, charge), e.g. [("Cu", 0)]. E6 Phase A bound
+    (PREREG 2026-12-05): for those spectra's lines with E_l > 0 the lower-level population is set to its T -> inf
+    statistical-weight limit n_l = g_l n/Q (upper level LTE); kappa and the source function follow from n_l, n_u, and
+    these lines are always transferred exactly. Diagnostic bound only."""
     if components not in ("all", "continuum", "lines"):
         raise ValueError(components)
     lmin, lmax = (filt[0] - filt[1]), (filt[0] + filt[1])
     bl = band_lines(float(lmin), float(lmax))
+    ub_set = set() if lower_ub is None else {(str(e), int(z)) for e, z in lower_ub}
+    ub_lines = [i for i in range(len(bl.wl)) if (bl.el[i], int(bl.z[i])) in ub_set and bl.El[i] > 0]
     ds = chord_matrix(r_edges, x)                        # [nx, nr]
     lam_c = filt[0] * 1e-9                               # math (nm -> m)
     width = 2 * filt[1] * 1e-9                           # math
@@ -197,6 +204,8 @@ def band_image(r_edges, z_c, rho, T, Y, tables: Tables, filt, x, self_absorption
             cum = np.cumsum(tot[order]) / tot.sum()
             k = min(int(np.searchsorted(cum, 0.99)) + 1, MAX_RT_LINES)  # num (fraction of thin band emission transferred exactly)
             rt = order[:k]
+            if ub_lines:
+                rt = np.concatenate([rt, [i for i in ub_lines if i not in set(rt.tolist())]]).astype(int)
             I_l = thin_cols.sum(1) - thin_cols[:, rt].sum(1)
             for i in rt:
                 lam0 = bl.wl[i]
@@ -213,10 +222,17 @@ def band_image(r_edges, z_c, rho, T, Y, tables: Tables, filt, x, self_absorption
                     lg = lam0 + np.linspace(-3.5, 3.5, NF) * dl_ref / (2 * np.sqrt(2 * np.log(2)))  # math
                     phi = np.exp(-0.5 * ((lg[None] - lam0) / sig[:, None]) ** 2) / (np.sqrt(2 * np.pi) * sig[:, None])  # math
                 nq = nQ[(bl.el[i], bl.z[i])][iz]
-                n_l = nq * bl.gl[i] * np.exp(-bl.El[i] * P.get("e") / kT[iz])
-                kint = lam0 ** 4 / (8 * np.pi * C) * bl.A[i] * bl.gu[i] / bl.gl[i] * n_l * (-np.expm1(-H * C / (lam0 * kT[iz])))  # math
+                if i in ub_lines:
+                    # E6 Phase A bound: n_l = g_l n/Q; n_u LTE; n_l g_u / (n_u g_l) = exp(E_u / kT)
+                    n_l = nq * bl.gl[i]
+                    xu = np.minimum(bl.Eu[i] * P.get("e") / kT[iz], 700.0)  # num (overflow guard)
+                    kint = lam0 ** 4 / (8 * np.pi * C) * bl.A[i] * bl.gu[i] / bl.gl[i] * n_l * (-np.expm1(-xu))  # math
+                    S = (2 * H * C ** 2 / lam0 ** 5 / np.expm1(xu))[:, None] * np.ones_like(phi)  # math
+                else:
+                    n_l = nq * bl.gl[i] * np.exp(-bl.El[i] * P.get("e") / kT[iz])
+                    kint = lam0 ** 4 / (8 * np.pi * C) * bl.A[i] * bl.gu[i] / bl.gl[i] * n_l * (-np.expm1(-H * C / (lam0 * kT[iz])))  # math
+                    S = planck_lambda(lam0, Ti)[:, None] * np.ones_like(phi)
                 kap = kint[:, None] * phi
-                S = planck_lambda(lam0, Ti)[:, None] * np.ones_like(phi)
                 Iv = _formal(kap, S, ds)                  # [nx, nf] per unit wavelength
                 I_l += np.trapezoid(Iv, lg, axis=1)
         else:
