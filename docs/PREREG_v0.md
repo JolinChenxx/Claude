@@ -677,3 +677,21 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - **(A1) Open:** any of the three changes by more than its threshold in the direction of the experiment. Then Phase B, a collisional-radiative Cu I model with cited electron-impact and quenching rates and time-dependent populations along the flow, is declared separately and **shown to the user before it runs**.
   - **A change only away from the experiment:** reported. The mechanism cannot help, and Phase B is not done.
 - **Caveat** (review_1204 §3, R1): part of the early-window σz gap is instrumental. The reading therefore rests on 150–300 ns morphology. The 80 ns σz is reported only.
+
+## E1′b: offline image and metric audit, declared 2026-12-05 ~22:50 (UTC+8), before any of it is computed (review_1205 §3)
+- **Status:** a bound and audit only. The declared primary metric (8 frames, 80–300 ns, metrics_b_sa_high, R = 218 µm, current face row), the adoption rule and every past verdict are unchanged. Nothing here re-opens an adoption decision.
+- **(a) Face registration:**
+  - Find the face row in the high-fluence S4 frames from the t = 0 occluded step: the row where the vertical profile through the core column crosses 50% of the step (lower50), with the 10/90% rows. The result is a bracket. The transferred bracket of rows 60.4–69.3 is kept as an outer bound.
+  - Report zc and peak lift of experiment and model re-referenced to the face, as ranges over the bracket.
+- **(b) PSF / defocus range:**
+  - Admissible disk radii R are those for which T060's σx at 0 and 730 ns, and the face edge 10–90% width, match the experiment within the noise-truncation uncertainty. The model metric is evaluated with the experiment's own noise threshold.
+  - σz at 80–300 ns is not used to choose R.
+  - Re-score mean |Δσz| and |Δ(σz/σx)| at the ends of the admissible range. Report it.
+- **(c) Ghost lobe:**
+  - **Declared criteria.** Light is an artefact (acausal) if it lies above the causal horizon z > R_shock(t) + R, with R_shock from Fig. 3d. It must also persist at a fixed position (±2 px) in ≥ 5 frames, at ≥ 5% of the frame peak, and be separated from the plume by a valley at ≤ 70% of the lobe level.
+  - If confirmed, report experimental σz and σx with the acausal rows set to the background, next to the declared values (secondary).
+- **(d) Matched metrics:**
+  - T060 metrics recomputed with the experiment's per-frame noise and threshold (from metrics_high.csv). Secondary.
+  - The unclipped L_radiance trend, next to the 8-bit L. Reported.
+- **(e) T068 late-tail note:** E6 bound metrics at 450–740 ns, reported as "at most this much" and never as an improvement.
+- **Output:** one audit table plus a figure in the final report. No verdict is changed. If (a) or (b) is unresolved (bracket too wide, PSF wings unresolvable in 8-bit JPEG), say so; that is an acceptable result.

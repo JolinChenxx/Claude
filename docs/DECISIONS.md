@@ -829,3 +829,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - The late dimming, which moves L730/L300 toward the experiment, is noted for the record only.
 - **Figures:** results/figures/frames_E6A_{early,late}.png. T068 → done.
 - **What is left for the dark gap and the detached core:** the instrument (E1′: author's raw frames, PSF wings, face row, spatter occlusion). That waits for data.
+
+## 2026-12-05 22:50 (UTC+8) Review 1205: stop Fig. S4 after an offline image audit; workstation paused
+- **Context:** the authors' raw images cannot be found (user). User: "Hold another three-way review; if it is already good, pause."
+- **The review was unanimous** (docs/review_1205.md): the reproduction is good enough to stop hydro and physics development, with qualified claims. Before pausing, do one offline image audit in the cloud. No further hydro or collisional-radiative runs on this dataset.
+- **Carbon's ghost lobe in the experimental frames was confirmed by Claude:** rows 3–7, ~10% of the peak, 20–180 ns, above the causal horizon.
+- **Late decay too slow** (τ ~245 against 182 ns) is added as a caveat.
+- **E1′b audit pre-registered.** Output is secondary only; no verdict changes.
+- The workstation is paused (handoff/to_codex/PAUSE-1205b.md).
+- Then a final report for the supervisor, then pause.
