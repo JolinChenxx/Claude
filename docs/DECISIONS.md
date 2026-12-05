@@ -736,3 +736,7 @@ Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames
   - At physical magnitude, radiative pre-heating is a 5% effect.
   - Residual caveat: the LTE source has no Cu VUV lines (only Cu I/II line lists exist, and their lines lie below 12 eV), so a Cu III line contribution is not counted. It would need to be ≥ 20× the continuum to matter for heating; for τ the UB covers it.
 - **Status:** T066 is not declared. The pre-ionisation route is closed. Next physics direction to be discussed with the user (supervisor) at the milestone.
+
+## 2026-12-05 16:05 (UTC+8) T065 closed
+- Final handoff 65e4bec5: the K=10 wide-rim and both unmasked image sets are verified and archived. Both members have all four image sets and all formal diagnostics.
+- Archive only: the formal reading (15:50 entry) rests on the primary rim and is unchanged. T065 → done.
