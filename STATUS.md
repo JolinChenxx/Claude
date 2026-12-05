@@ -1,3 +1,7 @@
+## 2026-12-05 11:10 +08:00 | T065 resumed
+- Both solvers at 800 ns. Fully read 321/321 K10 snapshots; all four image sets missing. Preserved empty directories as .partial_1204. Primary/wide/u0/u28 resumed at 11:09, four workers each (supervisors 36804/13152/21008/28920).
+- Primary handoff pending; no solver/diagnostic reruns. Existing 30-minute heartbeat, remote inbox and eligible-card poll enabled; next 11:31:53 UTC+8. Resume note archived; ws 943d4bc1.
+
 ## 2026-12-05 11:05:46 +08:00 | T065 routine
 - Monitor: T016r2 STALL?; K10 primary_finish/u0/u28/wide DEAD. K10/K3 reached 800 ns; no running jobs listed.
 - Alert queued; no remote notes or eligible cards (T038 is desk-owned).
@@ -117,11 +121,3 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04 07:14 +08:00 | T065
 - Stopped only superseded K=3 interim imager PID 8364 per ws 11eb4e32; supervisor exit 1 expected. Kept all files; no interim handoff or K=3 interim archive.
 - K=10 production still running (97 ns). K=3 formal postprocessing still running at its 800 ns endpoint; no formal shock track yet. No eligible workstation card.
-
-## 2026-12-04 06:44 +08:00 | T065
-- T065 K=3 production: primary rim (29 frames) and absorption front (61 snapshots) verified and archived on ws 98ff01c9. Wide-rim processing continues; K=10 production 95.50 ns.
-- K=3 interim imaging still running with no metrics yet; interim inbox note retained. No eligible workstation card or new job launch.
-
-## 2026-12-04 06:14 +08:00 | none
-- No new events. T065 batch and post jobs flagged STALL?; latest K=10 94 ns, K=3 800 ns.
-- No eligible Codex card; alerted Astra to pending T065-interim note.
