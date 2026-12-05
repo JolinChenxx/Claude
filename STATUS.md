@@ -1,3 +1,7 @@
+## 2026-12-05 12:02:35 +08:00 | T065 routine
+- New STALL? alerts for resumed K10 primary/wide/u0/u28 (53 min without writes); main thread notified. K10/K3 budgets: 800 ns.
+- Remote inbox empty; no eligible card (T038 is codex-desk-owned).
+
 ## 2026-12-05 11:32:49 +08:00 | T065 routine
 - No new events; resumed K10 primary/wide/u0/u28 running. K10/K3 solver budgets: 800 ns.
 - Remote inbox empty; no eligible card (T038 is codex-desk-owned).
@@ -120,9 +124,5 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 
 ## 2026-12-04 08:14 +08:00 | none
 - No new monitor events. T065 K=10: 100.00 ns; K=3: 800.00 ns, formal postprocessing pending.
-- Remote inbox empty; no eligible workstation card. Polling remains 30 min.
-
-## 2026-12-04 07:44 +08:00 | none
-- Alerted Astra: T065 interim exited 1 after the authorized stop. T065 K=10: 98.50 ns; K=3: 800.00 ns, formal postprocessing pending.
 - Remote inbox empty; no eligible workstation card. Polling remains 30 min.
 
