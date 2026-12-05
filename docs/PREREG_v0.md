@@ -652,3 +652,28 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - **Open:** max τ_extra ≥ 0.2 under (UB) or (LTE), or z_abs′ − z_abs ≥ 20 µm. Then the coupled zero-parameter multigroup model T066 (analysis_1204_carbon §4.2) is declared and **shown to the user before it runs**.
   - **In between (0.05 ≤ τ < 0.2):** reported to the user as inconclusive. Nothing runs automatically.
 - **Checks:** the photon-number closure (emitted = absorbed in air + escaped + absorbed by Cu) is within 1% per snapshot. Under (UB) the result is insensitive to the ray count (doubling it changes max τ_extra by < 10%).
+
+## E6 Phase A: upper bound on non-LTE lower-level populations of the band-b Cu I lines, declared 2026-12-05 ~19:50 (UTC+8), before any E6 code or image
+- **Why:** review_1204 §2.4 (Carbon). The model has no near-face dark gap at 150–300 ns, and the experiment's core is detached.
+  - Cu I 510.555 nm has a metastable lower level, 3d⁹4s² ²D₅/₂ at 1.389 eV. It has no allowed radiative decay. In the cooling near-face vapour stem this level can stay overpopulated relative to LTE, which raises the line's self-absorption where the gas is coolest.
+  - The other band-b Cu I lines, 515.324 and 521.820 nm, have the 4p ²P° lower levels (3.79/3.82 eV). These levels are radiatively trapped through the optically thick 324.7/327.4 nm resonance lines and may also be overpopulated.
+  - Imaging so far uses LTE populations with self-absorption.
+- **Model (imaging only, no hydro):** for every Cu I line in band b with E_l > 0, every cell gets the absolute upper bound n_l = g_l · n_Cu0/Q_Cu0. This is the T → ∞ statistical-weight limit relative to the LTE ground-state density.
+  - The upper level stays LTE, n_u = g_u · n/Q · exp(−E_u/kT).
+  - Opacity and source function follow from n_l and n_u: κ ∝ n_l (1 − n_u g_l/(n_l g_u)), and S = 2hc²/λ⁵ / (n_l g_u/(n_u g_l) − 1). The thin emissivity is unchanged.
+  - These lines are always transferred exactly, not added thin.
+  - Cu II and air lines stay LTE.
+  - Free parameters: none. It is a bound, not a model, and cannot be adopted.
+- **Run:** T060 high_xg4_G0wr it2, imaging v2r (rim, native transfer, Stark) at +28 ns, the same gain rule, PSF and metrics as the T060 primary rim.
+- **Readings:** primary window 80–300 ns, against T060 under the current PSF.
+  - **Primary:**
+    - the dark-gap morphology at 150–300 ns: the self-absorbed peak lift (peak_lift.csv), against the experimental lower bound and against T060's 18/20;
+    - the face/peak brightness ratio;
+    - the centroid height zc.
+  - **Secondary:** mean |Δσz| and |Δ(σz/σx)| over the 8 primary frames.
+  - **No-spoil:** σx after 150 ns within ±10% of T060; L730/L300 not worse than T060 + 0.05. The shock is unchanged by construction.
+- **Rule:**
+  - **(A0) Excluded at physical magnitude:** under the bound, the peak lift changes by < 10 µm in median over 150–300 ns, AND the face/peak ratio changes by < 10% relative, AND mean |Δσz| changes by < 3 µm. The mechanism cannot shape the image, so Phase B is not done.
+  - **(A1) Open:** any of the three changes by more than its threshold in the direction of the experiment. Then Phase B, a collisional-radiative Cu I model with cited electron-impact and quenching rates and time-dependent populations along the flow, is declared separately and **shown to the user before it runs**.
+  - **A change only away from the experiment:** reported. The mechanism cannot help, and Phase B is not done.
+- **Caveat** (review_1204 §3, R1): part of the early-window σz gap is instrumental. The reading therefore rests on 150–300 ns morphology. The 80 ns σz is reported only.
