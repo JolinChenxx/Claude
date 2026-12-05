@@ -2,7 +2,7 @@
 id: T038
 title: (desk node) low-fluence ignition sensitivity of v1rs — v1m avalanche, pulse-width reading (FWHM 35 ns), both, plus the comparable-device waveform (PREREG waveform); 4 runs; needs build_v1w (PULSE_TAB) at Picard it0; after T035
 owner: codex-desk
-status: ready
+status: paused
 depends: [T035]
 milestone: D2
 est_time: ~30 min per run, two in parallel

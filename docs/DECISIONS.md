@@ -763,3 +763,15 @@ Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames
   - at plume 150 ns: Cu lines 49% (z50 147 µm), air lines 31% (z50 325 µm), continuum 19%.
   - The K=3 σz gain therefore comes from air-line and continuum light high in the air column. The Cu-line emission is not lifted (Cu z50 82 µm, against the T060 total of 100 µm). This confirms the review_1204 reading.
 - T067 → done. The shock pre-ionisation line of work is complete. The next physics direction awaits the user and supervisor.
+
+## 2026-12-05 16:35 (UTC+8) Project paused by the user
+- **User:** "Pause all computation. The current results are already very good. Continue after I talk with the supervisor." The user will start a femtosecond-regime migration of the current model in a separate conversation.
+- **State at the pause:**
+  - Adopted model: T060 high_xg4_G0wr.
+  - Shock pre-ionisation is closed: T065 bracket reading plus E5/T067 EXCLUDED at physical magnitude.
+  - No workstation job is running. T038 is set to paused. Nothing was deleted.
+- **Not started:** the Cu I 510.55 nm non-LTE self-absorption direction (E6). Plan, for when it resumes:
+  - Phase A, upper bound n_l ≤ (g_l/g_0) n_0 on the lower levels of the band-b Cu lines: ~1 day;
+  - Phase B, collisional-radiative model, only if Phase A shows an effect: ~3–4 days, shown to the user before it runs.
+  - No PREREG has been written for it yet.
+- Hourly reports, the 4-hourly check and the handoff watcher are stopped.
