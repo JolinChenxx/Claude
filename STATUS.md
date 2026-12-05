@@ -1,3 +1,7 @@
+## 2026-12-05 11:05:46 +08:00 | T065 routine
+- Monitor: T016r2 STALL?; K10 primary_finish/u0/u28/wide DEAD. K10/K3 reached 800 ns; no running jobs listed.
+- Alert queued; no remote notes or eligible cards (T038 is desk-owned).
+
 ## 2026-12-04 20:55:08 +08:00 | T065 routine
 - No new events; K10/K3 reached 800 ns. Four known follow-up stall warnings remain.
 - No remote notes or eligible cards; T038 is desk-owned.
@@ -121,7 +125,3 @@ Inbox empty; only ready card T038 belongs to codex-desk.
 ## 2026-12-04 06:14 +08:00 | none
 - No new events. T065 batch and post jobs flagged STALL?; latest K=10 94 ns, K=3 800 ns.
 - No eligible Codex card; alerted Astra to pending T065-interim note.
-
-## 2026-12-04 05:44 +08:00 | none
-- No new events. T065: K=10 92.50 ns, K=3 800 ns; interim frozen at 82.50/362.49 ns.
-- No eligible Codex card. Alerted Astra to pending T065-interim note.
