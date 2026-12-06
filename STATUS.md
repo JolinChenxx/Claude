@@ -1,3 +1,7 @@
+## 2026-12-06 20:24:16 +08:00 | T071 it3 active; T069 parked
+- B / C G0wr / C G0wrr budgets: 29.00 / 29.00 / 30.00 ns. 16+16+32 MPI ranks; 51.22 logical-CPU equivalents over 5.11 s at 20:24 (routine sample reported 71.16 at 20:22, not a physical-core count).
+- T069: 8/8 image workers deliberately parked by capacity controller, 0.00 sampled CPU; no-write alert not grounds for a restart. No new jobs or cards; T038 paused.
+
 ## 2026-12-06 20:20:42 +08:00 | T069 v3 imaging / T070 archive / T071 phase
 - Monitor exit 10: T070_it4 exited 0; all three it3 members were already complete at 800 ns (NO PROGRESS events refer to completed budgets). T070 archive exited 0 at 20:12:57; 2,285 files verified. T070 is marked done.
 - origin/ws marks T071 running from 20:13:24 after the archive dependency; monitor had no T071 job.json, so no T071 solver progress/ranks observed. No incoming to_codex note.
