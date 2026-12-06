@@ -1,4 +1,7 @@
-﻿## 2026-12-07 00:02 +08:00 | P1 T069 Stage A / T070 done
+﻿## 2026-12-07 00:05 +08:00 | P1 T069 Stage A / T070 done
+- T069: both 16-worker imaging pools live; output remains deferred until full pool completion. Sampled ~31.4 logical-CPU equivalents across Python workers. No restart or job changes.
+- T071 it3 B/C G0wr latest 139.50/133.00 ns, 32 ranks. Monitor exit 0; no new events or inbox notes; T038 paused; no ws changes.
+## 2026-12-07 00:02 +08:00 | P1 T069 Stage A / T070 done
 - T069 re-image pool: 16+16 workers live across T060/T061, no output files yet; CPU sample and pool status checked, not restarted. T070 it3/it4 complete at 800 ns; archive verified.
 - T071 it3 B/C G0wr at 139.50/133.00 ns; 32 ranks active. Monitor exit 0, no new events/inbox notes; no ws edits or job changes; T038 remains paused.
 ## 2026-12-06 23:57:51 +08:00 | P1 T069 Stage A / T070 done
@@ -88,6 +91,3 @@
 - origin/ws b4b46ce1: both cards marked running, no incoming notes; T070 hold after it4. Read-only pass, no cards started; T038 excluded. Main thread notified.
 
 ## 2026-12-06 19:10:22 +08:00 | T070 it4 running; T069 continues
-- User requested no it5, no T070 imaging, and no v1rsxgbd_high before a card. it4 remains running (job PID 16568); latest saved budgets: B 105.996 ns, C G0wr 106.484 ns, C G0wrr 136.498 ns. No action on solver.
-- T069_v3r remains running; no new card started. T038 remains paused.
-
