@@ -1,3 +1,8 @@
+## 2026-12-06 20:25:05 +08:00 | T071 it3 running / T069 capacity hold
+- Monitor exit 10: fresh T069_v3r STALL? (54 min without file writes); the process tree is alive but all 8 imaging workers were parked with 0.00 CPU-core equivalents over 5 s, matching T071_capacity status. T070_it4 was exit 0; archive exit 0, 2,285 files verified; T070 is done.
+- T071_P1 is active with 64 PLUTO ranks; sampled 71.16 CPU-core equivalents over 5 s. Latest saved budgets: B 27.50 ns, C G0wr 27.00 ns, C G0wrr 28.50 ns. Dispatch log confirms BD_ON=1 in all three INIs; capacity log reports 8 T069 workers parked. Main thread notified.
+- T069 timing probes remain below the 10x gate (9.79x / 9.08x), but production is paused under the current capacity hold. No incoming note; no jobs started/stopped and ws untouched; T038 remains paused.
+
 ## 2026-12-06 20:24:16 +08:00 | T071 it3 active; T069 parked
 - B / C G0wr / C G0wrr budgets: 29.00 / 29.00 / 30.00 ns. 16+16+32 MPI ranks; 51.22 logical-CPU equivalents over 5.11 s at 20:24 (routine sample reported 71.16 at 20:22, not a physical-core count).
 - T069: 8/8 image workers deliberately parked by capacity controller, 0.00 sampled CPU; no-write alert not grounds for a restart. No new jobs or cards; T038 paused.
@@ -71,4 +76,3 @@
 - Known preflight failure already handed off; restart note unchanged. Monitor exit 0, no new events. T038 paused.
 - Stage A imaging and Stages B/C hydro not started; no P1 workers or MPI ranks observed (0 active cores), no production progress.
 - Known shared preflight failure already handed off; restart note unchanged. Monitor exit 10: new pytest fixture CSVs only, no actionable P1 event. T038 paused.
-- Full preflight: 74 passed, 1 failed (8 untagged literals). Both handoffs pushed to ws at 37a54ad7. Await corrected ws and passing retest.
