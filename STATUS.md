@@ -1,3 +1,7 @@
+## 2026-12-06 19:10:22 +08:00 | T070 it4 running; T069 continues
+- User requested no it5, no T070 imaging, and no v1rsxgbd_high before a card. it4 remains running (job PID 16568); latest saved budgets: B 105.996 ns, C G0wr 106.484 ns, C G0wrr 136.498 ns. No action on solver.
+- T069_v3r remains running; no new card started. T038 remains paused.
+
 ## 2026-12-06 19:06:47 +08:00 | T070 it3 read-only audit
 - Compared saved budgets, steps, wall times, shock/temperature frames and optical-table hashes; handoff on ws at 6c0da703. No jobs or inputs changed.
 - it4 latest saved budgets: B_G0wr 7.399642e+001 ns; C_G0wr 7.448519e+001 ns; C_G0wrr 9.599338e+001 ns. No new card started (audit only); T038 remains paused.
