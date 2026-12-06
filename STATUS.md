@@ -1,3 +1,8 @@
+## 2026-12-07 04:58:26 +08:00 | P1 T069 Stage A / T070 done
+- T069 v3r_16x2_env: 16 workers per pool, 15.13 (T061) and 15.14 (T060) logical CPUs. No production files; known stall unchanged.
+- T070: all it3/it4 members at 800 ns, archive verified. T071: 32 ranks, 19.82 logical CPUs; B/C G0wr it4 both 73.00 ns, C G0wrr it3 37.50 ns.
+- Monitor exit 0; no incoming note or ready P1 card (T069 running, T070 done). T038 paused; no job or ws changes.
+
 ## 2026-12-07 04:32:19 +08:00 | Correction to 04:28 / T071 it3 handoff
 - Active imaging is T069_v3r_16x2_env (PID 23836), not superseded T069_v3r (PID 25380 absent). Two pools, 16/16 workers CPU-active in each, ~31.14 logical CPUs total, none parked. 64 slots reserved does not mean throttled. No files yet; no restart. Snapshot numbers 154/133 are required totals, not verified completion counts.
 - T071 B/C G0wr it3 completed at 800 ns, rc 0, both continued to it4 (~65.50 ns each at inspection); 32 solver ranks sampled ~20.75 logical CPUs. C G0wrr deferred; T038 paused. No job changes.
@@ -135,6 +140,3 @@
 - T070 closed at it3; all three it4 runs had finished at 800 ns, exit 0. Archive verified (2,285 files), handoffs acknowledged on ws ad36412c. No it5 or imaging.
 - T069 timing gate passed (9.79x / 9.08x); 8 production workers. T071 source prep started, no MPI or all-INI gate evidence at 20:18. Measured 7.94 T069 + 2.99 T071 cores over 3 s; cap 64 physical. T038 paused.
 
-## 2026-12-06 19:39:20 +08:00 | T070 it4 / T071 dependency check
-- T070 it4 running: B G0wr 343.48 ns, C G0wr 352.48 ns, C G0wrr 500.00 ns (64 assigned ranks); T069 timing job running. No job changed.
-- Pulled ws aa20bcc6 and reviewed T071 card, batch and case. T071 remains ready but unclaimed until it4 finishes and is archived. Verify all three generated BD_ON flags before MPI; no T070 it5 or imaging.
