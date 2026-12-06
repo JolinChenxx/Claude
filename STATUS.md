@@ -1,3 +1,8 @@
+## 2026-12-06 22:57:39 +08:00 | P1 T069 Stage A / T070 done
+- T069: T060/T061 each have 16 active workers (15.65/15.61 sampled logical CPUs); no production files yet. T070 it3/it4 all at 800 ns; archive verified.
+- T071 it3: B/C G0wr at 74.50/74.00 ns, 32 active MPI ranks (20.39 sampled logical CPUs); C G0wrr deferred at 37.50 ns.
+- Monitor exit 0; no new events or inbox notes at ws 0814199a. Read-only pass: no cards claimed; ws, jobs and paused T038 untouched.
+
 ## 2026-12-06 22:28:03 +08:00 | P1 T069 Stage A / T070 done
 - T069: both imaging pools live (16+16 active workers; T060 15.57 / T061 16.78 sampled logical CPUs). No production files yet; wrapper silence already reported. T070 it3/it4 all 800 ns, archive verified.
 - T071 B/C G0wr: 68.50/68.00 ns, 32 active MPI ranks (24.57 sampled logical CPUs); C G0wrr deferred at 37.50 ns.
