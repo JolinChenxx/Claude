@@ -30,12 +30,12 @@ def read_gf(path: Path, spectrum: str = "") -> Lines:
     e, me, c, eps0 = P.get("e"), P.get("m_e"), P.get("c"), P.get("eps0")
     rows = []
     for line in Path(path).read_text(encoding="ascii", errors="replace").splitlines():
-        if len(line) < 80:
+        if len(line) < 80:  # num (Kurucz gf fixed-format record length)
             continue
         try:
-            loggf = float(line[11:18])
-            E1, J1 = abs(float(line[24:36])), float(line[36:41])
-            E2, J2 = abs(float(line[52:64])), float(line[64:69])
+            loggf = float(line[11:18])  # num (Kurucz gf fixed-format columns)
+            E1, J1 = abs(float(line[24:36])), float(line[36:41])  # num (Kurucz gf fixed-format columns)
+            E2, J2 = abs(float(line[52:64])), float(line[64:69])  # num (Kurucz gf fixed-format columns)
         except ValueError:
             continue
         (El, Jl), (Eu, Ju) = sorted([(E1, J1), (E2, J2)])

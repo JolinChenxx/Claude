@@ -51,7 +51,7 @@ def line_spectra() -> dict:
     return LINE_SPECTRA
 
 
-@lru_cache(maxsize=32)
+@lru_cache(maxsize=32)  # num (cache size)
 def spectrum_lines(el: str, sp: str):
     """Line list of one spectrum under the current LINE_SOURCE."""
     from lipsim.eos import kurucz_io as kz

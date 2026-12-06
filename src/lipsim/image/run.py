@@ -217,8 +217,8 @@ def main(argv=None):
         a0, b0 = t * 1e-9 + off, t * 1e-9 + off + gate  # math
         sel = [k for k, ts in enumerate(snap_t) if a0 - 1e-12 <= ts <= b0 + 1e-12]  # num
         if exact:
-            lo = [k for k, ts in enumerate(snap_t) if ts < a0 - 1e-12]
-            hi = [k for k, ts in enumerate(snap_t) if ts > b0 + 1e-12]
+            lo = [k for k, ts in enumerate(snap_t) if ts < a0 - 1e-12]  # num (float guard)
+            hi = [k for k, ts in enumerate(snap_t) if ts > b0 + 1e-12]  # num (float guard)
             sel = ([lo[-1]] if lo else []) + sel + ([hi[0]] if hi else [])
         return sel
     need = sorted({k for t in times for k in _gate_sel(t)})

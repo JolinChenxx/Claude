@@ -50,7 +50,7 @@ def band_lines(lmin_nm: float, lmax_nm: float) -> BandLines:
     return _band_lines(lmin_nm, lmax_nm, _pp.LINE_SOURCE)
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=8)  # num (cache size)
 def _band_lines(lmin_nm: float, lmax_nm: float, source: str) -> BandLines:
     from lipsim.optics import props as _pp
     rows = []
