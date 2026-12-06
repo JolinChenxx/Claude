@@ -1,3 +1,7 @@
+## 2026-12-07 07:57:59 +08:00 | P1 T069 Stage A / T070 done
+- T069: 16 workers per pool; T060/T061 used 15.60/15.62 logical CPU equivalents over 5 s. No production images after 10 h 52 min; known slowdown unchanged.
+- T070: all it3/it4 members reached 800 ns; no active T070 MPI ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded.
+
 ## 2026-12-07 07:28:18 +08:00 | P1 T069 Stage A / T070 done
 - T069: 16 workers per pool; T060/T061 used 15.67/15.59 logical CPU equivalents over 5 s. No production images after about 10 h 23 min; known slowdown persists.
 - T070: all it3/it4 members reached 800 ns; no active T070 MPI ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded; no ws writes or job actions.
@@ -137,6 +141,3 @@
 - T070 done and archived; monitor exit 10 flagged only unchanged completed it4 budgets as new. T071 context: 32 live ranks, 23.22 logical CPU equivalents; B/C G0wr/C G0wrr 45.50/45.50/37.50 ns.
 - No incoming notes. Read-only pass: no cards claimed; ws, jobs and T038 untouched.
 
-## 2026-12-06 20:28:13 +08:00 | P1 T071 it3 running / T069 capacity hold
-- T071 B / C G0wr / C G0wrr: 31.50 / 31.50 / 33.00 ns; 64 live PLUTO ranks sampled at 45.72 logical-CPU equivalents over 5.2 s. T069 Stage A remains parked per capacity controller; process tree sampled at 0.00 logical-CPU equivalents.
-- T070 done; archive verified 2,285 files. Monitor exit 0, no new events or incoming notes. No card claimed (read-only pass); ws, jobs and T038 untouched.
