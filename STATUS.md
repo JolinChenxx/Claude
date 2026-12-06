@@ -1,3 +1,7 @@
+## 2026-12-06 18:02:23 +08:00 | T069 / T070 running
+- T069 timing probes remain active: latest printed pair is the 77.5 ns snapshot (v2 took 412.6 s and 638.8 s); a 5 s sample measured 1.95 CPU-core equivalents across 3 Python processes, with 0 MPI ranks. No later probe output yet; monitor's newest idle reading was 10 min.
+- Both T070 table builds exited 0 (1140.5 s / 1149.0 s; manifests and eos/opt/pop files present). Table verification is the next gate before it3. Read-only heartbeat did not advance jobs; main thread notified. Monitor fresh events: T070 build and both table completions; pytest NEW metrics are fixture artifacts. T038 remains paused.
+
 ## 2026-12-06 17:41:44 +08:00 | T069 / T070 running
 - Workstation pytest 75 passed, provenance 0 violations; v1x5 MPI build and both kernel tests passed. T069_v3r: two snapshot-timing probes, then 4+4 imaging workers only if both pass.
 - T070_tables_v1d_b and T070_tables_v1d_kz running (30+30 workers): 62 requested compute slots with probes, at most 68 with imaging; 0 MPI ranks. Verify tables before hydro, hand off after all three it3. T038 remains paused.
@@ -112,8 +116,4 @@
 
 ## 2026-12-05 12:02:35 +08:00 | T065 routine
 - New STALL? alerts for resumed K10 primary/wide/u0/u28 (53 min without writes); main thread notified. K10/K3 budgets: 800 ns.
-- Remote inbox empty; no eligible card (T038 is codex-desk-owned).
-
-## 2026-12-05 11:32:49 +08:00 | T065 routine
-- No new events; resumed K10 primary/wide/u0/u28 running. K10/K3 solver budgets: 800 ns.
 - Remote inbox empty; no eligible card (T038 is codex-desk-owned).
