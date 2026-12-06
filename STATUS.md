@@ -1,3 +1,9 @@
+## 2026-12-06 18:57:02 +08:00 | T069 timing gate / T070 it3
+
+- T069 v3 T060 it2 snapshot 31 at 77.500 ns: 4038.61 s (~9.8x v2 baseline); gate still running. Python workers and controllers: 1.00 CPU-core equivalent over 5 s.
+- T070 it3 B G0wr 714.45 ns, C G0wr 727.47 ns, C G0wrr 800.00 ns; 32 live ranks (16+16), 30.65 CPU-core equivalents over 5 s. Monitor exit 10: new aggregate STALL? (51 min idle), not confirmed given active ranks. Main thread notified.
+- Both cards running on origin/ws; no incoming notes. Read-only pass; no cards started, T038 excluded.
+
 ## 2026-12-06 18:27:48 +08:00 | T069 / T070 running
 - Monitor exit 0; no new events or incoming notes. T069_v3r latest reported snapshot: T061 it2, 77.49901 ns, 638.76 s. No new action taken.
 - T070_it3 progress: B G0wr 197.00 ns; C G0wr 197.48 ns; C G0wrr 224.48 ns. No new ready-card action; T038 remains paused.
