@@ -1,3 +1,7 @@
+﻿## 2026-12-07 06:29:00 +08:00 | P1 T069 Stage A / T070 done
+- T069: both v3 image jobs remain active (16 workers each); sampled process-tree CPU 17.01 (T060) / 17.03 (T061) logical cores over 5 s. Still no image output files; timing ratios 9.79× and 9.08× versus v2, below the >10× report threshold.
+- T070 it3/it4 members are complete at 800 ns (per monitor); T038 remains excluded/paused. P1 card states: T069 running, T070 done. No incoming notes; no phase ready to advance.
+- monitor.py exit 0 (no events). No ws writes or job actions.
 ## 2026-12-07 05:58:02 +08:00 | P1 T069 Stage A / T070 done
 - T069: 16 workers each for T060/T061, using 15.64/15.63 logical CPU equivalents over 5 s. No production files; known stall unchanged.
 - T070: all it3/it4 members reached 800 ns; archive job verified 2,285 files.
@@ -136,9 +140,4 @@
 ## 2026-12-06 20:24:16 +08:00 | T071 it3 active; T069 parked
 - B / C G0wr / C G0wrr budgets: 29.00 / 29.00 / 30.00 ns. 16+16+32 MPI ranks; 51.22 logical-CPU equivalents over 5.11 s at 20:24 (routine sample reported 71.16 at 20:22, not a physical-core count).
 - T069: 8/8 image workers deliberately parked by capacity controller, 0.00 sampled CPU; no-write alert not grounds for a restart. No new jobs or cards; T038 paused.
-
-## 2026-12-06 20:20:42 +08:00 | T069 v3 imaging / T070 archive / T071 phase
-- Monitor exit 10: T070_it4 exited 0; all three it3 members were already complete at 800 ns (NO PROGRESS events refer to completed budgets). T070 archive exited 0 at 20:12:57; 2,285 files verified. T070 is marked done.
-- origin/ws marks T071 running from 20:13:24 after the archive dependency; monitor had no T071 job.json, so no T071 solver progress/ranks observed. No incoming to_codex note.
-- T069 v3 imaging active: 8 workers, 8.44 CPU-core equivalents sampled over 3 s, 0 MPI ranks. Snapshot probes at 77.5 ns: v3/v2 9.79x and 9.08x (<10x gate); production logs have not advanced, but runtime remains within 2鈥? h estimate. No jobs started/stopped; ws untouched; T038 paused; main thread notified.
 
