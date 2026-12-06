@@ -2,7 +2,7 @@
 id: T070
 title: P1 polish Stages B and C, bug-fixed hydro of the adopted model, same-configuration Picard; plus complete Cu I-III lines (Kurucz)
 owner: codex
-status: running
+status: blocked
 started: 2026-12-06T14:24:58.1337159+08:00
 depends: []
 milestone: D2
