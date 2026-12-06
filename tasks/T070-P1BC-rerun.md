@@ -1,8 +1,8 @@
----
+﻿---
 id: T070
 title: P1 polish Stages B and C, bug-fixed hydro of the adopted model, same-configuration Picard; plus complete Cu I-III lines (Kurucz)
 owner: codex
-status: blocked
+status: running
 started: 2026-12-06T14:24:58.1337159+08:00
 depends: []
 milestone: D2
@@ -53,3 +53,4 @@ Review 1206 found bugs in the source and wall coupling and in the target source.
 - Every run reaches 800 ns.
 - The target source tables cover 0–800 ns: check source_meta / target_source t axis.
 - Archived files match by SHA-256.
+
