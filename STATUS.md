@@ -1,3 +1,8 @@
+﻿## 2026-12-07 01:58:52 +08:00 | P1 T069 Stage A / T070 done
+- T069: 16+16 imaging pools remain live; monitor shows prior T069 stall as known, no fresh events. Current active job telemetry not yet sampled this pass; no outputs reported.
+- T071 it3 B/C latest 568.48/633.47 ns; C G0wrr 37.50 ns, 32 solver ranks plus 2 imaging pools active. T070 it3/it4 all at 800 ns, archive verified.
+- Monitor exit 0; no new notes; no ready T069/T070 card. No ws/job changes; T038 excluded.
+
 ## 2026-12-07 01:27:42 +08:00 | P1 T069 Stage A / T070 done
 - T069: two 16-worker imaging pools live (~31.7 logical CPU equivalents combined); no new production output. T070 it3/it4: all three members at 800 ns, archive verified.
 - T071 it3 B/C G0wr reached 360.98/407.97 ns (32 ranks, 22.38 logical CPU equivalents); C G0wrr remains at 37.50 ns.
@@ -91,7 +96,7 @@
 ## 2026-12-06 20:20:42 +08:00 | T069 v3 imaging / T070 archive / T071 phase
 - Monitor exit 10: T070_it4 exited 0; all three it3 members were already complete at 800 ns (NO PROGRESS events refer to completed budgets). T070 archive exited 0 at 20:12:57; 2,285 files verified. T070 is marked done.
 - origin/ws marks T071 running from 20:13:24 after the archive dependency; monitor had no T071 job.json, so no T071 solver progress/ranks observed. No incoming to_codex note.
-- T069 v3 imaging active: 8 workers, 8.44 CPU-core equivalents sampled over 3 s, 0 MPI ranks. Snapshot probes at 77.5 ns: v3/v2 9.79x and 9.08x (<10x gate); production logs have not advanced, but runtime remains within 2–4 h estimate. No jobs started/stopped; ws untouched; T038 paused; main thread notified.
+- T069 v3 imaging active: 8 workers, 8.44 CPU-core equivalents sampled over 3 s, 0 MPI ranks. Snapshot probes at 77.5 ns: v3/v2 9.79x and 9.08x (<10x gate); production logs have not advanced, but runtime remains within 2鈥? h estimate. No jobs started/stopped; ws untouched; T038 paused; main thread notified.
 
 ## 2026-12-06 20:20:14 +08:00 | T071 it3 MPI launch confirmed
 - T070 archive exited 0 at 20:12:57; T071 claimed at 20:13:24, driver started 20:16:56. All three generated it3 INIs verified BD_ON 1 before MPI (D:/sim_runs/T071_P1/all_it3_ini_verified.json). No iteration handoff yet.
@@ -108,3 +113,4 @@
 ## 2026-12-06 19:26:54 +08:00 | T069 timing gate / T070 it4
 - T069 running: T060 v3 4038.61 s vs v2 412.57 s (9.79x); T061 v3 pending. Sampled Python use: 0.99 core over 5 s.
 - T070 it4: B 237.98 ns, C G0wr 239.50 ns, C G0wrr 277.00 ns; 64 ranks used 53.13 cores over 5 s. Build tests passed; it3 exit 0 already handed off (monitor exit 10).
+
