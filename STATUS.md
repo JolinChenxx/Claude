@@ -1,3 +1,8 @@
+## 2026-12-07 03:58:11 +08:00 | P1 T069 Stage A / T070 done
+- T069: T061/T060 imaging pools each have 16 workers, using 15.91/15.84 logical CPU equivalents. No production files yet; known stall unchanged.
+- T070: all it3/it4 members at 800 ns; archive verified (2,285 files). T071: 32 solver ranks used 21.04 logical CPU equivalents; B/C G0wr it4 at 58.50 ns, C G0wrr it3 at 37.50 ns.
+- Monitor exit 0; no new events or incoming notes. T069 running, T070 done; no ready P1 card. T038 excluded; no ws or job changes.
+
 ## 2026-12-07 03:27:44 +08:00 | P1 T069 Stage A / T070 done
 - T069: T060/T061 imaging pools each have 16 workers, using 15.99/15.93 logical CPU equivalents; no production files yet. Known stall unchanged.
 - T070: all it3/it4 members at 800 ns; archive verified. T071: 32 solver ranks used 21.67 logical CPU equivalents; B/C G0wr it4 at 50.50/51.00 ns, C G0wrr it3 at 37.50 ns.
