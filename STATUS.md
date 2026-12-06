@@ -1,3 +1,7 @@
+## 2026-12-06 20:28:13 +08:00 | P1 T071 it3 running / T069 capacity hold
+- T071 B / C G0wr / C G0wrr: 31.50 / 31.50 / 33.00 ns; 64 live PLUTO ranks sampled at 45.72 logical-CPU equivalents over 5.2 s. T069 Stage A remains parked per capacity controller; process tree sampled at 0.00 logical-CPU equivalents.
+- T070 done; archive verified 2,285 files. Monitor exit 0, no new events or incoming notes. No card claimed (read-only pass); ws, jobs and T038 untouched.
+
 ## 2026-12-06 20:25:05 +08:00 | T071 it3 running / T069 capacity hold
 - Monitor exit 10: fresh T069_v3r STALL? (54 min without file writes); the process tree is alive but all 8 imaging workers were parked with 0.00 CPU-core equivalents over 5 s, matching T071_capacity status. T070_it4 was exit 0; archive exit 0, 2,285 files verified; T070 is done.
 - T071_P1 is active with 64 PLUTO ranks; sampled 71.16 CPU-core equivalents over 5 s. Latest saved budgets: B 27.50 ns, C G0wr 27.00 ns, C G0wrr 28.50 ns. Dispatch log confirms BD_ON=1 in all three INIs; capacity log reports 8 T069 workers parked. Main thread notified.
