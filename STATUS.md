@@ -1,3 +1,7 @@
+## 2026-12-06 18:58:56 +08:00 | T070 it3 handoff / it4 launch; T069 timing gate
+- All three it3 runs returned 0 at 800 ns; source axes verified. Early handoff pushed to ws d74a14ac. it4 only launched: 16+16+32 rank slots, PID 16568; no competing solver seen before launch.
+- T069 T060 v3/v2 ratio 9.79x; T061 v3 pending at last check (T069 timing phase, up to 8 workers in production). No new eligible card claimed; T038 paused.
+
 ## 2026-12-06 18:57:02 +08:00 | T069 timing gate / T070 it3
 
 - T069 v3 T060 it2 snapshot 31 at 77.500 ns: 4038.61 s (~9.8x v2 baseline); gate still running. Python workers and controllers: 1.00 CPU-core equivalent over 5 s.
