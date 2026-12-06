@@ -1,3 +1,7 @@
+## 2026-12-06 16:56:15 +08:00 | T069 / T070 blocked
+- Stage A imaging and Stages B/C hydro not started: 0 active P1 cores, 0 MPI ranks, no production progress.
+- Known preflight failure already handed off; restart note unchanged. Monitor exit 0, no new events or ready P1 cards. T038 paused.
+
 ## 2026-12-06 16:26:14 +08:00 | T069 / T070 blocked
 - Stage A imaging and Stages B/C hydro not started: 0 active P1 cores, 0 MPI ranks, no production progress.
 - Known preflight failure already handed off; restart note unchanged. Monitor exit 0, no new events. T038 paused.
@@ -113,7 +117,3 @@
 ## 2026-12-05 11:10 +08:00 | T065 resumed
 - Both solvers at 800 ns. Fully read 321/321 K10 snapshots; all four image sets missing. Preserved empty directories as .partial_1204. Primary/wide/u0/u28 resumed at 11:09, four workers each (supervisors 36804/13152/21008/28920).
 - Primary handoff pending; no solver/diagnostic reruns. Existing 30-minute heartbeat, remote inbox and eligible-card poll enabled; next 11:31:53 UTC+8. Resume note archived; ws 943d4bc1.
-
-## 2026-12-05 11:05:46 +08:00 | T065 routine
-- Monitor: T016r2 STALL?; K10 primary_finish/u0/u28/wide DEAD. K10/K3 reached 800 ns; no running jobs listed.
-- Alert queued; no remote notes or eligible cards (T038 is desk-owned).
