@@ -6,7 +6,7 @@ C G0wrr is deferred with no retry. B and C G0wr continue unchanged. This is an i
 
 ## B_G0wr (16 ranks; 208 raw lines)
 
-Window: 30?45 ns inclusive.
+Window: 30-45 ns inclusive.
 
 | Step | t (ns) | Highest printed T (K) | Rank | Local (i,j) | No. tied |
 |---:|---:|---:|---:|---|---:|
@@ -28,7 +28,7 @@ Every original vmax line, tagged by time and rank: `results/T071/it3_vmax/B_G0wr
 
 ## C_G0wr (16 ranks; 208 raw lines)
 
-Window: 30?45 ns inclusive.
+Window: 30-45 ns inclusive.
 
 | Step | t (ns) | Highest printed T (K) | Rank | Local (i,j) | No. tied |
 |---:|---:|---:|---:|---|---:|
