@@ -1,3 +1,7 @@
+## 2026-12-06 21:58:17 +08:00 | T069 first-write check / T071 it3
+- T069 has 154 (T060) / 133 (T061) unique snapshots for 29 frames each. image/run.py collects the complete pool result in memory before its first NPZ; both output dirs empty, 16/16 workers active in each (15.53+15.65 logical CPUs). No checkpoint count or reliable ETA; no restart.
+- Capacity ack refreshed 0.13 s before inspection, 64 slots reserved; silent wrapper log not evidence of a stall. T071 B/C 61.50 ns at routine sample, 32 live/active ranks (~20.06 logical CPUs); G0wrr deferred. No inbox note or job change; T038 paused.
+
 ## 2026-12-06 21:57:42 +08:00 | P1 T069 imaging / T070 done
 - T069 Stage A: 16+16 live workers, 24.02 sampled logical CPUs; no production output since 21:05. Monitor exit 10 flagged T069 and T071 capacity-log silence; main thread notified.
 - T070 it3/it4 all 800 ns, archive verified. T071 B/C G0wr at 61.50/61.50 ns, 16+16 ranks and 15.86 sampled logical CPUs; C G0wrr remains at 37.50 ns.
