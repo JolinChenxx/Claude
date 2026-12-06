@@ -2,7 +2,8 @@
 id: T070
 title: P1 polish Stages B and C, bug-fixed hydro of the adopted model, same-configuration Picard; plus complete Cu I-III lines (Kurucz)
 owner: codex
-status: ready
+status: running
+started: 2026-12-06T14:24:58.1337159+08:00
 depends: []
 milestone: D2
 est_time: build + tables ~1 h; each Picard iteration ~6-7 h (G0wr, 16 procs) / ~12 h (G0wrr, 32 procs); up to 3 iterations
