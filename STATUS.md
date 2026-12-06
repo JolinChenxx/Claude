@@ -1,3 +1,6 @@
+﻿## 2026-12-07 00:02 +08:00 | P1 T069 Stage A / T070 done
+- T069 re-image pool: 16+16 workers live across T060/T061, no output files yet; CPU sample and pool status checked, not restarted. T070 it3/it4 complete at 800 ns; archive verified.
+- T071 it3 B/C G0wr at 139.50/133.00 ns; 32 ranks active. Monitor exit 0, no new events/inbox notes; no ws edits or job changes; T038 remains paused.
 ## 2026-12-06 23:57:51 +08:00 | P1 T069 Stage A / T070 done
 - T069: no production files yet; T060/T061 each have 16 live workers, sampling 10.97/10.94 logical CPUs. T070 it3/it4 all at 800 ns; archive verified.
 - T071 it3: B/C G0wr at 100.00/98.50 ns, 32 live ranks using 14.84 sampled logical CPUs; C G0wrr deferred at 37.50 ns.
@@ -88,46 +91,3 @@
 - User requested no it5, no T070 imaging, and no v1rsxgbd_high before a card. it4 remains running (job PID 16568); latest saved budgets: B 105.996 ns, C G0wr 106.484 ns, C G0wrr 136.498 ns. No action on solver.
 - T069_v3r remains running; no new card started. T038 remains paused.
 
-## 2026-12-06 19:06:47 +08:00 | T070 it3 read-only audit
-- Compared saved budgets, steps, wall times, shock/temperature frames and optical-table hashes; handoff on ws at 6c0da703. No jobs or inputs changed.
-- it4 latest saved budgets: B_G0wr 7.399642e+001 ns; C_G0wr 7.448519e+001 ns; C_G0wrr 9.599338e+001 ns. No new card started (audit only); T038 remains paused.
-
-## 2026-12-06 18:58:56 +08:00 | T070 it3 handoff / it4 launch; T069 timing gate
-- All three it3 runs returned 0 at 800 ns; source axes verified. Early handoff pushed to ws d74a14ac. it4 only launched: 16+16+32 rank slots, PID 16568; no competing solver seen before launch.
-- T069 T060 v3/v2 ratio 9.79x; T061 v3 pending at last check (T069 timing phase, up to 8 workers in production). No new eligible card claimed; T038 paused.
-
-## 2026-12-06 18:57:02 +08:00 | T069 timing gate / T070 it3
-
-- T069 v3 T060 it2 snapshot 31 at 77.500 ns: 4038.61 s (~9.8x v2 baseline); gate still running. Python workers and controllers: 1.00 CPU-core equivalent over 5 s.
-- T070 it3 B G0wr 714.45 ns, C G0wr 727.47 ns, C G0wrr 800.00 ns; 32 live ranks (16+16), 30.65 CPU-core equivalents over 5 s. Monitor exit 10: new aggregate STALL? (51 min idle), not confirmed given active ranks. Main thread notified.
-- Both cards running on origin/ws; no incoming notes. Read-only pass; no cards started, T038 excluded.
-
-## 2026-12-06 18:27:48 +08:00 | T069 / T070 running
-- Monitor exit 0; no new events or incoming notes. T069_v3r latest reported snapshot: T061 it2, 77.49901 ns, 638.76 s. No new action taken.
-- T070_it3 progress: B G0wr 197.00 ns; C G0wr 197.48 ns; C G0wrr 224.48 ns. No new ready-card action; T038 remains paused.
-
-## 2026-12-06 18:03:51 +08:00 | T070 it3 dispatched / T069 running
-
-## 2026-12-06 18:02:23 +08:00 | T069 / T070 running
-
-## 2026-12-06 17:41:44 +08:00 | T069 / T070 running
-
-- 2026-12-06 18:27:35 UTC+8 — P1 T069/T070 heartbeat: T069_v3r running, T061 it2 snapshot 31 at 77.499 ns (638.8 s snapshot; investigate against v2r baseline); T070_it3 running, B G0wr 197.00 ns, C G0wr 197.48 ns, C G0wrr 224.48 ns. Monitor exit 0, no new events; known-only alerts suppressed. Measured current CPU/ranks: not reported by monitor; no process sampling performed. No card edits/jobs started/stopped.
-- T070 table gate passed: six hashes matched, v1d_kz NEC rose on all 24 intervals (12?35 kK). T070_it3 is building three target sources for 16+16+32 MPI ranks; no MPI ranks yet at dispatch check. No it4 queued. ws c4b0c26e.
-- T069 is still in its two timing probes (77.5 ns), no production restart. Peak reservation 64 hydro + 8 imaging = 72; no competing solver observed. T038 stays paused.
-- T069 timing probes remain active: latest printed pair is the 77.5 ns snapshot (v2 took 412.6 s and 638.8 s); a 5 s sample measured 1.95 CPU-core equivalents across 3 Python processes, with 0 MPI ranks. No later probe output yet; monitor's newest idle reading was 10 min.
-- Both T070 table builds exited 0 (1140.5 s / 1149.0 s; manifests and eos/opt/pop files present). Table verification is the next gate before it3. Read-only heartbeat did not advance jobs; main thread notified. Monitor fresh events: T070 build and both table completions; pytest NEW metrics are fixture artifacts. T038 remains paused.
-- Workstation pytest 75 passed, provenance 0 violations; v1x5 MPI build and both kernel tests passed. T069_v3r: two snapshot-timing probes, then 4+4 imaging workers only if both pass.
-- T070_tables_v1d_b and T070_tables_v1d_kz running (30+30 workers): 62 requested compute slots with probes, at most 68 with imaging; 0 MPI ranks. Verify tables before hydro, hand off after all three it3. T038 remains paused.
-- Stage A imaging and Stages B/C hydro remain unstarted: 0 active P1 cores, 0 MPI ranks, no production progress; T069 and T070 remain blocked on the shared preflight gate.
-- Existing failure (74 passed, 1 failed; eight provenance violations) and both handoffs are already recorded; monitor exit 0, no fresh events. Restart note already followed; T038 remains paused.
-- Stage A imaging and Stages B/C hydro not started: 0 active P1 cores, 0 MPI ranks, no production progress.
-- Known preflight failure already handed off; restart note unchanged. Monitor exit 0, no new events or ready P1 cards. T038 paused.
-- Stage A imaging and Stages B/C hydro not started: 0 active P1 cores, 0 MPI ranks, no production progress.
-- Known preflight failure already handed off; restart note unchanged. Monitor exit 0, no new events. T038 paused.
-- Stage A imaging and Stages B/C hydro have not started: 0 active P1 cores, 0 MPI ranks, no production progress.
-- Known preflight failure already handed off; restart note unchanged. Monitor exit 0, no new events. T038 paused.
-- Stage A imaging and Stages B/C hydro have not started: 0 active P1 cores, 0 MPI ranks, no production progress.
-- Known preflight failure already handed off; restart note unchanged. Monitor exit 0, no new events. T038 paused.
-- Stage A imaging and Stages B/C hydro not started; no P1 workers or MPI ranks observed (0 active cores), no production progress.
-- Known shared preflight failure already handed off; restart note unchanged. Monitor exit 10: new pytest fixture CSVs only, no actionable P1 event. T038 paused.
