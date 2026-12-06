@@ -1,3 +1,8 @@
+## 2026-12-07 05:28:06 +08:00 | P1 T069 Stage A / T070 done
+- T069: T060/T061 pools had 16 workers each, sampling 12.00/11.10 logical CPU equivalents. No production files; stall previously reported.
+- T070: all it3/it4 members at 800 ns, archive verified. T071: 32 ranks sampled 16.58 logical CPU equivalents; B/C G0wr it4 at 84.00 ns, C G0wrr it3 at 37.50 ns.
+- Monitor exit 0; no incoming notes or ready P1 cards (T069 running, T070 done). T038 excluded; no ws or job changes.
+
 ## 2026-12-07 04:58:26 +08:00 | P1 T069 Stage A / T070 done
 - T069 v3r_16x2_env: 16 workers per pool, 15.13 (T061) and 15.14 (T060) logical CPUs. No production files; known stall unchanged.
 - T070: all it3/it4 members at 800 ns, archive verified. T071: 32 ranks, 19.82 logical CPUs; B/C G0wr it4 both 73.00 ns, C G0wrr it3 37.50 ns.
@@ -135,8 +140,4 @@
 ## 2026-12-06 20:20:14 +08:00 | T071 it3 MPI launch confirmed
 - T070 archive exited 0 at 20:12:57; T071 claimed at 20:13:24, driver started 20:16:56. All three generated it3 INIs verified BD_ON 1 before MPI (D:/sim_runs/T071_P1/all_it3_ini_verified.json). No iteration handoff yet.
 - Dispatched B/C G0wr 16 ranks each and C G0wrr 32; 64 live PLUTO processes, ~0.4 core equivalents in a 2 s startup sample (not steady-state usage). All 8 T069 workers parked, not stopped; no duplicate launch. T038 paused.
-
-## 2026-12-06 20:18:49 +08:00 | T069 / T070 / T071
-- T070 closed at it3; all three it4 runs had finished at 800 ns, exit 0. Archive verified (2,285 files), handoffs acknowledged on ws ad36412c. No it5 or imaging.
-- T069 timing gate passed (9.79x / 9.08x); 8 production workers. T071 source prep started, no MPI or all-INI gate evidence at 20:18. Measured 7.94 T069 + 2.99 T071 cores over 3 s; cap 64 physical. T038 paused.
 
