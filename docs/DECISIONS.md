@@ -933,3 +933,7 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - the 32 freed cores go to T069 (~40 workers);
   - G0wrr reruns at C G0wr's converged iteration with diagnostics.
   - Root cause is not yet known: a hydro positivity failure at a strong ignition front on the finer grid is the leading guess. No tuning.
+
+## 2026-12-06 ~21:05 (UTC+8) T071 ignites on G0wr; T069 resized
+- **T071 it3 vmax log extract:** both G0wr members show cells at 48–70 kK from 30 ns on, moving up (j 48 → 112 by 45 ns). The v1m breakdown ignites the bug-fixed model on G0wr too. This is an interim log extract; the reading rule (i) is applied at the converged iteration.
+- **The workstation has 64 physical cores, not 76.** T069 is authorised to be replaced by 16 + 16 workers (32 + 32 = 64), recomputing unsaved snapshots (handoff/to_codex/T069-resize.md).
