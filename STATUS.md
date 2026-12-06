@@ -1,3 +1,8 @@
+## 2026-12-06 21:57:42 +08:00 | P1 T069 imaging / T070 done
+- T069 Stage A: 16+16 live workers, 24.02 sampled logical CPUs; no production output since 21:05. Monitor exit 10 flagged T069 and T071 capacity-log silence; main thread notified.
+- T070 it3/it4 all 800 ns, archive verified. T071 B/C G0wr at 61.50/61.50 ns, 16+16 ranks and 15.86 sampled logical CPUs; C G0wrr remains at 37.50 ns.
+- No incoming notes at 0814199a; read-only pass, no cards started and ws/jobs/T038 untouched.
+
 ## 2026-12-06 21:27:40 +08:00 | P1 T069 imaging / T070 done
 - T069 Stage A: 16+16 active imaging workers, 31.22 sampled logical-CPU equivalents; no production files observed since the 21:05 restart. T070 all it3/it4 at 800 ns, archive verified.
 - T071: 16+16 live ranks, 20.29 logical-CPU equivalents; B/C G0wr at 54.50/54.50 ns; C G0wrr remains deferred at 37.50 ns. Monitor exit 10: wrapper silence but live branches progressing; main thread notified.
