@@ -1,3 +1,7 @@
+## 2026-12-06 20:58:41 +08:00 | T071 numerical abort / T069 resumed
+- C G0wrr it3 failed (MPI rc 1; ranks 14/15 PrimToCons NaN; last budget 37.49886 ns). Card blocked; evidence and handoff pushed on ws 73fd7b56. B/C G0wr active at 45.50/45.50 ns, 32 ranks (~23.22 logical CPUs at 20:57); no retry or solver changes.
+- T069: 8/8 resumed at 20:34:03, after 14m56s parked; ~23 min since release at the 20:57 sample, using 7.81 logical CPUs. No production output yet reported; stdout silence includes hold. No new card; T038 paused.
+
 ## 2026-12-06 20:57:28 +08:00 | P1 T069 resumed / T070 done
 - T069 v3 production: 8 workers unparked at 20:34; 7.81 logical CPU equivalents over 5 s. Last stdout was the 77.5 ns probe; no production output observed. Main thread notified.
 - T070 done and archived; monitor exit 10 flagged only unchanged completed it4 budgets as new. T071 context: 32 live ranks, 23.22 logical CPU equivalents; B/C G0wr/C G0wrr 45.50/45.50/37.50 ns.
