@@ -2,7 +2,8 @@
 id: T071
 title: P1-ignition, bug-fixed adopted model with the v1m two-temperature breakdown; same-configuration Picard (C v1d_kz, B v1d_b, C G0wrr)
 owner: codex
-status: ready
+status: running
+started: 2026-12-06T20:13:24.7092702+08:00
 depends: [T070 it4 archived]
 milestone: D2
 est_time: each Picard iteration ~6-7 h if the plasma ignites (G0wr, 16 procs) / ~12 h (G0wrr, 32 procs); up to 3 iterations
