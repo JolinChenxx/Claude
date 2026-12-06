@@ -1,3 +1,7 @@
+## 2026-12-06 21:01:46 +08:00 | T071 G0wr chains reopened / T069 resize request
+- B/C G0wr each at 47.00 ns, 16+16 ranks unchanged. C G0wrr deferred, no retry. 608 rank log rows handed off with step maxima; these are vmax-cell temperatures, not full-domain Tmax.
+- T069 8 active slots; last 20:57 sample: 7.81 imaging + 23.22 solver logical CPU equivalents. Fixed pools cannot grow live; replacement authorization requested for 32 imaging workers maximum within 64 physical cores. No job changes or new cards; T038 paused.
+
 ## 2026-12-06 20:58:41 +08:00 | T071 numerical abort / T069 resumed
 - C G0wrr it3 failed (MPI rc 1; ranks 14/15 PrimToCons NaN; last budget 37.49886 ns). Card blocked; evidence and handoff pushed on ws 73fd7b56. B/C G0wr active at 45.50/45.50 ns, 32 ranks (~23.22 logical CPUs at 20:57); no retry or solver changes.
 - T069: 8/8 resumed at 20:34:03, after 14m56s parked; ~23 min since release at the 20:57 sample, using 7.81 logical CPUs. No production output yet reported; stdout silence includes hold. No new card; T038 paused.
