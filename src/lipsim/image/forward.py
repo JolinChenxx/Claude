@@ -187,7 +187,7 @@ def stark_fwhm_m(lam0: float, ne: np.ndarray) -> np.ndarray:
 
 
 SINH_DU = 0.15     # num: step in u of the per-line grid lam0 + a sinh(u) (v3); centre spacing 0.15 a = 0.3 HWHM_min
-RT_MIN = 1e-6      # num: lines below this fraction of the row's thin band power are dropped (v3; bounded, negligible)
+RT_MIN = 1e-4      # num: lines below this fraction of the row's thin band power are dropped (v3; bounded, negligible)
 REL_CUT = 1e-6     # num: cells below this fraction of the row maximum (emissivity and opacity) do not set HWHM_min
 
 
