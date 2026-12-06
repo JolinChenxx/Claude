@@ -1,3 +1,8 @@
+## 2026-12-07 01:27:42 +08:00 | P1 T069 Stage A / T070 done
+- T069: two 16-worker imaging pools live (~31.7 logical CPU equivalents combined); no new production output. T070 it3/it4: all three members at 800 ns, archive verified.
+- T071 it3 B/C G0wr reached 360.98/407.97 ns (32 ranks, 22.38 logical CPU equivalents); C G0wrr remains at 37.50 ns.
+- Monitor exit 0, no new events or incoming notes; no ready T069/T070 card. No ws or job changes; T038 excluded.
+
 ## 2026-12-07 00:57:32 +08:00 | P1 T069 Stage A / T070 done
 - T069: both 16-worker imaging pools live, sampled 15.59/15.58 logical CPU equivalents; no production files yet. T070 it3/it4 all at 800 ns; archive verified.
 - T071 it3 B/C G0wr at 237.99/225.99 ns; 32 ranks sampled 23.07 logical CPU equivalents. C G0wrr remains at 37.50 ns.
