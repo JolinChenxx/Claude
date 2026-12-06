@@ -890,3 +890,19 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - B and C target absorption equal to 8 digits despite very different NEC.
   - Possibility to rule out: no breakdown in it3 (gas nearly transparent).
 - No reading of metrics before the Picard criterion is met.
+
+## 2026-12-06 ~19:30 (UTC+8) MILESTONE: the bug-fixed LTE model does not ignite
+- **T070-it3-check (read-only), all three members:**
+  - E_gas_abs = 4.1e-8 J (T060: 1.72e-4 J);
+  - peak T 6.5 kK at the first wall cell (T060: 100–134 kK);
+  - axial shock 104 / 197 / 270 µm at 100 / 200 / 300 ns (T060: 226 / 376 / 476; Fig. 3d ≈ 351 at 150 ns and 491 at 300 ns);
+  - 22.7k steps in 53 min (T060: 90k in 6.3 h).
+  - The B/C identity follows: the NEC hardly matters in cold gas. Both opt.bin hashes are verified.
+- **Cause (cloud check with the model's own Knight state and alpha_at):**
+  - T_s = 7020 K (cap): T_v = 4696 K, ρ_v = 68 kg/m³, α1064 = 2.8 m⁻¹, which is transparent;
+  - T_s = 10–11 kK (the S2 bypass, above T_c = 7800 K): T_v = 6.7–7.4 kK, α = 1.9e3–1.1e4 m⁻¹.
+  - **T060's ignition, and every earlier one, came from the cap-bypass bug.**
+- **Action:**
+  - T070 on hold: it4 finishes and is archived, no it5, no imaging. T069 continues; it is still valid for the imaging-bug attribution on the T060 fields.
+  - Drafted PREREG 'P1-ignition': the pre-registered v1m two-temperature avalanche. Quasi-steady e-folding is 0.6–2 ns in the near-surface vapour.
+  - **Asking the user**, since this is a milestone and the choice of ignition physics is a physics direction.
