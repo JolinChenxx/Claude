@@ -1,3 +1,7 @@
+## 2026-12-06 18:03:51 +08:00 | T070 it3 dispatched / T069 running
+- T070 table gate passed: six hashes matched, v1d_kz NEC rose on all 24 intervals (12?35 kK). T070_it3 is building three target sources for 16+16+32 MPI ranks; no MPI ranks yet at dispatch check. No it4 queued. ws c4b0c26e.
+- T069 is still in its two timing probes (77.5 ns), no production restart. Peak reservation 64 hydro + 8 imaging = 72; no competing solver observed. T038 stays paused.
+
 ## 2026-12-06 18:02:23 +08:00 | T069 / T070 running
 - T069 timing probes remain active: latest printed pair is the 77.5 ns snapshot (v2 took 412.6 s and 638.8 s); a 5 s sample measured 1.95 CPU-core equivalents across 3 Python processes, with 0 MPI ranks. No later probe output yet; monitor's newest idle reading was 10 min.
 - Both T070 table builds exited 0 (1140.5 s / 1149.0 s; manifests and eos/opt/pop files present). Table verification is the next gate before it3. Read-only heartbeat did not advance jobs; main thread notified. Monitor fresh events: T070 build and both table completions; pytest NEW metrics are fixture artifacts. T038 remains paused.
@@ -113,7 +117,3 @@
 ## 2026-12-05 12:03 +08:00 | T065 stall check
 - All four resume1205 imagers match their wrappers and output paths; 16 workers active. Five-second CPU sample (primary/wide/u0/u28): 3.97/3.98/3.95/3.96 cores; cumulative worker writes 20/20/29/20 (IPC, not saved frames).
 - All four outputs and stderr logs empty; primary rim not ready. K10/K3 solvers ended at 800 ns. No stop or restart; inbox empty and no eligible card. Continue 30-minute checks.
-
-## 2026-12-05 12:02:35 +08:00 | T065 routine
-- New STALL? alerts for resumed K10 primary/wide/u0/u28 (53 min without writes); main thread notified. K10/K3 budgets: 800 ns.
-- Remote inbox empty; no eligible card (T038 is codex-desk-owned).
