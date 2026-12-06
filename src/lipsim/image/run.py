@@ -117,6 +117,10 @@ def _snapshot_images(args):
     if cap and not getattr(_W["tab"], "cap", None):  # v2n bracket (PREREG 2026-11-29 'ionization lag')
         # capped tables live next to the LTE tables, under the name given in the scenario file
         _W["tab"].with_cap(str(Path(_W["tables_dir"]).parent / cap["tables_name"]), float(cap["t_dyn_ns"]) * 1e-9)  # math
+    if num.get("line_source"):  # P1 polish Stage C: same line list as the tables (nist+kurucz adds Cu III)
+        from lipsim.optics import props as _pp
+        if _pp.LINE_SOURCE != num["line_source"]:
+            _pp.set_line_source(num["line_source"])
     if num.get("trace_linear") and not getattr(_W["tab"], "trace_linear", False):  # P1 polish (PREREG 2026-12-06)
         _W["tab"] = forward.Tables(_W["tables_dir"], trace_linear=True)
     grid = _W["grid"]

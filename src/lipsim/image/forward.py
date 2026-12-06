@@ -45,12 +45,18 @@ class BandLines:
     mass: np.ndarray  # kg
 
 
-@lru_cache(maxsize=4)
 def band_lines(lmin_nm: float, lmax_nm: float) -> BandLines:
+    from lipsim.optics import props as _pp
+    return _band_lines(lmin_nm, lmax_nm, _pp.LINE_SOURCE)
+
+
+@lru_cache(maxsize=8)
+def _band_lines(lmin_nm: float, lmax_nm: float, source: str) -> BandLines:
+    from lipsim.optics import props as _pp
     rows = []
-    for el, sps in LINE_SPECTRA.items():
+    for el, sps in _pp.line_spectra().items():
         for z, sp in enumerate(sps):
-            L = read_lines(NIST / f"{el}_{sp}_lines.tsv")
+            L = _pp.spectrum_lines(el, sp) if source != "nist" else read_lines(NIST / f"{el}_{sp}_lines.tsv")
             sel = (L.wl_nm >= lmin_nm) & (L.wl_nm <= lmax_nm)
             for i in np.where(sel)[0]:
                 rows.append((el, z, L.wl_nm[i] * 1e-9, L.A[i], L.Ei[i], L.Ek[i], L.gi[i], L.gk[i]))  # math (nm->m)
@@ -233,9 +239,8 @@ def band_image(r_edges, z_c, rho, T, Y, tables: Tables, filt, x, self_absorption
     nz, nr = T.shape
     img = np.zeros((nz, len(x)))
     nQ = {}
-    for el in sorted(set(bl.el)):
-        for z in (0, 1):
-            nQ[(el, z)] = tables(f"nQ_{el}{z}", rho, T, Y)
+    for el, z in sorted(set(zip(bl.el, bl.z.tolist()))):
+        nQ[(el, int(z))] = tables(f"nQ_{el}{int(z)}", rho, T, Y)
     ne = tables("ne", rho, T, Y)
     zs = tables.ion_charges()                            # every nion_z<k> in the tables (old tables: 1..3)
     nion = {k: tables(f"nion_z{k}", rho, T, Y) for k in zs}
@@ -332,7 +337,7 @@ def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, 
     width = lmax - lmin
     nz, nr = T.shape
     img = np.zeros((nz, len(x)))
-    nQ = {(el, z): tables(f"nQ_{el}{z}", rho, T, Y) for el in sorted(set(bl.el)) for z in (0, 1)}
+    nQ = {(el, int(z)): tables(f"nQ_{el}{int(z)}", rho, T, Y) for el, z in sorted(set(zip(bl.el, bl.z.tolist())))}
     ne = tables("ne", rho, T, Y)
     dchi = tables("dchi_eV", rho, T, Y) if "dchi_eV" in tables.f else np.zeros_like(T)
     nion = {k: tables(f"nion_z{k}", rho, T, Y) for k in tables.ion_charges()}
@@ -347,7 +352,7 @@ def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, 
     for i in range(len(bl.wl)):
         lim = chi[bl.el[i]][int(bl.z[i])] - (int(bl.z[i]) + 1) * dchi
         alive[i] = bl.Eu[i] < lim
-        nq = nQ[(bl.el[i], bl.z[i])]
+        nq = nQ[(bl.el[i], int(bl.z[i]))]
         jl[i] = np.where(alive[i], H * C / bl.wl[i] * bl.A[i] * nq * bl.gu[i] * np.exp(-bl.Eu[i] * e / kT) / (4 * np.pi), 0.0)  # math
     for iz in range(nz):
         if self_absorption:
@@ -370,7 +375,7 @@ def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, 
                     continue
                 sig = lam0 * np.sqrt(K_B * Ti / (bl.mass[i] * C ** 2))
                 gam = 0.5 * stark_fwhm_m(lam0, ne[iz]) if stark else np.zeros_like(Ti)  # math
-                nq = nQ[(bl.el[i], bl.z[i])][iz]
+                nq = nQ[(bl.el[i], int(bl.z[i]))][iz]
                 if i in ub_lines:
                     n_l = nq * bl.gl[i]
                     xu = np.minimum(bl.Eu[i] * e / kT[iz], 700.0)  # num

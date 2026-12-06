@@ -142,6 +142,10 @@ def main(argv=None):
         mx.CAP.update(cap)
         mx.STAGES.update({k: int(v) for k, v in cap.items()})
         mx.species.cache_clear()
+    lsrc = (cfg.get("numerics") or {}).get("line_source")
+    if lsrc:  # P1 polish Stage C: line list for nec_thin/nec_trap, seen by spawned workers through LIPSIM_LINES
+        from lipsim.optics import props as op
+        op.set_line_source(lsrc)
     stages = (cfg.get("numerics") or {}).get("eos_stages")
     if stages:  # v1u: extended charge ladder, seen by spawned workers through the environment
         import os

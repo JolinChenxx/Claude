@@ -27,7 +27,39 @@ M_E = P.get("m_e")
 EPS0 = P.get("eps0")
 EV = E_CH
 NIST = Path(__file__).resolve().parents[3] / "data" / "atomic" / "nist"
+import os
+
 LINE_SPECTRA = {"Cu": ["I", "II"], "N": ["I", "II"], "O": ["I", "II"], "Ar": ["I", "II"]}
+# P1 polish Stage C (PREREG 2026-12-06, review_1206 N1): "nist" (default, v1d/v1e tables) or "nist+kurucz" (NIST lines
+# plus Kurucz .pos lines for Cu I-III, adding the Cu III spectrum). Spawned table workers see it through LIPSIM_LINES.
+LINE_SOURCE = os.environ.get("LIPSIM_LINES", "nist")
+
+
+def set_line_source(src: str):
+    global LINE_SOURCE
+    if src not in ("nist", "nist+kurucz"):
+        raise ValueError(src)
+    LINE_SOURCE = src
+    os.environ["LIPSIM_LINES"] = src
+    line_data.cache_clear()
+    spectrum_lines.cache_clear()
+
+
+def line_spectra() -> dict:
+    if LINE_SOURCE == "nist+kurucz":
+        return {**LINE_SPECTRA, "Cu": ["I", "II", "III"]}
+    return LINE_SPECTRA
+
+
+@lru_cache(maxsize=32)
+def spectrum_lines(el: str, sp: str):
+    """Line list of one spectrum under the current LINE_SOURCE."""
+    from lipsim.eos import kurucz_io as kz
+    ni = read_lines(NIST / f"{el}_{sp}_lines.tsv", f"{el} {sp}")
+    z = ROMAN.index(sp)
+    if LINE_SOURCE == "nist+kurucz" and (el, z) in kz.CODES:
+        return kz.merge(ni, kz.read_gf(kz.KURUCZ / "src" / f"gf{kz.CODES[(el, z)]}.pos", f"{el} {sp}"))
+    return ni
 POP_STAGES = {"Cu": [0, 1, 2], "N": [0, 1], "O": [0, 1], "Ar": [0, 1]}
 ROMAN = ["I", "II", "III"]
 
@@ -62,10 +94,9 @@ def alpha_at(state: mx.State, wavelength: float) -> dict:
 @lru_cache(maxsize=1)
 def line_data():
     out = []
-    for el, sps in LINE_SPECTRA.items():
+    for el, sps in line_spectra().items():
         for z, sp in enumerate(sps):
-            L = read_lines(NIST / f"{el}_{sp}_lines.tsv", f"{el} {sp}")
-            out.append((el, z, L))
+            out.append((el, z, spectrum_lines(el, sp)))
     return out
 
 

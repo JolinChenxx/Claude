@@ -52,3 +52,29 @@ def test_kappa_cold_air_and_monotonic_electrons():
     assert 0.015 < kappa(s)["total"] < 0.035          # air at 300 K: 0.026 W/m/K (hard-sphere approx)
     ke = [kappa(mx.equilibrium(0.05, T, 1.0))["e"] for T in (6000.0, 10000.0, 15000.0)]
     assert ke[0] < ke[1] < ke[2]
+
+
+# ---------------------------------------------------------------- P1 polish Stage C (PREREG 2026-12-06)
+def test_kurucz_reader_reproduces_nist_cu_i_band_lines():
+    import numpy as np
+    from lipsim.eos import kurucz_io as kz
+    L = kz.read_gf(kz.KURUCZ / "src" / "gf2900.pos")
+    for wl, A in ((510.554, 2.0e6), (515.324, 6.0e7), (521.820, 7.5e7)):
+        k = int(np.argmin(np.abs(L.wl_nm - wl)))
+        assert abs(L.wl_nm[k] - wl) < 0.005
+        assert 0.5 < L.A[k] / A < 2.0          # Kurucz vs NIST A within a factor 2 (NIST grades C-D)
+
+
+def test_kurucz_lines_make_cu_nec_rise_through_cu_iii():
+    import os
+    from lipsim.eos import mixture as mx
+    from lipsim.optics import props as op
+    old = op.LINE_SOURCE
+    try:
+        op.set_line_source("nist+kurucz")
+        nec = [op.nec(mx.equilibrium(0.1, T, 1.0), "thin") for T in (12e3, 18e3, 25e3, 35e3)]
+    finally:
+        op.set_line_source(old)
+        if old == "nist":
+            os.environ.pop("LIPSIM_LINES", None)
+    assert all(b > a for a, b in zip(nec, nec[1:]))
