@@ -1,4 +1,7 @@
-﻿## 2026-12-07 00:05 +08:00 | P1 T069 Stage A / T070 done
+﻿## 2026-12-07 00:07 +08:00 | P1 T069 slow imaging escalation
+- T069 imaging: 16+16 workers remain live at ~31 logical-CPU equivalents, but no output/log updates for ~3 h (>45 min monitor stall threshold). Monitor exit 0 because the previously reported event is now known; review confirmed this remains unexpectedly slow.
+- Main thread notified; no job/card/ws changes. T071 B/C it3 progressing; T070 done; T038 paused.
+## 2026-12-07 00:05 +08:00 | P1 T069 Stage A / T070 done
 - T069: both 16-worker imaging pools live; output remains deferred until full pool completion. Sampled ~31.4 logical-CPU equivalents across Python workers. No restart or job changes.
 - T071 it3 B/C G0wr latest 139.50/133.00 ns, 32 ranks. Monitor exit 0; no new events or inbox notes; T038 paused; no ws changes.
 ## 2026-12-07 00:02 +08:00 | P1 T069 Stage A / T070 done
@@ -88,6 +91,3 @@
 ## 2026-12-06 19:26:54 +08:00 | T069 timing gate / T070 it4
 - T069 running: T060 v3 4038.61 s vs v2 412.57 s (9.79x); T061 v3 pending. Sampled Python use: 0.99 core over 5 s.
 - T070 it4: B 237.98 ns, C G0wr 239.50 ns, C G0wrr 277.00 ns; 64 ranks used 53.13 cores over 5 s. Build tests passed; it3 exit 0 already handed off (monitor exit 10).
-- origin/ws b4b46ce1: both cards marked running, no incoming notes; T070 hold after it4. Read-only pass, no cards started; T038 excluded. Main thread notified.
-
-## 2026-12-06 19:10:22 +08:00 | T070 it4 running; T069 continues
