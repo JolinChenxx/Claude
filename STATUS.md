@@ -1,4 +1,9 @@
-﻿## 2026-12-07 01:58:52 +08:00 | P1 T069 Stage A / T070 done
+## 2026-12-07 02:27:48 +08:00 | P1 T069 Stage A / T070 done
+- T069: both 16-worker imaging pools live, using 30.73 logical CPU equivalents combined; no production files yet. T070 it3/it4: all three members at 800 ns; archive verified.
+- T071: 32 solver ranks used 23.34 logical CPU equivalents; B/C G0wr it3 at 800 ns and it4 at 24.99/28.50 ns; C G0wrr it3 at 37.50 ns.
+- Monitor exit 0; no new events or incoming notes, no ready T069/T070 card. No ws or job changes; T038 excluded.
+
+## 2026-12-07 01:58:52 +08:00 | P1 T069 Stage A / T070 done
 - T069: 16+16 imaging pools remain live; monitor shows prior T069 stall as known, no fresh events. Current active job telemetry not yet sampled this pass; no outputs reported.
 - T071 it3 B/C latest 568.48/633.47 ns; C G0wrr 37.50 ns, 32 solver ranks plus 2 imaging pools active. T070 it3/it4 all at 800 ns, archive verified.
 - Monitor exit 0; no new notes; no ready T069/T070 card. No ws/job changes; T038 excluded.
