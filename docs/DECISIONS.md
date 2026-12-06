@@ -923,3 +923,13 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - it4 had already finished before the stop. Target vs PLUTO absorption is 43.0 vs 53.5 µJ (24%). Vaporised mass is 1.27 ng (+376%: it3 left the target unshielded).
 - **Still oscillating, so not converged.** it3 remains the no-ignition reference.
 - Archive D:/sim_runs/T070_archive_1206, manifest results/T070/SHA256SUMS. T070 is done; T071 takes over.
+
+## 2026-12-06 ~21:00 (UTC+8) T071 C G0wrr numerical abort
+- it3 C G0wrr exited at ~37.5 ns: PrimToCons E = NaN on ranks 14/15, 32 radial ranks.
+- **The same log shows ignition under v1m:** "lip vmax" cells at T = 33–61 kK at 34–37 ns, moving at 2–7 km/s.
+- **Decision:**
+  - the G0wrr member is deferred, not retried;
+  - B/C G0wr continue (past 45 ns, no fault);
+  - the 32 freed cores go to T069 (~40 workers);
+  - G0wrr reruns at C G0wr's converged iteration with diagnostics.
+  - Root cause is not yet known: a hydro positivity failure at a strong ignition front on the finer grid is the leading guess. No tuning.
