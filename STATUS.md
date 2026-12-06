@@ -1,3 +1,7 @@
+## 2026-12-06 19:06:47 +08:00 | T070 it3 read-only audit
+- Compared saved budgets, steps, wall times, shock/temperature frames and optical-table hashes; handoff on ws at 6c0da703. No jobs or inputs changed.
+- it4 latest saved budgets: B_G0wr 7.399642e+001 ns; C_G0wr 7.448519e+001 ns; C_G0wrr 9.599338e+001 ns. No new card started (audit only); T038 remains paused.
+
 ## 2026-12-06 18:58:56 +08:00 | T070 it3 handoff / it4 launch; T069 timing gate
 - All three it3 runs returned 0 at 800 ns; source axes verified. Early handoff pushed to ws d74a14ac. it4 only launched: 16+16+32 rank slots, PID 16568; no competing solver seen before launch.
 - T069 T060 v3/v2 ratio 9.79x; T061 v3 pending at last check (T069 timing phase, up to 8 workers in production). No new eligible card claimed; T038 paused.
