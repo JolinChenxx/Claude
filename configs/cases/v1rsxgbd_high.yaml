@@ -17,7 +17,7 @@ target:
   droplet_size: melt_rp    # v1r: registry droplet_size_model (Rayleigh-Plateau of the melt layer)
   crater_collimation: growing   # v1x3: geometry from the target model's melt history (lipsim.batch.write_crater_table)
 plasma:
-  breakdown_2t: true      # v1m (PREREG 2026-11-24): two-temperature avalanche breakdown during the pulse; P1-ignition (2026-12-06, pending user approval)
+  breakdown_2t: true      # v1m (PREREG 2026-11-24): two-temperature avalanche breakdown during the pulse; P1-ignition (2026-12-06, user approved 2026-12-06)
 numerics:
   rings: 24
   r_max_over_w: 2.5

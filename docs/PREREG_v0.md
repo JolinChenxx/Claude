@@ -712,7 +712,7 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - **Check:** NEC thin must be monotone non-decreasing in T at fixed ρ over 5–60 kK for Y = 1, or the remaining dip is reported with its cause.
 - **Report:** final_report_S4.md is rewritten from Stage B (and C, if run) with review_1206 R1 and R2. Until then the current report is marked provisional.
 
-## P1-ignition: draft, 2026-12-06 ~19:30 (UTC+8). PENDING USER APPROVAL; not run before approval
+## P1-ignition: declared 2026-12-06 ~19:30 (UTC+8); user approved 2026-12-06 ("同意启用 v1m"), before any v1m run on the P1 code
 - **Finding (T070 it3, DECISIONS 2026-12-06):** with the cap fix S2, the bug-fixed LTE model does not ignite.
   - E_gas_abs is 4e-8 J vs 1.7e-4 J in T060; the peak gas T is 6.5 kK.
   - The shock reaches 270 vs 476 µm at 300 ns, against ~491 µm measured.
@@ -721,12 +721,12 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
 - **Candidate already pre-registered and implemented:** v1m two-temperature avalanche breakdown (PREREG 2026-11-24; BD_ON; compiled in v1x5 with NTRACER = 2).
   - It was "inactive" in T024/T042 only because the bugged LTE source had already ignited the vapour.
   - Quasi-steady estimate with the code's own formulas: in the near-surface vapour (ρ ≈ 68 kg/m³, T_h = 4700 K) at 1–3 GW/cm², T_e = 8.2–9.3 kK and the ionisation e-folding time is 0.6–2 ns; at ρ = 5 kg/m³ it is 7–25 ns. So it can ignite within the pulse.
-- **Proposed run:**
+- **Run (card T071):**
   - case `configs/cases/v1rsxgbd_high.yaml` (= v1rsxg + `plasma.breakdown_2t`);
-  - tables v1d_kz (Stage C baseline);
+  - tables v1d_kz (Stage C baseline), plus a v1d_b member to separate the line-data effect;
   - same-configuration Picard from T060 it2 with the T070 criterion;
   - G0wr, with a G0wrr member at the converged iteration.
 - **Reading rule, declared before results:**
-  - **(i) Ignition:** E_gas_abs at 100 ns ≥ 50% of E_inc − E_targ_abs − E_esc... More simply: the gas absorbs ≥ 30% of the incident pulse energy, and the shock at 300 ns lies within ±20% of Fig. 3d.
+  - **(i) Ignition:** at the converged Picard iteration, E_gas_abs(800 ns) ≥ 0.30 · E_inc(800 ns), AND the axial shock at 300 ns lies within ±20% of Fig. 3d (491 µm).
   - **(ii) If (i) holds,** v1m becomes part of the baseline (P1 model = v1x5 + v1d_kz + v1m). S4 metrics are then read with the unchanged primary definitions.
   - **(iii) If (i) fails,** v1m is insufficient. The model is reported as "no physical ignition path in single-T LTE + Knight source", and the user is consulted before any other mechanism (near-critical ablation source, seed-electron physics).

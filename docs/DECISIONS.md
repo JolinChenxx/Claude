@@ -906,3 +906,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - T070 on hold: it4 finishes and is archived, no it5, no imaging. T069 continues; it is still valid for the imaging-bug attribution on the T060 fields.
   - Drafted PREREG 'P1-ignition': the pre-registered v1m two-temperature avalanche. Quasi-steady e-folding is 0.6–2 ns in the near-surface vapour.
   - **Asking the user**, since this is a milestone and the choice of ignition physics is a physics direction.
+
+## 2026-12-06 (UTC+8) User approved P1-ignition (v1m)
+- User: "同意启用 v1m" (approve enabling v1m).
+- PREREG 'P1-ignition' finalised. The reading rule (i) is: E_gas_abs ≥ 0.30 E_inc, and the shock at 300 ns within ±20% of Fig. 3d.
+- Card T071 issued (C v1d_kz G0wr, B v1d_b G0wr, C G0wrr; Picard it3 → it5). It starts after T070 it4 is archived. T070 ends at it4 as the no-ignition reference.
