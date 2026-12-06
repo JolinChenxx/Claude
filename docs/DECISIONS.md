@@ -911,3 +911,10 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - User: "同意启用 v1m" (approve enabling v1m).
 - PREREG 'P1-ignition' finalised. The reading rule (i) is: E_gas_abs ≥ 0.30 E_inc, and the shock at 300 ns within ±20% of Fig. 3d.
 - Card T071 issued (C v1d_kz G0wr, B v1d_b G0wr, C G0wrr; Picard it3 → it5). It starts after T070 it4 is archived. T070 ends at it4 as the no-ignition reference.
+
+## 2026-12-06 ~20:10 (UTC+8) Speed-up on the user's request ("抓紧时间做 用尽工作站算力")
+- **T070 it4 stopped** as superseded, under the standing authority. it3 already establishes the no-ignition reference. Data kept; T070 is done at it3.
+- **T071 starts at once** (64 cores).
+- **T069 takes all remaining cores**, ~10 workers, and fills the machine whenever T071 sits between iterations.
+- **Imaging v3:** RT_MIN raised to 1e-4 (×1.3 faster; ≤ 0.3% on dense-core test rows; 85f4f054).
+- **Policy:** T071 imaging starts as soon as any member converges.
