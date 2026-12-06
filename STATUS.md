@@ -1,12 +1,19 @@
-﻿## 2026-12-07 00:07 +08:00 | P1 T069 slow imaging escalation
+## 2026-12-07 00:30:54 +08:00 | T069 progress assessment
+- Both 16-worker pools remain fully CPU-active (~15.6 logical CPU equivalents each); 4.83/5.19 GiB worker RAM. Output dirs still empty because image/run.py collects every needed snapshot before writing NPZ/metrics. Workers have processed 154 unique T060 and 133 unique T061 snapshots; no file-level progress metric exists.
+- Single-snapshot probes were 4,039 s T060 and 5,803 s T061; if representative, rough total pool wall time is ~10.8 h / ~13.4 h, not a validated ETA. At elapsed 3h25m, first output delay is plausible, no restart/failure evidence. T071 B/C ~143.98/135.48 ns in latest budget; 32 ranks sampled 22.03 logical CPUs. Total physical-core reservations 64. No ws changes/new jobs, T038 paused.
+
+## 2026-12-07 00:07 +08:00 | P1 T069 slow imaging escalation
 - T069 imaging: 16+16 workers remain live at ~31 logical-CPU equivalents, but no output/log updates for ~3 h (>45 min monitor stall threshold). Monitor exit 0 because the previously reported event is now known; review confirmed this remains unexpectedly slow.
 - Main thread notified; no job/card/ws changes. T071 B/C it3 progressing; T070 done; T038 paused.
+
 ## 2026-12-07 00:05 +08:00 | P1 T069 Stage A / T070 done
 - T069: both 16-worker imaging pools live; output remains deferred until full pool completion. Sampled ~31.4 logical-CPU equivalents across Python workers. No restart or job changes.
 - T071 it3 B/C G0wr latest 139.50/133.00 ns, 32 ranks. Monitor exit 0; no new events or inbox notes; T038 paused; no ws changes.
+
 ## 2026-12-07 00:02 +08:00 | P1 T069 Stage A / T070 done
 - T069 re-image pool: 16+16 workers live across T060/T061, no output files yet; CPU sample and pool status checked, not restarted. T070 it3/it4 complete at 800 ns; archive verified.
 - T071 it3 B/C G0wr at 139.50/133.00 ns; 32 ranks active. Monitor exit 0, no new events/inbox notes; no ws edits or job changes; T038 remains paused.
+
 ## 2026-12-06 23:57:51 +08:00 | P1 T069 Stage A / T070 done
 - T069: no production files yet; T060/T061 each have 16 live workers, sampling 10.97/10.94 logical CPUs. T070 it3/it4 all at 800 ns; archive verified.
 - T071 it3: B/C G0wr at 100.00/98.50 ns, 32 live ranks using 14.84 sampled logical CPUs; C G0wrr deferred at 37.50 ns.
