@@ -880,3 +880,13 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - T069: Stage A, re-imaging with v3_rim;
   - T070: Stages B and C — v1x5 build, tables v1d_b / v1d_kz, three same-configuration Picard chains it3 → it5 seeded from T060 it2, stopped by the declared criterion.
 - **Monitoring:** watcher, hourly reports and the fallback check are restored.
+
+## 2026-12-06 19:00 (UTC+8) T070 it3 received (P1 polish)
+- All three members reached 800 ns, and the source tables cover 0–800 ns (S1 fix confirmed).
+  - Vaporised mass is 0.267 ng, −69% from the T060 it2 seed of 0.874 ng. This is consistent with the S2 cap fix and the S3 axis back-pressure fix.
+  - Target-model vs PLUTO absorption is 31.3 vs 52.1 µJ (66% apart), so the criterion is not met and it4 runs as declared.
+- **Flags for a read-only check** (sent to Codex):
+  - wall time under 1 h vs 6.3 h for T060;
+  - B and C target absorption equal to 8 digits despite very different NEC.
+  - Possibility to rule out: no breakdown in it3 (gas nearly transparent).
+- No reading of metrics before the Picard criterion is met.
