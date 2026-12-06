@@ -1,3 +1,7 @@
+## 2026-12-06 16:26:14 +08:00 | T069 / T070 blocked
+- Stage A imaging and Stages B/C hydro not started: 0 active P1 cores, 0 MPI ranks, no production progress.
+- Known preflight failure already handed off; restart note unchanged. Monitor exit 0, no new events. T038 paused.
+
 ## 2026-12-06 15:56:03 +08:00 | T069 / T070 blocked
 - Stage A imaging and Stages B/C hydro have not started: 0 active P1 cores, 0 MPI ranks, no production progress.
 - Known preflight failure already handed off; restart note unchanged. Monitor exit 0, no new events. T038 paused.
@@ -113,7 +117,3 @@
 ## 2026-12-05 11:05:46 +08:00 | T065 routine
 - Monitor: T016r2 STALL?; K10 primary_finish/u0/u28/wide DEAD. K10/K3 reached 800 ns; no running jobs listed.
 - Alert queued; no remote notes or eligible cards (T038 is desk-owned).
-
-## 2026-12-04 20:55:08 +08:00 | T065 routine
-- No new events; K10/K3 reached 800 ns. Four known follow-up stall warnings remain.
-- No remote notes or eligible cards; T038 is desk-owned.
