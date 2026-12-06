@@ -1,4 +1,8 @@
-﻿## 2026-12-07 06:29:00 +08:00 | P1 T069 Stage A / T070 done
+## 2026-12-07 06:58:29 +08:00 | P1 T069 Stage A / T070 done
+- T069: 16 workers per pool; T060/T061 sampled 15.55/15.56 logical CPUs over 5 s. No production images after ~9h53m; elapsed-time proxy ~10.3x/~9.5x v2 (not snapshot timing). T060 threshold crossing sent to main thread.
+- T070: all it3/it4 members reached 800 ns; no active P1 MPI ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded; no ws writes or job actions.
+
+## 2026-12-07 06:29:00 +08:00 | P1 T069 Stage A / T070 done
 - T069: both v3 image jobs remain active (16 workers each); sampled process-tree CPU 17.01 (T060) / 17.03 (T061) logical cores over 5 s. Still no image output files; timing ratios 9.79× and 9.08× versus v2, below the >10× report threshold.
 - T070 it3/it4 members are complete at 800 ns (per monitor); T038 remains excluded/paused. P1 card states: T069 running, T070 done. No incoming notes; no phase ready to advance.
 - monitor.py exit 0 (no events). No ws writes or job actions.
@@ -136,8 +140,4 @@
 - Monitor exit 10: fresh T069_v3r STALL? (54 min without file writes); the process tree is alive but all 8 imaging workers were parked with 0.00 CPU-core equivalents over 5 s, matching T071_capacity status. T070_it4 was exit 0; archive exit 0, 2,285 files verified; T070 is done.
 - T071_P1 is active with 64 PLUTO ranks; sampled 71.16 CPU-core equivalents over 5 s. Latest saved budgets: B 27.50 ns, C G0wr 27.00 ns, C G0wrr 28.50 ns. Dispatch log confirms BD_ON=1 in all three INIs; capacity log reports 8 T069 workers parked. Main thread notified.
 - T069 timing probes remain below the 10x gate (9.79x / 9.08x), but production is paused under the current capacity hold. No incoming note; no jobs started/stopped and ws untouched; T038 remains paused.
-
-## 2026-12-06 20:24:16 +08:00 | T071 it3 active; T069 parked
-- B / C G0wr / C G0wrr budgets: 29.00 / 29.00 / 30.00 ns. 16+16+32 MPI ranks; 51.22 logical-CPU equivalents over 5.11 s at 20:24 (routine sample reported 71.16 at 20:22, not a physical-core count).
-- T069: 8/8 image workers deliberately parked by capacity controller, 0.00 sampled CPU; no-write alert not grounds for a restart. No new jobs or cards; T038 paused.
 
