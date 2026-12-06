@@ -1,3 +1,7 @@
+## 2026-12-06 14:28 +08:00 | T069 / T070 blocked
+- Full preflight: 74 passed, 1 failed (8 untagged literals). Both handoffs pushed to ws at 37a54ad7. Await corrected ws and passing retest.
+- No production jobs started; P1 occupies 0 cores. No competing solver observed at startup. T038 paused; 30-minute polling restored.
+
 ## 2026-12-05 22:17:14 +08:00 | T068 done
 - Primary complete; no new events or incoming notes. T038 paused; no work started.
 
@@ -113,8 +117,4 @@
 ## 2026-12-04 19:54:54 +08:00 | T065 routine
 - Five known follow-up stall warnings; both solvers reached 800 ns. No new monitor events.
 - Remote inbox empty; T038 is desk-owned, so no workstation card is eligible.
-
-## 2026-12-04 19:25 +08:00 | T065 running
-- Five no-write STALL? alerts: over 4.0 s each of the 16 verified image workers used 3.86-4.02 CPU s; layers PID 39056 used 3.94 CPU s. Primary completion watcher is waiting for imager 26732.
-- Both solvers ended at 800 ns. No image metrics, peak lifts or emission-layer CSV yet; no new inbox note or eligible workstation card. No job starts/stops.
 
