@@ -1,3 +1,8 @@
+## 2026-12-07 02:58:00 +08:00 | P1 T069 Stage A / T070 done
+- T069: two 16-worker imaging pools measured 31.18 logical CPU equivalents combined; no production files yet. Previously reported stall remains known.
+- T070: all three members of each of it3 and it4 at 800 ns; archive job verified 2,285 files. Build smoke tests passed (2).
+- Monitor exit 0; no new events or incoming notes. Neither card is ready; no ws or job changes. T038 excluded.
+
 ## 2026-12-07 02:27:48 +08:00 | P1 T069 Stage A / T070 done
 - T069: both 16-worker imaging pools live, using 30.73 logical CPU equivalents combined; no production files yet. T070 it3/it4: all three members at 800 ns; archive verified.
 - T071: 32 solver ranks used 23.34 logical CPU equivalents; B/C G0wr it3 at 800 ns and it4 at 24.99/28.50 ns; C G0wrr it3 at 37.50 ns.
@@ -118,4 +123,3 @@
 ## 2026-12-06 19:26:54 +08:00 | T069 timing gate / T070 it4
 - T069 running: T060 v3 4038.61 s vs v2 412.57 s (9.79x); T061 v3 pending. Sampled Python use: 0.99 core over 5 s.
 - T070 it4: B 237.98 ns, C G0wr 239.50 ns, C G0wrr 277.00 ns; 64 ranks used 53.13 cores over 5 s. Build tests passed; it3 exit 0 already handed off (monitor exit 10).
-
