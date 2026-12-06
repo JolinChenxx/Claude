@@ -1,3 +1,7 @@
+## 2026-12-06 20:18:49 +08:00 | T069 / T070 / T071
+- T070 closed at it3; all three it4 runs had finished at 800 ns, exit 0. Archive verified (2,285 files), handoffs acknowledged on ws ad36412c. No it5 or imaging.
+- T069 timing gate passed (9.79x / 9.08x); 8 production workers. T071 source prep started, no MPI or all-INI gate evidence at 20:18. Measured 7.94 T069 + 2.99 T071 cores over 3 s; cap 64 physical. T038 paused.
+
 ## 2026-12-06 19:39:20 +08:00 | T070 it4 / T071 dependency check
 - T070 it4 running: B G0wr 343.48 ns, C G0wr 352.48 ns, C G0wrr 500.00 ns (64 assigned ranks); T069 timing job running. No job changed.
 - Pulled ws aa20bcc6 and reviewed T071 card, batch and case. T071 remains ready but unclaimed until it4 finishes and is archived. Verify all three generated BD_ON flags before MPI; no T070 it5 or imaging.
