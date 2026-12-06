@@ -1,3 +1,8 @@
+## 2026-12-06 21:27:40 +08:00 | P1 T069 imaging / T070 done
+- T069 Stage A: 16+16 active imaging workers, 31.22 sampled logical-CPU equivalents; no production files observed since the 21:05 restart. T070 all it3/it4 at 800 ns, archive verified.
+- T071: 16+16 live ranks, 20.29 logical-CPU equivalents; B/C G0wr at 54.50/54.50 ns; C G0wrr remains deferred at 37.50 ns. Monitor exit 10: wrapper silence but live branches progressing; main thread notified.
+- No incoming notes at 0814199a. Read-only pass: no cards claimed; ws, jobs, and paused T038 untouched.
+
 ## 2026-12-06 21:05:51 +08:00 | T069 resized / T071 B and C unchanged
 - Verified T069_v3r_16x2_env active (T060/T061 16+16 workers, 31.26 sampled CPU equivalents). Only old T069 stopped; previous output dirs and failed startup logs retained. Fixed pools; no new cards or duplicate workers.
 - T071 B/C G0wr retain 16+16 PLUTO ranks (20.72 sampled CPU equivalents). 64 slots total. C G0wrr deferred; T038 paused.
