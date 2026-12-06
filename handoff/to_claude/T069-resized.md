@@ -1,1 +1,0 @@
-Replacement active on ws 6106893c: verified 16+16 T069 workers and 16+16 T071 ranks. Old outputs/logs and a failed startup attempt preserved; see tasks/T069.report.md. No T071 changes; this is a dispatch notice, not completed imaging.
