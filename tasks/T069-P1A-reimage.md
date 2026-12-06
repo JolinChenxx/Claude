@@ -1,4 +1,4 @@
-﻿---
+---
 id: T069
 title: P1 polish Stage A, re-image T060 xg4 G0wr and T061 xg4 G0wrr (it2) with the corrected imaging chain v3_rim
 owner: codex
@@ -40,4 +40,3 @@ The fixes are switched on by `configs/imaging/v3_rim.yaml` (identical to `v2_rim
 ## Acceptance
 - All frames finite, sa ≤ thin (ratio ≤ 1 + 1e-9).
 - Numbers come from the archived files (SHA-256).
-
