@@ -937,3 +937,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 ## 2026-12-06 ~21:05 (UTC+8) T071 ignites on G0wr; T069 resized
 - **T071 it3 vmax log extract:** both G0wr members show cells at 48–70 kK from 30 ns on, moving up (j 48 → 112 by 45 ns). The v1m breakdown ignites the bug-fixed model on G0wr too. This is an interim log extract; the reading rule (i) is applied at the converged iteration.
 - **The workstation has 64 physical cores, not 76.** T069 is authorised to be replaced by 16 + 16 workers (32 + 32 = 64), recomputing unsaved snapshots (handoff/to_codex/T069-resize.md).
+
+## 2026-12-07 ~04:35 (UTC+8) T071 it3 (v1m, G0wr): ignites; not yet converged
+- **B and C G0wr reached 800 ns** (~6.0 h wall each).
+  - E_gas_abs is 76.5 µJ, 19.4% of E_inc (T060: 172 µJ, 44%; T070 no-ignition: 0.04 µJ).
+  - Peak T is 132 kK at 60 ns and 101–107 kK at 100 ns.
+  - The axial shock is 192 / 317 / 398 µm at solver 100 / 200 / 300 ns (plume 72 / 172 / 272). Fig. 3d is ≈ 226 / 380 / 470, so the model is about 15–17% short (T070 it3: 104 / 197 / 270).
+  - B ≈ C: the line data barely affects the bulk energetics in it3.
+- **Picard is not converged:** target 31.3 vs PLUTO 43.7 µJ (40%); the vaporised mass is still the shared it3 value of 0.27 ng. it4 is running.
+- **Interim against PREREG P1-ignition (i)**, which is applied only at the converged iteration: the shock is within ±20%; gas absorption is 19%, below the 30% bar.
