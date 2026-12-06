@@ -1,3 +1,7 @@
+## 2026-12-06 19:39:20 +08:00 | T070 it4 / T071 dependency check
+- T070 it4 running: B G0wr 343.48 ns, C G0wr 352.48 ns, C G0wrr 500.00 ns (64 assigned ranks); T069 timing job running. No job changed.
+- Pulled ws aa20bcc6 and reviewed T071 card, batch and case. T071 remains ready but unclaimed until it4 finishes and is archived. Verify all three generated BD_ON flags before MPI; no T070 it5 or imaging.
+
 ## 2026-12-06 19:26:54 +08:00 | T069 timing gate / T070 it4
 - T069 running: T060 v3 4038.61 s vs v2 412.57 s (9.79x); T061 v3 pending. Sampled Python use: 0.99 core over 5 s.
 - T070 it4: B 237.98 ns, C G0wr 239.50 ns, C G0wrr 277.00 ns; 64 ranks used 53.13 cores over 5 s. Build tests passed; it3 exit 0 already handed off (monitor exit 10).
