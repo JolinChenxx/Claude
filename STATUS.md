@@ -1,3 +1,8 @@
+## 2026-12-06 20:20:42 +08:00 | T069 v3 imaging / T070 archive / T071 phase
+- Monitor exit 10: T070_it4 exited 0; all three it3 members were already complete at 800 ns (NO PROGRESS events refer to completed budgets). T070 archive exited 0 at 20:12:57; 2,285 files verified. T070 is marked done.
+- origin/ws marks T071 running from 20:13:24 after the archive dependency; monitor had no T071 job.json, so no T071 solver progress/ranks observed. No incoming to_codex note.
+- T069 v3 imaging active: 8 workers, 8.44 CPU-core equivalents sampled over 3 s, 0 MPI ranks. Snapshot probes at 77.5 ns: v3/v2 9.79x and 9.08x (<10x gate); production logs have not advanced, but runtime remains within 2–4 h estimate. No jobs started/stopped; ws untouched; T038 paused; main thread notified.
+
 ## 2026-12-06 20:20:14 +08:00 | T071 it3 MPI launch confirmed
 - T070 archive exited 0 at 20:12:57; T071 claimed at 20:13:24, driver started 20:16:56. All three generated it3 INIs verified BD_ON 1 before MPI (D:/sim_runs/T071_P1/all_it3_ini_verified.json). No iteration handoff yet.
 - Dispatched B/C G0wr 16 ranks each and C G0wrr 32; 64 live PLUTO processes, ~0.4 core equivalents in a 2 s startup sample (not steady-state usage). All 8 T069 workers parked, not stopped; no duplicate launch. T038 paused.
@@ -63,14 +68,3 @@
 - Stage A imaging and Stages B/C hydro not started; no P1 workers or MPI ranks observed (0 active cores), no production progress.
 - Known shared preflight failure already handed off; restart note unchanged. Monitor exit 10: new pytest fixture CSVs only, no actionable P1 event. T038 paused.
 - Full preflight: 74 passed, 1 failed (8 untagged literals). Both handoffs pushed to ws at 37a54ad7. Await corrected ws and passing retest.
-- No production jobs started; P1 occupies 0 cores. No competing solver observed at startup. T038 paused; 30-minute polling restored.
-- Primary complete; no new events or incoming notes. T038 paused; no work started.
-- Primary complete; no new events or incoming notes. T038 paused; no work started.
-- Primary complete; remote card done. No new events or incoming notes. T038 paused; no work started.
-- Imaging and peak lift exited 0. Six finite 29-frame stacks; both sets of lifts reproduced; 26 SHA-256 matches. T068 review and handoff pushed on ws at 2d68bb87; synced report hash verified.
-- T068 finished: 0 active job cores. T038 remains paused; no further work authorized. Keep the 30-minute heartbeat.
-- T068_e6ub_primary completed (exit 0); main thread notified to verify outputs. T038 paused; remote inbox empty.
-- 20:17:52 sample: 60/60 workers survived 9.65 s; 56 accumulated CPU time, 49.45 cores combined. No job exit code or verified images yet; T038 remains paused.
-- Monitor NEW entries were pytest artifacts. PowerShell mapped native event exit 10 to 1 (reproduced); use explicit exit $LASTEXITCODE. No restart or baseline reset.
-- Primary running, no exit code; 60 worker processes, 0 CPU-active in 3 s (0.0 CPU equivalents).
-- T038 paused; remote inbox empty. NEW preflight CSVs reported to main thread.
