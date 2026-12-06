@@ -1,3 +1,7 @@
+## 2026-12-06 14:56:06 +08:00 | T069 / T070 blocked
+- Stage A imaging and Stages B/C hydro not started; no P1 workers or MPI ranks observed (0 active cores), no production progress.
+- Known shared preflight failure already handed off; restart note unchanged. Monitor exit 10: new pytest fixture CSVs only, no actionable P1 event. T038 paused.
+
 ## 2026-12-06 14:28 +08:00 | T069 / T070 blocked
 - Full preflight: 74 passed, 1 failed (8 untagged literals). Both handoffs pushed to ws at 37a54ad7. Await corrected ws and passing retest.
 - No production jobs started; P1 occupies 0 cores. No competing solver observed at startup. T038 paused; 30-minute polling restored.
@@ -113,8 +117,3 @@
 ## 2026-12-04 20:25:06 +08:00 | T065 routine
 - K10 layers finished (exit 0); both solvers reached 800 ns; four known follow-up stall warnings remain.
 - T065-K10-progress.md and completion queued to Astra; no eligible card (T038 is desk-owned).
-
-## 2026-12-04 19:54:54 +08:00 | T065 routine
-- Five known follow-up stall warnings; both solvers reached 800 ns. No new monitor events.
-- Remote inbox empty; T038 is desk-owned, so no workstation card is eligible.
-
