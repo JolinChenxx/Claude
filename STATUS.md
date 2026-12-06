@@ -1,3 +1,7 @@
+## 2026-12-06 21:05:51 +08:00 | T069 resized / T071 B and C unchanged
+- Verified T069_v3r_16x2_env active (T060/T061 16+16 workers, 31.26 sampled CPU equivalents). Only old T069 stopped; previous output dirs and failed startup logs retained. Fixed pools; no new cards or duplicate workers.
+- T071 B/C G0wr retain 16+16 PLUTO ranks (20.72 sampled CPU equivalents). 64 slots total. C G0wrr deferred; T038 paused.
+
 ## 2026-12-06 21:01:46 +08:00 | T071 G0wr chains reopened / T069 resize request
 - B/C G0wr each at 47.00 ns, 16+16 ranks unchanged. C G0wrr deferred, no retry. 608 rank log rows handed off with step maxima; these are vmax-cell temperatures, not full-domain Tmax.
 - T069 8 active slots; last 20:57 sample: 7.81 imaging + 23.22 solver logical CPU equivalents. Fixed pools cannot grow live; replacement authorization requested for 32 imaging workers maximum within 64 physical cores. No job changes or new cards; T038 paused.
