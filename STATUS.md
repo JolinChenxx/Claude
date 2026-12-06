@@ -1,3 +1,8 @@
+## 2026-12-06 20:57:28 +08:00 | P1 T069 resumed / T070 done
+- T069 v3 production: 8 workers unparked at 20:34; 7.81 logical CPU equivalents over 5 s. Last stdout was the 77.5 ns probe; no production output observed. Main thread notified.
+- T070 done and archived; monitor exit 10 flagged only unchanged completed it4 budgets as new. T071 context: 32 live ranks, 23.22 logical CPU equivalents; B/C G0wr/C G0wrr 45.50/45.50/37.50 ns.
+- No incoming notes. Read-only pass: no cards claimed; ws, jobs and T038 untouched.
+
 ## 2026-12-06 20:28:13 +08:00 | P1 T071 it3 running / T069 capacity hold
 - T071 B / C G0wr / C G0wrr: 31.50 / 31.50 / 33.00 ns; 64 live PLUTO ranks sampled at 45.72 logical-CPU equivalents over 5.2 s. T069 Stage A remains parked per capacity controller; process tree sampled at 0.00 logical-CPU equivalents.
 - T070 done; archive verified 2,285 files. Monitor exit 0, no new events or incoming notes. No card claimed (read-only pass); ws, jobs and T038 untouched.
