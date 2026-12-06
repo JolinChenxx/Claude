@@ -1,3 +1,8 @@
+## 2026-12-06 19:26:54 +08:00 | T069 timing gate / T070 it4
+- T069 running: T060 v3 4038.61 s vs v2 412.57 s (9.79x); T061 v3 pending. Sampled Python use: 0.99 core over 5 s.
+- T070 it4: B 237.98 ns, C G0wr 239.50 ns, C G0wrr 277.00 ns; 64 ranks used 53.13 cores over 5 s. Build tests passed; it3 exit 0 already handed off (monitor exit 10).
+- origin/ws b4b46ce1: both cards marked running, no incoming notes; T070 hold after it4. Read-only pass, no cards started; T038 excluded. Main thread notified.
+
 ## 2026-12-06 19:10:22 +08:00 | T070 it4 running; T069 continues
 - User requested no it5, no T070 imaging, and no v1rsxgbd_high before a card. it4 remains running (job PID 16568); latest saved budgets: B 105.996 ns, C G0wr 106.484 ns, C G0wrr 136.498 ns. No action on solver.
 - T069_v3r remains running; no new card started. T038 remains paused.
