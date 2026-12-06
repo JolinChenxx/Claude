@@ -871,3 +871,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - final_report_S4.md is provisional;
   - P1 polish is declared in PREREG_v0 (Stages A, B, C);
   - the workstation stays paused, and Kurucz data is not downloaded, until the user approves (the user paused computation on 12-05; downloading needs explicit permission).
+
+## 2026-12-06 ~14:20 (UTC+8) User approved P1 polish: workstation restarted, Kurucz data downloaded
+- **User:** "全部同意 继续工作" (approve everything, continue).
+- **Kurucz .pos line lists for Cu I–III** (6.9 MB, 42,882 lines) are frozen under data/atomic/kurucz with SHA-256. The reader agrees with NIST on the band-b lines: wavelengths to 0.001 nm, A within 10–40%.
+- **NEC with the Kurucz lines** at 35 kK rises ×14–63 (ρ = 0.01: 7.5e9 → 4.7e11 W/m³/sr). It is now monotone up to ~35–45 kK. Above that, Cu IV dominates and is not covered; this is reported per PREREG.
+- **Cards:**
+  - T069: Stage A, re-imaging with v3_rim;
+  - T070: Stages B and C — v1x5 build, tables v1d_b / v1d_kz, three same-configuration Picard chains it3 → it5 seeded from T060 it2, stopped by the declared criterion.
+- **Monitoring:** watcher, hourly reports and the fallback check are restored.
