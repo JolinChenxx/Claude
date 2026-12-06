@@ -1,3 +1,7 @@
+## 2026-12-06 17:41:44 +08:00 | T069 / T070 running
+- Workstation pytest 75 passed, provenance 0 violations; v1x5 MPI build and both kernel tests passed. T069_v3r: two snapshot-timing probes, then 4+4 imaging workers only if both pass.
+- T070_tables_v1d_b and T070_tables_v1d_kz running (30+30 workers): 62 requested compute slots with probes, at most 68 with imaging; 0 MPI ranks. Verify tables before hydro, hand off after all three it3. T038 remains paused.
+
 ## 2026-12-06 17:29:07 +08:00 | T069 / T070 blocked
 - Stage A imaging and Stages B/C hydro remain unstarted: 0 active P1 cores, 0 MPI ranks, no production progress; T069 and T070 remain blocked on the shared preflight gate.
 - Existing failure (74 passed, 1 failed; eight provenance violations) and both handoffs are already recorded; monitor exit 0, no fresh events. Restart note already followed; T038 remains paused.
@@ -113,7 +117,3 @@
 ## 2026-12-05 11:32:49 +08:00 | T065 routine
 - No new events; resumed K10 primary/wide/u0/u28 running. K10/K3 solver budgets: 800 ns.
 - Remote inbox empty; no eligible card (T038 is codex-desk-owned).
-
-## 2026-12-05 11:12 +08:00 | T065 alert checked
-- The 11:05 DEAD events refer to pre-reboot jobs. All four 11:09 K10 replacement imagers have distinct output paths and four live workers each; 0 files per set. Both solvers ended at 800 ns; primary rim handoff pending.
-- T016r2 was stopped by instruction on Nov 18; PID 38008 now belongs to codex.exe started Dec 5 at 11:01, not the batch. No jobs restarted or stopped. Inbox empty; no eligible card.
