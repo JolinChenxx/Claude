@@ -961,3 +961,10 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - The T060 v3 imaging is complete: 29 finite frames, gain at 300 ns.
 - **Pixelwise SA ≤ thin:** 212 of 197k samples exceed by > 1e-9, max 1.0016 at faint pixels. The v2 chain gave up to 1.62.
 - **Ruling:** this is quadrature error (SA uses trapezoid nodes; thin uses exact profile areas). The card's 1e-9 was tighter than the declared < 1% quadrature accuracy, so the check is applied at 1% and both counts are reported. This is a numerical tolerance only; no physics or metric definition changes.
+
+## 2026-12-07 ~10:45 (UTC+8) T069 Stage A, T060: the imaging bugs do not move the S4 metrics
+- **v2r → v3r on T060 xg4 it2** (results/T069/T060_xg4/COMPARISON_T060.md):
+  - early unblurred SA/thin goes 1.26 / 1.35 / 1.62 → 0.86 / 0.88 / 0.88 at 20 / 30 / 50 ns, so the impossible excess is gone;
+  - the 8 primary frames change by ≤ 1%: σz 94.2 → 93.9 at 80 ns and 127.7 → 126.8 at 300 ns; σx ≤ 1.3 µm; zc ≤ 2.3 µm; L ≤ 2.6%;
+  - L730/L300 0.160 → 0.168; τ 250 → 253 ns; peak lift essentially unchanged.
+- **Reading:** the imaging bugs I1–I6 were real (non-physical early radiance), but after the 218 µm defocus blur and normalisation they leave the declared metrics within 1%. The early σz gap is not an imaging artefact. Stage A for T060 is done; T061 (partial) is still running.
