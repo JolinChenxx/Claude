@@ -1,3 +1,7 @@
+## 2026-12-07 11:24:26 +08:00 | P1 experimental comparison
+- it4 quick look 16 workers (~15.50 logical cores), T061 16 (~15.54), T071 it5 B/C 32 MPI ranks (~22.85); solver progress 88.00/92.00 ns. 64 assigned. G0wrr deferred; T038 paused.
+- P1_score_it4 PID 32728 waits for verified figures before shock/scorecard; pending P1-frames handoff. Each it5 solver hands its 16 slots to v2 quick look; production v3 waits for published combined handoff. ws e1d0c2ef.
+
 ## 2026-12-07 11:07:07 +08:00 | P1 frame quick look launched
 - P1_quicklook_C_it4 PID 32460, 16 workers sampled 15.64 logical CPUs; T061 16 workers 15.62, T071 B/C it5 32 ranks 19.05. 64 slots total. No stops. T038 paused.
 - Once quick look finishes, verify and push frames_P1 early/late plus metrics and summary, hand off P1-frames.md; only THEN launch the authorized 16-rank G0wrr it5. No figure handoff yet.
@@ -129,7 +133,3 @@
 ## 2026-12-07 00:05 +08:00 | P1 T069 Stage A / T070 done
 - T069: both 16-worker imaging pools live; output remains deferred until full pool completion. Sampled ~31.4 logical-CPU equivalents across Python workers. No restart or job changes.
 - T071 it3 B/C G0wr latest 139.50/133.00 ns, 32 ranks. Monitor exit 0; no new events or inbox notes; T038 paused; no ws changes.
-
-## 2026-12-07 00:02 +08:00 | P1 T069 Stage A / T070 done
-- T069 re-image pool: 16+16 workers live across T060/T061, no output files yet; CPU sample and pool status checked, not restarted. T070 it3/it4 complete at 800 ns; archive verified.
-- T071 it3 B/C G0wr at 139.50/133.00 ns; 32 ranks active. Monitor exit 0, no new events/inbox notes; no ws edits or job changes; T038 remains paused.
