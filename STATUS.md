@@ -1,3 +1,7 @@
+## 2026-12-07 11:30:31 +08:00 | P1 / T061 follow-up
+- 11:30 process-tree sample: all 16 children of PID 9140 active, aggregate 15.64 logical CPUs over 6 s; parent 0.00. Output files: 0. The preceding zero-CPU windows do not establish a sustained stall.
+- it4 quick look still running; score job waiting. All 64 slots reserved, G0wrr deferred. No jobs changed.
+
 ## 2026-12-07 11:30:03 +08:00 | P1 T069 / T070 heartbeat
 - T069 running. T061 imaging PID 9140 has 16 live workers at 0.00 logical CPUs over 8.54 s. Log empty and no production output. Notified workstation thread of the idle sample.
 - T070 done, 0 MPI ranks. All six it3/it4 runs reached 800 ns and the archive job verified 2,285 files. Monitor exit 0 with no new events. No incoming notes or ready P1 card.
