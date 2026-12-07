@@ -1,8 +1,12 @@
-﻿## 2026-12-07 17:34:36 +08:00 | T071 it5 frames + scorecard / T072 status
+﻿## 2026-12-07 17:58:47 +08:00 | T072 partial brightness watcher
+- Started background T072_partial_brightness (D:\sim_tools\T072_ops\partial_brightness.py). It waits for stable saved snapshots >110 ns, then sequentially runs BDPE and PE v2 quicklooks at 16 workers, creates unblurred radiance ratios + common-gain experiment/T071 it5/PE strip, pushes rames_T072it6_partial.png and T072-partial.md; repeats when saved snapshots exceed 210 ns. No solver touched.
+- Latest T072 it6 budgets: BDPE/PE G0wr 83.0/91.5 ns, G0wrr 45.0 ns. Solvers occupy 48 ranks; 16 worker slots remain reserved for imaging (total <=64). Watcher is waiting; no partial images yet.
+- monitor.py exit 0, EVENTS none. T038 remains paused.
+## 2026-12-07 17:34:36 +08:00 | T071 it5 frames + scorecard / T072 status
 - T071it5 quick-look, frame figures, normalized L/n_sat table, shock_track, and scorecard handed off on ws f3e733b0. Figures were pushed first (ff540f09); T071it5 shock log-RMSE is 0.133 (n=21).
 - T072 it6 live: BDPE/PE G0wr 76.0/83.5 ns; G0wrr 42.5 ns. Allocated ranks/workers 16+16+16 = 48/64; process-tree CPU sample ~23.15 + 11.53 = 34.68 logical CPU equivalents over 5 s. T071 C G0wrr it5 stopped as explicitly authorized; data preserved. No other T071 solver active.
 - monitor.py exit 0, EVENTS none (known STALL? entries not re-escalated). T038 remains paused.
-## 2026-12-07 16:36:00 +08:00 | P1 T069/T070 heartbeat
+ ## 2026-12-07 16:36:00 +08:00 | P1 T069/T070 heartbeat
 - Both P1 cards are done on ws (73bec5ec). T069 monitor records: image job DEAD, one 16x2 attempt FAIL(1), retry env done; T070 build/tables/it3/it4/archive done. No matching active T069/T070 Pluto/MPI/Python processes; all T070 budget.csv endpoints are 800 ns. P1 measured 0 active ranks / 0 CPU equivalents.
 - Monitor exit 10: newly observed T071 quicklook retry4 FINISHED, T072 G0wrr STALL? (80 min without file write), and T071 C G0wrr it5 NO PROGRESS at 64.50 ns; reported to main thread. T038 remains paused; no P1 note or ready card, no ws/card/job actions.## 2026-12-07 16:29:20 +08:00 | P1 T069/T070 heartbeat
 - Both cards done on origin/ws 73bec5ec. T069 delivered 29/29 T060 and 25/29 T061 frames. All three T070 members reached 800 ns in it3 and it4. P1 has 0 active ranks and 0 CPU equivalents. No incoming notes or ready P1 cards. T038 paused.
@@ -130,5 +134,6 @@
  ## 2026-12-07 10:31:24 +08:00 | P1 T069 Stage A / T070 done
 - T069: T060 imaging completed (29 frames, peak_lift 10:26); T061 still alive with 16 workers but no output/log and ~0 CPU over 10 s. Newly escalated as unexpectedly idle; no action taken. T071 capacity reports 48 reserved for T069, 0 parked.
 - T070: all it3/it4 members reached 800 ns, archive verified; no active T070 ranks. Monitor exit 0, no incoming note. T038 excluded.
+
 
 
