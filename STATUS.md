@@ -1,3 +1,7 @@
+## 2026-12-07 11:07:07 +08:00 | P1 frame quick look launched
+- P1_quicklook_C_it4 PID 32460, 16 workers sampled 15.64 logical CPUs; T061 16 workers 15.62, T071 B/C it5 32 ranks 19.05. 64 slots total. No stops. T038 paused.
+- Once quick look finishes, verify and push frames_P1 early/late plus metrics and summary, hand off P1-frames.md; only THEN launch the authorized 16-rank G0wrr it5. No figure handoff yet.
+
 ## 2026-12-07 10:58:53 +08:00 | P1 T069 Stage A / T070 done
 - T060 imaging complete (29 frames). T061 has 16 workers, 15.82 logical CPU equivalents over 8 s, and no production output yet. Known delay continues.
 - T070 it3 and it4 all reached 800 ns, archive verified, 0 active ranks. Monitor exit 0, no new events or incoming notes, and neither P1 card is ready. T038 paused.
@@ -129,8 +133,3 @@
 ## 2026-12-07 00:02 +08:00 | P1 T069 Stage A / T070 done
 - T069 re-image pool: 16+16 workers live across T060/T061, no output files yet; CPU sample and pool status checked, not restarted. T070 it3/it4 complete at 800 ns; archive verified.
 - T071 it3 B/C G0wr at 139.50/133.00 ns; 32 ranks active. Monitor exit 0, no new events/inbox notes; no ws edits or job changes; T038 remains paused.
-
-## 2026-12-06 23:57:51 +08:00 | P1 T069 Stage A / T070 done
-- T069: no production files yet; T060/T061 each have 16 live workers, sampling 10.97/10.94 logical CPUs. T070 it3/it4 all at 800 ns; archive verified.
-- T071 it3: B/C G0wr at 100.00/98.50 ns, 32 live ranks using 14.84 sampled logical CPUs; C G0wrr deferred at 37.50 ns.
-- Monitor exit 0; no new events or inbox notes at ws 0814199a. No ready P1 card; ws, jobs and paused T038 untouched.
