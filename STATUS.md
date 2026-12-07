@@ -1,4 +1,5 @@
-﻿- 2026-12-07 19:00:44 UTC+8 — T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997–1.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
+﻿- 2026-12-07 19:29:19 (UTC+8) — T069/T070 read-only heartbeat; T069/T070 cards both done. Existing T071_P1 run finished (exit 5): it3+it4+it5 completed for B/C; final image stage errored on C it5 (dispatcher traceback, exit 1). Processor total sampled 61.9%; not interpretable as reserved-core use. No T069/T070 action or ready phase from these cards; no new handoff notes. Monitor reported known/stale failures; no repeated alert.
+- 2026-12-07 19:00:44 UTC+8 — T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997–1.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
 - 2026-12-07 19:00:15 UTC+8 — T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997–1.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
 ## 2026-12-07 18:28:55 +08:00 | P1 T069/T070 heartbeat
 - Both cards done on origin/ws f3db80dd. T069 Stage A delivered T060 29/29 and T061 25/29 frames. T070 Stages B/C completed it3 and it4 at 800 ns for all three members, with archive verified.
@@ -28,4 +29,3 @@
 - Monitor exit 10: newly observed T071 quicklook retry4 FINISHED, T072 G0wrr STALL? (80 min without file write), and T071 C G0wrr it5 NO PROGRESS at 64.50 ns; reported to main thread. T038 remains paused; no P1 note or ready card, no ws/card/job actions.
 
 ## 2026-12-07 16:29:20 +08:00 | P1 T069/T070 heartbeat
-- Both cards done on origin/ws 73bec5ec. T069 delivered 29/29 T060 and 25/29 T061 frames. All three T070 members reached 800 ns in it3 and it4. P1 has 0 active ranks and 0 CPU equivalents. No incoming notes or ready P1 cards. T038 paused.
