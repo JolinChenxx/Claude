@@ -1,3 +1,8 @@
+## 2026-12-07 13:59:16 +08:00 | P1 T069/T070 heartbeat
+- T069 and T070 done on origin/ws 129d79c1. T069 verified 29/29 T060 and 25/29 T061 frames. All three T070 members reached 800 ns in both it3 and it4. No incoming notes or ready T069/T070 cards. No live T069/T070 ranks (0 CPU equivalents). T038 paused.
+- T071 it5 context: B G0wr 706.47 ns, C G0wr 800 ns, C G0wrr 49.50 ns at 13:58:24. Two 16-rank MPI jobs used 26.12 logical CPU equivalents over 5 s.
+- Monitor exit 10 replayed P1 diagnostic first-launch failures and successful retries already recorded in the previous entry. C G0wrr budget advanced despite quiet wrapper stdout. No new actionable T069/T070 event.
+
 ## 2026-12-07 13:53:19 +08:00 | P1 read-only brightness diagnostics
 - Published A/B species, core-energy, laser-deposition CSVs and 12-time budget/droplet table; handoff P1-diag.md pushed as ws f31604f3. First launches lacked PYTHONPATH; retry commands completed successfully.
 - T071 remains untouched: B G0wr it5 ~658 ns, C G0wrr it5 ~48.50 ns; 32 slots reserved across B solver and T061 image. T038 paused.
@@ -122,7 +127,3 @@
 - T069 v3r_16x2_env: 16 workers per pool, 15.13 (T061) and 15.14 (T060) logical CPUs. No production files; known stall unchanged.
 - T070: all it3/it4 members at 800 ns, archive verified. T071: 32 ranks, 19.82 logical CPUs; B/C G0wr it4 both 73.00 ns, C G0wrr it3 37.50 ns.
 - Monitor exit 0; no incoming note or ready P1 card (T069 running, T070 done). T038 paused; no job or ws changes.
-
-## 2026-12-07 04:32:19 +08:00 | Correction to 04:28 / T071 it3 handoff
-- Active imaging is T069_v3r_16x2_env (PID 23836), not superseded T069_v3r (PID 25380 absent). Two pools, 16/16 workers CPU-active in each, ~31.14 logical CPUs total, none parked. 64 slots reserved does not mean throttled. No files yet; no restart. Snapshot numbers 154/133 are required totals, not verified completion counts.
-- T071 B/C G0wr it3 completed at 800 ns, rc 0, both continued to it4 (~65.50 ns each at inspection); 32 solver ranks sampled ~20.75 logical CPUs. C G0wrr deferred; T038 paused. No job changes.
