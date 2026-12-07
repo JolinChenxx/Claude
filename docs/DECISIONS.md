@@ -1049,3 +1049,13 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - BDPE G0wrr it6: 65 ns after ~7 h on 16 ranks. The convergence member moves to the final iteration, on 32 ranks.
 - **it7** started at once for BDPE and PE G0wr, without waiting for frames. Frames still go to the user first.
 - **Reports:** the user asked for 23:00 and 07:00 reports too (Beijing 07–23).
+
+## 2026-12-07 ~23:40 (UTC+8) T072 PE G0wr it6 (PE only, no v1m): frames and read-out (v2 quick look)
+- **Self-normalised L/L300**, PE vs exp:
+  - after 300 ns it now tracks the experiment: 400 ns 0.52 vs 0.54; 500 ns 0.29 vs 0.37; 580 ns 0.19 vs 0.20; 730 ns 0.10 vs 0.11;
+  - L730/L300 0.095 (exp 0.107; T060 0.160); τ(300–630) 172 ns (exp 182; T060 242);
+  - L log-RMSE 0.22 / 0.24 (T060 0.23 / 0.28; T071 it5 0.30 / 0.33).
+- **Remaining defect, 150–300 ns:** L/L300 is 1.75 / 1.79 / 1.71 / 1.37 at 150 / 180 / 200 / 250 ns (exp 1.29 / 1.28 / 1.40 / 1.26; T060 1.49 / 1.34 / 1.27 / 1.16). The model drops ×1.75 from 150 to 300 ns (exp ×1.29). Early saturation persists: n_sat 522–940 at 50–180 ns.
+- **σx ≥ 150** median −8.7%; primary |Δσz| 41.3 µm; shock pending.
+- **Reading (interim; it6 of ≤ 3; PREREG P2-PE read at convergence):** PE fixes the late decay and makes it better than T060. It does not yet fix the 150–300 ns plateau or the early saturation.
+- **Next:** BDPE it6 frames; it7 running for both.
