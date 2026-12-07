@@ -1,3 +1,7 @@
+## 2026-12-07 13:53:19 +08:00 | P1 read-only brightness diagnostics
+- Published A/B species, core-energy, laser-deposition CSVs and 12-time budget/droplet table; handoff P1-diag.md pushed as ws f31604f3. First launches lacked PYTHONPATH; retry commands completed successfully.
+- T071 remains untouched: B G0wr it5 ~658 ns, C G0wrr it5 ~48.50 ns; 32 slots reserved across B solver and T061 image. T038 paused.
+
 ## 2026-12-07 13:28:49 +08:00 | P1 T069/T070 heartbeat
 - Both cards done on origin/ws a3aa6dac. T069 T060 29/29 and T061 25/29 verified. All T070 it3 and it4 members at 800 ns. No active T069/T070 ranks or ready P1 cards. No incoming notes. T038 paused.
 - T071 it5 B/C G0wr and C G0wrr at 462.50/745.97/43.50 ns. 48 PLUTO ranks across three MPI jobs used 39.34 logical CPU equivalents over 5 s.
@@ -122,9 +126,3 @@
 ## 2026-12-07 04:32:19 +08:00 | Correction to 04:28 / T071 it3 handoff
 - Active imaging is T069_v3r_16x2_env (PID 23836), not superseded T069_v3r (PID 25380 absent). Two pools, 16/16 workers CPU-active in each, ~31.14 logical CPUs total, none parked. 64 slots reserved does not mean throttled. No files yet; no restart. Snapshot numbers 154/133 are required totals, not verified completion counts.
 - T071 B/C G0wr it3 completed at 800 ns, rc 0, both continued to it4 (~65.50 ns each at inspection); 32 solver ranks sampled ~20.75 logical CPUs. C G0wrr deferred; T038 paused. No job changes.
-
-## 2026-12-07 04:28:38 +08:00 | P1 T069 Stage A / T070 done
-- T069 primary launch T069_v3r remains alive; its two v3_rim pools have 32 worker processes. Latest production-file check: none; the old 77.499 ns snapshot belongs to the failed prior launch, not current progress. CPU time sampled cumulatively ~830696.953125s; capacity ack reserves 64 cores and reports 0 parked workers (so T069 is currently throttled).
-- T071: 32 solver ranks remain active; latest it4/it3 budgets: it3/it3=8.000000e+002ns, it4/it4=6.499890e+001ns, it3/it3=8.000000e+002ns, it4/it4=6.549941e+001ns, it3/it3=3.749886e+001ns. T070 it3/it4 completed at 800 ns; archive previously verified.
-- Monitor exit 0 (no new events); no incoming note; T069 running, T070 done; no ready P1 card. T038 excluded; no ws/job changes.
-
