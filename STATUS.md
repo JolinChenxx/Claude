@@ -1,3 +1,7 @@
+﻿## 2026-12-08 06:34 +08:00 | T072 it7 quick-look dispatch / T069-T070 P1 heartbeat
+- P1 monitor from scheduled 06:30 pass exited 0 (EVENTS none); T069/T070 remain done; inbox only .gitkeep. T072 it7 both members reached 800.000 ns (solver wrapper exit 0); BDPE G0wrr it6 remains stopped at 68.99913 ns by prior instruction, data kept.
+- Started two v2_rim it7 quicklooks at 16 workers each: PE PID 32120 (T072_PE_it7_quicklook; metadata reconstructed after job.ps1 launch suffered a missing-git PATH error), BDPE PID 46800 (T072_BDPE_it7_quicklook). Together 32 imaging worker slots; no new solver run.
+- T072 it6 BDPE and PE quicklooks are done. PE it6 frames/scorecard already pushed. T072 it7 figures remain pending quicklook completion; existing untracked artifacts left untouched. Registry's two T072 it7 rows committed/pushed as eab814df.
 ## 2026-12-08 06:30 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done on origin/ws. Handoff inbox empty and no P1 phase ready.
 - P1 measured use was 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in it3 and it4.
@@ -101,7 +105,7 @@
 - Partial-brightness watcher is running its PE >210 checkpoint image (16 workers); standalone PE it6 quick-look also running (16 workers) on the same input. Together with 16 G0wrr ranks: **48 assigned slots active, ~16 spare**.
 - Read-only investigation only: no jobs started/stopped/retried. Waiting for explicit next instruction before it7 or rerun.
 
-## 闁?# 2026-12-07 22:05 +08:00 | P1 T069/T070 heartbeat
+## 闂?# 2026-12-07 22:05 +08:00 | P1 T069/T070 heartbeat
 - T069/T070 task cards remain done; no incoming Codex note, no P1 run folders or ready phase. Monitor exit 10: fresh T072 events (G0wr it6 exit 1, PE quicklook STALL? 56 min, PE G0wr it6 no progress at 800 ns); escalated to main thread. No repeated known alerts.
 - P1 measured active cores: 0 attributable; 16 Pluto processes exist but process-name-only sample cannot assign ownership. No P1 build/test failure or T069 slow phase detected.
 - Both cards done on origin/ws 732bd658. No incoming notes or ready P1 phase. Monitor exit 0, no new events.
@@ -119,9 +123,9 @@
 - Both cards done on origin/ws f3db80dd. T069 Stage A retry completed. All three T070 members reached 800 ns in it3 and it4, and the archive verified 2,285 files.
 - Process inspection found 0 active P1 ranks and 0 CPU equivalents. Monitor exit 0 with no new events. No incoming notes or ready P1 phase.
 
-- 2026-12-07 19:29:19 (UTC+8) 闁?T069/T070 read-only heartbeat; T069/T070 cards both done. Existing T071_P1 run finished (exit 5): it3+it4+it5 completed for B/C; final image stage errored on C it5 (dispatcher traceback, exit 1). Processor total sampled 61.9%; not interpretable as reserved-core use. No T069/T070 action or ready phase from these cards; no new handoff notes. Monitor reported known/stale failures; no repeated alert.
-- 2026-12-07 19:00:44 UTC+8 闁?T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997闁?.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
-- 2026-12-07 19:00:15 UTC+8 闁?T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997闁?.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
+- 2026-12-07 19:29:19 (UTC+8) 闂?T069/T070 read-only heartbeat; T069/T070 cards both done. Existing T071_P1 run finished (exit 5): it3+it4+it5 completed for B/C; final image stage errored on C it5 (dispatcher traceback, exit 1). Processor total sampled 61.9%; not interpretable as reserved-core use. No T069/T070 action or ready phase from these cards; no new handoff notes. Monitor reported known/stale failures; no repeated alert.
+- 2026-12-07 19:00:44 UTC+8 闂?T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997闂?.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
+- 2026-12-07 19:00:15 UTC+8 闂?T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997闂?.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
 
 ## 2026-12-07 18:28:55 +08:00 | P1 T069/T070 heartbeat
 - Both cards done on origin/ws f3db80dd. T069 Stage A delivered T060 29/29 and T061 25/29 frames. T070 Stages B/C completed it3 and it4 at 800 ns for all three members, with archive verified.
@@ -132,11 +136,4 @@
 - Latest T072 budgets: BDPE/PE G0wr 83.5/92.5 ns; G0wrr 45.5 ns. Solver allocation 48/64 ranks; 16 workers reserved for partial imaging; solvers unchanged.
 - monitor.py exit 0; no events. T038 remains paused.
 
-## 2026-12-07 17:59:09 +08:00 | P1 T069/T070 heartbeat
-- Both cards done on origin/ws f3db80dd. T069 delivered 29/29 T060 frames and 25/29 T061 frames. All three T070 members reached 800 ns in it3 and it4, and archive verification completed.
-- P1 process inspection found 0 active ranks and 0 CPU equivalents. Monitor exited 0 with no new events. No incoming notes or ready P1 cards. T038 remains paused.
 
-## 2026-12-07 17:58:47 +08:00 | T072 partial brightness watcher
-- Started background T072_partial_brightness (D:\sim_tools\T072_ops\partial_brightness.py). It waits for stable saved snapshots >110 ns, then sequentially runs BDPE and PE v2 quicklooks at 16 workers, creates unblurred radiance ratios + common-gain experiment/T071 it5/PE strip, pushes rames_T072it6_partial.png and T072-partial.md; repeats when saved snapshots exceed 210 ns. No solver touched.
-- Latest T072 it6 budgets: BDPE/PE G0wr 83.0/91.5 ns, G0wrr 45.0 ns. Solvers occupy 48 ranks; 16 worker slots remain reserved for imaging (total <=64). Watcher is waiting; no partial images yet.
-- monitor.py exit 0, EVENTS none. T038 remains paused.
