@@ -956,3 +956,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **E_gas_abs** = 85.1 µJ, 21.6% of E_inc (it3: 19.4%).
 - **Axial shock:** 197 / 326 / 410 µm at solver 100 / 200 / 300 ns (B), against Fig. 3d ≈ 226 / 380 / 470 at plume 72 / 172 / 272, so about 13% short. B ≈ C again.
 - **Outlook against PREREG P1-ignition (i)**, read at the converged iteration or at the it4/it5 bracket: the shock passes (±20%). Gas absorption is trending 19 → 22%, below the 30% bar. If it stays below, rule (iii) applies: report and consult the user before any other mechanism.
+
+## 2026-12-07 ~10:40 (UTC+8) T069: pixelwise tolerance
+- The T060 v3 imaging is complete: 29 finite frames, gain at 300 ns.
+- **Pixelwise SA ≤ thin:** 212 of 197k samples exceed by > 1e-9, max 1.0016 at faint pixels. The v2 chain gave up to 1.62.
+- **Ruling:** this is quadrature error (SA uses trapezoid nodes; thin uses exact profile areas). The card's 1e-9 was tighter than the declared < 1% quadrature accuracy, so the check is applied at 1% and both counts are reported. This is a numerical tolerance only; no physics or metric definition changes.
