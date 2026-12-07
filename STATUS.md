@@ -1,3 +1,8 @@
+## 2026-12-07 23:00 +08:00 | P1 T069/T070 heartbeat
+- Both cards done on origin/ws 732bd658. T069 delivered 29/29 T060 and 25/29 approved T061 frames. All three T070 members in both it3 and it4 exited 0 at 800 ns.
+- Process sample found 0 attributable active P1 cores or ranks. Build and retest passed. No incoming notes or ready P1 phase.
+- Monitor exit 10. Notified main thread of new T072 BDPE it6 quick-look alert (51 min without file writes) and budget alert at completed 800 ns. G0wrr BDPE was at 68.50 ns.
+
 ## 2026-12-07 22:29 +08:00 | P1 T069/T070 heartbeat
 - T069 done: T060 29/29 frames, T061 25/29 approved partial frames. T070 done: all three it3 and it4 members exited 0 at 800 ns. Build and retest passed.
 - Process sample found 0 attributable active P1 cores or ranks. Both cards are done on origin/ws 732bd658, with no incoming notes or ready P1 phase. Monitor exit 0, no new events.
