@@ -1,4 +1,6 @@
-## 2026-12-07 16:29:20 +08:00 | P1 T069/T070 heartbeat
+﻿## 2026-12-07 16:36:00 +08:00 | P1 T069/T070 heartbeat
+- Both P1 cards are done on ws (73bec5ec). T069 monitor records: image job DEAD, one 16x2 attempt FAIL(1), retry env done; T070 build/tables/it3/it4/archive done. No matching active T069/T070 Pluto/MPI/Python processes; all T070 budget.csv endpoints are 800 ns. P1 measured 0 active ranks / 0 CPU equivalents.
+- Monitor exit 10: newly observed T071 quicklook retry4 FINISHED, T072 G0wrr STALL? (80 min without file write), and T071 C G0wrr it5 NO PROGRESS at 64.50 ns; reported to main thread. T038 remains paused; no P1 note or ready card, no ws/card/job actions.## 2026-12-07 16:29:20 +08:00 | P1 T069/T070 heartbeat
 - Both cards done on origin/ws 73bec5ec. T069 delivered 29/29 T060 and 25/29 T061 frames. All three T070 members reached 800 ns in it3 and it4. P1 has 0 active ranks and 0 CPU equivalents. No incoming notes or ready P1 cards. T038 paused.
 - Other solvers measured 34.58 logical CPU equivalents across 48 MPI ranks over 5 s. T072 it6 G0wr BDPE/PE and G0wrr were at 61.50/64.50/29.50 ns.
 - Monitor exit 10 flagged the documented authorized stop of superseded T071 C G0wrr it5. No actionable event.
@@ -128,7 +130,3 @@
 ## 2026-12-07 09:58:24 +08:00 | P1 T069 Stage A / T070 done
 - T069: 16+16 workers; T060/T061 measured 8.81/15.64 logical CPU equivalents over 5 s. No production images yet; known slowdown. Source coverage 800/630 ns.
 - T070: all three it3 and it4 members at 800 ns; no active T070 ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded.
-
-## 2026-12-07 09:28:41 +08:00 | P1 T069 Stage A / T070 done
-- T069: 16+16 workers, 15.52/15.62 logical CPU equivalents over 5 s (T060/T061). No production images; known slowdown unchanged. Source coverage 800/630 ns.
-- T070: all three it3 and it4 members reached 800 ns; 0 active T070 MPI ranks. Monitor exit 10 only for completed T071 it4 outputs; no incoming notes or ready P1 cards. T038 excluded.
