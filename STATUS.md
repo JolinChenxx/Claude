@@ -1,4 +1,7 @@
-﻿## 2026-12-08 00:59 +08:00 | P1 T069/T070 heartbeat
+## 2026-12-08 01:00 +08:00 | P1 T069/T070 heartbeat
+- Routine monitor exit 0 (no new events). T069/T070 cards remain done; no incoming notes or P1 phase ready to advance.
+- No T069/T070 job/rank active (0 P1 cores). Unrelated T072 it7 uses 32 MPI ranks; latest relevant progress is T070 it3/it4 members at 800 ns. No ws writes.
+## 2026-12-08 00:59 +08:00 | P1 T069/T070 heartbeat
 - Routine monitor exit 0; no new events. T069/T070 cards are done; no incoming notes or phase ready to advance.
 - T070 it3/it4 all members remain at 800 ns. No active T069/T070 job/rank matched; 0 measured cores. No ws writes.
 
