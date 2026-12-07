@@ -1,3 +1,6 @@
+﻿## 2026-12-07 20:30 +08:00 | P1 T069/T070 heartbeat
+- T069/T070 cards remain done; no incoming Codex notes. monitor.py exit 0, no new events; P1 card phase not ready.
+- Process sample shows 3 MPI groups (16 ranks each; 48 Pluto ranks) using build_v1x6; ownership/progress not identifiable from command lines, escalated to main thread.
 ## 2026-12-07 19:59:15 +08:00 | P1 T069/T070 heartbeat
 - Both cards done on origin/ws f3db80dd. T069 Stage A retry completed. All three T070 members reached 800 ns in it3 and it4, and the archive verified 2,285 files.
 - Process inspection found 0 active P1 ranks and 0 CPU equivalents. Monitor exit 0 with no new events. No incoming notes or ready P1 phase.
