@@ -1,3 +1,7 @@
+## 2026-12-07 08:58:35 +08:00 | P1 T069 Stage A / T070 done
+- T069: 16 workers per pool, 15.71/15.77 logical CPU equivalents (T060/T061, 5 s); no image outputs yet. Source coverage: 800/630 ns. New T061 partial-acceptance note (ca47e821) relayed to main thread.
+- T070: all it3/it4 members at 800 ns, no active T070 MPI ranks. Monitor exit 0; no phase ready to advance. No ws or job changes; T038 excluded.
+
 ## 2026-12-07 08:30:53 +08:00 | T069 coverage escalation
 - Current _env PID 23836: 16+16 active workers, 31.16 logical CPUs combined, rc absent and no stderr/output. FAIL(1) belongs to the earlier _1206 attempt. T061 last saved hydro 629.9999 ns: exact gates for 610/630/730/740 ns unavailable, partial acceptance decision requested. T060 reaches 800 ns.
 - T071 it4 B/C G0wr at 781.97/774.47 ns when checked; 16+16 ranks reserved, G0wrr deferred. No jobs changed or new cards claimed; T038 paused.
