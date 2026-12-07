@@ -1,3 +1,7 @@
+﻿## 2026-12-07 23:37 +08:00 | T072 PE it6 frames-first handoff
+- PE it6 quick-look verified; frames, metrics, summary, shock track, and three-member scorecard pushed to ws (ea7ef11c; figures rames_T072it6_pe_{early,late}.png). Monitor exit 0, no new events.
+- It7 budgets: PE 39.50 ns; BDPE 36.50 ns. BDPE it6 quick-look remains alive, monitor-known STALL? ~88 min, no output files reported. BDPE G0wrr it6 remains stopped at 68.99913 ns with data kept.
+- Current T072 assignment is 32 solver ranks + 16 BDPE imaging workers (48 slots); remaining 16 are free. No separate T072 phase launched while it7 and BDPE quick-look continue.
 ## 2026-12-07 23:29 +08:00 | P1 T069/T070 heartbeat
 - Both cards done. T069 delivered 29/29 T060 and 25/29 approved T061 frames. All three T070 members in it3 and it4 exited 0 at 800 ns. Build and retest passed.
 - Process check found 0 active attributable P1 cores or MPI ranks. No incoming notes or ready P1 phase.
@@ -28,7 +32,7 @@
 - G0wr BDPE and PE both reached **800.000 ns**; all 16 rank logs per member show `> Done` and P2-PE receipt, no abort/NaN found. `T072_it6_G0wr` wrapper exit **1** was a post-MPI validation error: checked runner searched empty root `pluto.log` for receipt present in rank logs. Child MPI rc was never recorded; no registry rows/batch summary. G0wrr BDPE at **64.49987 ns**, still running (16 ranks).
 - Partial-brightness watcher is running its PE >210 checkpoint image (16 workers); standalone PE it6 quick-look also running (16 workers) on the same input. Together with 16 G0wrr ranks: **48 assigned slots active, ~16 spare**.
 - Read-only investigation only: no jobs started/stopped/retried. Waiting for explicit next instruction before it7 or rerun.
-## ﻿## 2026-12-07 22:05 +08:00 | P1 T069/T070 heartbeat
+## 锘?# 2026-12-07 22:05 +08:00 | P1 T069/T070 heartbeat
 - T069/T070 task cards remain done; no incoming Codex note, no P1 run folders or ready phase. Monitor exit 10: fresh T072 events (G0wr it6 exit 1, PE quicklook STALL? 56 min, PE G0wr it6 no progress at 800 ns); escalated to main thread. No repeated known alerts.
 - P1 measured active cores: 0 attributable; 16 Pluto processes exist but process-name-only sample cannot assign ownership. No P1 build/test failure or T069 slow phase detected.
 - Both cards done on origin/ws 732bd658. No incoming notes or ready P1 phase. Monitor exit 0, no new events.
@@ -43,9 +47,9 @@
 - Both cards done on origin/ws f3db80dd. T069 Stage A retry completed. All three T070 members reached 800 ns in it3 and it4, and the archive verified 2,285 files.
 - Process inspection found 0 active P1 ranks and 0 CPU equivalents. Monitor exit 0 with no new events. No incoming notes or ready P1 phase.
 
-- 2026-12-07 19:29:19 (UTC+8) — T069/T070 read-only heartbeat; T069/T070 cards both done. Existing T071_P1 run finished (exit 5): it3+it4+it5 completed for B/C; final image stage errored on C it5 (dispatcher traceback, exit 1). Processor total sampled 61.9%; not interpretable as reserved-core use. No T069/T070 action or ready phase from these cards; no new handoff notes. Monitor reported known/stale failures; no repeated alert.
-- 2026-12-07 19:00:44 UTC+8 — T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997–1.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
-- 2026-12-07 19:00:15 UTC+8 — T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997–1.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
+- 2026-12-07 19:29:19 (UTC+8) 鈥?T069/T070 read-only heartbeat; T069/T070 cards both done. Existing T071_P1 run finished (exit 5): it3+it4+it5 completed for B/C; final image stage errored on C it5 (dispatcher traceback, exit 1). Processor total sampled 61.9%; not interpretable as reserved-core use. No T069/T070 action or ready phase from these cards; no new handoff notes. Monitor reported known/stale failures; no repeated alert.
+- 2026-12-07 19:00:44 UTC+8 鈥?T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997鈥?.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
+- 2026-12-07 19:00:15 UTC+8 鈥?T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997鈥?.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
 ## 2026-12-07 18:28:55 +08:00 | P1 T069/T070 heartbeat
 - Both cards done on origin/ws f3db80dd. T069 Stage A delivered T060 29/29 and T061 25/29 frames. T070 Stages B/C completed it3 and it4 at 800 ns for all three members, with archive verified.
 - Measured 0 active P1 ranks and 0 CPU equivalents. Monitor exit 0, no new events or incoming notes, and no ready P1 cards.
@@ -68,3 +72,4 @@
 - Both P1 cards are done on ws (73bec5ec). T069 monitor records: image job DEAD, one 16x2 attempt FAIL(1), retry env done; T070 build/tables/it3/it4/archive done. No matching active T069/T070 Pluto/MPI/Python processes; all T070 budget.csv endpoints are 800 ns. P1 measured 0 active ranks / 0 CPU equivalents.
 - Monitor exit 10: newly observed T071 quicklook retry4 FINISHED, T072 G0wrr STALL? (80 min without file write), and T071 C G0wrr it5 NO PROGRESS at 64.50 ns; reported to main thread. T038 remains paused; no P1 note or ready card, no ws/card/job actions.
 ## 2026-12-07 16:29:20 +08:00 | P1 T069/T070 heartbeat
+
