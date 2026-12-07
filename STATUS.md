@@ -1,4 +1,8 @@
-﻿## 2026-12-08 05:00 +08:00 | P1 T069/T070 heartbeat
+﻿## 2026-12-08 05:02 +08:00 | T069/T070 P1 read-only heartbeat
+- Fetch origin/ws succeeded at ea7ef11c; inbox contains only .gitkeep. T069 and T070 cards are both done; monitor.py exit 0, EVENTS none (known alerts only). No T069/T070 activity or phase ready.
+- T070 it3/it4 remain at 800 ns. No T069/T070 PLUTO ranks observed (0 measured P1 cores); 32 total PLUTO ranks are unrelated live work, grouped as two 16-rank processes; monitor budget shows T072 PE it7 675.97 ns and BDPE it7 318.49 ns. T072 BDPE it6 quicklook now done.
+- No jobs/cards changed; pre-existing untracked result artifacts left untouched. No P1 phase started.
+## 2026-12-08 05:00 +08:00 | P1 T069/T070 heartbeat
 - `monitor.py` exited 0; 45 historical events remain known-only, with none repeated. T069/T070 are done on `origin/ws`; no incoming note or ready P1 phase.
 - No active T069/T070 solver processes/ranks observed (0 cores). All T070 it3/it4 members remain at 800 ns. Untracked outputs were left untouched; no ws writes.
 ## 2026-12-08 04:30 +08:00 | P1 T069/T070 heartbeat
@@ -130,5 +134,4 @@
 - Both P1 cards are done on ws (73bec5ec). T069 monitor records: image job DEAD, one 16x2 attempt FAIL(1), retry env done; T070 build/tables/it3/it4/archive done. No matching active T069/T070 Pluto/MPI/Python processes; all T070 budget.csv endpoints are 800 ns. P1 measured 0 active ranks / 0 CPU equivalents.
 - Monitor exit 10: newly observed T071 quicklook retry4 FINISHED, T072 G0wrr STALL? (80 min without file write), and T071 C G0wrr it5 NO PROGRESS at 64.50 ns; reported to main thread. T038 remains paused; no P1 note or ready card, no ws/card/job actions.
 
-## 2026-12-07 16:29:20 +08:00 | P1 T069/T070 heartbeat
 
