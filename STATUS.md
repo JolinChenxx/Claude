@@ -1,4 +1,8 @@
-﻿## 2026-12-07 15:12:00 +08:00 | T071 it5 frame-first handoff + T072 it6
+﻿## 2026-12-07 15:14:00 +08:00 | T071 it5 quick-look recovery
+- T071 C G0wr it5 image attempts at 16 and 8 workers both failed with `BrokenProcessPool` / closed multiprocessing queue handles; partial dirs are preserved. Retry2 is running at 1 worker in a distinct output path; no data removed.
+- T072 pair still active after validated launch: latest budget samples ~43.5 ns BDPE and ~45.5 ns PE; T071 C G0wrr it5 ~54 ns, 16 ranks. Reserved load ~49/64 (32+16+1); T072 G0wrr waits for capacity.
+- Once image succeeds, frame figures + metrics + camera/experiment L/L300 and n_sat at 20/50/80/150/180 ns go first; hand off T071it5, then scorecard.
+## 2026-12-07 15:12:00 +08:00 | T071 it5 frame-first handoff + T072 it6
 - T071 C G0wr it5 at 800 ns. Quick-look image attempt at 16 workers failed `BrokenProcessPool`; outputs untouched. Retry running at 8 workers in a separate `image_v2r_t28_retry1` path; frames/metrics and T071it5 handoff pending.
 - T072 v1x6 build/tests/provenance green; two it6 G0wr solvers launched after BD_ON and mdot_pe pre-MPI validation, currently ~43–46 ns. T071 C G0wrr it5 at ~54 ns, 16 ranks. Combined reserved: 16+32+8=56/64.
 - T072 G0wrr waits on capacity. T071 frame figures take priority; scorecard/other work follows. T038 paused.
@@ -122,8 +126,4 @@
 ## 2026-12-07 07:57:59 +08:00 | P1 T069 Stage A / T070 done
 - T069: 16 workers per pool; T060/T061 used 15.60/15.62 logical CPU equivalents over 5 s. No production images after 10 h 52 min; known slowdown unchanged.
 - T070: all it3/it4 members reached 800 ns; no active T070 MPI ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded.
-
-## 2026-12-07 07:28:18 +08:00 | P1 T069 Stage A / T070 done
-- T069: 16 workers per pool; T060/T061 used 15.67/15.59 logical CPU equivalents over 5 s. No production images after about 10 h 23 min; known slowdown persists.
-- T070: all it3/it4 members reached 800 ns; no active T070 MPI ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded; no ws writes or job actions.
 
