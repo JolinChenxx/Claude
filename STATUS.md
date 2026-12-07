@@ -1,3 +1,7 @@
+﻿## 2026-12-07 14:28:00 +08:00 | T072 P2-PE build + it6 dispatch
+- Pulled ws; v1x6 build retry2 passed (GCC 14.1, make rc 0), C-kernel tests 2 passed, provenance 0 violations. Initial no-make and retry1 MSVC-lib format errors retained in D:\sim_runs logs.
+- T072 G0wr it6 pair dispatched (16+16); pre-MPI gate checks BD_ON, mdot_pe in NPZ/bin, and PLUTO receipt. T071 C G0wrr it5 remains 16 ranks at 54 ns; aggregate reserved workload 48/64 while T072 target sources are being prepared. T061 workers not observed.
+- T072 G0wrr (32) held until capacity frees; T071 it5 quick-look imaging/scorecard remains pending under prior instruction. T038 remains paused.
 ## 2026-12-07 14:28:53 +08:00 | P1 T069/T070 heartbeat
 - Both cards done on origin/ws da6930ab. T069 verified 29/29 T060 and 25/29 T061 frames. All three T070 members reached 800 ns in it3 and it4. Zero live T069/T070 ranks and CPU equivalents. No incoming notes or ready T069/T070 cards. T038 paused.
 - T071 it5 B/C G0wr reached 800 ns each. C G0wrr advanced to 54.00 ns at 14:25:49 UTC+8. The active MPI job used 13.34 logical CPU equivalents across 16 ranks over 5 s.
@@ -122,7 +126,3 @@
 - T070 it3/it4 members are complete at 800 ns (per monitor); T038 remains excluded/paused. P1 card states: T069 running, T070 done. No incoming notes; no phase ready to advance.
 - monitor.py exit 0 (no events). No ws writes or job actions.
 
-## 2026-12-07 05:58:02 +08:00 | P1 T069 Stage A / T070 done
-- T069: 16 workers each for T060/T061, using 15.64/15.63 logical CPU equivalents over 5 s. No production files; known stall unchanged.
-- T070: all it3/it4 members reached 800 ns; archive job verified 2,285 files.
-- Monitor exit 0; no incoming notes or ready P1 cards (T069 running, T070 done). T038 excluded; no ws or job changes.
