@@ -2,7 +2,7 @@
 id: T069
 title: P1 polish Stage A, re-image T060 xg4 G0wr and T061 xg4 G0wrr (it2) with the corrected imaging chain v3_rim
 owner: codex
-status: review
+status: done
 started: 2026-12-06T14:24:58.1337159+08:00
 depends: []
 milestone: D2

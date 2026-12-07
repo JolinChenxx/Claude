@@ -981,3 +981,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **Reading (interim):** the bug-fixed, v1m-ignited model reproduces the experiment less well than the bugged T060 on shock, σx and σz, and better on the late fading.
   - Picard is still 14% apart, with vapour mass rising (0.27 → 0.72 ng); it5 decides.
   - No verdict before it5 per PREREG P1-ignition.
+
+## 2026-12-07 ~13:05 (UTC+8) T069 done (Stage A)
+- T061 (25/29, partial as authorised) confirms T060: v3 vs v2 changes the primary frames by ≤ 2.4% (σz ≤ 2.4 µm, σx ≤ 2.9 µm), and early SA/thin goes 1.30–1.63 → 0.87–0.88.
+- At 1% tolerance there are no SA/thin excesses (max 1.0021).
+- Stage A is closed. The imaging bugs are real but immaterial to the declared metrics.
