@@ -55,3 +55,23 @@ def test_energy_conservation_high_fluence():
     absorbed = (E["abs"] * A).sum()
     out = ((o["stored_area"] + E["vap_latent"] + E["overcap"]) * A).sum()
     assert out == pytest.approx(absorbed, rel=0.01)
+
+
+# ---------------------------------------------------------------- P2-PE (PREREG_v0 'P2-PE', 2026-12-07)
+def test_p2pe_near_critical_source_conserves_overcap_energy():
+    import numpy as np
+    from lipsim.target import model as tm
+    las = tm.Laser(0.4e-3, 22e-6, 60e-9)
+    mat = tm.Material()
+    r = np.array([0.0, 3e-6])
+    sh = lambda rr, tt: np.ones_like(rr)  # noqa: E731
+    o0 = tm.run(las, mat, r, t_end=120e-9, dt=0.1e-9, shielding=sh)
+    o1 = tm.run(las, mat, r, t_end=120e-9, dt=0.1e-9, shielding=sh, phase_explosion="near_critical")
+    E0, E1 = o0["E_area"], o1["E_area"]
+    assert E0["overcap"][0] > 0
+    # the over-cap energy of the reference splits into ejecta latent heat plus the remaining (capacity-limited) over-cap
+    assert np.allclose(E1["pe_latent"] + E1["overcap"], E0["overcap"], rtol=1e-9)
+    assert (o1["mdot_pe"] <= mat.pe_capacity * (1 + 1e-12)).all()
+    assert E1["pe_mass"][0] > 0 and np.allclose(o1["mdot"], o0["mdot"])   # Knight fields unchanged
+    # Watson latent heat at 0.9 T_c is below L_v(T_b)
+    assert 0.3 * mat.Lv < mat.L_pe < mat.Lv

@@ -64,7 +64,8 @@ def main(argv=None):
         interp = RegularGridInterpolator((tg, rg), tau_grid, bounds_error=False, fill_value=1.0)
         shield = lambda rr, tt: interp(np.stack([np.full_like(rr, tt), rr], -1))  # noqa: E731
     mat = tm.Material()
-    pe = bool(cfg.get("target", {}).get("phase_explosion", False))
+    pe_cfg = cfg.get("target", {}).get("phase_explosion", False)
+    pe = "near_critical" if pe_cfg == "near_critical" else bool(pe_cfg)   # P2-PE: string selects the near-critical source
     bp = bool(cfg.get("target", {}).get("back_pressure", False))
     pwall = None
     if bp and a.shielding is not None and "pwall" in d.files:
@@ -95,14 +96,15 @@ def main(argv=None):
     Dt, Rt = np.maximum.accumulate(Dt), np.maximum.accumulate(Rt)
     keep = np.unique(np.linspace(0, len(o["t"]) - 1, min(len(o["t"]), 2001)).astype(int))  # num (table resolution)
     (a.out / "melt_history.csv").write_text("t_ns,D_m,R_m\n" + "".join(f"{o['t'][k] * 1e9:.4f},{Dt[k]:.6e},{Rt[k]:.6e}\n" for k in keep))  # math (s -> ns)
-    fields = {k: o[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A", "I_inc", "q_abs", "q_overcap", "mdot_bp")}
+    fields = {k: o[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A", "I_inc", "q_abs", "q_overcap", "mdot_bp", "mdot_pe")}
     np.savez_compressed(a.out / "target_source.npz", t=o["t"], r=r, trans_used=trans_used, **fields)
-    write_bin(a.out / "target_source.bin", {"t": o["t"], "r": r}, {k: fields[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A")})
+    bin_keys = ("mdot", "Tv", "rhov", "uv", "Ts", "A") + (("mdot_pe",) if pe == "near_critical" else ())   # legacy tables unchanged
+    write_bin(a.out / "target_source.bin", {"t": o["t"], "r": r}, {k: fields[k] for k in bin_keys})
     meta = {"case": cfg["name"], "picard_iteration": it, "shielding_from": str(a.shielding) if a.shielding else None,
             "budget_J": E, "absorbed_fraction": E["abs"] / E["inc"], "overcap_fraction_of_absorbed": E["overcap"] / E["abs"],
             "U4_triggered": E["overcap"] / E["abs"] > 0.2,  # num: PLAN v3 §3.6 threshold
             "vaporised_mass_kg": E["mass"], "phase_explosion": pe, "back_pressure": bp,
-            "wall_pressure_from_previous_run": pwall is not None, "pe_mass_kg": E.get("pe_mass", 0.0), **melt, "registry_sha256": P.registry_hash(),
+            "wall_pressure_from_previous_run": pwall is not None, "pe_mass_kg": E.get("pe_mass", 0.0), "pe_latent_J": E.get("pe_latent", 0.0), **melt, "registry_sha256": P.registry_hash(),
             "bin_sha256": hashlib.sha256((a.out / "target_source.bin").read_bytes()).hexdigest()}
     (a.out / "source_meta.json").write_text(json.dumps(meta, indent=1))
     print(json.dumps({k: meta[k] for k in ("case", "picard_iteration", "absorbed_fraction", "vaporised_mass_kg", "U4_triggered")}))
