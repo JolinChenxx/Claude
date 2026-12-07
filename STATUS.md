@@ -1,6 +1,11 @@
+## 2026-12-07 10:33:52 +08:00 | T069 T060 acceptance failure / T061 CPU check
+- T060 finished, all 29 frames finite, all gains reference 300 ns. T069 blocked: 212 band-b SA/thin violations in 15 frames, max ratio 1.0016246095 (446 joint zeros excluded only from ratios). 26 files archived with verified SHA-256.
+- T061 parent waiting; all 16 children CPU-active (~15.82 logical CPUs over 5 s), empty outputs and no wrapper stderr. 48 slots total: 16 T061 + 32 T071 it5 (B/C ~66.50/69.00 ns). No restart or changes to jobs; T038 paused.
+
 ## 2026-12-07 10:31:24 +08:00 | P1 T069 Stage A / T070 done
 - T069: T060 imaging completed (29 frames, peak_lift 10:26); T061 still alive with 16 workers but no output/log and ~0 CPU over 10 s. Newly escalated as unexpectedly idle; no action taken. T071 capacity reports 48 reserved for T069, 0 parked.
 - T070: all it3/it4 members reached 800 ns, archive verified; no active T070 ranks. Monitor exit 0, no incoming note. T038 excluded.
+
 ## 2026-12-07 09:58:24 +08:00 | P1 T069 Stage A / T070 done
 - T069: 16+16 workers; T060/T061 measured 8.81/15.64 logical CPU equivalents over 5 s. No production images yet; known slowdown. Source coverage 800/630 ns.
 - T070: all three it3 and it4 members at 800 ns; no active T070 ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded.
