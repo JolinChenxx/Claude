@@ -82,7 +82,7 @@ def main(argv=None):
         cols[name] = score(ROOT / parts[0], (ROOT / parts[1]) if len(parts) > 1 else None, em, s)
     keys = list(next(iter(cols.values())).keys())
     lines = ["| metric | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
-    lines += ["| " + k + " | " + " | ".join(cols[c][k] for c in cols) + " |" for k in keys]
+    lines += ["| " + k.replace("|", r"\|") + " | " + " | ".join(cols[c][k] for c in cols) + " |" for k in keys]
     txt = "\n".join(lines)
     print(txt)
     if a.out:

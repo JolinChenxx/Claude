@@ -9,6 +9,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import subprocess
 import sys
 
 MANIFEST = Path(__file__).resolve().parents[3] / 'results/T018c/postprocessing/delegations.json'
@@ -72,6 +73,17 @@ def dispatch(argv=None, environ=None, manifest=MANIFEST):
     """Return None to compute normally, 0 for verified skip, 75 to defer."""
     argv = list(sys.argv[1:] if argv is None else argv)
     environ = os.environ if environ is None else environ
+    # Only new B/C it5 imaging children of the live T071 workstation dispatcher.
+    if os.name == 'nt' and norm(environ.get('SIM_OUT_DIR', '')) == norm('D:/sim_runs/T071_P1') and '--out' in argv:
+        root = Path(__file__).resolve().parents[3]
+        out = argv[argv.index('--out')+1:][:1]
+        for m in 'BC':
+            label = f'high_xg4bd_{m}_G0wr'
+            if (norm(argv[0]) == norm(f'D:/sim_runs/T071/{label}/it5') and out
+                    and norm(out[0]) == norm(root/'results/T071/images'/label/'it5')):
+                script = root/'scripts/win/p1_score_queue.py'
+                subprocess.run([sys.executable, '-B', '-u', str(script), 'before-v3', *argv], check=True)
+                break
     if not Path(manifest).exists() or '--out' not in argv:
         return None
     output_index = argv.index('--out') + 1
