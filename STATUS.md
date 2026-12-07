@@ -1,7 +1,13 @@
-﻿## 2026-12-08 06:34 +08:00 | T072 it7 quick-look dispatch / T069-T070 P1 heartbeat
+## 2026-12-08 07:00 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C are done on origin/ws. Inbox empty and no P1 phase ready.
+- P1 measured 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in both it3 and it4.
+- Monitor exit 10 flagged unchanged T072 BDPE it7 at its completed endpoint of 800 ns. No new actionable P1 event.
+
+## 2026-12-08 06:34 +08:00 | T072 it7 quick-look dispatch / T069-T070 P1 heartbeat
 - P1 monitor from scheduled 06:30 pass exited 0 (EVENTS none); T069/T070 remain done; inbox only .gitkeep. T072 it7 both members reached 800.000 ns (solver wrapper exit 0); BDPE G0wrr it6 remains stopped at 68.99913 ns by prior instruction, data kept.
 - Started two v2_rim it7 quicklooks at 16 workers each: PE PID 32120 (T072_PE_it7_quicklook; metadata reconstructed after job.ps1 launch suffered a missing-git PATH error), BDPE PID 46800 (T072_BDPE_it7_quicklook). Together 32 imaging worker slots; no new solver run.
 - T072 it6 BDPE and PE quicklooks are done. PE it6 frames/scorecard already pushed. T072 it7 figures remain pending quicklook completion; existing untracked artifacts left untouched. Registry's two T072 it7 rows committed/pushed as eab814df.
+
 ## 2026-12-08 06:30 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done on origin/ws. Handoff inbox empty and no P1 phase ready.
 - P1 measured use was 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in it3 and it4.
@@ -135,5 +141,3 @@
 - Background watcher T072_partial_brightness is running and waiting for BDPE G0wr it6 to save a stable snapshot >110 ns. At each threshold it runs BDPE and PE quicklooks sequentially on the available 16-worker capacity, then publishes the common-gain frame strip and radiance comparison; repeats >210 ns.
 - Latest T072 budgets: BDPE/PE G0wr 83.5/92.5 ns; G0wrr 45.5 ns. Solver allocation 48/64 ranks; 16 workers reserved for partial imaging; solvers unchanged.
 - monitor.py exit 0; no events. T038 remains paused.
-
-
