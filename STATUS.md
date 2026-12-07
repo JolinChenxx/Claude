@@ -1,3 +1,7 @@
+## 2026-12-07 11:29:32 +08:00 | T069/T071 heartbeat
+- 64 assigned slots: 16 it4 quick-look workers, 16 T061 imaging workers, and 32 T071 it5 MPI ranks; latest B/C budgets 90.00/94.00 ns. Score job waiting on it4 figures; G0wrr deferred; T038 paused.
+- Read-only monitor exit 0, no new events or incoming notes. T069/T071 remain running; no ready cards.
+
 ## 2026-12-07 11:24:26 +08:00 | P1 experimental comparison
 - it4 quick look 16 workers (~15.50 logical cores), T061 16 (~15.54), T071 it5 B/C 32 MPI ranks (~22.85); solver progress 88.00/92.00 ns. 64 assigned. G0wrr deferred; T038 paused.
 - P1_score_it4 PID 32728 waits for verified figures before shock/scorecard; pending P1-frames handoff. Each it5 solver hands its 16 slots to v2 quick look; production v3 waits for published combined handoff. ws e1d0c2ef.
@@ -129,7 +133,3 @@
 ## 2026-12-07 00:07 +08:00 | P1 T069 slow imaging escalation
 - T069 imaging: 16+16 workers remain live at ~31 logical-CPU equivalents, but no output/log updates for ~3 h (>45 min monitor stall threshold). Monitor exit 0 because the previously reported event is now known; review confirmed this remains unexpectedly slow.
 - Main thread notified; no job/card/ws changes. T071 B/C it3 progressing; T070 done; T038 paused.
-
-## 2026-12-07 00:05 +08:00 | P1 T069 Stage A / T070 done
-- T069: both 16-worker imaging pools live; output remains deferred until full pool completion. Sampled ~31.4 logical-CPU equivalents across Python workers. No restart or job changes.
-- T071 it3 B/C G0wr latest 139.50/133.00 ns, 32 ranks. Monitor exit 0; no new events or inbox notes; T038 paused; no ws changes.
