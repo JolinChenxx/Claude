@@ -968,3 +968,16 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - the 8 primary frames change by ≤ 1%: σz 94.2 → 93.9 at 80 ns and 127.7 → 126.8 at 300 ns; σx ≤ 1.3 µm; zc ≤ 2.3 µm; L ≤ 2.6%;
   - L730/L300 0.160 → 0.168; τ 250 → 253 ns; peak lift essentially unchanged.
 - **Reading:** the imaging bugs I1–I6 were real (non-physical early radiance), but after the 218 µm defocus blur and normalisation they leave the declared metrics within 1%. The early σz gap is not an imaging artefact. Stage A for T060 is done; T061 (partial) is still running.
+
+## 2026-12-07 ~12:45 (UTC+8) First S4 read-out of the bug-fixed model (T071 C G0wr it4, v2 quick look; not converged)
+- **scorecard_p1** (results/P1/scorecard_it4.md), T060 → T071 it4:
+  - shock log-RMSE 0.082 → 0.141 (adoption limit 0.10);
+  - σx ≥ 150 ns median −1.6% → −10.6%;
+  - primary |Δσz| 35.8 → 43.5 µm;
+  - L log-RMSE 0.23 / 0.28 → 0.27 / 0.31;
+  - L730/L300 0.160 → 0.141 (exp 0.107);
+  - τ 242 → 208 ns (exp 182).
+- **Frames:** the core is saturated at 150–200 ns under the 300 ns gain (it fades faster after 200 ns). Same morphology as before: brightest at the face, no detached core.
+- **Reading (interim):** the bug-fixed, v1m-ignited model reproduces the experiment less well than the bugged T060 on shock, σx and σz, and better on the late fading.
+  - Picard is still 14% apart, with vapour mass rising (0.27 → 0.72 ng); it5 decides.
+  - No verdict before it5 per PREREG P1-ignition.
