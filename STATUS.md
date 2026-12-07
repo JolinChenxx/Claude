@@ -1,3 +1,7 @@
+## 2026-12-07 09:28:41 +08:00 | P1 T069 Stage A / T070 done
+- T069: 16+16 workers, 15.52/15.62 logical CPU equivalents over 5 s (T060/T061). No production images; known slowdown unchanged. Source coverage 800/630 ns.
+- T070: all three it3 and it4 members reached 800 ns; 0 active T070 MPI ranks. Monitor exit 10 only for completed T071 it4 outputs; no incoming notes or ready P1 cards. T038 excluded.
+
 ## 2026-12-07 09:00:14 +08:00 | T069 partial scope / T071 it4
 - T061 partial scope approved: at most 25/29, four missing gates and both late metrics n/a; T060 retains full acceptance. T069 production still pending, 16+16 workers (~31.48 logical CPUs at routine sampling); no retry or hydro extension.
 - T071 B/C it4 reached 800 ns (rc 0); neither converged. Existing it5 jobs at ~38 ns each, 16+16 ranks. C G0wrr deferred; T038 paused. No jobs changed.
