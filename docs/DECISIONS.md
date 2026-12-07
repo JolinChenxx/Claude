@@ -1003,3 +1003,14 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **Discarded over-cap energy:** 9.5 µJ (T060, 27% of target-absorbed), 12.9 µJ (T071 it4, 33%), 15.5 µJ (T071 it5, 37%).
 - **Energy-limited near-critical ejecta for 15.5 µJ:** 6.6 ng with Watson L_v(0.9 T_c) ≈ 2.3 MJ/kg, or 3.3 ng with L_v(T_b). Knight-evaporated mass is 0.69 ng.
 - This is the order of magnitude by which the source under-supplies dense absorbing vapour. A near-critical ablation source is proposed to the user (awaiting approval).
+
+## 2026-12-07 ~14:40 (UTC+8) P2-PE approved and implemented; card T072
+- User: "同意加入相爆炸" (agree to add phase explosion).
+- Code (5c240b52):
+  - target model `phase_explosion: near_critical`, with Watson L_v(T_cap) = 2.34 MJ/kg, sonic capacity 2.7e5 kg/m²/s and the back-pressure cut;
+  - PLUTO optional mdot_pe source and budget columns.
+- Cloud checks: conservation test, provenance clean, C syntax check.
+- **Target replay** (2-ring and 24-ring, 1 atm wall):
+  - PE adds 1.1 ng (transmission 0.4) to 3.9 ng (unshielded, capacity-limited) of near-critical vapour, against Knight 0.7–1.6 ng;
+  - the over-cap energy left is 0.4 µJ and 11.8 µJ respectively.
+- **Card T072:** PE + v1m, PE only, and PE + v1m G0wrr; Picard it6 → it8 seeded from T071 C it5; quick-look scorecard after every iteration.
