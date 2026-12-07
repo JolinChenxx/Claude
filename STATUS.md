@@ -1,3 +1,8 @@
+## 2026-12-08 06:00 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C are done on origin/ws. No incoming notes or ready P1 phase. Monitor exit 0 with no new events.
+- P1 compute observed: 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in both it3 and it4.
+- T072 it7 has 16 active ranks. PE reached 800 ns and BDPE reached 713.49 ns.
+
 ## 2026-12-08 05:30 +08:00 | T069/T070 P1 read-only heartbeat
 - Fetched origin/ws (read-only); handoff inbox has only .gitkeep. monitor.py exit 0, EVENTS none; known-only alerts unchanged. No T069/T070 phase ready or active.
 - P1 active use: 0 cores / 0 ranks. T070 it3/it4 members at 800 ns; unrelated T072 it7 remains active (progress per monitor output).
@@ -164,9 +169,5 @@
 - T072 it6 live: BDPE/PE G0wr 76.0/83.5 ns; G0wrr 42.5 ns. Allocated ranks/workers 16+16+16 = 48/64; process-tree CPU sample ~23.15 + 11.53 = 34.68 logical CPU equivalents over 5 s. T071 C G0wrr it5 stopped as explicitly authorized; data preserved. No other T071 solver active.
 - monitor.py exit 0, EVENTS none (known STALL? entries not re-escalated). T038 remains paused.
 
-
-## 2026-12-07 16:36:00 +08:00 | P1 T069/T070 heartbeat
-- Both P1 cards are done on ws (73bec5ec). T069 monitor records: image job DEAD, one 16x2 attempt FAIL(1), retry env done; T070 build/tables/it3/it4/archive done. No matching active T069/T070 Pluto/MPI/Python processes; all T070 budget.csv endpoints are 800 ns. P1 measured 0 active ranks / 0 CPU equivalents.
-- Monitor exit 10: newly observed T071 quicklook retry4 FINISHED, T072 G0wrr STALL? (80 min without file write), and T071 C G0wrr it5 NO PROGRESS at 64.50 ns; reported to main thread. T038 remains paused; no P1 note or ready card, no ws/card/job actions.
 
 
