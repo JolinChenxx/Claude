@@ -1,3 +1,8 @@
+## 2026-12-07 14:28:53 +08:00 | P1 T069/T070 heartbeat
+- Both cards done on origin/ws da6930ab. T069 verified 29/29 T060 and 25/29 T061 frames. All three T070 members reached 800 ns in it3 and it4. Zero live T069/T070 ranks and CPU equivalents. No incoming notes or ready T069/T070 cards. T038 paused.
+- T071 it5 B/C G0wr reached 800 ns each. C G0wrr advanced to 54.00 ns at 14:25:49 UTC+8. The active MPI job used 13.34 logical CPU equivalents across 16 ranks over 5 s.
+- Monitor exit 0 with no new events.
+
 ## 2026-12-07 13:59:37 +08:00 | P1 target-source cap readout
 - Read-only report + short handoff pushed on ws 1b3721f5. Examined T060 it2 and T071 C G0wr it4/it5 metadata and source NPZ; no solver/data changes.
 - T071 latest budget sample: B it5 719.49 ns; C G0wrr it5 49.50 ns. 32 slots reserved (B solver + T061 imaging); T038 paused.
@@ -120,9 +125,4 @@
 ## 2026-12-07 05:58:02 +08:00 | P1 T069 Stage A / T070 done
 - T069: 16 workers each for T060/T061, using 15.64/15.63 logical CPU equivalents over 5 s. No production files; known stall unchanged.
 - T070: all it3/it4 members reached 800 ns; archive job verified 2,285 files.
-- Monitor exit 0; no incoming notes or ready P1 cards (T069 running, T070 done). T038 excluded; no ws or job changes.
-
-## 2026-12-07 05:28:06 +08:00 | P1 T069 Stage A / T070 done
-- T069: T060/T061 pools had 16 workers each, sampling 12.00/11.10 logical CPU equivalents. No production files; stall previously reported.
-- T070: all it3/it4 members at 800 ns, archive verified. T071: 32 ranks sampled 16.58 logical CPU equivalents; B/C G0wr it4 at 84.00 ns, C G0wrr it3 at 37.50 ns.
 - Monitor exit 0; no incoming notes or ready P1 cards (T069 running, T070 done). T038 excluded; no ws or job changes.
