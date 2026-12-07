@@ -1024,3 +1024,14 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
     - This part is the under-energetic, fast-cooling core. P2-PE (more coupled energy) targets it.
 - **Continuum model check:** the hydrogenic Unsöld bf term lacks the parent-ion factor g₀/Q_z (carbon #11). With it, the Cu continuum at 510 nm drops to 0.43–0.65×, i.e. ~20–30% of the 20–50 ns power. It is not enough alone. It would also cut α1064 to 0.6–0.8×, i.e. less coupling. It stays a candidate correction, not run.
 - **Next:** read the T072 PE frames first; then decide on the near-face (< 10 µm, 20–50 ns) part.
+
+## 2026-12-07 ~17:45 (UTC+8) T071 C G0wr it5: frames and scorecard (v2 quick look)
+- **Camera L/L300** at 20 / 50 / 80 / 150 / 180 ns: 1.16 / 1.67 / 1.91 / 1.86 / 2.10 (exp 0.83 / 1.23 / 1.26 / 1.29 / 1.28). Saturated pixels: 520–990 (exp 0–68). The over-brightness before 180 ns is unchanged from it4.
+- **Scorecard:**
+  - shock log-RMSE 0.133 (it4: 0.141; T060: 0.082);
+  - σx ≥ 150 median −7.3%;
+  - primary |Δσz| 45.1 µm;
+  - L log-RMSE 0.30 / 0.33;
+  - L730/L300 0.174;
+  - τ 237 ns.
+- **P1-ignition final verdict:** waits for the it5 E_gas_abs / Picard numbers; the it5 summary is pending from Codex.
