@@ -1,3 +1,6 @@
+﻿## 2026-12-07 08:28:00 +08:00 | T069 Stage A imaging / T070 done
+- Monitor exited 10 with historical/known events; T069 wrappers remain live (16+16 workers), but no image outputs yet. T060 hydro source is at 800 ns; T061 at 630 ns. Host CPU sampled 40–42% (~51–54 logical-CPU equivalents); inspect worker-side CPU/progress next pass.
+- T070 it3 complete; card T070 done. No incoming notes. Read-only heartbeat: did not claim cards, alter ws, or touch jobs/T038.
 ## 2026-12-07 07:57:59 +08:00 | P1 T069 Stage A / T070 done
 - T069: 16 workers per pool; T060/T061 used 15.60/15.62 logical CPU equivalents over 5 s. No production images after 10 h 52 min; known slowdown unchanged.
 - T070: all it3/it4 members reached 800 ns; no active T070 MPI ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded.
@@ -98,46 +101,3 @@
 ## 2026-12-06 23:27:15 +08:00 | P1 T069 Stage A / T070 done
 - T069: both imaging pools remain CPU-active (16+16 workers, 15.77/15.79 sampled logical CPUs for T060/T061); no production files yet. T070 it3/it4 all at 800 ns; archive verified.
 - T071 it3: B/C G0wr at 84.50/83.50 ns, 32 active ranks (19.04 sampled logical CPUs); C G0wrr deferred at 37.50 ns.
-- Monitor exit 0; no fresh events or inbox notes at ws 0814199a. No ready P1 card; read-only pass, ws/jobs/paused T038 untouched.
-
-## 2026-12-06 22:57:39 +08:00 | P1 T069 Stage A / T070 done
-- T069: T060/T061 each have 16 active workers (15.65/15.61 sampled logical CPUs); no production files yet. T070 it3/it4 all at 800 ns; archive verified.
-- T071 it3: B/C G0wr at 74.50/74.00 ns, 32 active MPI ranks (20.39 sampled logical CPUs); C G0wrr deferred at 37.50 ns.
-- Monitor exit 0; no new events or inbox notes at ws 0814199a. Read-only pass: no cards claimed; ws, jobs and paused T038 untouched.
-
-## 2026-12-06 22:28:03 +08:00 | P1 T069 Stage A / T070 done
-- T069: both imaging pools live (16+16 active workers; T060 15.57 / T061 16.78 sampled logical CPUs). No production files yet; wrapper silence already reported. T070 it3/it4 all 800 ns, archive verified.
-- T071 B/C G0wr: 68.50/68.00 ns, 32 active MPI ranks (24.57 sampled logical CPUs); C G0wrr deferred at 37.50 ns.
-- Monitor exit 0, no new events or incoming notes at ws 0814199a. Read-only schedule: no cards started; ws, jobs and paused T038 untouched.
-
-## 2026-12-06 21:58:17 +08:00 | T069 first-write check / T071 it3
-- T069 has 154 (T060) / 133 (T061) unique snapshots for 29 frames each. image/run.py collects the complete pool result in memory before its first NPZ; both output dirs empty, 16/16 workers active in each (15.53+15.65 logical CPUs). No checkpoint count or reliable ETA; no restart.
-- Capacity ack refreshed 0.13 s before inspection, 64 slots reserved; silent wrapper log not evidence of a stall. T071 B/C 61.50 ns at routine sample, 32 live/active ranks (~20.06 logical CPUs); G0wrr deferred. No inbox note or job change; T038 paused.
-
-## 2026-12-06 21:57:42 +08:00 | P1 T069 imaging / T070 done
-- T069 Stage A: 16+16 live workers, 24.02 sampled logical CPUs; no production output since 21:05. Monitor exit 10 flagged T069 and T071 capacity-log silence; main thread notified.
-- T070 it3/it4 all 800 ns, archive verified. T071 B/C G0wr at 61.50/61.50 ns, 16+16 ranks and 15.86 sampled logical CPUs; C G0wrr remains at 37.50 ns.
-- No incoming notes at 0814199a; read-only pass, no cards started and ws/jobs/T038 untouched.
-
-## 2026-12-06 21:27:40 +08:00 | P1 T069 imaging / T070 done
-- T069 Stage A: 16+16 active imaging workers, 31.22 sampled logical-CPU equivalents; no production files observed since the 21:05 restart. T070 all it3/it4 at 800 ns, archive verified.
-- T071: 16+16 live ranks, 20.29 logical-CPU equivalents; B/C G0wr at 54.50/54.50 ns; C G0wrr remains deferred at 37.50 ns. Monitor exit 10: wrapper silence but live branches progressing; main thread notified.
-- No incoming notes at 0814199a. Read-only pass: no cards claimed; ws, jobs, and paused T038 untouched.
-
-## 2026-12-06 21:05:51 +08:00 | T069 resized / T071 B and C unchanged
-- Verified T069_v3r_16x2_env active (T060/T061 16+16 workers, 31.26 sampled CPU equivalents). Only old T069 stopped; previous output dirs and failed startup logs retained. Fixed pools; no new cards or duplicate workers.
-- T071 B/C G0wr retain 16+16 PLUTO ranks (20.72 sampled CPU equivalents). 64 slots total. C G0wrr deferred; T038 paused.
-
-## 2026-12-06 21:01:46 +08:00 | T071 G0wr chains reopened / T069 resize request
-- B/C G0wr each at 47.00 ns, 16+16 ranks unchanged. C G0wrr deferred, no retry. 608 rank log rows handed off with step maxima; these are vmax-cell temperatures, not full-domain Tmax.
-- T069 8 active slots; last 20:57 sample: 7.81 imaging + 23.22 solver logical CPU equivalents. Fixed pools cannot grow live; replacement authorization requested for 32 imaging workers maximum within 64 physical cores. No job changes or new cards; T038 paused.
-
-## 2026-12-06 20:58:41 +08:00 | T071 numerical abort / T069 resumed
-- C G0wrr it3 failed (MPI rc 1; ranks 14/15 PrimToCons NaN; last budget 37.49886 ns). Card blocked; evidence and handoff pushed on ws 73fd7b56. B/C G0wr active at 45.50/45.50 ns, 32 ranks (~23.22 logical CPUs at 20:57); no retry or solver changes.
-- T069: 8/8 resumed at 20:34:03, after 14m56s parked; ~23 min since release at the 20:57 sample, using 7.81 logical CPUs. No production output yet reported; stdout silence includes hold. No new card; T038 paused.
-
-## 2026-12-06 20:57:28 +08:00 | P1 T069 resumed / T070 done
-- T069 v3 production: 8 workers unparked at 20:34; 7.81 logical CPU equivalents over 5 s. Last stdout was the 77.5 ns probe; no production output observed. Main thread notified.
-- T070 done and archived; monitor exit 10 flagged only unchanged completed it4 budgets as new. T071 context: 32 live ranks, 23.22 logical CPU equivalents; B/C G0wr/C G0wrr 45.50/45.50/37.50 ns.
-- No incoming notes. Read-only pass: no cards claimed; ws, jobs and T038 untouched.
-
