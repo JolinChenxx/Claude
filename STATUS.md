@@ -1,3 +1,8 @@
+## 2026-12-07 13:28:49 +08:00 | P1 T069/T070 heartbeat
+- Both cards done on origin/ws a3aa6dac. T069 T060 29/29 and T061 25/29 verified. All T070 it3 and it4 members at 800 ns. No active T069/T070 ranks or ready P1 cards. No incoming notes. T038 paused.
+- T071 it5 B/C G0wr and C G0wrr at 462.50/745.97/43.50 ns. 48 PLUTO ranks across three MPI jobs used 39.34 logical CPU equivalents over 5 s.
+- Monitor exit 10 flagged 54 min without C G0wrr wrapper writes. Its budget updated at 13:26:57 local and advanced from 37.00 to 43.50 ns. Main thread notified.
+
 ## 2026-12-07 13:02:00 +08:00 | T069 final handoff
 - T069 in review, ws 0d15d9fd: T060 29/29; T061 verified 25/29, 26 files archived and hash-checked. T061 strict excesses 266 across 11 frames; zero >1.01. No retries or job changes.
 - T071 it5 B/C G0wr at 316.47/493.50 ns, paired C G0wrr at 37.00 ns with BD_ON=1 pre-MPI receipt; 48 slots reserved (3 x 16). T038 paused.
@@ -123,7 +128,3 @@
 - T071: 32 solver ranks remain active; latest it4/it3 budgets: it3/it3=8.000000e+002ns, it4/it4=6.499890e+001ns, it3/it3=8.000000e+002ns, it4/it4=6.549941e+001ns, it3/it3=3.749886e+001ns. T070 it3/it4 completed at 800 ns; archive previously verified.
 - Monitor exit 0 (no new events); no incoming note; T069 running, T070 done; no ready P1 card. T038 excluded; no ws/job changes.
 
-## 2026-12-07 03:58:11 +08:00 | P1 T069 Stage A / T070 done
-- T069: T061/T060 imaging pools each have 16 workers, using 15.91/15.84 logical CPU equivalents. No production files yet; known stall unchanged.
-- T070: all it3/it4 members at 800 ns; archive verified (2,285 files). T071: 32 solver ranks used 21.04 logical CPU equivalents; B/C G0wr it4 at 58.50 ns, C G0wrr it3 at 37.50 ns.
-- Monitor exit 0; no new events or incoming notes. T069 running, T070 done; no ready P1 card. T038 excluded; no ws or job changes.
