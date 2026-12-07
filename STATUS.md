@@ -1,3 +1,7 @@
+﻿## 2026-12-07 15:12:00 +08:00 | T071 it5 frame-first handoff + T072 it6
+- T071 C G0wr it5 at 800 ns. Quick-look image attempt at 16 workers failed `BrokenProcessPool`; outputs untouched. Retry running at 8 workers in a separate `image_v2r_t28_retry1` path; frames/metrics and T071it5 handoff pending.
+- T072 v1x6 build/tests/provenance green; two it6 G0wr solvers launched after BD_ON and mdot_pe pre-MPI validation, currently ~43–46 ns. T071 C G0wrr it5 at ~54 ns, 16 ranks. Combined reserved: 16+32+8=56/64.
+- T072 G0wrr waits on capacity. T071 frame figures take priority; scorecard/other work follows. T038 paused.
 ## 2026-12-07 14:59:00 +08:00 | P1 T069/T070 heartbeat
 - Both cards done on origin/ws da6930ab. T069 verified 29/29 T060 and 25/29 T061 frames. All three T070 members reached 800 ns in it3 and it4. Zero live P1 ranks or CPU equivalents. No incoming notes or ready P1 cards. T038 paused.
 - Other jobs used 41.37 logical CPU equivalents across 48 MPI ranks over 5 s. T071 C G0wrr it5 reached 58.00 ns. T072 it6 BD-on and BD-off members reached 38.50 and 40.50 ns.
@@ -123,6 +127,3 @@
 - T069: 16 workers per pool; T060/T061 used 15.67/15.59 logical CPU equivalents over 5 s. No production images after about 10 h 23 min; known slowdown persists.
 - T070: all it3/it4 members reached 800 ns; no active T070 MPI ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded; no ws writes or job actions.
 
-## 2026-12-07 06:58:29 +08:00 | P1 T069 Stage A / T070 done
-- T069: 16 workers per pool; T060/T061 sampled 15.55/15.56 logical CPUs over 5 s. No production images after ~9h53m; elapsed-time proxy ~10.3x/~9.5x v2 (not snapshot timing). T060 threshold crossing sent to main thread.
-- T070: all it3/it4 members reached 800 ns; no active P1 MPI ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded; no ws writes or job actions.
