@@ -1014,3 +1014,13 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - PE adds 1.1 ng (transmission 0.4) to 3.9 ng (unshielded, capacity-limited) of near-critical vapour, against Knight 0.7–1.6 ng;
   - the over-cap energy left is 0.4 µJ and 11.8 µJ respectively.
 - **Card T072:** PE + v1m, PE only, and PE + v1m G0wrr; Picard it6 → it8 seeded from T071 C it5; quick-look scorecard after every iteration.
+
+## 2026-12-07 ~15:20 (UTC+8) User: frames first; focus on over-brightness before 180 ns
+- **Standing rule:** every new result gets frame figures first (sent to Codex; memory frames-first).
+- **Decomposition** (thin band-b power from results/P1/diag/*_species.csv, relative to plume 300 ns):
+  - **20–50 ns:** the model is 2.0–5.0× its 300 ns value (exp L ratio 0.83–1.23). 51–63% of the power comes from within 10 µm of the face. Continuum is 38–62%, Cu II lines 22–40%. Same in T060 and T071.
+  - **80–200 ns:** the model is 2.1–5.0× (T071 it4) vs 1.3–2.1 (T060) vs ~1.3 (exp), from the core above 50 µm.
+    - In T071 it is Cu I lines rising to 73% at 200 ns as the core cools from 34 to 12 kK. L then drops 2.4× from 200 to 300 ns (exp 1.4×).
+    - This part is the under-energetic, fast-cooling core. P2-PE (more coupled energy) targets it.
+- **Continuum model check:** the hydrogenic Unsöld bf term lacks the parent-ion factor g₀/Q_z (carbon #11). With it, the Cu continuum at 510 nm drops to 0.43–0.65×, i.e. ~20–30% of the 20–50 ns power. It is not enough alone. It would also cut α1064 to 0.6–0.8×, i.e. less coupling. It stays a candidate correction, not run.
+- **Next:** read the T072 PE frames first; then decide on the near-face (< 10 µm, 20–50 ns) part.
