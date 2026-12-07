@@ -1,15 +1,23 @@
-﻿## 2026-12-07 15:18:00 +08:00 | T071 it5 image DLL-path fix
+## 2026-12-07 15:29:05 +08:00 | P1 T069/T070 heartbeat
+- Both cards done on origin/ws 73bec5ec. T069 verified 29/29 T060 and 25/29 T061 frames. All three T070 members reached 800 ns in it3 and it4. P1 measured 0 live ranks and 0 CPU equivalents. No incoming notes or ready P1 cards. T038 paused.
+- Other solvers used 32.91 logical CPU equivalents across 48 MPI ranks over 5 s. Latest monitor samples were T071 C G0wrr it5 at 61.50 ns and T072 it6 BD-on/off at 49.50/52.50 ns.
+- Monitor exit 10 listed previously documented T071 imaging failures and a T072 stall warning despite advancing budgets. No actionable P1 event.
+
+## 2026-12-07 15:18:00 +08:00 | T071 it5 image DLL-path fix
 - T071 C G0wr it5 quicklook crashed in numpy BLAS (`0xc06d007f`); confirmed it reproduces at NumPy matrix multiply when Lipsim `Library\bin` is absent from PATH. New 16-worker retry includes that directory, using a distinct output path; then plot T071it5 frame figures and hand off first.
 - T072 it6 live: BDPE 46.50 ns, PE 48.50 ns; T071 C G0wrr it5 60.50 ns. Active allocation 16+16+16+16=64 ranks/workers (T071 solver + two T072 solvers + T071 imaging). T072 G0wrr held.
 - No data deleted. After first visual handoff, attach camera L/L300 and n_sat at 20/50/80/150/180 ns for model and experiment; scorecard afterward. T038 paused.
+
 ## 2026-12-07 15:14:00 +08:00 | T071 it5 quick-look recovery
 - T071 C G0wr it5 image attempts at 16 and 8 workers both failed with `BrokenProcessPool` / closed multiprocessing queue handles; partial dirs are preserved. Retry2 is running at 1 worker in a distinct output path; no data removed.
 - T072 pair still active after validated launch: latest budget samples ~43.5 ns BDPE and ~45.5 ns PE; T071 C G0wrr it5 ~54 ns, 16 ranks. Reserved load ~49/64 (32+16+1); T072 G0wrr waits for capacity.
 - Once image succeeds, frame figures + metrics + camera/experiment L/L300 and n_sat at 20/50/80/150/180 ns go first; hand off T071it5, then scorecard.
+
 ## 2026-12-07 15:12:00 +08:00 | T071 it5 frame-first handoff + T072 it6
 - T071 C G0wr it5 at 800 ns. Quick-look image attempt at 16 workers failed `BrokenProcessPool`; outputs untouched. Retry running at 8 workers in a separate `image_v2r_t28_retry1` path; frames/metrics and T071it5 handoff pending.
 - T072 v1x6 build/tests/provenance green; two it6 G0wr solvers launched after BD_ON and mdot_pe pre-MPI validation, currently ~43–46 ns. T071 C G0wrr it5 at ~54 ns, 16 ranks. Combined reserved: 16+32+8=56/64.
 - T072 G0wrr waits on capacity. T071 frame figures take priority; scorecard/other work follows. T038 paused.
+
 ## 2026-12-07 14:59:00 +08:00 | P1 T069/T070 heartbeat
 - Both cards done on origin/ws da6930ab. T069 verified 29/29 T060 and 25/29 T061 frames. All three T070 members reached 800 ns in it3 and it4. Zero live P1 ranks or CPU equivalents. No incoming notes or ready P1 cards. T038 paused.
 - Other jobs used 41.37 logical CPU equivalents across 48 MPI ranks over 5 s. T071 C G0wrr it5 reached 58.00 ns. T072 it6 BD-on and BD-off members reached 38.50 and 40.50 ns.
@@ -122,8 +130,3 @@
 ## 2026-12-07 08:30:53 +08:00 | T069 coverage escalation
 - Current _env PID 23836: 16+16 active workers, 31.16 logical CPUs combined, rc absent and no stderr/output. FAIL(1) belongs to the earlier _1206 attempt. T061 last saved hydro 629.9999 ns: exact gates for 610/630/730/740 ns unavailable, partial acceptance decision requested. T060 reaches 800 ns.
 - T071 it4 B/C G0wr at 781.97/774.47 ns when checked; 16+16 ranks reserved, G0wrr deferred. No jobs changed or new cards claimed; T038 paused.
-
-## 2026-12-07 08:28:00 +08:00 | T069 Stage A imaging / T070 done
-- Monitor exited 10 with historical/known events; T069 wrappers remain live (16+16 workers), but no image outputs yet. T060 hydro source is at 800 ns; T061 at 630 ns. Host CPU sampled 40鈥?2% (~51鈥?4 logical-CPU equivalents); inspect worker-side CPU/progress next pass.
-- T070 it3 complete; card T070 done. No incoming notes. Read-only heartbeat: did not claim cards, alter ws, or touch jobs/T038.
-
