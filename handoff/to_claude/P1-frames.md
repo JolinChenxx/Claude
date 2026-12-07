@@ -19,3 +19,5 @@ Camera high-band `L(t)/L(300)` and `n_sat` (experiment and T071 C G0wr it5 model
 Definitions: `L` is the camera metric column; each series is normalized by its own interpolated `L(300)`; `n_sat` is read directly from each metrics CSV.
 
 Scorecard and shock-track remain pending and will follow this frame-first handoff.
+
+Post-frame readout (same images; no solver changes): `results/P1/scorecard_T071it5.md` records T071 it5 shock log-RMSE 0.133 (n=21; declared limit 0.10), sigma_x >=150 ns median -7.3%, primary mean |d sigma_z| 45.1 um, and L-trend log-RMSE 0.30 (>=150 ns) / 0.33 (all). The shock series is `results/T071/quicklook_C_G0wr_it5/shock_track.csv`. This is a measurement report, not an interpretation.
