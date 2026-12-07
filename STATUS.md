@@ -1,3 +1,8 @@
+## 2026-12-07 23:29 +08:00 | P1 T069/T070 heartbeat
+- Both cards done. T069 delivered 29/29 T060 and 25/29 approved T061 frames. All three T070 members in it3 and it4 exited 0 at 800 ns. Build and retest passed.
+- Process check found 0 active attributable P1 cores or MPI ranks. No incoming notes or ready P1 phase.
+- Monitor exit 10. Notified the main thread that the T072 PE it6 quick-look finished with exit 0.
+
 ## 2026-12-07 23:12 +08:00 | T072 it6 rebalance / it7 progress
 - `monitor.py` exit 10: both G0wr it6 runs are at 800.000 ns; BDPE G0wrr it6 stopped at 68.99913 ns by user instruction (data kept; convergence moved to final 32-rank iteration). The duplicate partial-brightness job is stopped; outputs retained.
 - Both G0wr it7 chains passed pre-MPI checks (BD_ON=1/0 as required; positive `mdot_pe`) and are progressing: BDPE 25.50 ns, PE 28.00 ns. Both full it6 quicklooks remain alive (BDPE STALL? ~63 min; PE ~128 min; no files yet); do not duplicate or stop them.
