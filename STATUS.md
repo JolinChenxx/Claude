@@ -1,6 +1,6 @@
-## 2026-12-07 21:29:44 +08:00 | P1 T069/T070 heartbeat
-- T069 Stage A complete (T060 29/29 frames, T061 25/29 supported frames). T070 Stages B/C complete (all three it3 and it4 members at 800 ns, 2,285 archive files verified).
-- Observed 0 active P1 solver ranks or imaging workers (0 active P1 compute cores). Both active 16-rank MPI groups trace to T072. The T071 capacity wrapper remains present.
+﻿## 2026-12-07 22:05 +08:00 | P1 T069/T070 heartbeat
+- T069/T070 task cards remain done; no incoming Codex note, no P1 run folders or ready phase. Monitor exit 10: fresh T072 events (G0wr it6 exit 1, PE quicklook STALL? 56 min, PE G0wr it6 no progress at 800 ns); escalated to main thread. No repeated known alerts.
+- P1 measured active cores: 0 attributable; 16 Pluto processes exist but process-name-only sample cannot assign ownership. No P1 build/test failure or T069 slow phase detected.
 - Both cards done on origin/ws 732bd658. No incoming notes or ready P1 phase. Monitor exit 0, no new events.
 
 ## 2026-12-07 21:09 +08:00 | T072 it6 status
