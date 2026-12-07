@@ -1,8 +1,12 @@
+## 2026-12-07 22:09 +08:00 | T072 it6 frames-first
+- Budgets: BDPE G0wr it6 **800.000 ns**; PE G0wr it6 **800.000 ns**; BDPE G0wrr it6 **64.99991 ns** (16 ranks, advancing). G0wr it6 solvers have all rank logs `> Done`; wrapper exit 1 was a checked-runner receipt-path failure (searched empty root `pluto.log`; receipt is in rank logs), not a solver abort. Exact MPI rc/registry row remain unavailable.
+- Started BDPE G0wr it6 full v2 quick-look at 16 workers (`T072_BDPE_it6_quicklook`). PE full quick-look remains alive but STALL?/no files (~66 min); partial watcher is also on PE it6 imaging (16 workers). With 16 G0wrr ranks, allocation is 64 slots total; no spare.
+- No it7 yet: frame-first PE quick-look/figure is not ready; keep frames before iteration per instruction. Partial job was not stopped because its current stage is PE, not BDPE. No solver retried or stopped.
+
 ## 2026-12-07 22:02 +08:00 | T072 it6 read-only follow-up
 - G0wr BDPE and PE both reached **800.000 ns**; all 16 rank logs per member show `> Done` and P2-PE receipt, no abort/NaN found. `T072_it6_G0wr` wrapper exit **1** was a post-MPI validation error: checked runner searched empty root `pluto.log` for receipt present in rank logs. Child MPI rc was never recorded; no registry rows/batch summary. G0wrr BDPE at **64.49987 ns**, still running (16 ranks).
 - Partial-brightness watcher is running its PE >210 checkpoint image (16 workers); standalone PE it6 quick-look also running (16 workers) on the same input. Together with 16 G0wrr ranks: **48 assigned slots active, ~16 spare**.
 - Read-only investigation only: no jobs started/stopped/retried. Waiting for explicit next instruction before it7 or rerun.
-
 ## ﻿## 2026-12-07 22:05 +08:00 | P1 T069/T070 heartbeat
 - T069/T070 task cards remain done; no incoming Codex note, no P1 run folders or ready phase. Monitor exit 10: fresh T072 events (G0wr it6 exit 1, PE quicklook STALL? 56 min, PE G0wr it6 no progress at 800 ns); escalated to main thread. No repeated known alerts.
 - P1 measured active cores: 0 attributable; 16 Pluto processes exist but process-name-only sample cannot assign ownership. No P1 build/test failure or T069 slow phase detected.
