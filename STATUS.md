@@ -1,3 +1,8 @@
+## 2026-12-07 23:12 +08:00 | T072 it6 rebalance / it7 progress
+- `monitor.py` exit 10: both G0wr it6 runs are at 800.000 ns; BDPE G0wrr it6 stopped at 68.99913 ns by user instruction (data kept; convergence moved to final 32-rank iteration). The duplicate partial-brightness job is stopped; outputs retained.
+- Both G0wr it7 chains passed pre-MPI checks (BD_ON=1/0 as required; positive `mdot_pe`) and are progressing: BDPE 25.50 ns, PE 28.00 ns. Both full it6 quicklooks remain alive (BDPE STALL? ~63 min; PE ~128 min; no files yet); do not duplicate or stop them.
+- Allocation is 32 it7 ranks + 32 quicklook workers (64 slots); 5-s sample found ~39.9 CPU equivalents across T072-related processes. No output figures ready; frames-first handoff pending quicklook completion.
+
 ## 2026-12-07 23:05 +08:00 | T072 it6 rebalance / it7 start
 - Latest member state: BDPE G0wr it6 **800.000 ns**; PE G0wr it6 **800.000 ns**; BDPE G0wrr it6 **68.99913 ns** (stopped by user instruction; ~6h55 on 16 ranks, role deferred to final iteration on 32 ranks; data retained). Both G0wr it7 chains launched; they are still in target-source preparation, no it7 budget rows yet.
 - Stopped `T072_partial_brightness` as it duplicated the full PE quick-look; outputs retained. Both full it6 quick-looks remain running (PE ~2h, BDPE ~58m, no output files yet). Solver pair 16+16 planned plus imaging 16+16; total allocation cap 64.
