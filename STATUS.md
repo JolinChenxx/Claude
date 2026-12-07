@@ -1,3 +1,7 @@
+## 2026-12-08 03:29 +08:00 | P1 T069/T070 heartbeat
+- T069 Stage A and T070 Stages B/C are done. All three T070 members reached 800 ns in it3 and it4. No active P1 compute processes observed (0 cores, 0 MPI ranks).
+- Monitor exited 0 with no new events. No incoming notes or ready P1 phase.
+
 ## 2026-12-08 02:59 +08:00 | P1 T069/T070 heartbeat
 - T069 Stage A and T070 Stages B/C are done. All three T070 members reached 800 ns in both it3 and it4. No active P1 jobs observed (0 cores, 0 MPI ranks).
 - Monitor exit 0 with no new events. No incoming notes or ready P1 phase.
@@ -64,10 +68,6 @@
 - G0wr BDPE and PE both reached **800.000 ns**; all 16 rank logs per member show `> Done` and P2-PE receipt, no abort/NaN found. `T072_it6_G0wr` wrapper exit **1** was a post-MPI validation error: checked runner searched empty root `pluto.log` for receipt present in rank logs. Child MPI rc was never recorded; no registry rows/batch summary. G0wrr BDPE at **64.49987 ns**, still running (16 ranks).
 - Partial-brightness watcher is running its PE >210 checkpoint image (16 workers); standalone PE it6 quick-look also running (16 workers) on the same input. Together with 16 G0wrr ranks: **48 assigned slots active, ~16 spare**.
 - Read-only investigation only: no jobs started/stopped/retried. Waiting for explicit next instruction before it7 or rerun.
-
-
-
-
 
 ## 閿?# 2026-12-07 22:05 +08:00 | P1 T069/T070 heartbeat
 - T069/T070 task cards remain done; no incoming Codex note, no P1 run folders or ready phase. Monitor exit 10: fresh T072 events (G0wr it6 exit 1, PE quicklook STALL? 56 min, PE G0wr it6 no progress at 800 ns); escalated to main thread. No repeated known alerts.
