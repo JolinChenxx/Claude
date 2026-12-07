@@ -1,3 +1,6 @@
+﻿## 2026-12-08 05:00 +08:00 | P1 T069/T070 heartbeat
+- `monitor.py` exited 0; 45 historical events remain known-only, with none repeated. T069/T070 are done on `origin/ws`; no incoming note or ready P1 phase.
+- No active T069/T070 solver processes/ranks observed (0 cores). All T070 it3/it4 members remain at 800 ns. Untracked outputs were left untouched; no ws writes.
 ## 2026-12-08 04:30 +08:00 | P1 T069/T070 heartbeat
 - T069 Stage A and T070 Stages B/C are done. All three T070 members reached 800 ns in it3 and it4. P1 compute observed: 0 active cores and 0 MPI ranks.
 - Monitor exit 0 with no new events. No incoming notes or ready P1 phase.
@@ -128,3 +131,4 @@
 - Monitor exit 10: newly observed T071 quicklook retry4 FINISHED, T072 G0wrr STALL? (80 min without file write), and T071 C G0wrr it5 NO PROGRESS at 64.50 ns; reported to main thread. T038 remains paused; no P1 note or ready card, no ws/card/job actions.
 
 ## 2026-12-07 16:29:20 +08:00 | P1 T069/T070 heartbeat
+
