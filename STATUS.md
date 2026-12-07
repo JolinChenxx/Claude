@@ -1,4 +1,8 @@
-﻿## 2026-12-08 00:01 +08:00 | P1 T069/T070 heartbeat
+## 2026-12-08 00:29 +08:00 | P1 T069/T070 heartbeat
+- T069 imaging complete (29/29 T060 and 25/29 approved T061 frames). T070 it3 and it4 each finished all three members at 800 ns with exit 0. No active T069/T070 compute processes observed (0 cores, 0 MPI ranks).
+- Both cards remain done. No incoming notes or ready P1 phase. Monitor exit 0 with no new events.
+
+## 2026-12-08 00:01 +08:00 | P1 T069/T070 heartbeat
 - Monitor exit 0 (no new events); known-only historical alerts were not repeated. T069/T070 cards remain done, no incoming notes, and there is no ready P1 phase.
 - Verified T070 it3/it4 members at 800 ns; T069 latest imaging output 2026-12-07 12:56 +08. No P1 solver/rank workload. Only process-query matches were the separate T071 capacity job and this monitor command; no active T069/T070 ranks. No ws changes.
 
