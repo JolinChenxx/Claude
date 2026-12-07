@@ -946,3 +946,7 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - B ≈ C: the line data barely affects the bulk energetics in it3.
 - **Picard is not converged:** target 31.3 vs PLUTO 43.7 µJ (40%); the vaporised mass is still the shared it3 value of 0.27 ng. it4 is running.
 - **Interim against PREREG P1-ignition (i)**, which is applied only at the converged iteration: the shock is within ±20%; gas absorption is 19%, below the 30% bar.
+
+## 2026-12-07 ~08:35 (UTC+8) T069: T061 accepted as partial
+- T061 G0wrr it2 ends at 630 ns (an earlier authorised stop), so its frames 610 / 630 / 730 / 740 ns are unsupported by exact gates.
+- T061 is reported for its supported frames only. The late-time acceptance items (all finite, L730/L300) apply to T060.
