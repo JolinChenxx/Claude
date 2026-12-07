@@ -1,6 +1,11 @@
-﻿## 2026-12-07 08:28:00 +08:00 | T069 Stage A imaging / T070 done
+## 2026-12-07 08:30:53 +08:00 | T069 coverage escalation
+- Current _env PID 23836: 16+16 active workers, 31.16 logical CPUs combined, rc absent and no stderr/output. FAIL(1) belongs to the earlier _1206 attempt. T061 last saved hydro 629.9999 ns: exact gates for 610/630/730/740 ns unavailable, partial acceptance decision requested. T060 reaches 800 ns.
+- T071 it4 B/C G0wr at 781.97/774.47 ns when checked; 16+16 ranks reserved, G0wrr deferred. No jobs changed or new cards claimed; T038 paused.
+
+## 2026-12-07 08:28:00 +08:00 | T069 Stage A imaging / T070 done
 - Monitor exited 10 with historical/known events; T069 wrappers remain live (16+16 workers), but no image outputs yet. T060 hydro source is at 800 ns; T061 at 630 ns. Host CPU sampled 40–42% (~51–54 logical-CPU equivalents); inspect worker-side CPU/progress next pass.
 - T070 it3 complete; card T070 done. No incoming notes. Read-only heartbeat: did not claim cards, alter ws, or touch jobs/T038.
+
 ## 2026-12-07 07:57:59 +08:00 | P1 T069 Stage A / T070 done
 - T069: 16 workers per pool; T060/T061 used 15.60/15.62 logical CPU equivalents over 5 s. No production images after 10 h 52 min; known slowdown unchanged.
 - T070: all it3/it4 members reached 800 ns; no active T070 MPI ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded.
