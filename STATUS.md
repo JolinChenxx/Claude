@@ -1,3 +1,7 @@
+## 2026-12-07 12:32:03 +08:00 | T071 C it4 delivered; convergence job dispatched
+- Quick-look figures and scorecard published on ws 0699b27e: 29 frames, 21 shock points (RMSE 0.141, limit 0.10); report and two PNGs synced. B/C it5 latest sampled 194.49/264.48 ns; quick-look-first scheduling unchanged.
+- Job high_xg4bd_C_G0wrr_it5 (16 slots, one iteration, C it4 seed), preparing input; BD_ON=1 check required before MPI. 64 slots reserved including B/C 16 each and T061 imaging 16. T038 paused; no retry.
+
 ## 2026-12-07 12:28:44 +08:00 | P1 T069/T070 heartbeat
 - T069 running: T060 outputs complete; T061 has 16 workers, 3.97 logical CPU equivalents over 6 s, no production outputs visible, 121 min without wrapper writes. T070 done: all it3/it4 members at 800 ns, 0 active ranks.
 - Monitor exit 10: it4 quick look and scoring both finished (exit 0). T071 has 32 live MPI ranks; B/C it5 budgets 180.99/238.00 ns. No incoming notes or ready P1 card; no job action. T038 remains paused.
@@ -125,8 +129,3 @@
 - T069: two 16-worker imaging pools measured 31.18 logical CPU equivalents combined; no production files yet. Previously reported stall remains known.
 - T070: all three members of each of it3 and it4 at 800 ns; archive job verified 2,285 files. Build smoke tests passed (2).
 - Monitor exit 0; no new events or incoming notes. Neither card is ready; no ws or job changes. T038 excluded.
-
-## 2026-12-07 02:27:48 +08:00 | P1 T069 Stage A / T070 done
-- T069: both 16-worker imaging pools live, using 30.73 logical CPU equivalents combined; no production files yet. T070 it3/it4: all three members at 800 ns; archive verified.
-- T071: 32 solver ranks used 23.34 logical CPU equivalents; B/C G0wr it3 at 800 ns and it4 at 24.99/28.50 ns; C G0wrr it3 at 37.50 ns.
-- Monitor exit 0; no new events or incoming notes, no ready T069/T070 card. No ws or job changes; T038 excluded.
