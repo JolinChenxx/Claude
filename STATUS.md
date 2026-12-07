@@ -1,3 +1,7 @@
+## 2026-12-07 10:58:53 +08:00 | P1 T069 Stage A / T070 done
+- T060 imaging complete (29 frames). T061 has 16 workers, 15.82 logical CPU equivalents over 8 s, and no production output yet. Known delay continues.
+- T070 it3 and it4 all reached 800 ns, archive verified, 0 active ranks. Monitor exit 0, no new events or incoming notes, and neither P1 card is ready. T038 paused.
+
 ## 2026-12-07 10:41:09 +08:00 | T069 T060 step 5
 - T060 accepted per 7aa52cdb: 212 pixels / 15 frames above 1+1e-9, none above 1.01. Full comparison and T060-only handoff prepared from SHA-256 checked archives. T069 running pending T061 partial delivery.
 - No worker changes; T061 retains 16 workers (~15.82 logical CPU equivalents in last sample), T071 it5 retains 16+16 ranks. Freed 16 slots left idle. T038 paused.
@@ -130,7 +134,3 @@
 - T069: no production files yet; T060/T061 each have 16 live workers, sampling 10.97/10.94 logical CPUs. T070 it3/it4 all at 800 ns; archive verified.
 - T071 it3: B/C G0wr at 100.00/98.50 ns, 32 live ranks using 14.84 sampled logical CPUs; C G0wrr deferred at 37.50 ns.
 - Monitor exit 0; no new events or inbox notes at ws 0814199a. No ready P1 card; ws, jobs and paused T038 untouched.
-
-## 2026-12-06 23:27:15 +08:00 | P1 T069 Stage A / T070 done
-- T069: both imaging pools remain CPU-active (16+16 workers, 15.77/15.79 sampled logical CPUs for T060/T061); no production files yet. T070 it3/it4 all at 800 ns; archive verified.
-- T071 it3: B/C G0wr at 84.50/83.50 ns, 32 active ranks (19.04 sampled logical CPUs); C G0wrr deferred at 37.50 ns.
