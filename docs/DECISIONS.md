@@ -950,3 +950,9 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 ## 2026-12-07 ~08:35 (UTC+8) T069: T061 accepted as partial
 - T061 G0wrr it2 ends at 630 ns (an earlier authorised stop), so its frames 610 / 630 / 730 / 740 ns are unsupported by exact gates.
 - T061 is reported for its supported frames only. The late-time acceptance items (all finite, L730/L300) apply to T060.
+
+## 2026-12-07 ~09:05 (UTC+8) T071 it4 (v1m, G0wr)
+- **Picard:** target 38.6 vs PLUTO 43.9 µJ (13.7%); vaporised mass 0.72 ng (+172% from it3). Not converged; it5 is running, the last allowed iteration.
+- **E_gas_abs** = 85.1 µJ, 21.6% of E_inc (it3: 19.4%).
+- **Axial shock:** 197 / 326 / 410 µm at solver 100 / 200 / 300 ns (B), against Fig. 3d ≈ 226 / 380 / 470 at plume 72 / 172 / 272, so about 13% short. B ≈ C again.
+- **Outlook against PREREG P1-ignition (i)**, read at the converged iteration or at the it4/it5 bracket: the shock passes (±20%). Gas absorption is trending 19 → 22%, below the 30% bar. If it stays below, rule (iii) applies: report and consult the user before any other mechanism.
