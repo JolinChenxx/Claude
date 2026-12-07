@@ -1,3 +1,7 @@
+﻿## 2026-12-08 07:31 +08:00 | T069/T070 P1 read-only follow-up
+- Fetched origin/ws at eab814df; T069 and T070 cards are both done and handoff/to_codex/ contains only .gitkeep. Monitor.py run exited 0 (EVENTS none; historical/known states only). T069 jobs remain DEAD/FAIL(1)/done as previously reported; T070 it3/it4/build/tables/archive remain done, with all it3/it4 budgets at 800 ns.
+- No active T069/T070 ranks or CPU work observed; no P1 phase is ready, so no P1 action is warranted. Unrelated T072 it7 quicklooks show monitor STALL? while running; left outside this P1 read-only check.
+- No ws/card/job changes; pre-existing untracked outputs untouched.
 ## 2026-12-08 07:00 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done on origin/ws. Inbox empty and no P1 phase ready.
 - P1 measured 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in both it3 and it4.
@@ -133,11 +137,4 @@
 - 2026-12-07 19:00:44 UTC+8 闂?T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997闂?.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
 - 2026-12-07 19:00:15 UTC+8 闂?T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997闂?.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
 
-## 2026-12-07 18:28:55 +08:00 | P1 T069/T070 heartbeat
-- Both cards done on origin/ws f3db80dd. T069 Stage A delivered T060 29/29 and T061 25/29 frames. T070 Stages B/C completed it3 and it4 at 800 ns for all three members, with archive verified.
-- Measured 0 active P1 ranks and 0 CPU equivalents. Monitor exit 0, no new events or incoming notes, and no ready P1 cards.
 
-## 2026-12-07 18:01:04 +08:00 | T072 partial brightness queued on snapshot threshold
-- Background watcher T072_partial_brightness is running and waiting for BDPE G0wr it6 to save a stable snapshot >110 ns. At each threshold it runs BDPE and PE quicklooks sequentially on the available 16-worker capacity, then publishes the common-gain frame strip and radiance comparison; repeats >210 ns.
-- Latest T072 budgets: BDPE/PE G0wr 83.5/92.5 ns; G0wrr 45.5 ns. Solver allocation 48/64 ranks; 16 workers reserved for partial imaging; solvers unchanged.
-- monitor.py exit 0; no events. T038 remains paused.
