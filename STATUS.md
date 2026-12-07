@@ -1,3 +1,7 @@
+## 2026-12-07 09:58:24 +08:00 | P1 T069 Stage A / T070 done
+- T069: 16+16 workers; T060/T061 measured 8.81/15.64 logical CPU equivalents over 5 s. No production images yet; known slowdown. Source coverage 800/630 ns.
+- T070: all three it3 and it4 members at 800 ns; no active T070 ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded.
+
 ## 2026-12-07 09:28:41 +08:00 | P1 T069 Stage A / T070 done
 - T069: 16+16 workers, 15.52/15.62 logical CPU equivalents over 5 s (T060/T061). No production images; known slowdown unchanged. Source coverage 800/630 ns.
 - T070: all three it3 and it4 members reached 800 ns; 0 active T070 MPI ranks. Monitor exit 10 only for completed T071 it4 outputs; no incoming notes or ready P1 cards. T038 excluded.
