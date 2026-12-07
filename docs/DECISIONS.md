@@ -997,3 +997,9 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - So L peaks at 200 ns and then fades fast. The model is not over-energetic; it is under-energetic and cooler, so Cu I lines dominate early.
 - **Physical reading:** the model's surface source at ≥ 0.9 T_c (Knight free evaporation at the cap) under-supplies dense absorbing vapour. Near-critical / explosive-boiling ablation is missing: the over-cap energy is discarded. The bypass bug had stood in for it.
 - **Next:** quantify the over-cap energy (asked of Codex), then propose a pre-registered, consistently specified near-critical ablation source to the user. Earlier phase-explosion version: T018, withdrawn for specification inconsistency.
+
+## 2026-12-07 ~14:00 (UTC+8) Over-cap energy quantified (results/P1/diag/target_cap.md)
+- In both T060 it2 and T071 C it4/it5, the axis T_s sits at the cap (7020 K) from 23 to 114 ns (~90 ns).
+- **Discarded over-cap energy:** 9.5 µJ (T060, 27% of target-absorbed), 12.9 µJ (T071 it4, 33%), 15.5 µJ (T071 it5, 37%).
+- **Energy-limited near-critical ejecta for 15.5 µJ:** 6.6 ng with Watson L_v(0.9 T_c) ≈ 2.3 MJ/kg, or 3.3 ng with L_v(T_b). Knight-evaporated mass is 0.69 ng.
+- This is the order of magnitude by which the source under-supplies dense absorbing vapour. A near-critical ablation source is proposed to the user (awaiting approval).
