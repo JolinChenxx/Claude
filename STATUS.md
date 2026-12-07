@@ -1,4 +1,8 @@
-﻿## 2026-12-07 15:14:00 +08:00 | T071 it5 quick-look recovery
+﻿## 2026-12-07 15:18:00 +08:00 | T071 it5 image DLL-path fix
+- T071 C G0wr it5 quicklook crashed in numpy BLAS (`0xc06d007f`); confirmed it reproduces at NumPy matrix multiply when Lipsim `Library\bin` is absent from PATH. New 16-worker retry includes that directory, using a distinct output path; then plot T071it5 frame figures and hand off first.
+- T072 it6 live: BDPE 46.50 ns, PE 48.50 ns; T071 C G0wrr it5 60.50 ns. Active allocation 16+16+16+16=64 ranks/workers (T071 solver + two T072 solvers + T071 imaging). T072 G0wrr held.
+- No data deleted. After first visual handoff, attach camera L/L300 and n_sat at 20/50/80/150/180 ns for model and experiment; scorecard afterward. T038 paused.
+## 2026-12-07 15:14:00 +08:00 | T071 it5 quick-look recovery
 - T071 C G0wr it5 image attempts at 16 and 8 workers both failed with `BrokenProcessPool` / closed multiprocessing queue handles; partial dirs are preserved. Retry2 is running at 1 worker in a distinct output path; no data removed.
 - T072 pair still active after validated launch: latest budget samples ~43.5 ns BDPE and ~45.5 ns PE; T071 C G0wrr it5 ~54 ns, 16 ranks. Reserved load ~49/64 (32+16+1); T072 G0wrr waits for capacity.
 - Once image succeeds, frame figures + metrics + camera/experiment L/L300 and n_sat at 20/50/80/150/180 ns go first; hand off T071it5, then scorecard.
@@ -122,8 +126,4 @@
 ## 2026-12-07 08:28:00 +08:00 | T069 Stage A imaging / T070 done
 - Monitor exited 10 with historical/known events; T069 wrappers remain live (16+16 workers), but no image outputs yet. T060 hydro source is at 800 ns; T061 at 630 ns. Host CPU sampled 40鈥?2% (~51鈥?4 logical-CPU equivalents); inspect worker-side CPU/progress next pass.
 - T070 it3 complete; card T070 done. No incoming notes. Read-only heartbeat: did not claim cards, alter ws, or touch jobs/T038.
-
-## 2026-12-07 07:57:59 +08:00 | P1 T069 Stage A / T070 done
-- T069: 16 workers per pool; T060/T061 used 15.60/15.62 logical CPU equivalents over 5 s. No production images after 10 h 52 min; known slowdown unchanged.
-- T070: all it3/it4 members reached 800 ns; no active T070 MPI ranks. Monitor exit 0; no incoming notes or ready P1 cards. T038 excluded.
 
