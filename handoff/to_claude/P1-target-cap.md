@@ -1,0 +1,1 @@
+Read-only `source_meta.json` budget fields and `r=0` `T_s` cap history for T060 it2, T071 C G0wr it4/it5 are in [target_cap.md](../../results/P1/diag/target_cap.md). The 7020 K plateau lasts 91.75, 90.40 and 90.60 ns respectively at 0.05 ns sample spacing; source SHA-256 hashes are included.
