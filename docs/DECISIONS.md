@@ -1035,3 +1035,9 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - L730/L300 0.174;
   - τ 237 ns.
 - **P1-ignition final verdict:** waits for the it5 E_gas_abs / Picard numbers; the it5 summary is pending from Codex.
+
+## 2026-12-07 ~20:40 (UTC+8) T072 it6 partial look (PE-only member, through solver 110+ ns)
+- **The PE-only member (no v1m) ignites by itself;** its frames are as bright as T071 it5.
+- **Unblurred radiance, PE / T071 it5,** at 20–180 ns: spatial sum ×1.15–1.29, peak ×0.73–1.12.
+- **Under T071 it5's 300 ns gain,** PE still saturates (n_sat 522–940 at 50–180 ns; exp 0–68).
+- **Reading (interim):** PE puts more total radiance into the early plume; it does not dim it. Whether the declared, self-normalised L(t)/L(300) improves depends on PE's own 300 ns brightness, which is pending. No verdict before the iteration ends.
