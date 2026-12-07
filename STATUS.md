@@ -1,3 +1,7 @@
+## 2026-12-07 10:41:09 +08:00 | T069 T060 step 5
+- T060 accepted per 7aa52cdb: 212 pixels / 15 frames above 1+1e-9, none above 1.01. Full comparison and T060-only handoff prepared from SHA-256 checked archives. T069 running pending T061 partial delivery.
+- No worker changes; T061 retains 16 workers (~15.82 logical CPU equivalents in last sample), T071 it5 retains 16+16 ranks. Freed 16 slots left idle. T038 paused.
+
 ## 2026-12-07 10:33:52 +08:00 | T069 T060 acceptance failure / T061 CPU check
 - T060 finished, all 29 frames finite, all gains reference 300 ns. T069 blocked: 212 band-b SA/thin violations in 15 frames, max ratio 1.0016246095 (446 joint zeros excluded only from ratios). 26 files archived with verified SHA-256.
 - T061 parent waiting; all 16 children CPU-active (~15.82 logical CPUs over 5 s), empty outputs and no wrapper stderr. 48 slots total: 16 T061 + 32 T071 it5 (B/C ~66.50/69.00 ns). No restart or changes to jobs; T038 paused.
