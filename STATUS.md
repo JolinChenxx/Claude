@@ -1,13 +1,16 @@
-﻿## 2026-12-07 22:05 +08:00 | P1 T069/T070 heartbeat
+## 2026-12-07 22:02 +08:00 | T072 it6 read-only follow-up
+- G0wr BDPE and PE both reached **800.000 ns**; all 16 rank logs per member show `> Done` and P2-PE receipt, no abort/NaN found. `T072_it6_G0wr` wrapper exit **1** was a post-MPI validation error: checked runner searched empty root `pluto.log` for receipt present in rank logs. Child MPI rc was never recorded; no registry rows/batch summary. G0wrr BDPE at **64.49987 ns**, still running (16 ranks).
+- Partial-brightness watcher is running its PE >210 checkpoint image (16 workers); standalone PE it6 quick-look also running (16 workers) on the same input. Together with 16 G0wrr ranks: **48 assigned slots active, ~16 spare**.
+- Read-only investigation only: no jobs started/stopped/retried. Waiting for explicit next instruction before it7 or rerun.
+
+## ﻿## 2026-12-07 22:05 +08:00 | P1 T069/T070 heartbeat
 - T069/T070 task cards remain done; no incoming Codex note, no P1 run folders or ready phase. Monitor exit 10: fresh T072 events (G0wr it6 exit 1, PE quicklook STALL? 56 min, PE G0wr it6 no progress at 800 ns); escalated to main thread. No repeated known alerts.
 - P1 measured active cores: 0 attributable; 16 Pluto processes exist but process-name-only sample cannot assign ownership. No P1 build/test failure or T069 slow phase detected.
 - Both cards done on origin/ws 732bd658. No incoming notes or ready P1 phase. Monitor exit 0, no new events.
-
 ## 2026-12-07 21:09 +08:00 | T072 it6 status
 - T072 G0wr BDPE: **566.465 ns**, running (16 ranks); G0wrr BDPE: **61.499 ns**, running (16 ranks). PE G0wr reached **800.000 ns**; all 16 rank logs show `> Done` and the P2-PE receipt, no abort/NaN observed, but exact MPI rc is not recorded and no T072 registry row exists yet (batch wrapper still running on BDPE).
 - `T072_partial_brightness` remains running, imaging BDPE snapshot at 379.977 ns (16 workers); PE it6 quick-look remains running (16 workers). Load allocation: 32 solver ranks + 32 imaging workers = 64 slots; no idle allocation observed.
 - No it7 launched in this read-only check: PE rc/registry result not yet confirmed and all 64 slots are allocated. No ready card advanced.
-
 ## 2026-12-07 20:30 +08:00 | P1 T069/T070 heartbeat
 - T069/T070 cards remain done; no incoming Codex notes. monitor.py exit 0, no new events; P1 card phase not ready.
 - Process sample shows 3 MPI groups (16 ranks each; 48 Pluto ranks) using build_v1x6; ownership/progress not identifiable from command lines, escalated to main thread.
