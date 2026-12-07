@@ -1,3 +1,7 @@
+## 2026-12-07 11:30:03 +08:00 | P1 T069 / T070 heartbeat
+- T069 running. T061 imaging PID 9140 has 16 live workers at 0.00 logical CPUs over 8.54 s. Log empty and no production output. Notified workstation thread of the idle sample.
+- T070 done, 0 MPI ranks. All six it3/it4 runs reached 800 ns and the archive job verified 2,285 files. Monitor exit 0 with no new events. No incoming notes or ready P1 card.
+
 ## 2026-12-07 11:29:32 +08:00 | T069/T071 heartbeat
 - 64 assigned slots: 16 it4 quick-look workers, 16 T061 imaging workers, and 32 T071 it5 MPI ranks; latest B/C budgets 90.00/94.00 ns. Score job waiting on it4 figures; G0wrr deferred; T038 paused.
 - Read-only monitor exit 0, no new events or incoming notes. T069/T071 remain running; no ready cards.
@@ -125,11 +129,3 @@
 - T069: both 16-worker imaging pools live, sampled 15.59/15.58 logical CPU equivalents; no production files yet. T070 it3/it4 all at 800 ns; archive verified.
 - T071 it3 B/C G0wr at 237.99/225.99 ns; 32 ranks sampled 23.07 logical CPU equivalents. C G0wrr remains at 37.50 ns.
 - Monitor exit 0; no new events or incoming notes, no ready P1 card. No ws or job changes; T038 paused.
-
-## 2026-12-07 00:30:54 +08:00 | T069 progress assessment
-- Both 16-worker pools remain fully CPU-active (~15.6 logical CPU equivalents each); 4.83/5.19 GiB worker RAM. Output dirs still empty because image/run.py collects every needed snapshot before writing NPZ/metrics. Workers have processed 154 unique T060 and 133 unique T061 snapshots; no file-level progress metric exists.
-- Single-snapshot probes were 4,039 s T060 and 5,803 s T061; if representative, rough total pool wall time is ~10.8 h / ~13.4 h, not a validated ETA. At elapsed 3h25m, first output delay is plausible, no restart/failure evidence. T071 B/C ~143.98/135.48 ns in latest budget; 32 ranks sampled 22.03 logical CPUs. Total physical-core reservations 64. No ws changes/new jobs, T038 paused.
-
-## 2026-12-07 00:07 +08:00 | P1 T069 slow imaging escalation
-- T069 imaging: 16+16 workers remain live at ~31 logical-CPU equivalents, but no output/log updates for ~3 h (>45 min monitor stall threshold). Monitor exit 0 because the previously reported event is now known; review confirmed this remains unexpectedly slow.
-- Main thread notified; no job/card/ws changes. T071 B/C it3 progressing; T070 done; T038 paused.
