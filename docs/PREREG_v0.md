@@ -730,3 +730,24 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - **(i) Ignition:** at the converged Picard iteration, E_gas_abs(800 ns) ≥ 0.30 · E_inc(800 ns), AND the axial shock at 300 ns lies within ±20% of Fig. 3d (491 µm).
   - **(ii) If (i) holds,** v1m becomes part of the baseline (P1 model = v1x5 + v1d_kz + v1m). S4 metrics are then read with the unchanged primary definitions.
   - **(iii) If (i) fails,** v1m is insufficient. The model is reported as "no physical ignition path in single-T LTE + Knight source", and the user is consulted before any other mechanism (near-critical ablation source, seed-electron physics).
+
+## P2-PE: near-critical ablation source, declared 2026-12-07 ~14:10 (UTC+8); user approved ("同意加入相爆炸") before any code or run
+- **Why (DECISIONS 2026-12-07):** the bug-fixed model couples half the laser energy into the gas (85 vs 172 µJ). The shock is 0.87× T060, which is exactly E^(1/5). The deficit sits in the 2–7 µm near-face absorption layer.
+  - The surface sits at the cap (0.9 T_c = 7020 K) for ~90 ns.
+  - 12.9–15.5 µJ (33–37% of target-absorbed) of over-cap energy is discarded.
+  - Physically this energy drives explosive boiling near 0.9 T_c (Miotello & Kelly 1999). The withdrawn T018 phase explosion (2026-11-19) injected the Knight state 21× above the choked flux and stalled.
+- **Model (registry phase_explosion_v2_model, watson_exponent; no free parameter):**
+  - **Mass:** where T_s is at the cap, m_pe = min(q_over / L_v(T_cap), ρ_sat(T_cap) · c_s(T_cap)), with L_v(T_cap) = L_v(T_b)·[(1 − T_cap/T_c)/(1 − T_b/T_c)]^0.38 (Watson).
+  - **Ejecta state:** T_cap and ρ_sat(T_cap) (Clausius–Clapeyron, as the Knight source), with u = m_pe/ρ_sat ≤ c_s. There is no Knudsen-layer cooling: near-critical boiling is not free-molecular surface evaporation.
+  - **Back pressure:** none is ejected where the wall-cell pressure ≥ p_sat(T_cap).
+  - **Gas side:** mass and stagnation enthalpy e + p/ρ + u²/2 at (ρ_sat, T_cap), no direct momentum (as the Knight source, VMOM = 0).
+  - **Energy:** energy beyond the sonic capacity stays booked as over-cap. Droplets are not modelled, so this is the vapour upper bound.
+- **Runs (card T072):**
+  - **PE + v1m:** v1rsxg + breakdown_2t + phase_explosion near_critical, tables v1d_kz.
+  - **PE without v1m:** whether PE alone ignites.
+  - **G0wrr** for the converged member.
+  - Same-configuration Picard seeded from T071 C G0wr it5, with the T070/T071 criterion (absorption within 10% and mass change < 10%, max 3 iterations).
+- **Reading rule, declared before results**, at the converged iteration or the bracket of the last two:
+  - **(a) Adopt** PE into the P1 baseline if E_gas_abs ≥ 0.30 E_inc AND shock log-RMSE ≤ 0.10 (21 points, +28 ns), AND the no-spoil checks hold: σx ≥ 150 ns median within ±10%, and L730/L300 not worse than T071 it5 + 0.05.
+  - **(b)** If (a) fails, report PE as tested and not sufficient. The P1 model without PE is then reported as the bug-fixed result, with the energy-coupling deficit stated. No further mechanism without the user.
+- **S4 metrics** (scorecard_p1, frames) are reported for every member in every case.
