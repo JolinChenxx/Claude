@@ -1,3 +1,8 @@
+## 2026-12-07 21:29:44 +08:00 | P1 T069/T070 heartbeat
+- T069 Stage A complete (T060 29/29 frames, T061 25/29 supported frames). T070 Stages B/C complete (all three it3 and it4 members at 800 ns, 2,285 archive files verified).
+- Observed 0 active P1 solver ranks or imaging workers (0 active P1 compute cores). Both active 16-rank MPI groups trace to T072. The T071 capacity wrapper remains present.
+- Both cards done on origin/ws 732bd658. No incoming notes or ready P1 phase. Monitor exit 0, no new events.
+
 ## 2026-12-07 21:09 +08:00 | T072 it6 status
 - T072 G0wr BDPE: **566.465 ns**, running (16 ranks); G0wrr BDPE: **61.499 ns**, running (16 ranks). PE G0wr reached **800.000 ns**; all 16 rank logs show `> Done` and the P2-PE receipt, no abort/NaN observed, but exact MPI rc is not recorded and no T072 registry row exists yet (batch wrapper still running on BDPE).
 - `T072_partial_brightness` remains running, imaging BDPE snapshot at 379.977 ns (16 workers); PE it6 quick-look remains running (16 workers). Load allocation: 32 solver ranks + 32 imaging workers = 64 slots; no idle allocation observed.
