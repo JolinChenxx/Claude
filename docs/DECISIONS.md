@@ -986,3 +986,14 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - T061 (25/29, partial as authorised) confirms T060: v3 vs v2 changes the primary frames by ≤ 2.4% (σz ≤ 2.4 µm, σx ≤ 2.9 µm), and early SA/thin goes 1.30–1.63 → 0.87–0.88.
 - At 1% tolerance there are no SA/thin excesses (max 1.0021).
 - Stage A is closed. The imaging bugs are real but immaterial to the declared metrics.
+
+## 2026-12-07 ~14:00 (UTC+8) Diagnosis: why the bug-fixed model is "too bright" and too small
+- **Energy:** T071 C it4 gas absorption is 85 µJ vs 172 µJ in T060 (ratio 0.50). The shock ratio T071/T060 is 0.87 / 0.87 / 0.86 at 100 / 200 / 300 ns, which equals 0.50^(1/5) (Sedov). The whole shock and size deficit is the halved coupled energy.
+- **Where the laser is absorbed:** in both runs, in the first 2–7 µm above the face (z_abs 2.2–3.3 µm, z90 4.4–6.9 µm; f_Cu ≈ 0.99). Ignition starts by 35 ns in both, so the timing is not the issue.
+  - B's absorbed power is 0.43–0.46× A's throughout the pulse (peak 1.46 vs 3.41 kW at 55 ns).
+  - The near-face vapour layer absorbs less. With the S2 fix, the Knight source at the cap gives ρ_v = 68 kg/m³ at 4.7 kK. The super-critical bypass gave 220–280 kg/m³ at 6.7–7.4 kK with 4–5× the mass flux.
+- **"Too bright":** the B Cu core holds 3.5× less internal energy (1.2e-5 vs 4.2e-5 J at 200 ns) and cools to T_mw = 12 kK by 200 ns (A: 23 kK).
+  - Its band b becomes Cu-I-dominated: 74–88% at 230–300 ns vs 26–37% in A.
+  - So L peaks at 200 ns and then fades fast. The model is not over-energetic; it is under-energetic and cooler, so Cu I lines dominate early.
+- **Physical reading:** the model's surface source at ≥ 0.9 T_c (Knight free evaporation at the cap) under-supplies dense absorbing vapour. Near-critical / explosive-boiling ablation is missing: the over-cap energy is discarded. The bypass bug had stood in for it.
+- **Next:** quantify the over-cap energy (asked of Codex), then propose a pre-registered, consistently specified near-critical ablation source to the user. Earlier phase-explosion version: T018, withdrawn for specification inconsistency.

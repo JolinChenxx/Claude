@@ -1,5 +1,0 @@
-Read-only diagnostic outputs are published under `results/P1/diag/` (A=T060 high_xg4_G0wr it2, tables v1d; B=T071 high_xg4bd_C_G0wr it4, tables v1d_kz). Includes thin band-b species/stage/height power through 450 ns, Cu-rich-core energy (`nec thin`, every 2 snapshots), and laser deposition through 200 ns for both runs, plus the requested 12-point budget/droplet comparison. `budget_compare.csv` records the requested time and the actual nearest saved time for each source CSV; no interpolation was performed.
-
-Core-energy output is retained verbatim: where its Y>0.5 mask is empty the script reports M_Cu=0 and the other core-only quantities as NaN. The diagnostic reads did not alter or extend either run. T071 it5 jobs were not stopped or changed.
-
-The first six background launches exited 1 because `PYTHONPATH=src` was absent; they produced no diagnostic CSVs. Retried with the repository source path and numerical-library path set; all six retry jobs exited 0 and produced the files linked above.
