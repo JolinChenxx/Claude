@@ -41,9 +41,14 @@ def read_gf(path: Path, spectrum: str = "") -> Lines:
         (El, Jl), (Eu, Ju) = sorted([(E1, J1), (E2, J2)])
         if Eu <= El:
             continue
-        rows.append((El, Jl, Eu, Ju, loggf))
+        try:
+            lgrad = float(line[80:86]) if len(line) >= 86 else np.nan  # num (Kurucz log10 Gamma_rad)
+            lgstk = float(line[86:92]) if len(line) >= 92 else np.nan  # num (Kurucz log10 Gamma_Stark)
+        except ValueError:
+            lgrad, lgstk = np.nan, np.nan
+        rows.append((El, Jl, Eu, Ju, loggf, lgrad, lgstk))
     a = np.array(rows, float)
-    El, Jl, Eu, Ju, loggf = a.T
+    El, Jl, Eu, Ju, loggf, lgrad, lgstk = a.T
     gl, gu = 2 * Jl + 1, 2 * Ju + 1
     lam_vac = 1e7 / (Eu - El)  # math (cm^-1 -> nm)
     lam_m = lam_vac * 1e-9  # math
@@ -51,22 +56,35 @@ def read_gf(path: Path, spectrum: str = "") -> Lines:
     A = 2 * np.pi * e ** 2 / (eps0 * me * c * lam_m ** 2) * 10.0 ** loggf / gu  # math
     air = lam_vac > 200.0  # math (NIST/Kurucz convention)
     wl = np.where(air, lam_vac / _n_air(lam_vac), lam_vac)
-    return Lines(spectrum, wl, air, A, El * HC_EV_CM, Eu * HC_EV_CM, gl, gu, len(a))
+    return Lines(spectrum, wl, air, A, El * HC_EV_CM, Eu * HC_EV_CM, gl, gu, len(a), lgrad, lgstk)
 
 
 def merge(nist: Lines, kz: Lines, tol_eV: float = 3e-3) -> Lines:  # num (level identification tolerance)
-    """NIST lines (A from NIST) plus every Kurucz line whose (E_l, E_u, g_l, g_u) matches no NIST line."""
-    if len(nist.A):
+    """NIST lines (A from NIST, preserving Kurucz damping on matched transitions) plus every unmatched Kurucz line."""
+    n_nist = len(nist.A)
+    nist_grad = np.full(n_nist, np.nan) if nist.log_grad is None else np.array(nist.log_grad, float, copy=True)
+    nist_gstk = np.full(n_nist, np.nan) if nist.log_gstark is None else np.array(nist.log_gstark, float, copy=True)
+    kz_grad = np.full(len(kz.A), np.nan) if kz.log_grad is None else np.asarray(kz.log_grad, float)
+    kz_gstk = np.full(len(kz.A), np.nan) if kz.log_gstark is None else np.asarray(kz.log_gstark, float)
+    if n_nist:
         key = np.stack([nist.Ei, nist.Ek], 1)
         keep = []
         for k in range(len(kz.A)):
             d = np.abs(key - [kz.Ei[k], kz.Ek[k]]).max(1)
             m = (d < tol_eV) & (nist.gi == kz.gi[k]) & (nist.gk == kz.gk[k])
-            keep.append(not m.any())
+            if m.any():
+                j = int(np.where(m)[0][np.argmin(d[m])])
+                if np.isnan(nist_grad[j]):
+                    nist_grad[j] = kz_grad[k]
+                if np.isnan(nist_gstk[j]):
+                    nist_gstk[j] = kz_gstk[k]
+                keep.append(False)
+            else:
+                keep.append(True)
         keep = np.array(keep, bool)
     else:
         keep = np.ones(len(kz.A), bool)
     cat = lambda a, b: np.concatenate([a, b[keep]])  # noqa: E731
     return Lines(nist.spectrum, cat(nist.wl_nm, kz.wl_nm), cat(nist.in_air, kz.in_air), cat(nist.A, kz.A),
                  cat(nist.Ei, kz.Ei), cat(nist.Ek, kz.Ek), cat(nist.gi, kz.gi), cat(nist.gk, kz.gk),
-                 nist.n_total + int(keep.sum()))
+                 nist.n_total + int(keep.sum()), cat(nist_grad, kz_grad), cat(nist_gstk, kz_gstk))

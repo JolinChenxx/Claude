@@ -142,6 +142,8 @@ class Lines:
     gi: np.ndarray
     gk: np.ndarray
     n_total: int
+    log_grad: np.ndarray | None = None    # log10(Gamma_rad [s^-1]) from Kurucz gf when available
+    log_gstark: np.ndarray | None = None  # log10(Gamma_Stark / n_e [cm^3 s^-1] at 1e4 K) from Kurucz gf
 
 
 def read_lines(path: Path, spectrum: str = "") -> Lines:
