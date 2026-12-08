@@ -1,3 +1,7 @@
+## 2026-12-08 14:21:08 +08:00 | none (routine heartbeat)
+- T072 latest budget: BDPE G0wr it8 74.50 ns, PE G0wr it8 80.50 ns, BDPE G0wrr retry2 it6 65.00 ns. Active status, completion and convergence unverified.
+- Monitor exit 0, no new events (46 known), inbox empty. No ready card started under routine protocol.
+
 ## 2026-12-08 14:01:00 +08:00 | T069/T070 P1 heartbeat
 - T069 imaging retry completed. All three T070 members reached 800 ns in it3 and it4. Process check found 0 active P1 MPI ranks and 0 cores in use.
 - Both cards are done at a6f26859. Inbox empty. Monitor exited 0 with no new events (46 known). No P1 phase or ready card to start.
