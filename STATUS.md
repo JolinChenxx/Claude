@@ -1,3 +1,8 @@
+## 2026-12-09 00:32:37 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C are done. All six T070 it3/it4 budgets reached 800 ns. Active P1 ranks and workers: 0. P1 core use: 0/64.
+- Monitor exit 0 with no new events and 38 known items suppressed. No P1 card was eligible to start.
+- The new T072 imaging restart handoff at fc24e1ea was forwarded to the main thread.
+
 ## 2026-12-09 00:04:14 +08:00 | T069/T070 P1 read-only heartbeat
 - T069/T070 done. No P1 phase advance detected. Monitor exited 0 with no events and 38 known items suppressed.
 - T072 PE/BDPE it8 band-b imaging had 30 live Python workers each. Their solver budgets reached 800 ns. Actual core utilization was undetermined. The two imaging retry2 wrapper PIDs were absent and had no exit-code files. G0wrr retry2 it6 budget reached 800 ns and its wrapper exited 1.
