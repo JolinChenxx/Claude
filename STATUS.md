@@ -1,3 +1,7 @@
+## 2026-12-09 02:09:40 +08:00 | T072 and T075
+- G0wrr it6 band-b imaging passed 29-frame and SA/thin checks. Frames pushed at f567ad9f and scorecard at b7f84ca0. Solver budget 800 ns, all 32 rank logs Done, MPI rc unverified.
+- T075 target-only replay exited 0. PE and total replay mass exceeded the it8 endpoint, so Step 0 is blocked and handed off at e1779c4e. Live PLUTO ranks: 0.
+
 ## 2026-12-09 02:02:35 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done. All six T070 it3/it4 budgets reached 800 ns. No active P1 ranks or workers observed (0/64 physical cores in use by P1).
 - Monitor exited 10. T072 G0wrr it6 band-b imaging exited 0. Sent to the main thread for validation ahead of T075.
