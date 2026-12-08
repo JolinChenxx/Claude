@@ -1,3 +1,7 @@
+﻿## 2026-12-09 08:10:00 +08:00 | T069/T070 P1 read-only heartbeat
+- Fetched origin/ws (f883091f); T069/T070 are done. Monitor exit 0, EVENTS none; T072 addendum remains in incoming notes and was escalated to main thread.
+- P1 job rows are terminal; T069_v3r DEAD. 16 PLUTO ranks live on v1x6 build, but appear unrelated to P1; latest listed T075 progress is 60.50 ns (03:07 snapshot not matched to process). No ready P1 action.
+- Core-use attribution is uncertain: 16 ranks exist, identity/progress not confirmed; no files/jobs changed.
 ## 2026-12-09 04:32:35 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done at ws f883091f. All three T070 it3 budgets end at 800 ns. No ready P1 card.
 - P1 has 0 live workers or MPI ranks and uses 0 cores. T075 has 16 live PLUTO ranks and reached 53.50 ns in it9.
@@ -82,3 +86,4 @@
 ## 2026-12-08 23:02:00 +08:00 | T069/T070 P1 read-only heartbeat
 - T069/T070 remain done; no P1 phase pending. Monitor exit 0, no new events; progress snapshot shows T072 G0wr it8 members at 800 ns.
 - P1 active ranks/workers: 0; P1 core use 0/64. No alert sent (handoff already reported); no jobs touched.
+
