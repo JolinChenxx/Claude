@@ -1,6 +1,7 @@
 # T075 — Pure Numerical Wall-Pressure Picard Relaxation on PE G0wr
 
-- **Status**: `ready` (queue **AFTER** `handoff/to_codex/T072-it8-phase0-fasttrack.md` completes `PE it8`, `BDPE it8`, `G0wrr it6`, and `T071 B/C it5` `--filters b` imaging; do NOT interrupt active imaging)
+- **Status**: `running`
+- **Started**: 2026-12-09T02:05:43+08:00
 - **Batch**: `configs/batches/T075.yaml`
 - **Case**: `configs/cases/v1rsxgpe_pr_high.yaml` (`numerics.pwall_relax: true`, zero physical/thermodynamic changes)
 - **Solver / Tables**: `build_v1x6` + `v1d_kz` (`nec: thin`), identical to `T072 PE G0wr`
