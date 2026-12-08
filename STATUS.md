@@ -1,3 +1,7 @@
+## 2026-12-08 14:01:00 +08:00 | T069/T070 P1 heartbeat
+- T069 imaging retry completed. All three T070 members reached 800 ns in it3 and it4. Process check found 0 active P1 MPI ranks and 0 cores in use.
+- Both cards are done at a6f26859. Inbox empty. Monitor exited 0 with no new events (46 known). No P1 phase or ready card to start.
+
 ## 2026-12-08 13:31:08 +08:00 | T069/T070 P1 heartbeat
 - T069 imaging retry completed. All three T070 members reached 800 ns in it3 and it4. Process check found 0 active T069/T070 MPI ranks and 0 cores in use.
 - Both cards are done at a6f26859. Inbox empty. Monitor exit 0 with no new events (46 known). No P1 phase or ready card to start.
