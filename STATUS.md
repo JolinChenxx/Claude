@@ -1,4 +1,7 @@
-﻿## 2026-12-08 08:31:04 +08:00 | T069/T070 P1 read-only heartbeat
+﻿## 2026-12-08 09:02:17 +08:00 | T069/T070 P1 read-only heartbeat
+- Fetched origin/ws at eab814df; T069/T070 remain done and inbox only .gitkeep. Monitor exited 0 (EVENTS none); known alerts not repeated.
+- Measured P1 use: 0 active ranks / 0 cores; T070 it3/it4 members are at 800 ns. T069 jobs are historical; no P1 phase ready. System CPU average 55.5% (not attributed to P1).
+- No ws writes, card/job actions, or artifact changes; pre-existing untracked outputs left untouched.## 2026-12-08 08:31:04 +08:00 | T069/T070 P1 read-only heartbeat
 - Fetched origin/ws at eab814df; T069/T070 remain done; no actionable inbox note or P1 phase ready. Monitor exited 10 only for newly noticed completion events T072_BDPE_it7_quicklook and T072_PE_it7_quicklook (both exit 0); other alerts are known.
 - Measured P1 compute: 0 active ranks / 0 P1 cores; T070 it3/it4 members are all at 800 ns. T069 jobs remain historical done/failed states. System-wide load averaged 50% (not attributable to P1); unrelated Python activity observed.
 - No ws writes, card claims, starts/stops, or raw/output modifications; existing untracked artifacts left untouched.
@@ -187,12 +190,6 @@
 - T072 G0wr BDPE: **566.465 ns**, running (16 ranks); G0wrr BDPE: **61.499 ns**, running (16 ranks). PE G0wr reached **800.000 ns**; all 16 rank logs show `> Done` and the P2-PE receipt, no abort/NaN observed, but exact MPI rc is not recorded and no T072 registry row exists yet (batch wrapper still running on BDPE).
 - `T072_partial_brightness` remains running, imaging BDPE snapshot at 379.977 ns (16 workers); PE it6 quick-look remains running (16 workers). Load allocation: 32 solver ranks + 32 imaging workers = 64 slots; no idle allocation observed.
 - No it7 launched in this read-only check: PE rc/registry result not yet confirmed and all 64 slots are allocated. No ready card advanced.
-
-
-
-## 2026-12-07 20:30 +08:00 | P1 T069/T070 heartbeat
-- T069/T070 cards remain done; no incoming Codex notes. monitor.py exit 0, no new events; P1 card phase not ready.
-- Process sample shows 3 MPI groups (16 ranks each; 48 Pluto ranks) using build_v1x6; ownership/progress not identifiable from command lines, escalated to main thread.
 
 
 
