@@ -1,3 +1,7 @@
+## 2026-12-09 07:34:11 +08:00 | T074 and T075
+- T074 damping tests passed (2/2). T074_rad_bench launched from 78a15dc6 with 32 workers (PID 41344).
+- T075 it9 reached 125.9902 ns at 07:33:50 +08:00 with 16 ranks. Total configured solver ranks and benchmark workers: 48/64.
+
 ## 2026-12-09 07:33:06 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done at ws 78a15dc6. All three it3 members reached 800 ns per prior verified heartbeat. P1 has 0 live workers, ranks or cores. No ready P1 card.
 - T075 it9 reached 121.50 ns. Its 16 PLUTO ranks used 11.0 logical-core equivalents in a two-second sample.
