@@ -1,4 +1,8 @@
-﻿## 2026-12-08 17:32:52 +08:00 | T069/T070 P1 read-only heartbeat
+## 2026-12-08 18:02 +08:00 | T069/T070 P1 read-only heartbeat
+- Fetched origin/ws read-only; T069/T070 cards done, inbox empty. monitor.py exit 0 (46 known events only; EVENTS none); no new alert/action.
+- P1 now: 2 mpiexec + 48 PLUTO ranks; 48 ranks active (about 48/64 physical cores allocated). 50 solver/MPI processes present; overall host CPU 84–100%, not wholly attributable to P1. T070 it3/it4 job metadata are historical-complete; current jobs not mapped to IDs in monitor output.
+- No card/job/ws changes, no phase advancement; untracked outputs untouched.
+## 2026-12-08 17:32:52 +08:00 | T069/T070 P1 read-only heartbeat
 - Fetched origin/ws read-only; T069/T070 cards are done, inbox empty. Monitor exited 0 (46 known only; EVENTS none), no duplicate alerts or action required.
 - P1: T070 it3/it4 all three members complete at 800 ns; 0 matching T069/T070 processes/ranks observed, 0/64 physical cores allocated. Host CPU load ~96%, but not attributable to P1.
 - No card/job/ws changes; untracked outputs left untouched. No phase is ready to advance.
@@ -173,20 +177,6 @@
 - Fetched origin/ws at eab814df; both P1 cards remain done and inbox contains only .gitkeep. monitor.py exited 0 (EVENTS none); historical known-only events were not repeated.
 - Measured T069/T070 compute: 0 active cores / 0 MPI ranks. T070 it3 and it4 members remain at 800 ns; no P1 phase is ready. Unrelated T072 it7 image workers are active (excluded from P1 allocation).
 - No ws writes, card claims or job changes; pre-existing untracked artifacts left untouched.
-
-
-
-## 2026-12-08 07:31 +08:00 | T069/T070 P1 read-only follow-up
-- Fetched origin/ws at eab814df; T069 and T070 cards are both done and handoff/to_codex/ contains only .gitkeep. Monitor.py run exited 0 (EVENTS none; historical/known states only). T069 jobs remain DEAD/FAIL(1)/done as previously reported; T070 it3/it4/build/tables/archive remain done, with all it3/it4 budgets at 800 ns.
-- No active T069/T070 ranks or CPU work observed; no P1 phase is ready, so no P1 action is warranted. Unrelated T072 it7 quicklooks show monitor STALL? while running; left outside this P1 read-only check.
-- No ws/card/job changes; pre-existing untracked outputs untouched.
-
-
-
-## 2026-12-08 07:00 +08:00 | T069/T070 P1 read-only heartbeat
-- T069 Stage A and T070 Stages B/C are done on origin/ws. Inbox empty and no P1 phase ready.
-- P1 measured 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in both it3 and it4.
-- Monitor exit 10 flagged unchanged T072 BDPE it7 at its completed endpoint of 800 ns. No new actionable P1 event.
 
 
 
