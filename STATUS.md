@@ -1,3 +1,7 @@
+## 2026-12-08 10:30:36 +08:00 | T069/T070 P1 heartbeat
+- Both cards are done on origin/ws (eab814df). Inbox empty, monitor exit 0 with no new events, and no phase ready.
+- P1 used 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in it3 and it4.
+
 ## 2026-12-08 10:00:33 +08:00 | T069/T070 P1 heartbeat
 - Fetched origin/ws at eab814df. Both cards are done, with an empty inbox and no phase ready. Monitor exited 0 with no fresh events.
 - Measured P1 allocation was 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in both it3 and it4.
