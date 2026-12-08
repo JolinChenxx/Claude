@@ -1,3 +1,7 @@
+## 2026-12-08 15:02:00 +08:00 | T069/T070 P1 read-only heartbeat
+- Fetched origin/ws read-only; T069 and T070 cards are done, inbox contains only .gitkeep. Monitor exited 0 (no fresh events; 46 known); no new P1 transition or phase requiring action.
+- P1 solver allocation: 0 active P1 ranks / 0 cores; T070 it3/it4 members remain complete at 800 ns. T072 unrelated active work is progressing at BDPE G0wr it8 85.50 ns, PE G0wr it8 92.50 ns, BDPE G0wrr retry2 it6 71.00 ns (64 Pluto ranks seen globally).
+- No card/job/ws changes; existing untracked outputs untouched. No duplicate alert sent.
 ## 2026-12-08 14:32:12 +08:00 | T069/T070 P1 read-only heartbeat
 - Fetched origin/ws at a6f2685; monitor.py exited 0 (no new events; 46 known). Historical P1 diagnostics remain FAIL with retries done; T069_v3r DEAD and 16x2 attempt FAIL, with env retry done; T070 it3/it4 and archive/build/table jobs done. No new P1 event.
 - P1 measured compute: 0 active solver ranks / 0 P1 cores; all T070 it3/it4 members at 800 ns. No actionable incoming note or ready P1 phase observed; no ws/card/job changes. Existing untracked artifacts left untouched.
