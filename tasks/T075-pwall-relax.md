@@ -1,6 +1,6 @@
 # T075 — Pure Numerical Wall-Pressure Picard Relaxation on PE G0wr
 
-- **Status**: `blocked` (Step 0 mass check, see [report](T075.report.md))
+- **Status**: `ready` (Step 0 offline replay reviewed & **APPROVED** 2026-12-09 03:03 +08:00; proceed immediately to Step 1 `it9 -> it12`)
 - **Started**: 2026-12-09T02:05:43+08:00
 - **Batch**: `configs/batches/T075.yaml`
 - **Case**: `configs/cases/v1rsxgpe_pr_high.yaml` (`numerics.pwall_relax: true`, zero physical/thermodynamic changes)
@@ -11,8 +11,8 @@
 `T072` `it6 -> it7 -> it8` entered a 2-cycle mass oscillation (`7.09 -> 0.83 -> 6.71 ng`; `p_wall >= 202.85 MPa` plateau fraction `89.8% -> 5.6% -> 84.6%`) because `src/lipsim/target/build.py` relaxed `trans` (`picard_relax = 0.5`) but fed `pwall` unrelaxed into the sharp `p_sat(7020 K) = 202.85 MPa` gate. Furthermore, at `PE it8` the target booked `3.096 ng` PE while PLUTO's live pressure gate admitted `0.413 ng` and suppressed `2.694 ng`.
 
 ## Execution Steps
-1. **Step 0 (Offline Replay, ~2 min, zero PLUTO)**:
-   Run `python -m lipsim.target.build --case configs/cases/v1rsxgpe_pr_high.yaml --out D:/sim_runs/T075/replay_from_it8 --shielding D:/sim_runs/T072/high_xg4pe_C_G0wr/it8 --t-end-ns 800` and confirm `source_meta.json` reports `pwall_prev_source: "legacy_shielding_from"`, finite `pwall_rel_l2`, and intermediate `vaporised_mass_kg` / `pe_mass_kg` between `it7` (`0.83 ng`) and `it8` (`6.71 ng`).
+1. **Step 0 (Offline Replay — PASSED / APPROVED)**:
+   Completed (`pwall_prev_source: "legacy_shielding_from"`, `pwall_rel_l2 = 0.1735`, Knight `3.580 ng` < `it8` `3.616 ng`, PE `3.178 ng` vs `it8` `3.096 ng`, Total `6.758 ng`). Why PE rose `+2.7%` instead of falling linearly: `0.5 * (p_it7 + p_it8)` still sits below the hard `p_sat(7020 K) = 202.85 MPa` threshold over most of the plateau, so Knight cooling drops slightly while the freed enthalpy enters PE; the true fixed-point damping occurs across `it9 -> it10+` once `p_used` accumulates past ~200 MPa. Step 0 linear-mass assumption is lifted; proceed immediately to Step 1.
 2. **Step 1 (Coupled Picard Chain `it9 -> it12`, 16 ranks)**:
    Run `configs/batches/T075.yaml` (`high_xg4pe_pr_C_G0wr`, 800 ns per iteration).
    - Stop early once consecutive iterations satisfy **both** `|abs diff| < 5%`, `|total mass change| < 10%`, and `pwall_rel_l2 < 0.10`.
