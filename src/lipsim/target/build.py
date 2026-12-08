@@ -43,6 +43,8 @@ def main(argv=None):
     ap.add_argument("--t-end-ns", type=float, default=None,
                     help="P1 polish: run the target at least to this time (the solver's tstop); the source table must "
                          "cover the whole hydro run, otherwise PLUTO holds the last row (T_s frozen) to the end")
+    ap.add_argument("--relax-pwall", action="store_true",
+                    help="relax wall_pressure with picard_relax on the target (t, r) grid (overrides numerics.pwall_relax)")
     a = ap.parse_args(argv)
     cfg = P.resolve(yaml.safe_load(a.case.read_text(encoding="utf-8")))
     num = cfg["numerics"]
@@ -67,14 +69,45 @@ def main(argv=None):
     pe_cfg = cfg.get("target", {}).get("phase_explosion", False)
     pe = "near_critical" if pe_cfg == "near_critical" else bool(pe_cfg)   # P2-PE: string selects the near-critical source
     bp = bool(cfg.get("target", {}).get("back_pressure", False))
+    relax_pwall = bool(a.relax_pwall or num.get("pwall_relax", False))
     pwall = None
+    pwall_prev_source = None
+    pwall_rel_l2 = None
+    pwall_max_diff_Pa = None
     if bp and a.shielding is not None and "pwall" in d.files:
-        # v1k: wall-cell gas pressure of the previous run (unrelaxed; the solver applies the current pressure itself)
-        pint = _even_r(RegularGridInterpolator((d["t"], d["r"]), d["pwall"], bounds_error=False, fill_value=0.0), d["t"], d["r"])
-        pwall = lambda rr, tt: pint(np.stack([np.full_like(rr, tt), rr], -1))  # noqa: E731
+        pint_new = _even_r(RegularGridInterpolator((d["t"], d["r"]), d["pwall"], bounds_error=False, fill_value=0.0), d["t"], d["r"])
+        if relax_pwall:
+            # T075: relax wall pressure with the same picard_relax weight used for transmission on (tg, rg)
+            p_new = pint_new(np.stack([T_, R_], -1))
+            if "pwall_used" in prev.files:
+                p_prev = np.asarray(prev["pwall_used"], float)
+                pwall_prev_source = "prev_npz:pwall_used"
+            elif prev_meta.get("shielding_from") and (Path(prev_meta["shielding_from"]) / "surface_transmission.npz").exists():
+                d_old = np.load(Path(prev_meta["shielding_from"]) / "surface_transmission.npz")
+                if "pwall" in d_old.files:
+                    pint_old = _even_r(RegularGridInterpolator((d_old["t"], d_old["r"]), d_old["pwall"], bounds_error=False, fill_value=0.0), d_old["t"], d_old["r"])
+                    p_prev = pint_old(np.stack([T_, R_], -1))
+                    pwall_prev_source = "legacy_shielding_from"
+                else:
+                    p_prev = np.zeros_like(p_new)
+                    pwall_prev_source = "zeros_fallback"
+            else:
+                p_prev = np.zeros_like(p_new)
+                pwall_prev_source = "zeros_fallback"
+            diff = p_new - p_prev
+            pwall_rel_l2 = float(np.linalg.norm(diff) / max(np.linalg.norm(p_new), 1.0))  # num (denominator guard)
+            pwall_max_diff_Pa = float(np.max(np.abs(diff)))
+            p_grid = num["picard_relax"] * p_new + (1.0 - num["picard_relax"]) * p_prev
+            pint = RegularGridInterpolator((tg, rg), p_grid, bounds_error=False, fill_value=0.0)
+            pwall = lambda rr, tt: pint(np.stack([np.full_like(rr, tt), rr], -1))  # noqa: E731
+        else:
+            # v1k: wall-cell gas pressure of the previous run (unrelaxed; the solver applies the current pressure itself)
+            pwall_prev_source = "unrelaxed"
+            pwall = lambda rr, tt: pint_new(np.stack([np.full_like(rr, tt), rr], -1))  # noqa: E731
     o = tm.run(las, mat, r, t_end=num["t_end_ns"] * 1e-9, dt=num["dt_ns"] * 1e-9, shielding=shield, phase_explosion=pe,  # math (ns -> s)
                wall_pressure=pwall)
     trans_used = np.ones_like(o["mdot"]) if shield is None else np.array([shield(r, t) for t in o["t"]])
+    pwall_used = np.zeros_like(o["mdot"]) if pwall is None else np.array([pwall(r, t) for t in o["t"]])
     A = tm.ring_area(r)
     E = {k: float((v * A).sum()) for k, v in o["E_area"].items()}
     E["stored"] = float((o["stored_area"] * A).sum())
@@ -97,14 +130,16 @@ def main(argv=None):
     keep = np.unique(np.linspace(0, len(o["t"]) - 1, min(len(o["t"]), 2001)).astype(int))  # num (table resolution)
     (a.out / "melt_history.csv").write_text("t_ns,D_m,R_m\n" + "".join(f"{o['t'][k] * 1e9:.4f},{Dt[k]:.6e},{Rt[k]:.6e}\n" for k in keep))  # math (s -> ns)
     fields = {k: o[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A", "I_inc", "q_abs", "q_overcap", "mdot_bp", "mdot_pe")}
-    np.savez_compressed(a.out / "target_source.npz", t=o["t"], r=r, trans_used=trans_used, **fields)
+    np.savez_compressed(a.out / "target_source.npz", t=o["t"], r=r, trans_used=trans_used, pwall_used=pwall_used, **fields)
     bin_keys = ("mdot", "Tv", "rhov", "uv", "Ts", "A") + (("mdot_pe",) if pe == "near_critical" else ())   # legacy tables unchanged
     write_bin(a.out / "target_source.bin", {"t": o["t"], "r": r}, {k: fields[k] for k in bin_keys})
     meta = {"case": cfg["name"], "picard_iteration": it, "shielding_from": str(a.shielding) if a.shielding else None,
             "budget_J": E, "absorbed_fraction": E["abs"] / E["inc"], "overcap_fraction_of_absorbed": E["overcap"] / E["abs"],
             "U4_triggered": E["overcap"] / E["abs"] > 0.2,  # num: PLAN v3 §3.6 threshold
             "vaporised_mass_kg": E["mass"], "phase_explosion": pe, "back_pressure": bp,
-            "wall_pressure_from_previous_run": pwall is not None, "pe_mass_kg": E.get("pe_mass", 0.0), "pe_latent_J": E.get("pe_latent", 0.0), **melt, "registry_sha256": P.registry_hash(),
+            "wall_pressure_from_previous_run": pwall is not None, "wall_pressure_relaxed": bool(relax_pwall and pwall is not None),
+            "pwall_prev_source": pwall_prev_source, "pwall_rel_l2": pwall_rel_l2, "pwall_max_diff_Pa": pwall_max_diff_Pa,
+            "pe_mass_kg": E.get("pe_mass", 0.0), "pe_latent_J": E.get("pe_latent", 0.0), **melt, "registry_sha256": P.registry_hash(),
             "bin_sha256": hashlib.sha256((a.out / "target_source.bin").read_bytes()).hexdigest()}
     (a.out / "source_meta.json").write_text(json.dumps(meta, indent=1))
     print(json.dumps({k: meta[k] for k in ("case", "picard_iteration", "absorbed_fraction", "vaporised_mass_kg", "U4_triggered")}))
