@@ -1,3 +1,7 @@
+## 2026-12-08 17:01:32 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C are done. All three T070 members reached 800 ns in both it3 and it4. Process inspection found 0 P1 workers or MPI ranks (0 of 64 physical cores in P1 use).
+- Fetched origin/ws. Inbox empty. Monitor exited 0 with no new events (46 previously known). No P1 phase ready to advance.
+
 ## 2026-12-08 16:31:35 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C cards are done. T070 it3 and it4 each completed all three members at 800 ns. Process inspection found 0 active P1 workers or MPI ranks and 0 of 64 physical cores in P1 use.
 - Fetched origin/ws. Inbox empty. Monitor exit 0 with no new events (46 previously known). No P1 phase ready to advance.
@@ -126,8 +130,3 @@
 - T069 Stage A and T070 Stages B/C are done on origin/ws. Handoff inbox empty and no P1 phase ready.
 - P1 measured use was 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in it3 and it4.
 - Monitor exit 10 flagged T072 G0wr it7 completion (exit 0). Both members reached 800 ns.
-
-## 2026-12-08 06:00 +08:00 | T069/T070 P1 read-only heartbeat
-- T069 Stage A and T070 Stages B/C are done on origin/ws. No incoming notes or ready P1 phase. Monitor exit 0 with no new events.
-- P1 compute observed: 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in both it3 and it4.
-- T072 it7 has 16 active ranks. PE reached 800 ns and BDPE reached 713.49 ns.
