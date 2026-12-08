@@ -115,21 +115,30 @@ def metrics_table(frames, um_per_px: float) -> list[dict]:
 
 
 def decay_time(t_ns, L, t0: float = 300.0, t1: float = 630.0) -> tuple[float, float]:
-    """P1: τ_L = -1/slope of ln L on [t0,t1] (least squares). Returns (tau, standard error)."""
+    """P1: tau_L = -1/slope of ln L on [t0,t1] (least squares). Returns (tau, standard error)."""
     t = np.asarray(t_ns, float)
     y = np.asarray(L, float)
     sel = (t >= t0) & (t <= t1) & (y > 0)
     if sel.sum() < 3:
         return float("nan"), float("nan")
-    A = np.vstack([t[sel], np.ones(sel.sum())]).T
-    coef, res, *_ = np.linalg.lstsq(A, np.log(y[sel]), rcond=None)
-    k = coef[0]
-    n = sel.sum()
-    resid = np.log(y[sel]) - A @ coef
-    se_k = np.sqrt((resid ** 2).sum() / max(n - 2, 1) / ((t[sel] - t[sel].mean()) ** 2).sum())
+
+    # Centered two-parameter OLS. The closed-form slope is algebraically identical to
+    # lstsq([t, 1], ln(L)), but avoids entering the workstation's failing LAPACK path.
+    x = t[sel]
+    z = np.log(y[sel])
+    x_mean = float(x.mean())
+    z_mean = float(z.mean())
+    dx = x - x_mean
+    sxx = float(np.dot(dx, dx))
+    if sxx == 0.0:
+        return float("nan"), float("nan")
+    k = float(np.dot(dx, z - z_mean) / sxx)
+    intercept = z_mean - k * x_mean
+    resid = z - (k * x + intercept)
+    n = x.size
+    se_k = np.sqrt(float(np.dot(resid, resid)) / max(n - 2, 1) / sxx)
     tau = -1.0 / k
     return float(tau), float(se_k / k ** 2)
-
 
 def time_to_fraction(t_ns, L, frac: float = 0.1, t_ref: float = 300.0) -> float:
     """P2: time after t_ref at which L first falls below frac·L(t_ref) (linear interpolation in ln L)."""

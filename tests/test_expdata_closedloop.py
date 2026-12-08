@@ -73,6 +73,40 @@ def test_closed_loop_errors():
             assert abs(a.thr_radius_um - b.thr_radius_um) <= 1.5 * UM, (a.t_ns, a.thr_radius_um, b.thr_radius_um)
 
 
+def _scalar_decay_reference(t, values):
+    """Independent scalar OLS reference, intentionally not using numpy.linalg."""
+    import math
+    points = [(float(x), math.log(float(y))) for x, y in zip(t, values)
+              if 300.0 <= x <= 630.0 and y > 0]
+    n = len(points)
+    xm = sum(x for x, _ in points) / n
+    zm = sum(z for _, z in points) / n
+    sxx = sum((x - xm) ** 2 for x, _ in points)
+    slope = sum((x - xm) * (z - zm) for x, z in points) / sxx
+    intercept = zm - slope * xm
+    rss = sum((z - (slope * x + intercept)) ** 2 for x, z in points)
+    se_slope = math.sqrt(rss / (n - 2) / sxx)
+    return -1.0 / slope, se_slope / slope ** 2
+
+
+def test_decay_time_closed_form_matches_scalar_reference():
+    import math
+    times = np.array([300, 330, 360, 400, 450, 500, 550, 600, 630], dtype=float)
+    exact = 4.2 * np.exp(-(times - 300.0) / 172.0)
+    noisy = exact * np.array([1.0, 1.02, 0.98, 1.01, 0.97, 1.03, 0.99, 1.01, 0.98])
+    for values in (exact, noisy):
+        actual = decay_time(times, values)
+        expected = _scalar_decay_reference(times, values)
+        assert math.isclose(actual[0], expected[0], rel_tol=1e-12, abs_tol=1e-12)
+        assert math.isclose(actual[1], expected[1], rel_tol=1e-12, abs_tol=1e-12)
+    assert abs(decay_time(times, exact)[0] - 172.0) < 1e-10
+
+
+def test_decay_time_insufficient_samples_returns_nan_pair():
+    tau, error = decay_time([300, 400], [1.0, 0.5])
+    assert np.isnan(tau) and np.isnan(error)
+
+
 if __name__ == "__main__":
     for t in TIMES:
         g = np.rint(synth(t)); e = through_pdf(g)

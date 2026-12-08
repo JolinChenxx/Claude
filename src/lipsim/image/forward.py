@@ -157,18 +157,16 @@ def _formal(kap: np.ndarray, S: np.ndarray, ds: np.ndarray) -> np.ndarray:
     """Emergent intensity along rays crossing the shells twice (far half then near half).
     kap, S: [nr, nf]; ds: [nx, nr]. Returns [nx, nf]."""
     tau = ds[:, :, None] * kap[None]                     # [nx, nr, nf]
-    tau_shell_total = 2 * tau                            # both halves
-    # optical depth between a segment and the observer:
-    # near-half segment i: sum_{j>i} tau_j (near half, outward)
-    # far-half segment i : sum_all tau (near half) + sum_{j<i} tau_j (far half, inward)
-    cum_out = np.cumsum(tau[:, ::-1], axis=1)[:, ::-1]   # sum_{j>=i}
-    beyond_near = cum_out - tau                          # sum_{j>i}
-    tot_half = cum_out[:, :1]                            # sum over all shells (one half)
-    cum_in = np.cumsum(tau, axis=1) - tau                # sum_{j<i}
+    # One forward prefix sum gives all three path depths: shells inside segment i,
+    # the total half-chord, and shells outside segment i. The old form used a second
+    # reverse cumsum and allocated an unused 3-D array; those costs repeat per row/chunk.
+    prefix = np.cumsum(tau, axis=1)
+    cum_in = prefix - tau                              # sum_{j<i}
+    tot_half = prefix[:, -1:]                          # sum over all shells (one half)
+    beyond_near = tot_half - prefix                   # sum_{j>i}
     contrib = S[None] * (-np.expm1(-tau))
     I_near = (contrib * np.exp(-beyond_near)).sum(1)
     I_far = (contrib * np.exp(-(tot_half + cum_in))).sum(1)
-    del tau_shell_total
     return I_near + I_far
 
 
