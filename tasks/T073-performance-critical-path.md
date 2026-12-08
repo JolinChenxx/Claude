@@ -31,3 +31,9 @@ Reduce time-to-result without changing the registered physical model, numerical 
 - Full test suite passes; no tests are deleted unless individually justified and replaced.
 - Any performance optimization includes before and after timing and frame or metric equivalence evidence; no change to physics, solver parameters, or preregistered quantities.
 - Outputs and report are committed, and report is handed off for review.
+
+
+## Execution log (2026-12-08 10:55 +08:00)
+- Implemented the safe OLS and `_formal` cumulative-sum changes; full suite passes (69 passed, 11 skipped, 40.13 s). Differential synthetic transfer error <= 1.2e-13 relative; measured speedup 1.075x for shape 81x160x48.
+- Started T072 it8 G0wr pair and a 32-rank G0wrr it6 retry in separate hidden background jobs, reserving 64 MPI ranks total. Both were preparing target sources at first status check; budget tracking had not started yet.
+- No physical model or numerical parameters changed; no tests deleted. See `tasks/T073.report.md` and `results/T073/performance_bench.json`.
