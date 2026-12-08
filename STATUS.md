@@ -1,4 +1,8 @@
-﻿## 2026-12-08 09:02:17 +08:00 | T069/T070 P1 read-only heartbeat
+﻿## 2026-12-08 10:01 +08:00 | T069/T070 P1 read-only heartbeat
+- Fetched origin/ws (read-only); T069 and T070 remain done, inbox only .gitkeep. Monitor.py exited 0; no fresh events (known alerts not repeated).
+- P1 jobs/ranks: 0 active; T070 it3/it4 members at 800 ns and T061 it2 at 630 ns. P1 CPU use 0 measured cores; one unrelated capacity.py process/system load not attributed to P1. No phase ready.
+- No ws/card/job actions; pre-existing untracked artifacts untouched.
+## 2026-12-08 09:02:17 +08:00 | T069/T070 P1 read-only heartbeat
 - Fetched origin/ws at eab814df; T069/T070 remain done and inbox only .gitkeep. Monitor exited 0 (EVENTS none); known alerts not repeated.
 - Measured P1 use: 0 active ranks / 0 cores; T070 it3/it4 members are at 800 ns. T069 jobs are historical; no P1 phase ready. System CPU average 55.5% (not attributed to P1).
 - No ws writes, card/job actions, or artifact changes; pre-existing untracked outputs left untouched.## 2026-12-08 08:31:04 +08:00 | T069/T070 P1 read-only heartbeat
@@ -190,6 +194,7 @@
 - T072 G0wr BDPE: **566.465 ns**, running (16 ranks); G0wrr BDPE: **61.499 ns**, running (16 ranks). PE G0wr reached **800.000 ns**; all 16 rank logs show `> Done` and the P2-PE receipt, no abort/NaN observed, but exact MPI rc is not recorded and no T072 registry row exists yet (batch wrapper still running on BDPE).
 - `T072_partial_brightness` remains running, imaging BDPE snapshot at 379.977 ns (16 workers); PE it6 quick-look remains running (16 workers). Load allocation: 32 solver ranks + 32 imaging workers = 64 slots; no idle allocation observed.
 - No it7 launched in this read-only check: PE rc/registry result not yet confirmed and all 64 slots are allocated. No ready card advanced.
+
 
 
 
