@@ -1,3 +1,8 @@
+## 2026-12-09 00:04:14 +08:00 | T069/T070 P1 read-only heartbeat
+- T069/T070 done. No P1 phase advance detected. Monitor exited 0 with no events and 38 known items suppressed.
+- T072 PE/BDPE it8 band-b imaging had 30 live Python workers each. Their solver budgets reached 800 ns. Actual core utilization was undetermined. The two imaging retry2 wrapper PIDs were absent and had no exit-code files. G0wrr retry2 it6 budget reached 800 ns and its wrapper exited 1.
+- T075 remains queued behind prerequisite imaging. T072 phase 0 and fast-track handoffs remain pending outside this status-only pass.
+
 ## 2026-12-08 23:33:47 +08:00 | T075 queue review
 - T075 is ready on ws 91ee70da and queued behind completion of band-b imaging for T072 PE/BDPE it8, G0wrr it6 and T071 B/C it5. T075 remains queued at Step 0.
 - T072 PE/BDPE it8 solvers reached 800 ns with rc=0. Band-b imaging has completed 6/154 PE and 6/154 BDPE snapshots with 30 workers allocated per member. G0wrr retry2 it6 budget ends at 800 ns.
