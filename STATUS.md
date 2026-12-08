@@ -1,3 +1,7 @@
+﻿## 2026-12-08 20:31:32 +08:00 | T069/T070 P1 read-only heartbeat
+- T069/T070 remain done on fetched origin/ws; no P1 phase pending. Active T072 note is already in main thread; this heartbeat only tracks T069/T070.
+- T069/T070 ranks: 0 (0/64 P1 cores); unrelated T072 has 32 solver ranks plus two 16-worker imaging processes (64 total allocated slots). G0wrr retry2 it6 live; last recorded progress 524.48 ns.
+- monitor.py exit 10; EVENTS are two known T072 imaging STALL? alerts (57 min). No repeat notification; no T069/T070 anomaly.
 ## 2026-12-08 20:02:20 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A done (T060 29/29 frames, T061 25/29 supported). T070 Stages B/C done, all three it3 budgets at 800 ns. No P1 phase pending.
 - P1: 0 active workers/ranks, 0/64 physical cores in use. 32 live PLUTO ranks belong to T072 v1x6.
@@ -25,7 +29,7 @@
 
 ## 2026-12-08 18:02 +08:00 | T069/T070 P1 read-only heartbeat
 - Fetched origin/ws read-only; T069/T070 cards done, inbox empty. monitor.py exit 0 (46 known events only; EVENTS none); no new alert/action.
-- P1 now: 2 mpiexec + 48 PLUTO ranks; 48 ranks active (about 48/64 physical cores allocated). 50 solver/MPI processes present; overall host CPU 84–100%, not wholly attributable to P1. T070 it3/it4 job metadata are historical-complete; current jobs not mapped to IDs in monitor output.
+- P1 now: 2 mpiexec + 48 PLUTO ranks; 48 ranks active (about 48/64 physical cores allocated). 50 solver/MPI processes present; overall host CPU 84鈥?00%, not wholly attributable to P1. T070 it3/it4 job metadata are historical-complete; current jobs not mapped to IDs in monitor output.
 - No card/job/ws changes, no phase advancement; untracked outputs untouched.
 
 ## 2026-12-08 17:32:52 +08:00 | T069/T070 P1 read-only heartbeat
@@ -125,6 +129,4 @@
 ## 2026-12-08 10:00:33 +08:00 | T069/T070 P1 heartbeat
 - Fetched origin/ws at eab814df. Both cards are done, with an empty inbox and no phase ready. Monitor exited 0 with no fresh events.
 - Measured P1 allocation was 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in both it3 and it4.
-
-## 2026-12-08 10:01 +08:00 | T069/T070 P1 read-only heartbeat
 
