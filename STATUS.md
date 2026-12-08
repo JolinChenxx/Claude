@@ -1,3 +1,8 @@
+## 2026-12-08 19:02:57 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C are done on origin/ws. Inbox empty and no P1 phase ready to advance.
+- T070 budgets confirm all three members at 800 ns for both it3 and it4. P1 has 0 active ranks (0/64 physical cores allocated). The 32 live PLUTO ranks use the T072 build.
+- Monitor exited 0 with no new events and 41 known events.
+
 ## 2026-12-08 18:31:53 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done on origin/ws. Inbox empty. No P1 phase or card to start.
 - T070 it3 and it4 each reached 800 ns across all three members. No T069/T070 solver ranks observed (0/64 physical cores in P1 use). The 32 live PLUTO ranks trace to T072.
@@ -124,8 +129,3 @@
 - Fetched origin/ws at eab814df; T069/T070 remain done; no actionable inbox note or P1 phase ready. Monitor exited 10 only for newly noticed completion events T072_BDPE_it7_quicklook and T072_PE_it7_quicklook (both exit 0); other alerts are known.
 - Measured P1 compute: 0 active ranks / 0 P1 cores; T070 it3/it4 members are all at 800 ns. T069 jobs remain historical done/failed states. System-wide load averaged 50% (not attributable to P1); unrelated Python activity observed.
 - No ws writes, card claims, starts/stops, or raw/output modifications; existing untracked artifacts left untouched.
-
-## 2026-12-08 08:01 +08:00 | T069/T070 P1 read-only heartbeat
-- Fetched origin/ws at eab814df; both P1 cards remain done and inbox contains only .gitkeep. monitor.py exited 0 (EVENTS none); historical known-only events were not repeated.
-- Measured T069/T070 compute: 0 active cores / 0 MPI ranks. T070 it3 and it4 members remain at 800 ns; no P1 phase is ready. Unrelated T072 it7 image workers are active (excluded from P1 allocation).
-- No ws writes, card claims or job changes; pre-existing untracked artifacts left untouched.
