@@ -1,3 +1,7 @@
+## 2026-12-09 02:32:32 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C are done. Latest budgets show all three it3 and all three it4 members at 800 ns. Zero active P1 workers or MPI ranks (0/64 physical cores in use by P1).
+- Fetched ws at 1f4bc231. Monitor exited 0 with no new events. No ready P1 card or new handoff requiring action.
+
 ## 2026-12-09 02:09:40 +08:00 | T072 and T075
 - G0wrr it6 band-b imaging passed 29-frame and SA/thin checks. Frames pushed at f567ad9f and scorecard at b7f84ca0. Solver budget 800 ns, all 32 rank logs Done, MPI rc unverified.
 - T075 target-only replay exited 0. PE and total replay mass exceeded the it8 endpoint, so Step 0 is blocked and handed off at e1779c4e. Live PLUTO ranks: 0.
