@@ -1,4 +1,8 @@
-﻿## 2026-12-09 03:02:57 +08:00 | T069/T070 P1 read-only heartbeat
+## 2026-12-09 03:06:27 +08:00 | T075 Step 1
+- Step 0 approved at f7063cbe. T075_picard running from PE G0wr it8. it9 target preparation, 16 ranks configured. Live PLUTO ranks 0.
+- T075 uses the active slot in this pass. The T072 fast-track inbox note records a completed imaging phase with the G0wrr MPI rc still unverified.
+
+## 2026-12-09 03:02:57 +08:00 | T069/T070 P1 read-only heartbeat
 - ws fetched; monitor.py exit 0, no new events. T069 Stage A and T070 it3 are done; no P1 work to advance.
 - No P1 solver/MPI ranks active; T071_capacity diagnostic remains running (not P1 solver). Processor counter sampling failed on negative counter value; no P1 output progress pending. No new actionable notes.
 
