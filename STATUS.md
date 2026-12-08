@@ -1,3 +1,7 @@
+## 2026-12-09 01:05:44 +08:00 | T072 Phase 0
+- PE and BDPE G0wr it8 budgets at 800 ns. Band-b imaging exited 0 and passed 29-frame finite and pixelwise SA/thin checks. Frames delivered first at 05fd04f0, scorecard at f8d05339, and figures and reports copied to D:/Sync/T072.
+- G0wrr retry2 it6 and T071 B/C it5 band-b imaging started with 20 workers each (60 slots), using their 800 ns solver outputs. T075 is ready and waits for these comparisons.
+
 ## 2026-12-09 01:02:25 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done. All six T070 it3/it4 budgets reached 800 ns. No active P1 workers or MPI ranks observed (0 of 64 cores in use by P1).
 - Monitor exited 10. Both optimized T072 it8 band-b imaging jobs exited 0. Old wrappers were reported DEAD after the planned restart. Completion forwarded to the main thread for validation.
