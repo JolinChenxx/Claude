@@ -1,3 +1,7 @@
+## 2026-12-09 01:35:10 +08:00 | T071 B/C v3 comparison
+- Both T071 it5 jobs exited 0 and passed 29-frame and SA/thin checks. Frames pushed at 9f96c42c, scorecard at 494cc139. Figures and scorecard copied to D:/Sync/T071.
+- T072 G0wrr it6 solver budget reached 800 ns. Band-b imaging 46/154 snapshots with 20 workers. T075 is ready and awaits this last imaging prerequisite and its handoff.
+
 ## 2026-12-09 01:32:40 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done. All six T070 it3/it4 budgets reached 800 ns. P1 uses 0/64 cores with no active P1 ranks or workers.
 - Monitor exited 10. T071 B and C it5 band-b imaging both exited 0. Forwarded to the main thread for validation ahead of T075.
