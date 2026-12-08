@@ -1,4 +1,8 @@
-﻿## 2026-12-08 11:18 +08:00 | none (routine heartbeat)
+## 2026-12-08 11:31:11 +08:00 | T069/T070 P1 heartbeat
+- Both cards are done on origin/ws (a6f26859). Inbox empty, monitor exit 0 with no new events (46 known). No P1 phase or ready card to start.
+- P1 has 0 active MPI ranks and 0 cores in use. T069 imaging retry completed. All three T070 members reached 800 ns in both it3 and it4.
+
+## 2026-12-08 11:18 +08:00 | none (routine heartbeat)
 - monitor.py exit 0; EVENTS: none (46 previously known only); no new figure/result alert. No ready-card start performed in this routine pass.
 - T072 it8: BD+PE G0wr at 33.5 ns; PE-only G0wr at 34.5 ns; retry2 BD+PE G0wrr it6 at 33.0 ns. Completion/convergence not established by this heartbeat.
 
