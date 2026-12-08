@@ -1,3 +1,8 @@
+## 2026-12-08 21:32:17 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C are done on origin/ws c1125141. All three T070 it3 budgets end at 800 ns. No P1 phase pending.
+- P1 has 0 active ranks/workers and uses 0 of 64 physical cores. No PLUTO process was visible at sampling and T072 retry2 it6 budget reached 800 ns.
+- Monitor exit 0, no new events. Main thread notified of the new T072 Phase 0 fast-track note and 800 ns budget, with solver exit verification pending.
+
 ## 2026-12-08 20:34 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 and T070 are done; no P1 phase pending. Inbox has an existing T072 phase-0 note, outside this scheduled P1 scope.
 - T069/T070 use 0 ranks / 0 of 64 physical cores. Unrelated T072 has 32 PLUTO ranks and 32 imaging workers (64 slots); latest visible retry2 it6 budget is 684.48 ns.
@@ -154,8 +159,4 @@
 - Removed one redundant formal-transfer cumulative pass and replaced decay-time LAPACK fit with equivalent centered OLS; full suite: 69 passed, 11 skipped, 40.13 s; no tests deleted. Synthetic transfer benchmark: 1.075x, numeric difference <=1.2e-13.
 - T072 it8 G0wr pair running (16+16 ranks), latest budget ~24 ns each. G0wrr retry2 is preparing target source for 32 ranks; first wrapper attempt failed before MPI, corrected. Currently 32/64 MPI ranks active; no new image yet.
 
-
-## 2026-12-08 10:30:36 +08:00 | T069/T070 P1 heartbeat
-- Both cards are done on origin/ws (eab814df). Inbox empty, monitor exit 0 with no new events, and no phase ready.
-- P1 used 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in it3 and it4.
 
