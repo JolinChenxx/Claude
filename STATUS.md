@@ -1,3 +1,8 @@
+## 2026-12-09 06:03:10 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C are done at ws f883091f. All three it3 members reached 800 ns. No ready P1 card.
+- P1 has 0 live workers, MPI ranks, or cores. T075 it9 reached 75.49981 ns. The 16 live PLUTO ranks used 11.3 logical-core equivalents over 2 seconds.
+- Monitor exit 0 with no new events. The previously escalated T072 note remains at c1125141.
+
 ## 2026-12-09 05:32:44 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done at ws f883091f. All three it3 members reached 800 ns. No ready P1 card.
 - P1: 0 live workers, MPI ranks or cores. T075: 16 PLUTO ranks, 10.9 logical-core equivalents over a 2-second sample, it9 at 66.50 ns.
