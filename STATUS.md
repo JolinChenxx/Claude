@@ -1,3 +1,8 @@
+## 2026-12-08 20:02:20 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A done (T060 29/29 frames, T061 25/29 supported). T070 Stages B/C done, all three it3 budgets at 800 ns. No P1 phase pending.
+- P1: 0 active workers/ranks, 0/64 physical cores in use. 32 live PLUTO ranks belong to T072 v1x6.
+- Monitor returned 0 with no new events on recheck. The T072 note was previously escalated and Phase 0 is underway.
+
 ## 2026-12-08 19:37:06 +08:00 | T072 Phase 0
 - PE and BDPE G0wr it8 verified at 800 ns with MPI rc=0; two registry rows pushed to ws (edeabb81). G0wrr retry2 it6 at 335.98 ns (32 live PLUTO ranks).
 - PE and BDPE v3 imaging started with 16 workers each (64 total slots including the solver). Initial launch lacked PYTHONPATH, then the wrong module entrypoint exited without output; retry2 uses python -m lipsim.image and is running.
@@ -122,11 +127,4 @@
 - Measured P1 allocation was 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in both it3 and it4.
 
 ## 2026-12-08 10:01 +08:00 | T069/T070 P1 read-only heartbeat
-
-## 2026-12-08 09:50 +08:00 | none 闂?routine heartbeat
-- scripts/win/monitor.py exited 0 (EVENTS: none); no jobs started or modified. Latest monitored budgets include completed 800 ns runs and T071/T072 partial runs at 37.5, 64.5, and 69 ns.
-- No task card started: routine-pass rule says end when monitor exits 0; no escalation event or handoff was reported.
-- Fetched origin/ws (read-only); T069 and T070 remain done, inbox only .gitkeep. Monitor.py exited 0; no fresh events (known alerts not repeated).
-- P1 jobs/ranks: 0 active; T070 it3/it4 members at 800 ns and T061 it2 at 630 ns. P1 CPU use 0 measured cores; one unrelated capacity.py process/system load not attributed to P1. No phase ready.
-- No ws/card/job actions; pre-existing untracked artifacts untouched.
 
