@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from dataclasses import asdict
@@ -251,6 +252,9 @@ def main(argv=None):
     if workers > 1:
         import multiprocessing as mp
         from concurrent.futures import ProcessPoolExecutor, as_completed
+        # Avoid BLAS/OpenMP oversubscription across spawned imaging worker processes
+        for _ev in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+            os.environ.setdefault(_ev, "1")
         # 'spawn' on every platform (Windows has no fork): workers import lipsim.image.run by name
         with ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn"), initializer=_init_worker,
                                  initargs=(str(a.tables), str(a.run_dir))) as ex:

@@ -330,11 +330,15 @@ def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, 
     bl = band_lines(float(filt[0] - filt[1]), float(filt[0] + filt[1]))
     ub_set = set() if lower_ub is None else {(str(e), int(z)) for e, z in lower_ub}
     ub_lines = [i for i in range(len(bl.wl)) if (bl.el[i], int(bl.z[i])) in ub_set and bl.El[i] > 0]
-    ds = chord_matrix(r_edges, x)
+    ub_set_idx = set(ub_lines)
+    # Exact axisymmetry: chords depend only on |x|; deduplicate symmetric rays (2x speedup, bit-identical)
+    xu, x_inv = np.unique(np.abs(x), return_inverse=True)
+    ds = chord_matrix(r_edges, xu)
     lam_c = filt[0] * 1e-9  # math
     width = lmax - lmin
     nz, nr = T.shape
-    img = np.zeros((nz, len(x)))
+    nxu = len(xu)
+    img_u = np.zeros((nz, nxu))
     nQ = {(el, int(z)): tables(f"nQ_{el}{int(z)}", rho, T, Y) for el, z in sorted(set(zip(bl.el, bl.z.tolist())))}
     ne = tables("ne", rho, T, Y)
     dchi = tables("dchi_eV", rho, T, Y) if "dchi_eV" in tables.f else np.zeros_like(T)
@@ -352,11 +356,21 @@ def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, 
         alive[i] = bl.Eu[i] < lim
         nq = nQ[(bl.el[i], int(bl.z[i]))]
         jl[i] = np.where(alive[i], H * C / bl.wl[i] * bl.A[i] * nq * bl.gu[i] * np.exp(-bl.Eu[i] * e / kT) / (4 * np.pi), 0.0)  # math
+    r_dom = float(r_edges[-1])
     for iz in range(nz):
+        kc_row = kc[iz]
         if self_absorption:
-            I_c = _formal(kc[iz][:, None], Bc[iz][:, None], ds)[:, 0] * width
+            act_c = np.where(kc_row * r_dom > 1e-12)[0]  # num (negligible optical depth floor)
+            if len(act_c):
+                jc = int(act_c[-1]) + 1
+                nc = int(np.searchsorted(xu, r_edges[jc], side="left"))
+                I_c = np.zeros(nxu)
+                if nc > 0:
+                    I_c[:nc] = _formal(kc_row[:jc, None], Bc[iz, :jc, None], ds[:nc, :jc])[:, 0] * width
+            else:
+                I_c = 2 * (ds * (kc_row * Bc[iz])[None]).sum(1) * width
         else:
-            I_c = 2 * (ds * (kc[iz] * Bc[iz])[None]).sum(1) * width
+            I_c = 2 * (ds * (kc_row * Bc[iz])[None]).sum(1) * width
         thin_cols = 2 * ds @ jl[:, iz, :].T
         tot = thin_cols.sum(0)
         if not (self_absorption and tot.sum() > 0):
@@ -364,9 +378,10 @@ def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, 
         else:
             # every line with emission or opacity in this row is transferred exactly (v2 added the residual lines
             # thin, which diverges in optically thick rows)
-            rt = np.array([i for i in range(len(bl.wl)) if tot[i] >= RT_MIN * tot.sum() or i in ub_lines], int)
-            I_l = np.zeros(len(x))
+            rt = np.array([i for i in range(len(bl.wl)) if tot[i] >= RT_MIN * tot.sum() or i in ub_set_idx], int)
+            I_l = np.zeros(nxu)
             Ti = T[iz]
+            kc_act = (kc_row * r_dom) > 1e-12  # num
             for i in rt:
                 lam0 = bl.wl[i]
                 if not (lmin <= lam0 <= lmax):
@@ -374,11 +389,11 @@ def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, 
                 sig = lam0 * np.sqrt(K_B * Ti / (bl.mass[i] * C ** 2))
                 gam = 0.5 * stark_fwhm_m(lam0, ne[iz]) if stark else np.zeros_like(Ti)  # math
                 nq = nQ[(bl.el[i], int(bl.z[i]))][iz]
-                if i in ub_lines:
+                if i in ub_set_idx:
                     n_l = nq * bl.gl[i]
-                    xu = np.minimum(bl.Eu[i] * e / kT[iz], 700.0)  # num
-                    kint = lam0 ** 4 / (8 * np.pi * C) * bl.A[i] * bl.gu[i] / bl.gl[i] * n_l * (-np.expm1(-xu))  # math
-                    S_l = 2 * H * C ** 2 / lam0 ** 5 / np.expm1(xu)  # math
+                    xu_e = np.minimum(bl.Eu[i] * e / kT[iz], 700.0)  # num
+                    kint = lam0 ** 4 / (8 * np.pi * C) * bl.A[i] * bl.gu[i] / bl.gl[i] * n_l * (-np.expm1(-xu_e))  # math
+                    S_l = 2 * H * C ** 2 / lam0 ** 5 / np.expm1(xu_e)  # math
                 else:
                     n_l = nq * bl.gl[i] * np.exp(-bl.El[i] * e / kT[iz])
                     kint = lam0 ** 4 / (8 * np.pi * C) * bl.A[i] * bl.gu[i] / bl.gl[i] * n_l * (-np.expm1(-H * C / (lam0 * kT[iz])))  # math
@@ -387,15 +402,34 @@ def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, 
                 if kint.max() <= 0.0:
                     continue
                 hw = voigt_hwhm(sig, gam)
-                rel = (jl[i, iz] >= REL_CUT * jl[i, iz].max()) | (kint >= REL_CUT * kint.max())
-                lg = line_grid(lam0, lmin, lmax, hw[rel].min())
-                phi = voigt_profile(lg[None] - lam0, sig[:, None], gam[:, None])
-                Bl = planck_lambda(lam0, Ti)
-                kl = kint[:, None] * phi
-                kap = kc[iz][:, None] + kl
-                Seff = np.where(kap > 0, (kc[iz][:, None] * Bl[:, None] + kl * S_l[:, None]) / np.where(kap > 0, kap, 1.0), 0.0)
-                I_tot = _formal_chunked(kap, Seff, ds)
-                I_cont = _formal(kc[iz][:, None], Bl[:, None], ds)[:, 0]
-                I_l += np.trapezoid(I_tot - I_cont[:, None], lg, axis=1)
-        img[iz] = (I_c if components != "lines" else 0.0) + (I_l if components != "continuum" else 0.0)
-    return img
+                # Trim to outermost radial shell with non-negligible opacity or emission (exact outside)
+                jl_row = jl[i, iz]
+                jl_max = jl_row.max()
+                tau_l_est = kint * r_dom / np.maximum(2.0 * hw, 1e-30)  # num (peak line optical depth bound)
+                act = kc_act | (tau_l_est > 1e-12) | (jl_row > 1e-15 * jl_max if jl_max > 0 else False)  # num
+                if not act.any():
+                    continue
+                j_last = int(np.where(act)[0][-1]) + 1
+                n_ray = int(np.searchsorted(xu, r_edges[j_last], side="left"))
+                if n_ray <= 0:
+                    continue
+                # Fast exact optically-thin shortcut when total optical depth < 1e-8 and wings sit inside filter band
+                tau_bound = float((kc_row[:j_last] + kint[:j_last] / np.maximum(2.0 * hw[:j_last], 1e-30)).max() * (2.0 * r_edges[j_last]))  # num
+                hw_max = float(hw[:j_last].max())
+                if (i not in ub_set_idx) and tau_bound < 1e-8 and min(lam0 - lmin, lmax - lam0) > 1e3 * hw_max:  # num
+                    I_l[:n_ray] += thin_cols[:n_ray, i]
+                    continue
+                rel = (jl_row[:j_last] >= REL_CUT * jl_max) | (kint[:j_last] >= REL_CUT * kint[:j_last].max())
+                lg = line_grid(lam0, lmin, lmax, hw[:j_last][rel].min())
+                phi = voigt_profile(lg[None] - lam0, sig[:j_last, None], gam[:j_last, None])
+                Bl = planck_lambda(lam0, Ti[:j_last])
+                kl = kint[:j_last, None] * phi
+                kc_s = kc_row[:j_last, None]
+                kap = kc_s + kl
+                Seff = np.where(kap > 0, (kc_s * Bl[:, None] + kl * S_l[:j_last, None]) / np.where(kap > 0, kap, 1.0), 0.0)
+                ds_s = ds[:n_ray, :j_last]
+                I_tot = _formal_chunked(kap, Seff, ds_s)
+                I_cont = _formal(kc_s, Bl[:, None], ds_s)[:, 0]
+                I_l[:n_ray] += np.trapezoid(I_tot - I_cont[:, None], lg, axis=1)
+        img_u[iz] = (I_c if components != "lines" else 0.0) + (I_l if components != "continuum" else 0.0)
+    return img_u[:, x_inv]
