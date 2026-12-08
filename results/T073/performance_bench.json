@@ -36,15 +36,23 @@
       "id": "T072_it8_G0wr",
       "pid": 51808,
       "cores": 32,
-      "status_at_2026_12_08_1054": "preparing target sources; no budget rows yet"
+      "status_at_2026_12_08_1057": "running; both G0wr members passed pre-MPI checks; latest budget t_ns approx 24"
     },
     {
       "id": "T072_retry_G0wrr_it6",
       "pid": 33432,
+      "cores": 0,
+      "status_at_2026_12_08_1057": "failed before MPI due wrapper case whitelist; no solver launched and no budget written"
+    },
+    {
+      "id": "T072_retry2_G0wrr_it6",
+      "pid": 43580,
       "cores": 32,
-      "status_at_2026_12_08_1054": "preparing target source; no budget rows yet"
+      "status_at_2026_12_08_1057": "running preparation; corrected 32-core checked wrapper; target generation pending"
     }
   ],
   "physics_or_solver_parameters_changed": false,
-  "hundred_x_target_achieved": false
+  "hundred_x_target_achieved": false,
+  "planned_total_MPI_ranks": 64,
+  "launch_issue": "first G0wrr wrapper rejected G0wrr id before MPI; corrected wrapper started under new run root T072_retry2"
 }

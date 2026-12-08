@@ -33,7 +33,9 @@ Reduce time-to-result without changing the registered physical model, numerical 
 - Outputs and report are committed, and report is handed off for review.
 
 
-## Execution log (2026-12-08 10:55 +08:00)
-- Implemented the safe OLS and `_formal` cumulative-sum changes; full suite passes (69 passed, 11 skipped, 40.13 s). Differential synthetic transfer error <= 1.2e-13 relative; measured speedup 1.075x for shape 81x160x48.
-- Started T072 it8 G0wr pair and a 32-rank G0wrr it6 retry in separate hidden background jobs, reserving 64 MPI ranks total. Both were preparing target sources at first status check; budget tracking had not started yet.
-- No physical model or numerical parameters changed; no tests deleted. See `tasks/T073.report.md` and `results/T073/performance_bench.json`.
+
+## Execution log (2026-12-08 10:58 +08:00)
+- Completed semantics-preserving `_formal` and OLS changes; full suite 69 passed, 11 skipped, 40.13 s. Synthetic transfer benchmark 1.075x with max relative difference 1.18e-13. No tests deleted.
+- T072 G0wr it8 pair started and passed pre-MPI configuration checks; latest budgets are approximately 24 ns. It7 did not meet the mass-change criterion.
+- First G0wrr retry was rejected by a helper whitelist before MPI, so no solver ran. Corrected wrapper/config started at 32 ranks under separate root `D:/sim_runs/T072_retry2`; target generation still starting. Intended aggregate allocation is 64 ranks.
+- See `tasks/T073.report.md` and `results/T073/performance_bench.json`.
