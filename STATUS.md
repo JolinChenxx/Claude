@@ -1,3 +1,6 @@
+﻿## 2026-12-08 15:32:11 +08:00 | T069/T070 P1 read-only heartbeat
+- Fetched origin/ws read-only; T069/T070 cards remain done, inbox empty. monitor.py exit 0; EVENTS none, 46 previously known only. No new event or phase transition; no duplicate alert.
+- Measured P1 usage: 0 active ranks / 0 of 64 physical cores. T070 it3/it4 members complete at 800 ns; no T069/T070 process active. No card, job, or ws changes; untracked outputs untouched.
 ## 2026-12-08 15:21:05 +08:00 | none (routine heartbeat)
 - T072 budget: BDPE G0wr it8 91.00 ns, PE G0wr it8 99.50 ns, BDPE G0wrr retry2 it6 74.00 ns. Active status, completion and convergence unverified.
 - Monitor exit 0, no new events (46 known), inbox empty. Routine protocol did not trigger a ready-card scan or launch.
@@ -100,7 +103,7 @@
 
 
 
-## 2026-12-08 09:50 +08:00 | none 閳?routine heartbeat
+## 2026-12-08 09:50 +08:00 | none 闁?routine heartbeat
 - scripts/win/monitor.py exited 0 (EVENTS: none); no jobs started or modified. Latest monitored budgets include completed 800 ns runs and T071/T072 partial runs at 37.5, 64.5, and 69 ns.
 - No task card started: routine-pass rule says end when monitor exits 0; no escalation event or handoff was reported.
 - Fetched origin/ws (read-only); T069 and T070 remain done, inbox only .gitkeep. Monitor.py exited 0; no fresh events (known alerts not repeated).
@@ -177,8 +180,3 @@
 - T070 it3/it4 remain at 800 ns. No T069/T070 PLUTO ranks observed (0 measured P1 cores); 32 total PLUTO ranks are unrelated live work, grouped as two 16-rank processes; monitor budget shows T072 PE it7 675.97 ns and BDPE it7 318.49 ns. T072 BDPE it6 quicklook now done.
 - No jobs/cards changed; pre-existing untracked result artifacts left untouched. No P1 phase started.
 
-
-
-## 2026-12-08 05:00 +08:00 | P1 T069/T070 heartbeat
-- `monitor.py` exited 0; 45 historical events remain known-only, with none repeated. T069/T070 are done on `origin/ws`; no incoming note or ready P1 phase.
-- No active T069/T070 solver processes/ranks observed (0 cores). All T070 it3/it4 members remain at 800 ns. Untracked outputs were left untouched; no ws writes.
