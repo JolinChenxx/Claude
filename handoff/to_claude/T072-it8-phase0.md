@@ -12,4 +12,4 @@ Both imaging jobs exited 0. All 29 SA and thin frames per member are finite. PE 
 | 150 | 1.2913 | 17 | 1.6709 | 468 | 1.8820 | 720 |
 | 180 | 1.2837 | 0 | 1.4079 | 0 | 1.8145 | 598 |
 
-Scorecard and follow-up G0wrr/T071 comparisons are pending.
+[Scorecard and per-frame brightness table](../../results/P1/scorecard_T072it8.md) and [budget summary](../../results/T072/it6_it8_summary.md) are available. G0wrr it6 and T071 B/C it5 band-b comparisons are running with 20 workers each.
