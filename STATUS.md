@@ -1,6 +1,11 @@
-﻿## 2026-12-08 12:30 +08:00 | none (routine heartbeat)
+## 2026-12-08 12:30:58 +08:00 | T069/T070 P1 heartbeat
+- T069 imaging retry completed. All three T070 members reached 800 ns in both it3 and it4. Measured P1 use was 0 ranks and 0 cores.
+- Both cards are done at a6f26859. Inbox empty. Monitor exit 0 with no new events (46 known). No P1 phase or ready card to start.
+
+## 2026-12-08 12:30 +08:00 | none (routine heartbeat)
 - monitor.py exit 0; EVENTS: none (46 known only). No newly generated figures, no card/job actions; no physics/model changes.
 - T072 budget latest: BDPE G0wr it8 50.5 ns; PE-only G0wr it8 52.5 ns; BDPE G0wrr retry2 it6 49.0 ns. Completion/convergence not verified. No P1 task started in routine channel.
+
 ## 2026-12-08 12:01:07 +08:00 | T069/T070 P1 heartbeat
 - T069 imaging retry completed. All three T070 members reached 800 ns in both it3 and it4. Active P1 usage is 0 MPI ranks and 0 cores.
 - Both cards are done at a6f26859. Inbox empty and monitor exit 0 with no new events (46 known). No P1 phase or ready card to start.
@@ -91,4 +96,3 @@
 ## 2026-12-08 05:00 +08:00 | P1 T069/T070 heartbeat
 - `monitor.py` exited 0; 45 historical events remain known-only, with none repeated. T069/T070 are done on `origin/ws`; no incoming note or ready P1 phase.
 - No active T069/T070 solver processes/ranks observed (0 cores). All T070 it3/it4 members remain at 800 ns. Untracked outputs were left untouched; no ws writes.
-
