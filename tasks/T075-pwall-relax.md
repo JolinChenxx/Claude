@@ -1,6 +1,6 @@
 # T075 — Pure Numerical Wall-Pressure Picard Relaxation on PE G0wr
 
-- **Status**: `ready` (Step 0 offline replay reviewed & **APPROVED** 2026-12-09 03:03 +08:00; proceed immediately to Step 1 `it9 -> it12`)
+- **Status**: `running` (Step 0 offline replay reviewed & **APPROVED** 2026-12-09 03:03 +08:00; proceed immediately to Step 1 `it9 -> it12`)
 - **Started**: 2026-12-09T02:05:43+08:00
 - **Batch**: `configs/batches/T075.yaml`
 - **Case**: `configs/cases/v1rsxgpe_pr_high.yaml` (`numerics.pwall_relax: true`, zero physical/thermodynamic changes)
