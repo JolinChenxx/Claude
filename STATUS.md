@@ -1,3 +1,7 @@
+## 2026-12-09 04:03:08 +08:00 | T075 it9 monitor check
+- T075_picard running with 16 PLUTO ranks. Latest budget 45.9992 ns at 04:01:27 +08:00. STALL? measures wrapper output age (54 min).
+- T069/T070 done. T075 occupies the active card slot.
+
 ## 2026-12-09 04:02:57 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done at ws f883091f. All three T070 it3 members reached 800 ns. No ready P1 card.
 - P1 has 0 active workers or MPI ranks and 0 cores in use. T075 has 16 live ranks and sampled 0.0 logical-core equivalents over 2 seconds. Its it9 budget reached 45.9992 ns at 04:01:27 UTC+8.
