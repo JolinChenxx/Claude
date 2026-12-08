@@ -1,3 +1,7 @@
+## 2026-12-08 23:33:47 +08:00 | T075 queue review
+- T075 is ready on ws 91ee70da and queued behind completion of band-b imaging for T072 PE/BDPE it8, G0wrr it6 and T071 B/C it5. T075 remains queued at Step 0.
+- T072 PE/BDPE it8 solvers reached 800 ns with rc=0. Band-b imaging has completed 6/154 PE and 6/154 BDPE snapshots with 30 workers allocated per member. G0wrr retry2 it6 budget ends at 800 ns.
+
 ## 2026-12-08 23:33:10 +08:00 | T069/T070 P1 read-only heartbeat
 - Both cards done. All six T070 it3/it4 budgets reached 800 ns. P1 ranks/workers 0, core use 0/64. Monitor exit 0, no new events.
 - T075 ready at 91ee70da. Main thread notified for follow-up outside this read-only pass.
