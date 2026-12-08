@@ -1,3 +1,8 @@
+## 2026-12-09 05:32:44 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C are done at ws f883091f. All three it3 members reached 800 ns. No ready P1 card.
+- P1: 0 live workers, MPI ranks or cores. T075: 16 PLUTO ranks, 10.9 logical-core equivalents over a 2-second sample, it9 at 66.50 ns.
+- Monitor exit 0 with no new events. The previously escalated T072 note remains at c1125141.
+
 ## 2026-12-09 05:03:46 +08:00 | T075 it9
 - Process tree confirms all 16 PLUTO ranks belong to T075_picard. Last budget 60.49964 ns at 05:01:43 +08:00.
 - T069/T070 complete. T072 fast-track note last changed at c1125141. G0wrr MPI rc remains unverified.
@@ -6,6 +11,7 @@
 - Fetched origin/ws (f883091f); T069/T070 are done. Monitor exit 0, EVENTS none; T072 addendum remains in incoming notes and was escalated to main thread.
 - P1 job rows are terminal; T069_v3r DEAD. 16 PLUTO ranks live on v1x6 build, but appear unrelated to P1; latest listed T075 progress is 60.50 ns (03:07 snapshot not matched to process). No ready P1 action.
 - Core-use attribution is uncertain: 16 ranks exist, identity/progress not confirmed; no files/jobs changed.
+
 ## 2026-12-09 04:32:35 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done at ws f883091f. All three T070 it3 budgets end at 800 ns. No ready P1 card.
 - P1 has 0 live workers or MPI ranks and uses 0 cores. T075 has 16 live PLUTO ranks and reached 53.50 ns in it9.
