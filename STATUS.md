@@ -1,3 +1,8 @@
+## 2026-12-09 07:33:06 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C are done at ws 78a15dc6. All three it3 members reached 800 ns per prior verified heartbeat. P1 has 0 live workers, ranks or cores. No ready P1 card.
+- T075 it9 reached 121.50 ns. Its 16 PLUTO ranks used 11.0 logical-core equivalents in a two-second sample.
+- Monitor exit 0 with no new events. New T074 benchmark note at 78a15dc6 forwarded to the main thread.
+
 ## 2026-12-09 07:05 +08:00 | T069/T070 P1 read-only heartbeat
 - T069/T070 cards remain done at ws f883091f; T070 it4 budget files each end at 800 ns. T069_v3r DEAD and T072 addendum are already recorded/known; no new actionable P1 event or ready card.
 - Monitor exit 0, EVENTS none. P1 has no live workers; 16 PLUTO ranks exist on v1x6, with ownership not independently confirmed. T075 monitor budget latest is 95.00 ns; system socket load sampled 50–73% (not attributed to P1).
