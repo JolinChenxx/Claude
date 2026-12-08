@@ -1,3 +1,8 @@
+## 2026-12-08 19:37:06 +08:00 | T072 Phase 0
+- PE and BDPE G0wr it8 verified at 800 ns with MPI rc=0; two registry rows pushed to ws (edeabb81). G0wrr retry2 it6 at 335.98 ns (32 live PLUTO ranks).
+- PE and BDPE v3 imaging started with 16 workers each (64 total slots including the solver). Initial launch lacked PYTHONPATH, then the wrong module entrypoint exited without output; retry2 uses python -m lipsim.image and is running.
+- Budget/shock/axis-wall summary prepared. Frames and diagnostics pending. Active handoff takes priority over ready cards.
+
 ## 2026-12-08 19:32:04 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done on origin/ws. All three T070 members reached 800 ns in both it3 and it4. No P1 phase to advance.
 - P1 uses 0/64 physical cores, with zero active T069/T070 ranks. Observed 32 live PLUTO ranks from the T072 build.
@@ -125,7 +130,3 @@
 - P1 jobs/ranks: 0 active; T070 it3/it4 members at 800 ns and T061 it2 at 630 ns. P1 CPU use 0 measured cores; one unrelated capacity.py process/system load not attributed to P1. No phase ready.
 - No ws/card/job actions; pre-existing untracked artifacts untouched.
 
-## 2026-12-08 09:02:17 +08:00 | T069/T070 P1 read-only heartbeat
-- Fetched origin/ws at eab814df; T069/T070 remain done and inbox only .gitkeep. Monitor exited 0 (EVENTS none); known alerts not repeated.
-- Measured P1 use: 0 active ranks / 0 cores; T070 it3/it4 members are at 800 ns. T069 jobs are historical; no P1 phase ready. System CPU average 55.5% (not attributed to P1).
-- No ws writes, card/job actions, or artifact changes; pre-existing untracked outputs left untouched.
