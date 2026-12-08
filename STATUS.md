@@ -1,3 +1,8 @@
+## 2026-12-09 00:34:14 +08:00 | T072 v3 imaging restart
+- Workstation tests passed (17/17) on fc24e1ea. PE and BDPE it8 band-b imaging restarted with 30 workers each. Previous job logs and output directories retained.
+- Snapshot progress: PE 2/154, BDPE 2/154. Both it8 solver budgets and the G0wrr retry2 it6 budget reached 800 ns.
+- Frames and scorecards await imaging. T075 is queued behind T072 and T071 band-b imaging.
+
 ## 2026-12-09 00:32:37 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done. All six T070 it3/it4 budgets reached 800 ns. Active P1 ranks and workers: 0. P1 core use: 0/64.
 - Monitor exit 0 with no new events and 38 known items suppressed. No P1 card was eligible to start.
