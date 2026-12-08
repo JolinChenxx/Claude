@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
+import time
 from dataclasses import asdict
 from pathlib import Path
 
@@ -195,8 +197,15 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--t-offset-ns", type=float, default=0.0,
                     help="model time = experimental frame label + offset (registry t0_offset_shock; PREREG t0 alignment)")
+    ap.add_argument("--filters", nargs="+", default=None,
+                    help="optional subset of scenario filter keys (e.g. --filters b) to compute; default all")
     a = ap.parse_args(argv)
     sc = P.resolve(yaml.safe_load(a.scenarios.read_text()))
+    if a.filters is not None:
+        missing = [k for k in a.filters if k not in sc["filters"]]
+        if missing:
+            raise ValueError(f"unknown filter key(s): {missing}; available: {sorted(sc['filters'])}")
+        sc["filters"] = {k: sc["filters"][k] for k in a.filters}
     if a.workers:
         sc["numerics"]["workers"] = a.workers
     num = sc["numerics"]
@@ -237,19 +246,27 @@ def main(argv=None):
             for k in need]
     workers = int(num.get("workers", 1))
     imgs = {}
+    t_start = time.monotonic()
+    n_jobs = len(jobs)
     if workers > 1:
         import multiprocessing as mp
-        from concurrent.futures import ProcessPoolExecutor
+        from concurrent.futures import ProcessPoolExecutor, as_completed
         # 'spawn' on every platform (Windows has no fork): workers import lipsim.image.run by name
         with ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn"), initializer=_init_worker,
                                  initargs=(str(a.tables), str(a.run_dir))) as ex:
-            for n, out in ex.map(_snapshot_images, jobs):
+            futs = [ex.submit(_snapshot_images, j) for j in jobs]
+            for done, fut in enumerate(as_completed(futs), 1):
+                n, out = fut.result()
                 imgs[n] = out
+                print(f"[lipsim.image] done {done}/{n_jobs} snap={n} elapsed={time.monotonic() - t_start:.1f}s",
+                      file=sys.stderr, flush=True)
     else:
         _init_worker(str(a.tables), str(a.run_dir))
-        for j in jobs:
+        for done, j in enumerate(jobs, 1):
             n, out = _snapshot_images(j)
             imgs[n] = out
+            print(f"[lipsim.image] done {done}/{n_jobs} snap={n} elapsed={time.monotonic() - t_start:.1f}s",
+                  file=sys.stderr, flush=True)
     results = {}
     for fname in sc["filters"]:
         for sa in num["self_absorption"]:
