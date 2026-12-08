@@ -1,3 +1,7 @@
+﻿## 2026-12-08 08:31:04 +08:00 | T069/T070 P1 read-only heartbeat
+- Fetched origin/ws at eab814df; T069/T070 remain done; no actionable inbox note or P1 phase ready. Monitor exited 10 only for newly noticed completion events T072_BDPE_it7_quicklook and T072_PE_it7_quicklook (both exit 0); other alerts are known.
+- Measured P1 compute: 0 active ranks / 0 P1 cores; T070 it3/it4 members are all at 800 ns. T069 jobs remain historical done/failed states. System-wide load averaged 50% (not attributable to P1); unrelated Python activity observed.
+- No ws writes, card claims, starts/stops, or raw/output modifications; existing untracked artifacts left untouched.
 ## 2026-12-08 08:01 +08:00 | T069/T070 P1 read-only heartbeat
 - Fetched origin/ws at eab814df; both P1 cards remain done and inbox contains only .gitkeep. monitor.py exited 0 (EVENTS none); historical known-only events were not repeated.
 - Measured T069/T070 compute: 0 active cores / 0 MPI ranks. T070 it3 and it4 members remain at 800 ns; no P1 phase is ready. Unrelated T072 it7 image workers are active (excluded from P1 allocation).
@@ -192,10 +196,4 @@
 
 
 
-## 2026-12-07 19:59:15 +08:00 | P1 T069/T070 heartbeat
-- Both cards done on origin/ws f3db80dd. T069 Stage A retry completed. All three T070 members reached 800 ns in it3 and it4, and the archive verified 2,285 files.
-- Process inspection found 0 active P1 ranks and 0 CPU equivalents. Monitor exit 0 with no new events. No incoming notes or ready P1 phase.
 
-- 2026-12-07 19:29:19 (UTC+8) 闂?T069/T070 read-only heartbeat; T069/T070 cards both done. Existing T071_P1 run finished (exit 5): it3+it4+it5 completed for B/C; final image stage errored on C it5 (dispatcher traceback, exit 1). Processor total sampled 61.9%; not interpretable as reserved-core use. No T069/T070 action or ready phase from these cards; no new handoff notes. Monitor reported known/stale failures; no repeated alert.
-- 2026-12-07 19:00:44 UTC+8 闂?T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997闂?.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
-- 2026-12-07 19:00:15 UTC+8 闂?T069/T070 P1 heartbeat: monitor exit 10; T069_v3r DEAD, T069_v3r_16x2_1206 FAIL(1), T069_v3r_16x2_env done; T070 it3/it4 all done at 800 ns, Cu/src ~0.9997闂?.0000. Running: T072 jobs (not P1), latest 182/104.5/52 ns; no T069/T070 active CPU ranks observed. Action: notify main of T069 failure and T070 completion; T038 paused.
