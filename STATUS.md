@@ -1,3 +1,7 @@
+﻿## 2026-12-08 11:01 +08:00 | T069/T070 P1 heartbeat
+- Fetched origin/ws a6f26859; T069 and T070 are done, inbox empty. monitor.py exited 0 (EVENTS: none; 46 known alerts only).
+- P1-specific runs are finished; all T070 it3/it4 members at 800 ns. No active P1 MPI ranks/core allocation; separate capacity.py monitor is running. No new action/event.
+
 ## 2026-12-08 10:59 +0800 | T073 performance + full-core dispatch
 - Removed one redundant formal-transfer cumulative pass and replaced decay-time LAPACK fit with equivalent centered OLS; full suite: 69 passed, 11 skipped, 40.13 s; no tests deleted. Synthetic transfer benchmark: 1.075x, numeric difference <=1.2e-13.
 - T072 it8 G0wr pair running (16+16 ranks), latest budget ~24 ns each. G0wrr retry2 is preparing target source for 32 ranks; first wrapper attempt failed before MPI, corrected. Currently 32/64 MPI ranks active; no new image yet.
@@ -88,72 +92,3 @@
 - No active T069/T070 solver processes/ranks observed (0 cores). All T070 it3/it4 members remain at 800 ns. Untracked outputs were left untouched; no ws writes.
 
 
-## 2026-12-08 04:30 +08:00 | P1 T069/T070 heartbeat
-- T069 Stage A and T070 Stages B/C are done. All three T070 members reached 800 ns in it3 and it4. P1 compute observed: 0 active cores and 0 MPI ranks.
-- Monitor exit 0 with no new events. No incoming notes or ready P1 phase.
-
-
-## 2026-12-08 04:00 +08:00 | P1 T069/T070 heartbeat
-- `monitor.py` exit 0; no new events (45 prior known-only alerts not repeated). T069/T070 status unchanged; no P1 phase ready.
-- P1 measured compute: 0 attributable active cores/ranks; T070 it3/it4 members remain at 800 ns. T072 it7 is unrelated; no P1 job/card actions.
-
-
-## 2026-12-08 03:29 +08:00 | P1 T069/T070 heartbeat
-- T069 Stage A and T070 Stages B/C are done. All three T070 members reached 800 ns in it3 and it4. No active P1 compute processes observed (0 cores, 0 MPI ranks).
-- Monitor exited 0 with no new events. No incoming notes or ready P1 phase.
-
-
-## 2026-12-08 02:59 +08:00 | P1 T069/T070 heartbeat
-- T069 Stage A and T070 Stages B/C are done. All three T070 members reached 800 ns in both it3 and it4. No active P1 jobs observed (0 cores, 0 MPI ranks).
-- Monitor exit 0 with no new events. No incoming notes or ready P1 phase.
-
-
-## 2026-12-08 02:00 +08:00 | P1 T069/T070 heartbeat
-- `monitor.py` exit 0; no new events (45 known-only historical alerts). T069/T070 cards are done; no incoming notes or P1 phase ready.
-- T070 it3/it4 members remain at 800 ns; no active T069/T070 jobs. Unrelated T072 it7: PE 78.00 ns and BDPE 72.50 ns, each 16 MPI ranks (32 total); two live rank groups observed. Main thread notified; no ws/job changes.
-
-
-## 2026-12-08 01:00 +08:00 | P1 T069/T070 heartbeat
-- Routine monitor exit 0 (no new events). T069/T070 cards remain done; no incoming notes or P1 phase ready to advance.
-- No T069/T070 job/rank active (0 P1 cores). Unrelated T072 it7 uses 32 MPI ranks; latest relevant progress is T070 it3/it4 members at 800 ns. No ws writes.
-
-
-## 2026-12-08 00:59 +08:00 | P1 T069/T070 heartbeat
-- Routine monitor exit 0; no new events. T069/T070 cards are done; no incoming notes or phase ready to advance.
-- T070 it3/it4 all members remain at 800 ns. No active T069/T070 job/rank matched; 0 measured cores. No ws writes.
-
-
-## 2026-12-08 00:29 +08:00 | P1 T069/T070 heartbeat
-- T069 imaging complete (29/29 T060 and 25/29 approved T061 frames). T070 it3 and it4 each finished all three members at 800 ns with exit 0. No active T069/T070 compute processes observed (0 cores, 0 MPI ranks).
-- Both cards remain done. No incoming notes or ready P1 phase. Monitor exit 0 with no new events.
-
-
-## 2026-12-08 00:01 +08:00 | P1 T069/T070 heartbeat
-- Monitor exit 0 (no new events); known-only historical alerts were not repeated. T069/T070 cards remain done, no incoming notes, and there is no ready P1 phase.
-- Verified T070 it3/it4 members at 800 ns; T069 latest imaging output 2026-12-07 12:56 +08. No P1 solver/rank workload. Only process-query matches were the separate T071 capacity job and this monitor command; no active T069/T070 ranks. No ws changes.
-
-
-## 2026-12-08 00:00 +08:00 | P1 T069/T070 heartbeat
-- Cards remain done; no incoming notes. No P1-tagged workload was identified (T069/T070 process-query count 3 includes generic matches); current compute activity belongs to T072, not P1. Monitor exit 10: T072 it7 STALL? and BDPE G0wrr it6 NO PROGRESS, both require main-thread triage; repeated known alerts were not escalated.
-- Existing P1/T070 budgets show completed it3/it4 members at 800 ns. No P1 phase is ready to advance. No ws files or jobs changed.
-
-
-## 2026-12-07 23:37 +08:00 | T072 PE it6 frames-first handoff
-- PE it6 quick-look verified; frames, metrics, summary, shock track, and three-member scorecard pushed to ws (ea7ef11c; figures rames_T072it6_pe_{early,late}.png). Monitor exit 0, no new events.
-- It7 budgets: PE 39.50 ns; BDPE 36.50 ns. BDPE it6 quick-look remains alive, monitor-known STALL? ~88 min, no output files reported. BDPE G0wrr it6 remains stopped at 68.99913 ns with data kept.
-- Current T072 assignment is 32 solver ranks + 16 BDPE imaging workers (48 slots); remaining 16 are free. No separate T072 phase launched while it7 and BDPE quick-look continue.
-
-
-## 2026-12-07 23:29 +08:00 | P1 T069/T070 heartbeat
-- Both cards done. T069 delivered 29/29 T060 and 25/29 approved T061 frames. All three T070 members in it3 and it4 exited 0 at 800 ns. Build and retest passed.
-- Process check found 0 active attributable P1 cores or MPI ranks. No incoming notes or ready P1 phase.
-- Monitor exit 10. Notified the main thread that the T072 PE it6 quick-look finished with exit 0.
-
-
-## 2026-12-07 23:12 +08:00 | T072 it6 rebalance / it7 progress
-- `monitor.py` exit 10: both G0wr it6 runs are at 800.000 ns; BDPE G0wrr it6 stopped at 68.99913 ns by user instruction (data kept; convergence moved to final 32-rank iteration). The duplicate partial-brightness job is stopped; outputs retained.
-- Both G0wr it7 chains passed pre-MPI checks (BD_ON=1/0 as required; positive `mdot_pe`) and are progressing: BDPE 25.50 ns, PE 28.00 ns. Both full it6 quicklooks remain alive (BDPE STALL? ~63 min; PE ~128 min; no files yet); do not duplicate or stop them.
-- Allocation is 32 it7 ranks + 32 quicklook workers (64 slots); 5-s sample found ~39.9 CPU equivalents across T072-related processes. No output figures ready; frames-first handoff pending quicklook completion.
-
-
-## 2026-12-07 23:05 +08:00 | T072 it6 rebalance / it7 start
