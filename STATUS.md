@@ -1,3 +1,7 @@
+## 2026-12-08 16:31:35 +08:00 | T069/T070 P1 read-only heartbeat
+- T069 Stage A and T070 Stages B/C cards are done. T070 it3 and it4 each completed all three members at 800 ns. Process inspection found 0 active P1 workers or MPI ranks and 0 of 64 physical cores in P1 use.
+- Fetched origin/ws. Inbox empty. Monitor exit 0 with no new events (46 previously known). No P1 phase ready to advance.
+
 ## 2026-12-08 16:21:03 +08:00 | none (routine heartbeat)
 - T072 budgets: BDPE G0wr it8 132.50 ns, PE G0wr it8 271.98 ns, BDPE G0wrr retry2 it6 85.50 ns. Completion and convergence unverified.
 - Monitor exit 0, no new events (46 known), inbox empty. Routine pass did not trigger a ready-card scan or launch.
@@ -127,8 +131,3 @@
 - T069 Stage A and T070 Stages B/C are done on origin/ws. No incoming notes or ready P1 phase. Monitor exit 0 with no new events.
 - P1 compute observed: 0 active cores and 0 MPI ranks. All three T070 members reached 800 ns in both it3 and it4.
 - T072 it7 has 16 active ranks. PE reached 800 ns and BDPE reached 713.49 ns.
-
-## 2026-12-08 05:30 +08:00 | T069/T070 P1 read-only heartbeat
-- Fetched origin/ws (read-only); handoff inbox has only .gitkeep. monitor.py exit 0, EVENTS none; known-only alerts unchanged. No T069/T070 phase ready or active.
-- P1 active use: 0 cores / 0 ranks. T070 it3/it4 members at 800 ns; unrelated T072 it7 remains active (progress per monitor output).
-- No ws writes, card claims, or job changes; pre-existing untracked outputs untouched.
