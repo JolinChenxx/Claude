@@ -1,4 +1,8 @@
-﻿## 2026-12-10 05:07 +08:00 | T077 it12 builds active; dtcheck finished
+﻿## 2026-12-10 05:14 +08:00 | T077 it12 pair progressing
+- Primary it12 (16 ranks, relax 0.5) and numerical hedge it12 (16 ranks, relax 0.25) both passed source preflight (`mdot_pe`, `T_pe`) and are running; latest budgets 29.00 ns / 29.00 ns. 32 PLUTO ranks total. No imaging workers yet; no solver stopped; T075 untouched.
+- Timestep check completed: PE area mass dt→dt/2 +1.406% (<5% handoff threshold); full metrics committed with report update at `ws` a11c68c0. Timestep handoff note followed/removed.
+- Overall CPU utilization not measured reliably this pass. Existing untracked artifacts remain untouched.
+## 2026-12-10 05:07 +08:00 | T077 it12 builds active; dtcheck finished
 - Monitor.py exit 10: new event FINISHED T077_dtcheck (exit 0); T077 handoff note present and main thread notified once. T077 primary/hedge source builds active; latest active solver budgets are 23.99 ns for both it12 runs. No PLUTO ranks/imaging workers observed; CPU sample 57.5% (~36.8/64 physical-core equivalents).
 - Fetched origin/ws read-only; no ws writes or job control. Untracked artifacts untouched.
 
@@ -53,4 +57,5 @@
 - 2026-12-10 01:05:02 +08:00 閳?T074閳ユ彑076 monitor: completion events reported; no handoff. Live PLUTO/MPI process count 17 (measured process count, not core-equivalent); sampled T075/T076 budget tails t_ns=800. Monitor exit 0; no active simulation progress confirmed.
 - Monitor exit 0, EVENTS none (37 known); T077 it11 remains active at latest reported t_ns=95.49328, 16 PLUTO ranks. The 16-worker T075 it10 bfprobe is running; capacity controller also present. Known solver+probe allocation is 32/64 slots; no new ready T07 card or handoff.
 - Leave both jobs running. Frames-first figure, scorecard and requested metrics await bfprobe completion; no additional work started this pass.
+
 
