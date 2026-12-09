@@ -1059,3 +1059,24 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **σx ≥ 150** median −8.7%; primary |Δσz| 41.3 µm; shock pending.
 - **Reading (interim; it6 of ≤ 3; PREREG P2-PE read at convergence):** PE fixes the late decay and makes it better than T060. It does not yet fix the 150–300 ns plateau or the early saturation.
 - **Next:** BDPE it6 frames; it7 running for both.
+
+## 2026-12-09 ~22:00 (UTC+8) Commander back; review of the interim period (12-08 to 12-09, interim commander)
+- **Interim work (recorded in cards, PREREG and results, not in DECISIONS):**
+  - T072 PE it7/it8: the Picard 2-cycle traced to unrelaxed pwall;
+  - T073 imaging speed-ups;
+  - T074 frozen-field 3D ray radiative benchmark;
+  - T075 pwall relaxation, converging: pwall_rel_l2 0.17 → 0.08 → 0.04, mass ~3.5 ng Knight + ~0.43 ng admitted PE, E_gas_abs/E_inc 0.28;
+  - T076 self-absorbed NEC (R_p 100 µm primary), Stage 1 done.
+- **Best read-outs (v3, scorecard_p1):**
+  - **T072 PE it8 thin:** shock 0.098; L log-RMSE 0.22 / 0.25; L730/L300 0.128; τ 195 ns; σx −6%; |Δσz| 43.6. L/L300 at 150 / 160 / 180 / 200 ns: 1.67 / 1.56 / 1.41 / 1.32 (T060 1.47 / 1.44 / 1.34 / 1.27; exp 1.29 / 1.35 / 1.28 / 1.40); n_sat 0 from 180 ns.
+  - **T076 PE R100:** shock 0.097; L 0.21 / 0.23; but n_sat up to 200 ns.
+  - So the bug-fixed PE model is at T060 level from ~180 ns and better late. The remaining gap is 80–160 ns over-brightness and σz.
+- **New user rules (12-09):**
+  - key physics changes and high-cost runs need astra review;
+  - an astra code review every 6 hours (log: docs/astra_reviews.md);
+  - frames first;
+  - reports Beijing 07–23.
+- **Actions:**
+  - astra review 1209-A over 5c240b52..HEAD, including a go/no-go on T076 Stage 2;
+  - idle cores (48/64) given to T075 it10 v3 frames and read-only diagnostics of the 80–160 ns over-brightness;
+  - the watcher moved to scripts/watch_handoff.sh.
