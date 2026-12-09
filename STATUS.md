@@ -1,4 +1,7 @@
-﻿## 2026-12-09 23:28:02 +08:00 | T075 it10 bfprobe deferred; T077 and priority work active
+﻿## 2026-12-09 23:35:54 +08:00 | T077 it11 frames-first convergence
+- Active stage: T077 it11 solver (16 PLUTO ranks), T075/T072 forward-fix imaging (8 workers each); monitor exit 0, latest T077 t_ns=3.599968e+001 ns.
+- Observed PLUTO rank use 16/64; additional diagnostics are running. No new actionable event/handoff/ready card; no alert sent. ws and artifacts untouched.
+## 2026-12-09 23:28:02 +08:00 | T075 it10 bfprobe deferred; T077 and priority work active
 - The requested 16-worker bfprobe is not started: no spare configured slots. Current allocation is T077 it11 16 ranks (t_ns=29.49968), T075/T072 forward-fix imaging 8 workers each, and two diagnostics at 16 threads each = 64/64. Higher-priority work left untouched.
 - T075 it10 and T072 PE it8 re-imaging remain active; T060/T075 diagnostic chains remain active. No probe image, frame figure or scorecard yet; start the requested probe when 16 slots are free, then produce the frames-first handoff. No other card advanced.
 ## 2026-12-09 23:26:36 +08:00 | T077 it11 progress / monitor events reviewed
@@ -54,4 +57,5 @@ Heartbeat 2026-12-09 18:05:11 +08:00 闂?active Plasma: T075 picard, T076 stage1
 ## 2026-12-09 17:35:21 +08:00 | T075/T076 read-only heartbeat
 - T074 benchmark complete; T075 Picard it11 53.50 ns. T076 Stage 1 latest: C/R100 445.99 ns, PE/R100 490.49 ns, PE/R50 645.98 ns.
 - 64 live PLUTO ranks; measured 47.1/64 core-equivalents. One benchmark-related process matched command filter. monitor.py exit 0; no new actionable event, handoff, or ready T07 card; no alert sent.
+
 
