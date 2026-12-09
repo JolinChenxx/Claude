@@ -1,4 +1,7 @@
-﻿## 2026-12-09 23:25:07 +08:00 | T077 it11 running / frames-first pending
+﻿## 2026-12-09 23:26:36 +08:00 | T077 it11 progress / monitor events reviewed
+- Monitor exit 10: T075_picard finished rc=0 at its authorized it11/800 ns endpoint; T077 final pytest event remains the known 92-pass, one legacy optics table-roundtrip mismatch. T077 GO build was separately rebuilt and verified before launch. T077 it11 remains active via driver, 16 ranks, latest t_ns=28.49927; no exitcode. T075 was not touched.
+- Configured load remains 16 T077 solver + 16 forward-fix imaging + 32 diagnostic thread slots = 64/64; T075 it10 re-image remains active. No next T077 iteration started; frames-first follows natural completion. No other ready card advanced.
+## 2026-12-09 23:25:07 +08:00 | T077 it11 running / frames-first pending
 - Verified current v1x7 executable and preflight; 2 C tests and 14 targeted regression tests passed. Full pytest result remains 92 passed / 1 legacy optics table-roundtrip mismatch; no fixture or physics edits. T077 it11 is active via convergence driver (16 PLUTO ranks); latest budget t_ns=26.99871, return code pending. T075 it11 was not touched.
 - Configured allocations: 16 T077 solver + 2×8 forward-fix imaging + 2×16 diagnostic chains = 64/64 slots; no next T077 iteration started. Wait for it11 completion, then quick-look/frames first before considering it12. Inbox empty; no other ready card started because this pass is continuing the active T077 iteration.
 ## 2026-12-09 23:05:42 +08:00 | T077 pre-MPI tests; T075/T072 re-imaging
