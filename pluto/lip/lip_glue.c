@@ -19,7 +19,7 @@ LipEOS      lip_eos;
 LipTable    lip_opt;
 LipSrcTable lip_src;
 static int  lip_ready = 0, i_alpha = -1, i_nec = -1, i_kappa = -1, i_D = -1, i_dh = -1;
-static int  s_mdot, s_Tv, s_rhov, s_uv, s_A, s_Ts, s_mpe = -1;   /* s_mpe: P2-PE near-critical ejecta flux (optional field) */
+static int  s_mdot, s_Tv, s_rhov, s_uv, s_A, s_Ts, s_mpe = -1, s_tpe = -1;   /* s_mpe: P2-PE near-critical ejecta flux (optional field) */
 static double **q_las = NULL, **q_rad = NULL, **T_cell = NULL;
 static double *trans = NULL, *pw_cell = NULL;
 static double B_bp[1];   /* v1k: evaporated mass suppressed by back pressure (kg) */
@@ -55,6 +55,7 @@ void lip_init(void)
   s_mdot = lip_src_field(&lip_src, "mdot"); s_Tv = lip_src_field(&lip_src, "Tv");
   s_rhov = lip_src_field(&lip_src, "rhov"); s_uv = lip_src_field(&lip_src, "uv"); s_A = lip_src_field(&lip_src, "A"); s_Ts = lip_src_field(&lip_src, "Ts");
   s_mpe = lip_src_field(&lip_src, "mdot_pe");   /* P2-PE: present only in near-critical tables; -1 keeps v1x5 behaviour */
+  s_tpe = lip_src_field(&lip_src, "T_pe");      /* P2-PE v2: ejecta temperature T_lim(t, r); -1 -> fixed DROP_TCAP (P2-PE v1) */
   if (s_mpe >= 0) printLog("> lip: P2-PE near-critical ablation source present in target_source.bin\n");
   if (s_mdot < 0 || s_Tv < 0 || s_rhov < 0 || s_uv < 0 || s_A < 0) { printLog("! lip: source table fields missing\n"); QUIT_PLUTO(1); }
 #if THERMAL_CONDUCTION != NO
@@ -496,6 +497,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         if (mpe > 0.0) {
           const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;   /* registry k_B, A_Cu, amu */
           double Tc = g_inputParam[DROP_TCAP], Tb = g_inputParam[COND_TB] > 0.0 ? g_inputParam[COND_TB] : 2835.0;
+          if (s_tpe >= 0) { double tpe = lip_src_get(&lip_src, s_tpe, t_SI, r); if (tpe > Tc) Tc = tpe; }   /* P2-PE v2 */
           double psat = g_inputParam[P_AMB] * exp(mCu * g_inputParam[DROP_LV] / kB * (1.0 / Tb - 1.0 / Tc));
           if (v[PRS] * LIP_PRS_SI < psat) {
             double rs = psat * mCu / (kB * Tc), u = mpe / rs;

@@ -168,6 +168,24 @@ class Material:
         """Saturated-vapour density at T_cap (Clausius-Clapeyron through T_b, as the Knight source)."""
         return float(self.psat(self.T_cap)) * self.m_atom / (K_B * self.T_cap)
 
+    def T_sat(self, p):
+        """Inverse Clausius-Clapeyron through (T_b, p0) with constant L_v (the same relation as psat)."""
+        p = np.maximum(np.asarray(p, float), 1e-30)  # num (guard)
+        return 1.0 / (1.0 / self.Tb - K_B * np.log(p / self.p0) / (self.m_atom * self.Lv))
+
+    def T_lim(self, p_wall):
+        """P2-PE v2 surface limit: max(f_cap T_c, T_sat(p_wall)), held below T_c (boiling is suppressed until the liquid
+        reaches the saturation temperature of the wall pressure; no liquid-vapour surface above T_c)."""
+        return np.clip(self.T_sat(p_wall), self.T_cap, self.Tc * (1.0 - 1e-3))  # num (stay below the critical point)
+
+    def L_v_watson(self, T):
+        w = P.get("watson_exponent")
+        return self.Lv * ((1.0 - np.asarray(T, float) / self.Tc) / (1.0 - self.Tb / self.Tc)) ** w  # reg:watson_exponent
+
+    def pe_capacity_at(self, T):
+        T = np.asarray(T, float)
+        return self.psat(T) * self.m_atom / (K_B * T) * np.sqrt(GAMMA_V * K_B * T / self.m_atom)  # math
+
     @property
     def pe_capacity(self):
         """Sonic mass-flux capacity of the saturated state at T_cap, rho_sat c_s (monatomic), kg/m^2/s."""
@@ -237,8 +255,8 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
     Tg, hg = mat.h_table(T0)
     H = np.zeros((nr, nz))  # volumetric enthalpy rho*(h - h(T0)), J/m^3
     nt = int(round(t_end / dt))
-    out = {k: np.zeros((nt + 1, nr)) for k in ("Ts", "mdot", "Tv", "rhov", "uv", "I_inc", "q_abs", "q_overcap", "A", "mdot_bp", "mdot_pe")}
-    E = {k: np.zeros(nr) for k in ("inc", "abs", "vap_latent", "overcap", "mass", "pe_mass", "pe_latent")}
+    out = {k: np.zeros((nt + 1, nr)) for k in ("Ts", "mdot", "Tv", "rhov", "uv", "I_inc", "q_abs", "q_overcap", "A", "mdot_bp", "mdot_pe", "T_pe")}
+    E = {k: np.zeros(nr) for k in ("inc", "abs", "vap_latent", "overcap", "mass", "pe_mass", "pe_latent", "pe_blocked")}
     rho = mat.rho
     times = np.arange(nt + 1) * dt
     zface = np.concatenate([[0.0], np.cumsum(dz)])  # cell faces below the surface
@@ -255,10 +273,13 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
         tau = np.ones(nr) if shielding is None else np.clip(shielding(r, t), 0.0, 1.0)
         Told = T.copy()
         Tn = T.copy()
+        # P2-PE v2 (PREREG_v0 'P2-PE v2'): the surface limit rises with the wall pressure; otherwise the fixed cap
+        pw_now = np.zeros(nr) if wall_pressure is None else np.maximum(wall_pressure(r, t), 0.0)
+        Tlim = mat.T_lim(pw_now) if phase_explosion == "near_critical_v2" else np.full(nr, mat.T_cap)
         for _ in range(n_inner):
             # P1 polish (PREREG 2026-12-06): fluxes and the exported vapour state are evaluated at the capped surface
             # temperature, so the gas never receives a Knight state hotter than the declared cap
-            Ts = np.minimum(Tn[:, 0], mat.T_cap)
+            Ts = np.minimum(Tn[:, 0], Tlim)
             A = mat.absorptance(Ts)
             mdot, Tv, rv, uv = mat.knight(Ts)
             mdot_bp = mdot if wall_pressure is None else mat.knight(Ts, np.maximum(wall_pressure(r, t), 0.0))[0]
@@ -283,19 +304,43 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
         Tn = np.interp(H / rho, hg, Tg)
         # surface cap: clamp the first cell and book its excess enthalpy
         qo = np.zeros(nr)
-        Hcap = rho * np.interp(mat.T_cap, Tg, hg)
+        Hcap = rho * np.interp(Tlim, Tg, hg)
         over = H[:, 0] > Hcap
         if over.any():
-            qo[over] = (H[over, 0] - Hcap) * dz[0] / dt
-            H[over, 0] = Hcap
-            Tn[over, 0] = mat.T_cap
+            qo[over] = (H[over, 0] - Hcap[over]) * dz[0] / dt
+            H[over, 0] = Hcap[over]
+            Tn[over, 0] = Tlim[over]
         T = Tn
         liq = T >= mat.Tm
         nliq = np.where(liq.all(axis=1), nz, np.argmin(liq, axis=1))  # contiguous liquid cells from the surface
         melt_max = np.maximum(melt_max, zface[nliq])
         melt_hist[n] = melt_max  # v1x3 (review_1202 N2): running deepest liquid layer per ring at each step
         mpe = np.zeros(nr)
-        if phase_explosion == "near_critical":
+        if phase_explosion == "near_critical_v2":
+            # P2-PE v2: over-cap flux at the pressure-dependent limit T_lim removes liquid as saturated vapour at T_lim,
+            # m_pe = min(q_over / L_v(T_lim), rho_sat(T_lim) c_s(T_lim)) (Watson). No pressure gate is needed: by
+            # construction p_wall <= p_sat(T_lim) except where T_lim is held just below T_c (supercritical wall pressure);
+            # there no boiling surface exists and the energy stays booked as over-cap (reported, E['pe_blocked']).
+            if over.any():
+                Lw = mat.L_v_watson(Tlim)
+                mpe = np.minimum(qo / Lw, mat.pe_capacity_at(Tlim))
+                blocked = pw_now >= mat.psat(Tlim)
+                E["pe_blocked"] += np.where(blocked, qo, 0.0) * dt
+                mpe = np.where(blocked, 0.0, mpe)
+                E["pe_mass"] += mpe * dt
+                E["pe_latent"] += mpe * Lw * dt
+                qo = qo - mpe * Lw
+                # energy conservation: over-cap energy that is not carried away by ejecta (blocked by a supercritical
+                # wall pressure, or beyond the sonic capacity) is NOT discarded; it stays in the surface layer and
+                # conducts into the target or leaves later as ejecta once the wall pressure falls.
+                keep = qo > 0
+                if keep.any():
+                    H[keep, 0] += qo[keep] * dt / dz[0]
+                    T[keep, 0] = np.interp(H[keep, 0] / rho, hg, Tg)
+                    qo = np.zeros(nr)
+            out["mdot_pe"][n] = mpe
+            out["T_pe"][n] = Tlim
+        elif phase_explosion == "near_critical":
             # P2-PE (PREREG_v0 'P2-PE', registry phase_explosion_v2_model): the over-cap flux removes liquid at T_cap as
             # saturated vapour, m_pe = min(q_over / L_v(T_cap), rho_sat c_s); the rest stays booked as over-cap. The ejecta
             # state (T_cap, rho_sat, u = m_pe/rho_sat) is exported separately (mdot_pe); the Knight fields are unchanged.
@@ -322,7 +367,7 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
             qo = np.zeros(nr)
         # book exactly the fluxes used in the last implicit solve (A, mdot from the last inner iterate);
         # the vapour state reported to the gas phase is the same one
-        record(n, T[:, 0], I, tau, A, mdot, Tv, rv, uv, qo)
+        record(n, np.minimum(T[:, 0], Tlim) if phase_explosion == "near_critical_v2" else T[:, 0], I, tau, A, mdot, Tv, rv, uv, qo)
         E["inc"] += I * dt
         E["abs"] += A * tau * I * dt
         E["vap_latent"] += mdot_bp * mat.Lv * dt   # Knight evaporation (v1k: with back pressure); the phase-explosion part is booked above

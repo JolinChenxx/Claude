@@ -67,7 +67,7 @@ def main(argv=None):
         shield = lambda rr, tt: interp(np.stack([np.full_like(rr, tt), rr], -1))  # noqa: E731
     mat = tm.Material()
     pe_cfg = cfg.get("target", {}).get("phase_explosion", False)
-    pe = "near_critical" if pe_cfg == "near_critical" else bool(pe_cfg)   # P2-PE: string selects the near-critical source
+    pe = pe_cfg if pe_cfg in ("near_critical", "near_critical_v2") else bool(pe_cfg)   # P2-PE / P2-PE v2 (string)
     bp = bool(cfg.get("target", {}).get("back_pressure", False))
     relax_pwall = bool(a.relax_pwall or num.get("pwall_relax", False))
     pwall = None
@@ -129,9 +129,10 @@ def main(argv=None):
     Dt, Rt = np.maximum.accumulate(Dt), np.maximum.accumulate(Rt)
     keep = np.unique(np.linspace(0, len(o["t"]) - 1, min(len(o["t"]), 2001)).astype(int))  # num (table resolution)
     (a.out / "melt_history.csv").write_text("t_ns,D_m,R_m\n" + "".join(f"{o['t'][k] * 1e9:.4f},{Dt[k]:.6e},{Rt[k]:.6e}\n" for k in keep))  # math (s -> ns)
-    fields = {k: o[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A", "I_inc", "q_abs", "q_overcap", "mdot_bp", "mdot_pe")}
+    fields = {k: o[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A", "I_inc", "q_abs", "q_overcap", "mdot_bp", "mdot_pe", "T_pe")}
     np.savez_compressed(a.out / "target_source.npz", t=o["t"], r=r, trans_used=trans_used, pwall_used=pwall_used, **fields)
-    bin_keys = ("mdot", "Tv", "rhov", "uv", "Ts", "A") + (("mdot_pe",) if pe == "near_critical" else ())   # legacy tables unchanged
+    bin_keys = ("mdot", "Tv", "rhov", "uv", "Ts", "A") + (("mdot_pe",) if pe == "near_critical" else ()) \
+        + (("mdot_pe", "T_pe") if pe == "near_critical_v2" else ())   # legacy tables unchanged
     write_bin(a.out / "target_source.bin", {"t": o["t"], "r": r}, {k: fields[k] for k in bin_keys})
     meta = {"case": cfg["name"], "picard_iteration": it, "shielding_from": str(a.shielding) if a.shielding else None,
             "budget_J": E, "absorbed_fraction": E["abs"] / E["inc"], "overcap_fraction_of_absorbed": E["overcap"] / E["abs"],

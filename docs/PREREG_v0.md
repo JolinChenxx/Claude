@@ -780,3 +780,25 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - **Late light & width:** unrounded `|L730/L300 - exp|` and `|tau_L(300–630) - exp|` no larger than `T072 PE it8`'s unrounded errors (~`0.021` and ~`13 ns`); `>= 150 ns` trend log-RMSE `<= PE it8` (displayed `0.22`); existing `±10%` median `sigma_x` guard.
   - **Saturation below 300 ns:** lower mean absolute `n_sat` error vs experiment across `70, 80, 150, 160 ns`, AND zero new saturation at `180, 200, 250, 260 ns`. Report `0–60 ns` diagnostically under the project clock rule, and report pre-gain `L_rad(300)` alongside normalized light.
   - **Recoupling and stop:** use `T075` wall-pressure relaxation only if `T075` converges within its declared iteration cap and convergence criteria, comparing against the correspondingly relaxed thin control. On a persistent Picard cycle, report both endpoints and stop adoption. A failed guard remains a reported outcome for that radius.
+
+## P2-PE v2: pressure-consistent, energy-conserving surface closure, declared 2026-12-09 ~22:40 (UTC+8); user approved ("同意") before any run (review_1209)
+- **Why:** three-way review 1209. P2-PE gated the ejecta off where p_wall ≥ p_sat(0.9 T_c) and discarded the over-cap energy: ~87% of the PE energy, 10–13 µJ in T075. That breaks energy conservation at the surface. Thermodynamically, a wall pressure above p_sat suppresses boiling until the liquid reaches T_sat(p_wall).
+- **Model (no free parameter; registry watson_exponent; Clausius–Clapeyron as the existing source):**
+  - **Surface limit:** T_lim = clip(T_sat(p_wall), 0.9 T_c, 0.999 T_c), using the relaxed Picard wall pressure (T075 rule). Fluxes and the exported T_s use min(T_s, T_lim).
+  - **Over-cap flux above T_lim:** it leaves as saturated vapour at T_lim, m_pe = min(q_over / L_v,Watson(T_lim), ρ_sat(T_lim) c_s(T_lim)).
+  - **Energy conservation:** energy not carried away (beyond the sonic capacity, or blocked where p_wall ≥ p_sat(T_lim) at the critical-point bound) is **kept in the surface layer**. It conducts inward or leaves later; it is never deleted.
+  - **Gas side:** the ejecta state is (T_lim, ρ_sat(T_lim)), exported as `T_pe`, with the existing live gate p_cell < p_sat(T_pe). Mass and stagnation enthalpy only, as P2-PE.
+- **Offline replay** (24 rings, synthetic wall-pressure pulse, 30% transmission): energy residual 6e-13. At a 300 MPa peak, PE goes 0.15 → 0.87 ng and the discarded energy 2.1 µJ → 0. At 600 MPa, PE goes 0 → 0.39 ng, with the rest retained in the target.
+- **Runs (T077, racing, G0wr, from T075 it10, it11 → it13, T075 convergence criterion):**
+  - (i) v2 with thin NEC;
+  - (ii) v2 with nec_esc R100 (P2-rad tables).
+  - **Then:** the G0wrr member for the winner.
+- **Reading rule, declared before results**, at the converged iteration or the last-two bracket. **Goal = "at least T060 from 80 ns on":**
+  - **(a) Adopt v2 (and the NEC variant that wins)** if all hold:
+    - E_gas_abs/E_inc ≥ 0.30;
+    - shock log-RMSE ≤ 0.10;
+    - 80–250 ns L/L300 log-RMSE ≤ T060's value (computed with the same script on the same frames);
+    - mean |Δσz| (80–300 ns) ≤ 37 µm;
+    - n_sat at 150–250 ns ≤ T060's +100 per frame;
+    - late guards: L730/L300 and τ(300–630) errors no larger than T060's.
+  - **(b) If (a) fails:** report as tested; the stop rule of review_1209 applies.
