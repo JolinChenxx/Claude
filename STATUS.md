@@ -1,14 +1,13 @@
-﻿## 2026-12-09 17:35:21 +08:00 | T075/T076 read-only heartbeat
+Heartbeat 2026-12-09 18:05:11 +08:00 — active Plasma: T075 picard, T076 stage1. Live PLUTO ranks 48; mpiexec 3; python workers 3; sampled host CPU 74.4% (logical processors 64; exact core use unavailable). T075 latest t_ns=59.5 (it11); T076 C it5=594.99, PE it8 R100=592.48, PE it8 R50=800.00. Monitor exit 0, no new events. No handoff or ready card.
+## 2026-12-09 17:35:21 +08:00 | T075/T076 read-only heartbeat
 - T074 benchmark complete; T075 Picard it11 53.50 ns. T076 Stage 1 latest: C/R100 445.99 ns, PE/R100 490.49 ns, PE/R50 645.98 ns.
 - 64 live PLUTO ranks; measured 47.1/64 core-equivalents. One benchmark-related process matched command filter. monitor.py exit 0; no new actionable event, handoff, or ready T07 card; no alert sent.
 ## 2026-12-09 17:10:24 +08:00 | T075/T076 read-only heartbeat
 - T074 benchmark complete; T075 Picard it11 47.50 ns; T076 Stage 1 C/R100 332.48 ns, PE/R100 407.99 ns, PE/R50 468.97 ns. All active budgets advanced.
 - 64 live PLUTO ranks, sampled solver CPU 51.0/64 core-equivalents; no imaging/benchmark workers. Monitor exit 10: only NO PROGRESS on completed T075 it10 (800 ns); no new handoff or ready card, no alert.
-
 ## 2026-12-09 16:34:53 +08:00 | T075/T076 read-only heartbeat
 - T075 Picard it11 active (37 ns in budget.csv); T076 Stage 1 monitor says STALL?; budget latest: C/R100 224.49 ns, PE/R100 293.49 ns, PE/R50 291.49 ns.
 - Measured 64 PLUTO ranks; sampled process CPU ~56.9/64 physical-core equivalents. No imaging/benchmark workers identified. Monitor exit 0, EVENTS none; inbox empty; no actionable ready T07 card; no message sent.
-
 ## 2026-12-09 16:05:07 +08:00 | T075/T076 routine heartbeat
 - Active: T075 Picard Step 1 running (16 ranks, it10 at 800 ns; it11 launched); T076 Stage 1 running (48 ranks, ~48/64 allocated cores); measured total CPU 70.1% (not equivalent to core count). Latest active t_ns: T076 C it5 162.49, PE R100 it8 171.99, PE R50 it8 172.99 ns. T075 solver ranks not visible in current process snapshot; task supervisor active.
 - Monitor exit 0, EVENTS: none; no handoff or ready T07 card. No alert sent.
