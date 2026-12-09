@@ -1,4 +1,7 @@
-﻿- 2026-12-10 02:05:51 +08:00 (UTC+8) | PlasmaPlume: T077 it11 active (run_picard; 16 PLUTO ranks); current image/benchmark workers none. Sampled CPU 43.0% ~= 27.5/64 core-equivalents (4 samples ranged 34.1-57.2%). Latest active budget: T077/pe2_thin_G0wr/it11 t_ns=348.4831 ns; T075/T076 complete. monitor.py exit 0, EVENTS none (37 known); no new handoff/ready T07 card. Main-thread heartbeat queued; ws/artifacts untouched.
+﻿## 2026-12-10 02:06:03 +08:00 | routine heartbeat
+- Monitor exit 0, no new events; T077 it11 active under run_picard at latest reported t_ns=348.4831 ns, 16 PLUTO ranks. T075/T076 complete; no new handoff or ready card.
+- Capacity controller and MPI job remain active; reported system CPU 34.1–57.2% (~22–37/64 equivalents). No jobs/data changed; no ready card was started because none was reported.
+- 2026-12-10 02:05:51 +08:00 (UTC+8) | PlasmaPlume: T077 it11 active (run_picard; 16 PLUTO ranks); current image/benchmark workers none. Sampled CPU 43.0% ~= 27.5/64 core-equivalents (4 samples ranged 34.1-57.2%). Latest active budget: T077/pe2_thin_G0wr/it11 t_ns=348.4831 ns; T075/T076 complete. monitor.py exit 0, EVENTS none (37 known); no new handoff/ready T07 card. Main-thread heartbeat queued; ws/artifacts untouched.
 - 2026-12-10 01:35:33 +08:00 (UTC+8) | PlasmaPlume: T077 it11 active; 1 MPI job (16 ranks), measured 63.4/64 busy cores. Latest active budget: T077/pe2_thin_G0wr/it11 t_ns=217.9867 ns; T075/T076 runs complete. monitor.py exit 0; no new actionable event, handoff, or ready T07 card.
 - T075 it10 bfprobe exited rc=0 with 29 frames. Generated the three-member SA comparison figures, scorecard and L/L300+n_sat table; frames-first handoff committed and pushed to ws as 883e2923.
 - T077 it11 still active at t_ns=168.9905 with 16 PLUTO ranks; 3-s process CPU sample ~=14.74 core-equivalents. T075/T072 forward-fix images and both diagnostics are complete; no next T077 iteration started.
@@ -23,3 +26,4 @@
 - Two imaging pools (8 workers each), two configured 16-thread diagnostic chains and 8 test slots: 56/64 configured; measured host CPU 61% (~39/64 utilization-equivalent, not physical core occupancy). Latest t_ns: T075 it10/it11 and T072 PE it8 = 800; T076 C/R100, PE/R100, PE/R50 = 800.
 - Monitor exit 10; one alert queued for T077 GO and failed build/link retries. No ready T07* cards; no jobs changed.
 - T075 it11 reached 800 ns and exited rc=0 naturally; convergence driver ended, no it12 launched. T077-go.md absent; no T077 solver launched. Initial fresh build attempts exposed toolchain incompatibilities (legacy MinGW cannot read MS-MPI .lib; GCC 14 promotes upstream pointer warning to error). Current link/tests chain uses v1x6 flags, legacy GCC 5.1 compiled objects, Scade GCC 14 link; awaiting result.
+
