@@ -1137,3 +1137,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
     - T075 it10: 0.38; n_sat 820/760/732/560/0.
     - T077 it11: 0.24; n_sat 274/126/170/0/0.
     - The T060 v3 metrics file is not in the repo; Codex is asked for it.
+
+## 2026-12-10 07:20 UTC+8 — Cu budget audit: the bug-fixed runs lose ~40% of injected Cu from the start; T060 does not
+- results/T077/cu_balance.md. Cleanest window, 30 ns (condensation negligible):
+  - T060: M_Cu = gross source (0% missing);
+  - T075 it10: 40% of the gross Cu source is missing (1.01e-14 vs 1.68e-14 kg);
+  - T077 it11: 49% (3.64e-14 vs 7.14e-14).
+  - At 100–800 ns the 'net' definition double-counts droplet sinks (T060 becomes negative), so only the early window is taken as evidence.
+- Reading: this matches the astra 1209-D blocker. Mass and its enthalpy are injected into, or left in, cells the growing crater turns solid, and erased. The bug-fixed lineage (T06x+ with a growing crater) therefore throws away a large part of the ablated Cu and its energy. That is a strong candidate for the 'energy coupling deficit' found in review_1209.
+- Decision: the conservation patch (astra round 2, in progress) is now the critical path, then build v1x8. it12/it12b continue as diagnostic. T077 it11 is being re-imaged with v3_rim_kz (the quick-look was v2, not comparable).
