@@ -1,4 +1,9 @@
-﻿## 2026-12-09 09:02:31 +08:00 | T075 read-only heartbeat
+## 2026-12-09 09:36:23 +08:00 | T075/T076 read-only heartbeat
+- T075 Picard it10 running: 16 PLUTO ranks, 12.9 sampled CPU-core equivalents / 64 physical cores; latest t_ns=30.00. it9 reached 800.00 ns. No live imaging or benchmark workers.
+- T074 benchmark done; T076 Stage 1 launch handoff at origin/ws 411477c8 already acknowledged in main thread; no T076 workers observed, no ready T07x card, and no job changes by this pass.
+- Monitor exit 0; no new events or duplicate alert.
+
+## 2026-12-09 09:02:31 +08:00 | T075 read-only heartbeat
 - Monitor exit 0 (EVENTS none); no new actionable handoff/ready card. Origin/ws fetched read-only at 9698436c; T074/T075 workers inspected.
 - T075 it9 active: 16 PLUTO ranks; measured aggregate ~14.6 physical-core equivalents / 64 over 2 s. Latest budget t_ns=678.4711. No ws writes or job changes.
 - Monitor exit 0 (EVENTS none); T075 stalled-looking live job has 16 PLUTO ranks, sampled 114533.3 logical-core equivalents / 64 physical cores. No new handoff/ready card found.
