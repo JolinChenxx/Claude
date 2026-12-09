@@ -163,7 +163,10 @@ def _formal(kap: np.ndarray, S: np.ndarray, ds: np.ndarray) -> np.ndarray:
     prefix = np.cumsum(tau, axis=1)
     cum_in = prefix - tau                              # sum_{j<i}
     tot_half = prefix[:, -1:]                          # sum over all shells (one half)
-    beyond_near = tot_half - prefix                   # sum_{j>i}
+    # sum_{j>i} as a shifted reverse cumulative sum (astra 1209-A: tot_half - prefix cancels catastrophically after a
+    # very opaque inner shell and can erase the foreground depth of an outer emitting shell)
+    rev = np.cumsum(tau[:, ::-1], axis=1)[:, ::-1]     # sum_{j>=i}
+    beyond_near = np.concatenate([rev[:, 1:], np.zeros_like(rev[:, :1])], axis=1)
     contrib = S[None] * (-np.expm1(-tau))
     I_near = (contrib * np.exp(-beyond_near)).sum(1)
     I_far = (contrib * np.exp(-(tot_half + cum_in))).sum(1)

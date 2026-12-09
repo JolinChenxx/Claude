@@ -196,3 +196,14 @@ def test_p1_T_from_p_inverts_the_eos_table():
     rho = np.array([1e-3, 0.1, 3.0]); T = np.array([800.0, 1.2e4, 4.0e4]); Y = np.array([0.0, 0.5, 0.97])
     p = 10.0 ** lp(np.stack([np.log10(rho), np.log10(T), Y], -1))
     assert np.allclose(T_from_p(d, rho, p, Y), T, rtol=1e-8)
+
+
+def test_formal_foreground_after_opaque_shell():
+    """astra 1209-A: an opaque inner shell must not erase the foreground depth of an outer emitting shell."""
+    import numpy as np
+    tau_sh = np.array([1e17, 1.0, 1.0])
+    S = np.array([0.0, 1.0, 0.0])
+    ds = np.ones((1, 3))
+    out = fw._formal(tau_sh[:, None], S[:, None], ds)[0, 0]
+    # near half: shell 1 emits (1 - e^-1) attenuated by shell 2 (e^-1); far half is behind the opaque core
+    assert abs(out - (1 - np.exp(-1)) * np.exp(-1)) < 1e-12
