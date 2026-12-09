@@ -1,11 +1,13 @@
-﻿## 2026-12-10 00:36:11 +08:00 | T077 and bfprobe active
+- 2026-12-10 01:05:02 +08:00 — T074–T076 monitor: completion events reported; no handoff. Live PLUTO/MPI process count 17 (measured process count, not core-equivalent); sampled T075/T076 budget tails t_ns=800. Monitor exit 0; no active simulation progress confirmed.
+## 2026-12-10 00:36:11 +08:00 | T077 and bfprobe active
 - Monitor exit 0, EVENTS none (37 known); T077 it11 remains active at latest reported t_ns=95.49328, 16 PLUTO ranks. The 16-worker T075 it10 bfprobe is running; capacity controller also present. Known solver+probe allocation is 32/64 slots; no new ready T07 card or handoff.
 - Leave both jobs running. Frames-first figure, scorecard and requested metrics await bfprobe completion; no additional work started this pass.
 ## 2026-12-10 00:35:49 +08:00 | T077 it11 heartbeat
 - Active stage: T077 it11 solver (16 PLUTO ranks), T075 it10 bfprobe (16 image workers), plus capacity controller; 32/64 configured worker slots, measured Windows system-wide CPU sample not taken (no reliable instantaneous core-equivalent counter used).
 - Latest T077 budget t_ns=95.49328 at 00:35:03 +08:00; monitor exit 0, EVENTS none, 37 known alerts; no fresh handoff or ready active T07 card. Alert queued to main thread for scheduled heartbeat.
 ## 2026-12-10 00:07:44 +08:00 | Started lower-priority bfprobe
-- Previous T075/T072 forward-fix imaging and both P1 diag chains finished rc=0, freeing slots. Started 16-worker read-only T075_it10_bfprobe to esults/T075/it10_bfprobe; background PID=13868, no output files at initial 17 s check.
+- Previous T075/T072 forward-fix imaging and both P1 diag chains finished rc=0, freeing slots. Started 16-worker read-only T075_it10_bfprobe to 
+esults/T075/it10_bfprobe; background PID=13868, no output files at initial 17 s check.
 - T077 it11 remains active on 16 PLUTO ranks, latest t_ns=66.99863; a 3-s sample showed about 12.9 logical-core equivalents across PLUTO ranks, so the earlier STALL? was a quiet-output alert, not evidence of zero compute. Configured allocated load now 32/64 (16 solver + 16 probe); capacity controller also present, no protected jobs touched.
 - After probe exits, generate frames first, then scorecard and requested L/L300 and n_sat values at 50/80/150/180 ns. No next T077 iteration started.
 - 2026-12-10 00:05:07 +08:00 — T077 active; 16 PLUTO ranks + capacity worker, CPU sampled 61–63% (~39–41/64 core-equivalent); latest active t=64.50 ns (T077 it11). Monitor exit 10: new finishes and T077 stall warning reported to main thread; no unacknowledged handoff/ready card.
@@ -27,16 +29,3 @@
 - Monitor exit 10; one alert queued for T077 GO and failed build/link retries. No ready T07* cards; no jobs changed.
 ## 2026-12-09 22:45 +08:00 | T077 build repair + imaging fix audit
 - T075 it11 reached 800 ns and exited rc=0 naturally; convergence driver ended, no it12 launched. T077-go.md absent; no T077 solver launched. Initial fresh build attempts exposed toolchain incompatibilities (legacy MinGW cannot read MS-MPI .lib; GCC 14 promotes upstream pointer warning to error). Current link/tests chain uses v1x6 flags, legacy GCC 5.1 compiled objects, Scade GCC 14 link; awaiting result.
-- Re-imaging T075 it10 and T072 PE it8 with forward-fix, 8 workers each; P1 diagnostics still running, 16 threads each. Allocated slots 32 diagnostics + 16 imaging + 8 build/tests = 56/64; no active solver ranks.
-## 2026-12-09 22:35:23 +08:00 | T075/T077 monitor
-- T075 Picard finished successfully at it11, t_ns=800; T077 v1x7 build/tests finished exit 1. No PLUTO ranks observed; two emission-layer Python workers (T075 it10, T060 it2) plus one capacity monitor; exact worker core allocation not measured (0 solver ranks / 64).
-- Latest active budget t_ns: T075 it11=800; T076 C/R100=800, PE/R100=800, PE/R50=800. monitor.py exit 10; new events queued once to main thread. No ready T07* card; T077 already running. Untracked artifacts left untouched.
-## 2026-12-09 22:23 +08:00 | T077 build + T075 diagnostics
-- T077 v1x7 build/C-kernel/full-pytest chain started in background; GO note not present, so no T077 MPI launched. T075 it11 active at t_ns=744.469 ns and untouched; T075 it10 frames/scorecard pushed (ws 595e5048).
-- T060 it2 and T075 it10 diagnostic chains still running (16 threads each). Allocated slots: 16 solver + 32 diagnostics + 8 build = 56/64. Eight available; Stage 2 not started.
-## 2026-12-09 22:04:03 +08:00 | T075 it11 + P1 diagnostics
-- T075 Picard it11 active: 16 live PLUTO ranks (16/64 allocated); latest available budget is it10 t_ns=800. No it11 budget.csv exposed yet.
-- P1 diagnostic chains active on T075 it10 and T060 it2, each 16 threads; allocated total 48/64. Aggregate CPU sample ~79% (not a core-count measure).
-- Monitor attempt failed (exit 9009: bare python unavailable); not retried. No handoff and no ready T074/T075/T076 card, so none started.
-## 2026-12-09 21:54 +08:00 | T075 it10 / P1 diagnostics
-
