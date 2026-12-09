@@ -1,4 +1,7 @@
-﻿## 2026-12-10 00:07:44 +08:00 | Started lower-priority bfprobe
+﻿## 2026-12-10 00:35:49 +08:00 | T077 it11 heartbeat
+- Active stage: T077 it11 solver (16 PLUTO ranks), T075 it10 bfprobe (16 image workers), plus capacity controller; 32/64 configured worker slots, measured Windows system-wide CPU sample not taken (no reliable instantaneous core-equivalent counter used).
+- Latest T077 budget t_ns=95.49328 at 00:35:03 +08:00; monitor exit 0, EVENTS none, 37 known alerts; no fresh handoff or ready active T07 card. Alert queued to main thread for scheduled heartbeat.
+## 2026-12-10 00:07:44 +08:00 | Started lower-priority bfprobe
 - Previous T075/T072 forward-fix imaging and both P1 diag chains finished rc=0, freeing slots. Started 16-worker read-only T075_it10_bfprobe to esults/T075/it10_bfprobe; background PID=13868, no output files at initial 17 s check.
 - T077 it11 remains active on 16 PLUTO ranks, latest t_ns=66.99863; a 3-s sample showed about 12.9 logical-core equivalents across PLUTO ranks, so the earlier STALL? was a quiet-output alert, not evidence of zero compute. Configured allocated load now 32/64 (16 solver + 16 probe); capacity controller also present, no protected jobs touched.
 - After probe exits, generate frames first, then scorecard and requested L/L300 and n_sat values at 50/80/150/180 ns. No next T077 iteration started.
