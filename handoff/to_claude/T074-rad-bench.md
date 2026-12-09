@@ -1,1 +1,0 @@
-T074 benchmark completed: damping tests passed (2/2), six finite snapshot rows were produced, and static-ray conservation residual is at most 4.06e-15. The script does not serialize its Doppler-mode conservation residual, so that check remains unverified in the deliverables; report and results are ready for review.

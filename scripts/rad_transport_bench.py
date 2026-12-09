@@ -531,6 +531,7 @@ def main(argv=None):
             ray_doppler_esc_core=ray_res["doppler"]["esc_core"],
             ray_doppler_esc_tot=ray_res["doppler"]["esc_tot"],
             ray_doppler_shell_abs_frac=ray_res["doppler"]["shell_abs_frac"],
+            ray_doppler_cons_err=ray_res["doppler"]["cons_err"],
             **ov,
         )
         rows.append(row)
