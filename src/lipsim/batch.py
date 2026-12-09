@@ -251,22 +251,49 @@ def run_one(spec: dict, batch: dict, dry: bool = False) -> dict:
     # Picard continuation (STATE 2026-11-18): start at iteration `start_it` using the finished run `prev_run`
     # (directory of iteration start_it-1) as the shielding input; the iteration count itself is unchanged.
     prev = Path(spec["prev_run"]) if spec.get("prev_run") else None
+    fixed_src = Path(spec["fixed_source_dir"]) if spec.get("fixed_source_dir") else None
     it_start = int(spec.get("start_it", 0))
-    if (it_start > 0) != (prev is not None):
+    if fixed_src is None and (it_start > 0) != (prev is not None):
         raise ValueError(f"{spec['id']}: start_it > 0 requires prev_run and vice versa")
+    if fixed_src is not None and int(spec.get("picard", it_start)) != it_start:
+        raise ValueError(f"{spec['id']}: fixed_source_dir requires single-iteration picard == start_it")
     for it in range(it_start, int(spec.get("picard", 0)) + 1):
         rd = root / spec["id"] / f"it{it}"
         (rd / "lip_tables").mkdir(parents=True, exist_ok=True)
+        tables_dir = Path(spec.get("tables", batch["tables"]))
         for f in ("eos.bin", "opt.bin"):
-            shutil.copy2(Path(spec.get("tables", batch["tables"])) / f, rd / "lip_tables" / f)
+            shutil.copy2(tables_dir / f, rd / "lip_tables" / f)
         src_out = rd / "source"
-        cmd = [sys.executable, "-m", "lipsim.target.build", "--case", str(REPO / spec["case"]), "--out", str(src_out),
-               "--t-end-ns", str(spec["tstop_ns"])]   # P1 polish: the target source covers the whole hydro run
-        if prev is not None:
-            cmd += ["--shielding", str(prev)]
-        if not dry:
-            subprocess.run(cmd, check=True, cwd=REPO, env=sub_env)
-            shutil.copy2(src_out / "target_source.bin", rd / "lip_tables/target_source.bin")
+        if fixed_src is not None:
+            src_out.mkdir(parents=True, exist_ok=True)
+            if not dry:
+                src_bin = fixed_src / "target_source.bin"
+                lt_bin = fixed_src.parent / "lip_tables" / "target_source.bin"
+                if src_bin.exists() and lt_bin.exists():
+                    if _sha(src_bin) != _sha(lt_bin):
+                        raise ValueError(f"{spec['id']}: target_source.bin mismatch between {src_bin} and {lt_bin}")
+                if not src_bin.exists():
+                    src_bin = lt_bin
+                copied = {}
+                shutil.copy2(src_bin, src_out / "target_source.bin")
+                shutil.copy2(src_bin, rd / "lip_tables" / "target_source.bin")
+                copied["target_source.bin"] = {"src": str(src_bin), "sha256": _sha(rd / "lip_tables" / "target_source.bin")}
+                for fn in ("source_meta.json", "melt_history.csv"):
+                    fp = fixed_src / fn
+                    if fp.exists():
+                        shutil.copy2(fp, src_out / fn)
+                        copied[fn] = {"src": str(fp), "sha256": _sha(src_out / fn)}
+                copied["eos.bin"] = {"src": str(tables_dir / "eos.bin"), "sha256": _sha(rd / "lip_tables" / "eos.bin")}
+                copied["opt.bin"] = {"src": str(tables_dir / "opt.bin"), "sha256": _sha(rd / "lip_tables" / "opt.bin")}
+                (rd / "fixed_source_manifest.json").write_text(json.dumps(copied, indent=2), encoding="utf-8")
+        else:
+            cmd = [sys.executable, "-m", "lipsim.target.build", "--case", str(REPO / spec["case"]), "--out", str(src_out),
+                   "--t-end-ns", str(spec["tstop_ns"])]   # P1 polish: the target source covers the whole hydro run
+            if prev is not None:
+                cmd += ["--shielding", str(prev)]
+            if not dry:
+                subprocess.run(cmd, check=True, cwd=REPO, env=sub_env)
+                shutil.copy2(src_out / "target_source.bin", rd / "lip_tables/target_source.bin")
         mvap, hmelt, rmelt = 0.0, 0.0, 0.0
         if not dry and (src_out / "source_meta.json").exists():
             sm = json.loads((src_out / "source_meta.json").read_text())

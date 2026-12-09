@@ -45,41 +45,9 @@ A0 = 5.29177210903e-11   # math (Bohr radius, m)
 RY_EV = 13.605693122994  # math (Rydberg energy, eV)
 MASS_AMU = {"Cu": P.get("A_Cu"), **P.get("atomic_weights_air")}
 
-_UG, _WG = np.polynomial.legendre.leggauss(16)  # num (quadrature order)
-_U = 0.5 * (_UG + 1.0)
-_W = 0.5 * _WG
-
-
-def beta_sphere(t):
-    """Exact volume- and angle-averaged uniform-sphere escape probability:
-    beta(t) = (3 / (2 t)) * int_0^1 u (1 - exp(-2 t u)) du, using expm1 for stability."""
-    t_arr = np.asarray(t, float)
-    out = np.empty_like(t_arr)
-    sm = t_arr < 1e-4  # num (Taylor cutoff)
-    if np.any(sm):
-        ts = t_arr[sm]
-        out[sm] = 1.0 - 0.75 * ts + 0.4 * ts ** 2 - ts ** 3 / 6.0  # math
-    if np.any(~sm):
-        tl = t_arr[~sm]
-        val = np.sum(_W[None, :] * _U[None, :] * (-np.expm1(-2.0 * tl[:, None] * _U[None, :])), axis=1)
-        out[~sm] = 1.5 * val / tl  # math
-    return out
-
-
-def line_gamma_L_hz(log_grad, log_gstark, Ek_eV, chi_eV, z, ne_m3, T_K):
-    """Lorentz HWHM [Hz] from Kurucz radiative + Stark damping; Cowley fallback only where NaN."""
-    ne_cm3 = ne_m3 * 1e-6  # math
-    has_g = np.isfinite(log_grad) & (log_grad != 0.0)
-    g_rad = np.where(has_g, 10.0 ** np.where(has_g, log_grad, 0.0), 0.0)
-    has_s = np.isfinite(log_gstark) & (log_gstark != 0.0)
-    g_stk_kz = np.where(has_s, (10.0 ** np.where(has_s, log_gstark, -10.0)) * ne_cm3 * (np.maximum(T_K, 100.0) / 1e4) ** (1.0 / 6.0), 0.0)  # math
-    # Cowley (1971) fallback strictly for lines missing Kurucz Stark damping
-    E_bind = np.maximum(chi_eV - Ek_eV, 0.5)  # num
-    n_eff2 = (z + 1) ** 2 * RY_EV / E_bind
-    kT_eV = np.maximum(K_B * T_K / E_CH, 0.05)  # num
-    g_stk_cowley = 16.0 * (np.pi / 3.0) ** 1.5 * (HBAR / M_E) * A0 * ne_m3 * np.sqrt(RY_EV / kT_eV) * (n_eff2 ** 2 / (z + 1) ** 2) * 0.2  # math (rad/s FWHM)
-    g_stk = np.where(has_s, g_stk_kz, g_stk_cowley)
-    return (g_rad + g_stk) / (4.0 * np.pi), ~has_s  # math (rad/s FWHM -> Hz HWHM)
+beta_sphere = props.beta_sphere
+line_gamma_L_hz = props.line_gamma_L_hz
+_sphere_esc_vec = props.sphere_escape_factor
 
 
 def _interp_opt(tables_dir: Path, field: str):
@@ -109,27 +77,6 @@ def _load_all_lines():
         lgs = np.full(len(L.A), np.nan) if L.log_gstark is None else np.asarray(L.log_gstark, float)
         entries.append((el, int(z), wl_m, L.A, L.Ei, L.Ek, L.gi, L.gk, lgr, lgs, chi_map[el][int(z)], MASS_AMU[el] * AMU))
     return entries
-
-
-_XG = np.sinh(np.linspace(0.0, 9.0, 180)) * 0.05  # num (Doppler-unit half-grid for beta_sphere)
-_SG = 1.0 / np.sqrt(2.0)
-
-
-def _sphere_esc_vec(tau_D, a_v, tau_c=None):
-    res = np.ones_like(tau_D, float)
-    m = (tau_D > 1e-3) if tau_c is None else ((tau_D > 1e-3) | (tau_c > 1e-3))  # num
-    idx = np.where(m)[0]
-    for k0 in range(0, len(idx), 2000):  # num (chunk size)
-        sl = idx[k0:k0 + 2000]
-        tD = tau_D[sl][:, None]
-        av = a_v[sl][:, None]
-        px = voigt_profile(_XG[None, :], _SG, av)
-        t_tot = tD * (px * np.sqrt(np.pi))
-        if tau_c is not None:
-            t_tot = t_tot + tau_c[sl][:, None]
-        B = beta_sphere(t_tot.ravel()).reshape(t_tot.shape)
-        res[sl] = 2.0 * np.trapezoid(px * B, _XG, axis=1)
-    return np.clip(res, 0.0, 1.0)
 
 
 def _sphere_overlap_check(rho_c, T_c, Y_c, entries, R_list_um=(50.0, 100.0, 200.0)):
@@ -175,19 +122,24 @@ def _sphere_overlap_check(rho_c, T_c, Y_c, entries, R_list_um=(50.0, 100.0, 200.
     sel = sel[np.argsort(sel[:, 0])]
     nu0, eps0, kint0, dnuD0, gL0 = sel.T
     sig_nu = dnuD0 / np.sqrt(2.0)  # math
-    # Build adaptive union frequency grid around every selected line
+    # Build adaptive wing-converged union frequency grid around every selected line
     pts = []
-    u_loc = np.sinh(np.linspace(-7.0, 7.0, 65)) * 0.10  # num
+    u_loc = np.sinh(np.linspace(-10.5, 10.5, 105)) * 0.05  # num (spans +-908*hw for wing convergence)
+    hw_arr = 0.5346 * gL0 + np.sqrt(0.2166 * gL0 ** 2 + (np.sqrt(np.log(2.0)) * dnuD0) ** 2)
+    R_max_m = max(R_list_um) * 1e-6  # math
     for j in range(len(nu0)):
-        hw = 0.5346 * gL0[j] + np.sqrt(0.2166 * gL0[j] ** 2 + (np.sqrt(np.log(2.0)) * dnuD0[j]) ** 2)
-        pts.append(nu0[j] + hw * u_loc)
+        tau_D_j = (kint0[j] / (np.sqrt(np.pi) * dnuD0[j])) * R_max_m
+        dnu_tau1 = np.sqrt(max(tau_D_j * (gL0[j] / dnuD0[j]), 0.0) / np.sqrt(np.pi)) * dnuD0[j]
+        sc = max(hw_arr[j], dnu_tau1 / 50.0)  # num
+        pts.append(nu0[j] + sc * u_loc)
     nu_grid = np.unique(np.concatenate(pts))
     nu_grid = nu_grid[nu_grid > 1e12]  # num (positive frequency guard)
-    # Accumulate total line opacity kappa_line(nu_grid) locally around each line (±200 hw)
+    # Accumulate total line opacity kappa_line(nu_grid) locally around each line
     kap_line = np.zeros_like(nu_grid)
     for j in range(len(nu0)):
-        hw = 0.5346 * gL0[j] + np.sqrt(0.2166 * gL0[j] ** 2 + (np.sqrt(np.log(2.0)) * dnuD0[j]) ** 2)
-        span = max(300.0 * hw, 20.0 * dnuD0[j])  # num
+        tau_D_j = (kint0[j] / (np.sqrt(np.pi) * dnuD0[j])) * R_max_m
+        dnu_tau1 = np.sqrt(max(tau_D_j * (gL0[j] / dnuD0[j]), 0.0) / np.sqrt(np.pi)) * dnuD0[j]
+        span = max(1200.0 * hw_arr[j], 40.0 * dnu_tau1, 20.0 * dnuD0[j])  # num
         i0 = int(np.searchsorted(nu_grid, nu0[j] - span, "left"))
         i1 = int(np.searchsorted(nu_grid, nu0[j] + span, "right"))
         if i1 > i0:
@@ -199,20 +151,28 @@ def _sphere_overlap_check(rho_c, T_c, Y_c, entries, R_list_um=(50.0, 100.0, 200.
     x_l = np.minimum(H * nu0 / (K_B * T_c), 500.0)
     kap_c0 = sum(props._K(nu0, T_c, k) * ne * nion[k] for k in nion if nion[k] > 0) * np.expm1(x_l)
     thin_grid = float(np.trapezoid(kap_line * B_nu, nu_grid))
-    out = {"cowley_frac": cowley_power / tot_thin, "n99_lines": int(n99), "thin_grid_ratio": thin_grid / float(eps0.sum())}
+    cont_sr = props.nec_continuum(st)
+    out = {
+        "cowley_frac": cowley_power / tot_thin,
+        "cont_share_thin": cont_sr / max(tot_thin + cont_sr, 1e-300),
+        "n99_lines": int(n99),
+        "thin_grid_ratio": thin_grid / float(eps0.sum()),
+    }
     for R_um in R_list_um:
         R = R_um * 1e-6  # math
         tau_D = (kint0 / (np.sqrt(np.pi) * dnuD0)) * R
         a_v = gL0 / dnuD0
         f_iso = float((eps0 * _sphere_esc_vec(tau_D, a_v, None)).sum() / eps0.sum())
         f_c = float((eps0 * _sphere_esc_vec(tau_D, a_v, kap_c0 * R)).sum() / eps0.sum())
-        # Unified grid: line-only overlap vs line + continuum excess over continuum-only
+        # Unified grid: line-only overlap vs line + continuum (both line-only excess and total-minus-continuum)
         q_ovlp_no_c = float(np.trapezoid(kap_line * B_nu * beta_sphere(kap_line * R), nu_grid))
+        q_ovlp_line_with_c = float(np.trapezoid(kap_line * B_nu * beta_sphere((kap_line + kap_c) * R), nu_grid))
         q_tot = float(np.trapezoid((kap_line + kap_c) * B_nu * beta_sphere((kap_line + kap_c) * R), nu_grid))
         q_con = float(np.trapezoid(kap_c * B_nu * beta_sphere(kap_c * R), nu_grid))
         out[f"iso_R{int(R_um)}"] = f_iso
         out[f"con_R{int(R_um)}"] = f_c
         out[f"ovlp_noC_R{int(R_um)}"] = q_ovlp_no_c / max(thin_grid, 1e-300)
+        out[f"ovlp_lineC_R{int(R_um)}"] = q_ovlp_line_with_c / max(thin_grid, 1e-300)
         out[f"ovlp_C_R{int(R_um)}"] = (q_tot - q_con) / max(thin_grid, 1e-300)
     return out
 
