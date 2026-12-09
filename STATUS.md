@@ -1,4 +1,5 @@
-﻿- 2026-12-10 03:07:03 +08:00 — active T077 it11 (Picard worker), latest t_ns=680.50; measured CPU load=57% (about 36/64 physical cores). Monitor events: none (exit 0); no new handoffs or ready T07 cards; no actionable message sent.
+- 2026-12-10 03:35:26 +08:00 — T074/T075/T076+ heartbeat; latest finished event T077_pe2_thin_it11 exit 0. Active task stage: T075/T076 appear complete, T077 follow-up; measured CPU approximately 30/64 cores. Latest budget t_ns: 800 (T077 pe2_thin_G0wr/it11).
+- 2026-12-10 03:07:03 +08:00 — active T077 it11 (Picard worker), latest t_ns=680.50; measured CPU load=57% (about 36/64 physical cores). Monitor events: none (exit 0); no new handoffs or ready T07 cards; no actionable message sent.
 
 ## 2026-12-10 02:36:10 +08:00 | routine heartbeat
 - Monitor exit 0, no fresh events; T077 it11 active at reported t_ns=509.9919, 16 PLUTO ranks. T075/T076 complete; no image/benchmark workers reported.
@@ -28,5 +29,3 @@
 - T075 it10 and T072 PE it8 re-imaging remain active; T060/T075 diagnostic chains remain active. No probe image, frame figure or scorecard yet; start the requested probe when 16 slots are free, then produce the frames-first handoff. No other card advanced.
 - Monitor exit 10: T075_picard finished rc=0 at its authorized it11/800 ns endpoint; T077 final pytest event remains the known 92-pass, one legacy optics table-roundtrip mismatch. T077 GO build was separately rebuilt and verified before launch. T077 it11 remains active via driver, 16 ranks, latest t_ns=28.49927; no exitcode. T075 was not touched.
 - Configured load remains 16 T077 solver + 16 forward-fix imaging + 32 diagnostic thread slots = 64/64; T075 it10 re-image remains active. No next T077 iteration started; frames-first follows natural completion. No other ready card advanced.
-- Verified current v1x7 executable and preflight; 2 C tests and 14 targeted regression tests passed. Full pytest result remains 92 passed / 1 legacy optics table-roundtrip mismatch; no fixture or physics edits. T077 it11 is active via convergence driver (16 PLUTO ranks); latest budget t_ns=26.99871, return code pending. T075 it11 was not touched.
-- Configured allocations: 16 T077 solver + 2脳8 forward-fix imaging + 2脳16 diagnostic chains = 64/64 slots; no next T077 iteration started. Wait for it11 completion, then quick-look/frames first before considering it12. Inbox empty; no other ready card started because this pass is continuing the active T077 iteration.
