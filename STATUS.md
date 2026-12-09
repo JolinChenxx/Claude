@@ -1,13 +1,21 @@
-﻿## 2026-12-10 06:35:50 +08:00 | T077 it12 pair running
+## 2026-12-10 06:36:09 +08:00 | T077 it12 pair running
+- Active: primary it12 at 55.50 ns and r25 hedge at 59.50 ns; 16 PLUTO ranks each (32 total). No fresh CPU utilization measurement this pass.
+- monitor.py exit 0, EVENTS none (37 known). No new handoff or ready card; no ws/job/card changes.
+
+## 2026-12-10 06:35:50 +08:00 | T077 it12 pair running
 - Active stage: primary it12 + hedge, 32 PLUTO ranks observed; measured system CPU 45.2% (~28.9/64 physical-core equivalents).
 - Latest t_ns: primary 55.499, hedge 59.499; monitor exit 0, EVENTS none (37 known). No new handoff/ready card; ws/jobs/cards unchanged; artifacts untouched.
 
 - Active: primary it12 at 48 ns and r25 hedge at 50 ns; 16 PLUTO ranks each (32 total). No fresh CPU utilization measurement this pass.
 - monitor.py exit 0, EVENTS none (38 known). No new handoff or ready card; no ws/job/card changes.
 
+
+
 ## 2026-12-10 06:05:36 +08:00 | PlasmaPlume T074+ heartbeat
 - Active stage: T077 iteration it12 primary + hedge (2 Python drivers, 2×16 Pluto MPI ranks); measured CPU load 93.5% (system-wide, not a direct core count; 32 Pluto ranks observed). Latest checked T075/T076 budget.csv t_ns=800 ns.
 - Monitor exit 10; reported events were known/historical only, no new T074+ actionable event; inbox empty and no ready T07 card. No ws/job/card changes. Queued concise heartbeat to main thread.
+
+
 
 
 
@@ -19,9 +27,13 @@
 
 
 
+
+
 ## 2026-12-10 05:35:29 +08:00 | T077 it12 pair running
 - Active stage: primary it12 and r25 hedge each running 16 PLUTO ranks (32 total); no imaging or benchmark workers observed. Measured total CPU 0% (~0/64 physical-core equivalents).
 - Latest budget t_ns: primary 3.799884e+001, hedge 3.949978e+001; monitor.py exit 0, EVENTS none (36 known). No new handoff or ready T07 card; no actionable alert queued. ws untouched; untracked artifacts left untouched.
+
+
 
 
 
