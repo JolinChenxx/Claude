@@ -101,3 +101,25 @@ def test_p2pe_v2_limit_equals_cap_below_psat_cap():
     mat = tm.Material()
     assert np.allclose(mat.T_lim(np.array([1e5, 0.5 * float(mat.psat(mat.T_cap))])), mat.T_cap)
     assert abs(float(mat.T_sat(mat.psat(7500.0))) - 7500.0) < 1e-6
+
+
+def test_p2pe_v2_gate_interior_bound_and_release():
+    """astra 1209-B: coexistence admits ejection (no roundoff gate); above the critical bound nothing leaves while the
+    pressure is high; retained energy is released as ejecta after depressurisation."""
+    import numpy as np
+    from lipsim.target import model as tm
+    las = tm.Laser(0.4e-3, 22e-6, 60e-9)
+    mat = tm.Material()
+    r = np.array([0.0, 3e-6])
+    sh = lambda rr, tt: np.ones_like(rr)  # noqa: E731
+    pmax = float(mat.psat(mat.T_lim_max))
+    for p in (3.0e8, np.nextafter(3.0e8, 0.0)):   # interior coexistence pressures, adjacent floats
+        o = tm.run(las, mat, r, t_end=120e-9, dt=0.1e-9, shielding=sh, phase_explosion="near_critical_v2",
+                   wall_pressure=lambda rr, tt, p=p: np.full_like(rr, p))
+        assert o["E_area"]["pe_mass"][0] > 0
+    hi = lambda rr, tt: np.full_like(rr, 2.0 * pmax if tt < 150e-9 else 1e5)  # noqa: E731
+    o = tm.run(las, mat, r, t_end=300e-9, dt=0.1e-9, shielding=sh, phase_explosion="near_critical_v2", wall_pressure=hi)
+    t = o["t"]
+    assert np.allclose(o["mdot_pe"][(t > 0) & (t < 149e-9)], 0.0)        # blocked while supercritical
+    assert o["mdot_pe"][t > 151e-9].max() > 0                             # released afterwards
+    assert np.allclose(o["E_area"]["overcap"], 0.0, atol=1e-12)

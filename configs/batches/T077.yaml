@@ -1,5 +1,5 @@
 # T077: P2-PE v2 race (PREREG_v0 'P2-PE v2', user approved 2026-12-09). v1x7 build (T_pe field), pwall-relaxed Picard
-# seeded from T075 it10 (same geometry), it11 -> it13; stop early on the T075 criterion.
+# seeded from T075 it10 (same geometry), it11 -> it13; run through the T075 per-iteration convergence driver (stop early).
 name: T077
 pluto_exe: D:/sim_tools/pluto_lip/build_v1x7/mpi/pluto.exe
 mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
@@ -8,4 +8,5 @@ root: D:/sim_runs/T077
 numerics:
   runs:
     - {id: pe2_thin_G0wr, case: configs/cases/v1rsxgpe2_pr_high.yaml, grid: G0wr, nec: thin, tstop_ns: 800, procs: 16, picard: 13, start_it: 11, prev_run: D:/sim_runs/T075/high_xg4pe_pr_C_G0wr/it10, src_on: 1, rmax_par: 1000}
-    - {id: pe2_R100_G0wr, case: configs/cases/v1rsxgpe2_pr_high.yaml, grid: G0wr, nec: trap, tables: D:/sim_runs/tables/v1e_kz_R100, tstop_ns: 800, procs: 16, picard: 13, start_it: 11, prev_run: D:/sim_runs/T075/high_xg4pe_pr_C_G0wr/it10, src_on: 1, rmax_par: 1000}
+    # pe2_R100 dropped: astra 1209-A NO-GO for nec_esc (ray benchmark misses Voigt wings)
+    # - {id: pe2_R100_G0wr, case: configs/cases/v1rsxgpe2_pr_high.yaml, grid: G0wr, nec: trap, tables: D:/sim_runs/tables/v1e_kz_R100, tstop_ns: 800, procs: 16, picard: 13, start_it: 11, prev_run: D:/sim_runs/T075/high_xg4pe_pr_C_G0wr/it10, src_on: 1, rmax_par: 1000}

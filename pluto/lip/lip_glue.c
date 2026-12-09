@@ -499,7 +499,13 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           double Tc = g_inputParam[DROP_TCAP], Tb = g_inputParam[COND_TB] > 0.0 ? g_inputParam[COND_TB] : 2835.0;
           if (s_tpe >= 0) { double tpe = lip_src_get(&lip_src, s_tpe, t_SI, r); if (tpe > Tc) Tc = tpe; }   /* P2-PE v2 */
           double psat = g_inputParam[P_AMB] * exp(mCu * g_inputParam[DROP_LV] / kB * (1.0 / Tb - 1.0 / Tc));
-          if (v[PRS] * LIP_PRS_SI < psat) {
+          if (s_tpe >= 0) {   /* v2: capacity re-applied at the interpolated T_pe (independent interpolation of mdot_pe and
+                                  T_pe could exceed the sonic flux); the admission decision is the target's (relaxed
+                                  p_wall), so the target debit and the gas credit stay consistent: no live gate */
+            double cap = psat * mCu / (kB * Tc) * sqrt(5.0 / 3.0 * kB * Tc / mCu);
+            if (mpe > cap) mpe = cap;
+          }
+          if (s_tpe >= 0 || v[PRS] * LIP_PRS_SI < psat) {
             double rs = psat * mCu / (kB * Tc), u = mpe / rs;
             double hpe = lip_eos_e(&lip_eos, rs, Tc, 1.0) + psat / rs + 0.5 * u * u;
             double dm = mpe / dz[0] * dt_SI;

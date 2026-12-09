@@ -176,7 +176,12 @@ class Material:
     def T_lim(self, p_wall):
         """P2-PE v2 surface limit: max(f_cap T_c, T_sat(p_wall)), held below T_c (boiling is suppressed until the liquid
         reaches the saturation temperature of the wall pressure; no liquid-vapour surface above T_c)."""
-        return np.clip(self.T_sat(p_wall), self.T_cap, self.Tc * (1.0 - 1e-3))  # num (stay below the critical point)
+        p = np.clip(np.asarray(p_wall, float), 0.0, float(self.psat(self.T_lim_max)))  # clip before inversion (pole)
+        return np.clip(self.T_sat(p), self.T_cap, self.T_lim_max)
+
+    @property
+    def T_lim_max(self):
+        return self.Tc * (1.0 - 1e-3)  # num (stay just below the critical point; numerical regularisation)
 
     def L_v_watson(self, T):
         w = P.get("watson_exponent")
@@ -252,7 +257,7 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
     nz, nr = len(dz), len(r)
     zc_dist = 0.5 * (dz[:-1] + dz[1:])  # centre-to-centre distances
     T = np.full((nr, nz), T0)
-    Tg, hg = mat.h_table(T0)
+    Tg, hg = mat.h_table(T0, Tmax=(1.0e5 if phase_explosion == "near_critical_v2" else 12000.0))  # num (v2 retention)
     H = np.zeros((nr, nz))  # volumetric enthalpy rho*(h - h(T0)), J/m^3
     nt = int(round(t_end / dt))
     out = {k: np.zeros((nt + 1, nr)) for k in ("Ts", "mdot", "Tv", "rhov", "uv", "I_inc", "q_abs", "q_overcap", "A", "mdot_bp", "mdot_pe", "T_pe")}
@@ -274,7 +279,7 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
         Told = T.copy()
         Tn = T.copy()
         # P2-PE v2 (PREREG_v0 'P2-PE v2'): the surface limit rises with the wall pressure; otherwise the fixed cap
-        pw_now = np.zeros(nr) if wall_pressure is None else np.maximum(wall_pressure(r, t), 0.0)
+        pw_now = np.zeros(nr) if wall_pressure is None else np.broadcast_to(np.maximum(wall_pressure(r, t), 0.0), (nr,)).astype(float)
         Tlim = mat.T_lim(pw_now) if phase_explosion == "near_critical_v2" else np.full(nr, mat.T_cap)
         for _ in range(n_inner):
             # P1 polish (PREREG 2026-12-06): fluxes and the exported vapour state are evaluated at the capped surface
@@ -324,8 +329,9 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
             if over.any():
                 Lw = mat.L_v_watson(Tlim)
                 mpe = np.minimum(qo / Lw, mat.pe_capacity_at(Tlim))
-                blocked = pw_now >= mat.psat(Tlim)
-                E["pe_blocked"] += np.where(blocked, qo, 0.0) * dt
+                # equality p_wall = p_sat(T_lim) is coexistence (heat-driven boiling allowed); only a wall pressure at or
+                # above the saturation pressure of the upper bound (critical-point regularisation) blocks ejection
+                blocked = pw_now >= float(mat.psat(mat.T_lim_max)) * (1.0 - 1e-12)  # num (roundoff margin)
                 mpe = np.where(blocked, 0.0, mpe)
                 E["pe_mass"] += mpe * dt
                 E["pe_latent"] += mpe * Lw * dt
@@ -336,6 +342,8 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
                 keep = qo > 0
                 if keep.any():
                     H[keep, 0] += qo[keep] * dt / dz[0]
+                    inv = np.where(keep, qo * dt, 0.0)          # standing retained inventory (J/m^2), not cumulative
+                    E["pe_blocked"] = np.maximum(E["pe_blocked"], inv)   # peak retained inventory per ring
                     T[keep, 0] = np.interp(H[keep, 0] / rho, hg, Tg)
                     qo = np.zeros(nr)
             out["mdot_pe"][n] = mpe
