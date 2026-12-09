@@ -1096,3 +1096,20 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - σx −5.3%; |Δσz| 42.6 µm;
   - the frames saturate at 150–200 ns.
 - **Reading:** PE it8's better 150–200 ns light sat at one extreme of the Picard 2-cycle (6.7 ng). As the loop converges, the bright-core phase returns. Input to the three-way review.
+
+## 2026-12-09 ~23:20 (UTC+8) User approved P2-PE v2; reviewed twice by astra; T077 launched (target: results by 12-11 08:00)
+- **Implementation (74c3611f → 9fa3a7ae → 25f03b55):** pressure-consistent T_lim, coexistence admits ejection, retained energy (never discarded), latent + kinetic debit, area-consistent gas credit, T_pe field.
+- **astra reviews:**
+  - 1209-B NO-GO: roundoff gate; debit/credit mismatch; H beyond the table.
+  - 1209-B2 GO-WITH-FIXES: area normalisation, kinetic energy. All fixes applied.
+- **Offline replay (300 MPa pulse):** PE 0.14 → 1.12 ng; discarded energy 2.5 µJ → 0.
+- **astra 1209-A (complete review of the interim period):**
+  - NO-GO for T076 Stage 2 (Voigt wings missing in the ray reference), so nec_esc is out of the race;
+  - forward._formal foreground-cancellation bug fixed (8abba110) and earlier frames being re-imaged;
+  - other majors queued: T073 exactness, Cowley fallback, scorecard reference mixing, T075 report mass double count, laser-audit reflected pass, fixed-source npz.
+- **Workstation:**
+  - T077 pe2_thin_G0wr (it11 → it13, T075 driver);
+  - T075 it11/12 tail;
+  - re-imaging with the forward fix;
+  - bf parent-ion imaging probe (diagnostic).
+- **6-hourly complete review:** 1209-C running.
