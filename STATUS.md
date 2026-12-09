@@ -1,4 +1,5 @@
-﻿## 2026-12-09 19:35:44 +08:00 | T075/T076 read-only heartbeat
+﻿- 2026-12-09 19:36:22 +08:00 — T076 Stage 1 hydro complete: all 3 members rc=0 at 800 ns. R50 filter-b image complete (29 metrics rows) but strict pixelwise SA<=thin check has 202/197316 violations; reported, no tuning. Other images running: PE/R100 87/154 snapshots, C/R100 100/154. T075 it11 remains active and untouched. Allocation 16 T075 MPI ranks + 32 image workers = 48 slots; no Stage 2.
+## 2026-12-09 19:35:44 +08:00 | T075/T076 read-only heartbeat
 - T075 Picard active at 81.50 ns; T076 stage1 hydro complete (all three members 800 ns), PE/R100 and C/R100 imaging still running; PE/R50 imaging done.
 - 16 live PLUTO ranks; sampled process CPU accounting reports 254.8 core-equivalents (counter aggregation across process tree may double-count); monitor.py exit 0, EVENTS none. No handoff/ready T07 card; T076 completion queued to main thread.
 
