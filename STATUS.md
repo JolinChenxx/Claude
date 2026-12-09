@@ -1,4 +1,4 @@
-﻿- 2026-12-10 04:35:12 +08:00 | PlasmaPlume T077 it11 quicklook; T075/T076 completed runs at 800 ns. Monitor exit 10: NO PROGRESS T077 pe2_thin_G0wr it11 (800 ns unchanged); known events not escalated. Live imaging: T077 it11, 16 workers; measured CPU aggregate sampled 2.1 cores / 64. Latest active t_ns: 800.00. No actionable handoff/ready T07 card; handoff/to_codex empty.
+﻿- 2026-12-10 04:36:04 +08:00 | PlasmaPlume T077 it11 quicklook active (16 imaging workers); T075/T076 batches complete. Monitor exit 10: NO PROGRESS T077 pe2_thin_G0wr it11 at 800.00 ns; actionable alert queued to main thread, known events not repeated. Processor total sampled 53.7% (~34/64 cores); active run t_ns=800.00. No new codex-ready T07 card or handoff.
 ## 2026-12-10 04:06:27 +08:00 | T077 it11 quicklook active
 - Read-only heartbeat: monitor.py exit 0, EVENTS none (36 known); no handoff or ready active T07 card. No new actionable event, so nothing queued to main thread.
 - Stage: T077 it11 quicklook imaging (32 workers); PLUTO ranks 0. Sampled CPU utilization 52.6%, about 33.7/64 physical-core equivalents. Latest T077 budget t_ns=8.000000e+002 (solver finished at 800 ns).
