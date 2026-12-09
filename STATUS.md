@@ -1,4 +1,7 @@
-﻿## 2026-12-09 23:26:36 +08:00 | T077 it11 progress / monitor events reviewed
+﻿## 2026-12-09 23:28:02 +08:00 | T075 it10 bfprobe deferred; T077 and priority work active
+- The requested 16-worker bfprobe is not started: no spare configured slots. Current allocation is T077 it11 16 ranks (t_ns=29.49968), T075/T072 forward-fix imaging 8 workers each, and two diagnostics at 16 threads each = 64/64. Higher-priority work left untouched.
+- T075 it10 and T072 PE it8 re-imaging remain active; T060/T075 diagnostic chains remain active. No probe image, frame figure or scorecard yet; start the requested probe when 16 slots are free, then produce the frames-first handoff. No other card advanced.
+## 2026-12-09 23:26:36 +08:00 | T077 it11 progress / monitor events reviewed
 - Monitor exit 10: T075_picard finished rc=0 at its authorized it11/800 ns endpoint; T077 final pytest event remains the known 92-pass, one legacy optics table-roundtrip mismatch. T077 GO build was separately rebuilt and verified before launch. T077 it11 remains active via driver, 16 ranks, latest t_ns=28.49927; no exitcode. T075 was not touched.
 - Configured load remains 16 T077 solver + 16 forward-fix imaging + 32 diagnostic thread slots = 64/64; T075 it10 re-image remains active. No next T077 iteration started; frames-first follows natural completion. No other ready card advanced.
 ## 2026-12-09 23:25:07 +08:00 | T077 it11 running / frames-first pending
