@@ -1,3 +1,7 @@
+﻿## 2026-12-09 08:33:41 +08:00 | T075 Picard run heartbeat
+- Monitor exit 0 (EVENTS none); T075 stalled-looking live job has 16 PLUTO ranks, sampled 114533.3 logical-core equivalents / 64 physical cores. No new handoff/ready card found.
+- T075 it9 latest budget.csv t_ns=449.9748; no actionable new event. No ws files or jobs changed.
+
 ## 2026-12-09 08:06:02 +08:00 | T074 benchmark complete
 - T074 damping tests 2/2 passed; six snapshots benchmarked. Outputs/report/handoff pushed to ws c3cf0471; Doppler conservation residual is not serialized.
 - T075 it9 running with 16 ranks; last observed 267.4743 ns at 08:04:21 +08:00. T074 job finished.
@@ -118,12 +122,3 @@
 
 ## 2026-12-08 23:33:47 +08:00 | T075 queue review
 - T075 is ready on ws 91ee70da and queued behind completion of band-b imaging for T072 PE/BDPE it8, G0wrr it6 and T071 B/C it5. T075 remains queued at Step 0.
-- T072 PE/BDPE it8 solvers reached 800 ns with rc=0. Band-b imaging has completed 6/154 PE and 6/154 BDPE snapshots with 30 workers allocated per member. G0wrr retry2 it6 budget ends at 800 ns.
-
-## 2026-12-08 23:33:10 +08:00 | T069/T070 P1 read-only heartbeat
-- Both cards done. All six T070 it3/it4 budgets reached 800 ns. P1 ranks/workers 0, core use 0/64. Monitor exit 0, no new events.
-- T075 ready at 91ee70da. Main thread notified for follow-up outside this read-only pass.
-
-## 2026-12-08 23:02:00 +08:00 | T069/T070 P1 read-only heartbeat
-- T069/T070 remain done; no P1 phase pending. Monitor exit 0, no new events; progress snapshot shows T072 G0wr it8 members at 800 ns.
-- P1 active ranks/workers: 0; P1 core use 0/64. No alert sent (handoff already reported); no jobs touched.
