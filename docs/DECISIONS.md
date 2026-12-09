@@ -1118,3 +1118,9 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - T075 it10 imaged with v3_rim_kz_bfprobe (parent-ion g0/Q bound-free factor) versus the fixed v3 imaging: L/L300 changes by ≤1% at 50–180 ns (80 ns: 2.13 → 2.12; 180 ns: 1.91 → 1.90). n_sat changes by ≤12. Scorecard identical within 0.01.
 - Conclusion: the early over-brightness is not a bound-free opacity bookkeeping artefact in imaging. The probe stays default-off. The remaining lever is the plasma state (energy coupling), i.e. T077 (P2-PE v2). The forward-fix re-imaging of T075 it10 also leaves the numbers unchanged (L log-RMSE 0.28/0.33, shock 0.099, |Δσz| 42.6).
 - T077 it11 is running (16 ranks, launched 23:20). It pauses after it11 for frames.
+
+## 2026-12-10 04:55 UTC+8 — T077 it11 reviewed: overshoot, continue Picard (it12 + relax-0.25 hedge)
+- it11 (P2-PE v2, thin, G0wr): rc 0, 800 ns. E_gas/E_inc 0.74 (T075 ~0.28). PE 3.79 ng, gas-admitted 3.79 ng (pe_norm closes), Knight 4.44 ng. Target abs 41.4 µJ vs PLUTO E_targ_abs 6.4 µJ (−84%), so the plume shields strongly. pwall_rel_l2 0.041. Picard gate not passed (first step after the physics change).
+- Score (not converged, so not judged): shock 0.185, model/exp +12–15% (T075 −8–10%); σx ≥150 ns +10%; |Δσz| 45.6; L log-RMSE ≥150/all 0.33/0.31; L730/L300 0.172; τ 277 ns. n_sat at 150/180 ns 274/170 (T075 820/732; T060 0/0). L/L300 at 150 ns 1.72 (T075 1.95, T060 1.47).
+- Reading: v2 moves the early saturation in the right direction. The shock brackets the fixed point (T075 below, T077 it11 above). Under the E^(1/5) scaling, the it11 gas energy is ~2.5–3× what the shock needs: an overshoot from computing the target with the old weak shielding.
+- Decision: it12 per protocol (relax 0.5). In parallel, a numerical hedge it12b with relax 0.25 (same fixed point; a minor numerical change, no astra needed). Neither is judged until the Picard gate passes. Clear-stop rule unchanged.
