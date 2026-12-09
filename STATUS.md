@@ -1,4 +1,9 @@
-﻿- 2026-12-09 18:11:16 +08:00 — T076 Stage 1 Step 4 started: first completed member at 800 ns, filter-b imaging active (~7/154 snapshots); 16 workers + 48 PLUTO ranks = 64 slots. T076 remaining budgets: PE/R100 616.5 ns, C/R100 624.5 ns; T075 it11 61.0 ns, running and untouched. Sampled relevant processes ~56.8 CPU equivalents. T075 convergence note committed/pushed; no solver actions.
+## 2026-12-09 18:35:11 +08:00 | PlasmaPlume read-only heartbeat
+- Active stage: T075 Picard (STALL? previously reported); T076 image retry running; T076 stage1 STALL?; no new actionable events (monitor exit 0).
+- Measured: 48 PLUTO ranks/processes; 17 imaging/worker python processes; total CPU 85% ≈ 54/64 cores. Latest active t_ns: T076 C_it5/R100 735.49 ns, T076 PE_it8/R100 711.47 ns, T075 it11 65.00 ns, T076 PE_it8/R50 800.00 ns.
+- No new handoff or ready T07* card detected. Untracked artifacts left untouched.
+
+- 2026-12-09 18:11:16 +08:00 — T076 Stage 1 Step 4 started: first completed member at 800 ns, filter-b imaging active (~7/154 snapshots); 16 workers + 48 PLUTO ranks = 64 slots. T076 remaining budgets: PE/R100 616.5 ns, C/R100 624.5 ns; T075 it11 61.0 ns, running and untouched. Sampled relevant processes ~56.8 CPU equivalents. T075 convergence note committed/pushed; no solver actions.
 Heartbeat 2026-12-09 18:05:11 +08:00 鈥?active Plasma: T075 picard, T076 stage1. Live PLUTO ranks 48; mpiexec 3; python workers 3; sampled host CPU 74.4% (logical processors 64; exact core use unavailable). T075 latest t_ns=59.5 (it11); T076 C it5=594.99, PE it8 R100=592.48, PE it8 R50=800.00. Monitor exit 0, no new events. No handoff or ready card.
 ## 2026-12-09 17:35:21 +08:00 | T075/T076 read-only heartbeat
 - T074 benchmark complete; T075 Picard it11 53.50 ns. T076 Stage 1 latest: C/R100 445.99 ns, PE/R100 490.49 ns, PE/R50 645.98 ns.
