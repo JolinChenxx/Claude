@@ -1,16 +1,26 @@
-﻿## 2026-12-10 05:02 +08:00 | T077 it12 + hedge launched
+﻿## 2026-12-10 05:07 +08:00 | T077 it12 builds active; dtcheck finished
+- Monitor.py exit 10: new event FINISHED T077_dtcheck (exit 0); T077 handoff note present and main thread notified once. T077 primary/hedge source builds active; latest active solver budgets are 23.99 ns for both it12 runs. No PLUTO ranks/imaging workers observed; CPU sample 57.5% (~36.8/64 physical-core equivalents).
+- Fetched origin/ws read-only; no ws writes or job control. Untracked artifacts untouched.
+
+## 2026-12-10 05:02 +08:00 | T077 it12 + hedge launched
 - Followed the new GO note; deleted it after execution. Two background wrappers started from it11: primary at 16 ranks (no evidence in the available G0wr timing logs that 32 ranks scales better), hedge at 16 ranks with only Picard relaxation changed to 0.25. Both are building target inputs; pre-MPI field checks (`mdot_pe`, `T_pe`) are in the driver. No solver ranks confirmed yet. No T075 intervention.
 - Prior four-core Python timestep check finished naturally (all dt, dt/2, dt/4 builds produced source files); analysis/report still pending. The original user instruction was to leave it running; it was not stopped.
 - Current processes include capacity controller and two target-build driver chains. Core utilization not sampled reliably. `ws` note acknowledgment pushed as `dc1b59ae`; unrelated untracked output artifacts untouched.
+
+
 ## 2026-12-10 04:49 +08:00 | T077 it11 frames handoff; timestep check running
 - Verified T077 it11 solver rc=0 at 800 ns and quick-look rc=0 with 29 metric rows; created/pushed early/late frames, scorecard, shock track, archived convergence record, report and frames-first handoff (`ws` commit de90a22a).
 - Convergence gate failed: energy mismatch −84.41%, source mass change +22.77%, pwall_rel_l2 0.04124; shock log-RMSE 0.185/21. No it12 started pending review. The requested Python-only timestep check is active, 4-core cap; no rebuild or solver changes. T075/T076 complete.
 - Current observed processes: capacity controller plus timestep-check Python wrapper/build; no PLUTO ranks or imaging workers. Total live core utilization not reliably measured. Existing untracked outputs were left untouched.
 - 2026-12-10 04:36:04 +08:00 | PlasmaPlume T077 it11 quicklook active (16 imaging workers); T075/T076 batches complete. Monitor exit 10: NO PROGRESS T077 pe2_thin_G0wr it11 at 800.00 ns; actionable alert queued to main thread, known events not repeated. Processor total sampled 53.7% (~34/64 cores); active run t_ns=800.00. No new codex-ready T07 card or handoff.
+
+
 ## 2026-12-10 04:06:27 +08:00 | T077 it11 quicklook active
 - Read-only heartbeat: monitor.py exit 0, EVENTS none (36 known); no handoff or ready active T07 card. No new actionable event, so nothing queued to main thread.
 - Stage: T077 it11 quicklook imaging (32 workers); PLUTO ranks 0. Sampled CPU utilization 52.6%, about 33.7/64 physical-core equivalents. Latest T077 budget t_ns=8.000000e+002 (solver finished at 800 ns).
 - No ws changes or artifacts touched; T074/T075/T076+ status heartbeat only.
+
+
 
 ## 2026-12-10 03:37:22 +08:00 | T077 it11 finished; quicklook started
 - T077 it11 returned rc=0 at 800 ns; per-iteration summary says convergence gate not met (absorbed fraction 0.741, mass change 22.77%, pwall_rel_l2 0.0412; 0 consecutive passes). Registry row committed/pushed. Started 16-worker quicklook T077_it11_quicklook; frames-first handoff pending its completion.
@@ -19,13 +29,19 @@
 - 2026-12-10 03:07:03 +08:00 鈥?active T077 it11 (Picard worker), latest t_ns=680.50; measured CPU load=57% (about 36/64 physical cores). Monitor events: none (exit 0); no new handoffs or ready T07 cards; no actionable message sent.
 
 
+
+
 ## 2026-12-10 02:36:10 +08:00 | routine heartbeat
 - Monitor exit 0, no fresh events; T077 it11 active at reported t_ns=509.9919, 16 PLUTO ranks. T075/T076 complete; no image/benchmark workers reported.
 - Post-pull handoff/to_codex is empty; the prior bfprobe handoff is no longer present on ws. No new ready card to start; no jobs or data changed.
 
+
+
 ## 2026-12-10 02:35:29 +08:00 | PlasmaPlume read-only heartbeat
 - T077 it11 active; 16 PLUTO ranks, no imaging/benchmark workers. Latest T077 budget t_ns=509.9919 ns; T075/T076 complete. Monitor exit 0, no new actionable events (37 known); handoff note T075it10-bfprobe is present, relayed to main thread.
 - No reliable total-core utilization sample this pass; no ready T07 card left unstarted (T077 already running). Workspace untracked artifacts untouched; ws not modified.
+
+
 
 ## 2026-12-10 02:06:03 +08:00 | routine heartbeat
 - Monitor exit 0, no new events; T077 it11 active under run_picard at latest reported t_ns=348.4831 ns, 16 PLUTO ranks. T075/T076 complete; no new handoff or ready card.
@@ -37,5 +53,4 @@
 - 2026-12-10 01:05:02 +08:00 閳?T074閳ユ彑076 monitor: completion events reported; no handoff. Live PLUTO/MPI process count 17 (measured process count, not core-equivalent); sampled T075/T076 budget tails t_ns=800. Monitor exit 0; no active simulation progress confirmed.
 - Monitor exit 0, EVENTS none (37 known); T077 it11 remains active at latest reported t_ns=95.49328, 16 PLUTO ranks. The 16-worker T075 it10 bfprobe is running; capacity controller also present. Known solver+probe allocation is 32/64 slots; no new ready T07 card or handoff.
 - Leave both jobs running. Frames-first figure, scorecard and requested metrics await bfprobe completion; no additional work started this pass.
-
 
