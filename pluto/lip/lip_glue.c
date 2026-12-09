@@ -265,6 +265,27 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     while (np_par <= b) { par_tL[np_par] = g_inputParam[DROP_T0] + (np_par + 0.5) * LIP_PAR_BIN; par_m0[np_par] = par_m[np_par] = 0.0; np_par++; }
     par_m0[b] += drop_dm; par_m[b] += drop_dm; B_par[0] += drop_dm;
   }
+  /* P2-PE v2 (astra 1209-B2): the target debits sum_k mdot_pe(t, r_k) A_k over its rings; point sampling at the gas
+     cell centres need not integrate to the same mass. Rescale the gas-side PE flux each step so that the integrated
+     credit equals the target debit (identical factor on all ranks). */
+  double pe_norm = 1.0;
+  if (s_mpe >= 0 && s_tpe >= 0 && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
+    double m_tgt = 0.0, m_gas = 0.0;
+    for (int kk = 0; kk < lip_src.nr; kk++) {
+      double rl = kk == 0 ? 0.0 : 0.5 * (lip_src.r[kk - 1] + lip_src.r[kk]);
+      double rh = kk == lip_src.nr - 1 ? lip_src.r[kk] + 0.5 * (lip_src.r[kk] - lip_src.r[kk - 1]) : 0.5 * (lip_src.r[kk] + lip_src.r[kk + 1]);
+      m_tgt += lip_src_get(&lip_src, s_mpe, t_SI, lip_src.r[kk]) * CONST_PI * (rh * rh - rl * rl);
+    }
+    IDOM_LOOP(i) {
+      double rr = grid->x[IDIR][i] * LIP_LEN_SI, drr = grid->dx[IDIR][i] * LIP_LEN_SI;
+      if (lip_solid_ij(grid, i, JBEG)) continue;
+      m_gas += lip_src_get(&lip_src, s_mpe, t_SI, rr) * 2.0 * CONST_PI * rr * drr;
+    }
+#ifdef PARALLEL
+    { double lg = m_gas; MPI_Allreduce(&lg, &m_gas, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD); }
+#endif
+    if (m_gas > 0.0 && m_tgt > 0.0) pe_norm = m_tgt / m_gas;
+  }
   int par_any = 0;
   if (v1r && np_par > 0) {
     if (qfm_c == NULL) { qfm_c = ARRAY_2D(NX2_TOT, NX1_TOT, double); K_c = ARRAY_2D(NX2_TOT, NX1_TOT, double); row_head = ARRAY_1D(NX2_TOT, int); }
@@ -493,7 +514,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
          u = m_pe / rho_sat, mass and stagnation enthalpy only (as the Knight source, no direct momentum); none against a
          wall-cell pressure >= p_sat(T_cap). */
       if (j == JBEG && s_mpe >= 0 && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
-        double mpe = lip_src_get(&lip_src, s_mpe, t_SI, r);
+        double mpe = lip_src_get(&lip_src, s_mpe, t_SI, r) * pe_norm;   /* P2-PE v2: area-consistent credit */
         if (mpe > 0.0) {
           const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;   /* registry k_B, A_Cu, amu */
           double Tc = g_inputParam[DROP_TCAP], Tb = g_inputParam[COND_TB] > 0.0 ? g_inputParam[COND_TB] : 2835.0;

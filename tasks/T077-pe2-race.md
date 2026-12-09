@@ -10,7 +10,7 @@ priority: top (user target: results by 2026-12-11 08:00 UTC+8)
 
 ## Steps
 1. **Now:** build `D:/sim_tools/pluto_lip/build_v1x7` from ws (74c3611f or later) with exactly the v1x6 flags. Run the C kernel tests and the full pytest.
-2. **On `handoff/to_codex/T077-go.md`:** run `configs/batches/T077.yaml`, two members at 16 + 16 ranks (it11 鈫?it13; stop early on the T075 criterion: absorption < 5%, mass change < 10%, pwall_rel_l2 < 0.10).
+2. **On `handoff/to_codex/T077-go.md`:** run `configs/batches/T077.yaml` (ONE member, pe2_thin_G0wr, 16 ranks) through the T075 per-iteration convergence driver (it11 鈫?it13; stop early on the T075 criterion: absorption < 5%, mass change < 10%, pwall_rel_l2 < 0.10).
    - **Check before MPI:** target_source.bin contains `mdot_pe` and `T_pe`; pluto.ini has NEC thin / trap as in the batch.
 3. **After every iteration, frames first:**
    - v2 quick look (v2_rim, tables v1d_kz, or v1e_kz_R100 for the R100 member, +28 ns, 16 workers);

@@ -328,7 +328,16 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
             # there no boiling surface exists and the energy stays booked as over-cap (reported, E['pe_blocked']).
             if over.any():
                 Lw = mat.L_v_watson(Tlim)
-                mpe = np.minimum(qo / Lw, mat.pe_capacity_at(Tlim))
+                rs = mat.psat(Tlim) * mat.m_atom / (K_B * Tlim)
+                # astra 1209-B2: the gas is credited the stagnation enthalpy incl. u^2/2 with u = j/rho_sat, so the target
+                # pays latent heat AND ejecta kinetic energy: j [L + (j/rho_sat)^2 / 2] = q_over (monotone cubic, bisection)
+                lo, hi = np.zeros(nr), np.where(qo > 0, qo / Lw, 0.0)
+                for _ in range(60):  # num (bisection)
+                    mid = 0.5 * (lo + hi)
+                    up = mid * (Lw + 0.5 * (mid / rs) ** 2) < qo
+                    lo, hi = np.where(up, mid, lo), np.where(up, hi, mid)
+                mpe = np.minimum(lo, mat.pe_capacity_at(Tlim))
+                Lw = Lw + 0.5 * (mpe / rs) ** 2          # energy debited per kg (latent + kinetic)
                 # equality p_wall = p_sat(T_lim) is coexistence (heat-driven boiling allowed); only a wall pressure at or
                 # above the saturation pressure of the upper bound (critical-point regularisation) blocks ejection
                 blocked = pw_now >= float(mat.psat(mat.T_lim_max)) * (1.0 - 1e-12)  # num (roundoff margin)

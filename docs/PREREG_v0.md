@@ -802,3 +802,10 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
     - n_sat at 150–250 ns ≤ T060's +100 per frame;
     - late guards: L730/L300 and τ(300–630) errors no larger than T060's.
   - **(b) If (a) fails:** report as tested; the stop rule of review_1209 applies.
+- **Amendment, 2026-12-09 ~23:15, before any run (astra reviews 1209-B NO-GO → fixed; 1209-B2 GO-WITH-FIXES → both fixes applied):**
+  - **Admission:** coexistence (p_wall = p_sat(T_lim)) admits ejection. Only a relaxed wall pressure ≥ p_sat(T_lim_max = 0.999 T_c) blocks it.
+  - **Gas side, v2:** honours the target's decision (no live-pressure veto), re-applies the sonic bound at the interpolated T_pe, and rescales the PE flux each step so that its area integral equals the target debit Σ mdot_pe A_k.
+  - **Target debit:** latent heat (Watson) **plus** ejecta kinetic energy (j/ρ_sat)²/2, with j solved from j[L + (j/ρ)²/2] = q_over and capped at sonic.
+  - **Enthalpy table:** to 1e5 K. The departing liquid's sensible enthalpy remains in the fixed target grid (pre-existing approximation shared with the Knight source).
+  - **T077:** one member (thin NEC) through the T075 convergence driver; the R100 member is dropped (astra 1209-A NO-GO for nec_esc).
+  - **Replay (300 MPa pulse):** PE 1.12 ng (v1: 0.14 ng), no energy discarded.
