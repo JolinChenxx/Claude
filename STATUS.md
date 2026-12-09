@@ -1,3 +1,7 @@
+## 2026-12-09 08:06:02 +08:00 | T074 benchmark complete
+- T074 damping tests 2/2 passed; six snapshots benchmarked. Outputs/report/handoff pushed to ws c3cf0471; Doppler conservation residual is not serialized.
+- T075 it9 running with 16 ranks; last observed 267.4743 ns at 08:04:21 +08:00. T074 job finished.
+
 ## 2026-12-09 08:03:31 +08:00 | T069/T070 P1 read-only heartbeat
 - Fetched origin/ws; T069/T070 cards are not present in this checkout's tasks directory; incoming T074 benchmark note found and escalated to main thread. T074 benchmark finished exit 0; P1 diagnostic retry jobs terminal, no running P1 compute.
 - P1 capacity monitor job is STALL? (39.9 h, reserved workers parked); active solver is T075 it9 with 16 PLUTO ranks, sampled aggregate 1143% CPU (~11.4 logical cores). T072 PE it8 budget is 800 ns.
