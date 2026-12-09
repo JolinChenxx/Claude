@@ -1,4 +1,8 @@
-﻿- 2026-12-10 00:05:07 +08:00 — T077 active; 16 PLUTO ranks + capacity worker, CPU sampled 61–63% (~39–41/64 core-equivalent); latest active t=64.50 ns (T077 it11). Monitor exit 10: new finishes and T077 stall warning reported to main thread; no unacknowledged handoff/ready card.
+﻿## 2026-12-10 00:07:44 +08:00 | Started lower-priority bfprobe
+- Previous T075/T072 forward-fix imaging and both P1 diag chains finished rc=0, freeing slots. Started 16-worker read-only T075_it10_bfprobe to esults/T075/it10_bfprobe; background PID=13868, no output files at initial 17 s check.
+- T077 it11 remains active on 16 PLUTO ranks, latest t_ns=66.99863; a 3-s sample showed about 12.9 logical-core equivalents across PLUTO ranks, so the earlier STALL? was a quiet-output alert, not evidence of zero compute. Configured allocated load now 32/64 (16 solver + 16 probe); capacity controller also present, no protected jobs touched.
+- After probe exits, generate frames first, then scorecard and requested L/L300 and n_sat values at 50/80/150/180 ns. No next T077 iteration started.
+- 2026-12-10 00:05:07 +08:00 — T077 active; 16 PLUTO ranks + capacity worker, CPU sampled 61–63% (~39–41/64 core-equivalent); latest active t=64.50 ns (T077 it11). Monitor exit 10: new finishes and T077 stall warning reported to main thread; no unacknowledged handoff/ready card.
 ## 2026-12-09 23:35:54 +08:00 | T077 it11 frames-first convergence
 - Active stage: T077 it11 solver (16 PLUTO ranks), T075/T072 forward-fix imaging (8 workers each); monitor exit 0, latest T077 t_ns=3.599968e+001 ns.
 - Observed PLUTO rank use 16/64; additional diagnostics are running. No new actionable event/handoff/ready card; no alert sent. ws and artifacts untouched.
@@ -29,3 +33,4 @@
 - P1 diagnostic chains active on T075 it10 and T060 it2, each 16 threads; allocated total 48/64. Aggregate CPU sample ~79% (not a core-count measure).
 - Monitor attempt failed (exit 9009: bare python unavailable); not retried. No handoff and no ready T074/T075/T076 card, so none started.
 ## 2026-12-09 21:54 +08:00 | T075 it10 / P1 diagnostics
+
