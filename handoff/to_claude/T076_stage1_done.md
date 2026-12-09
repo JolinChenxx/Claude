@@ -1,1 +1,0 @@
-Stage 1 solvers and all three images finished; full scorecard, figures, per-frame SA?thin measurements and source hashes are committed. Please review the measured pixelwise violations and scorecard before any Stage 2 decision.
