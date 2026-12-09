@@ -222,3 +222,4 @@ time,batch,run,picard_it,grid,nec,case,procs,returncode,seconds,commit,registry_
 2026-12-09T10:58:40,T076_stage1,PE_it8_R50,8,G0wr,trap,configs/cases/v1rsxgpe_high.yaml,16,0,25040.1,8b60eba4,f60f0a8f5f9ffe0d,3c9d2a430a57fc34,D:\sim_runs\T076\PE_it8_R50\it8
 2026-12-09T10:58:40,T076_stage1,C_it5_R100,5,G0wr,trap,configs/cases/v1rsxgbd_high.yaml,16,0,28154.7,a9cbffd1,f60f0a8f5f9ffe0d,3ac2db5e13c0b9dd,D:\sim_runs\T076\C_it5_R100\it5
 2026-12-09T10:58:40,T076_stage1,PE_it8_R100,8,G0wr,trap,configs/cases/v1rsxgpe_high.yaml,16,0,28581.6,a9cbffd1,f60f0a8f5f9ffe0d,3c9d2a430a57fc34,D:\sim_runs\T076\PE_it8_R100\it8
+2026-12-09T16:05:53,T075,high_xg4pe_pr_C_G0wr,11,G0wr,thin,configs/cases/v1rsxgpe_pr_high.yaml,16,0,23058.5,63a83241,f60f0a8f5f9ffe0d,7a90d1f8c790d107,D:\sim_runs\T075\high_xg4pe_pr_C_G0wr\it11
