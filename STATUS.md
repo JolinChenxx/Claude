@@ -1,4 +1,8 @@
-﻿## 2026-12-09 22:45 +08:00 | T077 build repair + imaging fix audit
+## 2026-12-09 23:05:42 +08:00 | T077 pre-MPI tests; T075/T072 re-imaging
+- T077 GO present (2d0f5ce1), final pytest running; 0 live PLUTO ranks, no T077 budget, no active benchmark. T074 benchmark done; T075 it11 converged; T076 Stage 1 done.
+- Two imaging pools (8 workers each), two configured 16-thread diagnostic chains and 8 test slots: 56/64 configured; measured host CPU 61% (~39/64 utilization-equivalent, not physical core occupancy). Latest t_ns: T075 it10/it11 and T072 PE it8 = 800; T076 C/R100, PE/R100, PE/R50 = 800.
+- Monitor exit 10; one alert queued for T077 GO and failed build/link retries. No ready T07* cards; no jobs changed.
+## 2026-12-09 22:45 +08:00 | T077 build repair + imaging fix audit
 - T075 it11 reached 800 ns and exited rc=0 naturally; convergence driver ended, no it12 launched. T077-go.md absent; no T077 solver launched. Initial fresh build attempts exposed toolchain incompatibilities (legacy MinGW cannot read MS-MPI .lib; GCC 14 promotes upstream pointer warning to error). Current link/tests chain uses v1x6 flags, legacy GCC 5.1 compiled objects, Scade GCC 14 link; awaiting result.
 - Re-imaging T075 it10 and T072 PE it8 with forward-fix, 8 workers each; P1 diagnostics still running, 16 threads each. Allocated slots 32 diagnostics + 16 imaging + 8 build/tests = 56/64; no active solver ranks.
 ## 2026-12-09 22:35:23 +08:00 | T075/T077 monitor
@@ -41,6 +45,3 @@ Heartbeat 2026-12-09 18:05:11 +08:00 闁?active Plasma: T075 picard, T076 stage1
 ## 2026-12-09 17:35:21 +08:00 | T075/T076 read-only heartbeat
 - T074 benchmark complete; T075 Picard it11 53.50 ns. T076 Stage 1 latest: C/R100 445.99 ns, PE/R100 490.49 ns, PE/R50 645.98 ns.
 - 64 live PLUTO ranks; measured 47.1/64 core-equivalents. One benchmark-related process matched command filter. monitor.py exit 0; no new actionable event, handoff, or ready T07 card; no alert sent.
-
-
-
