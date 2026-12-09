@@ -1,4 +1,5 @@
-﻿- 2026-12-09 19:36:22 +08:00 — T076 Stage 1 hydro complete: all 3 members rc=0 at 800 ns. R50 filter-b image complete (29 metrics rows) but strict pixelwise SA<=thin check has 202/197316 violations; reported, no tuning. Other images running: PE/R100 87/154 snapshots, C/R100 100/154. T075 it11 remains active and untouched. Allocation 16 T075 MPI ranks + 32 image workers = 48 slots; no Stage 2.
+﻿- 2026-12-09 20:05:10 +08:00 — T076 active imaging complete; T075 Picard active at it11, latest t_ns=90.49978 (it9/10 reached 800); monitor exit 10 reported FINISHED T076 images and known alerts only; 16 Pluto ranks observed (25% of 64). No ready T07 Codex card or handoff.
+- 2026-12-09 19:36:22 +08:00 — T076 Stage 1 hydro complete: all 3 members rc=0 at 800 ns. R50 filter-b image complete (29 metrics rows) but strict pixelwise SA<=thin check has 202/197316 violations; reported, no tuning. Other images running: PE/R100 87/154 snapshots, C/R100 100/154. T075 it11 remains active and untouched. Allocation 16 T075 MPI ranks + 32 image workers = 48 slots; no Stage 2.
 ## 2026-12-09 19:35:44 +08:00 | T075/T076 read-only heartbeat
 - T075 Picard active at 81.50 ns; T076 stage1 hydro complete (all three members 800 ns), PE/R100 and C/R100 imaging still running; PE/R50 imaging done.
 - 16 live PLUTO ranks; sampled process CPU accounting reports 254.8 core-equivalents (counter aggregation across process tree may double-count); monitor.py exit 0, EVENTS none. No handoff/ready T07 card; T076 completion queued to main thread.
@@ -28,9 +29,3 @@ Heartbeat 2026-12-09 18:05:11 +08:00 閳?active Plasma: T075 picard, T076 stage1
 ## 2026-12-09 16:34:53 +08:00 | T075/T076 read-only heartbeat
 - T075 Picard it11 active (37 ns in budget.csv); T076 Stage 1 monitor says STALL?; budget latest: C/R100 224.49 ns, PE/R100 293.49 ns, PE/R50 291.49 ns.
 - Measured 64 PLUTO ranks; sampled process CPU ~56.9/64 physical-core equivalents. No imaging/benchmark workers identified. Monitor exit 0, EVENTS none; inbox empty; no actionable ready T07 card; no message sent.
-
-## 2026-12-09 16:05:07 +08:00 | T075/T076 routine heartbeat
-- Active: T075 Picard Step 1 running (16 ranks, it10 at 800 ns; it11 launched); T076 Stage 1 running (48 ranks, ~48/64 allocated cores); measured total CPU 70.1% (not equivalent to core count). Latest active t_ns: T076 C it5 162.49, PE R100 it8 171.99, PE R50 it8 172.99 ns. T075 solver ranks not visible in current process snapshot; task supervisor active.
-- Monitor exit 0, EVENTS: none; no handoff or ready T07 card. No alert sent.
-- 2026-12-09 15:35:30 +08:00 | T074 benchmark complete; T075 Picard it10 611.49 ns; T076 Stage 1 hydro C/R100 and PE/R100 112.00 ns, PE/R50 112.50 ns. 64 live PLUTO ranks; no imaging/benchmark workers found. Host CPU 97% (~62.1/64 normalized physical-core capacity). Monitor exit 0; no new actionable event, handoff, or ready T07x card.
-- 2026-12-09 15:05:00 +08:00 | T075 Picard it10 active at 412.48 ns; T076 Stage 1 active (C/R100 94.00 ns, PE/R100 and PE/R50 94.00 ns); T074 benchmark done. 64 live PLUTO ranks (4閼?6); imaging/benchmark workers not identified; measured active process core use unavailable in this sample. monitor.py exit 0; EVENTS none, 37 known only; no handoff or ready T07x card.
