@@ -1,4 +1,7 @@
-﻿## 2026-12-10 00:35:49 +08:00 | T077 it11 heartbeat
+﻿## 2026-12-10 00:36:11 +08:00 | T077 and bfprobe active
+- Monitor exit 0, EVENTS none (37 known); T077 it11 remains active at latest reported t_ns=95.49328, 16 PLUTO ranks. The 16-worker T075 it10 bfprobe is running; capacity controller also present. Known solver+probe allocation is 32/64 slots; no new ready T07 card or handoff.
+- Leave both jobs running. Frames-first figure, scorecard and requested metrics await bfprobe completion; no additional work started this pass.
+## 2026-12-10 00:35:49 +08:00 | T077 it11 heartbeat
 - Active stage: T077 it11 solver (16 PLUTO ranks), T075 it10 bfprobe (16 image workers), plus capacity controller; 32/64 configured worker slots, measured Windows system-wide CPU sample not taken (no reliable instantaneous core-equivalent counter used).
 - Latest T077 budget t_ns=95.49328 at 00:35:03 +08:00; monitor exit 0, EVENTS none, 37 known alerts; no fresh handoff or ready active T07 card. Alert queued to main thread for scheduled heartbeat.
 ## 2026-12-10 00:07:44 +08:00 | Started lower-priority bfprobe
