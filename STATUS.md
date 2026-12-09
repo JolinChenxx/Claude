@@ -1,4 +1,5 @@
-﻿- 2026-12-09 12:06:43 +08:00 — card: none (heartbeat); T075 active at ~70.0 ns (it10), T076 active at ~48.5 ns (C/PE it8); measured CPU ~86% (~55/64 physical-core equivalent). New T076 handoff detected and reported to main thread; no card claimed or jobs changed.
+﻿- 2026-12-09 12:07:35 +08:00 — card: T076 Stage 1 (heartbeat); batch already running, no duplicate launch. T075 it10=70.50 ns; T076 PE/R100=49.00 ns, PE/R50=49.00 ns, C/R100=49.00 ns. 64 PLUTO ranks total (48 T076 + 16 T075); CPU counter sample invalid, so no CPU-equivalent measurement. Handoff was consumed upstream; no job changes.
+- 2026-12-09 12:06:43 +08:00 — card: none (heartbeat); T075 active at ~70.0 ns (it10), T076 active at ~48.5 ns (C/PE it8); measured CPU ~86% (~55/64 physical-core equivalent). New T076 handoff detected and reported to main thread; no card claimed or jobs changed.
 ## 2026-12-09 11:39:24 +08:00 | T075/T076 read-only heartbeat
 - T075 Picard it10: 64.00 ns; T076 Stage 1 hydro: C/R100 41.50 ns, PE/R100 41.00 ns, PE/R50 41.00 ns.
 - 64 live PLUTO ranks; no imaging/benchmark workers. Sampled CPU use: 75.8 CPU equivalents / 64 physical cores (128 logical CPUs). Monitor exit 0; no new actionable event or ready card; T076 handoff already acknowledged.
