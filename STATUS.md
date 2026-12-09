@@ -1,3 +1,13 @@
+﻿## 2026-12-10 07:06:17 +08:00 | T077 it12 pair running
+- Active stage: primary it12 + r25 hedge; 32 PLUTO ranks; measured PLUTO CPU 
+36.9
+% of 64 cores (~
+23.6
+ core-equivalents).
+- Latest t_ns: 
+primary 6.249955e+001 ns; r25 hedge 6.949903e+001 ns
+. monitor.py exit 0, EVENTS none (37 known). No actionable new card/handoff; no job/card/ws changes.
+
 ## 2026-12-10 06:36:09 +08:00 | T077 it12 pair running
 - Active: primary it12 at 55.50 ns and r25 hedge at 59.50 ns; 16 PLUTO ranks each (32 total). No fresh CPU utilization measurement this pass.
 - monitor.py exit 0, EVENTS none (37 known). No new handoff or ready card; no ws/job/card changes.
@@ -12,7 +22,7 @@
 
 
 ## 2026-12-10 06:05:36 +08:00 | PlasmaPlume T074+ heartbeat
-- Active stage: T077 iteration it12 primary + hedge (2 Python drivers, 2×16 Pluto MPI ranks); measured CPU load 93.5% (system-wide, not a direct core count; 32 Pluto ranks observed). Latest checked T075/T076 budget.csv t_ns=800 ns.
+- Active stage: T077 iteration it12 primary + hedge (2 Python drivers, 2脳16 Pluto MPI ranks); measured CPU load 93.5% (system-wide, not a direct core count; 32 Pluto ranks observed). Latest checked T075/T076 budget.csv t_ns=800 ns.
 - Monitor exit 10; reported events were known/historical only, no new T074+ actionable event; inbox empty and no ready T07 card. No ws/job/card changes. Queued concise heartbeat to main thread.
 
 
@@ -42,5 +52,5 @@
 
 ## 2026-12-10 05:14 +08:00 | T077 it12 pair progressing
 - Primary it12 (16 ranks, relax 0.5) and numerical hedge it12 (16 ranks, relax 0.25) both passed source preflight (`mdot_pe`, `T_pe`) and are running; latest budgets 29.00 ns / 29.00 ns. 32 PLUTO ranks total. No imaging workers yet; no solver stopped; T075 untouched.
-- Timestep check completed: PE area mass dt→dt/2 +1.406% (<5% handoff threshold); full metrics committed with report update at `ws` a11c68c0. Timestep handoff note followed/removed.
+- Timestep check completed: PE area mass dt鈫抎t/2 +1.406% (<5% handoff threshold); full metrics committed with report update at `ws` a11c68c0. Timestep handoff note followed/removed.
 - Overall CPU utilization not measured reliably this pass. Existing untracked artifacts remain untouched.
