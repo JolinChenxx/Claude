@@ -1,4 +1,7 @@
-﻿## 2026-12-09 22:35:23 +08:00 | T075/T077 monitor
+﻿## 2026-12-09 22:45 +08:00 | T077 build repair + imaging fix audit
+- T075 it11 reached 800 ns and exited rc=0 naturally; convergence driver ended, no it12 launched. T077-go.md absent; no T077 solver launched. Initial fresh build attempts exposed toolchain incompatibilities (legacy MinGW cannot read MS-MPI .lib; GCC 14 promotes upstream pointer warning to error). Current link/tests chain uses v1x6 flags, legacy GCC 5.1 compiled objects, Scade GCC 14 link; awaiting result.
+- Re-imaging T075 it10 and T072 PE it8 with forward-fix, 8 workers each; P1 diagnostics still running, 16 threads each. Allocated slots 32 diagnostics + 16 imaging + 8 build/tests = 56/64; no active solver ranks.
+## 2026-12-09 22:35:23 +08:00 | T075/T077 monitor
 - T075 Picard finished successfully at it11, t_ns=800; T077 v1x7 build/tests finished exit 1. No PLUTO ranks observed; two emission-layer Python workers (T075 it10, T060 it2) plus one capacity monitor; exact worker core allocation not measured (0 solver ranks / 64).
 - Latest active budget t_ns: T075 it11=800; T076 C/R100=800, PE/R100=800, PE/R50=800. monitor.py exit 10; new events queued once to main thread. No ready T07* card; T077 already running. Untracked artifacts left untouched.
 ## 2026-12-09 22:23 +08:00 | T077 build + T075 diagnostics
@@ -38,5 +41,6 @@ Heartbeat 2026-12-09 18:05:11 +08:00 闁?active Plasma: T075 picard, T076 stage1
 ## 2026-12-09 17:35:21 +08:00 | T075/T076 read-only heartbeat
 - T074 benchmark complete; T075 Picard it11 53.50 ns. T076 Stage 1 latest: C/R100 445.99 ns, PE/R100 490.49 ns, PE/R50 645.98 ns.
 - 64 live PLUTO ranks; measured 47.1/64 core-equivalents. One benchmark-related process matched command filter. monitor.py exit 0; no new actionable event, handoff, or ready T07 card; no alert sent.
+
 
 
