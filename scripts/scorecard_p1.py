@@ -55,6 +55,12 @@ def score(img_dir: Path, shock_csv: Path | None, em, s) -> dict:
     lr = np.array([np.log(Lm[x] / Le[x]) for x in t if Lm[x] > 0 and Le[x] > 0])
     lr150 = np.array([np.log(Lm[x] / Le[x]) for x in late if Lm[x] > 0 and Le[x] > 0])
     out["L trend log-RMSE >=150 / all"] = f"{np.sqrt(np.mean(lr150 ** 2)):.2f} / {np.sqrt(np.mean(lr ** 2)):.2f}"
+    # PREREG 'P2-PE v2' rule (a) (astra 1209-D): early window 80-250 ns and per-frame saturation 150-250 ns
+    early = [x for x in t if 80 <= x <= 250]
+    lre = np.array([np.log(Lm[x] / Le[x]) for x in early if Lm[x] > 0 and Le[x] > 0])
+    out["L trend log-RMSE 80-250 ns"] = f"{np.sqrt(np.mean(lre ** 2)):.2f} (n={lre.size})"
+    if "n_sat" in m.columns:
+        out["n_sat 150/160/180/200/250 ns"] = " / ".join(f"{int(m.n_sat[x])}" if x in m.index else "-" for x in (150, 160, 180, 200, 250))
     out["L730/L300 (exp 0.107)"] = f"{Lm.get(730, np.nan):.3f}"
     tau, _ = decay_time(list(m.index), list(m.L))
     tau_e, _ = decay_time(list(em.index), list(em.L))

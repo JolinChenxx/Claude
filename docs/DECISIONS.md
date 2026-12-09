@@ -1124,3 +1124,16 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - Score (not converged, so not judged): shock 0.185, model/exp +12–15% (T075 −8–10%); σx ≥150 ns +10%; |Δσz| 45.6; L log-RMSE ≥150/all 0.33/0.31; L730/L300 0.172; τ 277 ns. n_sat at 150/180 ns 274/170 (T075 820/732; T060 0/0). L/L300 at 150 ns 1.72 (T075 1.95, T060 1.47).
 - Reading: v2 moves the early saturation in the right direction. The shock brackets the fixed point (T075 below, T077 it11 above). Under the E^(1/5) scaling, the it11 gas energy is ~2.5–3× what the shock needs: an overshoot from computing the target with the old weak shielding.
 - Decision: it12 per protocol (relax 0.5). In parallel, a numerical hedge it12b with relax 0.25 (same fixed point; a minor numerical change, no astra needed). Neither is judged until the Picard gate passes. Clear-stop rule unchanged.
+
+## 2026-12-10 07:00 UTC+8 — astra 1209-D: conservation blocker in the growing crater; T077 it12 kept as diagnostic
+- 1209-D (6-hourly complete review, rotating module lip_glue.c + init.c), blocker: init.c:187 overwrites a cell that turns solid with ambient air, so Cu, momentum and energy are lost (8.3% of injected Cu in a controlled MPI test). This is pre-existing and affects T060/T075/T077 alike.
+  - Majors: PE radial remap (6% mis-placed, 11% PE kinetic energy short); sonic cap after normalisation (−1% mass); solid-bottom pressure export; NEC + wall-conduction double spending; scorecard lacks the 80–250 ns window and per-frame n_sat.
+- dtcheck with the real T075 it10 feedback: PE mass +1.4% (dt → dt/2), +0.7% (dt/2 → dt/4). Below 5%; the 1209-C/D timestep major is closed for production.
+- Actions:
+  - Patches for the blocker and the four majors requested from the reviewer (same thread). They will be applied, re-reviewed, and built as v1x8.
+  - Card T077-cu-balance: measure the actual Cu/mass/energy loss in T060, T075 it10 and T077 it11.
+  - T077 it12/it12b continue as diagnostic iterations (they inform the Picard trajectory). The scored sequence restarts on v1x8 from the latest iterate.
+  - scorecard_p1 now reports the L log-RMSE over 80–250 ns and n_sat at 150–250 ns.
+    - T075 it10: 0.38; n_sat 820/760/732/560/0.
+    - T077 it11: 0.24; n_sat 274/126/170/0/0.
+    - The T060 v3 metrics file is not in the repo; Codex is asked for it.
