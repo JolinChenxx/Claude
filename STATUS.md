@@ -1,3 +1,6 @@
+﻿## 2026-12-09 10:32:31 +08:00 | T075/T076 read-only heartbeat
+- T075 it10 active: 16 PLUTO ranks; newest budget row begins t=50.49976 ns (budget.csv header identifies t_ns). Sampled process-list core-use count is 17/64 (16 PLUTO + capacity.py; CPU-equivalent usage not measured). No live imaging/benchmark worker identified.
+- T076 launch handoff is present; forwarded to main thread for review. Monitor exit 10; reported terminal historical alerts. No ws writes or job changes.
 ## 2026-12-09 10:04:14 +08:00 | T075/T076 read-only heartbeat
 - T075 Picard it10: 16 live PLUTO ranks, t_ns=41.99947, ~11.8 CPU-core equivalents. T076 Stage 1 table build: 48 Python workers; no hydro budget yet. Sampled Python + PLUTO + MPI use ~60.6 / 64 physical-core equivalents. No live imaging or benchmark workers.
 - T074 benchmark complete; no ready T07x card. T076 launch note already acknowledged; no new actionable event confirmed. Monitor ran and updated state; exit line lost to output truncation. No ws writes or job changes.
@@ -22,7 +25,7 @@
 - Monitor exit 0 with no new events. New T074 benchmark note at 78a15dc6 forwarded to the main thread.
 ## 2026-12-09 07:05 +08:00 | T069/T070 P1 read-only heartbeat
 - T069/T070 cards remain done at ws f883091f; T070 it4 budget files each end at 800 ns. T069_v3r DEAD and T072 addendum are already recorded/known; no new actionable P1 event or ready card.
-- Monitor exit 0, EVENTS none. P1 has no live workers; 16 PLUTO ranks exist on v1x6, with ownership not independently confirmed. T075 monitor budget latest is 95.00 ns; system socket load sampled 50–73% (not attributed to P1).
+- Monitor exit 0, EVENTS none. P1 has no live workers; 16 PLUTO ranks exist on v1x6, with ownership not independently confirmed. T075 monitor budget latest is 95.00 ns; system socket load sampled 50鈥?3% (not attributed to P1).
 ## 2026-12-09 06:32:54 +08:00 | T069/T070 P1 read-only heartbeat
 - T069 Stage A and T070 Stages B/C are done at ws f883091f. All three it3 members reached 800 ns. No ready P1 card.
 - P1 has 0 live workers, MPI ranks or cores. The 16 live PLUTO ranks used 11.9 logical-core equivalents over 2 seconds. T075 it9 reached 84.50 ns.
