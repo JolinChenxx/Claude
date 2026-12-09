@@ -1080,3 +1080,10 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - astra review 1209-A over 5c240b52..HEAD, including a go/no-go on T076 Stage 2;
   - idle cores (48/64) given to T075 it10 v3 frames and read-only diagnostics of the 80–160 ns over-brightness;
   - the watcher moved to scripts/watch_handoff.sh.
+
+## 2026-12-09 ~22:30 (UTC+8) User: review rules refined; three-way review after diagnostics
+- **Major changes:** astra first. Minor numerical changes may proceed directly. Every 6-hourly code review is complete: the full window diff, the affected paths, and a rotating full-module read.
+- **After the P1-diag2 diagnostics and the T075 it10 frames:**
+  - write an objective fact pack (no commander preference);
+  - run a three-way blind review: an independent Claude sub-session, astra, gemini carbon;
+  - synthesise the direction and a work plan, with an ETA for the current-stage goal (from 80 ns on, brightness and morphology at least at T060 level), under the constraints of speed and no unphysical or mathematically unsound steps.
