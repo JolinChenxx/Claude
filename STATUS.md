@@ -1,3 +1,4 @@
+﻿- 2026-12-10 04:35:12 +08:00 | PlasmaPlume T077 it11 quicklook; T075/T076 completed runs at 800 ns. Monitor exit 10: NO PROGRESS T077 pe2_thin_G0wr it11 (800 ns unchanged); known events not escalated. Live imaging: T077 it11, 16 workers; measured CPU aggregate sampled 2.1 cores / 64. Latest active t_ns: 800.00. No actionable handoff/ready T07 card; handoff/to_codex empty.
 ## 2026-12-10 04:06:27 +08:00 | T077 it11 quicklook active
 - Read-only heartbeat: monitor.py exit 0, EVENTS none (36 known); no handoff or ready active T07 card. No new actionable event, so nothing queued to main thread.
 - Stage: T077 it11 quicklook imaging (32 workers); PLUTO ranks 0. Sampled CPU utilization 52.6%, about 33.7/64 physical-core equivalents. Latest T077 budget t_ns=8.000000e+002 (solver finished at 800 ns).
@@ -28,16 +29,3 @@
 - 2026-12-10 01:05:02 +08:00 閳?T074閳ユ彑076 monitor: completion events reported; no handoff. Live PLUTO/MPI process count 17 (measured process count, not core-equivalent); sampled T075/T076 budget tails t_ns=800. Monitor exit 0; no active simulation progress confirmed.
 - Monitor exit 0, EVENTS none (37 known); T077 it11 remains active at latest reported t_ns=95.49328, 16 PLUTO ranks. The 16-worker T075 it10 bfprobe is running; capacity controller also present. Known solver+probe allocation is 32/64 slots; no new ready T07 card or handoff.
 - Leave both jobs running. Frames-first figure, scorecard and requested metrics await bfprobe completion; no additional work started this pass.
-- Active stage: T077 it11 solver (16 PLUTO ranks), T075 it10 bfprobe (16 image workers), plus capacity controller; 32/64 configured worker slots, measured Windows system-wide CPU sample not taken (no reliable instantaneous core-equivalent counter used).
-- Latest T077 budget t_ns=95.49328 at 00:35:03 +08:00; monitor exit 0, EVENTS none, 37 known alerts; no fresh handoff or ready active T07 card. Alert queued to main thread for scheduled heartbeat.
-- Previous T075/T072 forward-fix imaging and both P1 diag chains finished rc=0, freeing slots. Started 16-worker read-only T075_it10_bfprobe to 
-- T077 it11 remains active on 16 PLUTO ranks, latest t_ns=66.99863; a 3-s sample showed about 12.9 logical-core equivalents across PLUTO ranks, so the earlier STALL? was a quiet-output alert, not evidence of zero compute. Configured allocated load now 32/64 (16 solver + 16 probe); capacity controller also present, no protected jobs touched.
-- After probe exits, generate frames first, then scorecard and requested L/L300 and n_sat values at 50/80/150/180 ns. No next T077 iteration started.
-- 2026-12-10 00:05:07 +08:00 閳?T077 active; 16 PLUTO ranks + capacity worker, CPU sampled 61閳?3% (~39閳?1/64 core-equivalent); latest active t=64.50 ns (T077 it11). Monitor exit 10: new finishes and T077 stall warning reported to main thread; no unacknowledged handoff/ready card.
-- Active stage: T077 it11 solver (16 PLUTO ranks), T075/T072 forward-fix imaging (8 workers each); monitor exit 0, latest T077 t_ns=3.599968e+001 ns.
-- Observed PLUTO rank use 16/64; additional diagnostics are running. No new actionable event/handoff/ready card; no alert sent. ws and artifacts untouched.
-- The requested 16-worker bfprobe is not started: no spare configured slots. Current allocation is T077 it11 16 ranks (t_ns=29.49968), T075/T072 forward-fix imaging 8 workers each, and two diagnostics at 16 threads each = 64/64. Higher-priority work left untouched.
-- T075 it10 and T072 PE it8 re-imaging remain active; T060/T075 diagnostic chains remain active. No probe image, frame figure or scorecard yet; start the requested probe when 16 slots are free, then produce the frames-first handoff. No other card advanced.
-- Monitor exit 10: T075_picard finished rc=0 at its authorized it11/800 ns endpoint; T077 final pytest event remains the known 92-pass, one legacy optics table-roundtrip mismatch. T077 GO build was separately rebuilt and verified before launch. T077 it11 remains active via driver, 16 ranks, latest t_ns=28.49927; no exitcode. T075 was not touched.
-- Configured load remains 16 T077 solver + 16 forward-fix imaging + 32 diagnostic thread slots = 64/64; T075 it10 re-image remains active. No next T077 iteration started; frames-first follows natural completion. No other ready card advanced.
-
