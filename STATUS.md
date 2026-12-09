@@ -1,4 +1,8 @@
-﻿## 2026-12-09 16:05:07 +08:00 | T075/T076 routine heartbeat
+﻿## 2026-12-09 16:34:53 +08:00 | T075/T076 read-only heartbeat
+- T075 Picard it11 active (37 ns in budget.csv); T076 Stage 1 monitor says STALL?; budget latest: C/R100 224.49 ns, PE/R100 293.49 ns, PE/R50 291.49 ns.
+- Measured 64 PLUTO ranks; sampled process CPU ~56.9/64 physical-core equivalents. No imaging/benchmark workers identified. Monitor exit 0, EVENTS none; inbox empty; no actionable ready T07 card; no message sent.
+
+## 2026-12-09 16:05:07 +08:00 | T075/T076 routine heartbeat
 - Active: T075 Picard Step 1 running (16 ranks, it10 at 800 ns; it11 launched); T076 Stage 1 running (48 ranks, ~48/64 allocated cores); measured total CPU 70.1% (not equivalent to core count). Latest active t_ns: T076 C it5 162.49, PE R100 it8 171.99, PE R50 it8 172.99 ns. T075 solver ranks not visible in current process snapshot; task supervisor active.
 - Monitor exit 0, EVENTS: none; no handoff or ready T07 card. No alert sent.
 - 2026-12-09 15:35:30 +08:00 | T074 benchmark complete; T075 Picard it10 611.49 ns; T076 Stage 1 hydro C/R100 and PE/R100 112.00 ns, PE/R50 112.50 ns. 64 live PLUTO ranks; no imaging/benchmark workers found. Host CPU 97% (~62.1/64 normalized physical-core capacity). Monitor exit 0; no new actionable event, handoff, or ready T07x card.
@@ -10,4 +14,5 @@
 - 2026-12-09 12:32:44 +08:00 閳?none; read-only heartbeat: T075 Picard stage running/stall? monitored, T076 stage1 running/stall? monitored; 39 monitor events known, no new actionable events/handoffs/cards. Measured CPU 83% (about 53/64 cores); active latest t_ns: T075 it10 78.50 ns (it9 800 ns), T076 C_it5 55.50 ns and PE it8 R100/R50 55.00 ns.
 - 2026-12-09 12:07:35 +08:00 閳?card: T076 Stage 1 (heartbeat); batch already running, no duplicate launch. T075 it10=70.50 ns; T076 PE/R100=49.00 ns, PE/R50=49.00 ns, C/R100=49.00 ns. 64 PLUTO ranks total (48 T076 + 16 T075); CPU counter sample invalid, so no CPU-equivalent measurement. Handoff was consumed upstream; no job changes.
 - 2026-12-09 12:06:43 +08:00 閳?card: none (heartbeat); T075 active at ~70.0 ns (it10), T076 active at ~48.5 ns (C/PE it8); measured CPU ~86% (~55/64 physical-core equivalent). New T076 handoff detected and reported to main thread; no card claimed or jobs changed.
+
 
