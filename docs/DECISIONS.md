@@ -1113,3 +1113,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - re-imaging with the forward fix;
   - bf parent-ion imaging probe (diagnostic).
 - **6-hourly complete review:** 1209-C running.
+
+## 2026-12-10 ~01:15 UTC+8 — bf-parent imaging probe: hypothesis rejected
+- T075 it10 imaged with v3_rim_kz_bfprobe (parent-ion g0/Q bound-free factor) versus the fixed v3 imaging: L/L300 changes by ≤1% at 50–180 ns (80 ns: 2.13 → 2.12; 180 ns: 1.91 → 1.90). n_sat changes by ≤12. Scorecard identical within 0.01.
+- Conclusion: the early over-brightness is not a bound-free opacity bookkeeping artefact in imaging. The probe stays default-off. The remaining lever is the plasma state (energy coupling), i.e. T077 (P2-PE v2). The forward-fix re-imaging of T075 it10 also leaves the numbers unchanged (L log-RMSE 0.28/0.33, shock 0.099, |Δσz| 42.6).
+- T077 it11 is running (16 ranks, launched 23:20). It pauses after it11 for frames.
