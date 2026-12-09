@@ -1,3 +1,6 @@
+﻿## 2026-12-09 17:35:21 +08:00 | T075/T076 read-only heartbeat
+- T074 benchmark complete; T075 Picard it11 53.50 ns. T076 Stage 1 latest: C/R100 445.99 ns, PE/R100 490.49 ns, PE/R50 645.98 ns.
+- 64 live PLUTO ranks; measured 47.1/64 core-equivalents. One benchmark-related process matched command filter. monitor.py exit 0; no new actionable event, handoff, or ready T07 card; no alert sent.
 ## 2026-12-09 17:10:24 +08:00 | T075/T076 read-only heartbeat
 - T074 benchmark complete; T075 Picard it11 47.50 ns; T076 Stage 1 C/R100 332.48 ns, PE/R100 407.99 ns, PE/R50 468.97 ns. All active budgets advanced.
 - 64 live PLUTO ranks, sampled solver CPU 51.0/64 core-equivalents; no imaging/benchmark workers. Monitor exit 10: only NO PROGRESS on completed T075 it10 (800 ns); no new handoff or ready card, no alert.
