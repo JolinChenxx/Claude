@@ -305,6 +305,7 @@ def band_image(r_edges, z_c, rho, T, Y, tables: Tables, filt, x, self_absorption
     return img
 
 
+BF_PARENT = False  # probe switch (imaging config numerics.bf_parent); default keeps v3 bit-identical
 FCHUNK = 48        # num: wavelength nodes per formal-solution chunk (memory bound only)
 
 
@@ -349,7 +350,27 @@ def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, 
     kT = K_B * T
     e = P.get("e")
     nu_c = C / lam_c
-    kc = sum(_K(nu_c, T, k) * ne * nion[k] for k in nion) * np.expm1(H * nu_c / kT)
+    xc = H * nu_c / kT
+    if not BF_PARENT:
+        kc = sum(_K(nu_c, T, k) * ne * nion[k] for k in nion) * np.expm1(xc)
+    else:
+        # probe (review_1209 option 2): hydrogenic Kramers-Unsoeld bound-free part weighted by the parent-ion ground
+        # fraction g0/Q_z where the tables carry n/Q (Cu II, Cu III, N II, O II, Ar II); other ions keep factor 1
+        ff = -np.expm1(-xc)
+        bf = np.expm1(xc) - ff
+        g0 = {("Cu", 1): 1.0, ("Cu", 2): 6.0, ("N", 1): 1.0, ("O", 1): 4.0, ("Ar", 1): 4.0}  # math (NIST ground J -> 2J+1)
+        kc = 0.0
+        for k in nion:
+            nk = np.maximum(nion[k], 1e-300)  # num (guard)
+            covered, weighted = 0.0, 0.0
+            for (el, z), g in g0.items():
+                if z != k or f"nQ_{el}{z}" not in tables.f:
+                    continue
+                n_el = tables(f"n_{el}{z}", rho, T, Y)
+                covered = covered + n_el
+                weighted = weighted + g * tables(f"nQ_{el}{z}", rho, T, Y)
+            fac = np.clip((weighted + np.maximum(nk - covered, 0.0)) / nk, 0.0, 1.0)
+            kc = kc + _K(nu_c, T, k) * ne * nion[k] * (ff + fac * bf)
     Bc = planck_lambda(lam_c, T)
     jl = np.zeros((len(bl.wl),) + T.shape)
     alive = np.zeros((len(bl.wl),) + T.shape, bool)

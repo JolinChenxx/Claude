@@ -124,6 +124,7 @@ def _snapshot_images(args):
         from lipsim.optics import props as _pp
         if _pp.LINE_SOURCE != num["line_source"]:
             _pp.set_line_source(num["line_source"])
+    forward.BF_PARENT = bool(num.get("bf_parent", False))  # review_1209 probe: parent-ion bound-free factor
     if num.get("trace_linear") and not getattr(_W["tab"], "trace_linear", False):  # P1 polish (PREREG 2026-12-06)
         _W["tab"] = forward.Tables(_W["tables_dir"], trace_linear=True)
     grid = _W["grid"]
