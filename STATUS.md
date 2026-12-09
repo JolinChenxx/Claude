@@ -1,3 +1,7 @@
+## 2026-12-09 08:03:31 +08:00 | T069/T070 P1 read-only heartbeat
+- Fetched origin/ws; T069/T070 cards are not present in this checkout's tasks directory; incoming T074 benchmark note found and escalated to main thread. T074 benchmark finished exit 0; P1 diagnostic retry jobs terminal, no running P1 compute.
+- P1 capacity monitor job is STALL? (39.9 h, reserved workers parked); active solver is T075 it9 with 16 PLUTO ranks, sampled aggregate 1143% CPU (~11.4 logical cores). T072 PE it8 budget is 800 ns.
+- monitor.py exit 10 for fresh T074 completion event; known alerts suppressed. No jobs or ws files changed.
 ## 2026-12-09 07:34:11 +08:00 | T074 and T075
 - T074 damping tests passed (2/2). T074_rad_bench launched from 78a15dc6 with 32 workers (PID 41344).
 - T075 it9 reached 125.9902 ns at 07:33:50 +08:00 with 16 ranks. Total configured solver ranks and benchmark workers: 48/64.
