@@ -19,3 +19,7 @@ priority: top (user target: results by 2026-12-11 08:00 UTC+8)
    - push, and hand off T077-it<N>.md at once. Also report E_gas_abs/E_inc, PE mass (target / admitted / suppressed), source_meta pe_blocked, Picard residuals.
 4. **Cores:** the T075 it11/it12 tail and the diagnostics may finish on their own. When cores free up, Claude will assign the G0wrr member of the leading variant.
 
+
+## Amendment 2026-12-10 04:40 UTC+8 (astra 1209-C)
+- T077 is a thin-NEC single-member run: R100 is deferred (astra 1209-A NO-GO on T076 Stage 2). It is judged against T060 and T075 by the PREREG 'P2-PE v2' rule, not as a two-member race.
+- Iterations go through the external per-iteration driver `D:\sim_tools\T075_ops\run_picard.py`, one iteration per slice. Archive each iteration's driver log and its convergence check (pwall_rel_l2, tau_rel_l2) under results/T077/it<N>/ so the scored iteration is reproducible.

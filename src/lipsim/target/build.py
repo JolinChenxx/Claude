@@ -74,6 +74,9 @@ def main(argv=None):
     pwall_prev_source = None
     pwall_rel_l2 = None
     pwall_max_diff_Pa = None
+    if bp and a.shielding is not None and "pwall" not in d.files:
+        # astra 1209-C: a back-pressure continuation without pwall would silently fall back to the unshielded cap
+        raise ValueError(f"back_pressure continuation: {a.shielding}/surface_transmission.npz has no 'pwall'")
     if bp and a.shielding is not None and "pwall" in d.files:
         pint_new = _even_r(RegularGridInterpolator((d["t"], d["r"]), d["pwall"], bounds_error=False, fill_value=0.0), d["t"], d["r"])
         if relax_pwall:

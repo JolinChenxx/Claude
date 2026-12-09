@@ -532,6 +532,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
             double dm = mpe / dz[0] * dt_SI;
             m += dm; mY += dm; E += dm * hpe; evap_now = 1;
             B[6] += dm * dV; B[7] += dm * hpe * dV; B_pe[0] += dm * dV;
+            /* v2 diagnostic only (astra 1209-C): M_pe_suppressed records the mass a live veto would have suppressed */
+            if (s_tpe >= 0 && v[PRS] * LIP_PRS_SI >= psat) B_pe[1] += dm * dV;
           } else {
             B_pe[1] += mpe / dz[0] * dt_SI * dV;
           }
