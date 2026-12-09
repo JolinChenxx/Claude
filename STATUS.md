@@ -1,4 +1,7 @@
-﻿## 2026-12-09 21:50 +08:00 | T075 frames + P1 diag2
+﻿## 2026-12-09 21:54 +08:00 | T075 it10 / P1 diagnostics
+- T075 it10 v3 SA image completed successfully: 154/154 snapshots, 29 metric rows; frames and 3-way shock scorecard handed off and pushed at ws commit 595e5048. T075 it11 still active at last budget t_ns=389.992, untouched.
+- Two read-only diagnostic chains are running, 16 threads each (T075 it10 and T060 it2). Allocated slots now 16 solver + 32 diagnostic = 48/64; 16 slots available. Stage 2 not started.
+## 2026-12-09 21:50 +08:00 | T075 frames + P1 diag2
 - T075 it10 v3 SA imaging active: 131/154 snapshots at last check; T075 it11 solver remains untouched at 389.992 ns. Diagnostics running in two 16-thread chains (one each for T075 it10 and T060 it2).
 - Allocated concurrency: 16 PLUTO ranks + 16 imaging workers + 16 + 16 diagnostic thread slots = 64/64. No Stage 2; frames/scorecard handoff pending image completion.
 
@@ -31,6 +34,7 @@ Heartbeat 2026-12-09 18:05:11 +08:00 閳?active Plasma: T075 picard, T076 stage1
 ## 2026-12-09 16:34:53 +08:00 | T075/T076 read-only heartbeat
 - T075 Picard it11 active (37 ns in budget.csv); T076 Stage 1 monitor says STALL?; budget latest: C/R100 224.49 ns, PE/R100 293.49 ns, PE/R50 291.49 ns.
 - Measured 64 PLUTO ranks; sampled process CPU ~56.9/64 physical-core equivalents. No imaging/benchmark workers identified. Monitor exit 0, EVENTS none; inbox empty; no actionable ready T07 card; no message sent.
+
 
 
 
