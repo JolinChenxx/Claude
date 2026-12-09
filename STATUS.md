@@ -1,4 +1,8 @@
-﻿- 2026-12-10 04:36:04 +08:00 | PlasmaPlume T077 it11 quicklook active (16 imaging workers); T075/T076 batches complete. Monitor exit 10: NO PROGRESS T077 pe2_thin_G0wr it11 at 800.00 ns; actionable alert queued to main thread, known events not repeated. Processor total sampled 53.7% (~34/64 cores); active run t_ns=800.00. No new codex-ready T07 card or handoff.
+﻿## 2026-12-10 04:49 +08:00 | T077 it11 frames handoff; timestep check running
+- Verified T077 it11 solver rc=0 at 800 ns and quick-look rc=0 with 29 metric rows; created/pushed early/late frames, scorecard, shock track, archived convergence record, report and frames-first handoff (`ws` commit de90a22a).
+- Convergence gate failed: energy mismatch −84.41%, source mass change +22.77%, pwall_rel_l2 0.04124; shock log-RMSE 0.185/21. No it12 started pending review. The requested Python-only timestep check is active, 4-core cap; no rebuild or solver changes. T075/T076 complete.
+- Current observed processes: capacity controller plus timestep-check Python wrapper/build; no PLUTO ranks or imaging workers. Total live core utilization not reliably measured. Existing untracked outputs were left untouched.
+- 2026-12-10 04:36:04 +08:00 | PlasmaPlume T077 it11 quicklook active (16 imaging workers); T075/T076 batches complete. Monitor exit 10: NO PROGRESS T077 pe2_thin_G0wr it11 at 800.00 ns; actionable alert queued to main thread, known events not repeated. Processor total sampled 53.7% (~34/64 cores); active run t_ns=800.00. No new codex-ready T07 card or handoff.
 ## 2026-12-10 04:06:27 +08:00 | T077 it11 quicklook active
 - Read-only heartbeat: monitor.py exit 0, EVENTS none (36 known); no handoff or ready active T07 card. No new actionable event, so nothing queued to main thread.
 - Stage: T077 it11 quicklook imaging (32 workers); PLUTO ranks 0. Sampled CPU utilization 52.6%, about 33.7/64 physical-core equivalents. Latest T077 budget t_ns=8.000000e+002 (solver finished at 800 ns).
@@ -29,3 +33,4 @@
 - 2026-12-10 01:05:02 +08:00 閳?T074閳ユ彑076 monitor: completion events reported; no handoff. Live PLUTO/MPI process count 17 (measured process count, not core-equivalent); sampled T075/T076 budget tails t_ns=800. Monitor exit 0; no active simulation progress confirmed.
 - Monitor exit 0, EVENTS none (37 known); T077 it11 remains active at latest reported t_ns=95.49328, 16 PLUTO ranks. The 16-worker T075 it10 bfprobe is running; capacity controller also present. Known solver+probe allocation is 32/64 slots; no new ready T07 card or handoff.
 - Leave both jobs running. Frames-first figure, scorecard and requested metrics await bfprobe completion; no additional work started this pass.
+
