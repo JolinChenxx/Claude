@@ -1,3 +1,7 @@
+## 2026-12-09 10:04:14 +08:00 | T075/T076 read-only heartbeat
+- T075 Picard it10: 16 live PLUTO ranks, t_ns=41.99947, ~11.8 CPU-core equivalents. T076 Stage 1 table build: 48 Python workers; no hydro budget yet. Sampled Python + PLUTO + MPI use ~60.6 / 64 physical-core equivalents. No live imaging or benchmark workers.
+- T074 benchmark complete; no ready T07x card. T076 launch note already acknowledged; no new actionable event confirmed. Monitor ran and updated state; exit line lost to output truncation. No ws writes or job changes.
+
 ## 2026-12-09 09:36:23 +08:00 | T075/T076 read-only heartbeat
 - T075 Picard it10 running: 16 PLUTO ranks, 12.9 sampled CPU-core equivalents / 64 physical cores; latest t_ns=30.00. it9 reached 800.00 ns. No live imaging or benchmark workers.
 - T074 benchmark done; T076 Stage 1 launch handoff at origin/ws 411477c8 already acknowledged in main thread; no T076 workers observed, no ready T07x card, and no job changes by this pass.
