@@ -1,4 +1,8 @@
-﻿## 2026-12-10 04:49 +08:00 | T077 it11 frames handoff; timestep check running
+﻿## 2026-12-10 05:02 +08:00 | T077 it12 + hedge launched
+- Followed the new GO note; deleted it after execution. Two background wrappers started from it11: primary at 16 ranks (no evidence in the available G0wr timing logs that 32 ranks scales better), hedge at 16 ranks with only Picard relaxation changed to 0.25. Both are building target inputs; pre-MPI field checks (`mdot_pe`, `T_pe`) are in the driver. No solver ranks confirmed yet. No T075 intervention.
+- Prior four-core Python timestep check finished naturally (all dt, dt/2, dt/4 builds produced source files); analysis/report still pending. The original user instruction was to leave it running; it was not stopped.
+- Current processes include capacity controller and two target-build driver chains. Core utilization not sampled reliably. `ws` note acknowledgment pushed as `dc1b59ae`; unrelated untracked output artifacts untouched.
+## 2026-12-10 04:49 +08:00 | T077 it11 frames handoff; timestep check running
 - Verified T077 it11 solver rc=0 at 800 ns and quick-look rc=0 with 29 metric rows; created/pushed early/late frames, scorecard, shock track, archived convergence record, report and frames-first handoff (`ws` commit de90a22a).
 - Convergence gate failed: energy mismatch −84.41%, source mass change +22.77%, pwall_rel_l2 0.04124; shock log-RMSE 0.185/21. No it12 started pending review. The requested Python-only timestep check is active, 4-core cap; no rebuild or solver changes. T075/T076 complete.
 - Current observed processes: capacity controller plus timestep-check Python wrapper/build; no PLUTO ranks or imaging workers. Total live core utilization not reliably measured. Existing untracked outputs were left untouched.
@@ -33,4 +37,5 @@
 - 2026-12-10 01:05:02 +08:00 閳?T074閳ユ彑076 monitor: completion events reported; no handoff. Live PLUTO/MPI process count 17 (measured process count, not core-equivalent); sampled T075/T076 budget tails t_ns=800. Monitor exit 0; no active simulation progress confirmed.
 - Monitor exit 0, EVENTS none (37 known); T077 it11 remains active at latest reported t_ns=95.49328, 16 PLUTO ranks. The 16-worker T075 it10 bfprobe is running; capacity controller also present. Known solver+probe allocation is 32/64 slots; no new ready T07 card or handoff.
 - Leave both jobs running. Frames-first figure, scorecard and requested metrics await bfprobe completion; no additional work started this pass.
+
 
