@@ -1,4 +1,6 @@
-﻿## 2026-12-10 02:36:10 +08:00 | routine heartbeat
+﻿- 2026-12-10 03:07:03 +08:00 — active T077 it11 (Picard worker), latest t_ns=680.50; measured CPU load=57% (about 36/64 physical cores). Monitor events: none (exit 0); no new handoffs or ready T07 cards; no actionable message sent.
+
+## 2026-12-10 02:36:10 +08:00 | routine heartbeat
 - Monitor exit 0, no fresh events; T077 it11 active at reported t_ns=509.9919, 16 PLUTO ranks. T075/T076 complete; no image/benchmark workers reported.
 - Post-pull handoff/to_codex is empty; the prior bfprobe handoff is no longer present on ws. No new ready card to start; no jobs or data changed.
 ## 2026-12-10 02:35:29 +08:00 | PlasmaPlume read-only heartbeat
@@ -28,8 +30,3 @@
 - Configured load remains 16 T077 solver + 16 forward-fix imaging + 32 diagnostic thread slots = 64/64; T075 it10 re-image remains active. No next T077 iteration started; frames-first follows natural completion. No other ready card advanced.
 - Verified current v1x7 executable and preflight; 2 C tests and 14 targeted regression tests passed. Full pytest result remains 92 passed / 1 legacy optics table-roundtrip mismatch; no fixture or physics edits. T077 it11 is active via convergence driver (16 PLUTO ranks); latest budget t_ns=26.99871, return code pending. T075 it11 was not touched.
 - Configured allocations: 16 T077 solver + 2脳8 forward-fix imaging + 2脳16 diagnostic chains = 64/64 slots; no next T077 iteration started. Wait for it11 completion, then quick-look/frames first before considering it12. Inbox empty; no other ready card started because this pass is continuing the active T077 iteration.
-- T077 GO present (2d0f5ce1), final pytest running; 0 live PLUTO ranks, no T077 budget, no active benchmark. T074 benchmark done; T075 it11 converged; T076 Stage 1 done.
-- Two imaging pools (8 workers each), two configured 16-thread diagnostic chains and 8 test slots: 56/64 configured; measured host CPU 61% (~39/64 utilization-equivalent, not physical core occupancy). Latest t_ns: T075 it10/it11 and T072 PE it8 = 800; T076 C/R100, PE/R100, PE/R50 = 800.
-- Monitor exit 10; one alert queued for T077 GO and failed build/link retries. No ready T07* cards; no jobs changed.
-- T075 it11 reached 800 ns and exited rc=0 naturally; convergence driver ended, no it12 launched. T077-go.md absent; no T077 solver launched. Initial fresh build attempts exposed toolchain incompatibilities (legacy MinGW cannot read MS-MPI .lib; GCC 14 promotes upstream pointer warning to error). Current link/tests chain uses v1x6 flags, legacy GCC 5.1 compiled objects, Scade GCC 14 link; awaiting result.
-
