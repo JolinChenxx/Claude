@@ -1,4 +1,8 @@
-﻿## 2026-12-09 16:34:53 +08:00 | T075/T076 read-only heartbeat
+## 2026-12-09 17:10:24 +08:00 | T075/T076 read-only heartbeat
+- T074 benchmark complete; T075 Picard it11 47.50 ns; T076 Stage 1 C/R100 332.48 ns, PE/R100 407.99 ns, PE/R50 468.97 ns. All active budgets advanced.
+- 64 live PLUTO ranks, sampled solver CPU 51.0/64 core-equivalents; no imaging/benchmark workers. Monitor exit 10: only NO PROGRESS on completed T075 it10 (800 ns); no new handoff or ready card, no alert.
+
+## 2026-12-09 16:34:53 +08:00 | T075/T076 read-only heartbeat
 - T075 Picard it11 active (37 ns in budget.csv); T076 Stage 1 monitor says STALL?; budget latest: C/R100 224.49 ns, PE/R100 293.49 ns, PE/R50 291.49 ns.
 - Measured 64 PLUTO ranks; sampled process CPU ~56.9/64 physical-core equivalents. No imaging/benchmark workers identified. Monitor exit 0, EVENTS none; inbox empty; no actionable ready T07 card; no message sent.
 
@@ -14,5 +18,3 @@
 - 2026-12-09 12:32:44 +08:00 閳?none; read-only heartbeat: T075 Picard stage running/stall? monitored, T076 stage1 running/stall? monitored; 39 monitor events known, no new actionable events/handoffs/cards. Measured CPU 83% (about 53/64 cores); active latest t_ns: T075 it10 78.50 ns (it9 800 ns), T076 C_it5 55.50 ns and PE it8 R100/R50 55.00 ns.
 - 2026-12-09 12:07:35 +08:00 閳?card: T076 Stage 1 (heartbeat); batch already running, no duplicate launch. T075 it10=70.50 ns; T076 PE/R100=49.00 ns, PE/R50=49.00 ns, C/R100=49.00 ns. 64 PLUTO ranks total (48 T076 + 16 T075); CPU counter sample invalid, so no CPU-equivalent measurement. Handoff was consumed upstream; no job changes.
 - 2026-12-09 12:06:43 +08:00 閳?card: none (heartbeat); T075 active at ~70.0 ns (it10), T076 active at ~48.5 ns (C/PE it8); measured CPU ~86% (~55/64 physical-core equivalent). New T076 handoff detected and reported to main thread; no card claimed or jobs changed.
-
-
