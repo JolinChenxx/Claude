@@ -1087,3 +1087,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - write an objective fact pack (no commander preference);
   - run a three-way blind review: an independent Claude sub-session, astra, gemini carbon;
   - synthesise the direction and a work plan, with an ETA for the current-stage goal (from 80 ns on, brightness and morphology at least at T060 level), under the constraints of speed and no unphysical or mathematically unsound steps.
+
+## 2026-12-09 ~22:00 (UTC+8) T075 it10 frames (v3): the near-converged PE model is worse than PE it8 at 150–200 ns
+- **T075 it10** (pwall-relaxed, pwall_rel_l2 0.08):
+  - shock 0.099;
+  - L log-RMSE 0.28 / 0.33 (PE it8 0.22 / 0.25; T060 0.24 / 0.26);
+  - L730/L300 0.119; τ 202 ns;
+  - σx −5.3%; |Δσz| 42.6 µm;
+  - the frames saturate at 150–200 ns.
+- **Reading:** PE it8's better 150–200 ns light sat at one extreme of the Picard 2-cycle (6.7 ng). As the loop converges, the bright-core phase returns. Input to the three-way review.
