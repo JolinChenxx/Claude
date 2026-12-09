@@ -1,4 +1,7 @@
-﻿## 2026-12-09 22:23 +08:00 | T077 build + T075 diagnostics
+﻿## 2026-12-09 22:35:23 +08:00 | T075/T077 monitor
+- T075 Picard finished successfully at it11, t_ns=800; T077 v1x7 build/tests finished exit 1. No PLUTO ranks observed; two emission-layer Python workers (T075 it10, T060 it2) plus one capacity monitor; exact worker core allocation not measured (0 solver ranks / 64).
+- Latest active budget t_ns: T075 it11=800; T076 C/R100=800, PE/R100=800, PE/R50=800. monitor.py exit 10; new events queued once to main thread. No ready T07* card; T077 already running. Untracked artifacts left untouched.
+## 2026-12-09 22:23 +08:00 | T077 build + T075 diagnostics
 - T077 v1x7 build/C-kernel/full-pytest chain started in background; GO note not present, so no T077 MPI launched. T075 it11 active at t_ns=744.469 ns and untouched; T075 it10 frames/scorecard pushed (ws 595e5048).
 - T060 it2 and T075 it10 diagnostic chains still running (16 threads each). Allocated slots: 16 solver + 32 diagnostics + 8 build = 56/64. Eight available; Stage 2 not started.
 ## 2026-12-09 22:04:03 +08:00 | T075 it11 + P1 diagnostics
@@ -35,4 +38,5 @@ Heartbeat 2026-12-09 18:05:11 +08:00 闁?active Plasma: T075 picard, T076 stage1
 ## 2026-12-09 17:35:21 +08:00 | T075/T076 read-only heartbeat
 - T074 benchmark complete; T075 Picard it11 53.50 ns. T076 Stage 1 latest: C/R100 445.99 ns, PE/R100 490.49 ns, PE/R50 645.98 ns.
 - 64 live PLUTO ranks; measured 47.1/64 core-equivalents. One benchmark-related process matched command filter. monitor.py exit 0; no new actionable event, handoff, or ready T07 card; no alert sent.
+
 
