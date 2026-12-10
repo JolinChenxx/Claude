@@ -1213,3 +1213,10 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 ## 2026-12-10 ~20:00 UTC+8 — imaging fixes from 1210-G
 - Stark widths: the wavelength-only match gave the registry Cu I widths to 8 Cu II/III transitions (6 Cu I + 6 Cu II + 2 Cu III matched where 3 were intended). Fixed as a bug (registry intent): `forward.STARK_MATCH = "strict"` (Cu I only, ≤5 pm). "legacy" is kept for reproducing archived images. Test added. Because broader lines in optically thick early cores emit more, this may affect early brightness. Quantified by an A/B on T060, T075 and T077 it12b (card T077-imaging-ab) before any score uses it.
 - Subpixel sampling (Codex ff40805e, default unchanged): its mojibake docstrings were restored to UTF-8.
+
+## 2026-12-10 22:30 UTC+8 — T077 it13 outcome; continue hedge chain (it14b, relax 0.25)
+- it13 (relax 0.5 from it12): PE 1.99 ng, E_gas/E_inc 0.60, mismatch −50.9%, mass change +239%, pwall_rel_l2 0.75 → gate FAIL. The primary chain oscillates (+65% → −51%).
+- it13b (relax 0.25 from it12b): mismatch +13.3%, mass −58%, pwall 0.53, E_gas/E_inc 0.39 → FAIL, but closest to energy balance.
+- it13 score (imaged with strict Stark, so not directly comparable to the legacy-imaged it11/it12 until the A/B lands): 80–250 ns L RMSE 0.22 (T060 0.16; best post-fix), n_sat 244/66/0/0/0; but late decay too slow (L730/L300 0.249, τ 284 vs exp 182) and shock 0.157. Visually 150–250 ns frames are close to T060.
+- The early-bright vs late-decay trade-off tracks the PE mass (high PE: early OK, slow decay; low PE: fast decay, early saturation). The self-consistent PE mass lies between it12 and it13 (interpolated E_gas/E_inc ≈ 0.43 at zero mismatch).
+- Decision (numerical, no physics change): continue only the hedge chain, it14b from it13b at relax 0.25 (linear estimates of the map slope give a residual within ±10%). The primary chain is not advanced. it12c (secant from it11) continues.
