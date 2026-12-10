@@ -1197,3 +1197,7 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - Early window 80–250 ns: 0.40 (it12) and 0.37 (it12b) vs T060 0.16. n_sat at 150/160/180/200 ns: 946/940/808/694 and 650/558/288/90 (T060 0). Shock 0.114 / 0.126 (limit 0.10).
 - The 80–250 ns over-brightness remains the gap. It was smallest at the highest-mass iterate (it11: 0.26), i.e. more ablated mass, which gives a cooler, denser core, means less saturation.
 - T078: the gate stop was due to a Windows NumPy DLL fault (0xc06d007f) at pytest collection, an environment fault, not a code assertion. Relaunched in a clean directory r3; the pytest rerun is recorded separately.
+
+## 2026-12-10 15:55 UTC+8 — it12c: secant on the Picard relaxation line (numerical)
+- From the it11 seed, the self-consistency residual (target vs hydro absorbed energy) along w: −84.4% (w=0), −46.9% (0.25), +65.4% (0.5). Root at w ≈ 0.354 (secant) to 0.375 (quadratic).
+- it12c is launched with relax 0.36 on the idle 16 cores. This is a numerical root-finding step on the declared Picard iteration; no physical parameter changes and no experimental data are used, so it is a minor numerical change under the charter. If it12c's residual is within ±10%, it becomes the provisional self-consistent state for scoring, and the next iteration from it12c tests the gate.
