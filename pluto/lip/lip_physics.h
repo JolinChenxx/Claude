@@ -48,6 +48,7 @@ double lip_drop_dm(double m, double m0, double a0, double rho_l, double qfm, dou
 double lip_drop_qfm(double rho, double T, double mbar, double deps);
 typedef struct { int nt, nr; double *t, *r; int nf; char name[16][17]; double *f[16]; } LipSrcTable;
 int    lip_src_read(const char *path, LipSrcTable *s);
+int    lip_src_time(const LipSrcTable *s, double t, double *weight);
 double lip_src_get(const LipSrcTable *s, int k, double t, double r);
 int    lip_src_field(const LipSrcTable *s, const char *name);
 #endif

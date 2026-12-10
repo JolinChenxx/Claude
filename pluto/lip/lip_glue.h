@@ -23,7 +23,7 @@ void   LipSource(Data *d, double dt, timeStep *Dts, Grid *grid);
 int    lip_is_solid(double r_um, double z_um, double t_ns);   /* v1x crater/crown solid (init.c); 0 unless CROWN_ON */
 int    lip_solid_ij(Grid *grid, int i, int j);              /* v1x4: solid test of cell (i,j) at g_time, rim >= one cell wide */
 void   lip_apply_walls(Data *d, Grid *grid);               /* v1x4: conservative wall update (init.c), end of LipSource */
-extern double lip_wall_pushed[3];
+extern double lip_wall_pushed[3], lip_wall_unplaced[NVAR];
 int    lip_wall_face(int dir, int i, Grid *grid);            /* v1x4: conduction face touching a wall (tc_flux.c) */
 void   lip_analysis(const Data *d, Grid *grid);
 double lip_uservar(const char *name, int k, int j, int i);

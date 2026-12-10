@@ -117,12 +117,17 @@ static int loc(const double *a, int n, double x, double *w)
   return lo;
 }
 
+int lip_src_time(const LipSrcTable *s, double t, double *weight)
+{
+  return loc(s->t, s->nt, t, weight);
+}
+
 double lip_src_get(const LipSrcTable *s, int k, double t, double r)
 {
   if (r > s->r[s->nr - 1]) return 0.0;        /* outside the irradiated rings: no source */
   if (t > s->t[s->nt - 1]) t = s->t[s->nt - 1];
   double wt, wr;
-  int i = loc(s->t, s->nt, t, &wt), j = loc(s->r, s->nr, r, &wr);
+  int i = lip_src_time(s, t, &wt), j = loc(s->r, s->nr, r, &wr);
   const double *f = s->f[k];
   int nr = s->nr;
   return (1 - wt) * ((1 - wr) * f[i * nr + j] + wr * f[i * nr + j + 1])

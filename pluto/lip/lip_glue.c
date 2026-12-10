@@ -25,7 +25,8 @@ static double *trans = NULL, *pw_cell = NULL;
 static double B_bp[1];   /* v1k: evaporated mass suppressed by back pressure (kg) */
 static double B_mom[1];  /* v1p: z-momentum injected with the vapour (kg m/s) */
 static double B_cd[1];   /* v1s: Cu mass recondensed on the target (kg) */
-static double B_pe[2];   /* P2-PE: ejecta mass injected, ejecta mass suppressed by back pressure (kg) */
+enum { PE_MASS, PE_VETO, PE_CAPPED, PE_UNPLACED, PE_KIN, PE_KIN_CAPPED, PE_KIN_UNPLACED, PE_COUNT };
+static double B_pe[PE_COUNT];  /* cumulative kg or J */
 static double B_dr[1];   /* v1n: droplet mass left condensed by the energy limit (kg) */
 static double B_bd[1];   /* v1m: energy held in non-equilibrium ionisation (J, cumulative transfer = current store) */
 static double **I_cell = NULL, **Te_cell = NULL;
@@ -189,6 +190,69 @@ static double drop_einj(void)
   return lip_eos_e(&lip_eos, rs, Tc, 1.0) - g_inputParam[DROP_LV];
 }
 
+static double pe_psat(double T)
+{
+  const double mCu = 63.546 * 1.66053906660e-27, kB = 1.380649e-23;
+  double Tb = g_inputParam[COND_TB] > 0.0 ? g_inputParam[COND_TB] : 2835.0;
+  return g_inputParam[P_AMB] * exp(mCu * g_inputParam[DROP_LV] / kB * (1.0 / Tb - 1.0 / T));
+}
+
+/* A partially covered donor feeds only its own exposed overlap. All ranks hold full z columns.
+ * Interpolate the two extensive fluxes in time; the kinetic flux is nonlinear in j. */
+static void remap_pe(Grid *grid, double t, double dt, double **pe)
+{
+  const double mCu = 63.546 * 1.66053906660e-27, kB = 1.380649e-23;
+  int nr = lip_src.nr, i;
+  double wt;
+  int n = lip_src_time(&lip_src, t, &wt);
+  double area[nr], open[nr], mass[nr], kinetic[nr];
+  int active = 0;
+  IDOM_LOOP(i) pe[i][0] = pe[i][1] = 0.0;
+  for (int k = 0; k < nr; k++) {
+    mass[k] = kinetic[k] = open[k] = 0.0;
+    for (int h = 0; h < 2; h++) {
+      size_t at = (size_t)(n + h) * nr + k;
+      double j = lip_src.f[s_mpe][at];
+      if (j <= 0.0) continue;  /* row zero may have T_pe = 0 */
+      double T = lip_src.f[s_tpe][at], u = j * kB * T / (mCu * pe_psat(T));
+      double wj = (h ? wt : 1.0 - wt) * j;
+      mass[k] += wj;
+      kinetic[k] += 0.5 * wj * u * u;
+    }
+    active |= mass[k] > 0.0;
+  }
+  if (!active) return;  /* identical source table and clock on every rank */
+  double edge[nr + 1];
+  edge[0] = 0.0;
+  for (int k = 1; k < nr; k++) edge[k] = 0.5 * (lip_src.r[k-1] + lip_src.r[k]);
+  edge[nr] = 1.5 * lip_src.r[nr-1] - 0.5 * lip_src.r[nr-2];
+  for (int k = 0; k < nr; k++) area[k] = CONST_PI * (edge[k+1] - edge[k]) * (edge[k+1] + edge[k]);
+  for (int pass = 0; pass < 2; pass++) {
+    IDOM_LOOP(i) {
+      if (lip_solid_ij(grid, i, JBEG)) continue;
+      double l = grid->xl[IDIR][i] * LIP_LEN_SI, r = grid->xr[IDIR][i] * LIP_LEN_SI;
+      for (int k = 0; k < nr && edge[k] < r; k++) {
+        double lo = fmax(l, edge[k]), hi = fmin(r, edge[k+1]);
+        if (hi <= lo || mass[k] == 0.0) continue;
+        double overlap = CONST_PI * (hi - lo) * (hi + lo);
+        if (pass == 0) open[k] += overlap;
+        else {
+          double share = area[k] * (overlap / open[k]);
+          pe[i][0] += mass[k] * share;
+          pe[i][1] += kinetic[k] * share;
+        }
+      }
+    }
+#ifdef PARALLEL
+    if (pass == 0) MPI_Allreduce(MPI_IN_PLACE, open, nr, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+#endif
+  }
+  if (prank == 0) for (int k = 0; k < nr; k++) if (open[k] == 0.0) {
+    B_pe[PE_UNPLACED] += mass[k] * area[k] * dt;
+    B_pe[PE_KIN_UNPLACED] += kinetic[k] * area[k] * dt;
+  }
+}
+
 void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
 {
   int i, j, k = 0;
@@ -265,26 +329,11 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     while (np_par <= b) { par_tL[np_par] = g_inputParam[DROP_T0] + (np_par + 0.5) * LIP_PAR_BIN; par_m0[np_par] = par_m[np_par] = 0.0; np_par++; }
     par_m0[b] += drop_dm; par_m[b] += drop_dm; B_par[0] += drop_dm;
   }
-  /* P2-PE v2 (astra 1209-B2): the target debits sum_k mdot_pe(t, r_k) A_k over its rings; point sampling at the gas
-     cell centres need not integrate to the same mass. Rescale the gas-side PE flux each step so that the integrated
-     credit equals the target debit (identical factor on all ranks). */
-  double pe_norm = 1.0;
-  if (s_mpe >= 0 && s_tpe >= 0 && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
-    double m_tgt = 0.0, m_gas = 0.0;
-    for (int kk = 0; kk < lip_src.nr; kk++) {
-      double rl = kk == 0 ? 0.0 : 0.5 * (lip_src.r[kk - 1] + lip_src.r[kk]);
-      double rh = kk == lip_src.nr - 1 ? lip_src.r[kk] + 0.5 * (lip_src.r[kk] - lip_src.r[kk - 1]) : 0.5 * (lip_src.r[kk] + lip_src.r[kk + 1]);
-      m_tgt += lip_src_get(&lip_src, s_mpe, t_SI, lip_src.r[kk]) * CONST_PI * (rh * rh - rl * rl);
-    }
-    IDOM_LOOP(i) {
-      double rr = grid->x[IDIR][i] * LIP_LEN_SI, drr = grid->dx[IDIR][i] * LIP_LEN_SI;
-      if (lip_solid_ij(grid, i, JBEG)) continue;
-      m_gas += lip_src_get(&lip_src, s_mpe, t_SI, rr) * 2.0 * CONST_PI * rr * drr;
-    }
-#ifdef PARALLEL
-    { double lg = m_gas; MPI_Allreduce(&lg, &m_gas, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD); }
-#endif
-    if (m_gas > 0.0 && m_tgt > 0.0) pe_norm = m_tgt / m_gas;
+  static double **pe = NULL;  /* per gas annulus: kg/s, W of ejecta kinetic energy */
+  int pe_v2 = s_mpe >= 0 && s_tpe >= 0 && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR];
+  if (pe_v2) {
+    if (pe == NULL) pe = ARRAY_2D(NX1_TOT, 2, double);
+    remap_pe(grid, t_SI, dt_SI, pe);
   }
   int par_any = 0;
   if (v1r && np_par > 0) {
@@ -334,6 +383,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     double r = grid->x[IDIR][i] * LIP_LEN_SI;
     double dr = grid->dx[IDIR][i] * LIP_LEN_SI;
     double ring = 2.0 * CONST_PI * r * dr;
+    if (lip_solid_ij(grid, i, JBEG)) pw_cell[i] = NAN;  /* bottom may reopen before Analysis */
     /* 1. temperatures and absorption */
     for (j = JBEG; j <= JEND; j++) {
       double v[NVAR];
@@ -470,7 +520,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           Tn = 0.5 * (lo + hi);
         }
         double dEw = a * (Ts - Tn);                           /* J/m^3 (= flux at T_n times dt / dz) */
-        if (rhoe + dEw < rhoe_floor) dEw = rhoe_floor - rhoe; /* cannot cool below T_floor */
+        double available = fmax(0.0, (rhoe - rhoe_floor) + (ql * dt_SI - dE_rad));
+        dEw = fmax(dEw, -available);
         E += dEw;
         B[8] -= dEw * dV;
       }
@@ -514,28 +565,33 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
          u = m_pe / rho_sat, mass and stagnation enthalpy only (as the Knight source, no direct momentum); none against a
          wall-cell pressure >= p_sat(T_cap). */
       if (j == JBEG && s_mpe >= 0 && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
-        double mpe = lip_src_get(&lip_src, s_mpe, t_SI, r) * pe_norm;   /* P2-PE v2: area-consistent credit */
+        double mpe = pe_v2 ? pe[i][0] / ring : lip_src_get(&lip_src, s_mpe, t_SI, r);
         if (mpe > 0.0) {
-          const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;   /* registry k_B, A_Cu, amu */
-          double Tc = g_inputParam[DROP_TCAP], Tb = g_inputParam[COND_TB] > 0.0 ? g_inputParam[COND_TB] : 2835.0;
-          if (s_tpe >= 0) { double tpe = lip_src_get(&lip_src, s_tpe, t_SI, r); if (tpe > Tc) Tc = tpe; }   /* P2-PE v2 */
-          double psat = g_inputParam[P_AMB] * exp(mCu * g_inputParam[DROP_LV] / kB * (1.0 / Tb - 1.0 / Tc));
-          if (s_tpe >= 0) {   /* v2: capacity re-applied at the interpolated T_pe (independent interpolation of mdot_pe and
-                                  T_pe could exceed the sonic flux); the admission decision is the target's (relaxed
-                                  p_wall), so the target debit and the gas credit stay consistent: no live gate */
-            double cap = psat * mCu / (kB * Tc) * sqrt(5.0 / 3.0 * kB * Tc / mCu);
-            if (mpe > cap) mpe = cap;
+          const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;
+          double Tc = g_inputParam[DROP_TCAP];
+          if (pe_v2) {
+            double rc = fmin(r, lip_src.r[lip_src.nr-1]);  /* last donor extends half a ring */
+            Tc = fmax(Tc, lip_src_get(&lip_src, s_tpe, t_SI, rc));
           }
-          if (s_tpe >= 0 || v[PRS] * LIP_PRS_SI < psat) {
-            double rs = psat * mCu / (kB * Tc), u = mpe / rs;
-            double hpe = lip_eos_e(&lip_eos, rs, Tc, 1.0) + psat / rs + 0.5 * u * u;
+          double psat = pe_psat(Tc), rs = psat * mCu / (kB * Tc);
+          double ke = pe_v2 ? pe[i][1] / pe[i][0] : 0.5 * (mpe / rs) * (mpe / rs);
+          if (pe_v2) {
+            double admitted = fmin(mpe, rs * sqrt(5.0 / 3.0 * kB * Tc / mCu));
+            double capped = (mpe - admitted) * ring * dt_SI;
+            B_pe[PE_CAPPED] += capped;
+            B_pe[PE_KIN_CAPPED] += capped * ke;
+            mpe = admitted;
+          }
+          if (pe_v2 || v[PRS] * LIP_PRS_SI < psat) {
+            double hpe = lip_eos_e(&lip_eos, rs, Tc, 1.0) + psat / rs + ke;
+            B_pe[PE_KIN] += mpe * ring * dt_SI * ke;
             double dm = mpe / dz[0] * dt_SI;
             m += dm; mY += dm; E += dm * hpe; evap_now = 1;
-            B[6] += dm * dV; B[7] += dm * hpe * dV; B_pe[0] += dm * dV;
+            B[6] += dm * dV; B[7] += dm * hpe * dV; B_pe[PE_MASS] += dm * dV;
             /* v2 diagnostic only (astra 1209-C): M_pe_suppressed records the mass a live veto would have suppressed */
-            if (s_tpe >= 0 && v[PRS] * LIP_PRS_SI >= psat) B_pe[1] += dm * dV;
+            if (s_tpe >= 0 && v[PRS] * LIP_PRS_SI >= psat) B_pe[PE_VETO] += dm * dV;
           } else {
-            B_pe[1] += mpe / dz[0] * dt_SI * dV;
+            B_pe[PE_VETO] += mpe / dz[0] * dt_SI * dV;
           }
         }
       }
@@ -704,7 +760,7 @@ double lip_uservar(const char *name, int k, int j, int i)
 void lip_analysis(const Data *d, Grid *grid)
 {
   int i, j, k = 0;
-  double tot[5] = {0, 0, 0, 0, 0}, glob[5], Bg[9], Bbpg[1], Bbdg[1], Bdrg[1], Bmomg[1], Bcdg[1], Bpeg[2];
+  double tot[5] = {0, 0, 0, 0, 0}, glob[5], Bg[9], Bbpg[1], Bbdg[1], Bdrg[1], Bmomg[1], Bcdg[1], Bpeg[PE_COUNT], wall[NVAR];
   lip_init();
   DOM_LOOP(k, j, i) {
     double v[NVAR];
@@ -732,17 +788,27 @@ void lip_analysis(const Data *d, Grid *grid)
   MPI_Allreduce(B_dr, Bdrg, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
   MPI_Allreduce(B_mom, Bmomg, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
   MPI_Allreduce(B_cd, Bcdg, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
-  MPI_Allreduce(B_pe, Bpeg, 2, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Allreduce(lip_wall_unplaced, wall, NVAR, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Allreduce(B_pe, Bpeg, PE_COUNT, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
 #else
-  Bcdg[0] = B_cd[0]; Bpeg[0] = B_pe[0]; Bpeg[1] = B_pe[1];
+  Bcdg[0] = B_cd[0]; memcpy(Bpeg, B_pe, sizeof Bpeg); memcpy(wall, lip_wall_unplaced, sizeof wall);
   memcpy(glob, tot, sizeof(tot)); memcpy(Bg, B, sizeof(B)); memcpy(Bbpg, B_bp, sizeof(B_bp)); memcpy(Bbdg, B_bd, sizeof(B_bd)); memcpy(Bdrg, B_dr, sizeof(B_dr)); memcpy(Bmomg, B_mom, sizeof(B_mom));
 #endif
   if (prank == 0) {
     FILE *fp = fopen("budget.csv", g_stepNumber == 0 ? "w" : "a");
     if (g_stepNumber == 0)
-      fprintf(fp, "t_ns,E_internal,E_kinetic,M_Cu,M_total,E_inc,E_gas_abs,E_targ_abs,E_esc,E_rad,E_rad_limited,M_src,E_src,E_wall,M_bp_suppressed,E_bd_transfer,E_bd_store,M_drop_condensed,P_vap_mom,M_drop_airborne,M_recondensed,M_pe,M_pe_suppressed\n");
-    fprintf(fp, "%.6e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e\n", g_time,
-            glob[0], glob[1], glob[2], glob[3], Bg[0], Bg[1], Bg[2], Bg[3], Bg[4], Bg[5], Bg[6], Bg[7], Bg[8], Bbpg[0], Bbdg[0], glob[4], Bdrg[0], Bmomg[0], B_par[0] - B_par[1], Bcdg[0], Bpeg[0], Bpeg[1]);
+      fprintf(fp, "t_ns,E_internal,E_kinetic,M_Cu,M_total,E_inc,E_gas_abs,E_targ_abs,E_esc,E_rad,E_rad_limited,M_src,E_src,E_wall,M_bp_suppressed,E_bd_transfer,E_bd_store,M_drop_condensed,P_vap_mom,M_drop_airborne,M_recondensed,M_pe,M_pe_suppressed,M_pe_capped,M_pe_unplaced,Ekin_pe,Ekin_pe_capped,Ekin_pe_unplaced,M_wall_unplaced,M_Cu_wall_unplaced,P_r_wall_unplaced,P_z_wall_unplaced,P_phi_wall_unplaced,E_wall_unplaced,E_bd_wall_unplaced\n");
+    fprintf(fp, "%.6e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e", g_time,
+            glob[0], glob[1], glob[2], glob[3], Bg[0], Bg[1], Bg[2], Bg[3], Bg[4], Bg[5], Bg[6], Bg[7], Bg[8], Bbpg[0], Bbdg[0], glob[4], Bdrg[0], Bmomg[0], B_par[0] - B_par[1], Bcdg[0], Bpeg[PE_MASS], Bpeg[PE_VETO]);
+    for (int n = PE_CAPPED; n < PE_COUNT; n++) fprintf(fp, ",%.10e", Bpeg[n]);
+    double vol = 2.0 * CONST_PI * pow(LIP_LEN_SI, 3), kg = vol * LIP_RHO_SI;
+    double mom = kg * LIP_VEL_SI, bd = 0.0;
+#if NTRACER > 1
+    bd = wall[TRC+1] * kg * (7.72638 * 1.602176634e-19) / (63.546 * 1.66053906660e-27);
+#endif
+    fprintf(fp, ",%.10e,%.10e,%.10e,%.10e,%.10e,%.10e,%.10e\n",
+            wall[RHO]*kg, wall[TRC]*kg, wall[MX1]*mom, wall[MX2]*mom, wall[MX3]*mom,
+            wall[ENG]*vol*LIP_PRS_SI, bd);
     fclose(fp);
     if (g_inputParam[DROP_A0] > 0.0) {
       /* v1r diagnostics: spatter-top height = highest parcel holding more than half its launched mass (PREREG check) */
@@ -763,7 +829,14 @@ void lip_analysis(const Data *d, Grid *grid)
     char fn[64];
     sprintf(fn, "surftrans_%03d.txt", prank);
     FILE *fp = fopen(fn, "a");
-    IDOM_LOOP(i) fprintf(fp, "%.6e %.6e %.6e %.6e\n", g_time * LIP_TIME_SI, grid->x[IDIR][i] * LIP_LEN_SI, trans[i], pw_cell[i]);
+    IDOM_LOOP(i) {
+      j = JBEG;
+      while (j <= JEND && lip_solid_ij(grid, i, j)) j++;
+      double pw = pw_cell[i];  /* retain the pre-source Picard sample on an exposed floor */
+      if (j != JBEG || !isfinite(pw))
+        pw = j <= JEND ? d->Vc[PRS][0][j][i] * LIP_PRS_SI : NAN;
+      fprintf(fp, "%.6e %.6e %.6e %.6e\n", g_time * LIP_TIME_SI, grid->x[IDIR][i] * LIP_LEN_SI, trans[i], pw);
+    }
     fclose(fp);
   }
 }

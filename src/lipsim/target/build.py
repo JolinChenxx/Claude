@@ -78,6 +78,8 @@ def main(argv=None):
         # astra 1209-C: a back-pressure continuation without pwall would silently fall back to the unshielded cap
         raise ValueError(f"back_pressure continuation: {a.shielding}/surface_transmission.npz has no 'pwall'")
     if bp and a.shielding is not None and "pwall" in d.files:
+        if not np.isfinite(d["pwall"]).all():
+            raise ValueError("back_pressure continuation needs finite exposed-fluid pressure in every column")
         pint_new = _even_r(RegularGridInterpolator((d["t"], d["r"]), d["pwall"], bounds_error=False, fill_value=0.0), d["t"], d["r"])
         if relax_pwall:
             # T075: relax wall pressure with the same picard_relax weight used for transmission on (tg, rg)

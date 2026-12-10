@@ -169,42 +169,48 @@ int lip_wall_face(int dir, int i, Grid *grid)
  * them per sweep, so the normal mass flux at a wall face is zero) and hold cold ambient air (no light, constant mass).
  * A cell that turns solid while the wall grows (crown height, growing crater) first hands its mass, Cu, momentum and total
  * energy to the first fluid cell above it in its column (same rank: full z columns per rank), so nothing is deleted.
- * A cell released by the wall keeps the cold ambient air it held (no Cu is created). wall_update() runs at the first call
- * of each new time: the start of the hydro step (Boundary, before PrimToCons) or the end of LipSource, whichever comes
- * first; both work on Vc, from which PLUTO rebuilds Uc. Pushed totals are booked in lip_wall_pushed[] (diagnostic). */
+ * A released cell keeps its ambient air. The old mask identifies transitions even if Boundary
+ * and LipSource see different geometries at the same g_time. */
 static unsigned char **solid_prev = NULL;
 double lip_wall_pushed[3] = {0.0, 0.0, 0.0};   /* mass, Cu mass, total energy handed over (code units x 2pi-free volume) */
 
+double lip_wall_unplaced[NVAR];  /* conserved densities integrated over code volume (without 2pi) */
+
 static void wall_update(const Data *d, Grid *grid)
 {
-  static double t_done = -1.0;
+  int first = solid_prev == NULL;
   int i, j, k = 0, nv;
   double v0[NVAR];
-  if (solid_prev == NULL) {
-    solid_prev = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
-    for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) solid_prev[j][i] = 0;
-  }
-  int first = (t_done < 0.0), fresh = (g_time != t_done);   /* first call (initial Boundary): walls exist from the start, nothing to hand over */
-  t_done = g_time;
+  if (first) solid_prev = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
   TOT_LOOP(k, j, i) {
     int s = lip_solid_ij(grid, i, j);
-    if (s && !solid_prev[j][i] && fresh && !first && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND) {
+    if (s && !first && !solid_prev[j][i] && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND) {
       int jj = j + 1;
       while (jj <= JEND && lip_solid_ij(grid, i, jj)) jj++;
+      static double **vp = NULL, **up = NULL;
+      uint16_t fl[2] = {0, 0};
+      if (vp == NULL) { vp = ARRAY_2D(2, NVAR, double); up = ARRAY_2D(2, NVAR, double); }
+      NVAR_LOOP(nv) vp[0][nv] = d->Vc[nv][k][j][i];
+      PrimToCons(vp, up, 0, 0);
+      double V0 = grid->dV[k][j][i];
       if (jj <= JEND) {
-        static double **vp = NULL, **up = NULL; static uint16_t fl[2];
-        if (vp == NULL) { vp = ARRAY_2D(2, NVAR, double); up = ARRAY_2D(2, NVAR, double); }
-        NVAR_LOOP(nv) { vp[0][nv] = d->Vc[nv][k][j][i]; vp[1][nv] = d->Vc[nv][k][jj][i]; }
-        PrimToCons(vp, up, 0, 1);
-        double V0 = grid->dV[k][j][i], V1 = grid->dV[k][jj][i];
-        lip_wall_pushed[0] += up[0][RHO] * V0; lip_wall_pushed[1] += up[0][TRC] * V0; lip_wall_pushed[2] += up[0][ENG] * V0;
-        NVAR_LOOP(nv) up[1][nv] = (up[1][nv] * V1 + up[0][nv] * V0) / V1;
-        fl[1] = 0;
+        double V1 = grid->dV[k][jj][i];
+        NVAR_LOOP(nv) vp[1][nv] = d->Vc[nv][k][jj][i];
+        PrimToCons(vp, up, 1, 1);
+        NVAR_LOOP(nv) up[1][nv] += up[0][nv] * V0 / V1;
+        double intended_E = up[1][ENG];
         ConsToPrim(up, vp, 1, 1, fl);
+        PrimToCons(vp, up, 1, 1);
+        /* PVTE can clamp the mixture to its table. Book the actual energy discrepancy. */
+        lip_wall_unplaced[ENG] += (intended_E - up[1][ENG]) * V1;
         NVAR_LOOP(nv) d->Vc[nv][k][jj][i] = vp[1][nv];
+        lip_wall_pushed[0] += up[0][RHO] * V0;
+        lip_wall_pushed[1] += up[0][TRC] * V0;
+        lip_wall_pushed[2] += up[0][ENG] * V0;
       }
+      if (jj > JEND) NVAR_LOOP(nv) lip_wall_unplaced[nv] += up[0][nv] * V0;
     }
-    if (fresh) solid_prev[j][i] = (unsigned char)s;
+    solid_prev[j][i] = (unsigned char)s;
     if (s) {
       d->flag[k][j][i] |= FLAG_INTERNAL_BOUNDARY;
       Init(v0, grid->x[IDIR][i], grid->x[JDIR][j], 0.0);
