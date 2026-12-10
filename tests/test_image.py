@@ -227,3 +227,20 @@ def test_formal_foreground_after_opaque_shell():
     out = fw._formal(tau_sh[:, None], S[:, None], ds)[0, 0]
     # near half: shell 1 emits (1 - e^-1) attenuated by shell 2 (e^-1); far half is behind the opaque core
     assert abs(out - (1 - np.exp(-1)) * np.exp(-1)) < 1e-12
+
+
+def test_stark_widths_only_registry_cu1_lines():
+    """astra 1210-G: Stark widths go to exactly the three registry Cu I transitions, never to Cu II/III neighbours."""
+    from lipsim.image import forward as fw
+    ne = np.array([1e23])
+    old = fw.STARK_MATCH
+    try:
+        fw.STARK_MATCH = "strict"
+        assert fw.stark_fwhm_m(515.3238e-9, ne, "Cu", 0)[0] > 0
+        assert fw.stark_fwhm_m(515.2902e-9, ne, "Cu", 1)[0] == 0      # Cu II within 0.05 nm: excluded
+        assert fw.stark_fwhm_m(515.2817e-9, ne, "Cu", 0)[0] == 0      # other Cu I transition 42 pm away: excluded
+        assert fw.stark_fwhm_m(521.7825e-9, ne, "Cu", 2)[0] == 0      # Cu III
+        fw.STARK_MATCH = "legacy"
+        assert fw.stark_fwhm_m(515.2902e-9, ne)[0] > 0                 # pre-1210-G behaviour reproducible
+    finally:
+        fw.STARK_MATCH = old

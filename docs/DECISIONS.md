@@ -1209,3 +1209,7 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - The scorecard now requires a positive 300 ns reference and flags incomplete early windows (fixed).
   - The conftest restores LIPSIM_LINES exactly (fixed).
 - To check (card T077-imaging-checks): horizontal subpixel sampling (27% excess on a 7.6 µm test cylinder; effect on the real fields unmeasured) and Stark widths assigned by wavelength only (11 extra lines). Line-overlap transfer (≤2.3% on slabs) is noted and deferred.
+
+## 2026-12-10 ~20:00 UTC+8 — imaging fixes from 1210-G
+- Stark widths: the wavelength-only match gave the registry Cu I widths to 8 Cu II/III transitions (6 Cu I + 6 Cu II + 2 Cu III matched where 3 were intended). Fixed as a bug (registry intent): `forward.STARK_MATCH = "strict"` (Cu I only, ≤5 pm). "legacy" is kept for reproducing archived images. Test added. Because broader lines in optically thick early cores emit more, this may affect early brightness. Quantified by an A/B on T060, T075 and T077 it12b (card T077-imaging-ab) before any score uses it.
+- Subpixel sampling (Codex ff40805e, default unchanged): its mojibake docstrings were restored to UTF-8.

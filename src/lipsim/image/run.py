@@ -4,10 +4,10 @@
 
 For every experimental frame time t of the series: gate-average the band radiance over the PLUTO snapshots
 inside [t, t+10 ns]; for every filter scenario and both transfer options (thin / self-absorbed) map onto the
-experimental pixel grid. Writes frames_<filter>_<thin|sa>.npz (radiance, W/m虏/sr per pixel) and
+experimental pixel grid. Writes frames_<filter>_<thin|sa>.npz (radiance, W/m²/sr per pixel) and
 metrics_<filter>_<thin|sa>_<defocus>.csv computed with exactly the same function as the experiment
 (lipsim.pipeline.metrics.frame_metrics). Gain: one scalar per series and scenario, so that the model's
-total signal at t_ref (300 ns) equals the experiment's (PLAN 搂1.3) 鈥?it affects only secondary metrics.
+total signal at t_ref (300 ns) equals the experiment's (PLAN §1.3) — it affects only secondary metrics.
 """
 from __future__ import annotations
 
@@ -52,8 +52,8 @@ _PINV = {}
 
 
 def T_from_p(tables_dir, rho, p, Y, iters=60):  # num (bisection steps)
-    """T(蟻, p, Y) from eos.bin exactly as the solver inverts it (lip_eos_T_from_p): log10 p trilinear in
-    (log10 蟻, log10 T, Y), monotone in log10 T, inverted by bisection. 蟻 [kg/m^3], p [Pa]."""
+    """T(ρ, p, Y) from eos.bin exactly as the solver inverts it (lip_eos_T_from_p): log10 p trilinear in
+    (log10 ρ, log10 T, Y), monotone in log10 T, inverted by bisection. ρ [kg/m^3], p [Pa]."""
     from scipy.interpolate import RegularGridInterpolator
     from lipsim.tables.build import read_bin
     key = str(tables_dir)
@@ -75,7 +75,7 @@ def T_from_p(tables_dir, rho, p, Y, iters=60):  # num (bisection steps)
 
 
 def snapshot_fields(run_dir, n, grid, tables_dir=None):
-    """tables_dir (P1 polish, PREREG 2026-12-06): when given, T is recomputed from the saved (蟻, p, Y) with the solver's
+    """tables_dir (P1 polish, PREREG 2026-12-06): when given, T is recomputed from the saved (ρ, p, Y) with the solver's
     EOS inverse. The saved uservar T is the LipSource value, before the RKL conduction/diffusion of the same step."""
     s = pluto.read_snapshot(run_dir, n, grid)
     v = s.vars
@@ -149,6 +149,7 @@ def _snapshot_images(args):
         if _pp.LINE_SOURCE != num["line_source"]:
             _pp.set_line_source(num["line_source"])
     forward.BF_PARENT = bool(num.get("bf_parent", False))  # review_1209 probe: parent-ion bound-free factor
+    forward.STARK_MATCH = str(num.get("stark_match", "strict"))  # astra 1210-G: Stark widths for the 3 Cu I lines only
     if num.get("trace_linear") and not getattr(_W["tab"], "trace_linear", False):  # P1 polish (PREREG 2026-12-06)
         _W["tab"] = forward.Tables(_W["tables_dir"], trace_linear=True)
     grid = _W["grid"]
@@ -184,7 +185,7 @@ def _snapshot_images(args):
 
 
 def _native_images(grid, rho, T, Y, filters, sa_opts, num, px, row_edges, w, subpix=1):
-    """Transfer on the native PLUTO cells (no averaging of 蟻, T, Y before the non-linear emission/absorption).
+    """Transfer on the native PLUTO cells (no averaging of ρ, T, Y before the non-linear emission/absorption).
 
     Rays are at the pixel-centre impact parameters x. Each native z row is transferred on its own, and the
     emergent intensities are averaged over the pixel rows with overlap weights, which is what a detector pixel

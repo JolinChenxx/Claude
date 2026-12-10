@@ -177,12 +177,19 @@ NF_V = 161         # num: frequency points for Stark-broadened (Voigt) lines
 WING_HWHM = 25.0   # num: Voigt grid half-span in Lorentz HWHM (wings beyond hold < 3% of the area)
 
 
-def stark_fwhm_m(lam0: float, ne: np.ndarray) -> np.ndarray:
-    """Lorentzian Stark FWHM [m] for registry lines (linear in ne), zeros for other lines."""
+STARK_MATCH = "strict"   # astra 1210-G: "strict" = Cu I only, |dλ| <= 5 pm (exactly the 3 registry transitions);
+                         # "legacy" = nearest registry wavelength within 0.05 nm for any species (pre-1210-G images)
+
+
+def stark_fwhm_m(lam0: float, ne: np.ndarray, el: str | None = None, z: int | None = None) -> np.ndarray:
+    """Lorentzian Stark FWHM [m] for the registry Cu I lines (linear in ne), zeros for all other lines."""
     st = P.get("stark_cu1_lines")
     wl = np.asarray(st["wl_nm"]) * 1e-9  # math (nm -> m)
     k = int(np.argmin(np.abs(wl - lam0)))
-    if abs(wl[k] - lam0) > 0.05e-9:  # num (line identification tolerance)
+    if STARK_MATCH == "strict":
+        if el != "Cu" or z is None or int(z) != 0 or abs(wl[k] - lam0) > 0.005e-9:  # num (transition identity)
+            return np.zeros_like(ne)
+    elif abs(wl[k] - lam0) > 0.05e-9:  # num (legacy line identification tolerance)
         return np.zeros_like(ne)
     return st["w_fwhm_pm"][k] * 1e-12 * ne / st["ne_ref_m3"]  # math (pm -> m)
 
@@ -276,7 +283,7 @@ def band_image(r_edges, z_c, rho, T, Y, tables: Tables, filt, x, self_absorption
                 dl_ref = lam0 * np.sqrt(8 * K_B * T_REF_W * np.log(2) / (bl.mass[i] * C ** 2))  # math
                 Ti = T[iz]
                 sig = lam0 * np.sqrt(K_B * Ti / (bl.mass[i] * C ** 2))                    # Gaussian σ_λ
-                gam = 0.5 * stark_fwhm_m(lam0, ne[iz]) if stark else np.zeros_like(Ti)  # math (Lorentz HWHM)
+                gam = 0.5 * stark_fwhm_m(lam0, ne[iz], bl.el[i], int(bl.z[i])) if stark else np.zeros_like(Ti)  # math (Lorentz HWHM)
                 if gam.max() > 0.1 * sig.min():  # num (Voigt needed)
                     from scipy.special import voigt_profile
                     half = 3.5 * dl_ref / (2 * np.sqrt(2 * np.log(2))) + WING_HWHM * gam.max()  # math
@@ -411,7 +418,7 @@ def _band_image_v3(r_edges, rho, T, Y, tables, filt, x, self_absorption, stark, 
                 if not (lmin <= lam0 <= lmax):
                     continue
                 sig = lam0 * np.sqrt(K_B * Ti / (bl.mass[i] * C ** 2))
-                gam = 0.5 * stark_fwhm_m(lam0, ne[iz]) if stark else np.zeros_like(Ti)  # math
+                gam = 0.5 * stark_fwhm_m(lam0, ne[iz], bl.el[i], int(bl.z[i])) if stark else np.zeros_like(Ti)  # math
                 nq = nQ[(bl.el[i], int(bl.z[i]))][iz]
                 if i in ub_set_idx:
                     n_l = nq * bl.gl[i]
