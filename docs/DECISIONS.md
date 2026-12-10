@@ -1235,3 +1235,10 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - Subpixel sampling: ≤0.3% on L ratios, ≤6 px on n_sat, 80–250 ns RMSE changes ≤0.0004 → negligible; subpix 1 stays.
 - Stark legacy vs strict: identical to 8 digits for T060, T075 it10 and T077 it12b. Either the extra Cu II/III widths are negligible or the mode did not reach the workers; propagation check requested before concluding.
 - Important: T060 re-imaged with the current setup gives 80–250 ns RMSE 0.258 and n_sat 818/444/358/158/0 at 80/150/160/180/200 ns, versus the archived T060 score 0.16 with n_sat 0 (archive pre-gain delta up to 58%). The "T060 0.16" target therefore came from a different imaging configuration than the one used for T077. On the A/B setup: T060 0.26, it13 0.22, it13b 0.26, it12c 0.34 (it13/it13b/it12c imaged with the T077 setup; equivalence with the A/B setup to be confirmed). A like-for-like T060 scorecard (all frames + shock) is requested (results/T077/T060_matched.md) before any claim.
+
+## 2026-12-11 07:10 UTC+8 — it14b + T060_matched reviewed (08:00 deliverable)
+- T060 re-imaged with the T077 setup: 80–250 RMSE 0.26, n_sat 444/358/158/0, L≥150 0.20, L730/L300 0.138, τ 221, shock 0.082. This replaces the archived 0.16 as the like-for-like pre-fix target.
+- Stark check: legacy and strict propagate correctly; at the probed snapshot only Cu I lines have nonzero width, so the two modes agree. Closed.
+- it14b: gate FAIL (E +7.9%, M +6.5%, pwall 0.52; the closest member so far). 80–250 0.24, n_sat 474/380/78/0, L≥150 0.36, L730/L300 0.222, τ 287, shock 0.071.
+- Verdict against the goal: 80–250 ns brightness is at or better than T060 for it13/it14b, and the shock is better; late decay (≥300 ns) is still slower than T060 for the it13 family. Only it12c has the right decay, but it is too bright early. Summary: results/T077/summary_1211_0800.md.
+- Next: it13c (it12c line) and it15 (from it14b) running; the target is a member combining it14b's early window with it12c's decay.
