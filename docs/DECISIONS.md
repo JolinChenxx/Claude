@@ -1225,3 +1225,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - Gate FAIL (mismatch +13.3%, mass −58%, pwall 0.53); PE 0.98 ng, E_gas/E_inc 0.39.
 - Score (strict Stark imaging): 80–250 ns RMSE 0.26, n_sat 432/298/0/0/0, L≥150 RMSE 0.30, L730/L300 0.208, τ 240 (T060 245, exp 182), |d(σz/σx)| 0.31 (T060 0.29). Shock pending. A balanced compromise between it12 (late OK, early saturated) and it13 (early OK, late slow); none of the post-fix iterates yet matches T060 on all metrics at once.
 - it14b (relax 0.25 from it13b) running since ~23:20 (first attempt stopped before MPI on a missing seed copy; retry clean). it12c finished; imaging.
+
+## 2026-12-11 03:10 UTC+8 — T077 it12c reviewed
+- Gate FAIL (mismatch +15.1%, mass −59.8%, pwall 0.74); PE 1.45 ng, E_gas/E_inc 0.37.
+- Score (strict Stark): late metrics are the best of any member including T060 — L730/L300 0.109 (exp 0.107; T060 0.168), τ 174 (exp 182; T060 245), shock log-RMSE 0.066 (T060 0.082, limit 0.10), L≥150 RMSE 0.26 (T060 0.24). Early window 0.34 with n_sat 742/634/406/84 at 150/160/180/200 ns (T060 0.16, n_sat 0): the remaining gap.
+- Note: it12c and it13b have similar energy balance (E_gas/E_inc 0.37 vs 0.39, mismatch +15% vs +13%) but different early brightness (0.34 vs 0.26); the early excess is not a single function of PE mass. it13c (relax 0.25 from it12c) launched (retry1 after a DLL-path preflight failure).
