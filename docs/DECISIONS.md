@@ -1163,3 +1163,9 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - astra (1209-D thread): GO-with-limitation. T077 it12 and it12b (v1x7) are scored PROVISIONALLY against the PREREG criteria. Limitations: radial PE remap, stale rim pwall, and the PE KE shortfall. Adoption requires confirmation on v1x8.
 - astra 1210-E (independent): NO-GO for bd6c7a83. Open: unbooked ambient refill of released cells; PE sampled at g_time, so sub-step pulses are missed; receiver-T enthalpy; restart. Fix round 2 is requested from the patch author; 1210-E then re-reviews. The v1x8 build/smoke may continue for timing information only. No production on v1x8.
 - Deadline plan (12-11 08:00): deliver T077 it11 (v3 imaging) plus whichever of it12 / it12b completes, scored provisionally, with the limitations stated.
+
+## 2026-12-10 ~10:15 UTC+8 — T077 it11 with the same v3 imaging as T060/T075 (results/P1/scorecard_T077it11_v3.md)
+- 80–250 ns L log-RMSE: T060 0.16, T075 it10 0.38, T077 it11 0.26.
+- n_sat at 150/160/180/200 ns: T060 0/0/0/0; T075 820/760/732/560; T077 356/236/0/0.
+- Shock 0.185 (+12–15%); σx ≥150 ns +10%; τ 296 ns (exp 182, T060 245); L730/L300 0.19.
+- Reading: P2-PE v2 halves the early-window error relative to T075 and removes saturation from 180 ns on. It overshoots the energy (shock, width, slow late decay): the Picard first-step overshoot. Not yet at T060 level (0.16). Not scored, because the Picard gate failed.
