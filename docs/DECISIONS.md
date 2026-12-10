@@ -1220,3 +1220,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - it13 score (imaged with strict Stark, so not directly comparable to the legacy-imaged it11/it12 until the A/B lands): 80–250 ns L RMSE 0.22 (T060 0.16; best post-fix), n_sat 244/66/0/0/0; but late decay too slow (L730/L300 0.249, τ 284 vs exp 182) and shock 0.157. Visually 150–250 ns frames are close to T060.
 - The early-bright vs late-decay trade-off tracks the PE mass (high PE: early OK, slow decay; low PE: fast decay, early saturation). The self-consistent PE mass lies between it12 and it13 (interpolated E_gas/E_inc ≈ 0.43 at zero mismatch).
 - Decision (numerical, no physics change): continue only the hedge chain, it14b from it13b at relax 0.25 (linear estimates of the map slope give a residual within ±10%). The primary chain is not advanced. it12c (secant from it11) continues.
+
+## 2026-12-10 23:40 UTC+8 — T077 it13b reviewed
+- Gate FAIL (mismatch +13.3%, mass −58%, pwall 0.53); PE 0.98 ng, E_gas/E_inc 0.39.
+- Score (strict Stark imaging): 80–250 ns RMSE 0.26, n_sat 432/298/0/0/0, L≥150 RMSE 0.30, L730/L300 0.208, τ 240 (T060 245, exp 182), |d(σz/σx)| 0.31 (T060 0.29). Shock pending. A balanced compromise between it12 (late OK, early saturated) and it13 (early OK, late slow); none of the post-fix iterates yet matches T060 on all metrics at once.
+- it14b (relax 0.25 from it13b) running since ~23:20 (first attempt stopped before MPI on a missing seed copy; retry clean). it12c finished; imaging.
