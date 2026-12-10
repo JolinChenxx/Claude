@@ -1,4 +1,8 @@
-﻿## 2026-12-10 13:35:20 +08:00 | T077 it13 primary + r25 hedge heartbeat
+﻿## 2026-12-10 14:05:32 +08:00 | T077 it13 heartbeat
+- Monitor exit 10; repeated historic/known events only, no new FINISHED/CRASH/NaN. New unacknowledged handoff T078 requests v1x9 confirmation; it12/it12b imagery has freed cores.
+- T077 primary and r25 hedge it13 active at 45.999/45.499 ns; 32 live PLUTO ranks (16 each), no imaging workers observed, measured 64-core load sampling unavailable. Capacity monitor remains active.
+- Ready T078 action is queued to main thread; no ws/card/job changes. Latest T077 budget t_ns: primary 45.999, hedge 45.499.
+## 2026-12-10 13:35:20 +08:00 | T077 it13 primary + r25 hedge heartbeat
 - monitor.py exit 10; alerts are previously acknowledged in monitor_state.json; no fresh actionable FINISHED/CRASH/NaN identified. Inbox empty; origin/ws has no ready T07 cards.
 - T077 it13 primary and r25 hedge active at 32.499/32.999 ns; it12/it12b imaging each 16 workers. 32 PLUTO ranks + 32 imaging workers; sampled system load 95.7% (~61/64 cores).
 - No ws writes or job changes; untracked artifacts untouched.
@@ -180,5 +184,6 @@ primary 6.249955e+001 ns; r25 hedge 6.949903e+001 ns
 
 ## 2026-12-10 05:35:29 +08:00 | T077 it12 pair running
 - Active stage: primary it12 and r25 hedge each running 16 PLUTO ranks (32 total); no imaging or benchmark workers observed. Measured total CPU 0% (~0/64 physical-core equivalents).
+
 
 
