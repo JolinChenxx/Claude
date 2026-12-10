@@ -1,4 +1,8 @@
-﻿## 2026-12-10 10:22:47 +08:00 | T077 timing smoke heartbeat
+﻿## 2026-12-10 10:37:33 +08:00 | T077 timing smoke heartbeat
+- monitor.py exit 0; only known historical alerts, no new actionable event. Ready card T077 is already running; no new handoff.
+- CPU busy 67.1%; latest active budget rows: T075=800.000 ns, T076=800.000 ns. Live rank count measured in preceding console output.
+- T077 remains in timing smoke stage; no ready task started.
+## 2026-12-10 10:22:47 +08:00 | T077 timing smoke heartbeat
 - monitor.py exit 0 / EVENTS none (known alerts only). Smoke retry T077_smoke_v1x8_r2 progressed to 37.00 ns; it12=133.98 ns and hedge=330.50 ns. T077 it11 fixed-image frames already complete/pushed; no job intervention.
 - Active load: 48/64 PLUTO ranks (32 v1x7 + 16 v1x8 smoke), 16 cores idle; no imaging workers. Full 0–60 ns dt comparison remains pending natural completion; no production start.
 - D: free ~1.696 TiB at prior check, no predicted disk risk. T077 remains running; no new ready card started.
@@ -131,6 +135,7 @@ primary 6.249955e+001 ns; r25 hedge 6.949903e+001 ns
 
 ## 2026-12-10 05:35:29 +08:00 | T077 it12 pair running
 - Active stage: primary it12 and r25 hedge each running 16 PLUTO ranks (32 total); no imaging or benchmark workers observed. Measured total CPU 0% (~0/64 physical-core equivalents).
+
 
 
 
