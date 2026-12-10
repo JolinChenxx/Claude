@@ -1158,3 +1158,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - Primary: dt ≈ 0.001–0.002 ns over 40–90 ns (it11 ~0.025). The limit is the kind-2 heat/radiation source limit (F_E = 0.2) at the axis cell next to the target floor. Plume T_max is 116 kK at 87 ns; RKL stages 16–17 (8 in it11).
   - Hedge: dt recovered to 0.008–0.02 ns after 100 ns, but Nrkl reaches 63, and floor-repair warnings fill multi-GB logs.
 - Asked astra (1209-D thread) whether the v1x7 iterates can be scored with a documented limitation, given the measured ≤0.33%, with v1x8 as the confirmation run. Both runs continue meanwhile.
+
+## 2026-12-10 10:00 UTC+8 — scoring path for the deadline; v1x8 needs fix round 2
+- astra (1209-D thread): GO-with-limitation. T077 it12 and it12b (v1x7) are scored PROVISIONALLY against the PREREG criteria. Limitations: radial PE remap, stale rim pwall, and the PE KE shortfall. Adoption requires confirmation on v1x8.
+- astra 1210-E (independent): NO-GO for bd6c7a83. Open: unbooked ambient refill of released cells; PE sampled at g_time, so sub-step pulses are missed; receiver-T enthalpy; restart. Fix round 2 is requested from the patch author; 1210-E then re-reviews. The v1x8 build/smoke may continue for timing information only. No production on v1x8.
+- Deadline plan (12-11 08:00): deliver T077 it11 (v3 imaging) plus whichever of it12 / it12b completes, scored provisionally, with the limitations stated.
