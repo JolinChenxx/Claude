@@ -1,0 +1,23 @@
+[
+  {
+    "iteration": 12,
+    "run_dir": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r36\\it12",
+    "returncode": 0,
+    "t_ns": 800.0,
+    "target_abs_J": 2.7981940431513684e-05,
+    "hydro_E_targ_abs_J": 3.2196658644e-05,
+    "abs_diff_pct": 15.062279983055205,
+    "total_source_mass_kg": 3.3095676905936538e-12,
+    "mass_change_pct": -59.79405982922883,
+    "pe_target_kg": 1.4483601496821435e-12,
+    "M_pe_pluto_kg": 1.4485620237e-12,
+    "M_pe_suppressed_kg": 0.0,
+    "pe_blocked_J": 5.948166486921719e-08,
+    "pwall_rel_l2": 0.7429434043516628,
+    "tau_rel_l2": 0.08393202449700901,
+    "pwall_max_diff_Pa": 774882069.9168739,
+    "E_gas_abs_over_E_inc": 0.3678217733514934,
+    "passes": false,
+    "picard_relax": 0.25
+  }
+]
