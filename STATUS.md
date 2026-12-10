@@ -1,7 +1,13 @@
-﻿## 2026-12-10 14:55:30 +08:00 | T077/T078 status
+﻿## 2026-12-10 15:08:25 +08:00 | T077/T078 heartbeat
+- Active stage: T077 primary/hedge it13 plus T078 v1x9 it12 r1/r2; 64 live PLUTO ranks total. Imaging/benchmark workers observed: 0. Measured total core use: 48.7/64 core-equivalents.
+- Latest budget.csv t_ns: T078 r1 40.00, r2 37.50; T077 primary 64.50, hedge 60.50. monitor.py exit 0; EVENTS none (40 known). New unacknowledged T078 handoff queued to main thread; no ready T07 card in origin/ws.
+- No jobs/cards/ws changed; untracked artifacts untouched.
+
+## 2026-12-10 14:55:30 +08:00 | T077/T078 status
 - T077 it12/it12b frame pairs were pushed at 681ba377; recreated hedge convergence JSON + handoff pushed at 10c3dd12. Hedge reached 800 ns with rc 0 but fails the gate (absorption −46.86%, source mass −28.80%, pwall L2 0.743, tau L2 0.108).
 - v1x9 build exists from approved source. T078 has two concurrent fresh it12 directories (r1/r2, ~33.5/30.5 ns), alongside T077 it13 primary/hedge (~60.5/57 ns): 64 PLUTO ranks total. No image workers; no run stopped because no stop instruction authorizes it.
 - T078 handoff remains for completion of testing and run review; no further solver launched. Untracked raw/output artifacts left untouched.
+
 ## 2026-12-10 14:35:27 +08:00 | T077/T078 heartbeat
 - Monitor exit 10: fresh FINISHED failures T078_picard/r1 and v1x9_tests/r1/r2; unacknowledged T078 handoff requests confirmation after imagery frees cores. Alert queued to main thread.
 - T077 it13 primary/hedge active at 78/81 ns; T078 r2 active at 25.50 ns. 16+16+16 PLUTO ranks; measured CPU 72.4% (~46/64 cores).
@@ -137,4 +143,3 @@ primary 6.249955e+001 ns; r25 hedge 6.949903e+001 ns
 
 ## 2026-12-10 05:35:29 +08:00 | T077 it12 pair running
 - Active stage: primary it12 and r25 hedge each running 16 PLUTO ranks (32 total); no imaging or benchmark workers observed. Measured total CPU 0% (~0/64 physical-core equivalents).
-
