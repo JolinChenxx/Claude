@@ -211,6 +211,11 @@ def merge_surftrans(run_dir: Path):
         if match:
             segments.setdefault(int(match.group(1)), []).append(f)
     if segments:
+        # astra 1210-E round 3: any restart/rollback writes segment files; taking only the newest segment drops the
+        # valid parent history (wrong pwall/trans for the next target). Until a checkpoint-aware merge exists, refuse.
+        raise RuntimeError(f"{run_dir}: feedback segments {sorted(segments)} from a restart/rollback; checkpoint-aware "
+                           "merge not implemented, rerun the iteration from t = 0")
+    if segments:
         files = segments[max(segments)]
     else:
         files = [f for f in files if re.fullmatch(r"surftrans_\d+\.txt", f.name)]
