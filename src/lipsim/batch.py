@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import warnings
 import datetime as dt
 import hashlib
 import json
@@ -202,6 +203,9 @@ def make_ini(case_cfg: dict, level: str, nec: str, tstop_ns: float, src_on: int,
 
 
 def merge_surftrans(run_dir: Path):
+    # astra 1211-I (guard from fix/1209D 91561f30): refuse segmented/rollback feedback histories
+    if any(run_dir.glob("surftrans_seg*.txt")):
+        raise RuntimeError(f"{run_dir}: segmented surftrans history present; merge of restarted runs is not supported")
     rows = []
     for f in sorted(run_dir.glob("surftrans_*.txt")):
         a = np.loadtxt(f, ndmin=2)
@@ -210,8 +214,16 @@ def merge_surftrans(run_dir: Path):
     if not rows:
         return None
     a = np.concatenate(rows)
+    if not np.all(np.isfinite(a)):
+        warnings.warn(f"{run_dir}: non-finite values in surftrans feedback")
+    # warnings only (not errors) until the production driver is re-verified on these checks
+    key = np.round(a[:, :2], 12)  # num (coordinate identity)
+    if len(np.unique(key, axis=0)) != len(key):
+        warnings.warn(f"{run_dir}: duplicate (t, r) rows in surftrans feedback")
     t = np.unique(a[:, 0])
     r = np.unique(a[:, 1])
+    if len(a) != len(t) * len(r):  # every (t, r) pair should be present; missing pairs default to trans=1, pwall=0
+        warnings.warn(f"{run_dir}: incomplete surftrans grid ({len(a)} rows for {len(t)}x{len(r)})")
     trans = np.ones((len(t), len(r)))
     it = np.searchsorted(t, a[:, 0])
     ir = np.searchsorted(r, a[:, 1])
