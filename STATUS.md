@@ -1,3 +1,8 @@
+## 2026-12-11 05:20:46 +08:00 | PlasmaPlume workstation heartbeat
+- T077 it14b reached 800 ns, rc 0; strict v3 band-b imaging active (16 workers); shock track done. Frames and scorecard pending image completion.
+- T077 it13c retry 83.50 ns; T078 r3 it14 58.00 ns. 32 solver ranks + 16 imaging workers = 48/64 sustained allocation; short diagnostics use spare capacity.
+- Imaging A/B pushed (fb1ecd28); convergence JSON corrections pushed (1a3ae529). 1210-H focused tests: 25 passed; remaining diagnostics pending. No additional solver launched.
+
 ## 2026-12-11 05:07:45 +08:00 | PlasmaPlume workstation heartbeat
 - Active: T077 it13c retry1 t_ns=78.00; T078 r3 it14 t_ns=52.00. Live: 32/64 PLUTO rank slots; no imaging/benchmark workers found; OS CPU 26% (~17/64 physical-core equivalents).
 - Monitor exit 10: only a completed prior iteration was flagged for no progress; active it14 advanced 14 ns. No new actionable event, unacknowledged handoff, or ready T07 card.
