@@ -156,6 +156,7 @@ def _snapshot_images(args):
     h, w = hw_px
     _, rho, T, Y = snapshot_fields(_W["run"], n, grid, _W["tables_dir"] if num.get("T_from_p") else None)
     px = um * 1e-6  # math
+    subpix = int(num.get("subpix", 1))
     row_edges = np.arange(h + 1) * px                     # pixel rows above the target (bottom row = 0..px)
     z_edges = grid.x2_edges * 1e-6  # math
     if num.get("transfer_grid", "rebinned") == "native":
