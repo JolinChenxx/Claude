@@ -1,4 +1,4 @@
-﻿# T060 matched imaging and Stark propagation check
+# T060 matched imaging and Stark propagation check
 
 | Provenance | T069 T060 archived metrics | T077 A/B T060 |
 |---|---|---|
@@ -25,5 +25,5 @@ Legacy/strict sum ratio = 1; maximum pixel difference = 0. At this snapshot the 
 
 Job `T077_T060_matched`, launch revision `1a3ae529`: same scenario as the it14b image (`v3_rim_kz`, strict Stark, subpix 1, high series, band b, +28 ns), with 15 workers so the single-worker probe could run without exceeding capacity.
 
-The full-frame job is still running. Verify exit 0 and 29 unique band-b SA rows before scoring with the archived T060 shock track and publishing the final handoff.
+The rerender exited 0 with 29 distinct band-b SA metric frames. The image summary records code revision `15c8a2cb`. The archived shock track was unchanged; see `results/T077/scorecard_T060_matched.md`. Shock log-RMSE: 0.082 (21 points); 80-250 ns light trend log-RMSE: 0.26 (6 frames).
 
