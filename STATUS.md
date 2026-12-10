@@ -1,4 +1,8 @@
-﻿## 2026-12-10 10:05:58 +08:00 | T077 it12 pair + v1x8 smoke heartbeat
+﻿## 2026-12-10 10:12 +08:00 | T077 v1x8 smoke + it11 frames
+- Completed and pushed T077 it11 v3-rim-kz forward-fix frames (29 metric rows); early/late figures attached in the active thread. v1x8 build succeeded; targeted tests 9 passed, full pytest 95 passed/1 failed (`test_table_roundtrip`), explicit MPI test 3 passed.
+- Active: it12 and it12b on v1x7 (32 ranks total) + v1x8 timing smoke retry (16 ranks); latest t_ns 112.49 / 301.49 / 28.00. Total 48/64 PLUTO ranks; 16 cores idle, no image workers. T075 not touched; no production started due NO-GO.
+- D: free 1.696 TiB; hedge logs 34.55 GB at 301.5 ns (linear estimate ~92 GB at 800 ns); no near-term disk risk. Smoke 0–60 ns dt comparison is pending natural completion. T077 stays running, so no new ready card was started.
+## 2026-12-10 10:05:58 +08:00 | T077 it12 pair + v1x8 smoke heartbeat
 - Active: T077 primary it12 and r25 hedge (16 PLUTO ranks each), v1x8 smoke (16 ranks), and separate T071 capacity.py worker; no imaging/benchmark worker observed. Measured system CPU 74.7% (~47.8/64 physical-core equivalents).
 - Latest budget t_ns: T077 primary 105.99, hedge 288.49, smoke 24.50. monitor.py exit 0; no fresh events. New pending origin/ws handoff T077-v1x8-build.md reported to main thread; no card/job/ws changes.
 ## 2026-12-10 09:37:53 +08:00 | T077 it12 primary + r25 hedge heartbeat
@@ -119,6 +123,7 @@ primary 6.249955e+001 ns; r25 hedge 6.949903e+001 ns
 
 ## 2026-12-10 05:35:29 +08:00 | T077 it12 pair running
 - Active stage: primary it12 and r25 hedge each running 16 PLUTO ranks (32 total); no imaging or benchmark workers observed. Measured total CPU 0% (~0/64 physical-core equivalents).
+
 
 
 
