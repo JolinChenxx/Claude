@@ -1,1 +1,0 @@
-﻿Review the read-only T077 it11/it12/it12b timestep and limiter diagnosis in `results/T077/it12_speed.md`. It12 is source-limited in the latest logs with elevated RKL stage count; the hedge's current limiter remains uncertain and has extensive floor-repair warnings. Both active runs were left untouched.

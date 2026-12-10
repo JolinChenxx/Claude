@@ -1151,3 +1151,10 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - The 07:20 reading is withdrawn. In v1x7 the budget column M_src (B[6]) already includes the admitted PE mass (lip_glue.c:534) and already subtracts recondensed Cu (:567), and it adds droplet re-evaporation (:598, :612). The audit's 'gross = M_src + M_pe' counted PE twice and recondensation twice. T060 has no PE, which is why it closed at 0%.
 - The correct test is M_Cu vs M_src. Codex is asked to recompute it. The apparent 40–49% loss is expected to be mostly this double count. The real wall-erasure loss (astra 1209-D blocker, 8.3% in one controlled transition) is still a bug to fix, but it is NOT shown to be the cause of the energy deficit.
 - Fix branch origin/fix/1209D (bd6c7a83, based on 8d7e9bae): wall transfer on mask change, PE annular remap before the sonic cap with capped/unplaced ledgers, exposed-fluid pwall export, wall-cooling clip, MPI tests. Next: an independent astra review (fresh thread), and a v1x8 build plus a smoke run in parallel. Production on v1x8 only after GO.
+
+## 2026-12-10 ~09:45 UTC+8 — corrected Cu audit confirms closure; it12 speed diagnosis
+- Corrected audit (M_src − M_Cu): T060 ≤0.07%, T075 it10 ≤0.04%, T077 it11 ≤0.32% over 30–800 ns. The wall-erasure bug is real but costs ≤0.33% Cu in production. It does not explain the energy deficit. The 07:20 '40–49%' reading stays withdrawn.
+- it12 speed (results/T077/it12_speed.md):
+  - Primary: dt ≈ 0.001–0.002 ns over 40–90 ns (it11 ~0.025). The limit is the kind-2 heat/radiation source limit (F_E = 0.2) at the axis cell next to the target floor. Plume T_max is 116 kK at 87 ns; RKL stages 16–17 (8 in it11).
+  - Hedge: dt recovered to 0.008–0.02 ns after 100 ns, but Nrkl reaches 63, and floor-repair warnings fill multi-GB logs.
+- Asked astra (1209-D thread) whether the v1x7 iterates can be scored with a documented limitation, given the measured ≤0.33%, with v1x8 as the confirmation run. Both runs continue meanwhile.
