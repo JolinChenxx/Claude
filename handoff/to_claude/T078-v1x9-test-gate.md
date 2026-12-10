@@ -1,1 +1,0 @@
-﻿T078 test gate stopped the retained solver after full pytest aborted during collection with Windows fatal exception `0xc06d007f` in NumPy `eigvalsh` / Legendre `leggauss`; this is outside the two accepted failures. Exact test results and stopped PIDs are recorded in `results/T078/v1x9_gate.md`. Both run directories and their data are retained; no T078 ranks remain active.

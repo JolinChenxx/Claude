@@ -1188,3 +1188,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - it12b convergence: absorption mismatch −46.9%, source mass −28.8% vs the it11 seed, pwall rel-L2 0.74, trans rel-L2 0.11. The gate fails. it11 had +23% mass and −84% absorption mismatch: the sequence swings around the fixed point.
 - Reading: the it11 improvement may have been a first-step overshoot (too much ablated mass from unshielded transmission) and not a property of the self-consistent v2 state. it13/it13b decide between a damped oscillation and a 2-cycle.
 - Plan: metrics and shock tracks requested so both can be scored. If it13 lands again near it12 (a bright fixed point), v2 does not solve the early brightness: call a three-way blind review on the stall (charter), and report to the user honestly. If it13 swings back, the fixed point lies between: apply secant/Anderson acceleration on the scalar coupling (a numerical method, not physics) for it14.
+
+## 2026-12-10 ~15:40 UTC+8 — T077 it12/it12b scored (results/P1/scorecard_T077it12.md); T078 relaunch ruling
+- PE / E_gas/E_inc per iteration: it11 3.79 ng / 0.74 → it12 (relax 0.5) 0.53 ng / 0.26; it12b (relax 0.25) 2.69 ng / 0.58. The Picard map is strongly sensitive (transmission → PE mass). The fixed point probably lies near E_gas ≈ 0.4–0.5.
+- Late window (≥150 ns):
+  - it12b L log-RMSE 0.23 (T060 0.24); τ 188 ns (exp 182, T060 245); L730/L300 0.127 (exp 0.107).
+  - it12: τ 184, L730/L300 0.109. Late brightness decay is at or better than T060.
+- Early window 80–250 ns: 0.40 (it12) and 0.37 (it12b) vs T060 0.16. n_sat at 150/160/180/200 ns: 946/940/808/694 and 650/558/288/90 (T060 0). Shock 0.114 / 0.126 (limit 0.10).
+- The 80–250 ns over-brightness remains the gap. It was smallest at the highest-mass iterate (it11: 0.26), i.e. more ablated mass, which gives a cooler, denser core, means less saturation.
+- T078: the gate stop was due to a Windows NumPy DLL fault (0xc06d007f) at pytest collection, an environment fault, not a code assertion. Relaunched in a clean directory r3; the pytest rerun is recorded separately.
