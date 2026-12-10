@@ -1,0 +1,1 @@
+﻿T078 r3 is running in a clean directory; full pytest still hits the user-classified NumPy DLL environment crash, while test_image passes 16/16 and the direct Legendre check passes. No new assertion failure; r1/r2 retained.
