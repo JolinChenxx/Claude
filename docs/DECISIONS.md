@@ -1201,3 +1201,11 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 ## 2026-12-10 15:55 UTC+8 — it12c: secant on the Picard relaxation line (numerical)
 - From the it11 seed, the self-consistency residual (target vs hydro absorbed energy) along w: −84.4% (w=0), −46.9% (0.25), +65.4% (0.5). Root at w ≈ 0.354 (secant) to 0.375 (quadratic).
 - it12c is launched with relax 0.36 on the idle 16 cores. This is a numerical root-finding step on the declared Picard iteration; no physical parameter changes and no experimental data are used, so it is a minor numerical change under the charter. If it12c's residual is within ±10%, it becomes the provisional self-consistent state for scoring, and the next iteration from it12c tests the gate.
+
+## 2026-12-10 17:00 UTC+8 — astra 1210-G (imaging module) outcome
+- The early excess is physical, not camera-made: before the camera, L_radiance(150)/L_radiance(300) = 2.67 (it12) / 2.25 (it12b) vs exp 1.29. The 300 ns reference frames have n_sat = 0.
+- Accepted:
+  - it12c is labelled an 'energy-balanced candidate' if its mismatch is within ±10%, never 'converged'. The declared gate needs two consecutive passes, |mass change| < 10% and pwall_rel_l2 < 0.10. pwall_rel_l2 is computed before relaxation, so it12c cannot pass the pressure gate on this step.
+  - The scorecard now requires a positive 300 ns reference and flags incomplete early windows (fixed).
+  - The conftest restores LIPSIM_LINES exactly (fixed).
+- To check (card T077-imaging-checks): horizontal subpixel sampling (27% excess on a 7.6 µm test cylinder; effect on the real fields unmeasured) and Stark widths assigned by wavelength only (11 extra lines). Line-overlap transfer (≤2.3% on slabs) is noted and deferred.

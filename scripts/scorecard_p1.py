@@ -50,6 +50,9 @@ def score(img_dir: Path, shock_csv: Path | None, em, s) -> dict:
     out["primary mean |d(sigma_z/sigma_x)|"] = f"{np.mean([abs(sz_m[x] / sx_m[x] - sz_e[x] / sx_e[x]) for x in pw]):.2f}"
     out["sigma_z 80 / 300 / 730 ns (um), exp"] = " / ".join(f"{sz_m.get(x, np.nan):.0f}" for x in (80, 300, 730)) + \
         "  (" + " / ".join(f"{sz_e[x]:.0f}" for x in (80, 300, 730)) + ")"
+    # astra 1210-G: a gate verdict needs the actual, positive 300 ns reference and every declared early frame
+    if T_REF not in m.index or not (np.isfinite(m.L[T_REF]) and m.L[T_REF] > 0):
+        raise ValueError(f"{img_dir}: no positive L at the {T_REF:.0f} ns reference frame")
     Lm = m.L / np.interp(T_REF, m.index, m.L)
     Le = em.L / np.interp(T_REF, em.index, em.L)
     lr = np.array([np.log(Lm[x] / Le[x]) for x in t if Lm[x] > 0 and Le[x] > 0])
@@ -58,7 +61,9 @@ def score(img_dir: Path, shock_csv: Path | None, em, s) -> dict:
     # PREREG 'P2-PE v2' rule (a) (astra 1209-D): early window 80-250 ns and per-frame saturation 150-250 ns
     early = [x for x in t if 80 <= x <= 250]
     lre = np.array([np.log(Lm[x] / Le[x]) for x in early if Lm[x] > 0 and Le[x] > 0])
-    out["L trend log-RMSE 80-250 ns"] = f"{np.sqrt(np.mean(lre ** 2)):.2f} (n={lre.size})"
+    n_early = len([x for x in em.index if 80 <= x <= 250])
+    flag = "" if lre.size == n_early else f" INCOMPLETE ({lre.size}/{n_early} frames)"
+    out["L trend log-RMSE 80-250 ns"] = f"{np.sqrt(np.mean(lre ** 2)):.2f} (n={lre.size}){flag}"
     if "n_sat" in m.columns:
         out["n_sat 150/160/180/200/250 ns"] = " / ".join(f"{int(m.n_sat[x])}" if x in m.index else "-" for x in (150, 160, 180, 200, 250))
     out["L730/L300 (exp 0.107)"] = f"{Lm.get(730, np.nan):.3f}"
