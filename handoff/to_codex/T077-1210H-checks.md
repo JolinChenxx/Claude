@@ -1,0 +1,7 @@
+# astra 1210-H follow-ups (diagnostics only; low priority, ≤4 cores, never displace solver/imaging work)
+Code on ws (this commit): scorecard_p1 now sorts/validates t_ns, divides by the actual 300 ns row (no np.interp), flags INCOMPLETE primary frames and shows imaging settings; lipsim.image.run validates stark_match/subpix, rejects non-default spectral options on the rebinned path, tags the 4-ray offsets `# num`, and writes `settings` (stark_match, subpix, stark, spectral, transfer_grid, line_source, tables_dir, code_rev) into image_summary.json.
+1. Run on the workstation (use the regenerated low-res fixture if the archived one is absent): `pytest -q tests/test_scorecard_order.py tests/test_image.py tests/test_provenance*.py`. Report pass/fail.
+2. Re-run scripts/scorecard_p1.py for T060, T075 it10, T077 it12/it12b/it13 and confirm the numbers are unchanged (they were sorted already) apart from the new rows.
+3. EOS ceiling diagnostic (astra major, internal_energy.c:21 / lip_glue.c:632): for T077 it13 and it12b snapshots, count cells with e above the table maximum or rho outside the table range per output time, and their share of total gas energy and of band-b thin emissivity. Report as results/T077/eos_clamp.md.
+4. IP-lowering convergence (astra major, mixture.py:210): for the T077 production table (v1d_kz), count the (rho, T, Y) nodes where the 30-iteration IP-lowering loop misses tolerance, and list the rho/T range. Do not regenerate tables. Report in the same file.
+Write handoff/to_claude/T077-1210H-checks.md when done.

@@ -14,6 +14,7 @@ No number here is used to choose anything; it is a read-out against the declared
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -37,7 +38,10 @@ def exp_tables():
 
 
 def score(img_dir: Path, shock_csv: Path | None, em, s) -> dict:
-    m = pd.read_csv(img_dir / "metrics_b_sa_high.csv").set_index("t_ns")
+    m = pd.read_csv(img_dir / "metrics_b_sa_high.csv")
+    if m.t_ns.duplicated().any():  # astra 1210-H: unique, sorted time axis
+        raise ValueError(f"{img_dir}: duplicate t_ns rows")
+    m = m.set_index("t_ns").sort_index()
     t = [x for x in m.index if x in em.index and np.isfinite(m.loc[x, "L"])]
     sx_m, sz_m = np.sqrt(m.sigma_x2_um2), np.sqrt(m.sigma_z2_um2)
     sx_e, sz_e = np.sqrt(em.sigma_x2_um2), np.sqrt(em.sigma_z2_um2)
@@ -46,15 +50,18 @@ def score(img_dir: Path, shock_csv: Path | None, em, s) -> dict:
     rx = np.array([sx_m[x] / sx_e[x] - 1 for x in late])
     out["sigma_x >=150 ns median / range (%)"] = f"{100 * np.median(rx):+.1f} / {100 * rx.min():+.0f} to {100 * rx.max():+.0f}"
     pw = [x for x in PRIMARY if x in t]
-    out["primary mean |d sigma_z| (um)"] = f"{np.mean([abs(sz_m[x] - sz_e[x]) for x in pw]):.1f}"
-    out["primary mean |d(sigma_z/sigma_x)|"] = f"{np.mean([abs(sz_m[x] / sx_m[x] - sz_e[x] / sx_e[x]) for x in pw]):.2f}"
+    pflag = "" if len(pw) == len(PRIMARY) else f" INCOMPLETE (missing {[x for x in PRIMARY if x not in pw]})"  # astra 1210-H
+    out["primary mean |d sigma_z| (um)"] = f"{np.mean([abs(sz_m[x] - sz_e[x]) for x in pw]):.1f}{pflag}"
+    out["primary mean |d(sigma_z/sigma_x)|"] = f"{np.mean([abs(sz_m[x] / sx_m[x] - sz_e[x] / sx_e[x]) for x in pw]):.2f}{pflag}"
     out["sigma_z 80 / 300 / 730 ns (um), exp"] = " / ".join(f"{sz_m.get(x, np.nan):.0f}" for x in (80, 300, 730)) + \
         "  (" + " / ".join(f"{sz_e[x]:.0f}" for x in (80, 300, 730)) + ")"
     # astra 1210-G: a gate verdict needs the actual, positive 300 ns reference and every declared early frame
     if T_REF not in m.index or not (np.isfinite(m.L[T_REF]) and m.L[T_REF] > 0):
         raise ValueError(f"{img_dir}: no positive L at the {T_REF:.0f} ns reference frame")
-    Lm = m.L / np.interp(T_REF, m.index, m.L)
-    Le = em.L / np.interp(T_REF, em.index, em.L)
+    if T_REF not in em.index or not (np.isfinite(em.L[T_REF]) and em.L[T_REF] > 0):
+        raise ValueError(f"experiment: no positive L at the {T_REF:.0f} ns reference frame")
+    Lm = m.L / m.L[T_REF]  # astra 1210-H: direct reference, no interpolation over a possibly unsorted axis
+    Le = em.L / em.L[T_REF]
     lr = np.array([np.log(Lm[x] / Le[x]) for x in t if Lm[x] > 0 and Le[x] > 0])
     lr150 = np.array([np.log(Lm[x] / Le[x]) for x in late if Lm[x] > 0 and Le[x] > 0])
     out["L trend log-RMSE >=150 / all"] = f"{np.sqrt(np.mean(lr150 ** 2)):.2f} / {np.sqrt(np.mean(lr ** 2)):.2f}"
@@ -66,7 +73,8 @@ def score(img_dir: Path, shock_csv: Path | None, em, s) -> dict:
     out["L trend log-RMSE 80-250 ns"] = f"{np.sqrt(np.mean(lre ** 2)):.2f} (n={lre.size}){flag}"
     if "n_sat" in m.columns:
         out["n_sat 150/160/180/200/250 ns"] = " / ".join(f"{int(m.n_sat[x])}" if x in m.index else "-" for x in (150, 160, 180, 200, 250))
-    out["L730/L300 (exp 0.107)"] = f"{Lm.get(730, np.nan):.3f}"
+    lflag = "" if 730 in m.index else " (no 730 ns frame)"
+    out["L730/L300 (exp 0.107)"] = f"{Lm.get(730, np.nan):.3f}{lflag}"
     tau, _ = decay_time(list(m.index), list(m.L))
     tau_e, _ = decay_time(list(em.index), list(em.L))
     out[f"decay time 300-630 ns (exp {tau_e:.0f})"] = f"{tau:.0f}"
@@ -77,6 +85,11 @@ def score(img_dir: Path, shock_csv: Path | None, em, s) -> dict:
         out["shock log-RMSE vs Fig. 3d (limit 0.10)"] = f"{np.sqrt(np.mean(np.log(R[ok] / s.R_um[ok]) ** 2)):.3f} (n={ok.sum()})"
     else:
         out["shock log-RMSE vs Fig. 3d (limit 0.10)"] = "n/a"
+    # astra 1210-H: imaging settings provenance (mixed Stark/subpix settings must be visible)
+    js = img_dir / "image_summary.json"
+    st = json.loads(js.read_text()).get("settings", {}) if js.exists() else {}
+    out["imaging (stark / subpix / rev)"] = (f"{st.get('stark_match', 'unknown')} / {st.get('subpix', 'unknown')} / "
+                                             f"{st.get('code_rev', 'unknown')}")
     return out
 
 

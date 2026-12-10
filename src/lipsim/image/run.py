@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import os
 import sys
 import time
@@ -121,7 +122,7 @@ def _pixel_ray_positions(width, pixel_size_m, subpix=1):
         return centers
     if subpix != 4:
         raise ValueError(f"subpix must be 1 or 4, got {subpix}")
-    offsets = np.array([-3 / 8, -1 / 8, 1 / 8, 3 / 8]) * pixel_size_m
+    offsets = np.array([-3 / 8, -1 / 8, 1 / 8, 3 / 8]) * pixel_size_m  # num (4 equal-width midpoint samples)
     return (centers[:, None] + offsets[None, :]).reshape(-1)
 
 
@@ -239,6 +240,14 @@ def main(argv=None):
     if a.workers:
         sc["numerics"]["workers"] = a.workers
     num = sc["numerics"]
+    # astra 1210-H: validate imaging modes before spawning workers (a typo must not silently select legacy/1-ray)
+    if str(num.get("stark_match", "strict")) not in ("strict", "legacy"):
+        raise ValueError(f"numerics.stark_match must be 'strict' or 'legacy', got {num.get('stark_match')!r}")
+    if num.get("subpix", 1) not in (1, 4):
+        raise ValueError(f"numerics.subpix must be 1 or 4, got {num.get('subpix')!r}")
+    if num.get("transfer_grid", "rebinned") != "native" and (num.get("stark") or num.get("spectral", "v2") != "v2"
+                                                             or num.get("components", "all") != "all" or num.get("lower_ub")):
+        raise ValueError("the rebinned transfer path supports only the v2 Doppler defaults; use transfer_grid: native")
     ser = sc["series"][a.series]
     um = ser["um_per_px"]
     meta = yaml.safe_load((REPO / ser["frames"]).read_text())["sets"][a.series]
@@ -337,6 +346,15 @@ def main(argv=None):
                 d10 = time_to_fraction(df.t_ns, df.L_radiance) if len(df) else np.nan
                 results[f"{key}_{dname}"] = {"gain": G, "t_ref_used_ns": float(tarr[iref]), "P1_tau_ns": tau, "P2_dt10_ns": d10}
     results["t_offset_ns"] = a.t_offset_ns
+    try:  # astra 1210-H: record resolved imaging settings beside the metrics
+        rev = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                             timeout=10).stdout.strip() or "unknown"
+    except Exception:
+        rev = "unknown"
+    results["settings"] = {"stark_match": str(num.get("stark_match", "strict")), "subpix": int(num.get("subpix", 1)),
+                           "stark": bool(num.get("stark", False)), "spectral": num.get("spectral", "v2"),
+                           "transfer_grid": num.get("transfer_grid", "rebinned"), "line_source": num.get("line_source"),
+                           "tables_dir": str(a.tables), "code_rev": rev}
     (a.out / "image_summary.json").write_text(json.dumps(results, indent=1, default=float))
     print(json.dumps(results, indent=1, default=float))
 
