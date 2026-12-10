@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
+#include <dirent.h>
 
 LipEOS      lip_eos;
 LipTable    lip_opt;
@@ -22,6 +23,7 @@ LipSrcTable lip_src;
 static int  lip_ready = 0, i_alpha = -1, i_nec = -1, i_kappa = -1, i_D = -1, i_dh = -1;
 static int  s_mdot, s_Tv, s_rhov, s_uv, s_A, s_Ts, s_mpe = -1, s_tpe = -1;   /* s_mpe: P2-PE near-critical ejecta flux (optional field) */
 static int s_mcum, s_kcum;
+static int has_pe_v2;
 static double **q_las = NULL, **q_rad = NULL, **T_cell = NULL;
 static double *trans = NULL, *pw_cell = NULL;
 static double B_bp[1];   /* v1k: evaporated mass suppressed by back pressure (kg) */
@@ -45,6 +47,7 @@ static double B[9];   /* budget: inc, gas_abs, targ_abs, esc, rad, rad_limited, 
 static char budget_path[80] = "budget.csv";
 static int new_budget_segment;
 static long budget_start;
+static long feedback_segment;
 
 void lip_init(void)
 {
@@ -65,7 +68,12 @@ void lip_init(void)
   s_tpe = lip_src_field(&lip_src, "T_pe");      /* P2-PE v2: ejecta temperature T_lim(t, r); -1 -> fixed DROP_TCAP (P2-PE v1) */
   s_mcum = lip_src_field(&lip_src, "Mpe_cum");
   s_kcum = lip_src_field(&lip_src, "Kpe_cum");
+  has_pe_v2 = s_tpe >= 0;
   if ((s_mcum < 0) != (s_kcum < 0)) { printLog("! lip: incomplete cumulative PE table\n"); QUIT_PLUTO(1); }
+  if (has_pe_v2 && (s_mcum < 0 || s_kcum < 0)) {
+    printLog("! P2-PE v2 source table lacks Mpe_cum/Kpe_cum. Rebuild it with the current lipsim.target.build before running.\n");
+    QUIT_PLUTO(1);
+  }
   if (s_mpe >= 0) printLog("> lip: P2-PE near-critical ablation source present in target_source.bin\n");
   if (s_mdot < 0 || s_Tv < 0 || s_rhov < 0 || s_uv < 0 || s_A < 0) { printLog("! lip: source table fields missing\n"); QUIT_PLUTO(1); }
 #if THERMAL_CONDUCTION != NO
@@ -215,65 +223,76 @@ static void remap_pe(Grid *grid, double t, double dt, double **pe)
   int nr = lip_src.nr, i;
   double wt;
   int n = lip_src_time(&lip_src, t, &wt);
-  double area[nr], open[nr], donor[nr][RATE_COUNT];
-  int active = 0;
-  IDOM_LOOP(i) memset(pe[i], 0, RATE_COUNT * sizeof(double));
-  memset(donor, 0, sizeof donor);
-  memset(open, 0, sizeof open);
-  double end_w;
-  int cumulative = s_mcum >= 0;
-  int last = cumulative ? lip_src_time(&lip_src, t + dt, &end_w) + 1 : n + 1;
-  for (int row = cumulative ? n + 1 : n; row <= last; row++) {
-    double weight = row == n ? 1.0 - wt : wt, span = 0.0;
-    if (cumulative) {
-      span = lip_src.t[row] - lip_src.t[row-1];
-      weight = (fmin(t + dt, lip_src.t[row]) - fmax(t, lip_src.t[row-1])) / dt;
-    }
-    if (weight <= 0.0) continue;
-    for (int k = 0; k < nr; k++) {
-      size_t at = (size_t)row * nr + k;
-      /* Difference the piecewise-linear cumulative fields on each intersected target step.
-       * The right-end row owns that step's ejecta temperature. Outside the table the debit is zero. */
-      double j = cumulative ? (lip_src.f[s_mcum][at] - lip_src.f[s_mcum][at-nr]) / span : lip_src.f[s_mpe][at];
-      if (j <= 0.0) continue;  /* row zero may have T_pe = 0 */
-      double T = s_tpe >= 0 ? lip_src.f[s_tpe][at] : g_inputParam[DROP_TCAP];
-      double psat = pe_psat(T), rs = mCu * psat / (kB * T), u = j / rs;
-      donor[k][RATE_MASS] += weight * j;
-      donor[k][RATE_KIN] += weight * (cumulative ? (lip_src.f[s_kcum][at] - lip_src.f[s_kcum][at-nr]) / span : 0.5*j*u*u);
-      donor[k][RATE_THERMAL] += weight * j * (lip_eos_e(&lip_eos, rs, T, 1.0) + psat/rs);
-      donor[k][RATE_CAP] += weight * rs * sqrt(5.0/3.0 * kB*T/mCu);
-      active = 1;
-    }
-  }
-  if (!active) return;  /* identical source table and clock on every rank */
   double edge[nr + 1];
+  int cumulative = s_mcum >= 0;
+  double end_w;
+  int end = cumulative ? lip_src_time(&lip_src, t + dt, &end_w) + 1 : n + 1;
+  IDOM_LOOP(i) memset(pe[i], 0, RATE_COUNT * sizeof(double));
   edge[0] = 0.0;
   for (int k = 1; k < nr; k++) edge[k] = 0.5 * (lip_src.r[k-1] + lip_src.r[k]);
   edge[nr] = 1.5 * lip_src.r[nr-1] - 0.5 * lip_src.r[nr-2];
-  for (int k = 0; k < nr; k++) area[k] = CONST_PI * (edge[k+1] - edge[k]) * (edge[k+1] + edge[k]);
-  for (int pass = 0; pass < 2; pass++) {
+  for (int row = cumulative ? n + 1 : n; row <= end; row++) {
+    double span = cumulative ? lip_src.t[row] - lip_src.t[row-1] : 0.0;
+    double weight = cumulative ? fmax(0.0, fmin(t + dt, lip_src.t[row]) - fmax(t, lip_src.t[row-1])) / dt
+                               : (1.0 - wt) * (row == n) + wt * (row == n + 1);
+    if (weight <= 0.0) continue;
+    double donor[nr][RATE_COUNT], interval_open[nr];
+    memset(donor, 0, sizeof donor);
+    memset(interval_open, 0, sizeof interval_open);
+    for (int k = 0; k < nr; k++) {
+      size_t at = (size_t)row * nr + k;
+      double j = cumulative ? (lip_src.f[s_mcum][at] - lip_src.f[s_mcum][at-nr]) / span : lip_src.f[s_mpe][at];
+      if (j <= 0.0) continue;
+      double T = s_tpe >= 0 ? lip_src.f[s_tpe][at] : g_inputParam[DROP_TCAP];
+      double psat = pe_psat(T), rs = mCu * psat / (kB * T), u = j / rs;
+      donor[k][RATE_MASS] = j;
+      donor[k][RATE_KIN] = cumulative ? (lip_src.f[s_kcum][at] - lip_src.f[s_kcum][at-nr]) / span : 0.5*j*u*u;
+      donor[k][RATE_THERMAL] = j * (lip_eos_e(&lip_eos, rs, T, 1.0) + psat/rs);
+      donor[k][RATE_CAP] = rs * sqrt(5.0/3.0 * kB*T/mCu);
+    }
     IDOM_LOOP(i) {
       if (lip_solid_ij(grid, i, JBEG)) continue;
       double l = grid->xl[IDIR][i] * LIP_LEN_SI, r = grid->xr[IDIR][i] * LIP_LEN_SI;
       for (int k = 0; k < nr && edge[k] < r; k++) {
         double lo = fmax(l, edge[k]), hi = fmin(r, edge[k+1]);
-        if (hi <= lo || donor[k][RATE_MASS] == 0.0) continue;
-        double overlap = CONST_PI * (hi - lo) * (hi + lo);
-        if (pass == 0) open[k] += overlap;
-        else {
-          double share = area[k] * (overlap / open[k]);
-          for (int q = RATE_MASS; q < RATE_CAP; q++) pe[i][q] += donor[k][q] * share;
-          pe[i][RATE_CAP] += donor[k][RATE_CAP] * overlap;  /* only exposed physical area can carry mass */
-        }
+        if (hi > lo && donor[k][RATE_MASS] > 0.0)
+          interval_open[k] += CONST_PI * (hi-lo) * (hi+lo);
       }
     }
 #ifdef PARALLEL
-    if (pass == 0) MPI_Allreduce(MPI_IN_PLACE, open, nr, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+    MPI_Allreduce(MPI_IN_PLACE, interval_open, nr, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
 #endif
-  }
-  if (prank == 0) for (int k = 0; k < nr; k++) if (open[k] == 0.0) {
-    B_pe[PE_UNPLACED] += donor[k][RATE_MASS] * area[k] * dt;
-    B_pe[PE_KIN_UNPLACED] += donor[k][RATE_KIN] * area[k] * dt;
+    double local[NX1_TOT * RATE_COUNT];
+    memset(local, 0, sizeof local);
+    IDOM_LOOP(i) {
+      if (lip_solid_ij(grid, i, JBEG)) continue;
+      double l = grid->xl[IDIR][i] * LIP_LEN_SI, r = grid->xr[IDIR][i] * LIP_LEN_SI;
+      for (int k = 0; k < nr && edge[k] < r; k++) {
+        double lo = fmax(l, edge[k]), hi = fmin(r, edge[k+1]);
+        if (hi <= lo || interval_open[k] <= 0.0) continue;
+        double overlap = CONST_PI * (hi-lo) * (hi+lo);
+        double share = overlap / interval_open[k];
+        for (int q = RATE_MASS; q < RATE_CAP; q++)
+          local[i*RATE_COUNT+q] += donor[k][q] * CONST_PI*(edge[k+1]-edge[k])*(edge[k+1]+edge[k]) * share;
+        local[i*RATE_COUNT+RATE_CAP] += donor[k][RATE_CAP] * overlap;
+      }
+    }
+    for (i = IBEG; i <= IEND; i++) {
+      double mass = local[i*RATE_COUNT+RATE_MASS];
+      if (mass <= 0.0) continue;
+      double admitted = fmin(mass, local[i*RATE_COUNT+RATE_CAP]);
+      double fraction = admitted / mass;
+      pe[i][RATE_MASS] += weight * admitted;
+      pe[i][RATE_KIN] += weight * local[i*RATE_COUNT+RATE_KIN] * fraction;
+      pe[i][RATE_THERMAL] += weight * local[i*RATE_COUNT+RATE_THERMAL] * fraction;
+      B_pe[PE_CAPPED] += weight * (mass-admitted) * dt;
+      B_pe[PE_KIN_CAPPED] += weight * local[i*RATE_COUNT+RATE_KIN] * (1.0-fraction) * dt;
+    }
+    if (prank == 0) for (int k = 0; k < nr; k++) if (interval_open[k] == 0.0) {
+      double area = CONST_PI * (edge[k+1]-edge[k]) * (edge[k+1]+edge[k]);
+      B_pe[PE_UNPLACED] += weight * donor[k][RATE_MASS] * area * dt;
+      B_pe[PE_KIN_UNPLACED] += weight * donor[k][RATE_KIN] * area * dt;
+    }
   }
 }
 
@@ -599,13 +618,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           }
           double psat = pe_psat(Tc), rs = psat * mCu / (kB * Tc);
           double ke = remapped ? pe[i][RATE_KIN] / pe[i][RATE_MASS] : 0.5 * (mpe / rs) * (mpe / rs);
-          if (remapped) {
-            double admitted = fmin(mpe, pe[i][RATE_CAP] / ring);
-            double capped = (mpe - admitted) * ring * dt_SI;
-            B_pe[PE_CAPPED] += capped;
-            B_pe[PE_KIN_CAPPED] += capped * ke;
-            mpe = admitted;
-          }
+          if (!remapped) mpe = fmin(mpe, rs * sqrt(5.0 / 3.0 * kB * Tc / mCu));
           if (s_tpe >= 0 || v[PRS] * LIP_PRS_SI < psat) {
             double hth = remapped ? pe[i][RATE_THERMAL] / pe[i][RATE_MASS] : lip_eos_e(&lip_eos, rs, Tc, 1.0) + psat / rs;
             double hpe = hth + ke;
@@ -805,6 +818,7 @@ void lip_checkpoint(const char *dir, int restore, Grid *grid)
   double applied = lip_wall_time();
   FILE *fp = NULL;
   int legacy = 0;
+  long saved_segment = feedback_segment;
   if (prank == 0) {
     fp = fopen(path, restore ? "r" : "w");
     legacy = !fp && restore && errno == ENOENT;
@@ -812,12 +826,12 @@ void lip_checkpoint(const char *dir, int restore, Grid *grid)
     if (restore && fp) {
       int nv;
       double time;
-      if (fscanf(fp, "LIPRST1 %d %lf %lf %d %ld", &nv, &time, &applied, &np_par, &budget_start) != 5 ||
+      if (fscanf(fp, "LIPRST1 %d %lf %lf %d %ld %ld", &nv, &time, &applied, &np_par, &budget_start, &saved_segment) != 6 ||
           nv != NVAR || time != g_time || !isfinite(applied) || np_par < 0 || np_par > LIP_NPAR) {
         printLog("! incompatible lip checkpoint %s\n", path); QUIT_PLUTO(1);
       }
     } else if (fp) {
-      fprintf(fp, "LIPRST1 %d %.17g %.17g %d %ld\n", NVAR, g_time, applied, np_par, budget_start);
+      fprintf(fp, "LIPRST1 %d %.17g %.17g %d %ld %ld\n", NVAR, g_time, applied, np_par, budget_start, feedback_segment);
     }
   }
   if (restore) {
@@ -826,14 +840,38 @@ void lip_checkpoint(const char *dir, int restore, Grid *grid)
     MPI_Bcast(&applied, 1, MPI_DOUBLE, 0, MPI_COMM_WORLD);
     MPI_Bcast(&np_par, 1, MPI_INT, 0, MPI_COMM_WORLD);
     MPI_Bcast(&budget_start, 1, MPI_LONG, 0, MPI_COMM_WORLD);
+    MPI_Bcast(&saved_segment, 1, MPI_LONG, 0, MPI_COMM_WORLD);
 #endif
     lip_restore_wall(legacy ? g_time : applied, grid);
     if (legacy) {
-      printLog("! no lip checkpoint: initializing wall history at restart time and starting a new budget segment\n");
+      if (g_inputParam[CROWN_ON] > 0.5) {
+        printLog("! moving-wall restart requires lip_restart.<step>.txt to restore the applied wall mask; refusing unsafe continuation\n");
+        QUIT_PLUTO(1);
+      }
+      printLog("! no lip checkpoint: starting a new budget and feedback segment\n");
       budget_start = g_stepNumber;
       new_budget_segment = 1;
     }
-    if (budget_start) snprintf(budget_path, sizeof budget_path, "budget.restart.%ld.csv", budget_start);
+    feedback_segment = saved_segment + 1;
+    if (prank == 0) {
+      DIR *dir = opendir(".");
+      if (dir != NULL) {
+        struct dirent *ent;
+        while ((ent = readdir(dir)) != NULL) {
+          long found;
+          if (sscanf(ent->d_name, "surftrans_seg%ld_", &found) == 1 && found >= feedback_segment)
+            feedback_segment = found + 1;
+        }
+        closedir(dir);
+      }
+    }
+#ifdef PARALLEL
+    MPI_Bcast(&feedback_segment, 1, MPI_LONG, 0, MPI_COMM_WORLD);
+#endif
+    if (feedback_segment) {
+      snprintf(budget_path, sizeof budget_path, "budget.seg%06ld.csv", feedback_segment);
+      new_budget_segment = 1;
+    }
     if (legacy) return;
   }
   checkpoint_values(fp, B, 9, restore, 0);
@@ -939,7 +977,8 @@ void lip_analysis(const Data *d, Grid *grid)
   }
   if (trans != NULL && grid->lbound[JDIR] != 0) {
     char fn[64];
-    sprintf(fn, "surftrans_%03d.txt", prank);
+    if (feedback_segment) snprintf(fn, sizeof fn, "surftrans_seg%06ld_%03d.txt", feedback_segment, prank);
+    else snprintf(fn, sizeof fn, "surftrans_%03d.txt", prank);
     FILE *fp = fopen(fn, "a");
     IDOM_LOOP(i) {
       j = JBEG;

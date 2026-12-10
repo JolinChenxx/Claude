@@ -91,3 +91,13 @@ def test_invalid_historical_pressure(tmp_path, source):
                          prev_p_used=-1.0 if source == "pwall_used" else None)
     with pytest.raises(ValueError, match=source):
         tb.main(["--case", str(case), "--out", str(tmp_path / "out"), "--shielding", str(prev)])
+
+
+def test_surface_feedback_uses_latest_restart_segment(tmp_path):
+    from lipsim.batch import merge_surftrans
+    (tmp_path / "surftrans_000.txt").write_text("0 1 0.1 10\n")
+    (tmp_path / "surftrans_seg000010_000.txt").write_text("0 1 0.2 20\n")
+    (tmp_path / "surftrans_seg000008_000.txt").write_text("0 1 0.8 80\n")
+    result = np.load(merge_surftrans(tmp_path))
+    assert result["trans"][0, 0] == .2
+    assert result["pwall"][0, 0] == 20

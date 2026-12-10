@@ -22,6 +22,7 @@ import csv
 import datetime as dt
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -203,7 +204,17 @@ def make_ini(case_cfg: dict, level: str, nec: str, tstop_ns: float, src_on: int,
 
 def merge_surftrans(run_dir: Path):
     rows = []
-    for f in sorted(run_dir.glob("surftrans_*.txt")):
+    files = sorted(run_dir.glob("surftrans_*.txt"))
+    segments = {}
+    for f in files:
+        match = re.fullmatch(r"surftrans_seg(\d+)_(\d+)\.txt", f.name)
+        if match:
+            segments.setdefault(int(match.group(1)), []).append(f)
+    if segments:
+        files = segments[max(segments)]
+    else:
+        files = [f for f in files if re.fullmatch(r"surftrans_\d+\.txt", f.name)]
+    for f in files:
         a = np.loadtxt(f, ndmin=2)
         if a.size:
             rows.append(a)
