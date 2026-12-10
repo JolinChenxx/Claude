@@ -45,3 +45,24 @@ Read-only audit requested by `handoff/to_codex/T077-cu-balance.md`. Solver runs 
 - Existing T077 it11 quick-look is under `results/T077/pe2_thin_G0wr/it11/image_v2r_t28`; it is **not** the same imaging configuration as the fixed T075 it10 `v3_rim_kz` run.
 - A replacement T077 it11 run was started as `T077_it11_v3r_forwardfix`, using `configs/imaging/v3_rim_kz.yaml`, tables `D:/sim_runs/tables/v1d_kz`, `--filters b`, `--t-offset-ns 28`, 16 workers, output `D:/sim_runs/T077/pe2_thin_G0wr/it11/image_v3r_t28_forwardfix`. It is running alongside the two 16-rank T077 it12 solvers and was not used in the tables above.
 - The T075 fixed imaging was generated from the forward-fix-capable ws code/config path; the T077 v2 quick-look therefore must not be used for same-channel comparison until the replacement completes.
+
+## Correction: cumulative Cu source definition
+
+The earlier table above is retained for audit history but its interpretation is withdrawn. In the v1x7 budget writer, `M_src` already includes admitted PE mass and is already net of recondensation; adding `M_pe` and subtracting recondensation again was incorrect. The requested corrected comparison is `missing = M_src - M_Cu`. `M_drop_airborne` is shown separately because Cu held in airborne droplets is outside the gas-domain `M_Cu` value.
+
+| run | target / actual ns | M_Cu kg | M_src kg | M_src ? M_Cu kg | difference / M_src | M_drop_airborne kg |
+|---|---:|---:|---:|---:|---:|---:|
+| T060 | 30 / 29.99948 | 1.71409589e-14 | 1.71412396e-14 | 2.80633000e-19 | 0.00164% | 0 |
+| T060 | 100 / 99.99925 | 5.02671268e-13 | 5.02759769e-13 | 8.85016400e-17 | 0.01760% | 4.45296590e-13 |
+| T060 | 300 / 299.99590 | 6.34054099e-13 | 6.34406884e-13 | 3.52785160e-16 | 0.05561% | 6.27937604e-12 |
+| T060 | 800 / 800.00000 | 5.51498999e-13 | 5.51860496e-13 | 3.61496810e-16 | 0.06551% | 6.26384326e-12 |
+| T075 it10 | 30 / 29.99994 | 1.00843129e-14 | 1.00865693e-14 | 2.25631700e-18 | 0.02237% | 0 |
+| T075 it10 | 100 / 99.99947 | 3.77385500e-13 | 3.77459040e-13 | 7.35405200e-17 | 0.01948% | 2.58481812e-13 |
+| T075 it10 | 300 / 299.98580 | 5.68569663e-13 | 5.68757748e-13 | 1.88085670e-16 | 0.03307% | 3.64394441e-12 |
+| T075 it10 | 800 / 800.00000 | 4.75322562e-13 | 4.75513004e-13 | 1.90441560e-16 | 0.04005% | 3.64278365e-12 |
+| T077 it11 | 30 / 29.99958 | 3.63528629e-14 | 3.63552914e-14 | 2.42850700e-18 | 0.00668% | 0 |
+| T077 it11 | 100 / 99.99692 | 2.26168150e-12 | 2.26859502e-12 | 6.91352210e-15 | 0.30475% | 1.93922761e-13 |
+| T077 it11 | 300 / 299.98810 | 2.70594719e-12 | 2.71384065e-12 | 7.89345260e-15 | 0.29086% | 2.72449547e-12 |
+| T077 it11 | 800 / 800.00000 | 2.43042288e-12 | 2.43833642e-12 | 7.91353800e-15 | 0.32455% | 2.72055174e-12 |
+
+These corrected differences are much smaller than the withdrawn 40?49% estimates. They do not by themselves account for `M_drop_airborne`; the separate column is not to be added to the requested `M_src - M_Cu` metric without a budget-definition review. This correction does not constitute a claim that all conservation concerns are resolved.
