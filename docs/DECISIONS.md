@@ -1169,3 +1169,7 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - n_sat at 150/160/180/200 ns: T060 0/0/0/0; T075 820/760/732/560; T077 356/236/0/0.
 - Shock 0.185 (+12–15%); σx ≥150 ns +10%; τ 296 ns (exp 182, T060 245); L730/L300 0.19.
 - Reading: P2-PE v2 halves the early-window error relative to T075 and removes saturation from 180 ns on. It overshoots the energy (shock, width, slow late decay): the Picard first-step overshoot. Not yet at T060 level (0.16). Not scored, because the Picard gate failed.
+
+## 2026-12-10 11:00 UTC+8 — v1x8 still NO-GO (round 2); the deadline runs on v1x7
+- 1210-E round 2: the round-1 blockers are closed. New blocker: the per-step averaged sonic cap (one step admits 51% more PE than two). The author is doing round 3 (the cap is a new issue). v1x8 is not on the critical path for 12-11 08:00.
+- it12 and it12b have sped up (10:22: 134 ns and 330 ns). Standing order to Codex: on each 800 ns finish, v3 imaging, scorecard and handoff, then launch it13 from that member immediately (v1x7, the same relaxation). All provisional per the 1209-D GO-with-limitation.
