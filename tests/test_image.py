@@ -8,6 +8,26 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from lipsim.image import forward as fw  # noqa: E402
+from lipsim.image.run import _average_subpixel_images, _pixel_ray_positions  # noqa: E402
+
+
+def test_subpix_one_is_bit_identical_to_pixel_center_sampling():
+    width, pixel_size = 7, 12.5e-6
+    old = (np.arange(width) - (width - 1) / 2) * pixel_size
+    new = _pixel_ray_positions(width, pixel_size, subpix=1)
+    assert np.array_equal(new, old)
+    image = np.arange(35, dtype=np.float64).reshape(5, 7)
+    assert _average_subpixel_images(image, width, subpix=1) is image
+    assert np.array_equal(_average_subpixel_images(image, width, subpix=1), image)
+
+
+def test_subpix_four_ray_offsets_and_average():
+    width, pixel_size = 2, 8.0
+    centers = (np.arange(width) - (width - 1) / 2) * pixel_size
+    expected = (centers[:, None] + np.array([-3, -1, 1, 3])[None, :] * (pixel_size / 8)).ravel()
+    assert np.array_equal(_pixel_ray_positions(width, pixel_size, subpix=4), expected)
+    rays = np.arange(16, dtype=float).reshape(2, 8)
+    assert np.array_equal(_average_subpixel_images(rays, width, subpix=4), [[1.5, 5.5], [9.5, 13.5]])
 
 
 @pytest.mark.parametrize("kappa", [1e-2, 1e2, 1e5])

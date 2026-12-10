@@ -4,10 +4,10 @@
 
 For every experimental frame time t of the series: gate-average the band radiance over the PLUTO snapshots
 inside [t, t+10 ns]; for every filter scenario and both transfer options (thin / self-absorbed) map onto the
-experimental pixel grid. Writes frames_<filter>_<thin|sa>.npz (radiance, W/m²/sr per pixel) and
+experimental pixel grid. Writes frames_<filter>_<thin|sa>.npz (radiance, W/m虏/sr per pixel) and
 metrics_<filter>_<thin|sa>_<defocus>.csv computed with exactly the same function as the experiment
 (lipsim.pipeline.metrics.frame_metrics). Gain: one scalar per series and scenario, so that the model's
-total signal at t_ref (300 ns) equals the experiment's (PLAN §1.3) — it affects only secondary metrics.
+total signal at t_ref (300 ns) equals the experiment's (PLAN 搂1.3) 鈥?it affects only secondary metrics.
 """
 from __future__ import annotations
 
@@ -52,8 +52,8 @@ _PINV = {}
 
 
 def T_from_p(tables_dir, rho, p, Y, iters=60):  # num (bisection steps)
-    """T(ρ, p, Y) from eos.bin exactly as the solver inverts it (lip_eos_T_from_p): log10 p trilinear in
-    (log10 ρ, log10 T, Y), monotone in log10 T, inverted by bisection. ρ [kg/m^3], p [Pa]."""
+    """T(蟻, p, Y) from eos.bin exactly as the solver inverts it (lip_eos_T_from_p): log10 p trilinear in
+    (log10 蟻, log10 T, Y), monotone in log10 T, inverted by bisection. 蟻 [kg/m^3], p [Pa]."""
     from scipy.interpolate import RegularGridInterpolator
     from lipsim.tables.build import read_bin
     key = str(tables_dir)
@@ -75,7 +75,7 @@ def T_from_p(tables_dir, rho, p, Y, iters=60):  # num (bisection steps)
 
 
 def snapshot_fields(run_dir, n, grid, tables_dir=None):
-    """tables_dir (P1 polish, PREREG 2026-12-06): when given, T is recomputed from the saved (ρ, p, Y) with the solver's
+    """tables_dir (P1 polish, PREREG 2026-12-06): when given, T is recomputed from the saved (蟻, p, Y) with the solver's
     EOS inverse. The saved uservar T is the LipSource value, before the RKL conduction/diffusion of the same step."""
     s = pluto.read_snapshot(run_dir, n, grid)
     v = s.vars
@@ -113,6 +113,30 @@ def _init_worker(tables, run_dir):
     _W["grid"] = pluto.read_grid(Path(run_dir) / "grid.out")
 
 
+def _pixel_ray_positions(width, pixel_size_m, subpix=1):
+    """Horizontal ray coordinates; 4-ray mode uses offsets ±1/8 and ±3/8 pixel."""
+    subpix = int(subpix)
+    centers = (np.arange(width) - (width - 1) / 2) * pixel_size_m
+    if subpix == 1:
+        return centers
+    if subpix != 4:
+        raise ValueError(f"subpix must be 1 or 4, got {subpix}")
+    offsets = np.array([-3 / 8, -1 / 8, 1 / 8, 3 / 8]) * pixel_size_m
+    return (centers[:, None] + offsets[None, :]).reshape(-1)
+
+
+def _average_subpixel_images(image, width, subpix=1):
+    """Average radiance samples within each detector pixel before optical blur."""
+    subpix = int(subpix)
+    if subpix == 1:
+        return image
+    if subpix != 4:
+        raise ValueError(f"subpix must be 1 or 4, got {subpix}")
+    if image.shape[1] != width * subpix:
+        raise ValueError(f"expected {width * subpix} ray columns, got {image.shape[1]}")
+    return image.reshape(image.shape[0], width, subpix).mean(axis=2)
+
+
 def _snapshot_images(args):
     """All scenario radiance images (pixel grid) for one PLUTO snapshot."""
     n, filters, sa_opts, num, um, hw_px = args
@@ -134,7 +158,7 @@ def _snapshot_images(args):
     row_edges = np.arange(h + 1) * px                     # pixel rows above the target (bottom row = 0..px)
     z_edges = grid.x2_edges * 1e-6  # math
     if num.get("transfer_grid", "rebinned") == "native":
-        return n, _native_images(grid, rho, T, Y, filters, sa_opts, num, px, row_edges, w)
+        return n, _native_images(grid, rho, T, Y, filters, sa_opts, num, px, row_edges, w, subpix)
     (rho, cov), (T, _), (Y, _) = (rebin_z(z_edges, f, row_edges) for f in (rho, T, Y))
     # pixel rows above the computational domain: cold ambient air (no emission), radiance zeroed below
     rho[~cov], T[~cov], Y[~cov] = 1.0, P.get("T_ambient"), 0.0
@@ -147,19 +171,20 @@ def _snapshot_images(args):
     rb = rb[:int(keep.sum()) + 1]
     rho_b, T_b, Y_b = rho_b[:, keep], T_b[:, keep], Y_b[:, keep]
     T_b = np.maximum(T_b, 1.0)
-    x = (np.arange(w) - (w - 1) / 2) * px
+    x = _pixel_ray_positions(w, px, subpix)
     zc = 0.5 * (row_edges[1:] + row_edges[:-1])
     out = {}
     for fname, (c, hwid) in filters.items():
         for sa in sa_opts:
             img = forward.band_image(rb, zc, rho_b, T_b, Y_b, _W["tab"], (c, hwid), x, self_absorption=sa)
             img[~cov] = 0.0
+            img = _average_subpixel_images(img, w, subpix)
             out[(fname, sa)] = img[::-1]                  # image row 0 = top of frame
     return n, out
 
 
-def _native_images(grid, rho, T, Y, filters, sa_opts, num, px, row_edges, w):
-    """Transfer on the native PLUTO cells (no averaging of ρ, T, Y before the non-linear emission/absorption).
+def _native_images(grid, rho, T, Y, filters, sa_opts, num, px, row_edges, w, subpix=1):
+    """Transfer on the native PLUTO cells (no averaging of 蟻, T, Y before the non-linear emission/absorption).
 
     Rays are at the pixel-centre impact parameters x. Each native z row is transferred on its own, and the
     emergent intensities are averaged over the pixel rows with overlap weights, which is what a detector pixel
@@ -171,7 +196,7 @@ def _native_images(grid, rho, T, Y, filters, sa_opts, num, px, row_edges, w):
     nr = max(min(nr, len(r_edges) - 1), 1)
     re = r_edges[:nr + 1]
     zc = 0.5 * (z_edges[1:] + z_edges[:-1])
-    x = (np.arange(w) - (w - 1) / 2) * px
+    x = _pixel_ray_positions(w, px, subpix)
     Tn = np.maximum(T[:, :nr], 1.0)
     out = {}
     for fname, (c, hwid) in filters.items():
@@ -185,6 +210,7 @@ def _native_images(grid, rho, T, Y, filters, sa_opts, num, px, row_edges, w):
                 img_n[np.ix_(zc < hide[0], np.abs(x) < hide[1])] = 0.0
             img, cov = rebin_z(z_edges, img_n, row_edges)
             img[~cov] = 0.0
+            img = _average_subpixel_images(img, w, subpix)
             out[(fname, sa)] = img[::-1]
     return out
 
@@ -311,5 +337,6 @@ def main(argv=None):
     results["t_offset_ns"] = a.t_offset_ns
     (a.out / "image_summary.json").write_text(json.dumps(results, indent=1, default=float))
     print(json.dumps(results, indent=1, default=float))
+
 
 
