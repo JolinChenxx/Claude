@@ -1,3 +1,7 @@
+ï»¿## 2026-12-10 13:35:20 +08:00 | T077 it13 primary + r25 hedge heartbeat
+- monitor.py exit 10; alerts are previously acknowledged in monitor_state.json; no fresh actionable FINISHED/CRASH/NaN identified. Inbox empty; origin/ws has no ready T07 cards.
+- T077 it13 primary and r25 hedge active at 32.499/32.999 ns; it12/it12b imaging each 16 workers. 32 PLUTO ranks + 32 imaging workers; sampled system load 95.7% (~61/64 cores).
+- No ws writes or job changes; untracked artifacts untouched.
 ## 2026-12-10 13:14 +08:00 | T077 it12 completion / hedge + primary follow-through
 - Confirmed it12b hedge MPI row `returncode=0`; final `budget.csv` is exactly 800 ns, `dbl.out` has 320 snapshots ending at 800 ns, and all 16 rank logs end `Done`. The wrapper recorded a Windows abnormal exit after MPI completion; it did not fail in PLUTO or the solver convergence gate. Its post-MPI convergence JSON was not produced.
 - Started v3-rim-kz band-b image jobs (16 workers each) for hedge and primary it12. Hedge it13b (relax 0.25) and primary it13 (relax 0.5) target-source builds have started from their respective completed it12 seeds; no new PLUTO rank group was yet visible at last check. Total active image workers: 32/64 slots, plus source-build processes. Fixed a missing source NPZ sidecar from the exact manifest-referenced file; no solver run/data was deleted or stopped.
@@ -161,7 +165,7 @@ primary 6.249955e+001 ns; r25 hedge 6.949903e+001 ns
 
 
 ## 2026-12-10 06:05:36 +08:00 | PlasmaPlume T074+ heartbeat
-- Active stage: T077 iteration it12 primary + hedge (2 Python drivers, 2ï¿?6 Pluto MPI ranks); measured CPU load 93.5% (system-wide, not a direct core count; 32 Pluto ranks observed). Latest checked T075/T076 budget.csv t_ns=800 ns.
+- Active stage: T077 iteration it12 primary + hedge (2 Python drivers, 2ï¿½?6 Pluto MPI ranks); measured CPU load 93.5% (system-wide, not a direct core count; 32 Pluto ranks observed). Latest checked T075/T076 budget.csv t_ns=800 ns.
 - Monitor exit 10; reported events were known/historical only, no new T074+ actionable event; inbox empty and no ready T07 card. No ws/job/card changes. Queued concise heartbeat to main thread.
 
 
@@ -176,4 +180,5 @@ primary 6.249955e+001 ns; r25 hedge 6.949903e+001 ns
 
 ## 2026-12-10 05:35:29 +08:00 | T077 it12 pair running
 - Active stage: primary it12 and r25 hedge each running 16 PLUTO ranks (32 total); no imaging or benchmark workers observed. Measured total CPU 0% (~0/64 physical-core equivalents).
+
 
