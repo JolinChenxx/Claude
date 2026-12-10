@@ -7,17 +7,21 @@
     "target_abs_J": 2.1900511739352486e-05,
     "hydro_E_targ_abs_J": 3.6216056144e-05,
     "abs_diff_pct": 65.36625525021074,
-    "total_source_mass_kg": 1.3210145238278895e-12,
-    "mass_change_pct": -83.95179193321867,
-    "knight_kg": 7.869963300948999e-13,
+    "total_source_mass_kg": 7.869963300948999e-13,
+    "mass_change_pct": -82.28302535028399,
+    "knight_kg": 2.529781363619104e-13,
     "pe_target_kg": 5.340181937329895e-13,
     "M_pe_pluto_kg": 5.3399660731e-13,
     "M_pe_suppressed_kg": 0.0,
     "pwall_rel_l2": 0.7429434043516753,
-    "tau_rel_l2": 0.06140352084931229,
+    "tau_rel_l2": 0.15570936233673488,
     "pwall_max_diff_Pa": 774882069.9168739,
     "passes": false,
     "E_gas_abs_over_E_inc": 0.26416648180531976,
-    "picard_relax": 0.5
+    "picard_relax": 0.5,
+    "total_mass_change_pct": -82.28302535028399,
+    "mass_parent_run_dir": "D:\\sim_runs\\T077\\pe2_thin_G0wr\\it11",
+    "feedback_measured_run_dir": "D:\\sim_runs\\T077\\pe2_thin_G0wr\\it11",
+    "feedback_measured_iteration": 11
   }
 ]
