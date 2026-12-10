@@ -1,7 +1,0 @@
-# T078: v1x9 confirmation of the T077 Picard sequence (independent astra 1210-E: GO for fresh runs on 91561f30)
-Start it AS SOON AS the it12 / it12b imaging frees cores. T077 on v1x7 stays the deadline path; do not touch it.
-1. Build `D:/sim_tools/pluto_lip/build_v1x9` from **origin/fix/1209D at 91561f30** (v1x7 flags, same link workaround). Run the C tests, pytest and tests/test_wall_pe_mpi.py (LIP_MPI_EXE = v1x9). Two known non-blocking failures are accepted: the optics order dependence and the even-step E_wall_unplaced roundoff.
-2. Use a checkout of fix/1209D at 91561f30 for **all Python steps of T078** (target build, merge, imaging). Its build.py writes Mpe_cum/Kpe_cum, which v1x9 requires.
-3. T078 it12: seed from T077 **it11** hydro feedback (the same seed as it12b), relax 0.25, case v1rsxgpe2_pr_high, G0wr, thin, 16 ranks, `-dec 16 1`, a CLEAN new directory `D:/sim_runs/T078/pe2_thin_G0wr_v1x9/it12` (never reuse a directory: stale feedback would be appended). No restarts; if it crashes, rerun from t = 0 in a fresh directory.
-4. Then it13 from T078 it12 (same settings), and so on until the declared Picard gate passes or 12-11 08:00.
-5. After each iteration: v3_rim_kz imaging, frames first, scorecard_p1 next to the T077 member with the same iteration number, the convergence JSON, plus the new budget columns (M_pe_capped, M_pe_unplaced, M_wall_unplaced, M_wall_refill). Handoff.
