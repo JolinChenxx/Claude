@@ -1173,3 +1173,7 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 ## 2026-12-10 11:00 UTC+8 — v1x8 still NO-GO (round 2); the deadline runs on v1x7
 - 1210-E round 2: the round-1 blockers are closed. New blocker: the per-step averaged sonic cap (one step admits 51% more PE than two). The author is doing round 3 (the cap is a new issue). v1x8 is not on the critical path for 12-11 08:00.
 - it12 and it12b have sped up (10:22: 134 ns and 330 ns). Standing order to Codex: on each 800 ns finish, v3 imaging, scorecard and handoff, then launch it13 from that member immediately (v1x7, the same relaxation). All provisional per the 1209-D GO-with-limitation.
+
+## 2026-12-10 ~11:15 UTC+8 — v1x8 smoke (bd6c7a83, diagnostic only)
+- 60 ns, 16 ranks, rc 0, seeded with the it11 source table. Cu closure at 60 ns: M_src − M_Cu = −6.5e-17 kg (v1x7 it11: +4.7e-15 kg, 0.45%). PE capped at 60 ns: 1.6e-17 kg, negligible. dt over 20–60 ns is on average 2.7× that of v1x7 it12, but the seeds differ (the smoke used the it11 table), so this is not a like-for-like speed claim.
+- Conclusion: the conservation patch behaves as intended at production scale. It waits for round 3 (the per-interval cap) before production. Nothing changes for the deadline path.

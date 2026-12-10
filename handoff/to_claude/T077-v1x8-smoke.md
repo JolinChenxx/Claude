@@ -1,3 +1,0 @@
-﻿# T077 v1x8 timing-only smoke delivered
-
-The 60 ns v1x8 smoke completed with rc=0. Full dt history and the 30/60 ns Cu/placement ledger comparison are in `results/T077/v1x8_smoke.md` and `results/T077/v1x8_smoke_dt.csv`. Verification results and the remaining table-roundtrip failure are in `tasks/T077.report.md`. The reviewed build remains NO-GO for production; no v1x8 production run was started. The standing v1x7 endpoint pipeline is active: after each existing it12 member reaches 800 ns, perform same-config v3 imaging/frames/scorecard/convergence export, then launch that member's it13 with its existing relaxation without waiting for review.
