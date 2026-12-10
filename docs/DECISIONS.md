@@ -1177,3 +1177,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 ## 2026-12-10 ~11:15 UTC+8 — v1x8 smoke (bd6c7a83, diagnostic only)
 - 60 ns, 16 ranks, rc 0, seeded with the it11 source table. Cu closure at 60 ns: M_src − M_Cu = −6.5e-17 kg (v1x7 it11: +4.7e-15 kg, 0.45%). PE capped at 60 ns: 1.6e-17 kg, negligible. dt over 20–60 ns is on average 2.7× that of v1x7 it12, but the seeds differ (the smoke used the it11 table), so this is not a like-for-like speed claim.
 - Conclusion: the conservation patch behaves as intended at production scale. It waits for round 3 (the per-interval cap) before production. Nothing changes for the deadline path.
+
+## 2026-12-10 14:00 UTC+8 — it12 pair done, it13 pair running; v1x9 GO for fresh runs; T078 confirmation sequence
+- T077 it12 (relax 0.5) and it12b (relax 0.25) reached 800 ns, rc 0. The it12b wrapper exited abnormally after MPI, so no convergence JSON yet. Imaging of both is running (16 workers each). it13 and it13b are running from their own it12 (v1x7). About 61/64 cores busy.
+- astra 1210-E: GO for fresh, non-restarted production on fix/1209D 91561f30, with a clean directory per iteration. The rollback blocker is contained by the merge guard. Restart-only majors are deferred.
+- T078 card: v1x9 (91561f30) confirmation from T077 it11 with relax 0.25, started when cores free up. T077 v1x7 stays the deadline deliverable, scored provisionally. fix/1209D is not merged into ws while T077 v1x7 iterations still build sources from ws.
