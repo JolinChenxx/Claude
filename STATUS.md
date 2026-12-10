@@ -1,4 +1,7 @@
-﻿## 2026-12-10 07:36:17 +08:00 | T077 it12 primary + r25 hedge (diagnostic)
+## 2026-12-10 08:34:49 +08:00 | T077 it12 pair read-only heartbeat
+- Active stage: T077 it12 primary + r25 hedge, 16 PLUTO ranks each (32 total); capacity.py also active. Imaging/benchmark workers: none observed. Total core use: unavailable (no valid live measurement).
+- Latest budget.csv: T077 it12 79.00 ns; r25 hedge 166.99 ns; it11 800 ns. monitor.py exit 0; 37 events known only, none new. Handoff inbox empty; no new ready T07 card. No ws/card/job changes; untracked artifacts untouched.
+## 2026-12-10 07:36:17 +08:00 | T077 it12 primary + r25 hedge (diagnostic)
 
 - 2026-12-10 08:05:57 +08:00 | T077 heartbeat: new Cu-balance handoff reported to main thread; no card/job changes. Active: T075 it10/11 800 ns, T076 runs 800 ns, T077 it11 800 ns, it12 73.50 ns, it12_r25 117.996 ns. CPU 49.4/64 physical cores (77.1%).
 - Active stage: T077 it12 primary + r25 hedge (diagnostic); measured compute use 46.1/64 estimated from Win32_Processor LoadPercentage 72%; 32 live PLUTO ranks, 2 MPI launchers, 3 Python workers.
@@ -31,4 +34,3 @@ primary 6.249955e+001 ns; r25 hedge 6.949903e+001 ns
 - Latest budget t_ns: primary 3.849998e+001, hedge 3.949978e+001; monitor.py exit 0, EVENTS none (36 known). No new handoff or ready T07 card; no actionable alert queued. ws untouched; untracked artifacts left untouched.
 ## 2026-12-10 05:35:29 +08:00 | T077 it12 pair running
 - Active stage: primary it12 and r25 hedge each running 16 PLUTO ranks (32 total); no imaging or benchmark workers observed. Measured total CPU 0% (~0/64 physical-core equivalents).
-
