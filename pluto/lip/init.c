@@ -124,6 +124,7 @@ int lip_is_solid(double r, double z, double t_ns) { return solid_w(r, 0.0, z, t_
    g_time through its sub-stages: a cell that turned solid at a sub-stage had its mass, Cu, momentum and energy pushed
    into Vc, which RKL then overwrote from Uc (pushed content lost); the geometry also flickered between sub-stage times. */
 static double t_wall = -1.0;
+double lip_wall_time(void) { return t_wall < 0.0 ? g_time : t_wall; }
 int lip_solid_ij(Grid *grid, int i, int j) { return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], t_wall < 0.0 ? g_time : t_wall); }
 
 static int solid_w(double r, double dr, double z, double t_ns)
@@ -175,6 +176,16 @@ static unsigned char **solid_prev = NULL;
 double lip_wall_pushed[3] = {0.0, 0.0, 0.0};   /* mass, Cu mass, total energy handed over (code units x 2pi-free volume) */
 
 double lip_wall_unplaced[NVAR];  /* conserved densities integrated over code volume (without 2pi) */
+double lip_wall_refill[2];  /* ambient mass and internal energy added on release, in SI */
+
+void lip_restore_wall(double applied_time, Grid *grid)
+{
+  int i, j;
+  t_wall = applied_time;
+  if (g_inputParam[CROWN_ON] < 0.5) return;
+  if (solid_prev == NULL) solid_prev = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
+  ITOT_LOOP(i) JTOT_LOOP(j) solid_prev[j][i] = (unsigned char)lip_solid_ij(grid, i, j);
+}
 
 static void wall_update(const Data *d, Grid *grid)
 {
@@ -209,6 +220,14 @@ static void wall_update(const Data *d, Grid *grid)
         lip_wall_pushed[2] += up[0][ENG] * V0;
       }
       if (jj > JEND) NVAR_LOOP(nv) lip_wall_unplaced[nv] += up[0][nv] * V0;
+    }
+    if (!first && !s && solid_prev[j][i] && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND) {
+      Init(v0, grid->x[IDIR][i], grid->x[JDIR][j], 0.0);
+      NVAR_LOOP(nv) d->Vc[nv][k][j][i] = v0[nv];
+      double rho = v0[RHO] * LIP_RHO_SI;
+      double mass = rho * grid->dV[k][j][i] * 2.0 * CONST_PI * pow(LIP_LEN_SI, 3);
+      lip_wall_refill[0] += mass;
+      lip_wall_refill[1] += mass * lip_eos_e(&lip_eos, rho, lip_T_from_prim(v0), 0.0);
     }
     solid_prev[j][i] = (unsigned char)s;
     if (s) {

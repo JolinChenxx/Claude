@@ -89,6 +89,13 @@ def test_p2pe_v2_conserves_energy_and_never_discards_overcap():
         pw = lambda rr, tt, pmax=pmax: np.full_like(rr, pmax * np.exp(-((tt - 60e-9) / 40e-9) ** 2) + 1e5)  # noqa: E731
         o = tm.run(las, mat, r, t_end=200e-9, dt=0.1e-9, shielding=sh, phase_explosion="near_critical_v2", wall_pressure=pw)
         E = o["E_area"]
+        mass = o["mdot_pe"][1:] * 0.1e-9
+        temp = o["T_pe"][1:]
+        rho = mat.psat(temp) * mat.m_atom / (tm.K_B * temp)
+        kin = 0.5 * mass * (o["mdot_pe"][1:] / rho)**2
+        np.testing.assert_array_equal(o["Mpe_cum"][-1], E["pe_mass"])
+        np.testing.assert_allclose(o["Kpe_cum"][1:], np.cumsum(kin, axis=0), rtol=1.e-13)
+        np.testing.assert_allclose(E["pe_latent"], (mass * mat.L_v_watson(temp)).sum(axis=0) + kin.sum(axis=0))
         assert np.allclose(E["overcap"], 0.0, atol=1e-12)          # nothing deleted
         resid = E["abs"] - E["vap_latent"] - E["pe_latent"] - o["stored_area"]
         assert np.all(np.abs(resid) <= 1e-9 * E["abs"])           # exact energy closure per ring

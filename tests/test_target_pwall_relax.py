@@ -5,9 +5,11 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 import yaml
 
 from lipsim.target import build as tb
+from lipsim.tables.build import read_bin
 
 
 def _write_case(path: Path, relax: bool) -> Path:
@@ -50,6 +52,9 @@ def test_pwall_relax_and_legacy_fallback(tmp_path: Path):
     d_off = np.load(out_off / "target_source.npz")
     m_off = json.loads((out_off / "source_meta.json").read_text())
     assert "pwall_used" in d_off.files
+    _, binary = read_bin(out_off / "target_source.bin")
+    for name in ("Mpe_cum", "Kpe_cum"):
+        np.testing.assert_array_equal(binary[name], d_off[name])
     assert np.allclose(d_off["pwall_used"], 100.0e6)
     assert m_off["wall_pressure_relaxed"] is False
     assert m_off["pwall_prev_source"] == "unrelaxed"
@@ -76,3 +81,13 @@ def test_pwall_relax_and_legacy_fallback(tmp_path: Path):
     assert np.allclose(d_leg["pwall_used"], 120.0e6)
     assert m_leg["pwall_prev_source"] == "legacy_shielding_from"
     assert np.isclose(m_leg["pwall_max_diff_Pa"], 160.0e6)
+
+
+@pytest.mark.parametrize("source", ["pwall_used", "legacy pwall"])
+def test_invalid_historical_pressure(tmp_path, source):
+    case = _write_case(tmp_path / "case.yaml", relax=True)
+    old = _make_run_dir(tmp_path / "older", p_const=float("nan"))
+    prev = _make_run_dir(tmp_path / "prev", p_const=1e5, shielding_from=old,
+                         prev_p_used=-1.0 if source == "pwall_used" else None)
+    with pytest.raises(ValueError, match=source):
+        tb.main(["--case", str(case), "--out", str(tmp_path / "out"), "--shielding", str(prev)])

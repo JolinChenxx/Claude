@@ -264,6 +264,10 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
     E = {k: np.zeros(nr) for k in ("inc", "abs", "vap_latent", "overcap", "mass", "pe_mass", "pe_latent", "pe_blocked")}
     rho = mat.rho
     times = np.arange(nt + 1) * dt
+    if phase_explosion in ("near_critical", "near_critical_v2"):
+        # Per donor area (kg/m^2, J/m^2). Row n includes the debit over (t[n-1], t[n]].
+        out["Mpe_cum"] = np.zeros_like(out["mdot_pe"])
+        out["Kpe_cum"] = np.zeros_like(out["mdot_pe"])
     zface = np.concatenate([[0.0], np.cumsum(dz)])  # cell faces below the surface
     melt_max = np.zeros(nr)  # v1r: deepest liquid layer (contiguous T >= T_m from the surface) over the run, m
     melt_hist = np.zeros((nt + 1, nr))
@@ -382,6 +386,12 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
             E["pe_mass"] += mpe * dt
             E["vap_latent"] += qo * dt
             qo = np.zeros(nr)
+        if "Mpe_cum" in out:
+            out["Mpe_cum"][n] = E["pe_mass"]
+            out["Kpe_cum"][n] = out["Kpe_cum"][n-1]
+            if np.any(mpe):
+                rs = mat.psat(Tlim) * mat.m_atom / (K_B * Tlim)
+                out["Kpe_cum"][n] += 0.5 * mpe * (mpe / rs)**2 * dt
         # book exactly the fluxes used in the last implicit solve (A, mdot from the last inner iterate);
         # the vapour state reported to the gas phase is the same one
         record(n, np.minimum(T[:, 0], Tlim) if phase_explosion == "near_critical_v2" else T[:, 0], I, tau, A, mdot, Tv, rv, uv, qo)

@@ -1,0 +1,9 @@
+--- Src/restart.c
++++ restart.c
+@@ -14 +14 @@
+-#include "pluto.h"
++#include "lip_glue.h"
+@@ -92,0 +93 @@
++  lip_checkpoint(ini->output_dir, 1, grid);
+@@ -302,0 +304 @@
++  lip_checkpoint(ini->output_dir, 0, NULL);

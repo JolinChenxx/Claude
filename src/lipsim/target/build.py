@@ -35,6 +35,13 @@ def _even_r(f, tg, rg):
     return g
 
 
+def _pressure_grid(values, shape, name):
+    grid = np.asarray(values, float)
+    if grid.shape != shape or not np.isfinite(grid).all() or np.any(grid < 0):
+        raise ValueError(f"{name} must be a finite, nonnegative pressure grid of shape {shape}")
+    return grid
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", type=Path, required=True)
@@ -78,24 +85,22 @@ def main(argv=None):
         # astra 1209-C: a back-pressure continuation without pwall would silently fall back to the unshielded cap
         raise ValueError(f"back_pressure continuation: {a.shielding}/surface_transmission.npz has no 'pwall'")
     if bp and a.shielding is not None and "pwall" in d.files:
-        if not np.isfinite(d["pwall"]).all():
-            raise ValueError("back_pressure continuation needs finite exposed-fluid pressure in every column")
-        pint_new = _even_r(RegularGridInterpolator((d["t"], d["r"]), d["pwall"], bounds_error=False, fill_value=0.0), d["t"], d["r"])
+        current = _pressure_grid(d["pwall"], (len(d["t"]), len(d["r"])), "pwall")
+        pint_new = _even_r(RegularGridInterpolator((d["t"], d["r"]), current, bounds_error=False, fill_value=0.0), d["t"], d["r"])
         if relax_pwall:
             # T075: relax wall pressure with the same picard_relax weight used for transmission on (tg, rg)
             p_new = pint_new(np.stack([T_, R_], -1))
             if "pwall_used" in prev.files:
-                p_prev = np.asarray(prev["pwall_used"], float)
+                p_prev = _pressure_grid(prev["pwall_used"], p_new.shape, "pwall_used")
                 pwall_prev_source = "prev_npz:pwall_used"
             elif prev_meta.get("shielding_from") and (Path(prev_meta["shielding_from"]) / "surface_transmission.npz").exists():
                 d_old = np.load(Path(prev_meta["shielding_from"]) / "surface_transmission.npz")
-                if "pwall" in d_old.files:
-                    pint_old = _even_r(RegularGridInterpolator((d_old["t"], d_old["r"]), d_old["pwall"], bounds_error=False, fill_value=0.0), d_old["t"], d_old["r"])
-                    p_prev = pint_old(np.stack([T_, R_], -1))
-                    pwall_prev_source = "legacy_shielding_from"
-                else:
-                    p_prev = np.zeros_like(p_new)
-                    pwall_prev_source = "zeros_fallback"
+                if "pwall" not in d_old.files:
+                    raise ValueError("legacy pwall missing from previous shielding feedback")
+                legacy = _pressure_grid(d_old["pwall"], (len(d_old["t"]), len(d_old["r"])), "legacy pwall")
+                pint_old = _even_r(RegularGridInterpolator((d_old["t"], d_old["r"]), legacy, bounds_error=False, fill_value=0.0), d_old["t"], d_old["r"])
+                p_prev = pint_old(np.stack([T_, R_], -1))
+                pwall_prev_source = "legacy_shielding_from"
             else:
                 p_prev = np.zeros_like(p_new)
                 pwall_prev_source = "zeros_fallback"
@@ -103,6 +108,7 @@ def main(argv=None):
             pwall_rel_l2 = float(np.linalg.norm(diff) / max(np.linalg.norm(p_new), 1.0))  # num (denominator guard)
             pwall_max_diff_Pa = float(np.max(np.abs(diff)))
             p_grid = num["picard_relax"] * p_new + (1.0 - num["picard_relax"]) * p_prev
+            _pressure_grid(p_grid, p_new.shape, "relaxed pwall")
             pint = RegularGridInterpolator((tg, rg), p_grid, bounds_error=False, fill_value=0.0)
             pwall = lambda rr, tt: pint(np.stack([np.full_like(rr, tt), rr], -1))  # noqa: E731
         else:
@@ -113,6 +119,7 @@ def main(argv=None):
                wall_pressure=pwall)
     trans_used = np.ones_like(o["mdot"]) if shield is None else np.array([shield(r, t) for t in o["t"]])
     pwall_used = np.zeros_like(o["mdot"]) if pwall is None else np.array([pwall(r, t) for t in o["t"]])
+    _pressure_grid(pwall_used, o["mdot"].shape, "final pwall_used")
     A = tm.ring_area(r)
     E = {k: float((v * A).sum()) for k, v in o["E_area"].items()}
     E["stored"] = float((o["stored_area"] * A).sum())
@@ -135,10 +142,12 @@ def main(argv=None):
     keep = np.unique(np.linspace(0, len(o["t"]) - 1, min(len(o["t"]), 2001)).astype(int))  # num (table resolution)
     (a.out / "melt_history.csv").write_text("t_ns,D_m,R_m\n" + "".join(f"{o['t'][k] * 1e9:.4f},{Dt[k]:.6e},{Rt[k]:.6e}\n" for k in keep))  # math (s -> ns)
     fields = {k: o[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A", "I_inc", "q_abs", "q_overcap", "mdot_bp", "mdot_pe", "T_pe")}
+    cumulative = tuple(k for k in ("Mpe_cum", "Kpe_cum") if k in o)
+    fields.update({k: o[k] for k in cumulative})
     np.savez_compressed(a.out / "target_source.npz", t=o["t"], r=r, trans_used=trans_used, pwall_used=pwall_used, **fields)
     bin_keys = ("mdot", "Tv", "rhov", "uv", "Ts", "A") + (("mdot_pe",) if pe == "near_critical" else ()) \
         + (("mdot_pe", "T_pe") if pe == "near_critical_v2" else ())   # legacy tables unchanged
-    write_bin(a.out / "target_source.bin", {"t": o["t"], "r": r}, {k: fields[k] for k in bin_keys})
+    write_bin(a.out / "target_source.bin", {"t": o["t"], "r": r}, {k: fields[k] for k in bin_keys + cumulative})
     meta = {"case": cfg["name"], "picard_iteration": it, "shielding_from": str(a.shielding) if a.shielding else None,
             "budget_J": E, "absorbed_fraction": E["abs"] / E["inc"], "overcap_fraction_of_absorbed": E["overcap"] / E["abs"],
             "U4_triggered": E["overcap"] / E["abs"] > 0.2,  # num: PLAN v3 §3.6 threshold
