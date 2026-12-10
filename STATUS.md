@@ -1,4 +1,7 @@
-﻿## 2026-12-10 09:37:53 +08:00 | T077 it12 primary + r25 hedge heartbeat
+﻿## 2026-12-10 10:05:58 +08:00 | T077 it12 pair + v1x8 smoke heartbeat
+- Active: T077 primary it12 and r25 hedge (16 PLUTO ranks each), v1x8 smoke (16 ranks), and separate T071 capacity.py worker; no imaging/benchmark worker observed. Measured system CPU 74.7% (~47.8/64 physical-core equivalents).
+- Latest budget t_ns: T077 primary 105.99, hedge 288.49, smoke 24.50. monitor.py exit 0; no fresh events. New pending origin/ws handoff T077-v1x8-build.md reported to main thread; no card/job/ws changes.
+## 2026-12-10 09:37:53 +08:00 | T077 it12 primary + r25 hedge heartbeat
 
 
 - Active stage: T077 it12 primary + r25 hedge; 16 PLUTO ranks each (32 total). Imaging: T077 it11 forward-fix final pass, 16 workers; no benchmark worker observed.
@@ -116,5 +119,6 @@ primary 6.249955e+001 ns; r25 hedge 6.949903e+001 ns
 
 ## 2026-12-10 05:35:29 +08:00 | T077 it12 pair running
 - Active stage: primary it12 and r25 hedge each running 16 PLUTO ranks (32 total); no imaging or benchmark workers observed. Measured total CPU 0% (~0/64 physical-core equivalents).
+
 
 
