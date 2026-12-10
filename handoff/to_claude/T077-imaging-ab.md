@@ -1,0 +1,1 @@
+A/B imaging completed for all three members and all variants; see `results/T077/imaging_ab.md` for frame ratios, saturation counts, archive checks and log-RMSE. Raw images/metrics are retained under `D:/sim_runs/T077_imaging_ab/`.
