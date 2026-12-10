@@ -14,7 +14,7 @@ Project: reproduce, through simulation, Fig. S4 in the supplementary material of
 - Stopping workstation runs that are failing, stalled or superseded is Claude's decision (user, 2026-11-18, docs/DECISIONS.md). Never delete data; record the reason; tell the user at the next report.
 
 ## Workflow
-- Working branch `ws`. The long-lived PR `ws → main` is the event channel: when Codex writes `handoff/to_claude/*`, the push triggers the `handoff` workflow, and the CI result wakes this session through the PR subscription.
+- Working branch `ws`. When Codex writes `handoff/to_claude/*` and pushes, Claude's session poller (`git ls-remote` on origin/ws, re-armed after every wake, plus a 4-hourly fallback) picks it up. The `handoff` workflow only lists pending handoffs and lints card status lines as warnings; it never fails, and it does not wake a desktop-app session.
 - After being woken: `git pull`, read the handoff file and the matching report, review against the card's acceptance criteria, then (a) mark the card `done` and issue/unlock the next card, or (b) fix the code and reissue, or (c) go to the user for decisions that need them. Delete handled handoff files.
 - Save quota: use the smallest context needed for each review. Do not reread the whole PLAN.
 - Commits and PRs must not contain model identifiers.

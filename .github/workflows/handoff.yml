@@ -1,5 +1,6 @@
-# Event channel: when Codex pushes handoff/to_claude/*, this workflow runs. Its result shows up as a check on the
-# ws → main PR and wakes the cloud-side Claude session subscribed to that PR. It also checks that the task cards' front matter is well-formed.
+# Handoff summary: when Codex pushes handoff/to_claude/*, list pending handoffs in the run summary.
+# Claude is woken by its own poller (git ls-remote on origin/ws), not by this workflow, so this run never fails:
+# a red run only produced e-mail noise. Card-format problems are reported as warnings.
 name: handoff
 on:
   push:
@@ -12,14 +13,14 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - name: List pending handoffs and check task cards
+      - name: List pending handoffs and lint task cards (warnings only)
         run: |
           echo "## Pending handoffs" >> "$GITHUB_STEP_SUMMARY"
           ls handoff/to_claude | grep -v '^.gitkeep$' | tee -a "$GITHUB_STEP_SUMMARY" || true
-          bad=0
           for f in tasks/T*.md; do
             case "$f" in *.report.md) continue;; esac
             [ -e "$f" ] || continue
-            grep -qE '^status: (draft|ready|running|review|blocked|done)' "$f" || { echo "bad status in $f"; bad=1; }
+            grep -qiE '^(status:|- \*\*status\*\*:|\*\*status:?\*\*)' "$f" \
+              || echo "::warning file=$f::no status line found"
           done
-          exit $bad
+          exit 0
