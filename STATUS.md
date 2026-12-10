@@ -1,4 +1,8 @@
-﻿## 2026-12-10 10:15:29 +08:00 | T077 timing smoke heartbeat
+﻿## 2026-12-10 10:22:47 +08:00 | T077 timing smoke heartbeat
+- monitor.py exit 0 / EVENTS none (known alerts only). Smoke retry T077_smoke_v1x8_r2 progressed to 37.00 ns; it12=133.98 ns and hedge=330.50 ns. T077 it11 fixed-image frames already complete/pushed; no job intervention.
+- Active load: 48/64 PLUTO ranks (32 v1x7 + 16 v1x8 smoke), 16 cores idle; no imaging workers. Full 0–60 ns dt comparison remains pending natural completion; no production start.
+- D: free ~1.696 TiB at prior check, no predicted disk risk. T077 remains running; no new ready card started.
+## 2026-12-10 10:15:29 +08:00 | T077 timing smoke heartbeat
 - monitor.py exit 0 / EVENTS none. Smoke retry T077_smoke_v1x8_r2 active at 30.00 ns; v1x7 it12 at 117.99 ns and hedge at 309.98 ns. No job intervention; it11 fixed-image figures are complete and pushed.
 - 48/64 PLUTO ranks active (32 existing + 16 smoke), 16 cores idle; no imaging worker. Full 0–60 ns dt comparison awaits smoke completion. v1x8 remains timing/conservation-only, no production run.
 - D: free space remains ~1.696 TiB; log projection remains far below capacity. T077 is running; no other ready card started.
@@ -127,6 +131,7 @@ primary 6.249955e+001 ns; r25 hedge 6.949903e+001 ns
 
 ## 2026-12-10 05:35:29 +08:00 | T077 it12 pair running
 - Active stage: primary it12 and r25 hedge each running 16 PLUTO ranks (32 total); no imaging or benchmark workers observed. Measured total CPU 0% (~0/64 physical-core equivalents).
+
 
 
 
