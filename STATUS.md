@@ -1,4 +1,8 @@
-﻿## 2026-12-10 09:06:14 +08:00 | T077 it12 primary + r25 hedge
+## 2026-12-10 09:31 +08:00 | T077 it12 speed diagnosis
+- Read-only diagnosis committed/pushed on ws as 6e2cefd1; report: results/T077/it12_speed.md, handoff: handoff/to_claude/T077-it12-speed.md. it12 latest budget 90.00 ns; hedge 199.49 ns; it11 800 ns. Latest it12 dt ~0.00205 ns; source heat/rad kind-2 diagnostic + RKL 16?17. Hedge latest dt ~0.00828 ns; latest sampled RKL 63 and floor-repair warnings; exact current limiter uncertain.
+- Two active MPI runs, 32 PLUTO ranks total. Both were left untouched. v1x8 build/smoke handoff remains pending; not started during this read-only diagnostic pass. Core utilization not sampled reliably.
+
+## 2026-12-10 09:06:14 +08:00 | T077 it12 primary + r25 hedge
 - Active stage: T077 it12 primary + r25 hedge; 32 PLUTO ranks, capacity.py active; no imaging/benchmark workers observed. CPU: 70.1% (~44.8/64 physical cores).
 - Latest budget.csv t_ns: primary 84.50 ns; r25 hedge 188.49 ns; it11 800 ns. monitor.py exit 0; no new actionable monitor event (known T077 stalls only). New unacknowledged T077 v1x8 build/smoke handoff reported to main thread; no new ready T07 card. No ws/jobs/cards changed; untracked artifacts untouched.
 
