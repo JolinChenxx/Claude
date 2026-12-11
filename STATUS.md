@@ -1,3 +1,7 @@
+## 2026-12-11 15:17:26 +08:00 | T078 it15 imaging progress
+- T078 r3 it15 strict v3 band-b image/shock job T078_it15_v3r_image remains running (8 workers, PID 29340); latest log shows 28/154 snapshots. Let it finish naturally; no duplicate imaging started.
+- Active solver/replay budgets per latest monitor: T077 it16 ~61 ns, T078 r3 it16 ~60 ns, T079 x7 ~464.48 ns and x9 ~67.50 ns; 64 PLUTO ranks plus approved 8 imaging workers. Monitor exit 0, no fresh events; no jobs stopped, T075 untouched.
+
 ## 2026-12-11 15:04 +08:00 | T078 it15 imaging started; convergence reports published
 - Started strict `v3_rim_kz` band-b imaging plus shock track for completed T078 r3 it15 in background (8 workers, job T078_it15_v3r_image, PID 29340); image progress 18/154 snapshots at last check. Published corrected convergence JSONs for T078 it15 and T077 it14c in ws commit 67eb2ec2; T078 it15 energy mismatch -6.52%, branch-parent mass change +14.59%, gate false.
 - Active solvers/replays: T077 it16 59.9999 ns; T078 r3 it16 58.9996 ns; T079 x7 446.497 ns; T079 x9 66.499 ns. 64 PLUTO ranks active plus 8 imaging workers (light oversubscription per commander approval). No jobs stopped; T075 untouched. No new ready card started while this imaging/solver work proceeds.
