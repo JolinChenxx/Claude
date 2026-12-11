@@ -946,3 +946,25 @@ Purpose: replace the fixed-relaxation Picard iteration (relax 0.25), whose itera
      - the chain stops on a ledger failure, or when all four α fail.
 - `p2sr_blend_check.py` is withdrawn, because it is replaced by `dispatch`.
 - Evaluations dispatched before A4, namely the α = 1/4 trial (it16), T081_a050_r2, T081_a0125_r2 and T078 it17, receive a retroactive `dispatch` check of their saved inputs. If any check fails, that evaluation is excluded.
+
+### P2-SR amendment A5: declared 2026-12-11 ~22:20 (UTC+8), after the second blind pass; still before any acceptance decision
+- **Chain integrity in `decide`:**
+  - every completed evaluation has a distinct run identity, so the same run cannot count twice;
+  - an over-cap chain is rejected;
+  - a trial's dispatch identity (its parent and α, carried from its manifest into the score) must equal its round base and slot;
+  - the seed carries an explicit seed identity;
+  - a trial cannot be its own parent;
+  - every completed sibling's ledger is inspected;
+  - a smaller α is accepted only if every larger α is complete and rejected;
+  - α = 1/16 is dispatched only after 1/2, 1/4 and 1/8 are all complete.
+- **Dispatch binary validation:**
+  - the axes are exactly (t, r) of the NPZ;
+  - the field set is exactly the v1x9 PE v2 set (mdot, Tv, rhov, uv, Ts, A, mdot_pe, T_pe, Mpe_cum, Kpe_cum);
+  - all fields are finite;
+  - fields that must be non-negative are non-negative, and A lies in [0, 1].
+- **History:**
+  - the budget must start with the writer's t = 0 row;
+  - the cadence slots k·Δt are matched one-to-one, in order, to distinct rows within Δt/2, plus an optional final row at tstop;
+  - the terminal budget and feedback times must equal tstop at %.6e;
+  - feedback and budget times may differ by at most one unit in the last printed digit.
+- Segment files are recognised only by the writer's numbered names.

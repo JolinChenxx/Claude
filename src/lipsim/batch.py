@@ -208,7 +208,7 @@ def read_surftrans(run_dir: Path, strict: bool = False):
     strict=True (acceptance scoring) ignores the forensic LIPSIM_ALLOW_INCOMPLETE_FEEDBACK override.
     Returns dict(t, r, trans[, pwall]) or None."""
     # astra 1211-I (guard from fix/1209D 91561f30): refuse segmented/rollback feedback histories
-    if any(run_dir.glob("surftrans_seg*.txt")):
+    if any(run_dir.glob("surftrans_seg[0-9][0-9][0-9][0-9][0-9][0-9]_*.txt")):
         raise RuntimeError(f"{run_dir}: segmented surftrans history present; merge of restarted runs is not supported")
     rows = []
     for f in sorted(run_dir.glob("surftrans_[0-9]*.txt")):

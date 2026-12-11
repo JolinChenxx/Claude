@@ -39,6 +39,11 @@ def sha(p: Path) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def run_path(p) -> Path:
+    """CLI run path resolved to absolute (records must already be absolute)."""
+    return Path(p).resolve()
+
+
 def canon(p) -> str:
     """Canonical absolute path string (drive-letter paths compared case-insensitively)."""
     s = str(p).replace("\\", "/").rstrip("/")
@@ -56,6 +61,12 @@ def real_array(a, name, ndim):
     if not np.isfinite(a).all():
         raise ValueError(f"{name}: non-finite values")
     return a
+
+
+def ulp6(x):
+    """One unit in the last printed digit of %.6e."""
+    x = np.abs(np.asarray(x, float))
+    return np.where(x > 0, 10.0 ** (np.floor(np.log10(np.where(x > 0, x, 1.0))) - 6), 1e-300)
 
 
 def trap_dt(tg):
@@ -126,7 +137,7 @@ def grid_centres_x1(run: Path) -> np.ndarray:
 
 
 def strict_feedback(run: Path):
-    if any(run.glob("surftrans_seg*")) or any(run.glob("budget.seg*.csv")):
+    if any(run.glob("surftrans_seg[0-9][0-9][0-9][0-9][0-9][0-9]_*.txt")) or any(run.glob("budget.seg[0-9][0-9][0-9][0-9][0-9][0-9].csv")):
         raise ValueError(f"{run}: segmented (restarted) history present")
     fb = read_surftrans(run, strict=True)
     if fb is None or "pwall" not in fb:
@@ -190,23 +201,26 @@ def check_history(run: Path, fb_t: np.ndarray, procs: int) -> dict:
     tb = real_array(np.atleast_1d(bud["t_ns"]), "budget t_ns", 1)
     if not np.all(np.diff(tb) > 0):
         raise ValueError(f"{run}: budget history not strictly increasing")
-    if abs(tb[-1] - tstop) > PRINT_REL * tstop:
-        raise ValueError(f"{run}: budget ends at {tb[-1]} ns, tstop {tstop} ns")
-    # cadence: every k*dta in (0, tstop] has a budget row within half a cadence of it (PLUTO fires analysis on the
-    # step that reaches k*dta, so the printed time may sit slightly before or after it)
+    if f"{tb[-1]:.6e}" != f"{tstop:.6e}":
+        raise ValueError(f"{run}: budget ends at {tb[-1]:.6e} ns, tstop {tstop:.6e} ns")
+    # cadence: each k*dta in (0, tstop] is matched to a DISTINCT budget row within half a cadence (PLUTO fires analysis
+    # on the step that reaches k*dta); rows are assigned in order, so one row cannot serve two slots
     need = np.arange(1, int(np.floor(tstop / dta + 1e-9)) + 1) * dta
-    near = np.min(np.abs(tb[None, :] - need[:, None]), axis=1) if len(need) * len(tb) < 5e7 else None
-    if near is None:
-        j = np.clip(np.searchsorted(tb, need), 1, len(tb) - 1)
-        near = np.minimum(np.abs(tb[j] - need), np.abs(tb[j - 1] - need))
-    if np.any(near > 0.5 * dta):
-        raise ValueError(f"{run}: budget history misses {int((near > 0.5 * dta).sum())} analysis slices (cadence {dta} ns)")
-    if len(tb) > len(need) + 2:
-        raise ValueError(f"{run}: budget has more rows ({len(tb)}) than the declared cadence allows ({len(need) + 1})")
+    rows = tb[1:] if tb[0] == 0.0 else tb
+    if len(rows) == len(need) + 1 and f"{rows[-1]:.6e}" == f"{tstop:.6e}":
+        rows = rows[:-1]   # PLUTO's final analysis call at tstop, in addition to the cadence slot just before it
+    if len(rows) != len(need) or np.any(np.abs(rows - need) > 0.5 * dta):
+        raise ValueError(f"{run}: budget rows ({len(rows)} after the t=0 row) do not match the declared cadence "
+                         f"{dta} ns one-to-one ({len(need)} slots)")
     ft_ns = fb_t * 1e9
-    bt = tb if len(tb) == len(ft_ns) else tb[1:]   # the initial budget-only row (no feedback yet)
-    if len(bt) != len(ft_ns) or np.any(np.abs(bt - ft_ns) > 2 * PRINT_REL * np.maximum(np.abs(bt), 1e-9)):
+    # feedback is written at every analysis except the writer's initial t = 0 call (no source step yet)
+    if tb[0] != 0.0:
+        raise ValueError(f"{run}: budget has no initial t = 0 row")
+    bt = tb[1:]
+    if len(bt) != len(ft_ns) or np.any(np.abs(bt - ft_ns) > ulp6(bt) + ulp6(ft_ns)):
         raise ValueError(f"{run}: feedback times do not match the budget analysis times one-to-one")
+    if f"{ft_ns[-1]:.6e}" != f"{tstop:.6e}":
+        raise ValueError(f"{run}: last feedback at {ft_ns[-1]:.6e} ns, tstop {tstop:.6e} ns")
     return {"tstop_ns": tstop, "analysis_dt_ns": dta, "n_budget": len(tb), "n_feedback": len(ft_ns), "procs": procs}
 
 
@@ -233,6 +247,8 @@ def ledger(run: Path) -> dict:
 def dispatch(run: Path, seed: Path, alpha: float) -> dict:
     if alpha not in ALPHAS:
         raise ValueError(f"alpha must be one of {ALPHAS}")
+    if canon(run) == canon(seed):
+        raise ValueError("a trial cannot be its own parent")
     tg, rg, xt, xp = load_source(seed)
     fb = strict_feedback(seed)
     Ft, outt = project(fb, "trans", tg, rg)
@@ -254,9 +270,20 @@ def dispatch(run: Path, seed: Path, alpha: float) -> dict:
     h = {k: sha(p) for k, p in files.items()}
     if not (h["bin"] == h["deployed_bin"] == meta.get("bin_sha256")):
         raise ValueError("target_source.bin, deployed lip_tables copy and source_meta bin_sha256 disagree")
-    _, fields = read_bin(files["bin"])
+    axes, fields = read_bin(files["bin"])
     z = np.load(files["npz"])
+    if list(axes) != ["t", "r"] or not (np.array_equal(axes["t"], yt_) and np.array_equal(axes["r"], yr_)):
+        raise ValueError("binary axes are not exactly (t, r) of the NPZ")
+    required = ("mdot", "Tv", "rhov", "uv", "Ts", "A", "mdot_pe", "T_pe", "Mpe_cum", "Kpe_cum")   # v1x9 PE v2 source
+    if set(fields) != set(required):
+        raise ValueError(f"binary fields {sorted(fields)} != required v1x9 PE v2 set {sorted(required)}")
     for k, v in fields.items():
+        if not np.isfinite(v).all():
+            raise ValueError(f"binary field {k} non-finite")
+        if k in ("mdot", "Tv", "rhov", "Ts", "mdot_pe", "T_pe", "Mpe_cum", "Kpe_cum") and (v < 0).any():
+            raise ValueError(f"binary field {k} negative")
+        if k == "A" and ((v < 0) | (v > 1)).any():
+            raise ValueError("binary absorptance out of [0, 1]")
         if k not in z.files or not np.array_equal(np.asarray(z[k], float), v):
             raise ValueError(f"NPZ field {k} differs from the deployed binary")
     return {"run": canon(run), "seed": canon(seed), "alpha": alpha, "hashes": h,
@@ -288,7 +315,9 @@ def score(run: Path, manifest: dict | None = None) -> dict:
     rms_p = float(np.sqrt((W * (dp_ / P_STAR) ** 2).sum()))
     if not (math.isfinite(rms_t) and math.isfinite(rms_p)):
         raise ValueError("non-finite merit components")
-    return {"run": canon(run), "manifest_checked": manifest is not None, "history": hist, "ledger": ledger(run),
+    ident = {"seed": True} if manifest is None else {"parent": canon(manifest["seed"]), "alpha": manifest["alpha"],
+                                                       "input_hashes": manifest["hashes"]}
+    return {"run": canon(run), "identity": ident, "history": hist, "ledger": ledger(run),
             "Phi": max(rms_t, rms_p), "rms_trans_defect": rms_t, "rms_p_over_pstar": rms_p,
             "pwall_rel_l2": scaled_rel_l2(dp_, Fp), "pwall_max_diff_Pa": float(np.abs(dp_).max()),
             "fill_fraction_annulus_time": float((W * outside).sum()),
@@ -308,44 +337,65 @@ def gate(ev: dict, parent_mass_kg: float) -> dict:
 
 
 def decide(chain: dict) -> dict:
-    """chain = {"seed": score-record, "rounds": [{"base": run, "trials": {"0.5": score-record | null, ...}}, ...]}
-    A key present with null means dispatched but not complete. Rules (PREREG P2-SR):
-      - per round, accept the FIRST alpha in ALPHAS order whose completed trial satisfies Phi <= (1 - 0.1 a) Phi_base;
-        a larger alpha that is dispatched but incomplete blocks the decision;
-      - each round's base must be the previously accepted run;
-      - converged after two consecutive accepted evaluations with gate['all'] (mass vs the accepted parent);
-      - every completed evaluation (seed and all siblings) counts towards the cap of 12;
-      - stop on a ledger failure of a considered trial, or when all four alphas are complete and fail."""
-    base = chain["seed"]
-    if not base["ledger"]["pass"]:
-        return {"status": "stop: seed ledger failure"}
-    n_eval, consecutive, path = 1, 0, [base["run"]]
-    status = "seed only"
-    for k, rnd in enumerate(chain.get("rounds", [])):
+    """chain = {"seed": score-record (identity.seed), "rounds": [{"base": run, "trials": {"0.5": score | null, ...}}]}
+    A key present with null = dispatched but not complete. Rules (PREREG P2-SR, A1–A5):
+      - every completed evaluation is distinct (no run appears twice) and counts towards the cap of 12; an over-cap chain
+        is rejected and no further work is authorised at the cap;
+      - a trial's dispatch identity (parent, alpha) must equal its round base and slot;
+      - every completed sibling's ledger is inspected (any ledger failure stops the chain);
+      - the accepted trial is the first alpha in ALPHAS order passing Phi <= (1 - 0.1 a) Phi_base, and only if every
+        larger alpha is complete and rejected; a larger alpha pending blocks; 1/16 only after 1/2, 1/4, 1/8 all rejected;
+      - converged after two consecutive accepted evaluations with gate['all'] (mass vs the accepted parent)."""
+    seed = chain["seed"]
+    if seed.get("identity") != {"seed": True}:
+        raise ValueError("seed record lacks the seed identity")
+    seen = {seed["run"]}
+    n_eval = 1
+    for rnd in chain.get("rounds", []):
+        for v in rnd.get("trials", {}).values():
+            if v is not None:
+                n_eval += 1
+                if v["run"] in seen:
+                    raise ValueError(f"evaluation {v['run']} appears more than once")
+                seen.add(v["run"])
+    if n_eval > EVAL_CAP:
+        raise ValueError(f"chain has {n_eval} completed evaluations, above the cap {EVAL_CAP}")
+    if not seed["ledger"]["pass"]:
+        return {"status": "stop: seed ledger failure", "evaluations": n_eval}
+    base, consecutive, path, status = seed, 0, [seed["run"]], "seed only"
+    rounds = chain.get("rounds", [])
+    for k, rnd in enumerate(rounds):
         if canon(rnd["base"]) != canon(base["run"]):
             raise ValueError(f"round {k}: base is not the previously accepted run")
         trials = rnd.get("trials", {})
         if set(trials) - {str(a) for a in ALPHAS}:
             raise ValueError(f"round {k}: undeclared alpha")
-        n_eval += sum(1 for v in trials.values() if v is not None)
-        chosen = None
-        for a in ALPHAS:
-            if str(a) not in trials:
-                continue
-            ev = trials[str(a)]
+        if "0.0625" in trials and not all(trials.get(str(a)) is not None for a in ALPHAS[:3]):
+            raise ValueError(f"round {k}: alpha 1/16 dispatched before 1/2, 1/4, 1/8 were all complete")
+        for a_s, ev in trials.items():
             if ev is None:
-                return {"status": "pending", "round": k, "waiting_for_alpha": a, "evaluations": n_eval, "path": path}
+                continue
+            idn = ev.get("identity", {})
+            if canon(idn.get("parent", "/")) != canon(base["run"]) or idn.get("alpha") != float(a_s):
+                raise ValueError(f"round {k}: trial {ev['run']} was dispatched from {idn.get('parent')} at "
+                                 f"{idn.get('alpha')}, not from the base at {a_s}")
             if not ev["ledger"]["pass"]:
-                return {"status": "stop: ledger failure", "round": k, "alpha": a, "evaluations": n_eval, "path": path}
+                return {"status": "stop: ledger failure", "round": k, "alpha": float(a_s), "evaluations": n_eval, "path": path}
             if not (math.isfinite(ev["Phi"]) and math.isfinite(base["Phi"])):
                 raise ValueError("non-finite merit")
+        chosen = None
+        for a in ALPHAS:
+            ev = trials.get(str(a), "absent")
+            if ev == "absent":
+                return {"status": "dispatch alpha", "alpha": a, "round": k, "evaluations": n_eval, "path": path,
+                        "authorised": n_eval < EVAL_CAP}
+            if ev is None:
+                return {"status": "pending", "round": k, "waiting_for_alpha": a, "evaluations": n_eval, "path": path}
             if ev["Phi"] <= (1.0 - 0.1 * a) * base["Phi"]:
                 chosen = (a, ev)
                 break
         if chosen is None:
-            if all(trials.get(str(a)) is not None for a in ALPHAS):
-                return {"status": "stop: all step lengths failed", "round": k, "evaluations": n_eval, "path": path}
-            return {"status": "dispatch the next alpha", "round": k, "evaluations": n_eval, "path": path}
+            return {"status": "stop: all step lengths failed", "round": k, "evaluations": n_eval, "path": path}
         a, ev = chosen
         g = gate(ev, base["vapour_mass_kg"])
         consecutive = consecutive + 1 if g["all"] else 0
@@ -356,7 +406,11 @@ def decide(chain: dict) -> dict:
             return {"status": "converged", "round": k, "evaluations": n_eval, "path": path, "last_gate": g}
         if n_eval >= EVAL_CAP:
             return {"status": "stop: evaluation cap", "round": k, "evaluations": n_eval, "path": path, "last_gate": g}
-    return {"status": status, "evaluations": n_eval, "path": path, "base": base["run"]}
+        if k < len(rounds) - 1:
+            continue
+        return {"status": status, "evaluations": n_eval, "path": path, "base": base["run"], "last_gate": g,
+                "next": "dispatch round from accepted base", "authorised": n_eval < EVAL_CAP}
+    return {"status": status, "evaluations": n_eval, "path": path, "base": base["run"], "authorised": n_eval < EVAL_CAP}
 
 
 def main(argv=None):
@@ -373,9 +427,9 @@ def main(argv=None):
     c.add_argument("chain", type=Path)
     a = ap.parse_args(argv)
     if a.cmd == "dispatch":
-        out = dispatch(a.run, a.seed, a.alpha)
+        out = dispatch(run_path(a.run), run_path(a.seed), a.alpha)
     elif a.cmd == "score":
-        out = score(a.run, json.loads(a.manifest.read_text()) if a.manifest else None)
+        out = score(run_path(a.run), json.loads(a.manifest.read_text()) if a.manifest else None)
     else:
         out = decide(json.loads(a.chain.read_text()))
     print(json.dumps(out, indent=2))
