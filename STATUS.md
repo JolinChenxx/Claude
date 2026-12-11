@@ -1,3 +1,8 @@
+﻿## 2026-12-11 14:11:48 +08:00 | T077-T079 read-only heartbeat
+- Stage: T077 it16 / T078 it16 / T079 replays; 64 live PLUTO ranks, measured aggregate CPU counter 2410/64 (counter unreliable).
+- Latest t_ns: T077\pe2_thin_G0wr_r25\it16=2.849923e+001; T078\pe2_thin_G0wr_v1x9_r3\it16=3.049981e+001; T079_replay_x7=1.414842e+002; T079_replay_x9=4.299971e+001; monitor exit 0, EVENTS: none.
+- T079 guard-check handoff notified main thread; no jobs or ws files changed.
+
 ## 2026-12-11 14:10 +08:00 | T077 it15 convergence, it16 launch, it14c delivery
 - Corrected it15 convergence JSON pushed on ws (`9b71bd92`): energy mismatch -6.106%, source-mass change +10.631% using vaporised mass (includes PE, net of recondensation); pwall/tau residuals attributed to measured it14 vs parent it13 (tau 0.04512). Gate remains false.
 - Launched it16 from it15 (relax 0.25, 16 ranks, v1x7) through the Picard driver; latest t_ns=28.9992. it14c strict-image figures, scorecard inputs, report and handoff pushed (`44eaaa0b`); it14c image was already complete, so not duplicated.
@@ -58,18 +63,3 @@
 - Measured: 48 live PLUTO ranks; three MPI launchers. Core allocation status needs wrapper/worker attribution; no imaging/benchmark workers identified by process names. No T07 ready card or new handoff.
 
 
-## 2026-12-11 10:11:16 +08:00 | PlasmaPlume workstation heartbeat
-- T078 r3 it14 frames, shock scorecard, corrected convergence and handoff pushed to ws (b67bfc33).
-- 48/64 solver ranks live; t_ns it14c / it15 / T078 r3 it15 = 8.199887e+001 / 1.394907e+002 / 5.949974e+001. 1210-H diagnostics launched (PID 43896, up to four CPU workers).
-- Keep spare slots for next solver-completion imaging; no stops, T075 untouched.
-
-
-## 2026-12-11 09:38:20 +08:00 | PlasmaPlume workstation heartbeat
-- Solving: T077 it14c 69.00 ns, T077 it15 90.50 ns, T078 r3 it15 44.00 ns. T078 it14 strict band-b imaging finished (exit 0); six metrics CSVs observed.
-- 48/64 PLUTO rank slots; sampled host CPU 33%. Monitor exit 10; active budgets advanced despite stale wrapper markers.
-- No ready T07 card; existing handoffs unchanged. No jobs or ws changed.
-
-
-## 2026-12-11 09:09:50 +08:00 | PlasmaPlume workstation heartbeat
-- it13c frames, shock scorecard, corrected convergence, and handoff pushed to ws (776b0c60).
-- T078 r3 it14 finished at 800 ns with MPI rc 0; strict band-b imaging launched on 16 workers (wrapper PID 48192). T078 it15 already running (2.849930e+001 ns); T077 it14c 6.049954e+001 ns, it15 8.149934e+001 ns.
