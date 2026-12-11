@@ -1263,3 +1263,11 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - it15 convergence: energy mismatch −6.1% (limit 5%), source mass +10.6% (limit 10%), pwall L2 0.447 (measured iteration 14), τ L2 0.045. FAIL but just outside both scalar thresholds; pwall remains the stiff residual, as in every iterate.
 - it14c (from it13c): 80–250 0.37, n_sat 736/630/520/366, L≥150 0.22, L730/L300 0.108 (exp 0.107), τ 186 (exp 182), shock 0.099. Late decay is on the experiment, but the early window is the worst since it12c. Gate JSON not yet published.
 - Picture: line A (it12c→it13c→it14c) keeps an excellent late decay with too-bright early frames; line B (it13b→it14b→it15) has now reached early brightness at T060 level with the late decay near the experiment. it15 remains the best single member; it16 decides whether it holds.
+
+## 2026-12-11 16:45 UTC+8 — T078 r3 it15 (v1x9) reviewed; Picard two-cycle
+- Gate FAIL: energy −6.5%, mass +14.6%, pwall 0.469. Score: 80–250 0.25, n_sat 480/284/84/0, L≥150 0.30, L730/L300 0.201, τ 253, shock 0.096.
+- Pattern across both builds: consecutive iterates alternate between "early OK / late slow" and "early bright / late on experiment":
+  - v1x9 it14 → it15: 80–250 0.30 → 0.25, τ 218 → 253;
+  - v1x7 line B it14b → it15: 0.24 → 0.26, τ 287 → 168;
+  - line A it13c → it14c: 0.30 → 0.37, τ 239 → 186.
+  This behaves like a Picard 2-cycle (the relax 0.25 iteration oscillates about the fixed point), consistent with the stuck pwall residual (0.45–0.53). No single iterate is a converged answer; the fixed point probably lies between alternating iterates. This is input to the safeguarded-relaxation proposal requested in astra 1211-K. Any such scheme is declared and reviewed before use. No tuning to the experiment.
