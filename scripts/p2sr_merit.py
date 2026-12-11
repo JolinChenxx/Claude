@@ -64,6 +64,26 @@ def check_run(run: Path) -> dict:
     return {"tstop_ns": tstop, "budget_t_end_ns": t_end, "n_rank_files": len(hist), "n_analysis": len(hist[0])}
 
 
+def grid_centres_x1(run: Path) -> np.ndarray:
+    """Radial cell centres (SI m) from PLUTO's grid.out (code length 1 um): first dimension block of 'i xL xR' rows."""
+    rows, n, block = [], None, []
+    for ln in (run / "grid.out").read_text(errors="replace").splitlines():
+        ln = ln.strip()
+        if not ln or ln.startswith("#"):
+            continue
+        parts = ln.split()
+        if n is None:
+            n = int(parts[0])
+            continue
+        block.append((float(parts[1]), float(parts[2])))
+        if len(block) == n:
+            break
+    if n is None or len(block) != n:
+        raise ValueError(f"{run}: cannot parse grid.out")
+    xl, xr = np.array(block).T
+    return 0.5 * (xl + xr) * 1e-6
+
+
 def project(d, key, tg, rg):
     f = RegularGridInterpolator((d["t"], d["r"]), d[key], bounds_error=False, fill_value=np.nan)
     T, R = np.meshgrid(tg, np.maximum(rg, d["r"][0]), indexing="ij")
@@ -80,9 +100,10 @@ def evaluate(run: Path, source: Path | None = None) -> dict:
         raise FileNotFoundError(f"{run}: no surftrans feedback")
     if "pwall" not in fb:
         raise ValueError(f"{run}: feedback has no pwall column")
-    dr = np.diff(fb["r"])
-    if len(dr) and (dr.max() - dr.min()) > 1e-3 * dr.mean():
-        raise ValueError(f"{run}: radial feedback axis is not uniform (missing column?)")
+    # astra 1211-L / T082: completeness against the run's own radial grid (G0wr is deliberately non-uniform)
+    rc = grid_centres_x1(run)
+    if len(rc) != len(fb["r"]) or np.max(np.abs(rc - fb["r"])) > 1e-3 * np.min(np.diff(rc)):
+        raise ValueError(f"{run}: feedback radii ({len(fb['r'])}) do not match grid.out centres ({len(rc)})")
     if not (np.all((fb["trans"] >= 0) & (fb["trans"] <= 1)) and np.all(fb["pwall"] >= 0)):
         raise ValueError(f"{run}: feedback out of physical bounds (0<=trans<=1, pwall>=0)")
     Ft, Fp = project(fb, "trans", tg, rg), project(fb, "pwall", tg, rg)

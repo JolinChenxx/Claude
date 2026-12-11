@@ -1312,3 +1312,10 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - trials: GO for those whose inputs pass the blend check;
   - p2sr_merit.py: GO after astra re-checks round 2;
   - observer capture: GO.
+
+## 2026-12-11 19:15 UTC+8 — T082 restore/verify outcome
+- The it15 archive was regenerated with the v1x9 merger (SHA256 0cc08200…). The after-merit copy is kept (583d6519…).
+- Blend check:
+  - α = 0.25 (T078 it16) PASSES (1e-16), so it is a valid trial;
+  - α = 0.5 and α = 0.125 FAIL (relative pressure deviation 3.6e-4 and 8.9e-5). They were stopped at 60 and 50 ns with data kept and excluded, and are relaunched fresh as T081_a050_r2 and T081_a0125_r2 behind a mandatory pre-MPI blend check.
+- The merit validity guard wrongly assumed a uniform radial axis; G0wr is non-uniform by design. It is replaced by a check against the run's own grid.out centres (188/188). That is a guard correction, not a change to the metric.
