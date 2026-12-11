@@ -1,3 +1,6 @@
+## 2026-12-12 07:37 +08:00 | T081 round-1 heartbeat
+- Both A7-gated jobs remain active at 31.0 ns (alpha=0.5) / 30.5 ns (alpha=0.125); 32 PLUTO ranks total, remaining 32 cores intentionally idle. No new dispatch and no Stage 0 run.
+- Frames/scorecard and dispatch report are on ws; captions repaired in commit 60bbdc5a. Cloud processed the image handoff (origin/ws a755bd1a). No new ready card acted on because current direction reserves the spare cores and defers Stage 0.
 ## 2026-12-12 07:33 +08:00 | T081 round-1 dispatch and frame handoff
 - Staged two round-1 inputs from it16; A7 dispatch passed for alpha=0.5 and 0.125, then started both 16-rank jobs through job.ps1. Early budgets: 27.999 ns each; 32/64 PLUTO rank slots allocated, 32 left idle as directed. No alpha=1/16 and no Stage 0 run started.
 - Strict-image frames/scorecard for a050_r2, a0125_r2, and prior it17 plus A7 manifests/report/handoff pushed to ws at 5079253a. Direct target-builder retry hit NumPy delay-load status 0xC06D007F; previously generated source bytes passed fresh A7 destination dispatch checks. Other ready/handoff work deferred because Claude reserved the remaining cores and deferred Stage 0.
@@ -32,4 +35,5 @@ replay=800; it16=800; it17=800; it16=800; it16=800; it16=60.49834; it16=50.49971
 - 2026-12-12 03:40:03 +08:00 鈥?PlasmaPlume T080/T081 stage: monitor exit 0, no new events; 16 PLUTO ranks + T080 workers; CPU load avg 50.5% (not core count); T080/replay t_ns=732.5. No new ready T07 card or handoff.
 - T080 stage 0 replay active: 16 PLUTO ranks; T080 supervisors and P1 capacity worker present; no imaging/benchmark worker identified. CPU sample ~0.1/64 core-equivalents (2 s counter delta; likely idle). T080 replay latest t_ns=732.00 (unchanged); T075/T076 latest runs inspected are complete at 800 ns.
 - Monitor exit 10; output includes historical DEAD/FAIL/STALL records. No new unacknowledged task handoff or ready T07 card found; no main-thread message sent. ws is unchanged from fetched origin/ws; no jobs or ws files modified.
+
 
