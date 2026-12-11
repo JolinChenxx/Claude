@@ -1,7 +1,11 @@
+## 2026-12-12 07:54 +08:00 | T080 Stage 0 rerun handoff
+- Pulled ws 31e33d33; reran tests in activated `lipsim`: 16 passed. Located the frozen iteration-14 NPZ by source_meta provenance and matching SHA across T077 it14b/T079 x7+x9/source export. Analyzer bound it to the specified replay and raised `ValueError: D:\sim_runs\T080\replay: deployed binary field Mpe_cum differs from target_source.npz`; exact error and input hash are pushed at 1313924e with a handoff. No workaround or job changes.
+- T081 round-1 jobs remain active/untouched: alpha=.5 at 45.99951 ns; alpha=.125 at 42.49916 ns. No additional solver jobs started.
+
+
 ## 2026-12-12 07:48 +08:00 | T080 Stage 0 rerun handoff
 - Pulled ws 45e85a4e. Activated `lipsim` with the conda hook; requested pytest suite passed: 15 passed in 6.95 s. Analyzer still raises `FileNotFoundError: D:\sim_runs\T080\replay: no source/target_source.npz or target_source.npz`; verbatim traceback committed with handoff at 73518488. No workaround or solver actions.
 - Observer identity record retained: shared prefix through stopped baseline is exact; smoke off/on identity is byte-identical. Both T081 round-1 runs remain active/untouched: alpha=.5 t=42.99983 ns, alpha=.125 t=39.49884 ns. No new physics jobs started.
-
 
 ## 2026-12-12 07:43 +08:00 | T080 Stage 0 analysis handoff
 - Ran both requested pytest files twice (default and BLAS thread limits); both abort before assertions with Windows fatal 0xc06d007f in NumPy `leggauss`/`eigvalsh`. Updated stage0 script raised FileNotFoundError for missing `D:\sim_runs\T080\replay\source\target_source.npz`; exact diagnostics and observer identity pushed to ws at 20928177, with T080-stage0 handoff.
