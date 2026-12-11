@@ -1394,3 +1394,10 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - None of the 1211-N false-acceptance paths applies to it. The round decisions above stand on the audited records.
   - The tool fixes (inventory, invalid evidence, campaign binding, snapshot digest, energy cross-check, PE monotonicity) go in A8 before any convergence claim.
   - The forward.py band-edge issue is an imaging convention change (major). It is logged for a separate PREREG with an A/B test and is not mixed into P2-SR.
+
+## 2026-12-12 07:35 (UTC+8): T081 round 0/1 frames (results/T081/scorecard_round1_images.md)
+- **80–250 ns log-RMSE:** it15 0.25; α=1/2 r2 0.38; α=1/8 r2 0.30; it17 0.37.
+- **n_sat at 150 ns:** 480 / 720 / 652 / 734.
+- **L730/L300:** 0.201 / 0.200 / 0.200 / 0.148 (experiment 0.107).
+- **Reading.** it17, which is F applied after the α=1/4 step, swings back to the "early bright / late on experiment" phase. The two-cycle therefore lives in the map F itself: one half-step does not damp it. it15 remains the best early frame.
+- **Round 1.** α=1/2 and α=1/8 from it16 are dispatched with A7 manifests (results/T081/round1_dispatch.md) and are running on 32 ranks. α=1/16 is not dispatched.
