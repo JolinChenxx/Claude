@@ -1,3 +1,7 @@
+## 2026-12-11 17:08:54 +08:00 | T077-T079 read-only heartbeat
+- Running: T077 it16 127.99 ns; T078 r3 it16 100.00 ns; T079 x9 replay 202.98 ns. 48 PLUTO ranks, 3 MPI launchers, no imaging/benchmark Python workers observed; sampled host use 39.9/64 core-equivalents.
+- Monitor exit 10: only NO PROGRESS on already-finished T079 x7. No changed handoffs or ready T07 cards on origin/ws; no alert or job changes.
+
 ## 2026-12-11 16:42:00 +08:00 | T078 it15 published
 - T078 r3 it15 strict SA imaging and shock exited 0. Validated 29 frames and published figures, scorecard and handoff at ws c0581d4c; convergence JSONs already on ws at 67eb2ec2.
 - 48 live PLUTO ranks; T078 it15 imaging exited and T079 x7 finished at 800 ns. Latest budgets: T077 it16 90 ns; T078 it16 85 ns; T079 x9 104 ns. No jobs stopped or started; T075 untouched.
