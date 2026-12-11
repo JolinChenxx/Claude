@@ -1,3 +1,7 @@
+## 2026-12-11 18:08:50 +08:00 | T078–T081 read-only heartbeat
+- T078 it16: 318.99 ns; T080 full observer replay: 27.00 ns; T081 alpha 0.50 it16: 25.50 ns, alpha 0.125 queued; T079 x7 imaging active. 48 PLUTO ranks + 12 imaging workers; no benchmark workers; host CPU sample 17.9/64 core-equivalents.
+- Monitor exit 10: acknowledged T077/T079 solver stops and T080 build success; no new actionable alert. No ready T07 card or new handoff; ws and jobs unchanged.
+
 ## 2026-12-11 18:04:28 +08:00 | T081 trial dispatch and T080 replay
 - Stopped T077 r25 it16 at 480.4829 ns and T079 x9 at 642.4932 ns: superseded by user direction 12-11 18:40 / P2-SR A1. Retained all data. T081 seed Phi=0.0490385382; seed and dispatch pushed on ws at 86db9491.
 - T081 a050 PID 26424 launched source build; a0125 PID 47424 waits for 16 slots as the existing 12-worker x7 image finishes. T078 r3 it16 (0.25) unchanged. T080 passed 20 ns byte-identity (9/9 dumps and budget), full replay launched on its 16 slots; overlap-only verification arranged for stopped baseline.
