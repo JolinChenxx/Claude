@@ -1,5 +1,7 @@
-﻿- 2026-12-11 12:41:59 +08:00 — heartbeat: T079 handoff/ready detected; monitor exit 0 with existing DEAD/DONE states; 48 PLUTO processes observed; no card claimed or jobs changed.
-- 2026-12-11 12:09:43 +08:00 — T079 ready handoff detected; monitor exit 0 (no new FINISHED/CRASH/NaN events). Active: 64 pluto ranks + 4 mpiexec; CPU counter unavailable, process count indicates 64/64 solver ranks. Latest active budget: T079_replay_x7 t_ns=56.50; T078 r3 it15=137.99; T077 r25 it15=732.50; T078 r3 it14=800.00.
+## 2026-12-11 12:45:51 +08:00 | T079 workstation heartbeat
+- Guard checks on copies: it13c, it14b, T078 r3 it14 and T077 it15 all passed; it14c live snapshot passed but must rerun after completion. Focused tests 14 passed.
+- Fixed-source x7 replay active at T079_replay_x7: t_ns=7.049936e+001; v1x9 pending capacity (requires 16 free of 64 ranks) and cumulative fields are absent from supplied it14b source NPZ, so export must be addressed before v1x9 replay. Other progress: T079_replay_x7: t_ns=7.049936e+001; it14: t_ns=7.214918e+002; it15: t_ns=2.959924e+002. 48 live PLUTO ranks; no jobs stopped, T075 untouched.
+
 ## 2026-12-11 11:37:36 +08:00 | PlasmaPlume workstation heartbeat
 - Active stage: T079 fixed-source replay; budget reached t_ns=44.99903. Monitor exit 0; no new FINISHED/CRASH/NaN event.
 - Measured core use: 64/64 PLUTO ranks (four 16-rank MPI groups); no imaging/benchmark process-name matches. No new handoff. T079 card is local-untracked and absent from fetched origin/ws; no remote ready card.
