@@ -1,4 +1,5 @@
-﻿- 2026-12-12 00:41:08 +08:00 (UTC+8): none; heartbeat checked monitor (exit 10, only previously-known events), no new handoff/ready T07* card; PLUTO 16, Python 3; CPU sample unavailable.
+﻿- 2026-12-12 01:10:23 +08:00 (UTC+8): none; read-only heartbeat, monitor exit 10 with only known events (83); no unacknowledged T07 handoff/ready card. Active T080 replay stage0 (supervisor+16 PLUTO ranks), T071 capacity and T080 overlap supervisors show stale STALL?; live solver CPU sample ~9.9/64 core-equivalents (PLUTO ranks 16, Python supervisors 3); imaging/benchmark workers none identified. Latest active budget: T080 replay t_ns=731.5; T078 it17=800.
+- 2026-12-12 00:41:08 +08:00 (UTC+8): none; heartbeat checked monitor (exit 10, only previously-known events), no new handoff/ready T07* card; PLUTO 16, Python 3; CPU sample unavailable.
   Active latest t_ns: T078 r3 it12-16=800; T079 replay x7=800, x9=642.49; T080=20; T081 a0125=50.5, a0125_r2=800, a050=60.5, a050_r2=800.
 - 2026-12-12 00:40:47 +08:00 (UTC+8): none; heartbeat checked monitor (exit 10, only previously-known events), no new handoff/ready T07* card; PLUTO 16, Python 3, total CPU ~0% (~0/64 physical cores).
   Active latest t_ns: T078 r3 it12-16=800; T079 replay x7=800, x9=642.49; T080=20; T081 a0125=50.5, a0125_r2=800, a050=60.5, a050_r2=800.
@@ -28,4 +29,3 @@
 - Monitor exit 10: T081 a025 imaging already published; no new actionable event or unacknowledged handoff, and no ready T07* card. No alert sent; ws and jobs untouched.
 
 ## 2026-12-11 21:18:47 +08:00 | T081 A4 verification
-- Four retroactive dispatch checks and both completed-run scores passed at 6339c9da; manifests and scores pushed on ws 327eb5ea. No guard exceptions. Require A4 dispatch before MPI for new trials.
