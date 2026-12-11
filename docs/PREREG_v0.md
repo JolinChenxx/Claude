@@ -916,3 +916,33 @@ Purpose: replace the fixed-relaxation Picard iteration (relax 0.25), whose itera
   - a zero denominator passes only if its numerator is also zero; a missing column fails.
 
   These are part of the gate (`gate["ledger"]`), so a failing ledger blocks convergence.
+
+### P2-SR amendment A4: declared 2026-12-11 ~22:00 (UTC+8), after the blind verification and before any acceptance decision
+- The acceptance tool is `scripts/p2sr_merit.py`, with three subcommands. It writes nothing; its output goes to stdout only.
+  1. `dispatch RUN SEED ALPHA`, run before each trial's hydro starts:
+     - strict seed feedback;
+     - exact blend per node;
+     - identical axes;
+     - all fields finite and in bounds;
+     - NPZ fields equal to `target_source.bin`, equal to the deployed `lip_tables/target_source.bin`, equal to `source_meta.bin_sha256`.
+
+     It prints a manifest of the hashes (npz, bin, deployed bin, pluto.ini).
+  2. `score RUN --manifest M`: the input hashes must be unchanged since dispatch, plus the following checks:
+     - the convergence record matches the canonical absolute path and the `pluto.ini` hash (`ini_sha256`);
+     - returncode is the integer 0;
+     - the rank files are exactly 0..procs−1 (procs taken from the record);
+     - the budget `t_ns` is strictly increasing and ends at tstop;
+     - every k·Δt_analysis up to tstop has a budget row within Δt/2;
+     - the feedback times equal the budget times one-to-one, with only the initial budget row allowed to precede feedback;
+     - the radii match `grid.out` faces and centres;
+     - there are no segment files;
+     - the scaled pwall_rel_l2 is used.
+  3. `decide CHAIN`:
+     - the first α in declared order wins, and a larger α that is pending blocks the decision;
+     - each round's base must be the accepted parent;
+     - mass is compared with the accepted parent;
+     - converged means two consecutive gate passes;
+     - the cap of 12 evaluations counts all completed evaluations;
+     - the chain stops on a ledger failure, or when all four α fail.
+- `p2sr_blend_check.py` is withdrawn, because it is replaced by `dispatch`.
+- Evaluations dispatched before A4, namely the α = 1/4 trial (it16), T081_a050_r2, T081_a0125_r2 and T078 it17, receive a retroactive `dispatch` check of their saved inputs. If any check fails, that evaluation is excluded.

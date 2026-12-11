@@ -1,19 +1,22 @@
-"""P2-SR Stage 1 merit and gate for ONE hydro evaluation (PREREG_v0 §P2-SR, amendment 2026-12-11 18:40).
+"""P2-SR acceptance tool (PREREG_v0 §P2-SR, amendments A1–A4). Read-only on run directories.
 
-Usage: python scripts/p2sr_merit.py RUN_DIR [--source NPZ] [--json OUT]
-  RUN_DIR  completed hydro run (surftrans_*.txt, source/target_source.npz, optional convergence_check.json)
-  --source target_source.npz that drove RUN_DIR (default RUN_DIR/source/target_source.npz)
+Subcommands
+  dispatch RUN SEED ALPHA   verify a trial input BEFORE its hydro run (exact blend x + alpha (F(x) - x) of the seed,
+                            strict seed feedback, field validity, NPZ == deployed binary) and print a dispatch manifest
+                            (hashes of target_source.npz, target_source.bin, lip_tables/target_source.bin, pluto.ini).
+  score RUN [--manifest M]  validate a completed hydro evaluation and print its merit record (JSON on stdout).
+                            With --manifest, the run's input files must still match the dispatch hashes.
+  decide CHAIN.json         apply the declared decision logic to a chain file (see decide()).
 
-x = (trans_used, pwall_used) of the input; F(x) = the run's own surftrans feedback projected on the target grid exactly
-as target/build.py does (point interpolation, even extension at the axis). d = F(x) - x. All residuals here are
-attributed to this hydro run. Prints Phi, the unweighted pwall_rel_l2 (build.py definition), the annulus-time RMS
-transmission defect, and copies the same-run energy mismatch from convergence_check.json when present.
+Nothing is ever written anywhere; output goes to stdout only (redirect it into results/).
 No experimental data are read.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -22,9 +25,46 @@ from scipy.interpolate import RegularGridInterpolator
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from lipsim.batch import read_surftrans  # noqa: E402  (read-only; strict guards: holes / NaN / conflicting duplicates raise)
+from lipsim.batch import read_surftrans  # noqa: E402
+from lipsim.tables.build import read_bin  # noqa: E402
 
-P_STAR = 337.91e6  # p_sat(0.999 Tc), Pa (registry; PREREG P2-SR)
+P_STAR = 337.91e6                 # p_sat(0.999 Tc), Pa (registry; PREREG P2-SR)
+ALPHAS = (0.5, 0.25, 0.125, 0.0625)
+EVAL_CAP = 12
+PRINT_REL = 5e-7                  # %.6e print precision (relative)
+
+
+# ----------------------------------------------------------------------------------------------- helpers
+def sha(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def canon(p) -> str:
+    """Canonical absolute path string (drive-letter paths compared case-insensitively)."""
+    s = str(p).replace("\\", "/").rstrip("/")
+    drive = len(s) > 1 and s[1] == ":"
+    if not (s.startswith("/") or drive):
+        raise ValueError(f"path is not absolute: {p}")
+    return s.lower() if drive else s
+
+
+def real_array(a, name, ndim):
+    a = np.asarray(a)
+    if a.dtype.kind not in "fiu" or a.ndim != ndim:
+        raise ValueError(f"{name}: expected real {ndim}-D array, got {a.dtype} ndim {a.ndim}")
+    a = a.astype(float)
+    if not np.isfinite(a).all():
+        raise ValueError(f"{name}: non-finite values")
+    return a
+
+
+def trap_dt(tg):
+    tg = np.asarray(tg, float)
+    w = np.zeros(len(tg), float)
+    h = np.diff(tg)
+    w[:-1] += 0.5 * h
+    w[1:] += 0.5 * h
+    return w
 
 
 def ring_area(rg):
@@ -32,194 +72,313 @@ def ring_area(rg):
     return np.pi * np.diff(e ** 2)
 
 
-def trap_dt(tg):
-    """Declared quadrature (P2-SR A2): trapezoid widths on the nodal target grid, half widths at both endpoints."""
-    w = np.zeros_like(tg)
-    h = np.diff(tg)
-    w[:-1] += 0.5 * h
-    w[1:] += 0.5 * h
-    return w
+def scaled_rel_l2(d, F):
+    """||d|| / max(||F||, 1 Pa), evaluated with a common scale to avoid overflow (same value as build.py)."""
+    s = max(float(np.abs(F).max()), float(np.abs(d).max()), 1.0)
+    return float(np.linalg.norm(d / s) / max(np.linalg.norm(F / s), 1.0 / s))
 
 
-def _tail(p) -> tuple:
-    parts = str(p).replace("\\", "/").rstrip("/").split("/")
-    return tuple(parts[-2:])
+def load_source(run: Path):
+    """Driving input x of a run: run/source/target_source.npz, validated."""
+    x = np.load(run / "source" / "target_source.npz")
+    tg = real_array(x["t"], "t", 1)
+    rg = real_array(x["r"], "r", 1)
+    if not (np.all(np.diff(tg) > 0) and np.all(np.diff(rg) > 0) and tg[0] >= 0 and rg[0] >= 0):
+        raise ValueError(f"{run}: target axes must be non-negative and strictly increasing")
+    xt = real_array(x["trans_used"], "trans_used", 2)
+    xp = real_array(x["pwall_used"], "pwall_used", 2)
+    if xt.shape != (len(tg), len(rg)) or xp.shape != xt.shape:
+        raise ValueError(f"{run}: field shapes {xt.shape}/{xp.shape} do not match axes")
+    if not ((xt >= 0).all() and (xt <= 1).all() and (xp >= 0).all()):
+        raise ValueError(f"{run}: driving fields out of physical bounds")
+    return tg, rg, xt, xp
 
 
-def _canon(p) -> str:
-    return str(p).replace("\\", "/").rstrip("/").lower()
-
-
-def check_run(run: Path, record: dict | None) -> dict:
-    """Run validity (astra 1211-L r2): recorded solver exit 0; finite budget history ending at tstop; rank files
-    numbered 0..N-1 with identical analysis histories equal to the budget analysis times (seconds); radial coverage
-    checked separately against grid.out."""
-    if record is None or record.get("returncode") != 0:
-        raise ValueError(f"{run}: no matching convergence record with returncode 0")
-    ini = (run / "pluto.ini").read_text(errors="replace").split("\n")
-    tstop = float(next(ln.split()[1] for ln in ini if ln.strip().startswith("tstop")))
-    bud = np.genfromtxt(run / "budget.csv", delimiter=",", names=True)
-    if bud.dtype.names[0] != "t_ns":
-        raise ValueError(f"{run}: budget.csv first column is {bud.dtype.names[0]!r}, expected t_ns")
-    tb = np.atleast_1d(bud["t_ns"]).astype(float)
-    if not np.all(np.isfinite(tb)) or abs(tb[-1] - tstop) > 1e-6 * tstop:
-        raise ValueError(f"{run}: budget history not finite or does not end at tstop ({tb[-1]} vs {tstop} ns)")
-    files = sorted(f for f in run.glob("surftrans_[0-9]*.txt") if f.stem.split("_", 1)[1].isdigit())
-    ids = [int(f.stem.split("_", 1)[1]) for f in files]
-    if ids != list(range(len(ids))) or not ids:
-        raise ValueError(f"{run}: rank feedback files are not 0..N-1 ({ids[:5]}...)")
-    hist = [np.unique(np.loadtxt(f, ndmin=2)[:, 0]) for f in files]
-    if any(len(h) != len(hist[0]) or not np.array_equal(h, hist[0]) for h in hist):
-        raise ValueError(f"{run}: rank feedback files have different analysis histories")
-    # every budget analysis time at or after the first feedback time must appear in the feedback (print precision)
-    tf = hist[0]
-    need = tb[tb * 1e-9 >= tf[0] * (1 - 1e-6)] * 1e-9
-    j = np.clip(np.searchsorted(tf, need), 0, len(tf) - 1)
-    jm = np.clip(j - 1, 0, len(tf) - 1)
-    near = np.minimum(np.abs(tf[j] - need), np.abs(tf[jm] - need))
-    if np.any(near > 1e-6 * np.maximum(need, 1e-12)):
-        raise ValueError(f"{run}: {int((near > 1e-6 * np.maximum(need, 1e-12)).sum())} budget analysis times missing from feedback")
-    return {"tstop_ns": tstop, "budget_t_end_ns": float(tb[-1]), "n_rank_files": len(files), "n_analysis": len(tf)}
-
-
-def ledger(run: Path) -> dict:
-    """Named conservation checks (PREREG P2-SR A3), evaluated at the last budget row."""
-    bud = np.genfromtxt(run / "budget.csv", delimiter=",", names=True)
-    last = {k: float(np.atleast_1d(bud[k])[-1]) for k in bud.dtype.names}
-    def ratio(a, b):
-        if a not in last or b not in last:
-            return None
-        return 0.0 if last[b] == 0.0 and last[a] == 0.0 else (abs(last[a]) / last[b] if last[b] > 0 else float("inf"))
-    out = {"Cu_closure": None if "M_Cu" not in last or "M_src" not in last or last["M_src"] <= 0
-           else abs(last["M_Cu"] - last["M_src"]) / last["M_src"],
-           "pe_mass_unplaced": ratio("M_pe_unplaced", "M_pe"),
-           "pe_ekin_unplaced": ratio("Ekin_pe_unplaced", "Ekin_pe")}
-    out["pass"] = all(v is not None and v < 0.01 for v in out.values())
-    return out
+def project(fb, key, tg, rg):
+    """Exactly the v1x9 build.py map: linear (t, r) interpolation, r clamped to the first feedback radius (even
+    extension); returns the values and the mask of nodes outside the feedback support (filled by the caller)."""
+    f = RegularGridInterpolator((fb["t"], fb["r"]), fb[key], bounds_error=False, fill_value=np.nan)
+    T, R = np.meshgrid(tg, np.maximum(rg, fb["r"][0]), indexing="ij")
+    v = f(np.stack([T, R], -1))
+    return v, ~np.isfinite(v)
 
 
 def grid_centres_x1(run: Path) -> np.ndarray:
-    """Radial cell centres (SI m) from PLUTO's grid.out (code length 1 um): first dimension block of 'i xL xR' rows."""
-    rows, n, block = [], None, []
+    rows, n = [], None
     for ln in (run / "grid.out").read_text(errors="replace").splitlines():
         ln = ln.strip()
         if not ln or ln.startswith("#"):
             continue
-        parts = ln.split()
+        p = ln.split()
         if n is None:
-            n = int(parts[0])
+            n = int(p[0])
             continue
-        block.append((float(parts[1]), float(parts[2])))
-        if len(block) == n:
+        rows.append((int(p[0]), float(p[1]), float(p[2])))
+        if len(rows) == n:
             break
-    if n is None or len(block) != n:
+    if n is None or len(rows) != n:
         raise ValueError(f"{run}: cannot parse grid.out")
-    xl, xr = np.array(block).T
-    return 0.5 * (xl + xr) * 1e-6
+    ids, xl, xr = (np.array(c) for c in zip(*rows))
+    if not (np.isfinite(xl).all() and np.isfinite(xr).all() and np.all(xr > xl)
+            and np.allclose(xl[1:], xr[:-1], rtol=1e-12, atol=0) and np.array_equal(ids, np.arange(ids[0], ids[0] + n))):
+        raise ValueError(f"{run}: grid.out faces not finite, ordered and contiguous")
+    return 0.5 * (xl + xr) * 1e-6   # code length 1 um -> m
 
 
-def project(d, key, tg, rg):
-    f = RegularGridInterpolator((d["t"], d["r"]), d[key], bounds_error=False, fill_value=np.nan)
-    T, R = np.meshgrid(tg, np.maximum(rg, d["r"][0]), indexing="ij")
-    return f(np.stack([T, R], -1))
-
-
-def _record(run: Path):
-    cc = run / "convergence_check.json"
-    if not cc.exists():
-        return None
-    recs = json.loads(cc.read_text())
-    recs = recs if isinstance(recs, list) else [recs]
-    match = [r_ for r_ in recs if r_.get("dir") and _canon(r_["dir"]) == _canon(run)]
-    if len(match) != 1:
-        raise ValueError(f"{run}: convergence_check.json has {len(match)} records whose dir is this run")
-    return match[0]
-
-
-def evaluate(run: Path, source: Path | None = None) -> dict:
-    if source is not None and _canon(source) != _canon(run / "source" / "target_source.npz"):
-        raise ValueError("acceptance scoring uses the run's own source/target_source.npz only")
-    source = run / "source" / "target_source.npz"
-    x = np.load(source)
-    tg, rg = np.asarray(x["t"], float), np.asarray(x["r"], float)
-    xt = np.asarray(x["trans_used"], float)
-    xp = np.asarray(x["pwall_used"], float)
-    if not (np.all(np.diff(tg) > 0) and np.all(np.diff(rg) > 0)):
-        raise ValueError(f"{source}: target axes not strictly increasing")
-    if xt.shape != (len(tg), len(rg)) or xp.shape != xt.shape:
-        raise ValueError(f"{source}: field shapes {xt.shape}/{xp.shape} do not match axes")
-    if not (np.isfinite(xt).all() and np.isfinite(xp).all() and (xt >= 0).all() and (xt <= 1).all() and (xp >= 0).all()):
-        raise ValueError(f"{source}: driving fields non-finite or out of bounds")
-    rec = _record(run)
-    validity = check_run(run, rec)
-    fb = read_surftrans(run, strict=True)   # read-only: nothing in run/ is written
-    if fb is None:
-        raise FileNotFoundError(f"{run}: no surftrans feedback")
-    if "pwall" not in fb:
-        raise ValueError(f"{run}: feedback has no pwall column")
-    # astra 1211-L / T082: completeness against the run's own radial grid (G0wr is deliberately non-uniform)
-    rc = grid_centres_x1(run)
-    if len(rc) != len(fb["r"]) or np.max(np.abs(rc - fb["r"])) > 1e-3 * np.min(np.diff(rc)):
-        raise ValueError(f"{run}: feedback radii ({len(fb['r'])}) do not match grid.out centres ({len(rc)})")
+def strict_feedback(run: Path):
+    if any(run.glob("surftrans_seg*")) or any(run.glob("budget.seg*.csv")):
+        raise ValueError(f"{run}: segmented (restarted) history present")
+    fb = read_surftrans(run, strict=True)
+    if fb is None or "pwall" not in fb:
+        raise ValueError(f"{run}: no 4-column surftrans feedback")
+    for k in ("t", "r", "trans", "pwall"):
+        fb[k] = real_array(fb[k], k, 1 if k in ("t", "r") else 2)
     if not (np.all((fb["trans"] >= 0) & (fb["trans"] <= 1)) and np.all(fb["pwall"] >= 0)):
-        raise ValueError(f"{run}: feedback out of physical bounds (0<=trans<=1, pwall>=0)")
-    Ft, Fp = project(fb, "trans", tg, rg), project(fb, "pwall", tg, rg)
-    # The coupling map F is the one target/build.py applies: outside the feedback support it uses trans=1, pwall=0.
-    # Use the same map here and report how much of the target grid relies on that fill (declared in P2-SR).
-    outside = ~(np.isfinite(Ft) & np.isfinite(Fp))
-    Ft, Fp = np.where(np.isfinite(Ft), Ft, 1.0), np.where(np.isfinite(Fp), Fp, 0.0)
-    dt_, dp_ = Ft - xt, Fp - xp
-    W = trap_dt(tg)[:, None] * ring_area(rg)[None, :]
-    W = W / W.sum()
-    rms_t = float(np.sqrt((W * dt_ ** 2).sum()))
-    rms_p = float(np.sqrt((W * (dp_ / P_STAR) ** 2).sum()))
-    if not (np.isfinite(rms_t) and np.isfinite(rms_p)):
-        raise ValueError(f"{run}: non-finite merit components")
-    out = {"run": str(run), "source": str(source), "validity": validity, "ledger": ledger(run),
-           "Phi": max(rms_t, rms_p), "rms_trans_defect": rms_t, "rms_p_over_pstar": rms_p,
-           "pwall_rel_l2": float(np.linalg.norm(dp_) / max(np.linalg.norm(Fp), 1.0)),
-           "pwall_max_diff_Pa": float(np.abs(dp_).max()),
-           "fill_fraction_annulus_time": float((W * outside).sum()),
-           "feedback_t_range_s": [float(fb["t"][0]), float(fb["t"][-1])], "target_t_range_s": [float(tg[0]), float(tg[-1])]}
-    out["abs_diff_pct_same_run"] = rec.get("abs_diff_pct")
-    out["vapour_mass_kg"] = rec.get("total_source_mass_kg")
-    out["evidence_missing"] = [k for k in ("abs_diff_pct_same_run", "vapour_mass_kg") if out[k] is None]
+        raise ValueError(f"{run}: feedback out of physical bounds")
+    rc = grid_centres_x1(run)
+    if len(rc) != len(fb["r"]) or np.any(np.abs(rc - fb["r"]) > PRINT_REL * np.abs(rc) + 1e-15):
+        raise ValueError(f"{run}: feedback radii do not match grid.out centres one-to-one")
+    return fb
+
+
+def ini_value(run: Path, key: str) -> list[str]:
+    for ln in (run / "pluto.ini").read_text(errors="replace").splitlines():
+        p = ln.split()
+        if p and p[0] == key:
+            return p[1:]
+    raise ValueError(f"{run}: pluto.ini has no {key}")
+
+
+def record_for(run: Path) -> dict:
+    recs = json.loads((run / "convergence_check.json").read_text())
+    recs = recs if isinstance(recs, list) else [recs]
+    match = [r for r in recs if isinstance(r.get("dir"), str) and canon(r["dir"]) == canon(run)]
+    if len(match) != 1:
+        raise ValueError(f"{run}: {len(match)} convergence records with an absolute dir equal to this run")
+    r = match[0]
+    if type(r.get("returncode")) is not int or r["returncode"] != 0:
+        raise ValueError(f"{run}: recorded returncode is not integer 0")
+    for k in ("abs_diff_pct", "total_source_mass_kg"):
+        if type(r.get(k)) not in (int, float) or not math.isfinite(r[k]):
+            raise ValueError(f"{run}: record field {k} missing or not a finite number")
+    if type(r.get("procs")) is not int or r["procs"] < 1:
+        raise ValueError(f"{run}: record has no integer procs")
+    ini_rec = r.get("ini_sha256")
+    if not isinstance(ini_rec, str) or len(ini_rec) < 16 or not sha(run / "pluto.ini").startswith(ini_rec):
+        raise ValueError(f"{run}: pluto.ini hash does not match the record's ini_sha256")
+    return r
+
+
+def check_history(run: Path, fb_t: np.ndarray, procs: int) -> dict:
+    """Both directions: the budget covers the declared analysis cadence up to tstop; feedback times equal the budget
+    times one-to-one (only the initial budget row may precede feedback); rank files are exactly 0..procs-1, each with
+    the merged history."""
+    tstop = float(ini_value(run, "tstop")[0])
+    dta = float(ini_value(run, "analysis")[0])
+    if not (math.isfinite(tstop) and tstop > 0 and math.isfinite(dta) and dta > 0):
+        raise ValueError(f"{run}: tstop/analysis cadence invalid")
+    files = sorted(f for f in run.glob("surftrans_*.txt") if f.stem.split("_", 1)[1].isdigit())
+    if [int(f.stem.split("_", 1)[1]) for f in files] != list(range(procs)):
+        raise ValueError(f"{run}: rank files are not exactly 0..{procs - 1}")
+    for f in files:
+        a = np.loadtxt(f, ndmin=2)
+        if not np.array_equal(np.unique(a[:, 0]), fb_t):
+            raise ValueError(f"{run}: {f.name} analysis history differs from the merged history")
+    bud = np.genfromtxt(run / "budget.csv", delimiter=",", names=True)
+    if bud.dtype.names[0] != "t_ns":
+        raise ValueError(f"{run}: budget.csv first column is not t_ns")
+    tb = real_array(np.atleast_1d(bud["t_ns"]), "budget t_ns", 1)
+    if not np.all(np.diff(tb) > 0):
+        raise ValueError(f"{run}: budget history not strictly increasing")
+    if abs(tb[-1] - tstop) > PRINT_REL * tstop:
+        raise ValueError(f"{run}: budget ends at {tb[-1]} ns, tstop {tstop} ns")
+    # cadence: every k*dta in (0, tstop] has a budget row within half a cadence of it (PLUTO fires analysis on the
+    # step that reaches k*dta, so the printed time may sit slightly before or after it)
+    need = np.arange(1, int(np.floor(tstop / dta + 1e-9)) + 1) * dta
+    near = np.min(np.abs(tb[None, :] - need[:, None]), axis=1) if len(need) * len(tb) < 5e7 else None
+    if near is None:
+        j = np.clip(np.searchsorted(tb, need), 1, len(tb) - 1)
+        near = np.minimum(np.abs(tb[j] - need), np.abs(tb[j - 1] - need))
+    if np.any(near > 0.5 * dta):
+        raise ValueError(f"{run}: budget history misses {int((near > 0.5 * dta).sum())} analysis slices (cadence {dta} ns)")
+    if len(tb) > len(need) + 2:
+        raise ValueError(f"{run}: budget has more rows ({len(tb)}) than the declared cadence allows ({len(need) + 1})")
+    ft_ns = fb_t * 1e9
+    bt = tb if len(tb) == len(ft_ns) else tb[1:]   # the initial budget-only row (no feedback yet)
+    if len(bt) != len(ft_ns) or np.any(np.abs(bt - ft_ns) > 2 * PRINT_REL * np.maximum(np.abs(bt), 1e-9)):
+        raise ValueError(f"{run}: feedback times do not match the budget analysis times one-to-one")
+    return {"tstop_ns": tstop, "analysis_dt_ns": dta, "n_budget": len(tb), "n_feedback": len(ft_ns), "procs": procs}
+
+
+def ledger(run: Path) -> dict:
+    bud = np.genfromtxt(run / "budget.csv", delimiter=",", names=True)
+    last = {k: float(np.atleast_1d(bud[k])[-1]) for k in bud.dtype.names}
+
+    def ratio(a, b, signed=False):
+        if a is None or b is None or not (math.isfinite(a) and math.isfinite(b)) or b < 0 or (not signed and a < 0):
+            return None
+        if b == 0.0:
+            return 0.0 if a == 0.0 else math.inf
+        return abs(a) / b
+
+    dcu = last["M_Cu"] - last["M_src"] if ("M_Cu" in last and "M_src" in last) else None
+    out = {"Cu_closure": ratio(dcu, last.get("M_src"), signed=True),
+           "pe_mass_unplaced": ratio(last.get("M_pe_unplaced"), last.get("M_pe")),
+           "pe_ekin_unplaced": ratio(last.get("Ekin_pe_unplaced"), last.get("Ekin_pe"))}
+    out["pass"] = all(v is not None and v < 0.01 for v in out.values())
     return out
 
 
-def gate(ev: dict, prev_accepted_mass_kg: float | None) -> dict:
-    """The four P2-SR tests for one evaluation (all attributed to this hydro run)."""
+# ------------------------------------------------------------------------------------------- subcommands
+def dispatch(run: Path, seed: Path, alpha: float) -> dict:
+    if alpha not in ALPHAS:
+        raise ValueError(f"alpha must be one of {ALPHAS}")
+    tg, rg, xt, xp = load_source(seed)
+    fb = strict_feedback(seed)
+    Ft, outt = project(fb, "trans", tg, rg)
+    Fp, outp = project(fb, "pwall", tg, rg)
+    Ft, Fp = np.where(outt, 1.0, Ft), np.where(outp, 0.0, Fp)
+    yt_, yr_, yt, yp = load_source(run)
+    if not (np.array_equal(yt_, tg) and np.array_equal(yr_, rg)):
+        raise ValueError("trial target axes are not identical to the seed axes")
+    et = np.abs(yt - (xt + alpha * (Ft - xt)))
+    ex = xp + alpha * (Fp - xp)
+    ep = np.abs(yp - ex)
+    bad_t, bad_p = int((et > 1e-12).sum()), int((ep > 1e-3 + 1e-9 * np.abs(ex)).sum())
+    if bad_t or bad_p:
+        raise ValueError(f"blend check FAIL: {bad_t} trans / {bad_p} pwall nodes out of tolerance "
+                         f"(max {et.max():.3e}, {ep.max():.3e} Pa)")
+    meta = json.loads((run / "source" / "source_meta.json").read_text())
+    files = {"npz": run / "source" / "target_source.npz", "bin": run / "source" / "target_source.bin",
+             "deployed_bin": run / "lip_tables" / "target_source.bin", "ini": run / "pluto.ini"}
+    h = {k: sha(p) for k, p in files.items()}
+    if not (h["bin"] == h["deployed_bin"] == meta.get("bin_sha256")):
+        raise ValueError("target_source.bin, deployed lip_tables copy and source_meta bin_sha256 disagree")
+    _, fields = read_bin(files["bin"])
+    z = np.load(files["npz"])
+    for k, v in fields.items():
+        if k not in z.files or not np.array_equal(np.asarray(z[k], float), v):
+            raise ValueError(f"NPZ field {k} differs from the deployed binary")
+    return {"run": canon(run), "seed": canon(seed), "alpha": alpha, "hashes": h,
+            "max_err_trans": float(et.max()), "max_err_pwall_Pa": float(ep.max())}
+
+
+def score(run: Path, manifest: dict | None = None) -> dict:
+    if manifest is not None:
+        if canon(manifest["run"]) != canon(run):
+            raise ValueError("manifest belongs to a different run")
+        now = {"npz": sha(run / "source" / "target_source.npz"), "bin": sha(run / "source" / "target_source.bin"),
+               "deployed_bin": sha(run / "lip_tables" / "target_source.bin"), "ini": sha(run / "pluto.ini")}
+        if now != manifest["hashes"]:
+            raise ValueError("run inputs changed since dispatch")
+    tg, rg, xt, xp = load_source(run)
+    rec = record_for(run)
+    fb = strict_feedback(run)
+    hist = check_history(run, fb["t"], rec["procs"])
+    Ft, outt = project(fb, "trans", tg, rg)
+    Fp, outp = project(fb, "pwall", tg, rg)
+    outside = outt | outp
+    Ft, Fp = np.where(outt, 1.0, Ft), np.where(outp, 0.0, Fp)
+    dt_, dp_ = Ft - xt, Fp - xp
+    W = trap_dt(tg)[:, None] * ring_area(rg)[None, :]
+    if not (np.all(W >= 0) and W.sum() > 0):
+        raise ValueError("invalid quadrature weights")
+    W = W / W.sum()
+    rms_t = float(np.sqrt((W * dt_ ** 2).sum()))
+    rms_p = float(np.sqrt((W * (dp_ / P_STAR) ** 2).sum()))
+    if not (math.isfinite(rms_t) and math.isfinite(rms_p)):
+        raise ValueError("non-finite merit components")
+    return {"run": canon(run), "manifest_checked": manifest is not None, "history": hist, "ledger": ledger(run),
+            "Phi": max(rms_t, rms_p), "rms_trans_defect": rms_t, "rms_p_over_pstar": rms_p,
+            "pwall_rel_l2": scaled_rel_l2(dp_, Fp), "pwall_max_diff_Pa": float(np.abs(dp_).max()),
+            "fill_fraction_annulus_time": float((W * outside).sum()),
+            "abs_diff_pct_same_run": float(rec["abs_diff_pct"]), "vapour_mass_kg": float(rec["total_source_mass_kg"])}
+
+
+def gate(ev: dict, parent_mass_kg: float) -> dict:
+    if not (math.isfinite(parent_mass_kg) and parent_mass_kg > 0):
+        raise ValueError("parent vapour mass must be finite and positive")
     g = {"pwall_rel_l2<0.10": ev["pwall_rel_l2"] < 0.10,
          "rms_trans<0.05": ev["rms_trans_defect"] < 0.05,
-         "|energy|<5%": ev.get("abs_diff_pct_same_run") is not None and abs(ev["abs_diff_pct_same_run"]) < 5.0}
-    m = ev.get("vapour_mass_kg")
-    if prev_accepted_mass_kg is not None and not prev_accepted_mass_kg > 0:
-        raise ValueError("previous accepted vapour mass must be positive")
-    g["|mass change|<10%"] = (m is not None and prev_accepted_mass_kg is not None
-                              and abs(m / prev_accepted_mass_kg - 1.0) < 0.10)
-    g["ledger"] = bool(ev.get("ledger", {}).get("pass"))
+         "|energy|<5%": abs(ev["abs_diff_pct_same_run"]) < 5.0,
+         "|mass change|<10%": abs(ev["vapour_mass_kg"] - parent_mass_kg) < 0.10 * parent_mass_kg,
+         "ledger": bool(ev["ledger"]["pass"])}
     g["all"] = all(g.values())
     return g
 
 
-def accept(phi_base: float, phi_trial: float, alpha: float) -> bool:
-    """Armijo-type sufficient decrease declared in P2-SR."""
-    if not (np.isfinite(phi_base) and np.isfinite(phi_trial)):
-        raise ValueError("non-finite merit")
-    return phi_trial <= (1.0 - 0.1 * alpha) * phi_base
+def decide(chain: dict) -> dict:
+    """chain = {"seed": score-record, "rounds": [{"base": run, "trials": {"0.5": score-record | null, ...}}, ...]}
+    A key present with null means dispatched but not complete. Rules (PREREG P2-SR):
+      - per round, accept the FIRST alpha in ALPHAS order whose completed trial satisfies Phi <= (1 - 0.1 a) Phi_base;
+        a larger alpha that is dispatched but incomplete blocks the decision;
+      - each round's base must be the previously accepted run;
+      - converged after two consecutive accepted evaluations with gate['all'] (mass vs the accepted parent);
+      - every completed evaluation (seed and all siblings) counts towards the cap of 12;
+      - stop on a ledger failure of a considered trial, or when all four alphas are complete and fail."""
+    base = chain["seed"]
+    if not base["ledger"]["pass"]:
+        return {"status": "stop: seed ledger failure"}
+    n_eval, consecutive, path = 1, 0, [base["run"]]
+    status = "seed only"
+    for k, rnd in enumerate(chain.get("rounds", [])):
+        if canon(rnd["base"]) != canon(base["run"]):
+            raise ValueError(f"round {k}: base is not the previously accepted run")
+        trials = rnd.get("trials", {})
+        if set(trials) - {str(a) for a in ALPHAS}:
+            raise ValueError(f"round {k}: undeclared alpha")
+        n_eval += sum(1 for v in trials.values() if v is not None)
+        chosen = None
+        for a in ALPHAS:
+            if str(a) not in trials:
+                continue
+            ev = trials[str(a)]
+            if ev is None:
+                return {"status": "pending", "round": k, "waiting_for_alpha": a, "evaluations": n_eval, "path": path}
+            if not ev["ledger"]["pass"]:
+                return {"status": "stop: ledger failure", "round": k, "alpha": a, "evaluations": n_eval, "path": path}
+            if not (math.isfinite(ev["Phi"]) and math.isfinite(base["Phi"])):
+                raise ValueError("non-finite merit")
+            if ev["Phi"] <= (1.0 - 0.1 * a) * base["Phi"]:
+                chosen = (a, ev)
+                break
+        if chosen is None:
+            if all(trials.get(str(a)) is not None for a in ALPHAS):
+                return {"status": "stop: all step lengths failed", "round": k, "evaluations": n_eval, "path": path}
+            return {"status": "dispatch the next alpha", "round": k, "evaluations": n_eval, "path": path}
+        a, ev = chosen
+        g = gate(ev, base["vapour_mass_kg"])
+        consecutive = consecutive + 1 if g["all"] else 0
+        path.append(ev["run"])
+        base = ev
+        status = f"accepted alpha={a} in round {k}; consecutive gate passes {consecutive}"
+        if consecutive >= 2:
+            return {"status": "converged", "round": k, "evaluations": n_eval, "path": path, "last_gate": g}
+        if n_eval >= EVAL_CAP:
+            return {"status": "stop: evaluation cap", "round": k, "evaluations": n_eval, "path": path, "last_gate": g}
+    return {"status": status, "evaluations": n_eval, "path": path, "base": base["run"]}
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("run", type=Path)
-    ap.add_argument("--source", type=Path, default=None)
-    ap.add_argument("--json", type=Path, default=None)
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    d = sp.add_parser("dispatch")
+    d.add_argument("run", type=Path)
+    d.add_argument("seed", type=Path)
+    d.add_argument("alpha", type=float)
+    s = sp.add_parser("score")
+    s.add_argument("run", type=Path)
+    s.add_argument("--manifest", type=Path)
+    c = sp.add_parser("decide")
+    c.add_argument("chain", type=Path)
     a = ap.parse_args(argv)
-    ev = evaluate(a.run, a.source)
-    txt = json.dumps(ev, indent=2)
-    print(txt)
-    if a.json:
-        a.json.write_text(txt + "\n", encoding="utf-8")
+    if a.cmd == "dispatch":
+        out = dispatch(a.run, a.seed, a.alpha)
+    elif a.cmd == "score":
+        out = score(a.run, json.loads(a.manifest.read_text()) if a.manifest else None)
+    else:
+        out = decide(json.loads(a.chain.read_text()))
+    print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":
