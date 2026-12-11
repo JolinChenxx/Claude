@@ -1,3 +1,8 @@
+## 2026-12-11 18:04:28 +08:00 | T081 trial dispatch and T080 replay
+- Stopped T077 r25 it16 at 480.4829 ns and T079 x9 at 642.4932 ns: superseded by user direction 12-11 18:40 / P2-SR A1. Retained all data. T081 seed Phi=0.0490385382; seed and dispatch pushed on ws at 86db9491.
+- T081 a050 PID 26424 launched source build; a0125 PID 47424 waits for 16 slots as the existing 12-worker x7 image finishes. T078 r3 it16 (0.25) unchanged. T080 passed 20 ns byte-identity (9/9 dumps and budget), full replay launched on its 16 slots; overlap-only verification arranged for stopped baseline.
+- 32 live PLUTO ranks plus 12 imaging workers; a050 reserves 16 on completion of source build. Latest budgets: T078/pe2_thin_G0wr_v1x9_r3/it16 290.5 ns; T080/replay 22.49 ns. No other jobs stopped; T075 untouched.
+
 ## 2026-12-11 17:59:30 +08:00 | T080 Stage 0 prepared
 - Built observer binary from 43589eab in separate build_v1x9o, exit 0. Synthetic test passed with PYTHONUTF8=1 (default GBK failed decoding generated UTF-8). T080_stage0 PID 48120 is queued for 16 slots and gates full replay on byte identity of both 20 ns runs.
 - Frozen source matched T079 x9 active binary; its paired NPZ grid ends at 800.0000000000002 ns. 48 live PLUTO ranks plus 12 imaging workers; T079 x7 image: [lipsim.image] done 54/154 snap=93 elapsed=632.3s. Latest budgets: T077/pe2_thin_G0wr_r25/it16 454.98 ns; T078/pe2_thin_G0wr_v1x9_r3/it16 256.99 ns; T079_replay_x9 616.98 ns. No job stopped, no T077 it17, T075 untouched.
