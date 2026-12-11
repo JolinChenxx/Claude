@@ -1,4 +1,5 @@
-﻿- 2026-12-11 12:09:43 +08:00 — T079 ready handoff detected; monitor exit 0 (no new FINISHED/CRASH/NaN events). Active: 64 pluto ranks + 4 mpiexec; CPU counter unavailable, process count indicates 64/64 solver ranks. Latest active budget: T079_replay_x7 t_ns=56.50; T078 r3 it15=137.99; T077 r25 it15=732.50; T078 r3 it14=800.00.
+﻿- 2026-12-11 12:41:59 +08:00 — heartbeat: T079 handoff/ready detected; monitor exit 0 with existing DEAD/DONE states; 48 PLUTO processes observed; no card claimed or jobs changed.
+- 2026-12-11 12:09:43 +08:00 — T079 ready handoff detected; monitor exit 0 (no new FINISHED/CRASH/NaN events). Active: 64 pluto ranks + 4 mpiexec; CPU counter unavailable, process count indicates 64/64 solver ranks. Latest active budget: T079_replay_x7 t_ns=56.50; T078 r3 it15=137.99; T077 r25 it15=732.50; T078 r3 it14=800.00.
 ## 2026-12-11 11:37:36 +08:00 | PlasmaPlume workstation heartbeat
 - Active stage: T079 fixed-source replay; budget reached t_ns=44.99903. Monitor exit 0; no new FINISHED/CRASH/NaN event.
 - Measured core use: 64/64 PLUTO ranks (four 16-rank MPI groups); no imaging/benchmark process-name matches. No new handoff. T079 card is local-untracked and absent from fetched origin/ws; no remote ready card.
@@ -28,4 +29,3 @@
 ## 2026-12-11 09:09:50 +08:00 | PlasmaPlume workstation heartbeat
 - it13c frames, shock scorecard, corrected convergence, and handoff pushed to ws (776b0c60).
 - T078 r3 it14 finished at 800 ns with MPI rc 0; strict band-b imaging launched on 16 workers (wrapper PID 48192). T078 it15 already running (2.849930e+001 ns); T077 it14c 6.049954e+001 ns, it15 8.149934e+001 ns.
-- 48 live PLUTO ranks + 16 imaging workers configured. 1210-H diagnostics deferred while imaging uses spare slots. No jobs stopped; T075 untouched.
