@@ -1,30 +1,41 @@
-﻿- 2026-12-11 13:09:14 +08:00 | Active T077 it15 / T078 r3 it15 / T079 replay; monitor events: FINISHED T077_it15_shock and T079_source_regen; T078 r3 it15 advancing (latest 456.4823 ns), T079 replay 80.49939 ns. Measured compute load ~42.8/64 cores; process snapshot 32 PLUTO, 2 mpiexec, 19 Python. T079 ready + four to_codex handoffs surfaced; reported to workstation thread.
+## 2026-12-11 13:11:09 +08:00 | T079 / it15 image + source validation
+- T077 it15 strict v3 image and shock track running/completed: 37/154 snapshots at last check; shock track exited 0. Fresh 91561f30 source regen running with exact case/it13 shield input; compare before use. The first test with local build source matched fields exactly but had no cumulative fields, so it is not being used.
+- T079 x7 replay t_ns=8.149992e+001; 32 PLUTO ranks active, 16 image workers. No v1x9 replay until correct source verified and image frees. No solver stopped; T075 untouched.
+
 ## 2026-12-11 13:05:14 +08:00 | T079 / it15 follow-up
 - T077 it15 reached 800 ns; strict v3 image launched (16 workers, 17/154 snapshots at last check) and shock_track completed to 800 ns. it14c final copied-feedback guard passed (1601x188).
 - T079 x7 replay at t_ns=7.899924e+001; source regeneration with 91561f30 is running in background for exact it14b inputs; compare to original before any v1x9 launch. 32 live PLUTO ranks; 16-worker imaging uses its own pool. T075 untouched.
+
 ## 2026-12-11 12:45:51 +08:00 | T079 workstation heartbeat
 - Guard checks on copies: it13c, it14b, T078 r3 it14 and T077 it15 all passed; it14c live snapshot passed but must rerun after completion. Focused tests 14 passed.
 - Fixed-source x7 replay active at T079_replay_x7: t_ns=7.049936e+001; v1x9 pending capacity (requires 16 free of 64 ranks) and cumulative fields are absent from supplied it14b source NPZ, so export must be addressed before v1x9 replay. Other progress: T079_replay_x7: t_ns=7.049936e+001; it14: t_ns=7.214918e+002; it15: t_ns=2.959924e+002. 48 live PLUTO ranks; no jobs stopped, T075 untouched.
+
 ## 2026-12-11 11:37:36 +08:00 | PlasmaPlume workstation heartbeat
 - Active stage: T079 fixed-source replay; budget reached t_ns=44.99903. Monitor exit 0; no new FINISHED/CRASH/NaN event.
 - Measured core use: 64/64 PLUTO ranks (four 16-rank MPI groups); no imaging/benchmark process-name matches. No new handoff. T079 card is local-untracked and absent from fetched origin/ws; no remote ready card.
+
 ## 2026-12-11 11:08:57 +08:00 | PlasmaPlume workstation heartbeat
 - Active stage: T079 guard checks/replay A-B pending; ready T079 card is unclaimed by automation. Monitor exit 10; no actionable new event established from this truncated display.
 - Measured core use: 64/64 PLUTO rank slots; imaging/benchmark process matches: 10. Latest active budgets: it15/it15: 373.9969 ns; it14/it14: 141.4969 ns; it12/it12: 40.99977 ns; it12/it12: 37.49953 ns; it15/it15: 80.99946 ns; T079_replay_x7/T079_replay_x7: 27.49935 ns.
+
 ## 2026-12-11 11:04:48 +08:00 | T079 workstation heartbeat
 - Strict feedback merge passed on copies of it13c, it14b and T078 r3 it14; pressure history available for all three. Focused tests: 14 passed with the runtime DLL directory on PATH.
 - T079 fixed-source replay started (wrapper PID 53556), no Picard update; t_ns=2.349568e+001. 64/64 live PLUTO ranks; second replay waits for 16 free slots. T075 untouched.
+
 ## 2026-12-11 10:38:43 +08:00 | PlasmaPlume workstation heartbeat
 - Active: T077 it15 = 237.981 ns; T077 r36 retry1 it14 = 92.498 ns; T078 r3 it15 = 71.500 ns. Monitor exit 10: new FINISHED T077 diagnostics, T078 it14 shock; NO PROGRESS T078 it14 (800 ns, completed).
 - Measured: 48 live PLUTO ranks; three MPI launchers. Core allocation status needs wrapper/worker attribution; no imaging/benchmark workers identified by process names. No T07 ready card or new handoff.
+
 ## 2026-12-11 10:11:16 +08:00 | PlasmaPlume workstation heartbeat
 - T078 r3 it14 frames, shock scorecard, corrected convergence and handoff pushed to ws (b67bfc33).
 - 48/64 solver ranks live; t_ns it14c / it15 / T078 r3 it15 = 8.199887e+001 / 1.394907e+002 / 5.949974e+001. 1210-H diagnostics launched (PID 43896, up to four CPU workers).
 - Keep spare slots for next solver-completion imaging; no stops, T075 untouched.
+
 ## 2026-12-11 09:38:20 +08:00 | PlasmaPlume workstation heartbeat
 - Solving: T077 it14c 69.00 ns, T077 it15 90.50 ns, T078 r3 it15 44.00 ns. T078 it14 strict band-b imaging finished (exit 0); six metrics CSVs observed.
 - 48/64 PLUTO rank slots; sampled host CPU 33%. Monitor exit 10; active budgets advanced despite stale wrapper markers.
 - No ready T07 card; existing handoffs unchanged. No jobs or ws changed.
+
 ## 2026-12-11 09:09:50 +08:00 | PlasmaPlume workstation heartbeat
 - it13c frames, shock scorecard, corrected convergence, and handoff pushed to ws (776b0c60).
 - T078 r3 it14 finished at 800 ns with MPI rc 0; strict band-b imaging launched on 16 workers (wrapper PID 48192). T078 it15 already running (2.849930e+001 ns); T077 it14c 6.049954e+001 ns, it15 8.149934e+001 ns.
