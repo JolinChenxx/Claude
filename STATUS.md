@@ -1,3 +1,7 @@
+## 2026-12-12 02:43:15 +08:00 | routine heartbeat
+- T080 stage 0 replay: 16 live PLUTO ranks, ~11.5/64 task CPU core-equivalents (2 s sample), no imaging/benchmark worker identified. Replay t_ns=732.00 (unchanged); T081 stage 1 r2 trials at 800.00 ns each, originals stopped at 50.50 and 60.50 ns.
+- Monitor exit 0 (85 known); handoffs already reported, no T07 ready card. No jobs or ws files changed.
+
 ## 2026-12-12 02:11:54 +08:00 | routine heartbeat
 - Monitor exit 10 with historical/known failure records and pending T079–T082 handoffs; no ready card with satisfied dependencies was started. No solver or worker changed.
 - Live snapshot from heartbeat: one 16-rank PLUTO job plus workers; CPU sample ~12.4/64. Latest budgets: T080 replay 732.0 ns; T081 a050 60.5 ns; a0125 50.5 ns. Remote state was available on this pass.
@@ -23,4 +27,3 @@
 - 64/64 live PLUTO ranks; sampled solver CPU 46.9/64 core-equivalents. No imaging or benchmark workers identified.
 - Latest budgets: T078 it17 8.499809e+001 ns; T080 replay 1.759885e+002 ns; T081 a050 r2 1.934832e+002 ns; T081 a0125 r2 8.099894e+001 ns.
 - Monitor exit 10: T081 a025 imaging already published; no new actionable event or unacknowledged handoff, and no ready T07* card. No alert sent; ws and jobs untouched.
-
