@@ -1,3 +1,7 @@
+## 2026-12-11 17:38:49 +08:00 | T077–T079 read-only heartbeat
+- Running: T077 it16 286.49 ns; T078 r3 it16 172.50 ns; T079 x9 replay 449.98 ns. 48 PLUTO ranks, 3 MPI launchers, no imaging/benchmark workers observed; sampled host CPU 18.2/64 normalized core-equivalents.
+- Monitor exit 0, no new events, changed handoffs or ready T07 cards. No alert; ws and jobs unchanged.
+
 ## 2026-12-11 17:08:54 +08:00 | T077-T079 read-only heartbeat
 - Running: T077 it16 127.99 ns; T078 r3 it16 100.00 ns; T079 x9 replay 202.98 ns. 48 PLUTO ranks, 3 MPI launchers, no imaging/benchmark Python workers observed; sampled host use 39.9/64 core-equivalents.
 - Monitor exit 10: only NO PROGRESS on already-finished T079 x7. No changed handoffs or ready T07 cards on origin/ws; no alert or job changes.
