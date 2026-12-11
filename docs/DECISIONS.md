@@ -1319,3 +1319,18 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - α = 0.25 (T078 it16) PASSES (1e-16), so it is a valid trial;
   - α = 0.5 and α = 0.125 FAIL (relative pressure deviation 3.6e-4 and 8.9e-5). They were stopped at 60 and 50 ns with data kept and excluded, and are relaunched fresh as T081_a050_r2 and T081_a0125_r2 behind a mandatory pre-MPI blend check.
 - The merit validity guard wrongly assumed a uniform radial axis; G0wr is non-uniform by design. It is replaced by a check against the run's own grid.out centres (188/188). That is a guard correction, not a change to the metric.
+
+## 2026-12-11 20:20 UTC+8 — astra 1211-L round 2 outcome
+- Round 2 (on 495ad22d): NO-GO for acceptance.
+  - The uniform-grid blocker was already fixed in 85f8f004 (grid.out).
+  - Two false-acceptance paths were found: a rank or a shared time slice missing from every rank, and NaN driving pressure giving Φ = 0.
+  - Majors: loose blend tolerances; record identity matched on the path tail only; a non-numeric rank file read; the forensic override honoured during scoring; ledger stops not specified.
+- All are fixed in code and in PREREG A3:
+  - returncode and budget history checks;
+  - rank ids 0..N−1 and analysis times matched against the budget;
+  - source validation and finite components;
+  - full-path record matching, with the run's own source only;
+  - a strict reader;
+  - per-node blend tolerance;
+  - named ledger stops inside the gate.
+- This is the second round on this issue. There is no disagreement left, but the fixes have not been independently verified, so per the charter a fresh blind reviewer gets no prior context and verifies the tool, and Codex re-scores the seed on real data. No acceptance decision until both are clean.

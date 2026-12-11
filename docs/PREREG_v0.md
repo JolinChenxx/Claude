@@ -895,3 +895,24 @@ Purpose: replace the fixed-relaxation Picard iteration (relax 0.25), whose itera
 - **Re-declaration trigger for Stage 0, frozen before T080 is read.** Let A be the legacy feedback and C the full-cadence observer. On the common support of A, C and x_p, with annulus-time trapezoid weights w, re-declare the observation convention if 2 Σ w (F_C − F_A)² > Σ w (F_A − x_p)². Report the excluded weight. If the common support is below 95% of the target grid, the Stage 0 result is inconclusive and the convention is not changed.
 - **Evaluation budget.** The 12-evaluation cap counts the seed and every completed trial, including concurrent siblings.
 - **Required conservation checks:** the v1x9 Cu-mass ledger closes to within 1% of the source mass, and the wall-PE unplaced mass and energy are each below 1% of the admitted PE.
+
+### P2-SR amendment A3: declared 2026-12-11 ~20:20 (UTC+8), after astra 1211-L round 2 and before any acceptance decision
+- **Validity of an evaluation.** An evaluation is valid only if all of the following hold:
+  - its own convergence record, matched by canonical full path, has returncode 0;
+  - the budget.csv `t_ns` history is finite and ends at tstop;
+  - the rank feedback files are numbered 0..N−1 and have identical analysis histories;
+  - every budget analysis time from the first feedback time onward appears in the feedback;
+  - the feedback radii match the run's `grid.out` cell centres one-to-one;
+  - the driving source axes are strictly increasing, its field shapes match, and the fields are finite and in bounds;
+  - both merit components are finite.
+
+  Acceptance scoring uses the strict reader: numeric rank files only, and the forensic override is ignored. It always uses the run's own source.
+- **Blend check, per node:** |Δtrans| ≤ 1e-12 and |Δpwall| ≤ 1e-3 Pa + 1e-9·|expected|, with identical axes.
+- **Stage 0 support.** The 95% common-support threshold is measured in annulus-time trapezoid weight.
+- **Ledger stops,** evaluated at the last budget row of the evaluation:
+  - Cu closure |M_Cu − M_src| / M_src < 1%;
+  - M_pe_unplaced / M_pe < 1%;
+  - Ekin_pe_unplaced / Ekin_pe < 1%;
+  - a zero denominator passes only if its numerator is also zero; a missing column fails.
+
+  These are part of the gate (`gate["ledger"]`), so a failing ledger blocks convergence.

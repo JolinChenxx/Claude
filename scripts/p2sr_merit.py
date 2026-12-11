@@ -46,22 +46,56 @@ def _tail(p) -> tuple:
     return tuple(parts[-2:])
 
 
-def check_run(run: Path) -> dict:
-    """Run validity (astra 1211-L): solver reached tstop; every rank file has the same analysis history; the radial
-    axis has no missing column (uniform spacing); no segmented history."""
+def _canon(p) -> str:
+    return str(p).replace("\\", "/").rstrip("/").lower()
+
+
+def check_run(run: Path, record: dict | None) -> dict:
+    """Run validity (astra 1211-L r2): recorded solver exit 0; finite budget history ending at tstop; rank files
+    numbered 0..N-1 with identical analysis histories equal to the budget analysis times (seconds); radial coverage
+    checked separately against grid.out."""
+    if record is None or record.get("returncode") != 0:
+        raise ValueError(f"{run}: no matching convergence record with returncode 0")
     ini = (run / "pluto.ini").read_text(errors="replace").split("\n")
     tstop = float(next(ln.split()[1] for ln in ini if ln.strip().startswith("tstop")))
     bud = np.genfromtxt(run / "budget.csv", delimiter=",", names=True)
-    t_end = float(np.atleast_1d(bud[bud.dtype.names[0]])[-1])
-    if t_end < tstop * (1 - 1e-6):
-        raise ValueError(f"{run}: solver did not reach tstop ({t_end} < {tstop} ns)")
-    hist = []
-    for f in sorted(run.glob("surftrans_[0-9]*.txt")):
-        a = np.loadtxt(f, ndmin=2)
-        hist.append(np.unique(a[:, 0]) if a.size else np.array([]))
-    if not hist or any(len(h) != len(hist[0]) or not np.array_equal(h, hist[0]) for h in hist):
+    if bud.dtype.names[0] != "t_ns":
+        raise ValueError(f"{run}: budget.csv first column is {bud.dtype.names[0]!r}, expected t_ns")
+    tb = np.atleast_1d(bud["t_ns"]).astype(float)
+    if not np.all(np.isfinite(tb)) or abs(tb[-1] - tstop) > 1e-6 * tstop:
+        raise ValueError(f"{run}: budget history not finite or does not end at tstop ({tb[-1]} vs {tstop} ns)")
+    files = sorted(f for f in run.glob("surftrans_[0-9]*.txt") if f.stem.split("_", 1)[1].isdigit())
+    ids = [int(f.stem.split("_", 1)[1]) for f in files]
+    if ids != list(range(len(ids))) or not ids:
+        raise ValueError(f"{run}: rank feedback files are not 0..N-1 ({ids[:5]}...)")
+    hist = [np.unique(np.loadtxt(f, ndmin=2)[:, 0]) for f in files]
+    if any(len(h) != len(hist[0]) or not np.array_equal(h, hist[0]) for h in hist):
         raise ValueError(f"{run}: rank feedback files have different analysis histories")
-    return {"tstop_ns": tstop, "budget_t_end_ns": t_end, "n_rank_files": len(hist), "n_analysis": len(hist[0])}
+    # every budget analysis time at or after the first feedback time must appear in the feedback (print precision)
+    tf = hist[0]
+    need = tb[tb * 1e-9 >= tf[0] * (1 - 1e-6)] * 1e-9
+    j = np.clip(np.searchsorted(tf, need), 0, len(tf) - 1)
+    jm = np.clip(j - 1, 0, len(tf) - 1)
+    near = np.minimum(np.abs(tf[j] - need), np.abs(tf[jm] - need))
+    if np.any(near > 1e-6 * np.maximum(need, 1e-12)):
+        raise ValueError(f"{run}: {int((near > 1e-6 * np.maximum(need, 1e-12)).sum())} budget analysis times missing from feedback")
+    return {"tstop_ns": tstop, "budget_t_end_ns": float(tb[-1]), "n_rank_files": len(files), "n_analysis": len(tf)}
+
+
+def ledger(run: Path) -> dict:
+    """Named conservation checks (PREREG P2-SR A3), evaluated at the last budget row."""
+    bud = np.genfromtxt(run / "budget.csv", delimiter=",", names=True)
+    last = {k: float(np.atleast_1d(bud[k])[-1]) for k in bud.dtype.names}
+    def ratio(a, b):
+        if a not in last or b not in last:
+            return None
+        return 0.0 if last[b] == 0.0 and last[a] == 0.0 else (abs(last[a]) / last[b] if last[b] > 0 else float("inf"))
+    out = {"Cu_closure": None if "M_Cu" not in last or "M_src" not in last or last["M_src"] <= 0
+           else abs(last["M_Cu"] - last["M_src"]) / last["M_src"],
+           "pe_mass_unplaced": ratio("M_pe_unplaced", "M_pe"),
+           "pe_ekin_unplaced": ratio("Ekin_pe_unplaced", "Ekin_pe")}
+    out["pass"] = all(v is not None and v < 0.01 for v in out.values())
+    return out
 
 
 def grid_centres_x1(run: Path) -> np.ndarray:
@@ -90,12 +124,35 @@ def project(d, key, tg, rg):
     return f(np.stack([T, R], -1))
 
 
+def _record(run: Path):
+    cc = run / "convergence_check.json"
+    if not cc.exists():
+        return None
+    recs = json.loads(cc.read_text())
+    recs = recs if isinstance(recs, list) else [recs]
+    match = [r_ for r_ in recs if r_.get("dir") and _canon(r_["dir"]) == _canon(run)]
+    if len(match) != 1:
+        raise ValueError(f"{run}: convergence_check.json has {len(match)} records whose dir is this run")
+    return match[0]
+
+
 def evaluate(run: Path, source: Path | None = None) -> dict:
-    source = source or run / "source" / "target_source.npz"
+    if source is not None and _canon(source) != _canon(run / "source" / "target_source.npz"):
+        raise ValueError("acceptance scoring uses the run's own source/target_source.npz only")
+    source = run / "source" / "target_source.npz"
     x = np.load(source)
-    tg, rg = x["t"], x["r"]
-    validity = check_run(run)
-    fb = read_surftrans(run)   # read-only: nothing in run/ is written
+    tg, rg = np.asarray(x["t"], float), np.asarray(x["r"], float)
+    xt = np.asarray(x["trans_used"], float)
+    xp = np.asarray(x["pwall_used"], float)
+    if not (np.all(np.diff(tg) > 0) and np.all(np.diff(rg) > 0)):
+        raise ValueError(f"{source}: target axes not strictly increasing")
+    if xt.shape != (len(tg), len(rg)) or xp.shape != xt.shape:
+        raise ValueError(f"{source}: field shapes {xt.shape}/{xp.shape} do not match axes")
+    if not (np.isfinite(xt).all() and np.isfinite(xp).all() and (xt >= 0).all() and (xt <= 1).all() and (xp >= 0).all()):
+        raise ValueError(f"{source}: driving fields non-finite or out of bounds")
+    rec = _record(run)
+    validity = check_run(run, rec)
+    fb = read_surftrans(run, strict=True)   # read-only: nothing in run/ is written
     if fb is None:
         raise FileNotFoundError(f"{run}: no surftrans feedback")
     if "pwall" not in fb:
@@ -111,30 +168,21 @@ def evaluate(run: Path, source: Path | None = None) -> dict:
     # Use the same map here and report how much of the target grid relies on that fill (declared in P2-SR).
     outside = ~(np.isfinite(Ft) & np.isfinite(Fp))
     Ft, Fp = np.where(np.isfinite(Ft), Ft, 1.0), np.where(np.isfinite(Fp), Fp, 0.0)
-    xt = np.asarray(x["trans_used"], float)
-    xp = np.asarray(x["pwall_used"], float)
     dt_, dp_ = Ft - xt, Fp - xp
     W = trap_dt(tg)[:, None] * ring_area(rg)[None, :]
     W = W / W.sum()
     rms_t = float(np.sqrt((W * dt_ ** 2).sum()))
     rms_p = float(np.sqrt((W * (dp_ / P_STAR) ** 2).sum()))
-    out = {"run": str(run), "source": str(source), "validity": validity,
+    if not (np.isfinite(rms_t) and np.isfinite(rms_p)):
+        raise ValueError(f"{run}: non-finite merit components")
+    out = {"run": str(run), "source": str(source), "validity": validity, "ledger": ledger(run),
            "Phi": max(rms_t, rms_p), "rms_trans_defect": rms_t, "rms_p_over_pstar": rms_p,
            "pwall_rel_l2": float(np.linalg.norm(dp_) / max(np.linalg.norm(Fp), 1.0)),
            "pwall_max_diff_Pa": float(np.abs(dp_).max()),
            "fill_fraction_annulus_time": float((W * outside).sum()),
            "feedback_t_range_s": [float(fb["t"][0]), float(fb["t"][-1])], "target_t_range_s": [float(tg[0]), float(tg[-1])]}
-    out["abs_diff_pct_same_run"] = None
-    out["vapour_mass_kg"] = None
-    cc = run / "convergence_check.json"
-    if cc.exists():
-        recs = json.loads(cc.read_text())
-        recs = recs if isinstance(recs, list) else [recs]
-        match = [r_ for r_ in recs if r_.get("dir") and _tail(r_["dir"]) == _tail(run)]
-        if len(match) != 1:
-            raise ValueError(f"{run}: convergence_check.json has {len(match)} records for this run")
-        out["abs_diff_pct_same_run"] = match[0].get("abs_diff_pct")
-        out["vapour_mass_kg"] = match[0].get("total_source_mass_kg")
+    out["abs_diff_pct_same_run"] = rec.get("abs_diff_pct")
+    out["vapour_mass_kg"] = rec.get("total_source_mass_kg")
     out["evidence_missing"] = [k for k in ("abs_diff_pct_same_run", "vapour_mass_kg") if out[k] is None]
     return out
 
@@ -149,6 +197,7 @@ def gate(ev: dict, prev_accepted_mass_kg: float | None) -> dict:
         raise ValueError("previous accepted vapour mass must be positive")
     g["|mass change|<10%"] = (m is not None and prev_accepted_mass_kg is not None
                               and abs(m / prev_accepted_mass_kg - 1.0) < 0.10)
+    g["ledger"] = bool(ev.get("ledger", {}).get("pass"))
     g["all"] = all(g.values())
     return g
 

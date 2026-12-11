@@ -5,7 +5,7 @@ Usage: python scripts/p2sr_blend_check.py SEED_RUN_DIR TRIAL_SOURCE_NPZ ALPHA [-
   SEED_RUN_DIR      the seed hydro run (its source/target_source.npz is x; its feedback gives F(x))
   TRIAL_SOURCE_NPZ  target_source.npz of the trial (trans_used, pwall_used)
   --archive         use this surface_transmission.npz for F instead of re-merging the raw rank files
-Prints max abs/rel deviations; exit 1 if trans deviates by > 1e-9 or pwall by > 1e-6 relative.
+Per node: trans |err| <= 1e-12; pwall |err| <= 1e-3 Pa + 1e-9 |expected| (exact axes required); exit 1 otherwise.
 """
 from __future__ import annotations
 
@@ -34,13 +34,18 @@ def main(argv=None):
     Ft = np.nan_to_num(project(fb, "trans", tg, rg), nan=1.0)
     Fp = np.nan_to_num(project(fb, "pwall", tg, rg), nan=0.0)
     y = np.load(a.trial_source)
-    if y["t"].shape != tg.shape or not np.allclose(y["t"], tg) or not np.allclose(y["r"], rg):
-        print("FAIL: trial target grid differs from the seed grid"); sys.exit(1)
+    if not (np.array_equal(y["t"], tg) and np.array_equal(y["r"], rg)):
+        print("FAIL: trial target axes are not identical to the seed axes"); sys.exit(1)
+    if y["trans_used"].shape != x["trans_used"].shape or y["pwall_used"].shape != x["pwall_used"].shape:
+        print("FAIL: field shapes differ"); sys.exit(1)
     et = np.abs(y["trans_used"] - (x["trans_used"] + a.alpha * (Ft - x["trans_used"])))
     ep = np.abs(y["pwall_used"] - (x["pwall_used"] + a.alpha * (Fp - x["pwall_used"])))
-    rel_p = float(ep.max() / max(np.abs(Fp).max(), 1.0))
-    print(f"alpha={a.alpha}: max|d trans|={et.max():.3e}  max|d pwall|={ep.max():.3e} Pa (rel {rel_p:.3e})")
-    ok = et.max() <= 1e-9 and rel_p <= 1e-6
+    # per-node tolerance (astra 1211-L r2): trans |err| <= 1e-12; pwall |err| <= 1e-3 Pa + 1e-9 |expected|
+    exp_p = x["pwall_used"] + a.alpha * (Fp - x["pwall_used"])
+    bad_p = ep > 1e-3 + 1e-9 * np.abs(exp_p)
+    print(f"alpha={a.alpha}: max|d trans|={et.max():.3e}  max|d pwall|={ep.max():.3e} Pa  nodes out of tol: "
+          f"trans {(et > 1e-12).sum()}, pwall {bad_p.sum()}")
+    ok = et.max() <= 1e-12 and not bad_p.any()
     print("PASS" if ok else "FAIL")
     sys.exit(0 if ok else 1)
 

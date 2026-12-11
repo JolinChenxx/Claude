@@ -203,13 +203,17 @@ def make_ini(case_cfg: dict, level: str, nec: str, tstop_ns: float, src_on: int,
     return "\n".join(L) + "\n"
 
 
-def read_surftrans(run_dir: Path):
-    """Validated in-memory merge of surftrans_*.txt (no file is written). Returns dict(t, r, trans[, pwall]) or None."""
+def read_surftrans(run_dir: Path, strict: bool = False):
+    """Validated in-memory merge of the numeric rank files surftrans_NNN.txt (no file is written).
+    strict=True (acceptance scoring) ignores the forensic LIPSIM_ALLOW_INCOMPLETE_FEEDBACK override.
+    Returns dict(t, r, trans[, pwall]) or None."""
     # astra 1211-I (guard from fix/1209D 91561f30): refuse segmented/rollback feedback histories
     if any(run_dir.glob("surftrans_seg*.txt")):
         raise RuntimeError(f"{run_dir}: segmented surftrans history present; merge of restarted runs is not supported")
     rows = []
-    for f in sorted(run_dir.glob("surftrans_*.txt")):
+    for f in sorted(run_dir.glob("surftrans_[0-9]*.txt")):
+        if not f.stem.split("_", 1)[1].isdigit():   # v1x9 rule: numeric rank files only (astra 1211-L r2)
+            continue
         a = np.loadtxt(f, ndmin=2)
         if a.size:
             rows.append(a)
@@ -218,7 +222,7 @@ def read_surftrans(run_dir: Path):
     a = np.concatenate(rows)
     # astra 1211-J: invalid feedback must not be published (a hole became trans=1, pwall=0; a conflicting duplicate
     # silently overwrote its predecessor). Escape hatch for forensic merges only: LIPSIM_ALLOW_INCOMPLETE_FEEDBACK=1.
-    allow = os.environ.get("LIPSIM_ALLOW_INCOMPLETE_FEEDBACK") == "1"
+    allow = (not strict) and os.environ.get("LIPSIM_ALLOW_INCOMPLETE_FEEDBACK") == "1"
     if not np.all(np.isfinite(a)):
         raise ValueError(f"{run_dir}: non-finite values in surftrans feedback")
     # astra 1211-L: coordinates are used exactly as printed (as v1x9 does); rounding SI seconds to 12 decimals moved
