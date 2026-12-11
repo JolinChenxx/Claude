@@ -1334,3 +1334,9 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - per-node blend tolerance;
   - named ledger stops inside the gate.
 - This is the second round on this issue. There is no disagreement left, but the fixes have not been independently verified, so per the charter a fresh blind reviewer gets no prior context and verifies the tool, and Codex re-scores the seed on real data. No acceptance decision until both are clean.
+
+## 2026-12-11 21:20 UTC+8 — P2-SR α = 1/4 trial (T078 it16) evaluated; blind verification NO-GO
+- Merit: Φ 0.04485 vs seed 0.04904 (−8.5%), which meets the sufficient decrease (≤ 0.04781). Ledger passes (Cu closure 3.5e-6, no PE loss). Gate: energy +5.76% (fail), mass −7.4% vs seed (pass), pwall_rel_l2 0.460 (fail), transmission RMS 0.024 (pass).
+- Images vs T078 it15: 80–250 0.26 (it15 0.25), L730/L300 0.176 (0.201), τ 262 (253), shock 0.088 (0.096), n_sat 520/360/0/0. Close to it15, with no swing: the safeguarded step damps the two-cycle seen with relax 0.25 Picard. (Formally this is the same update, but here it is checked against the merit.)
+- Not accepted yet. α = 1/2 takes precedence if it passes, and the acceptance tool failed blind verification (round 3): incomplete feedback passing on the first surviving time, an --archive bypass, a --json overwrite, no source-binary hash binding, and decision logic not enforced. It is being rewritten as a single strict decision tool.
+- Outlook, recorded honestly: Φ falls about 8% per step, while the unweighted pwall_rel_l2 does not move (0.457 → 0.460). Reaching < 0.10 within the 12-evaluation cap looks unlikely unless Stage 0 shows that most of that residual is observational.
