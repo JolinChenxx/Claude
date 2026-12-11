@@ -1,3 +1,7 @@
+## 2026-12-11 22:02:41 +08:00 | T081 A5 verification
+- Four dispatch checks and both scores passed at 2316ed8d, including it16 with the new manifest and A5 history checks. Outputs pushed to ws at 72ee6e9c. No new run launched.
+- 64/64 live PLUTO ranks; latest budgets: T078 it17 103.0 ns, T081 a050 r2 267.5 ns, a0125 r2 90.0 ns, T080 replay 308.0 ns. No job changed.
+
 ## 2026-12-11 21:39:23 +08:00 | PlasmaPlume heartbeat
 - 64/64 live PLUTO ranks; sampled solver CPU 46.9/64 core-equivalents. No imaging or benchmark workers identified.
 - Latest budgets: T078 it17 8.499809e+001 ns; T080 replay 1.759885e+002 ns; T081 a050 r2 1.934832e+002 ns; T081 a0125 r2 8.099894e+001 ns.
