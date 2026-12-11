@@ -1,4 +1,9 @@
-﻿## 2026-12-11 14:11:48 +08:00 | T077-T079 read-only heartbeat
+## 2026-12-11 14:39:28 +08:00 | T077-T079 read-only heartbeat
+- T077 r25 it16 / T078 r3 it16 / T079 x7 and x9 replays: 64/64 PLUTO ranks, sampled solver CPU use 51.5 CPU equivalents / 64 physical cores; no imaging or benchmark workers.
+- Latest t_ns: T077 46.49983; T078 45.99916; T079 x7 248.4939, x9 54.49944.
+- Monitor exit 0, no new events or ready task cards; T079 handoff already notified. No jobs or ws files changed.
+
+## 2026-12-11 14:11:48 +08:00 | T077-T079 read-only heartbeat
 - Stage: T077 it16 / T078 it16 / T079 replays; 64 live PLUTO ranks, measured aggregate CPU counter 2410/64 (counter unreliable).
 - Latest t_ns: T077\pe2_thin_G0wr_r25\it16=2.849923e+001; T078\pe2_thin_G0wr_v1x9_r3\it16=3.049981e+001; T079_replay_x7=1.414842e+002; T079_replay_x9=4.299971e+001; monitor exit 0, EVENTS: none.
 - T079 guard-check handoff notified main thread; no jobs or ws files changed.
