@@ -1355,3 +1355,42 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - Minors: forward.py line selection by centre and the empty-band IndexError; air vs vacuum λ (0.03%). Deferred, logged.
   - Pressure gate verdict: reachable in principle at a fixed point; reachability from it15 within 12 evaluations is undetermined. Diagnostic requested: N(t)/D(t) early/late split of the pwall defect for it15 and it16, as a Codex card after the A7 re-scores.
 - The acceptance decision waits for the A7 re-score and its verification in astra 1211-N.
+
+## 2026-12-12 07:05 (UTC+8): A7 records → round 0 step it16, round 1 dispatched; astra 1211-N NO-GO for `decide`
+- **A7 re-score of the five evaluations** (results/T081/rescore_a7.md). All ledgers pass; all histories have 1602 budget and 1601 feedback rows at 800 ns.
+
+  | Evaluation | Φ | Energy mismatch | pwall_rel_l2 |
+  |---|---:|---:|---:|
+  | it15 (seed) | 0.04904 | −6.5% | 0.457 |
+  | α=1/2 r2 | 0.07938 | −37.3% | 0.567 |
+  | α=1/4 it16 | 0.04485 | +5.8% | 0.460 |
+  | α=1/8 r2 | 0.03735 | +12.6% | 0.426 |
+  | it17 (α=1/4 from it16) | 0.05831 | −21.6% | 0.494 |
+- **Round 0 step (by the declared rule).**
+  - α=1/2 fails Armijo (0.0794 > 0.0466).
+  - α=1/4 passes. it16 is the round 0 step, although α=1/8 has a lower Φ: the rule takes the first passing α.
+  - The gate fails on pwall and on energy.
+- **Round 1.** it17 fails Armijo (0.0583 > 0.0437). α=1/2 and α=1/8 from it16 are dispatched in parallel. α=1/16 waits for both. That makes 7 of 12 evaluations.
+- **Reading.** Energy mismatch and pwall are not monotone in α, which points to a strongly nonlinear or noisy map.
+- **pwall defect split (results/T081/pwall_defect_split.md).**
+  - 98–99% of the defect lies after 30 ns, so it is NOT an early ignition spike. It persists over the plume lifetime, near the axis (rings 1–6).
+  - Late relative defect: 0.459 for it15, 0.461 for it16.
+  - Stage 0 (T080 replay, finished at 800 ns) now decides whether this is observation and cadence error, which triggers the A2 re-declaration, or genuine coupling. The Stage 0 script fix is the critical path.
+- **astra 1211-N (43656d5d, image/forward+run+camera): NO-GO for `decide` as an automatic judge.**
+  - BLOCKERS: an omitted or null completed sibling can hide a ledger failure, so a dispatch inventory is needed; `invalid` can be issued without terminal evidence.
+  - Majors:
+    - campaign settings (tstop, cadence, grid, ranks, build) are not bound;
+    - the dt < Δt assumption is unverified;
+    - the dispatch digest is not taken from one snapshot;
+    - the energy % is not cross-checked against budget joules;
+    - PE cumulative monotonicity is not checked;
+    - Stage 0 (open);
+    - forward.py filter-edge line power (outside-centre wings omitted; thin path counts out-of-band wings): single-cell estimates are +3.2% / −20.4% / +5.8% for filters a/b/c;
+    - run.py image_summary P1/P2 fits on pre-gain L_radiance rather than camera L. The scorecard uses camera L, so registered metrics are unaffected.
+  - Minors: an empty band, gain fallback, rebin edge, and the segment filename parser.
+  - Confirmed correct: A7 record checksums, seed binding, α order and cap replay, scheduler semantics, units, quadrature, ledger, gate, and camera metrics (29 experimental frames reproduced).
+- **Commander decision.**
+  - The real chain is small and fully audited by hand: every sibling is present; no invalid records; identical campaign settings in every history (800 ns, 0.5 ns, 1602/1601 rows); every manifest is bound.
+  - None of the 1211-N false-acceptance paths applies to it. The round decisions above stand on the audited records.
+  - The tool fixes (inventory, invalid evidence, campaign binding, snapshot digest, energy cross-check, PE monotonicity) go in A8 before any convergence claim.
+  - The forward.py band-edge issue is an imaging convention change (major). It is logged for a separate PREREG with an A/B test and is not mixed into P2-SR.
