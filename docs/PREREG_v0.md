@@ -858,3 +858,24 @@ Purpose: replace the fixed-relaxation Picard iteration (relax 0.25), whose itera
 - The v1x9 MPI wall-PE tests are reconciled (T079 item 3).
 - The Stage 0 result is recorded.
 - astra re-reviews this section and the implementation.
+
+### P2-SR amendment A1: declared 2026-12-11 ~18:40 (UTC+8), before any Stage 1 trial (user direction)
+- **User direction (2026-12-11):** T078 r3 it15 (v1x9) is the reference result. The goal is now a converged target–hydro coupling: the numerical/physical gate, not further image matching.
+- **Seed.** The seed is T078 r3 it15:
+  - its input x = (trans_used, pwall_used) from its target_source.npz;
+  - its completed hydro evaluation F(x).
+
+  No new seed run is needed. Φ(seed) is computed with scripts/p2sr_merit.py.
+- **Trials.** The existing relaxation in target/build.py builds x + α d for α = picard_relax:
+  - transmission: relax·F + (1−relax)·trans_used;
+  - pressure: relax·F_p + (1−relax)·pwall_used.
+
+  The trials are therefore ordinary build.py continuations from the it15 run directory with picard_relax = α. No new coupling code is needed.
+  - The already running T078 r3 it16 (relax 0.25 from it15) is the α = 1/4 trial.
+  - The trials α = 1/2, 1/4 and 1/8 may run concurrently. The accepted step is still the first α in the order 1/2, 1/4, 1/8, 1/16 that meets the sufficient-decrease test, so concurrency changes the wall time, not the decision.
+  - α = 1/16 is run only if 1/2, 1/4 and 1/8 all fail.
+- **Observation convention.** Stage 1 uses v1x9's existing feedback convention: surftrans at analysis cadence, and pre-source pressure on an exposed floor or the first exposed gas cell otherwise.
+  - The map F is exactly the one build.py applies, including its fill (trans 1, pwall 0) outside the feedback support. p2sr_merit.py reports that fill fraction.
+  - Stage 0 (T080) runs in parallel as a check. If it shows that the convention changes the pressure defect materially (more than half of the squared defect), the chain is re-declared before any convergence claim.
+- **Merit and gate.** Merit and gate are as declared above. Every residual is computed by scripts/p2sr_merit.py from the same hydro run. Energy comes from that run's convergence_check, and mass from the previous accepted input.
+- **Review.** astra reviews this amendment and p2sr_merit.py in parallel with the trials. No acceptance decision is taken before that review.

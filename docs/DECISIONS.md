@@ -1288,3 +1288,14 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - On the workstation, with production tables, at 2 and 4 ranks: 9 of 10 cases pass. Annular closure matches the analytic value exactly (4.2308e-18 kg); split order, refill, substep and restart refill all pass. The 6/10 failures seen in the 1211-J review were environment- or fixture-specific and did not reproduce.
 - The one failing case is an even-step restart with E_wall_unplaced −1.48e-26 J vs −2.96e-26 J. It is a rounding-level residual in a diagnostic counter near zero, judged against atol 1e-32 J; all five state fields agree to ≤2e-15. It is classed as a minor test-tolerance issue, not a physics defect. It also concerns restarts only, and production uses fresh runs.
 - Decision: v1x9 (91561f30) is the production build for the deliverable line (T078 and P2-SR), fresh runs only, consistent with the 1210-E scoped GO. P2-SR Stage 0 (the observation replay) needs read-only pressure instrumentation in the v1x9 C code; this is the next code task, and astra reviews it before the run.
+
+## 2026-12-11 18:40 UTC+8 — USER: T078 r3 it15 is the reference; the goal is coupling convergence
+- User (verbatim): "我感觉t078 r3 it15的结果是目前最好的，前期表现非常好，后期的差异几乎是肉眼不可见的。以这一结果为标准继续尝试，目标就做到数据、实际物理上耦合收敛即可"
+- Accordingly:
+  - T078 r3 it15 (v1x9) is the reference result and the P2-SR seed. The deliverable is a converged target–hydro coupling, i.e. passing the declared gate twice, on v1x9 starting from it15. Images of each accepted state are compared with T078 it15.
+  - PREREG P2-SR amendment A1: trials are build.py continuations with picard_relax = α; T078 it16 is the α = 1/4 trial; α = 1/2 and 1/8 run concurrently.
+- Stopped as superseded (standing authority; data kept):
+  - T077 it16 (v1x7 chain, frozen by the 1211-K blockers);
+  - T079 x9 replay (the v1x7 vs v1x9 question is moot now that v1x9 is the line; Stage 0 re-runs the same source with the observer).
+
+  The freed 32 cores go to the α = 1/2 and 1/8 trials. T080 Stage 0 takes the next 16.
