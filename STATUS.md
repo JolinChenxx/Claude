@@ -1,3 +1,8 @@
+## 2026-12-11 09:09:50 +08:00 | PlasmaPlume workstation heartbeat
+- it13c frames, shock scorecard, corrected convergence, and handoff pushed to ws (776b0c60).
+- T078 r3 it14 finished at 800 ns with MPI rc 0; strict band-b imaging launched on 16 workers (wrapper PID 48192). T078 it15 already running (2.849930e+001 ns); T077 it14c 6.049954e+001 ns, it15 8.149934e+001 ns.
+- 48 live PLUTO ranks + 16 imaging workers configured. 1210-H diagnostics deferred while imaging uses spare slots. No jobs stopped; T075 untouched.
+
 ## 2026-12-11 09:08:16 +08:00 | PlasmaPlume workstation heartbeat
 - Solving: T077 it14c 59.49928 ns, T077 it15 80.99926 ns, T078 r3 it15 26.99966 ns. T078 r3 it14 finished at 800 ns (rc 0); notified main thread.
 - 48/64 solver slots (48 PLUTO ranks, no imaging or active benchmark workers); sampled CPU 51.5% (~33/64 core equivalents).
