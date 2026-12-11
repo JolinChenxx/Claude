@@ -1,6 +1,11 @@
-﻿## 2026-12-11 10:38:43 +08:00 | PlasmaPlume workstation heartbeat
+## 2026-12-11 11:04:48 +08:00 | T079 workstation heartbeat
+- Strict feedback merge passed on copies of it13c, it14b and T078 r3 it14; pressure history available for all three. Focused tests: 14 passed with the runtime DLL directory on PATH.
+- T079 fixed-source replay started (wrapper PID 53556), no Picard update; t_ns=2.349568e+001. 64/64 live PLUTO ranks; second replay waits for 16 free slots. T075 untouched.
+
+## 2026-12-11 10:38:43 +08:00 | PlasmaPlume workstation heartbeat
 - Active: T077 it15 = 237.981 ns; T077 r36 retry1 it14 = 92.498 ns; T078 r3 it15 = 71.500 ns. Monitor exit 10: new FINISHED T077 diagnostics, T078 it14 shock; NO PROGRESS T078 it14 (800 ns, completed).
 - Measured: 48 live PLUTO ranks; three MPI launchers. Core allocation status needs wrapper/worker attribution; no imaging/benchmark workers identified by process names. No T07 ready card or new handoff.
+
 ## 2026-12-11 10:11:16 +08:00 | PlasmaPlume workstation heartbeat
 - T078 r3 it14 frames, shock scorecard, corrected convergence and handoff pushed to ws (b67bfc33).
 - 48/64 solver ranks live; t_ns it14c / it15 / T078 r3 it15 = 8.199887e+001 / 1.394907e+002 / 5.949974e+001. 1210-H diagnostics launched (PID 43896, up to four CPU workers).
