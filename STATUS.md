@@ -1,12 +1,16 @@
-﻿## 2026-12-12 04:40:12 +08:00 | PlasmaPlume T080/T081 heartbeat
+﻿## 2026-12-12 05:11:27 +08:00 | PlasmaPlume read-only heartbeat
+- monitor.py exit 0; new event lines: 0. Handoff inbox: 7; ready T07 cards: 0. No workstation actions taken.
+- Active stage: T080/T081 orchestration and replay verification; 0 PLUTO ranks, 0 imaging/benchmark workers; measured aggregate workload CPU approximately 0.1/64 physical cores.
+- Latest budget t_ns by recent active outputs: 
+replay=800; it16=800; it17=800; it16=800; it16=800; it16=60.49834; it16=50.49971; smoke_on_20ns=20; smoke_off_20ns=20; T079_replay_x9=642.4932; it16=480.4829; test_moving_wall_restart_requi0=0.0003
+.
+
 - T080 stage0 active; T081 a0125/a050 runs active. Monitor exit 0, EVENTS: none; inbox empty and no T07 ready cards available on origin/ws.
 - Measured PLUTO MPI ranks: 0 observed; Python worker processes: 2. T080 replay latest t_ns=800; T081 active branches t_ns=50.5 and 60.5; replay branches=800.
-## 2026-12-12 04:11:32 +08:00 | PlasmaPlume read-only heartbeat
 - Routine event-trigger check: monitor.py exit 0; EVENTS none (no fresh alerts). No handoff/to_codex files; no T07* ready card. No message queued to the main thread.
 - Active stage: T080 Stage 0 replay finished at 800 ns; T080 supervisor and capacity worker processes remain. PLUTO ranks 0; imaging/benchmark workers 0. Measured workload CPU 0/64 physical cores in a 2-second sample (PowerShell alone ~0.55 core).
 - Latest relevant budgets: T080 replay 800.0 ns; T081 a050_r2 800.0 ns; T081 a0125_r2 800.0 ns; T078 it17 800.0 ns. ws unchanged; pre-existing untracked files left untouched.
 
-## 2026-12-12 03:40:43 +08:00 | routine heartbeat
 - Monitor exit 0 (EVENTS none); no jobs or files changed. Pending handoffs remain in the repository; no new ready-card action was taken on a clean monitor pass.
 - Monitor snapshot: 16 PLUTO ranks active; T080 replay at 732.5 ns. T078 it17 and both T081 r2 trials show terminal budget rows at 800 ns; deferred follow-up awaits a monitor event/escalation.
 
