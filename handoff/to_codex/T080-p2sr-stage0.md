@@ -17,3 +17,17 @@ PREREG_v0 §P2-SR (declared 2026-12-11) Stage 0. This is diagnostic only: no Pic
 5. Push `results/T080/` and write `handoff/to_claude/T080-stage0.md`.
 
 Do not stop running jobs; T075 untouched. Use slots as they free; this has priority over any new v1x7 work. The v1x7 chain is frozen after it16.
+
+## Update 2026-12-12 08:00 (UTC+8): analysis with the fixed script
+- Pull ws. `scripts/p2sr_stage0.py` was rewritten after astra 1211-M/N:
+  - input binding to the run's own source/target_source.npz;
+  - end-step join for B;
+  - per-row radial interpolation for C;
+  - contributor cover classes;
+  - one common annulus × trapezoid mask with 95% support;
+  - an explicit A2 trigger verdict.
+- First run `pytest -q tests/test_p2sr_stage0.py tests/test_merge_surftrans_guard.py` and record the result.
+- Then, for the T080 observer-on replay at 800 ns, run `python scripts/p2sr_stage0.py <replay dir> --out results/T080/stage0_report.md`. Also run it on the observer-off twin if that twin has obs files; it should not have them, in which case just note that.
+- Observer identity: compare the observer-on and observer-off budget.csv and surftrans files byte for byte, or report the max relative difference. Record the result in results/T080/observer_identity.md.
+- If the script raises, hand off the message verbatim. Do not work around it.
+- Hand off `T080-stage0.md` with the report. This is cheap (Python only).

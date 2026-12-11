@@ -1,5 +1,5 @@
-"""P2-SR Stage 0 analysis on synthetic data: with x_p = 0.9 F_p everywhere, all three projections must give
-pwall_rel_l2 ~= 0.1, and with no covered columns the covered share must be zero."""
+"""P2-SR Stage 0 analysis (scripts/p2sr_stage0.py) on synthetic runs: input binding, end-step join, per-row radial
+interpolation, contributor cover classes, common-mask support and the A2 trigger (reviews 1211-M / 1211-N)."""
 import importlib.util
 from pathlib import Path
 
@@ -12,34 +12,99 @@ spec = importlib.util.spec_from_file_location("p2sr_stage0", REPO / "scripts/p2s
 s0 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(s0)
 
+NS = 1e-9
+DX = 2.5          # um, cell width
+NR = 8
+RU = (np.arange(NR) + 0.5) * DX * 1e-6
+DT_STEP = 0.1 * NS
+T_END = 20 * NS
+
 
 def P(t, r):
-    return 1e8 * (1 + np.sin(t / 3e-9)) * np.exp(-(r / 20e-6) ** 2)
+    return 1e8 * (1.5 + np.sin(t / (3 * NS))) * np.exp(-(r / 12e-6) ** 2)
 
 
-def test_stage0_synthetic(tmp_path, capsys):
-    run = tmp_path / "run"
-    run.mkdir()
-    tg = np.arange(0, 20.0001, 0.05) * 1e-9
-    rg = np.linspace(0, 30e-6, 16)
+def make_run(tmp_path, *, legacy_scale=1.0, x_scale=0.9, obs_until=T_END, covered_cols=(), name="run"):
+    run = tmp_path / name
+    (run / "source").mkdir(parents=True)
+    with open(run / "grid.out", "w") as f:
+        f.write("# grid\n%d\n" % NR + "".join(f"{i + 1} {i * DX:.6e} {(i + 1) * DX:.6e}\n" for i in range(NR)))
+        f.write("1\n1 0 1\n")
+    tg = np.round(np.arange(0, 20.0001, 0.05), 6) * NS
+    rg = np.linspace(0, 18e-6, 10)
     T, R = np.meshgrid(tg, rg, indexing="ij")
-    np.savez(tmp_path / "src.npz", t=tg, r=rg, pwall_used=0.9 * P(T, R), trans_used=np.ones_like(T))
-    ru = (np.arange(12) + 0.5) * 2.5e-6
-    with open(run / "surftrans_000.txt", "w") as f:
-        for t in np.arange(0, 20.0001, 0.5) * 1e-9:
-            for r in ru:
-                f.write(f"{t:.6e} {r:.6e} 0.9 {P(t, r):.6e}\n")
+    np.savez(run / "source" / "target_source.npz", t=tg, r=rg, pwall_used=x_scale * P(T, R), trans_used=np.ones_like(T))
+    # observer: step k covers [k dt, (k+1) dt]; it reports the pressure at the step midpoint
+    steps = np.arange(0, int(round(T_END / DT_STEP)))
     with open(run / "obs_source_000.txt", "w") as f:
-        for t in np.arange(0, 20e-9, 0.013e-9):
-            for r in ru:
-                f.write(f"{t:.9e} 1.3e-11 {r:.6e} 0.9 {P(t + 0.65e-11, r):.6e} 0 0\n")
-    out = tmp_path / "rep.md"
-    s0.main([str(run), str(tmp_path / "src.npz"), "--out", str(out)])
-    rows = [ln for ln in out.read_text().splitlines() if ln.startswith("| A") or ln.startswith("| B") or ln.startswith("| C")]
-    assert len(rows) == 3
-    for ln in rows:
-        cells = [c.strip() for c in ln.strip("|").split("|")]
-        support, rel, share_cov = float(cells[1]), float(cells[2]), float(cells[4])
-        assert support > 0.9
-        assert abs(rel - 0.1) < 0.02, ln
-        assert share_cov == 0.0
+        for k in steps:
+            t0 = k * DT_STEP
+            if t0 + DT_STEP > obs_until + 1e-15:
+                break
+            for i, r in enumerate(RU):
+                c = int(i in covered_cols)
+                f.write(f"{t0:.9e} {DT_STEP:.6e} {r:.6e} 0.9 {P(t0 + 0.5 * DT_STEP, r):.6e} {c} {c}\n")
+    # legacy: analysis at t = 0 and every 0.5 ns; it retains the pre-source sample of the step ending at t
+    with open(run / "surftrans_000.txt", "w") as f:
+        for t in np.round(np.arange(0, 20.0001, 0.5), 6) * NS:
+            for r in RU:
+                v = P(max(t - 0.5 * DT_STEP, 0.0), r) * legacy_scale
+                f.write(f"{t:.6e} {r:.6e} 0.9 {v:.6e}\n")
+    return run
+
+
+def test_consistent_run_no_trigger(tmp_path):
+    res, _ = s0.analyse(make_run(tmp_path))
+    assert res["support_common"] > 0.95
+    assert res["verdict"].startswith("no trigger")
+    assert abs(res["C"]["rel_w"] - 0.1) < 0.02
+    assert res["B_ambiguous_matches"] == 0 and res["B_support_on_M"] > 0.95
+    assert res["A"]["share_exposed"] > 0.95 and res["A"]["share_covered"] == 0.0
+
+
+def test_convention_offset_triggers(tmp_path):
+    # the legacy writer reports 1.5x the observed step value; the input equals the observation
+    res, _ = s0.analyse(make_run(tmp_path, legacy_scale=1.5, x_scale=1.0))
+    assert res["verdict"].startswith("TRIGGER")
+
+
+def test_truncated_observer_is_inconclusive(tmp_path):
+    res, _ = s0.analyse(make_run(tmp_path, obs_until=8 * NS))
+    assert res["verdict"].startswith("INCONCLUSIVE")
+
+
+def test_source_binding(tmp_path):
+    run = make_run(tmp_path)
+    other = make_run(tmp_path, x_scale=0.8, name="other")
+    with pytest.raises(ValueError, match="byte-identical"):
+        s0.analyse(run, other / "source" / "target_source.npz")
+
+
+def test_end_step_join_picks_the_step_ending_at_analysis():
+    a = np.array([0.0, 1.0, 2.0]) * NS
+    obs = {"cols": {0: (a, np.full(3, 1.0 * NS), np.array([10.0, 20.0, 30.0]), np.array([0.0, 0.0, 1.0]))}}
+    pB, cB, n_amb = s0.field_B(np.array([1.0, 2.0, 5.0]) * NS, np.array([1e-6]), obs)
+    assert pB[0, 0] == 10.0 and pB[1, 0] == 20.0 and np.isnan(pB[2, 0])
+    assert cB[0, 0] == 0.0 and n_amb == 0
+
+
+def test_missing_last_interval_does_not_erase_supported_rows():
+    tg = np.arange(0, 10.0001, 1.0)
+    a = np.arange(0, 9.0)            # steps [k, k+1] for k < 9: the last interval [9, 10] is missing
+    w = np.ones_like(a)
+    obs = {"cols": {0: (a, w, np.full_like(a, 5.0), np.zeros_like(a)),
+                    1: (a, w, np.full_like(a, 5.0), np.zeros_like(a))}}
+    FC, _ = s0.field_C(obs, np.array([1.0, 2.0]), tg, np.array([1.0, 1.5, 2.0]))
+    assert np.all(FC[:-2] == 5.0)     # every cell with full support stays finite
+    assert np.isnan(FC[-1]).all()
+
+
+def test_mixed_stencil_is_mixed():
+    tg = np.arange(0, 4.0001, 1.0)
+    a = np.arange(0, 4.0)
+    w = np.ones_like(a)
+    obs = {"cols": {0: (a, w, np.full_like(a, 1.0), np.zeros_like(a)),      # exposed
+                    1: (a, w, np.full_like(a, 1.0), np.ones_like(a))}}      # covered
+    _, frac = s0.field_C(obs, np.array([1.0, 2.0]), tg, np.array([1.0, 1.5, 2.0]))
+    cls = s0.classify(frac)
+    assert (cls[:, 0] == 0).all() and (cls[:, 1] == 2).all() and (cls[:, 2] == 1).all()
