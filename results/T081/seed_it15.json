@@ -1,0 +1,18 @@
+{
+  "run": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+  "source": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15\\source\\target_source.npz",
+  "Phi": 0.04903853819790915,
+  "rms_trans_defect": 0.026605268026172354,
+  "rms_p_over_pstar": 0.04903853819790915,
+  "pwall_rel_l2": 0.45698765636767336,
+  "pwall_max_diff_Pa": 792741915.7060935,
+  "fill_fraction_annulus_time": 0.0006874570339353837,
+  "feedback_t_range_s": [
+    4.83e-10,
+    8e-07
+  ],
+  "target_t_range_s": [
+    0.0,
+    8.000000000000002e-07
+  ]
+}

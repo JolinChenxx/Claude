@@ -1,0 +1,6 @@
+# T081 — Stage 1 seed and dispatch
+
+- Reference T078 r3 it15: seed merit Φ = **0.04903853819790915**, pressure RMS / p* = 0.04903853819790915, transmission RMS = 0.026605268026172354; annulus-time fill fraction 0.0006874570339353837. See `seed_it15.json` for support and pressure defect.
+- T077 r25 it16 and T079 x9 were stopped, with last budget rows at **480.4829 ns** and **642.4932 ns** respectively: **superseded by user direction 12-11 18:40 / P2-SR A1**. All data retained; each run's job directory has an `operator_stop.json` record. This was not a solver failure.
+- T081 a050 dispatched (wrapper PID 26424), a0125 staged (PID 47424, waits for 16 slots). Both use the existing v1x9 production binary, distinct fresh roots, 16 ranks, 800 ns, and the T078 r3 it15 parent. The only case change is `picard_relax` (0.5 or 0.125); `pwall_relax` stays true. Both configs cap at it16. T078 r3 it16 continues unchanged for 0.25.
+- The already-queued T080 runner claimed a released slot during the stops and began the 20 ns checks. The prior 12-worker T079 x7 image is left undisturbed; a0125 waits for it to release slots if needed. The T080 replay can compare only against the completed overlap of the stopped T079 x9 baseline; a separate read-only collector will compute that comparison and analysis, without rerunning either solver.
