@@ -1,10 +1,17 @@
+﻿## 2026-12-11 16:10:01 +08:00 | T077-T079 read-only heartbeat
+- Stage: T077 it16 / T078 r3 it16 / T079 x7,x9 replays; live PLUTO allocation 64 ranks (32 v1x7 + 32 v1x9) = 64/64 cores; no extra imaging worker inferred.
+- Latest t_ns: T077 it16 77.00; T078 r3 it16 73.50; T079 x7 753.98; T079 x9 83.00. Monitor exit 0, EVENTS none; existing T079 handoff and ready card previously acknowledged; no fresh action.
+
+
 ## 2026-12-11 15:39:38 +08:00 | T077-T079 read-only heartbeat
 - Stage: T077 it16, T078 r3 it16, T079 x7/x9 replay; 64 PLUTO ranks active, 4 MPI launchers, 8 imaging workers; measured solver use 64/64 core-equivalents from active ranks (Windows process CPU counters support ~64 allocated workers; imaging workers separately).
 - Latest t_ns: T077 it16 68.50; T078 r3 it16 66.50; T079 x7 590.98; T079 x9 74.50. Monitor exit 0, EVENTS none; known handoffs/cards unchanged; no ready card actioned and no jobs changed.
 
+
 ## 2026-12-11 15:17:26 +08:00 | T078 it15 imaging progress
 - T078 r3 it15 strict v3 band-b image/shock job T078_it15_v3r_image remains running (8 workers, PID 29340); latest log shows 28/154 snapshots. Let it finish naturally; no duplicate imaging started.
 - Active solver/replay budgets per latest monitor: T077 it16 ~61 ns, T078 r3 it16 ~60 ns, T079 x7 ~464.48 ns and x9 ~67.50 ns; 64 PLUTO ranks plus approved 8 imaging workers. Monitor exit 0, no fresh events; no jobs stopped, T075 untouched.
+
 
 
 
@@ -13,10 +20,12 @@
 - Active solvers/replays: T077 it16 59.9999 ns; T078 r3 it16 58.9996 ns; T079 x7 446.497 ns; T079 x9 66.499 ns. 64 PLUTO ranks active plus 8 imaging workers (light oversubscription per commander approval). No jobs stopped; T075 untouched. No new ready card started while this imaging/solver work proceeds.
 
 
+
 ## 2026-12-11 15:10:14 +08:00 | T077-T079 read-only heartbeat
 - Stage: T077 it16, T078 r3 it16, T079 x7/x9 replay; 64 PLUTO ranks across 4 MPI launchers; sampled CPU use 0/64 core-equivalents over 2 s (counter sample; may reflect idle/waiting ranks). No imaging/benchmark workers identified.
 - Latest t_ns: T077 it16 58.99991; T078 r3 it16 58.49973; T079 x7 431.4895; T079 x9 65.49937. Monitor (lipsim Python, D:\sim_runs/state file) exit 10: STALL? T077_it16 and NO PROGRESS T078 r3 it15; four to_codex handoffs found; queued one notification to main thread.
 - No ready T07 cards; ws and running jobs untouched. Initial monitor invocation via python failed (exit 9009); retried successfully with configured lipsim interpreter.
+
 
 
 
@@ -29,10 +38,12 @@
 
 
 
+
 ## 2026-12-11 14:11:48 +08:00 | T077-T079 read-only heartbeat
 - Stage: T077 it16 / T078 it16 / T079 replays; 64 live PLUTO ranks, measured aggregate CPU counter 2410/64 (counter unreliable).
 - Latest t_ns: T077\pe2_thin_G0wr_r25\it16=2.849923e+001; T078\pe2_thin_G0wr_v1x9_r3\it16=3.049981e+001; T079_replay_x7=1.414842e+002; T079_replay_x9=4.299971e+001; monitor exit 0, EVENTS: none.
 - T079 guard-check handoff notified main thread; no jobs or ws files changed.
+
 
 
 
@@ -44,10 +55,12 @@
 
 
 
+
 ## 2026-12-11 14:10:10 +08:00 | T074-T079 read-only heartbeat
 - Active stage: T077 it14b / T078 it16 solvers; 4 MPI launchers, 64 PLUTO ranks; sampled aggregate core counter reports 0/64 (counter exceeds 64, not reliable).
 - Latest advancing t_ns: T077 r25 it16 2.749979e+001; T078 r3 it16 2.899923e+001; T079 replays x7/x9 1.369857e+002/4.249973e+001.
 - Monitor exit 2; ready T079 handoff/card awaiting full execution outside this read-only automation; new actionable monitor events: 0.
+
 
 
 
@@ -59,9 +72,11 @@
 
 
 
+
 ## 2026-12-11 13:40:04 +08:00 | PlasmaPlume workstation heartbeat
 - Active: T079 fixed-source A/B replay; 32/64 PLUTO ranks (two 16-rank launchers), 5 imaging/benchmark process matches. No ready T07 card; new T077/T079 handoff notes present.
 - Monitor exit 0, no new actionable monitor events. Latest observed active budget: T079 x7 t_ns=8.249984e+001.
+
 
 
 
@@ -73,9 +88,11 @@
 
 
 
+
 ## 2026-12-11 13:11:09 +08:00 | T079 / it15 image + source validation
 - T077 it15 strict v3 image and shock track running/completed: 37/154 snapshots at last check; shock track exited 0. Fresh 91561f30 source regen running with exact case/it13 shield input; compare before use. The first test with local build source matched fields exactly but had no cumulative fields, so it is not being used.
 - T079 x7 replay t_ns=8.149992e+001; 32 PLUTO ranks active, 16 image workers. No v1x9 replay until correct source verified and image frees. No solver stopped; T075 untouched.
+
 
 
 
@@ -87,9 +104,11 @@
 
 
 
+
 ## 2026-12-11 12:45:51 +08:00 | T079 workstation heartbeat
 - Guard checks on copies: it13c, it14b, T078 r3 it14 and T077 it15 all passed; it14c live snapshot passed but must rerun after completion. Focused tests 14 passed.
 - Fixed-source x7 replay active at T079_replay_x7: t_ns=7.049936e+001; v1x9 pending capacity (requires 16 free of 64 ranks) and cumulative fields are absent from supplied it14b source NPZ, so export must be addressed before v1x9 replay. Other progress: T079_replay_x7: t_ns=7.049936e+001; it14: t_ns=7.214918e+002; it15: t_ns=2.959924e+002. 48 live PLUTO ranks; no jobs stopped, T075 untouched.
+
 
 
 
@@ -101,9 +120,11 @@
 
 
 
+
 ## 2026-12-11 11:08:57 +08:00 | PlasmaPlume workstation heartbeat
 - Active stage: T079 guard checks/replay A-B pending; ready T079 card is unclaimed by automation. Monitor exit 10; no actionable new event established from this truncated display.
 - Measured core use: 64/64 PLUTO rank slots; imaging/benchmark process matches: 10. Latest active budgets: it15/it15: 373.9969 ns; it14/it14: 141.4969 ns; it12/it12: 40.99977 ns; it12/it12: 37.49953 ns; it15/it15: 80.99946 ns; T079_replay_x7/T079_replay_x7: 27.49935 ns.
+
 
 
 
@@ -115,6 +136,8 @@
 
 
 
+
 ## 2026-12-11 10:38:43 +08:00 | PlasmaPlume workstation heartbeat
 - Active: T077 it15 = 237.981 ns; T077 r36 retry1 it14 = 92.498 ns; T078 r3 it15 = 71.500 ns. Monitor exit 10: new FINISHED T077 diagnostics, T078 it14 shock; NO PROGRESS T078 it14 (800 ns, completed).
 - Measured: 48 live PLUTO ranks; three MPI launchers. Core allocation status needs wrapper/worker attribution; no imaging/benchmark workers identified by process names. No T07 ready card or new handoff.
+
