@@ -230,3 +230,4 @@ time,batch,run,picard_it,grid,nec,case,procs,returncode,seconds,commit,registry_
 2026-12-10T13:15:06,T077,pe2_thin_G0wr_r25,13,G0wr,thin,D:\sim_runs\T077_it12b_case.yaml,16,0,25611.9,5c98cb1a,f60f0a8f5f9ffe0d,f80401f034601b8f,D:\sim_runs\T077\pe2_thin_G0wr_r25\it13
 2026-12-10T15:52:30,T077_it12c,pe2_thin_G0wr_r36,12,G0wr,thin,D:\sim_runs\T077_it12c_case.yaml,16,0,27025.2,860611fb,f60f0a8f5f9ffe0d,3fb7b3c4458dd404,D:\sim_runs\T077\pe2_thin_G0wr_r36\it12
 2026-12-10T23:24:15,T077,pe2_thin_G0wr_r25,14,G0wr,thin,D:\sim_runs\T077_it12b_case.yaml,16,0,18455.7,74f8c1b1,f60f0a8f5f9ffe0d,3dfafef384983e31,D:\sim_runs\T077\it14b_r1\pe2_thin_G0wr_r25\it14
+2026-12-11T03:05:58,T077_it13c_retry1,pe2_thin_G0wr_r36_retry1,13,G0wr,thin,D:/sim_runs/T077_it13c_case.yaml,16,0,16750.2,ede7ab11,f60f0a8f5f9ffe0d,2ee3cad840d9aaae,D:\sim_runs\T077\pe2_thin_G0wr_r36_retry1\it13
