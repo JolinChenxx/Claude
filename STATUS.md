@@ -1,3 +1,7 @@
+## 2026-12-11 13:14:41 +08:00 | T079 source verified; it14c imaging launched
+- 91561f30 source regeneration passed exact comparison to it14b for nine fields (including mdot, trans_used, pwall_used, T fields): max relative/absolute diff 0; Mpe_cum and Kpe_cum present. Metadata confirms relax_pwall and 0.25 from same case / it13 shielding.
+- T077 it15 image 49/154 snapshots and it14c strict image launched at 0/154; both 16 workers. Shock track for both complete. T079 x7 replay t_ns=8.249984e+001. 32 solver ranks; x9 waits until imaging frees 16 ranks. T075 untouched.
+
 ## 2026-12-11 13:11:09 +08:00 | T079 / it15 image + source validation
 - T077 it15 strict v3 image and shock track running/completed: 37/154 snapshots at last check; shock track exited 0. Fresh 91561f30 source regen running with exact case/it13 shield input; compare before use. The first test with local build source matched fields exactly but had no cumulative fields, so it is not being used.
 - T079 x7 replay t_ns=8.149992e+001; 32 PLUTO ranks active, 16 image workers. No v1x9 replay until correct source verified and image frees. No solver stopped; T075 untouched.
