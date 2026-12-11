@@ -809,3 +809,52 @@ As specified, the extension injects up to 21× the choked Knight-layer flux ρ_v
   - **Enthalpy table:** to 1e5 K. The departing liquid's sensible enthalpy remains in the fixed target grid (pre-existing approximation shared with the Knight source).
   - **T077:** one member (thin NEC) through the T075 convergence driver; the R100 member is dropped (astra 1209-A NO-GO for nec_esc).
   - **Replay (300 MPa pulse):** PE 1.12 ng (v1: 0.14 ng), no energy discarded.
+
+## P2-SR: safeguarded Picard coupling for the v1x9 line, declared 2026-12-11 ~18:00 (UTC+8), before any code or run (review 1211-K)
+
+Purpose: replace the fixed-relaxation Picard iteration (relax 0.25), whose iterates alternate between two states, with a residual-reducing scheme that has a declared stopping rule. This is a numerical change. It adds no physics. No image, decay time, shock score or experimental quantity enters acceptance, stopping or branch selection.
+
+**Stage 0: observation replay, diagnostic only.**
+- Take one frozen target source: the it14b source re-exported by the v1x9 build.py, already verified identical on the shared fields (T079).
+- Run it once on the v1x9 binary. Hold the grid, tables, crater history, rank layout and controls fixed.
+- In the same run, record two pressure measurements:
+  - the legacy feedback;
+  - a read-only measurement at every accepted source step. It takes pre-source pressure in the first exposed gas cell of each column, and records the sampled row, the floor-covered flag and the step time, plus transmission from the same source call.
+- Report both fields against the same saved target input, at legacy cadence and at full cadence. Report:
+  - the squared pressure-defect contributions split into exposed-only and covered-cell stencils;
+  - the annulus-time fraction above p_sat(0.9 Tc) = 202.85 MPa and above p_sat(0.999 Tc) = 337.91 MPa.
+- Stage 0 decides which observation convention Stage 1 freezes. The choice must be made before any Stage 1 run and recorded here as an amendment.
+
+**Stage 1: definitions.**
+- x = (τ, p) is defined on the fixed target grid.
+- Each accepted source measurement is held constant over its hydro step. It is projected onto each target interval by time overlap, then linearly interpolated in radius with the existing even-axis extension.
+- Complete support and a defined initial state are required. Extrapolation is an error.
+- The residual is d = F(x) − x.
+- The weighted mean is ⟨q⟩_w = Σ Δt_n A_i q_ni / Σ Δt_n A_i, with A_i the target annulus areas.
+- The reference pressure is p* = p_sat(0.999 Tc).
+- The merit function is Φ(x) = max( √⟨d_τ²⟩_w , √⟨(d_p/p*)²⟩_w ).
+
+**Stage 1: update rule.**
+- From the declared seed, try x' = x + α d for α = 1/2, 1/4, 1/8, 1/16, in that order.
+- Each trial rebuilds the target and runs a complete hydro evaluation.
+- Accept the first trial with Φ(x') ≤ (1 − 0.1 α) Φ(x). The accepted evaluation becomes the next base.
+- Reject a trial if its fields are non-finite or out of domain, its output is incomplete, or the solver failed.
+- Every trial and its input hash are recorded.
+
+**Stopping rule.**
+- Converged: two consecutive accepted hydro evaluations each satisfying all of the following, each attributed to that same hydro run:
+  1. the original unweighted pwall_rel_l2 < 0.10;
+  2. the annulus-time RMS transmission defect < 0.05 (absolute);
+  3. |absorbed-energy mismatch| < 5%;
+  4. |change in gross target vapour mass relative to the previous accepted input| < 10%.
+- Valid wall-transfer and PE ledgers are required before any conservation claim.
+
+**Failure rule.**
+- Stop if all four step lengths fail, if a required conservation check fails, or after 12 complete hydro evaluations (counting the seed and rejected trials).
+- Report the last two accepted states, or the seed plus the failed trials if none was accepted.
+- Earlier T077/T078 verdicts are preserved unchanged.
+
+**Prerequisites before Stage 1.**
+- The v1x9 MPI wall-PE tests are reconciled (T079 item 3).
+- The Stage 0 result is recorded.
+- astra re-reviews this section and the implementation.

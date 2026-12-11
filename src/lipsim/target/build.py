@@ -102,9 +102,12 @@ def main(argv=None):
                     raise ValueError(f"{prev_meta['shielding_from']}: parent feedback has no 'pwall'; pressure history unrecoverable")
             elif prev_meta.get("shielding_from"):
                 raise ValueError(f"{prev_meta['shielding_from']}/surface_transmission.npz missing; pressure history unrecoverable")
-            else:
-                p_prev = np.zeros_like(p_new)   # documented unpressurised seed (parent ran without feedback)
+            elif "shielding_from" in prev_meta and prev_meta["shielding_from"] is None and prev_meta.get("picard_iteration") == 0:
+                p_prev = np.zeros_like(p_new)   # positive seed provenance: iteration 0, explicitly no parent feedback
                 pwall_prev_source = "zeros_seed"
+            else:
+                # astra 1211-K: a missing/falsey parent key is not proof of a feedback-free seed
+                raise ValueError(f"{a.shielding}: parent pressure history unrecoverable and parent is not a declared seed")
             diff = p_new - p_prev
             pwall_rel_l2 = float(np.linalg.norm(diff) / max(np.linalg.norm(p_new), 1.0))  # num (denominator guard)
             pwall_max_diff_Pa = float(np.max(np.abs(diff)))
