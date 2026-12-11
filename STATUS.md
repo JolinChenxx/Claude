@@ -1,3 +1,7 @@
+## 2026-12-11 19:07:30 +08:00 | T081 validated seed and r2 launches
+- Both r2 runs passed the pre-MPI blend check and started 16 ranks each. T078 r3 it16 remains the quarter-step trial. The grid.out guard passed on the seed; Phi=0.04903996956255102 with no missing evidence, ws 8fbc10b9. Restored archive unchanged.
+- 64/64 live PLUTO ranks. α=0.25: 658.99 ns; α=0.5 r2: 24.5 ns; α=0.125 r2: 25 ns; T080 replay: 56 ns. No replacements duplicated, no jobs stopped, T075 untouched.
+
 ## 2026-12-11 19:04:34 +08:00 | T082 archive restored and trial inputs checked
 - T078 it15 archive backed up/restored with 91561f30 merger. T078 r3 it16 passed; stopped only failed T081 a050 and a0125 at 60.49834 and 50.49971 ns; data retained. Both fresh r2 source builds started with required blend PASS before MPI. Report/handoff ws 5f1005be.
 - 32 live PLUTO ranks; r2 jobs reserve 32 ranks when verified. Latest budgets: T078/pe2_thin_G0wr_v1x9_r3/it16 640.48 ns; T080/replay 55 ns. T079 x7 imaging exited 0. New merit rejected the intentionally nonuniform grid (188/188 radial columns); handed off, no bypass. T075 untouched.
