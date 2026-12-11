@@ -99,6 +99,30 @@ def load_obs(run: Path, radii: np.ndarray) -> dict:
     return {"cols": out, "gaps": gaps, "n_rows": len(ob)}
 
 
+def run_input(run: Path) -> Path:
+    """The run's own saved input: source/target_source.npz (build.py layout) or target_source.npz at the run root
+    (replay layout). It must be the input the hydro actually read: when lip_tables/target_source.bin exists, its axes
+    and every field must equal the NPZ's exactly."""
+    cands = [p for p in (run / "source" / "target_source.npz", run / "target_source.npz") if p.is_file()]
+    if not cands:
+        raise FileNotFoundError(f"{run}: no source/target_source.npz or target_source.npz")
+    if len(cands) == 2 and pm.sha(cands[0]) != pm.sha(cands[1]):
+        raise ValueError(f"{run}: source/target_source.npz and target_source.npz differ")
+    npz = cands[0]
+    binf = run / "lip_tables" / "target_source.bin"
+    if not binf.is_file():
+        raise FileNotFoundError(f"{run}: no deployed lip_tables/target_source.bin to bind the input to")
+    axes, fields = pm.read_bin(binf)
+    z = np.load(npz)
+    if list(axes) != ["t", "r"] or not (np.array_equal(axes["t"], np.asarray(z["t"], float))
+                                         and np.array_equal(axes["r"], np.asarray(z["r"], float))):
+        raise ValueError(f"{run}: deployed binary axes differ from {npz.name}")
+    for k, v in fields.items():
+        if k not in z.files or not np.array_equal(np.asarray(z[k], float), v):
+            raise ValueError(f"{run}: deployed binary field {k} differs from {npz.name}")
+    return npz
+
+
 # --------------------------------------------------------------------------------------------- fields
 def classify(frac):
     """0 exposed-only, 1 covered-only, 2 mixed, -1 unsupported, from the covered weight fraction."""
@@ -210,10 +234,10 @@ def stats(F, x, W, m, tg, cls):
 
 
 def analyse(run: Path, source: Path | None = None) -> tuple[dict, list[str]]:
-    own = run / "source" / "target_source.npz"
+    own = run_input(run)
     if source is not None and pm.sha(source) != pm.sha(own):
-        raise ValueError("--source is not byte-identical to the run's own source/target_source.npz")
-    tg, rg, _, xp = pm.load_source(run)
+        raise ValueError(f"--source is not byte-identical to the run's own {own.relative_to(run).as_posix()}")
+    tg, rg, _, xp = pm.load_source(run, own)
     fb = pm.strict_feedback(run)
     ru = fb["r"]
     obs = load_obs(run, ru)
@@ -251,7 +275,7 @@ def analyse(run: Path, source: Path | None = None) -> tuple[dict, list[str]]:
     keys = ["weight", "rel_w", "rel_w_early", "rel_w_late", "rms_over_pstar", "share_exposed", "share_covered",
             "share_mixed", "share_unattributed", "frac_above_0.9Tc", "frac_above_0.999Tc"]
     lines = ["# P2-SR Stage 0: pressure observation replay", "",
-             f"Run `{run}`; input = its own `source/target_source.npz` (sha256 `{pm.sha(own)[:16]}…`). "
+             f"Run `{run}`; input = its own `{own.relative_to(run).as_posix()}`, bound to the deployed binary (sha256 `{pm.sha(own)[:16]}…`). "
              f"x_p = pwall_used. Weights: annulus area × trapezoid time. Early/late split at {T_SPLIT * 1e9:.0f} ns.", "",
              f"**A2 trigger:** {verdict}. Common support {support:.4f}; 2Σw(C−A)² / Σw(A−x)² = {res['ratio_2SCA_over_SAx']:.4g}.", "",
              "| field | " + " | ".join(keys) + " |", "|---|" + "---:|" * len(keys)]

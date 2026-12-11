@@ -93,9 +93,9 @@ def scaled_rel_l2(d, F):
     return float(np.linalg.norm(d / s) / max(np.linalg.norm(F / s), 1.0 / s))
 
 
-def load_source(run: Path):
-    """Driving input x of a run: run/source/target_source.npz, validated."""
-    x = np.load(run / "source" / "target_source.npz")
+def load_source(run: Path, npz: Path | None = None):
+    """Driving input x of a run: run/source/target_source.npz (or an explicit npz path), validated."""
+    x = np.load(npz if npz is not None else run / "source" / "target_source.npz")
     tg = real_array(x["t"], "t", 1)
     rg = real_array(x["r"], "r", 1)
     if not (np.all(np.diff(tg) > 0) and np.all(np.diff(rg) > 0) and tg[0] >= 0 and rg[0] >= 0):

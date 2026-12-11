@@ -11,6 +11,7 @@ REPO = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("p2sr_stage0", REPO / "scripts/p2sr_stage0.py")
 s0 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(s0)
+from lipsim.tables.build import write_bin  # noqa: E402  (src/ is on sys.path via p2sr_merit)
 
 NS = 1e-9
 DX = 2.5          # um, cell width
@@ -24,16 +25,22 @@ def P(t, r):
     return 1e8 * (1.5 + np.sin(t / (3 * NS))) * np.exp(-(r / 12e-6) ** 2)
 
 
-def make_run(tmp_path, *, legacy_scale=1.0, x_scale=0.9, obs_until=T_END, covered_cols=(), name="run"):
+def make_run(tmp_path, *, legacy_scale=1.0, x_scale=0.9, obs_until=T_END, covered_cols=(), name="run",
+             layout="build", bin_scale=1.0):
     run = tmp_path / name
-    (run / "source").mkdir(parents=True)
+    run.mkdir(parents=True)
     with open(run / "grid.out", "w") as f:
         f.write("# grid\n%d\n" % NR + "".join(f"{i + 1} {i * DX:.6e} {(i + 1) * DX:.6e}\n" for i in range(NR)))
         f.write("1\n1 0 1\n")
     tg = np.round(np.arange(0, 20.0001, 0.05), 6) * NS
     rg = np.linspace(0, 18e-6, 10)
     T, R = np.meshgrid(tg, rg, indexing="ij")
-    np.savez(run / "source" / "target_source.npz", t=tg, r=rg, pwall_used=x_scale * P(T, R), trans_used=np.ones_like(T))
+    mdot = 1e3 * np.exp(-((T - 5 * NS) / (2 * NS)) ** 2) * np.ones_like(R)
+    src = run / "source" / "target_source.npz" if layout == "build" else run / "target_source.npz"
+    src.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(src, t=tg, r=rg, pwall_used=x_scale * P(T, R), trans_used=np.ones_like(T), mdot=mdot)
+    (run / "lip_tables").mkdir()
+    write_bin(run / "lip_tables" / "target_source.bin", {"t": tg, "r": rg}, {"mdot": mdot * bin_scale})
     # observer: step k covers [k dt, (k+1) dt]; it reports the pressure at the step midpoint
     steps = np.arange(0, int(round(T_END / DT_STEP)))
     with open(run / "obs_source_000.txt", "w") as f:
@@ -78,6 +85,13 @@ def test_source_binding(tmp_path):
     other = make_run(tmp_path, x_scale=0.8, name="other")
     with pytest.raises(ValueError, match="byte-identical"):
         s0.analyse(run, other / "source" / "target_source.npz")
+
+
+def test_replay_layout_and_binary_binding(tmp_path):
+    res, _ = s0.analyse(make_run(tmp_path, layout="replay"))
+    assert res["verdict"].startswith("no trigger")
+    with pytest.raises(ValueError, match="deployed binary field mdot differs"):
+        s0.analyse(make_run(tmp_path, name="bad", bin_scale=1.001))
 
 
 def test_end_step_join_picks_the_step_ending_at_analysis():
