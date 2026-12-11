@@ -1,3 +1,8 @@
+## 2026-12-11 20:09:53 +08:00 — PlasmaPlume workstation heartbeat
+- Active: T078 r3 it17 and T080 replay, T081 α=0.50/0.125 r2 solvers; T078 it16 image running. PLUTO ranks=64, MPI launchers=4; four solver groups appear to occupy all 64 physical cores (monitor exit 10, historical alerts retained).
+- Latest progress: T078 it17 t_ns=4.449970e+001; T080 replay t_ns=7.649926e+001; T081 α=0.125 r2 t_ns=5.649955e+001 (α=0.50 r2 budget last updated 20:08:18).
+- No fresh ready T07 card or actionable handoff event observed; existing handoffs are known. Read-only ws fetch only; untracked artifacts untouched.
+
 ## 2026-12-11 20:04:39 +08:00 | T081 A3 checks and a025 imaging
 - Published A3 seed, all three passing blends and a025 merit on ws 76b19240. a025 solver finished rc 0 at 800 ns. Strict band-b imaging/shock job T081_a025_image PID 7352 started with a 4-worker cap for the requested immediate image; frames, scorecard and handoff pending completion.
 - 64/64 solver ranks plus 4 imaging workers. speculative T078 it17 (quarter-step, contingent on it16): 42.5 ns; a050 r2: 64 ns; a0125 r2: 54.5 ns; T080 replay: 74.5 ns. Left it17 running; placed an operator hold at the it18 path, which the existing driver refuses before source build. No solver stopped; T075 untouched.
@@ -123,7 +128,3 @@
 ## 2026-12-11 11:37:36 +08:00 | PlasmaPlume workstation heartbeat
 - Active stage: T079 fixed-source replay; budget reached t_ns=44.99903. Monitor exit 0; no new FINISHED/CRASH/NaN event.
 - Measured core use: 64/64 PLUTO ranks (four 16-rank MPI groups); no imaging/benchmark process-name matches. No new handoff. T079 card is local-untracked and absent from fetched origin/ws; no remote ready card.
-
-## 2026-12-11 11:08:57 +08:00 | PlasmaPlume workstation heartbeat
-- Active stage: T079 guard checks/replay A-B pending; ready T079 card is unclaimed by automation. Monitor exit 10; no actionable new event established from this truncated display.
-- Measured core use: 64/64 PLUTO rank slots; imaging/benchmark process matches: 10. Latest active budgets: it15/it15: 373.9969 ns; it14/it14: 141.4969 ns; it12/it12: 40.99977 ns; it12/it12: 37.49953 ns; it15/it15: 80.99946 ns; T079_replay_x7/T079_replay_x7: 27.49935 ns.
