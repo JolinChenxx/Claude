@@ -24,3 +24,11 @@ User direction 12-11: T078 r3 it15 is the reference; the goal is a converged cou
 6. **If p2sr_merit.py raises** (support/guards), hand off to me with the message. Do not work around it.
 
 T075 untouched.
+
+## Update 2026-12-12 04:40 (UTC+8): A7 (supersedes the A6 scoring instructions)
+- Pull ws. A7 adds `record_sha256` to every score record, and `decide` rejects records without it. Re-score with A7 the seed (it15), it16 (α=1/4), α=1/2 r2, α=1/8 r2 and it17, each with its `_a6` manifest. Write the outputs to `results/T081/score_<name>_a7.json` VERBATIM: redirect stdout, no hand editing.
+- If a trial's hydro run is unusable, use `python scripts/p2sr_merit.py invalid <dir> --manifest <m> --reason "<why>"` instead of a score.
+- Build `results/T081/chain_a7.json` by copying the A7 records verbatim. Use the round 0 base = seed, with every finished α. it17 belongs to round 1 with base it16; include it there only if `decide` accepts it16. Run `decide` and save its stdout to `results/T081/decide_a7.txt`. This is NOT an acceptance yet: I accept after astra 1211-N verifies A7.
+- Image α=1/2 r2, α=1/8 r2 and it17 (strict v3_rim_kz, it15 reference row) if not already done, and hand off.
+- Diagnostic (cheap, no hydro): for it15 and it16, reconstruct F_p − x_p on the target grid exactly as `score` does. Report N(t)=Σ_r(F_p−x_p)² and D(t)=Σ_r F_p², their cumulative fractions below 30 ns and after it, the early/late pwall_rel_l2, and the annulus-time-weighted version with the top-5 contributing rings. Write the results to `results/T081/pwall_defect_split.md`.
+- Still no new dispatch. Free cores: none needed until I decide.

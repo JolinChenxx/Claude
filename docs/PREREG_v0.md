@@ -981,3 +981,24 @@ Purpose: replace the fixed-relaxation Picard iteration (relax 0.25), whose itera
 - **Cap and 1/16.**
   - `decide` replays all completed rounds first. The cap of 12 applies only to authorising further work, so a chain can still converge on its 12th evaluation.
   - Dispatching α = 1/16 requires a chain whose `decide` result authorises exactly that slot.
+
+### P2-SR amendment A7: declared 2026-12-12 ~04:40 (UTC+8), after the fourth blind pass and astra 1211-M; still before any acceptance decision
+Tooling and bookkeeping only. The merit Φ, the Armijo rule, the gate thresholds, the α order and the cap are unchanged.
+- **Record checksums.**
+  - Every `score` record carries `record_sha256`, a checksum over all of its other fields.
+  - `decide` rejects any seed or trial record whose checksum does not match, so a hand-transcribed CHAIN.json fails closed.
+  - `decide` also requires Φ = max(rms_trans_defect, rms_p_over_pstar).
+  - A5/A6 scores lack the checksum. They are re-scored with A7 before use. The data and Φ are unchanged.
+- **Seed binding.** The chain seed must be the declared reference: run `d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it15` with state digest `2f9c711a…343651a`, its A6 score digest.
+- **α = 1/16.**
+  - Dispatch re-computes the parent's current digest and requires it to equal the authorising chain's base digest.
+  - `decide` rejects a round where 1/16 is present although a larger α passed sufficient decrease.
+- **Invalid trials.**
+  - A dispatched trial whose hydro completed unusably (crash, failed history or feedback validation) is recorded with `invalid RUN --manifest M --reason R`.
+  - Such a trial counts towards the cap of 12 and is a rejected step length. It is not a ledger stop.
+- **Supported configurations.** The tool fails closed (rejects, never accepts) on:
+  - histories where two analysis calls print the same %.6e time;
+  - tstop that is not an integral multiple of the analysis Δt.
+
+  The production campaign (tstop 800 ns = 1600 × 0.5 ns, dt ≈ 0.004 ns) is outside both cases. Its archives pass with 1602 budget rows and 1601 feedback rows.
+- **Stage 0 script.** The A2 trigger is evaluated on one common finite mask with annulus × trapezoid weights before T080 is analysed. The 1211-M majors are fixed first: end-step join, per-row radial interpolation, per-contributor cover flags, and input binding.

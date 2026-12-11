@@ -1,4 +1,4 @@
-"""P2-SR acceptance tool (PREREG_v0 §P2-SR, amendments A1–A4). Read-only on run directories.
+"""P2-SR acceptance tool (PREREG_v0 §P2-SR, amendments A1–A7). Read-only on run directories.
 
 Subcommands
   dispatch RUN SEED ALPHA   verify a trial input BEFORE its hydro run (exact blend x + alpha (F(x) - x) of the seed,
@@ -6,6 +6,7 @@ Subcommands
                             (hashes of target_source.npz, target_source.bin, lip_tables/target_source.bin, pluto.ini).
   score RUN [--manifest M]  validate a completed hydro evaluation and print its merit record (JSON on stdout).
                             With --manifest, the run's input files must still match the dispatch hashes.
+  invalid RUN --manifest M --reason R   record a dispatched trial whose hydro completed unusably (counts, rejected).
   decide CHAIN.json         apply the declared decision logic to a chain file (see decide()).
 
 Nothing is ever written anywhere; output goes to stdout only (redirect it into results/).
@@ -31,6 +32,9 @@ from lipsim.tables.build import read_bin  # noqa: E402
 P_STAR = 337.91e6                 # p_sat(0.999 Tc), Pa (registry; PREREG P2-SR)
 ALPHAS = (0.5, 0.25, 0.125, 0.0625)
 EVAL_CAP = 12
+# A7: the chain's seed is the declared reference evaluation (T078 r3 it15, v1x9), bound by run path and state digest.
+SEED_RUN = "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it15"
+SEED_DIGEST = "2f9c711ac3e17bee8aa105217e1f45d65d4b53e7ddeab3f5a63d85a20343651a"
 PRINT_REL = 5e-7                  # %.6e print precision (relative)
 
 
@@ -238,6 +242,23 @@ def eval_digest(run: Path) -> str:
     return h.hexdigest()
 
 
+def record_sum(rec: dict) -> str:
+    """Checksum over a complete score or invalid-trial record (every field except the checksum itself)."""
+    core = {k: v for k, v in rec.items() if k != "record_sha256"}
+    return hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()
+
+
+def verify_record(rec: dict, where: str) -> None:
+    """A7: decide uses only records whose checksum matches (a transcription error into CHAIN.json fails closed)."""
+    if rec.get("record_sha256") != record_sum(rec):
+        raise ValueError(f"{where}: record checksum mismatch (edited or transcribed by hand; paste score output verbatim)")
+    if "invalid" in rec:
+        return
+    comps = (rec["rms_trans_defect"], rec["rms_p_over_pstar"])
+    if not all(isinstance(c, float) and math.isfinite(c) and c >= 0 for c in comps) or rec["Phi"] != max(comps):
+        raise ValueError(f"{where}: Phi is not the maximum of its components")
+
+
 def binding(m: dict) -> str:
     core = {k: m[k] for k in ("run", "seed", "alpha", "hashes", "parent_digest")}
     return hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()
@@ -271,6 +292,8 @@ def dispatch(run: Path, seed: Path, alpha: float, chain: dict | None = None) -> 
         if not (d.get("status") == "dispatch alpha" and d.get("alpha") == alpha and d.get("authorised")
                 and canon(d["path"][-1]) == canon(seed)):
             raise ValueError("alpha 1/16 requires chain authorisation (1/2, 1/4, 1/8 complete and rejected)")
+        if d.get("base_digest") != eval_digest(seed):
+            raise ValueError("parent state changed since the chain was scored; re-score it before dispatching 1/16")
     if canon(run) == canon(seed):
         raise ValueError("a trial cannot be its own parent")
     tg, rg, xt, xp = load_source(seed)
@@ -346,11 +369,27 @@ def score(run: Path, manifest: dict | None = None) -> dict:
     ident = {"seed": True} if manifest is None else {"parent": canon(manifest["seed"]), "alpha": manifest["alpha"],
                                                        "parent_digest": manifest["parent_digest"],
                                                        "input_hashes": manifest["hashes"]}
-    return {"run": canon(run), "digest": eval_digest(run), "identity": ident, "history": hist, "ledger": ledger(run),
-            "Phi": max(rms_t, rms_p), "rms_trans_defect": rms_t, "rms_p_over_pstar": rms_p,
-            "pwall_rel_l2": scaled_rel_l2(dp_, Fp), "pwall_max_diff_Pa": float(np.abs(dp_).max()),
-            "fill_fraction_annulus_time": float((W * outside).sum()),
-            "abs_diff_pct_same_run": float(rec["abs_diff_pct"]), "vapour_mass_kg": float(rec["total_source_mass_kg"])}
+    out = {"run": canon(run), "digest": eval_digest(run), "identity": ident, "history": hist, "ledger": ledger(run),
+           "Phi": max(rms_t, rms_p), "rms_trans_defect": rms_t, "rms_p_over_pstar": rms_p,
+           "pwall_rel_l2": scaled_rel_l2(dp_, Fp), "pwall_max_diff_Pa": float(np.abs(dp_).max()),
+           "fill_fraction_annulus_time": float((W * outside).sum()),
+           "abs_diff_pct_same_run": float(rec["abs_diff_pct"]), "vapour_mass_kg": float(rec["total_source_mass_kg"])}
+    out["record_sha256"] = record_sum(out)
+    return out
+
+
+def invalid(run: Path, manifest: dict, reason: str) -> dict:
+    """A7: a dispatched trial whose hydro run completed unusably (crash, failed validation). It counts towards the cap
+    and is a rejected step length (not a ledger stop). The manifest must still bind to the run."""
+    if canon(manifest["run"]) != canon(run) or manifest.get("binding") != binding(manifest):
+        raise ValueError("manifest does not bind to this run")
+    if not reason.strip():
+        raise ValueError("an invalid-trial record needs a reason")
+    out = {"run": canon(run), "invalid": reason.strip(),
+           "identity": {"parent": canon(manifest["seed"]), "alpha": manifest["alpha"],
+                        "parent_digest": manifest["parent_digest"], "input_hashes": manifest["hashes"]}}
+    out["record_sha256"] = record_sum(out)
+    return out
 
 
 def gate(ev: dict, parent_mass_kg: float) -> dict:
@@ -367,7 +406,7 @@ def gate(ev: dict, parent_mass_kg: float) -> dict:
 
 def decide(chain: dict) -> dict:
     """chain = {"seed": score-record (identity.seed), "rounds": [{"base": run, "trials": {"0.5": score | null, ...}}]}
-    A key present with null = dispatched but not complete. Rules (PREREG P2-SR, A1–A5):
+    A key present with null = dispatched but not complete. Rules (PREREG P2-SR, A1–A7; records checksum-verified):
       - every completed evaluation is distinct (no run appears twice) and counts towards the cap of 12; an over-cap chain
         is rejected and no further work is authorised at the cap;
       - a trial's dispatch identity (parent, alpha) must equal its round base and slot;
@@ -376,8 +415,15 @@ def decide(chain: dict) -> dict:
         larger alpha is complete and rejected; a larger alpha pending blocks; 1/16 only after 1/2, 1/4, 1/8 all rejected;
       - converged after two consecutive accepted evaluations with gate['all'] (mass vs the accepted parent)."""
     seed = chain["seed"]
-    if seed.get("identity") != {"seed": True}:
+    verify_record(seed, "seed")
+    if seed.get("identity") != {"seed": True} or "invalid" in seed:
         raise ValueError("seed record lacks the seed identity")
+    if canon(seed["run"]) != canon(SEED_RUN) or seed["digest"] != SEED_DIGEST:
+        raise ValueError("seed record is not the declared reference evaluation (T078 r3 it15, A7 digest)")
+    for k, rnd in enumerate(chain.get("rounds", [])):
+        for a_s, v in rnd.get("trials", {}).items():
+            if v is not None:
+                verify_record(v, f"round {k} alpha {a_s}")
     seen = {seed["run"]}
     n_eval = 1
     for rnd in chain.get("rounds", []):
@@ -401,6 +447,11 @@ def decide(chain: dict) -> dict:
             raise ValueError(f"round {k}: undeclared alpha")
         if "0.0625" in trials and not all(trials.get(str(a)) is not None for a in ALPHAS[:3]):
             raise ValueError(f"round {k}: alpha 1/16 dispatched before 1/2, 1/4, 1/8 were all complete")
+
+        def passes(a, ev):
+            return "invalid" not in ev and ev["Phi"] <= (1.0 - 0.1 * a) * base["Phi"]
+        if "0.0625" in trials and any(passes(a, trials[str(a)]) for a in ALPHAS[:3]):
+            raise ValueError(f"round {k}: alpha 1/16 dispatched although a larger alpha passed sufficient decrease")
         for a_s, ev in trials.items():
             if ev is None:
                 continue
@@ -410,6 +461,8 @@ def decide(chain: dict) -> dict:
             if canon(idn.get("parent", "/")) != canon(base["run"]) or idn.get("alpha") != float(a_s):
                 raise ValueError(f"round {k}: trial {ev['run']} was dispatched from {idn.get('parent')} at "
                                  f"{idn.get('alpha')}, not from the base at {a_s}")
+            if "invalid" in ev:
+                continue
             if not ev["ledger"]["pass"]:
                 return {"status": "stop: ledger failure", "round": k, "alpha": float(a_s), "evaluations": n_eval, "path": path}
             if not (math.isfinite(ev["Phi"]) and math.isfinite(base["Phi"])):
@@ -421,10 +474,10 @@ def decide(chain: dict) -> dict:
                 if n_eval >= EVAL_CAP:
                     return {"status": "stop: evaluation cap", "round": k, "evaluations": n_eval, "path": path}
                 return {"status": "dispatch alpha", "alpha": a, "round": k, "evaluations": n_eval, "path": path,
-                        "authorised": True}
+                        "base_digest": base["digest"], "authorised": True}
             if ev is None:
                 return {"status": "pending", "round": k, "waiting_for_alpha": a, "evaluations": n_eval, "path": path}
-            if ev["Phi"] <= (1.0 - 0.1 * a) * base["Phi"]:
+            if passes(a, ev):
                 chosen = (a, ev)
                 break
         if chosen is None:
@@ -442,7 +495,7 @@ def decide(chain: dict) -> dict:
         if n_eval >= EVAL_CAP:
             return {"status": "stop: evaluation cap", "round": k, "evaluations": n_eval, "path": path, "last_gate": g}
         return {"status": status, "evaluations": n_eval, "path": path, "base": base["run"], "last_gate": g,
-                "next": "dispatch round from accepted base", "authorised": True}
+                "base_digest": base["digest"], "next": "dispatch round from accepted base", "authorised": True}
     return {"status": status, "evaluations": n_eval, "path": path, "base": base["run"], "authorised": n_eval < EVAL_CAP}
 
 
@@ -457,6 +510,10 @@ def main(argv=None):
     s = sp.add_parser("score")
     s.add_argument("run", type=Path)
     s.add_argument("--manifest", type=Path)
+    v = sp.add_parser("invalid")
+    v.add_argument("run", type=Path)
+    v.add_argument("--manifest", type=Path, required=True)
+    v.add_argument("--reason", required=True)
     c = sp.add_parser("decide")
     c.add_argument("chain", type=Path)
     a = ap.parse_args(argv)
@@ -464,6 +521,8 @@ def main(argv=None):
         out = dispatch(run_path(a.run), run_path(a.seed), a.alpha, json.loads(a.chain.read_text()) if a.chain else None)
     elif a.cmd == "score":
         out = score(run_path(a.run), json.loads(a.manifest.read_text()) if a.manifest else None)
+    elif a.cmd == "invalid":
+        out = invalid(run_path(a.run), json.loads(a.manifest.read_text()), a.reason)
     else:
         out = decide(json.loads(a.chain.read_text()))
     print(json.dumps(out, indent=2))

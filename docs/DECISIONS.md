@@ -1340,3 +1340,18 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - Images vs T078 it15: 80–250 0.26 (it15 0.25), L730/L300 0.176 (0.201), τ 262 (253), shock 0.088 (0.096), n_sat 520/360/0/0. Close to it15, with no swing: the safeguarded step damps the two-cycle seen with relax 0.25 Picard. (Formally this is the same update, but here it is checked against the merit.)
 - Not accepted yet. α = 1/2 takes precedence if it passes, and the acceptance tool failed blind verification (round 3): incomplete feedback passing on the first surviving time, an --archive bypass, a --json overwrite, no source-binary hash binding, and decision logic not enforced. It is being rewritten as a single strict decision tool.
 - Outlook, recorded honestly: Φ falls about 8% per step, while the unweighted pwall_rel_l2 does not move (0.457 → 0.460). Reaching < 0.10 within the 12-evaluation cap looks unlikely unless Stage 0 shows that most of that residual is observational.
+
+## 2026-12-12 04:40 (UTC+8): fourth blind pass NO-GO → A7; astra 1211-M read
+- **Fourth blind pass (b1c1ad88): NO-GO.**
+  - BLOCKER: one transcription error in CHAIN.json (energy 6 → .6, or Φ edited) produced false convergence. Fixed by record checksums verified in `decide`, plus Φ = max(components).
+  - MAJOR: the 1/16 manifest could be issued for a changed parent. Fixed: the current digest must equal the chain's base digest.
+  - MAJOR: same-print-time history collisions, and MINOR: non-integral tstop. Both fail closed. Declared unsupported (A7); production is unaffected.
+  - Verified fixed: stale-parent and edited-manifest cases; convergence on evaluation 12; 13 evaluations rejected; legitimate 1/16; pre-final row checks.
+- **astra 1211-M (72ee6e9c, props.py rotation).**
+  - Cap blocker: already fixed in A6, and confirmed by the blind pass.
+  - Stage 0 blocker and majors: still open. They will be fixed before T080 is analysed. T080 is not yet analysed.
+  - 1/16 after a passing larger α, invalid-trial representation, and seed binding: fixed in A7.
+  - props.py:349 Voigt damping floor 1e−5 gives >10× escape error at τ_D ~ 1e8. This is MAJOR for escape-table paths only; it15 uses thin NEC, which bypasses it. A card will be issued before any escape-path result is interpreted.
+  - Minors: forward.py line selection by centre and the empty-band IndexError; air vs vacuum λ (0.03%). Deferred, logged.
+  - Pressure gate verdict: reachable in principle at a fixed point; reachability from it15 within 12 evaluations is undetermined. Diagnostic requested: N(t)/D(t) early/late split of the pwall defect for it15 and it16, as a Codex card after the A7 re-scores.
+- The acceptance decision waits for the A7 re-score and its verification in astra 1211-N.
