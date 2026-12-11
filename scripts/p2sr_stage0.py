@@ -3,7 +3,8 @@ observation (LIP_OBS_SOURCE=1, obs_source_<rank>.txt) of the SAME hydro run, aga
 
 Usage: python scripts/p2sr_stage0.py RUN_DIR [--source NPZ] [--out report.md]
   RUN_DIR   hydro run with surftrans_<rank>.txt, obs_source_<rank>.txt, grid.out and source/target_source.npz
-  --source  optional; must be byte-identical (sha256) to RUN_DIR/source/target_source.npz (input binding)
+  --source  the input NPZ when the run keeps no copy (replays); must be byte-identical to the run's own copy if it
+            has one. Either way the NPZ is bound to the deployed lip_tables/target_source.bin (axes and all fields).
 
 Fields on the target (t, r) grid of the input:
   A  legacy feedback (analysis cadence), projected exactly as p2sr_merit.score / build.py (no support fill here:
@@ -99,16 +100,19 @@ def load_obs(run: Path, radii: np.ndarray) -> dict:
     return {"cols": out, "gaps": gaps, "n_rows": len(ob)}
 
 
-def run_input(run: Path) -> Path:
-    """The run's own saved input: source/target_source.npz (build.py layout) or target_source.npz at the run root
-    (replay layout). It must be the input the hydro actually read: when lip_tables/target_source.bin exists, its axes
-    and every field must equal the NPZ's exactly."""
+def run_input(run: Path, source: Path | None = None) -> Path:
+    """The run's saved input: source/target_source.npz (build.py layout), target_source.npz at the run root, or, for
+    a replay that keeps no copy, the explicit --source NPZ. Whatever is used must be the input the hydro actually read:
+    the deployed lip_tables/target_source.bin must have identical axes and every field equal to the NPZ's. When the
+    run has its own copy, --source must be byte-identical to it."""
     cands = [p for p in (run / "source" / "target_source.npz", run / "target_source.npz") if p.is_file()]
-    if not cands:
-        raise FileNotFoundError(f"{run}: no source/target_source.npz or target_source.npz")
     if len(cands) == 2 and pm.sha(cands[0]) != pm.sha(cands[1]):
         raise ValueError(f"{run}: source/target_source.npz and target_source.npz differ")
-    npz = cands[0]
+    if cands and source is not None and pm.sha(source) != pm.sha(cands[0]):
+        raise ValueError(f"--source is not byte-identical to the run's own {cands[0].name}")
+    if not cands and source is None:
+        raise FileNotFoundError(f"{run}: no source/target_source.npz or target_source.npz; pass --source")
+    npz = cands[0] if cands else Path(source)
     binf = run / "lip_tables" / "target_source.bin"
     if not binf.is_file():
         raise FileNotFoundError(f"{run}: no deployed lip_tables/target_source.bin to bind the input to")
@@ -234,9 +238,7 @@ def stats(F, x, W, m, tg, cls):
 
 
 def analyse(run: Path, source: Path | None = None) -> tuple[dict, list[str]]:
-    own = run_input(run)
-    if source is not None and pm.sha(source) != pm.sha(own):
-        raise ValueError(f"--source is not byte-identical to the run's own {own.relative_to(run).as_posix()}")
+    own = run_input(run, source)
     tg, rg, _, xp = pm.load_source(run, own)
     fb = pm.strict_feedback(run)
     ru = fb["r"]
@@ -275,7 +277,7 @@ def analyse(run: Path, source: Path | None = None) -> tuple[dict, list[str]]:
     keys = ["weight", "rel_w", "rel_w_early", "rel_w_late", "rms_over_pstar", "share_exposed", "share_covered",
             "share_mixed", "share_unattributed", "frac_above_0.9Tc", "frac_above_0.999Tc"]
     lines = ["# P2-SR Stage 0: pressure observation replay", "",
-             f"Run `{run}`; input = its own `{own.relative_to(run).as_posix()}`, bound to the deployed binary (sha256 `{pm.sha(own)[:16]}…`). "
+             f"Run `{run}`; input `{own}`, bound to the deployed binary (sha256 `{pm.sha(own)[:16]}…`). "
              f"x_p = pwall_used. Weights: annulus area × trapezoid time. Early/late split at {T_SPLIT * 1e9:.0f} ns.", "",
              f"**A2 trigger:** {verdict}. Common support {support:.4f}; 2Σw(C−A)² / Σw(A−x)² = {res['ratio_2SCA_over_SAx']:.4g}.", "",
              "| field | " + " | ".join(keys) + " |", "|---|" + "---:|" * len(keys)]

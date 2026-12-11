@@ -94,6 +94,19 @@ def test_replay_layout_and_binary_binding(tmp_path):
         s0.analyse(make_run(tmp_path, name="bad", bin_scale=1.001))
 
 
+def test_external_source_bound_to_binary(tmp_path):
+    run = make_run(tmp_path, layout="replay")
+    ext = tmp_path / "frozen.npz"
+    (run / "target_source.npz").rename(ext)
+    with pytest.raises(FileNotFoundError, match="pass --source"):
+        s0.analyse(run)
+    res, _ = s0.analyse(run, ext)
+    assert res["verdict"].startswith("no trigger")
+    wrong = make_run(tmp_path, name="w", bin_scale=1.01, layout="replay")
+    with pytest.raises(ValueError, match="deployed binary field"):
+        s0.analyse(run.parent / "w", None)
+
+
 def test_end_step_join_picks_the_step_ending_at_analysis():
     a = np.array([0.0, 1.0, 2.0]) * NS
     obs = {"cols": {0: (a, np.full(3, 1.0 * NS), np.array([10.0, 20.0, 30.0]), np.array([0.0, 0.0, 1.0]))}}
