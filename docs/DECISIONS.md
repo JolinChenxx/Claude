@@ -1242,3 +1242,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - it14b: gate FAIL (E +7.9%, M +6.5%, pwall 0.52; the closest member so far). 80–250 0.24, n_sat 474/380/78/0, L≥150 0.36, L730/L300 0.222, τ 287, shock 0.071.
 - Verdict against the goal: 80–250 ns brightness is at or better than T060 for it13/it14b, and the shock is better; late decay (≥300 ns) is still slower than T060 for the it13 family. Only it12c has the right decay, but it is too bright early. Summary: results/T077/summary_1211_0800.md.
 - Next: it13c (it12c line) and it15 (from it14b) running; the target is a member combining it14b's early window with it12c's decay.
+
+## 2026-12-11 09:20 UTC+8 — T077 it13c reviewed
+- Gate FAIL, but closest on energy so far: mismatch +2.66% (passes <5%), source mass −14.1% (limit 10%); pwall L2 0.556 refers to parent it12c.
+- Score (matched imaging): 80–250 0.30, n_sat 588/526/364/154, L≥150 0.29, L730/L300 0.183, τ 239, shock 0.082, σz(730) 148 um (exp 108).
+- Reading: Picard iterates from both lines (it12c→it13c, it13b→it14b) are moving toward the same middle point: early window 0.24–0.30, late L730/L300 0.18–0.22, τ 240–290. it12c's fast decay was a feature of an under-relaxed iterate and does not survive Picard. The converged post-fix state is likely to decay more slowly than T060 (0.138) and the experiment (0.107) — a physics or model gap at ≥300 ns, not a choice of iterate. To confirm with it14c/it15.
