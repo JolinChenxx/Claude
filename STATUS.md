@@ -1,3 +1,6 @@
+﻿## 2026-12-12 04:40:12 +08:00 | PlasmaPlume T080/T081 heartbeat
+- T080 stage0 active; T081 a0125/a050 runs active. Monitor exit 0, EVENTS: none; inbox empty and no T07 ready cards available on origin/ws.
+- Measured PLUTO MPI ranks: 0 observed; Python worker processes: 2. T080 replay latest t_ns=800; T081 active branches t_ns=50.5 and 60.5; replay branches=800.
 ## 2026-12-12 04:11:32 +08:00 | PlasmaPlume read-only heartbeat
 - Routine event-trigger check: monitor.py exit 0; EVENTS none (no fresh alerts). No handoff/to_codex files; no T07* ready card. No message queued to the main thread.
 - Active stage: T080 Stage 0 replay finished at 800 ns; T080 supervisor and capacity worker processes remain. PLUTO ranks 0; imaging/benchmark workers 0. Measured workload CPU 0/64 physical cores in a 2-second sample (PowerShell alone ~0.55 core).
@@ -28,10 +31,3 @@
 - Latest budget t_ns observed: T078 it17 329.99; T080 replay 725.99; T081 a050 r2 553.99; T081 a0125 r2 253.98. No ws files or jobs changed.
 - All four retroactive dispatch checks and both scores passed with A6 at b1c1ad88; 8 targeted tests passed. Published on ws at 6b1d9f82.
 - 64/64 PLUTO ranks: T078 it17 278.0 ns, T081 a050 r2 490.0 ns, T081 a0125 r2 212.0 ns, T080 replay 695.5 ns. The three overnight trials have not finished; no new trial authorized or started.
-- 2026-12-11 22:39:54 +08:00 鈥?PlasmaPlume heartbeat: monitor.py exit 0, EVENTS none (83 known); origin/ws fetched successfully. Active runs include PLUTO MPI jobs, T080/T082 supervisors; measured processor sample 40.4% (~25.8/64 core-equivalents, instantaneous system-wide). Latest budgets observed: T078 it17 192.99 ns; T079 replay_x9 642.49 ns; T080 replay 546.99 ns; T081 伪=.125 r2 135.50 ns and 伪=.5 r2 423.50 ns. Local T079鈥揟082 handoffs/cards present; queued concise update to main thread.
-- 2026-12-11 22:09:56 +08:00 鈥?PlasmaPlume heartbeat: T078 r3 it16 active (latest budget t=800 ns); T080 Stage 0 active; T081 伪=.5/.125 replays active (latest observed t鈮?94.5 ns); T077 it14b appears complete at 800 ns. Measured allocation: 64/64 Pluto ranks (4脳16); total processor counter checked. New T077 handoffs and ready T079/T081/T082 were queued to main thread for triage. Monitor exit recorded from run; no ws edits.
-- Four dispatch checks and both scores passed at 2316ed8d, including it16 with the new manifest and A5 history checks. Outputs pushed to ws at 72ee6e9c. No new run launched.
-- 64/64 live PLUTO ranks; latest budgets: T078 it17 103.0 ns, T081 a050 r2 267.5 ns, a0125 r2 90.0 ns, T080 replay 308.0 ns. No job changed.
-- 64/64 live PLUTO ranks; sampled solver CPU 46.9/64 core-equivalents. No imaging or benchmark workers identified.
-- Latest budgets: T078 it17 8.499809e+001 ns; T080 replay 1.759885e+002 ns; T081 a050 r2 1.934832e+002 ns; T081 a0125 r2 8.099894e+001 ns.
-- Monitor exit 10: T081 a025 imaging already published; no new actionable event or unacknowledged handoff, and no ready T07* card. No alert sent; ws and jobs untouched.
