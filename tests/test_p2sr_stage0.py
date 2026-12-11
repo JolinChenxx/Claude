@@ -90,7 +90,7 @@ def test_source_binding(tmp_path):
 def test_replay_layout_and_binary_binding(tmp_path):
     res, _ = s0.analyse(make_run(tmp_path, layout="replay"))
     assert res["verdict"].startswith("no trigger")
-    with pytest.raises(ValueError, match="deployed binary field mdot differs"):
+    with pytest.raises(ValueError, match="deployed binary differs.*mdot"):
         s0.analyse(make_run(tmp_path, name="bad", bin_scale=1.001))
 
 
@@ -103,8 +103,16 @@ def test_external_source_bound_to_binary(tmp_path):
     res, _ = s0.analyse(run, ext)
     assert res["verdict"].startswith("no trigger")
     wrong = make_run(tmp_path, name="w", bin_scale=1.01, layout="replay")
-    with pytest.raises(ValueError, match="deployed binary field"):
+    with pytest.raises(ValueError, match="deployed binary differs"):
         s0.analyse(run.parent / "w", None)
+
+
+def test_declared_rederived_field_is_reported(tmp_path):
+    run = make_run(tmp_path, bin_scale=1.01)
+    with pytest.raises(ValueError, match="mdot: max"):
+        s0.analyse(run)
+    res, lines = s0.analyse(run, None, ("mdot",))
+    assert any("declared re-derived binary field mdot" in ln for ln in lines)
 
 
 def test_end_step_join_picks_the_step_ending_at_analysis():

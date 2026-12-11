@@ -100,11 +100,15 @@ def load_obs(run: Path, radii: np.ndarray) -> dict:
     return {"cols": out, "gaps": gaps, "n_rows": len(ob)}
 
 
-def run_input(run: Path, source: Path | None = None) -> Path:
+RUN_INPUT_NOTES: list[str] = []
+
+
+def run_input(run: Path, source: Path | None = None, allow: tuple[str, ...] = ()) -> Path:
     """The run's saved input: source/target_source.npz (build.py layout), target_source.npz at the run root, or, for
     a replay that keeps no copy, the explicit --source NPZ. Whatever is used must be the input the hydro actually read:
     the deployed lip_tables/target_source.bin must have identical axes and every field equal to the NPZ's. When the
-    run has its own copy, --source must be byte-identical to it."""
+    run has its own copy, --source must be byte-identical to it. Fields named in `allow` (--allow-rederived, for an
+    exporter that re-derived them) may differ; every difference is listed in the report."""
     cands = [p for p in (run / "source" / "target_source.npz", run / "target_source.npz") if p.is_file()]
     if len(cands) == 2 and pm.sha(cands[0]) != pm.sha(cands[1]):
         raise ValueError(f"{run}: source/target_source.npz and target_source.npz differ")
@@ -121,9 +125,23 @@ def run_input(run: Path, source: Path | None = None) -> Path:
     if list(axes) != ["t", "r"] or not (np.array_equal(axes["t"], np.asarray(z["t"], float))
                                          and np.array_equal(axes["r"], np.asarray(z["r"], float))):
         raise ValueError(f"{run}: deployed binary axes differ from {npz.name}")
+    diffs = {}
     for k, v in fields.items():
-        if k not in z.files or not np.array_equal(np.asarray(z[k], float), v):
-            raise ValueError(f"{run}: deployed binary field {k} differs from {npz.name}")
+        if k not in z.files:
+            diffs[k] = "absent from the NPZ"
+        elif not np.array_equal(np.asarray(z[k], float), v):
+            zk = np.asarray(z[k], float)
+            if zk.shape != v.shape:
+                diffs[k] = f"shape {zk.shape} vs {v.shape}"
+            else:
+                d = np.abs(zk - v)
+                diffs[k] = (f"max |diff| {d.max():.4g}, max rel {float((d / np.maximum(np.abs(zk), 1e-300)).max()):.4g}, "
+                            f"{int((d > 0).sum())}/{d.size} nodes")
+    bad = {k: m for k, m in diffs.items() if k not in allow}
+    if bad:
+        raise ValueError(f"{run}: deployed binary differs from {npz.name}: "
+                         + "; ".join(f"{k}: {m}" for k, m in diffs.items()))
+    RUN_INPUT_NOTES[:] = [f"declared re-derived binary field {k}: {m}" for k, m in diffs.items()]
     return npz
 
 
@@ -237,8 +255,9 @@ def stats(F, x, W, m, tg, cls):
     return out
 
 
-def analyse(run: Path, source: Path | None = None) -> tuple[dict, list[str]]:
-    own = run_input(run, source)
+def analyse(run: Path, source: Path | None = None, allow: tuple[str, ...] = ()) -> tuple[dict, list[str]]:
+    RUN_INPUT_NOTES.clear()
+    own = run_input(run, source, allow)
     tg, rg, _, xp = pm.load_source(run, own)
     fb = pm.strict_feedback(run)
     ru = fb["r"]
@@ -284,7 +303,7 @@ def analyse(run: Path, source: Path | None = None) -> tuple[dict, list[str]]:
     for name, lab in (("A", "A legacy feedback (cover class: B proxy)"), ("B", "B obs, step ending at analysis time"),
                       ("C", "C obs, full cadence")):
         lines.append(f"| {lab} | " + " | ".join(f"{res[name][k]:.4g}" for k in keys) + " |")
-    lines += ["", f"- score-style pwall_rel_l2 of A (with the score's support fill): {res['score_pwall_rel_l2_A']:.6f}",
+    lines += [""] + [f"- {n}" for n in RUN_INPUT_NOTES] + [f"- score-style pwall_rel_l2 of A (with the score's support fill): {res['score_pwall_rel_l2_A']:.6f}",
               f"- B: ambiguous joins {n_amb}; B weight on the common mask {res['B_support_on_M']:.4f}",
               f"- observer rows {obs['n_rows']}; gaps between consecutive steps {res['observer_gaps']}",
               f"- max |A−B| = {res['max_abs_A_minus_B_MPa']:.4g} MPa (sampled cell / convention); "
@@ -297,8 +316,10 @@ def main(argv=None):
     ap.add_argument("run", type=Path)
     ap.add_argument("--source", type=Path, default=None)
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--allow-rederived", default="", help="comma-separated binary fields allowed to differ (reported)")
     a = ap.parse_args(argv)
-    _, lines = analyse(pm.run_path(a.run), a.source)
+    allow = tuple(k for k in a.allow_rederived.split(",") if k)
+    _, lines = analyse(pm.run_path(a.run), a.source, allow)
     txt = "\n".join(lines)
     print(txt)
     if a.out:

@@ -1,1 +1,0 @@
-Tests pass (16 passed in the activated environment). The SHA-identified frozen iteration-14 input is documented in `results/T080/stage0_report.md`, but analyzer binding fails verbatim: `ValueError: D:\sim_runs\T080\replay: deployed binary field Mpe_cum differs from target_source.npz`. No workaround or alternate input was used; please review the mismatch.
