@@ -1,3 +1,7 @@
+## 2026-12-11 21:18:47 +08:00 | T081 A4 verification
+- Four retroactive dispatch checks and both completed-run scores passed at 6339c9da; manifests and scores pushed on ws 327eb5ea. No guard exceptions. Require A4 dispatch before MPI for new trials.
+- 64 live PLUTO ranks; T078/pe2_thin_G0wr_v1x9_r3/it17 71 ns; T081_a050_r2/pe2_thin_G0wr_v1x9_r3/it16 143 ns; T081_a0125_r2/pe2_thin_G0wr_v1x9_r3/it16 75 ns; T080/replay 112 ns. No job started or stopped; it17 speculative and it18 held.
+
 ## 2026-12-11 21:13:07 +08:00 | T081 a025 published
 - Strict imaging and shock exited 0. Validated the 29 frames and published it15-reference comparison figures, scorecard and handoff on ws 67e6a1c5.
 - 64 live solver ranks; a025 imaging no longer uses workers. It17 remains speculative; it18 hold unchanged. No jobs started or stopped; T075 untouched.
