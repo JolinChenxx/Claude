@@ -1,4 +1,6 @@
-## 2026-12-12 05:26:20 +08:00 | T081 A7 scoring and image launch
+﻿## 2026-12-12 05:41:35 +08:00 | PlasmaPlume scheduled heartbeat
+- Read-only monitor.py exit 0 (no new events); T079–T082 plus T077 handoffs remain known/unacknowledged; no ready T07* cards. No main-thread message sent because this run found no new handoff/card transition.
+- Active stage: T080/T081 image follow-through; PLUTO ranks 0; 4 related worker processes observed. Total core use unavailable (Get-Counter returned negative denominator). Latest T078/T081 solver budgets are terminal at 800 ns; current image jobs have no active hydro budget.
 - Pulled A7. Rescored the five records, ran decide (no dispatch), computed the it15/it16 pressure-defect split, and pushed these outputs at ws 445ce2e2. Reconstructed three run-local convergence records from driver records/source metadata; details and initial exceptions are documented in results/T081/rescore_a7.md.
 - Started strict v3 band-b +28 ns imaging/shock jobs for a050_r2 it16 (16 workers; 16/154), a0125_r2 it16 (16 workers; 19/154), and it17 (16 workers; 19/154). No solver ranks active; no hydro trial started. Figures/scorecards/handoff pending natural image completion.
 
@@ -29,13 +31,3 @@ replay=800; it16=800; it17=800; it16=800; it16=800; it16=60.49834; it16=50.49971
 - 2026-12-12 01:40:13 +08:00 (UTC+8): T074/T075/T076+ read-only heartbeat; monitor exit 10, no new events (NO PROGRESS T080 replay and T081 a0125_r2 known); handoff inbox empty; no actionable T07 ready card on origin/ws. Active: T080 replay stage0, T081 solves; 16 PLUTO ranks, measured process CPU not interval-comparable (~20 process count; 16 ranks); latest t_ns T080 replay=731.5, T081 a0125_r2=800, a050=60.5, a050_r2=800, a0125=50.5.
 - 2026-12-12 01:10:23 +08:00 (UTC+8): none; read-only heartbeat, monitor exit 10 with only known events (83); no unacknowledged T07 handoff/ready card. Active T080 replay stage0 (supervisor+16 PLUTO ranks), T071 capacity and T080 overlap supervisors show stale STALL?; live solver CPU sample ~9.9/64 core-equivalents (PLUTO ranks 16, Python supervisors 3); imaging/benchmark workers none identified. Latest active budget: T080 replay t_ns=731.5; T078 it17=800.
 - 2026-12-12 00:41:08 +08:00 (UTC+8): none; heartbeat checked monitor (exit 10, only previously-known events), no new handoff/ready T07* card; PLUTO 16, Python 3; CPU sample unavailable.
-- 2026-12-12 00:40:47 +08:00 (UTC+8): none; heartbeat checked monitor (exit 10, only previously-known events), no new handoff/ready T07* card; PLUTO 16, Python 3, total CPU ~0% (~0/64 physical cores).
-- 2026-12-12 00:08:56 +08:00 — T077/T079/T080–T082 monitoring only; monitor surfaced historical DEAD/FAIL/DONE entries, no new-event classification confirmed. Active solver ranks: 48 pluto.exe (3 MPI launches); CPU-core equivalent sampled approximately unavailable due counter call issue; latest active budget rows include T081 it16=60.498 ns, T077 r25 it16=480.483 ns, T079 replay=642.493 ns. No ready codex card in visible T07* metadata; handoff notes present and reviewed.
-- monitor.py exit 0; EVENTS none (83 known-only); no new actionable handoff/ready card, so no main-thread message sent.
-- Active stage: T078 it17, T080 replay/stage0, T081 a050/a0125 restart trials, T082 restore verification; 64/64 PLUTO ranks (4 MPI launchers), system core use not sampled this pass.
-- Latest observed budgets: T078 it17 530.48 ns; T080 replay 730.50 ns; T081 a050 r2 762.49 ns; T081 a0125 r2 414.48 ns.
-- monitor.py exit 0; EVENTS none (known-only alerts), no new actionable handoff or ready codex card; no main-thread message sent.
-- Active supervisors: T078/T080/T081/T082; 68 PLUTO/MPI processes observed. Total processor sample 41.8% = 26.7/64 core-equivalents.
-- Latest budget t_ns observed: T078 it17 329.99; T080 replay 725.99; T081 a050 r2 553.99; T081 a0125 r2 253.98. No ws files or jobs changed.
-- All four retroactive dispatch checks and both scores passed with A6 at b1c1ad88; 8 targeted tests passed. Published on ws at 6b1d9f82.
-- 64/64 PLUTO ranks: T078 it17 278.0 ns, T081 a050 r2 490.0 ns, T081 a0125 r2 212.0 ns, T080 replay 695.5 ns. The three overnight trials have not finished; no new trial authorized or started.
