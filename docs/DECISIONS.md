@@ -1271,3 +1271,15 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - v1x7 line B it14b → it15: 0.24 → 0.26, τ 287 → 168;
   - line A it13c → it14c: 0.30 → 0.37, τ 239 → 186.
   This behaves like a Picard 2-cycle (the relax 0.25 iteration oscillates about the fixed point), consistent with the stuck pwall residual (0.45–0.53). No single iterate is a converged answer; the fixed point probably lies between alternating iterates. This is input to the safeguarded-relaxation proposal requested in astra 1211-K. Any such scheme is declared and reviewed before use. No tuning to the experiment.
+
+## 2026-12-11 17:50 UTC+8 — astra 1211-K outcome: v1x7 C blockers; production moves to v1x9
+- Two blockers in the ws v1x7 C code. (1) The exported wall pressure goes stale under a covered floor cell. (2) A same-clock wall transition can reset a newly solid cell before its contents transfer, and a reopened cell is refilled with ambient gas that is never booked. (2) changes the hydro solution itself. fix/1209D (v1x9) contains mask-based transitions and exposed-gas pressure sampling.
+- Decision (commander):
+  - The T077 v1x7 chain stops after it16; it16 runs to completion because it is close and its result is informative. No it17.
+  - T077 results stay valid as recorded but are flagged "v1x7: known wall-transition defect".
+  - The deliverable line moves to v1x9 (T078) after the 6/10 MPI wall-PE test failures (T079 item 3) are reconciled.
+- Recorded residuals are attributed per hydro run. The pwall value in the itN JSON measures run N−1, so no row certifies all three gates for one evaluation.
+- Next:
+  - PREREG amendment for astra's safeguarded scheme: frozen-source observation replay first, then a backtracking line search on an annulus-time-weighted merit Φ with two consecutive accepted evaluations and a cap of 12 evaluations;
+  - astra re-review before any run;
+  - direct fixes for the majors that are guards only.
