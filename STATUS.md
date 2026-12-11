@@ -1,4 +1,8 @@
-﻿## 2026-12-12 05:41:35 +08:00 | PlasmaPlume scheduled heartbeat
+## 2026-12-12 05:43:13 +08:00 | routine heartbeat
+- Monitor exit 0; no new events. No new card transition, PLUTO rank, or job change.
+- Three T081 strict image jobs and the T080 stage supervisor remain active; solver budgets remain terminal at 800 ns. No new physics run started; frames/scorecards/handoff are pending image completion.
+
+## 2026-12-12 05:41:35 +08:00 | PlasmaPlume scheduled heartbeat
 - Read-only monitor.py exit 0 (no new events); T079–T082 plus T077 handoffs remain known/unacknowledged; no ready T07* cards. No main-thread message sent because this run found no new handoff/card transition.
 - Active stage: T080/T081 image follow-through; PLUTO ranks 0; 4 related worker processes observed. Total core use unavailable (Get-Counter returned negative denominator). Latest T078/T081 solver budgets are terminal at 800 ns; current image jobs have no active hydro budget.
 - Pulled A7. Rescored the five records, ran decide (no dispatch), computed the it15/it16 pressure-defect split, and pushed these outputs at ws 445ce2e2. Reconstructed three run-local convergence records from driver records/source metadata; details and initial exceptions are documented in results/T081/rescore_a7.md.
