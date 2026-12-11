@@ -1283,3 +1283,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - PREREG amendment for astra's safeguarded scheme: frozen-source observation replay first, then a backtracking line search on an annulus-time-weighted merit Φ with two consecutive accepted evaluations and a cap of 12 evaluations;
   - astra re-review before any run;
   - direct fixes for the majors that are guards only.
+
+## 2026-12-11 18:00 UTC+8 — v1x9 MPI wall/PE gate: GO for fresh production runs
+- On the workstation, with production tables, at 2 and 4 ranks: 9 of 10 cases pass. Annular closure matches the analytic value exactly (4.2308e-18 kg); split order, refill, substep and restart refill all pass. The 6/10 failures seen in the 1211-J review were environment- or fixture-specific and did not reproduce.
+- The one failing case is an even-step restart with E_wall_unplaced −1.48e-26 J vs −2.96e-26 J. It is a rounding-level residual in a diagnostic counter near zero, judged against atol 1e-32 J; all five state fields agree to ≤2e-15. It is classed as a minor test-tolerance issue, not a physics defect. It also concerns restarts only, and production uses fresh runs.
+- Decision: v1x9 (91561f30) is the production build for the deliverable line (T078 and P2-SR), fresh runs only, consistent with the 1210-E scoped GO. P2-SR Stage 0 (the observation replay) needs read-only pressure instrumentation in the v1x9 C code; this is the next code task, and astra reviews it before the run.

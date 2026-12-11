@@ -1,1 +1,0 @@
-On the workstation, v1x9 at 91561f30 with production tables returned 9 pass / 1 fail at both 2 and 4 ranks. Annular admitted mass and refill reproduce the analytic checks; only even-step restart E_wall_unplaced differs (1.48e-26 J absolute). See results/T079/wall_pe_mpi_gate.md for per-case results, mask timing and logs. Please review the remaining gate; no code edits.
