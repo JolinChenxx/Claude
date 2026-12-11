@@ -1,4 +1,8 @@
-﻿- 2026-12-12 00:08:56 +08:00 — T077/T079/T080–T082 monitoring only; monitor surfaced historical DEAD/FAIL/DONE entries, no new-event classification confirmed. Active solver ranks: 48 pluto.exe (3 MPI launches); CPU-core equivalent sampled approximately unavailable due counter call issue; latest active budget rows include T081 it16=60.498 ns, T077 r25 it16=480.483 ns, T079 replay=642.493 ns. No ready codex card in visible T07* metadata; handoff notes present and reviewed.
+﻿- 2026-12-12 00:41:08 +08:00 (UTC+8): none; heartbeat checked monitor (exit 10, only previously-known events), no new handoff/ready T07* card; PLUTO 16, Python 3; CPU sample unavailable.
+  Active latest t_ns: T078 r3 it12-16=800; T079 replay x7=800, x9=642.49; T080=20; T081 a0125=50.5, a0125_r2=800, a050=60.5, a050_r2=800.
+- 2026-12-12 00:40:47 +08:00 (UTC+8): none; heartbeat checked monitor (exit 10, only previously-known events), no new handoff/ready T07* card; PLUTO 16, Python 3, total CPU ~0% (~0/64 physical cores).
+  Active latest t_ns: T078 r3 it12-16=800; T079 replay x7=800, x9=642.49; T080=20; T081 a0125=50.5, a0125_r2=800, a050=60.5, a050_r2=800.
+- 2026-12-12 00:08:56 +08:00 — T077/T079/T080–T082 monitoring only; monitor surfaced historical DEAD/FAIL/DONE entries, no new-event classification confirmed. Active solver ranks: 48 pluto.exe (3 MPI launches); CPU-core equivalent sampled approximately unavailable due counter call issue; latest active budget rows include T081 it16=60.498 ns, T077 r25 it16=480.483 ns, T079 replay=642.493 ns. No ready codex card in visible T07* metadata; handoff notes present and reviewed.
 ## 2026-12-11 23:39:45 +08:00 | PlasmaPlume heartbeat
 - monitor.py exit 0; EVENTS none (83 known-only); no new actionable handoff/ready card, so no main-thread message sent.
 - Active stage: T078 it17, T080 replay/stage0, T081 a050/a0125 restart trials, T082 restore verification; 64/64 PLUTO ranks (4 MPI launchers), system core use not sampled this pass.
@@ -25,7 +29,3 @@
 
 ## 2026-12-11 21:18:47 +08:00 | T081 A4 verification
 - Four retroactive dispatch checks and both completed-run scores passed at 6339c9da; manifests and scores pushed on ws 327eb5ea. No guard exceptions. Require A4 dispatch before MPI for new trials.
-- 64 live PLUTO ranks; T078/pe2_thin_G0wr_v1x9_r3/it17 71 ns; T081_a050_r2/pe2_thin_G0wr_v1x9_r3/it16 143 ns; T081_a0125_r2/pe2_thin_G0wr_v1x9_r3/it16 75 ns; T080/replay 112 ns. No job started or stopped; it17 speculative and it18 held.
-
-## 2026-12-11 21:13:07 +08:00 | T081 a025 published
-- Strict imaging and shock exited 0. Validated the 29 frames and published it15-reference comparison figures, scorecard and handoff on ws 67e6a1c5.
