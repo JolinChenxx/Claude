@@ -1,0 +1,2 @@
+Frames first: strict-v3 imaging for `a050_r2`, `a0125_r2`, and prior `it17` is complete; see `results/figures/frames_T081_round1_{early,late}.png` and `results/T081/scorecard_round1_images.md` (29 metric frames each; reference shock row unavailable).
+A7 dispatch passed for round-1 `it17_a050` and `it17_a0125`; both 16-rank jobs are running from it16. Manifests and run-path details are in `results/T081/round1_dispatch.md`; no α=1/16 trial was started.
