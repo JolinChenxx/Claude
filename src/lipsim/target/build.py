@@ -54,6 +54,9 @@ def main(argv=None):
     r = np.linspace(0.0, num["r_max_over_w"] * las.w, num["rings"])
     it, shield, tau_grid = 0, None, None
     if a.shielding is not None:
+        # astra 1211-J: a continuation must not consume an archive that sits beside a segmented/rollback history
+        if any(a.shielding.glob("surftrans_seg*.txt")):
+            raise RuntimeError(f"{a.shielding}: segmented surftrans history present; continuation needs a fresh archive")
         d = np.load(a.shielding / "surface_transmission.npz")
         prev_meta = json.loads((a.shielding / "source" / "source_meta.json").read_text())
         it = prev_meta["picard_iteration"] + 1
@@ -67,6 +70,9 @@ def main(argv=None):
         shield = lambda rr, tt: interp(np.stack([np.full_like(rr, tt), rr], -1))  # noqa: E731
     mat = tm.Material()
     pe_cfg = cfg.get("target", {}).get("phase_explosion", False)
+    if isinstance(pe_cfg, str) and pe_cfg not in ("near_critical", "near_critical_v2"):
+        # astra 1211-J: an unknown string (e.g. a typo) used to select the withdrawn Boolean PE model silently
+        raise ValueError(f"target.phase_explosion: unsupported value {pe_cfg!r}")
     pe = pe_cfg if pe_cfg in ("near_critical", "near_critical_v2") else bool(pe_cfg)   # P2-PE / P2-PE v2 (string)
     bp = bool(cfg.get("target", {}).get("back_pressure", False))
     relax_pwall = bool(a.relax_pwall or num.get("pwall_relax", False))
@@ -92,11 +98,13 @@ def main(argv=None):
                     p_prev = pint_old(np.stack([T_, R_], -1))
                     pwall_prev_source = "legacy_shielding_from"
                 else:
-                    p_prev = np.zeros_like(p_new)
-                    pwall_prev_source = "zeros_fallback"
+                    # astra 1211-J: a relaxed continuation without recoverable pressure history would apply relax*p_new
+                    raise ValueError(f"{prev_meta['shielding_from']}: parent feedback has no 'pwall'; pressure history unrecoverable")
+            elif prev_meta.get("shielding_from"):
+                raise ValueError(f"{prev_meta['shielding_from']}/surface_transmission.npz missing; pressure history unrecoverable")
             else:
-                p_prev = np.zeros_like(p_new)
-                pwall_prev_source = "zeros_fallback"
+                p_prev = np.zeros_like(p_new)   # documented unpressurised seed (parent ran without feedback)
+                pwall_prev_source = "zeros_seed"
             diff = p_new - p_prev
             pwall_rel_l2 = float(np.linalg.norm(diff) / max(np.linalg.norm(p_new), 1.0))  # num (denominator guard)
             pwall_max_diff_Pa = float(np.max(np.abs(diff)))

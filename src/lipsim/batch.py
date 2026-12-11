@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import warnings
 import datetime as dt
 import hashlib
@@ -214,19 +215,29 @@ def merge_surftrans(run_dir: Path):
     if not rows:
         return None
     a = np.concatenate(rows)
+    # astra 1211-J: invalid feedback must not be published (a hole became trans=1, pwall=0; a conflicting duplicate
+    # silently overwrote its predecessor). Escape hatch for forensic merges only: LIPSIM_ALLOW_INCOMPLETE_FEEDBACK=1.
+    allow = os.environ.get("LIPSIM_ALLOW_INCOMPLETE_FEEDBACK") == "1"
     if not np.all(np.isfinite(a)):
-        warnings.warn(f"{run_dir}: non-finite values in surftrans feedback")
-    # warnings only (not errors) until the production driver is re-verified on these checks
-    key = np.round(a[:, :2], 12)  # num (coordinate identity)
-    if len(np.unique(key, axis=0)) != len(key):
-        warnings.warn(f"{run_dir}: duplicate (t, r) rows in surftrans feedback")
-    t = np.unique(a[:, 0])
-    r = np.unique(a[:, 1])
-    if len(a) != len(t) * len(r):  # every (t, r) pair should be present; missing pairs default to trans=1, pwall=0
-        warnings.warn(f"{run_dir}: incomplete surftrans grid ({len(a)} rows for {len(t)}x{len(r)})")
+        raise ValueError(f"{run_dir}: non-finite values in surftrans feedback")
+    key = np.round(a[:, :2], 12)  # num (coordinate identity, used for validation and indexing alike)
+    ukey, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    inv = np.asarray(inv).reshape(-1)
+    if len(ukey) != len(key):
+        if not np.allclose(a[:, 2:], a[first][inv, 2:], rtol=0.0, atol=0.0):
+            raise ValueError(f"{run_dir}: conflicting duplicate (t, r) rows in surftrans feedback")
+        warnings.warn(f"{run_dir}: identical duplicate (t, r) rows in surftrans feedback dropped")
+        a, key = a[first], ukey
+    t = np.unique(key[:, 0])
+    r = np.unique(key[:, 1])
+    if len(a) != len(t) * len(r):
+        msg = f"{run_dir}: incomplete surftrans grid ({len(a)} rows for {len(t)}x{len(r)})"
+        if not allow:
+            raise ValueError(msg)
+        warnings.warn(msg)
+    it = np.searchsorted(t, key[:, 0])
+    ir = np.searchsorted(r, key[:, 1])
     trans = np.ones((len(t), len(r)))
-    it = np.searchsorted(t, a[:, 0])
-    ir = np.searchsorted(r, a[:, 1])
     trans[it, ir] = a[:, 2]
     extra = {}
     if a.shape[1] >= 4:  # v1k builds also write the wall-cell gas pressure [Pa]
