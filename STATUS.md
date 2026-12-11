@@ -1,8 +1,12 @@
+## 2026-12-12 07:48 +08:00 | T080 Stage 0 rerun handoff
+- Pulled ws 45e85a4e. Activated `lipsim` with the conda hook; requested pytest suite passed: 15 passed in 6.95 s. Analyzer still raises `FileNotFoundError: D:\sim_runs\T080\replay: no source/target_source.npz or target_source.npz`; verbatim traceback committed with handoff at 73518488. No workaround or solver actions.
+- Observer identity record retained: shared prefix through stopped baseline is exact; smoke off/on identity is byte-identical. Both T081 round-1 runs remain active/untouched: alpha=.5 t=42.99983 ns, alpha=.125 t=39.49884 ns. No new physics jobs started.
+
+
 ## 2026-12-12 07:43 +08:00 | T080 Stage 0 analysis handoff
 - Ran both requested pytest files twice (default and BLAS thread limits); both abort before assertions with Windows fatal 0xc06d007f in NumPy `leggauss`/`eigvalsh`. Updated stage0 script raised FileNotFoundError for missing `D:\sim_runs\T080\replay\source\target_source.npz`; exact diagnostics and observer identity pushed to ws at 20928177, with T080-stage0 handoff.
 - Observer-on/off T080 replay comparison against the stopped 642.4932 ns baseline is byte-identical across common budget/surftrans prefixes; baseline has no obs files. No analysis workaround or solver changes.
 - T081 round-1 runs left untouched and active: alpha=0.5 at 36.99865 ns; alpha=0.125 at 35.99947 ns. No other physics run started.
-
 
 ## 2026-12-12 07:37 +08:00 | T081 round-1 heartbeat
 - Both A7-gated jobs remain active at 31.0 ns (alpha=0.5) / 30.5 ns (alpha=0.125); 32 PLUTO ranks total, remaining 32 cores intentionally idle. No new dispatch and no Stage 0 run.
