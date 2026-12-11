@@ -1247,3 +1247,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - Gate FAIL, but closest on energy so far: mismatch +2.66% (passes <5%), source mass −14.1% (limit 10%); pwall L2 0.556 refers to parent it12c.
 - Score (matched imaging): 80–250 0.30, n_sat 588/526/364/154, L≥150 0.29, L730/L300 0.183, τ 239, shock 0.082, σz(730) 148 um (exp 108).
 - Reading: Picard iterates from both lines (it12c→it13c, it13b→it14b) are moving toward the same middle point: early window 0.24–0.30, late L730/L300 0.18–0.22, τ 240–290. it12c's fast decay was a feature of an under-relaxed iterate and does not survive Picard. The converged post-fix state is likely to decay more slowly than T060 (0.138) and the experiment (0.107) — a physics or model gap at ≥300 ns, not a choice of iterate. To confirm with it14c/it15.
+
+## 2026-12-11 10:20 UTC+8 — T078 r3 it14 (v1x9 build) reviewed
+- Gate FAIL: energy mismatch +9.05%, source mass +2.22% (passes), pwall L2 0.529 (parent it13).
+- Score (matched imaging): 80–250 0.30, n_sat 550/506/442/232, L≥150 0.25, L730/L300 0.163, τ 218 (T060 221, exp 182), shock 0.073, σx −0.6% median.
+- Reading: the v1x9 line decays clearly faster late than the v1x7 iterates at a similar Picard stage (τ 218 vs 239–287; L730/L300 0.163 vs 0.18–0.22) and matches T060 on τ and shock. This qualifies the 09:20 note: part of the slow late decay appears to come from what v1x9 fixes over v1x7, not only from the physics. Early window (0.30, saturation to 200 ns) is still worse than T060 (0.26) and it14b (0.24). The v1x9 line becomes the main candidate for the late decay; continue T078 it15.
