@@ -26,6 +26,12 @@ static int s_mcum, s_kcum;
 static int has_pe_v2;
 static double **q_las = NULL, **q_rad = NULL, **T_cell = NULL;
 static double *trans = NULL, *pw_cell = NULL;
+/* P2-SR Stage 0 (PREREG 2026-12-11): read-only pressure observation, enabled only by LIP_OBS_SOURCE=1.
+ * Per accepted LipSource step and column: pre-source PRS in the first exposed gas cell, its row offset from
+ * JBEG, the floor-covered flag and the same-step downward transmission. No state is modified. */
+static int obs_on = -1;
+static double *obs_p = NULL;
+static int *obs_j = NULL;
 static double B_bp[1];   /* v1k: evaporated mass suppressed by back pressure (kg) */
 static double B_mom[1];  /* v1p: z-momentum injected with the vapour (kg m/s) */
 static double B_cd[1];   /* v1s: Cu mass recondensed on the target (kg) */
@@ -323,6 +329,16 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     Te_cell = ARRAY_2D(NX2_TOT, NX1_TOT, double);
     for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) { I_cell[j][i] = 0.0; Te_cell[j][i] = 0.0; }
   }
+  if (obs_on < 0) {
+    const char *e = getenv("LIP_OBS_SOURCE");
+    obs_on = (e != NULL && e[0] == '1') ? 1 : 0;
+    if (obs_on) {
+      obs_p = ARRAY_1D(NX1_TOT, double);
+      obs_j = (int *)malloc(NX1_TOT * sizeof(int));
+      for (i = 0; i < NX1_TOT; i++) { obs_p[i] = NAN; obs_j[i] = -1; }
+      printLog("> LIP_OBS_SOURCE=1: writing obs_source_<rank>.txt (read-only P2-SR Stage 0)\n");
+    }
+  }
   /* v1m (PREREG 2026-11-24): two-temperature avalanche breakdown of Cu vapour while the pulse is on */
   const double mCu_bd = 63.546 * 1.66053906660e-27, mAir_bd = 28.96 * 1.66053906660e-27;   /* registry A_Cu, amu; air */
   const double chiJ_bd = 7.72638 * 1.602176634e-19;                                          /* registry IP_Cu_I */
@@ -426,6 +442,12 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     double dr = grid->dx[IDIR][i] * LIP_LEN_SI;
     double ring = 2.0 * CONST_PI * r * dr;
     if (lip_solid_ij(grid, i, JBEG)) pw_cell[i] = NAN;  /* bottom may reopen before Analysis */
+    if (obs_on) {
+      int j0 = JBEG;
+      while (j0 <= JEND && lip_solid_ij(grid, i, j0)) j0++;
+      obs_j[i] = j0 <= JEND ? j0 - JBEG : -1;
+      obs_p[i] = j0 <= JEND ? d->Vc[PRS][k][j0][i] * LIP_PRS_SI : NAN;   /* read-only */
+    }
     /* 1. temperatures and absorption */
     for (j = JBEG; j <= JEND; j++) {
       double v[NVAR];
@@ -764,6 +786,17 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     }
   }
   FreeArray1D(dz); FreeArray1D(al); FreeArray1D(q);
+  if (obs_on && grid->lbound[JDIR] != 0) {
+    char fn[64];
+    snprintf(fn, sizeof fn, "obs_source_%03d.txt", prank);
+    FILE *fo = fopen(fn, g_stepNumber == 0 ? "w" : "a");
+    if (fo != NULL) {
+      /* t_s dt_s r_m trans p_Pa row covered */
+      IDOM_LOOP(i) fprintf(fo, "%.9e %.6e %.6e %.6e %.6e %d %d\n", t_SI, dt_SI, grid->x[IDIR][i] * LIP_LEN_SI,
+                           trans[i], obs_p[i], obs_j[i], obs_j[i] != 0);
+      fclose(fo);
+    }
+  }
   if (par_any) {
 #ifdef PARALLEL
     { static double tmp[LIP_NPAR]; memcpy(tmp, par_ev, np_par * sizeof(double));
