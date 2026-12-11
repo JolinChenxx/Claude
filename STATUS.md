@@ -1,3 +1,8 @@
+## 2026-12-12 04:11:32 +08:00 | PlasmaPlume read-only heartbeat
+- Routine event-trigger check: monitor.py exit 0; EVENTS none (no fresh alerts). No handoff/to_codex files; no T07* ready card. No message queued to the main thread.
+- Active stage: T080 Stage 0 replay finished at 800 ns; T080 supervisor and capacity worker processes remain. PLUTO ranks 0; imaging/benchmark workers 0. Measured workload CPU 0/64 physical cores in a 2-second sample (PowerShell alone ~0.55 core).
+- Latest relevant budgets: T080 replay 800.0 ns; T081 a050_r2 800.0 ns; T081 a0125_r2 800.0 ns; T078 it17 800.0 ns. ws unchanged; pre-existing untracked files left untouched.
+
 ## 2026-12-12 03:40:43 +08:00 | routine heartbeat
 - Monitor exit 0 (EVENTS none); no jobs or files changed. Pending handoffs remain in the repository; no new ready-card action was taken on a clean monitor pass.
 - Monitor snapshot: 16 PLUTO ranks active; T080 replay at 732.5 ns. T078 it17 and both T081 r2 trials show terminal budget rows at 800 ns; deferred follow-up awaits a monitor event/escalation.
