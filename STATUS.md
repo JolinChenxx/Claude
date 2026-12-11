@@ -1,3 +1,7 @@
+## 2026-12-11 19:09:21 +08:00 | T078/T080/T081 read-only heartbeat
+- 64/64 PLUTO ranks (4 x 16); sampled host CPU 21.1/64 (normalized); no imaging or benchmark workers. T078 it16: 667.49 ns; T080 observer replay: 56.50 ns; T081 alpha 0.50 r2: 26.00 ns and alpha 0.125 r2: 26.00 ns.
+- Monitor exit 10: acknowledged T081 original stops and non-actionable stall/no-progress flags; no new actionable event, unacknowledged handoff, or ready T07 card. No notification.
+
 ## 2026-12-11 19:07:30 +08:00 | T081 validated seed and r2 launches
 - Both r2 runs passed the pre-MPI blend check and started 16 ranks each. T078 r3 it16 remains the quarter-step trial. The grid.out guard passed on the seed; Phi=0.04903996956255102 with no missing evidence, ws 8fbc10b9. Restored archive unchanged.
 - 64/64 live PLUTO ranks. α=0.25: 658.99 ns; α=0.5 r2: 24.5 ns; α=0.125 r2: 25 ns; T080 replay: 56 ns. No replacements duplicated, no jobs stopped, T075 untouched.
