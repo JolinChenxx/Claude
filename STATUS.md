@@ -1,3 +1,7 @@
+## 2026-12-11 13:05:14 +08:00 | T079 / it15 follow-up
+- T077 it15 reached 800 ns; strict v3 image launched (16 workers, 17/154 snapshots at last check) and shock_track completed to 800 ns. it14c final copied-feedback guard passed (1601x188).
+- T079 x7 replay at t_ns=7.899924e+001; source regeneration with 91561f30 is running in background for exact it14b inputs; compare to original before any v1x9 launch. 32 live PLUTO ranks; 16-worker imaging uses its own pool. T075 untouched.
+
 ## 2026-12-11 12:45:51 +08:00 | T079 workstation heartbeat
 - Guard checks on copies: it13c, it14b, T078 r3 it14 and T077 it15 all passed; it14c live snapshot passed but must rerun after completion. Focused tests 14 passed.
 - Fixed-source x7 replay active at T079_replay_x7: t_ns=7.049936e+001; v1x9 pending capacity (requires 16 free of 64 ranks) and cumulative fields are absent from supplied it14b source NPZ, so export must be addressed before v1x9 replay. Other progress: T079_replay_x7: t_ns=7.049936e+001; it14: t_ns=7.214918e+002; it15: t_ns=2.959924e+002. 48 live PLUTO ranks; no jobs stopped, T075 untouched.
