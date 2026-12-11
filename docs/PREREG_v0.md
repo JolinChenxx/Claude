@@ -968,3 +968,16 @@ Purpose: replace the fixed-relaxation Picard iteration (relax 0.25), whose itera
   - the terminal budget and feedback times must equal tstop at %.6e;
   - feedback and budget times may differ by at most one unit in the last printed digit.
 - Segment files are recognised only by the writer's numbered names.
+
+### P2-SR amendment A6: declared 2026-12-11 ~23:15 (UTC+8), after the third blind pass; still before any acceptance decision
+- **History follows PLUTO's scheduler (main.c).** Analysis is written at the time t of the step whose [t, t+dt] crosses a boundary k·Δt, plus forced calls at t = 0 and at tstop.
+  - Valid history: a t = 0 row, then exactly one crossing row per boundary k = 1..N with ceil(t/Δt) = k, then the forced row at tstop.
+  - Feedback must equal every row after t = 0, to within one unit in the last printed digit.
+  - Assumption: dt < Δt_analysis. A run that violates it is rejected, not silently accepted. Production has dt of about 0.004 ns against Δt = 0.5 ns, and the it15 and it16 archives show 1602 budget rows and 1601 feedback rows, consistent with this.
+- **Parent-state binding.**
+  - A score carries a digest of the run's source and raw rank feedback.
+  - A dispatch manifest records the parent's digest at dispatch and a binding hash over (run, seed, α, input hashes, parent digest). `score` verifies the binding.
+  - `decide` requires each trial's parent digest to equal the accepted parent's score digest. A parent changed after scoring therefore invalidates its children.
+- **Cap and 1/16.**
+  - `decide` replays all completed rounds first. The cap of 12 applies only to authorising further work, so a chain can still converge on its 12th evaluation.
+  - Dispatching α = 1/16 requires a chain whose `decide` result authorises exactly that slot.

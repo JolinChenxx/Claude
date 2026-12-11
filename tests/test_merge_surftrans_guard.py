@@ -52,6 +52,6 @@ def test_nan_raises(tmp_path):
 
 def test_segmented_history_raises(tmp_path):
     _write(tmp_path, [[0, 0, 0.9, 1e5]])
-    _write(tmp_path, [[0, 0, 0.9, 1e5]], "surftrans_seg1.txt")
+    _write(tmp_path, [[0, 0, 0.9, 1e5]], "surftrans_seg000001_000.txt")
     with pytest.raises(RuntimeError, match="segmented"):
         merge_surftrans(tmp_path)
