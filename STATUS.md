@@ -1,4 +1,8 @@
-﻿## 2026-12-11 23:09:54 +08:00 | PlasmaPlume heartbeat
+﻿## 2026-12-11 23:39:45 +08:00 | PlasmaPlume heartbeat
+- monitor.py exit 0; EVENTS none (83 known-only); no new actionable handoff/ready card, so no main-thread message sent.
+- Active stage: T078 it17, T080 replay/stage0, T081 a050/a0125 restart trials, T082 restore verification; 64/64 PLUTO ranks (4 MPI launchers), system core use not sampled this pass.
+- Latest observed budgets: T078 it17 530.48 ns; T080 replay 730.50 ns; T081 a050 r2 762.49 ns; T081 a0125 r2 414.48 ns.
+## 2026-12-11 23:09:54 +08:00 | PlasmaPlume heartbeat
 - monitor.py exit 0; EVENTS none (known-only alerts), no new actionable handoff or ready codex card; no main-thread message sent.
 - Active supervisors: T078/T080/T081/T082; 68 PLUTO/MPI processes observed. Total processor sample 41.8% = 26.7/64 core-equivalents.
 - Latest budget t_ns observed: T078 it17 329.99; T080 replay 725.99; T081 a050 r2 553.99; T081 a0125 r2 253.98. No ws files or jobs changed.
