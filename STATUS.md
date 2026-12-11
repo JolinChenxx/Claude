@@ -1,6 +1,10 @@
+## 2026-12-12 03:11:15 +08:00 | routine heartbeat
+- T080 stage 0 replay active: 16 PLUTO ranks; T080 supervisors and P1 capacity worker present; no imaging/benchmark worker identified. CPU sample ~0.1/64 core-equivalents (2 s counter delta; likely idle). T080 replay latest t_ns=732.00 (unchanged); T075/T076 latest runs inspected are complete at 800 ns.
+- Monitor exit 10; output includes historical DEAD/FAIL/STALL records. No new unacknowledged task handoff or ready T07 card found; no main-thread message sent. ws is unchanged from fetched origin/ws; no jobs or ws files modified.
 ## 2026-12-12 02:43:15 +08:00 | routine heartbeat
 - T080 stage 0 replay: 16 live PLUTO ranks, ~11.5/64 task CPU core-equivalents (2 s sample), no imaging/benchmark worker identified. Replay t_ns=732.00 (unchanged); T081 stage 1 r2 trials at 800.00 ns each, originals stopped at 50.50 and 60.50 ns.
 - Monitor exit 0 (85 known); handoffs already reported, no T07 ready card. No jobs or ws files changed.
+
 
 ## 2026-12-12 02:11:54 +08:00 | routine heartbeat
 - Monitor exit 10 with historical/known failure records and pending T079–T082 handoffs; no ready card with satisfied dependencies was started. No solver or worker changed.
