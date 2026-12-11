@@ -1,3 +1,7 @@
+## 2026-12-11 17:59:30 +08:00 | T080 Stage 0 prepared
+- Built observer binary from 43589eab in separate build_v1x9o, exit 0. Synthetic test passed with PYTHONUTF8=1 (default GBK failed decoding generated UTF-8). T080_stage0 PID 48120 is queued for 16 slots and gates full replay on byte identity of both 20 ns runs.
+- Frozen source matched T079 x9 active binary; its paired NPZ grid ends at 800.0000000000002 ns. 48 live PLUTO ranks plus 12 imaging workers; T079 x7 image: [lipsim.image] done 54/154 snap=93 elapsed=632.3s. Latest budgets: T077/pe2_thin_G0wr_r25/it16 454.98 ns; T078/pe2_thin_G0wr_v1x9_r3/it16 256.99 ns; T079_replay_x9 616.98 ns. No job stopped, no T077 it17, T075 untouched.
+
 ## 2026-12-11 17:51:18 +08:00 | T079 replay imaging and production gate
 - Started strict v3 band-b T079 x7 replay imaging with 12 workers (PID 9044); [lipsim.image] done 19/154 snap=33 elapsed=146.4s. Test MPI jobs completed, 9/10 on both 2 and 4 ranks; report/logs at ws b29c074e.
 - 48 live PLUTO ranks plus 12 imaging workers; latest budgets: T077/pe2_thin_G0wr_r25/it16 392 ns; T078/pe2_thin_G0wr_v1x9_r3/it16 220.48 ns; T079_replay_x9 551.98 ns. T077 driver is capped at it16; no it17. T078 unchanged and no live job stopped. No additional solver launched pending the gate review.
