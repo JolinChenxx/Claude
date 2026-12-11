@@ -1,4 +1,8 @@
-﻿## 2026-12-12 05:11:27 +08:00 | PlasmaPlume read-only heartbeat
+## 2026-12-12 05:26:20 +08:00 | T081 A7 scoring and image launch
+- Pulled A7. Rescored the five records, ran decide (no dispatch), computed the it15/it16 pressure-defect split, and pushed these outputs at ws 445ce2e2. Reconstructed three run-local convergence records from driver records/source metadata; details and initial exceptions are documented in results/T081/rescore_a7.md.
+- Started strict v3 band-b +28 ns imaging/shock jobs for a050_r2 it16 (16 workers; 16/154), a0125_r2 it16 (16 workers; 19/154), and it17 (16 workers; 19/154). No solver ranks active; no hydro trial started. Figures/scorecards/handoff pending natural image completion.
+
+## 2026-12-12 05:11:27 +08:00 | PlasmaPlume read-only heartbeat
 - monitor.py exit 0; new event lines: 0. Handoff inbox: 7; ready T07 cards: 0. No workstation actions taken.
 - Active stage: T080/T081 orchestration and replay verification; 0 PLUTO ranks, 0 imaging/benchmark workers; measured aggregate workload CPU approximately 0.1/64 physical cores.
 - Latest budget t_ns by recent active outputs: 
