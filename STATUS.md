@@ -1,4 +1,8 @@
-﻿## 2026-12-11 16:10:01 +08:00 | T077-T079 read-only heartbeat
+## 2026-12-11 16:39:15 +08:00 | T077-T079 read-only heartbeat
+- T077 it16: 88.50 ns; T078 r3 it16: 83.00 ns; T079 x9 replay: 99.50 ns. 48 PLUTO ranks, 3 MPI launchers, no imaging/benchmark workers observed. Sampled host use 32.7/64 core-equivalents (PLUTO 32.0).
+- Monitor exit 10: T078 it15 imaging and T079 x7 replay (800 ns) finished, both exit 0; main thread notified once. No new handoff or ready T07 card; ws and jobs unchanged.
+
+## 2026-12-11 16:10:01 +08:00 | T077-T079 read-only heartbeat
 - Stage: T077 it16 / T078 r3 it16 / T079 x7,x9 replays; live PLUTO allocation 64 ranks (32 v1x7 + 32 v1x9) = 64/64 cores; no extra imaging worker inferred.
 - Latest t_ns: T077 it16 77.00; T078 r3 it16 73.50; T079 x7 753.98; T079 x9 83.00. Monitor exit 0, EVENTS none; existing T079 handoff and ready card previously acknowledged; no fresh action.
 
