@@ -1,0 +1,1 @@
+The requested tests now pass (15 passed) in the activated `lipsim` environment. Analyzer rerun still raises `FileNotFoundError: D:\sim_runs\T080\replay: no source/target_source.npz or target_source.npz`; full traceback is preserved verbatim in `results/T080/stage0_report.md`. No workaround was applied; prior observer-prefix identity remains recorded.
