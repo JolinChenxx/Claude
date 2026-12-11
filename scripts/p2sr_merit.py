@@ -22,7 +22,7 @@ from scipy.interpolate import RegularGridInterpolator
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from lipsim.batch import merge_surftrans  # noqa: E402  (strict guards: holes / NaN / conflicting duplicates raise)
+from lipsim.batch import read_surftrans  # noqa: E402  (read-only; strict guards: holes / NaN / conflicting duplicates raise)
 
 P_STAR = 337.91e6  # p_sat(0.999 Tc), Pa (registry; PREREG P2-SR)
 
@@ -30,6 +30,38 @@ P_STAR = 337.91e6  # p_sat(0.999 Tc), Pa (registry; PREREG P2-SR)
 def ring_area(rg):
     e = np.concatenate([[0.0], 0.5 * (rg[1:] + rg[:-1]), [rg[-1] + 0.5 * (rg[-1] - rg[-2])]])
     return np.pi * np.diff(e ** 2)
+
+
+def trap_dt(tg):
+    """Declared quadrature (P2-SR A2): trapezoid widths on the nodal target grid, half widths at both endpoints."""
+    w = np.zeros_like(tg)
+    h = np.diff(tg)
+    w[:-1] += 0.5 * h
+    w[1:] += 0.5 * h
+    return w
+
+
+def _tail(p) -> tuple:
+    parts = str(p).replace("\\", "/").rstrip("/").split("/")
+    return tuple(parts[-2:])
+
+
+def check_run(run: Path) -> dict:
+    """Run validity (astra 1211-L): solver reached tstop; every rank file has the same analysis history; the radial
+    axis has no missing column (uniform spacing); no segmented history."""
+    ini = (run / "pluto.ini").read_text(errors="replace").split("\n")
+    tstop = float(next(ln.split()[1] for ln in ini if ln.strip().startswith("tstop")))
+    bud = np.genfromtxt(run / "budget.csv", delimiter=",", names=True)
+    t_end = float(np.atleast_1d(bud[bud.dtype.names[0]])[-1])
+    if t_end < tstop * (1 - 1e-6):
+        raise ValueError(f"{run}: solver did not reach tstop ({t_end} < {tstop} ns)")
+    hist = []
+    for f in sorted(run.glob("surftrans_[0-9]*.txt")):
+        a = np.loadtxt(f, ndmin=2)
+        hist.append(np.unique(a[:, 0]) if a.size else np.array([]))
+    if not hist or any(len(h) != len(hist[0]) or not np.array_equal(h, hist[0]) for h in hist):
+        raise ValueError(f"{run}: rank feedback files have different analysis histories")
+    return {"tstop_ns": tstop, "budget_t_end_ns": t_end, "n_rank_files": len(hist), "n_analysis": len(hist[0])}
 
 
 def project(d, key, tg, rg):
@@ -42,12 +74,17 @@ def evaluate(run: Path, source: Path | None = None) -> dict:
     source = source or run / "source" / "target_source.npz"
     x = np.load(source)
     tg, rg = x["t"], x["r"]
-    npz = merge_surftrans(run)
-    if npz is None:
+    validity = check_run(run)
+    fb = read_surftrans(run)   # read-only: nothing in run/ is written
+    if fb is None:
         raise FileNotFoundError(f"{run}: no surftrans feedback")
-    fb = np.load(npz)
-    if "pwall" not in fb.files:
+    if "pwall" not in fb:
         raise ValueError(f"{run}: feedback has no pwall column")
+    dr = np.diff(fb["r"])
+    if len(dr) and (dr.max() - dr.min()) > 1e-3 * dr.mean():
+        raise ValueError(f"{run}: radial feedback axis is not uniform (missing column?)")
+    if not (np.all((fb["trans"] >= 0) & (fb["trans"] <= 1)) and np.all(fb["pwall"] >= 0)):
+        raise ValueError(f"{run}: feedback out of physical bounds (0<=trans<=1, pwall>=0)")
     Ft, Fp = project(fb, "trans", tg, rg), project(fb, "pwall", tg, rg)
     # The coupling map F is the one target/build.py applies: outside the feedback support it uses trans=1, pwall=0.
     # Use the same map here and report how much of the target grid relies on that fill (declared in P2-SR).
@@ -56,22 +93,28 @@ def evaluate(run: Path, source: Path | None = None) -> dict:
     xt = np.asarray(x["trans_used"], float)
     xp = np.asarray(x["pwall_used"], float)
     dt_, dp_ = Ft - xt, Fp - xp
-    W = np.gradient(tg)[:, None] * ring_area(rg)[None, :]
+    W = trap_dt(tg)[:, None] * ring_area(rg)[None, :]
     W = W / W.sum()
     rms_t = float(np.sqrt((W * dt_ ** 2).sum()))
     rms_p = float(np.sqrt((W * (dp_ / P_STAR) ** 2).sum()))
-    out = {"run": str(run), "source": str(source),
+    out = {"run": str(run), "source": str(source), "validity": validity,
            "Phi": max(rms_t, rms_p), "rms_trans_defect": rms_t, "rms_p_over_pstar": rms_p,
            "pwall_rel_l2": float(np.linalg.norm(dp_) / max(np.linalg.norm(Fp), 1.0)),
            "pwall_max_diff_Pa": float(np.abs(dp_).max()),
            "fill_fraction_annulus_time": float((W * outside).sum()),
            "feedback_t_range_s": [float(fb["t"][0]), float(fb["t"][-1])], "target_t_range_s": [float(tg[0]), float(tg[-1])]}
+    out["abs_diff_pct_same_run"] = None
+    out["vapour_mass_kg"] = None
     cc = run / "convergence_check.json"
     if cc.exists():
-        rec = json.loads(cc.read_text())
-        rec = rec[-1] if isinstance(rec, list) else rec
-        out["abs_diff_pct_same_run"] = rec.get("abs_diff_pct")
-        out["vapour_mass_kg"] = rec.get("total_source_mass_kg")
+        recs = json.loads(cc.read_text())
+        recs = recs if isinstance(recs, list) else [recs]
+        match = [r_ for r_ in recs if r_.get("dir") and _tail(r_["dir"]) == _tail(run)]
+        if len(match) != 1:
+            raise ValueError(f"{run}: convergence_check.json has {len(match)} records for this run")
+        out["abs_diff_pct_same_run"] = match[0].get("abs_diff_pct")
+        out["vapour_mass_kg"] = match[0].get("total_source_mass_kg")
+    out["evidence_missing"] = [k for k in ("abs_diff_pct_same_run", "vapour_mass_kg") if out[k] is None]
     return out
 
 
@@ -81,6 +124,8 @@ def gate(ev: dict, prev_accepted_mass_kg: float | None) -> dict:
          "rms_trans<0.05": ev["rms_trans_defect"] < 0.05,
          "|energy|<5%": ev.get("abs_diff_pct_same_run") is not None and abs(ev["abs_diff_pct_same_run"]) < 5.0}
     m = ev.get("vapour_mass_kg")
+    if prev_accepted_mass_kg is not None and not prev_accepted_mass_kg > 0:
+        raise ValueError("previous accepted vapour mass must be positive")
     g["|mass change|<10%"] = (m is not None and prev_accepted_mass_kg is not None
                               and abs(m / prev_accepted_mass_kg - 1.0) < 0.10)
     g["all"] = all(g.values())
@@ -89,6 +134,8 @@ def gate(ev: dict, prev_accepted_mass_kg: float | None) -> dict:
 
 def accept(phi_base: float, phi_trial: float, alpha: float) -> bool:
     """Armijo-type sufficient decrease declared in P2-SR."""
+    if not (np.isfinite(phi_base) and np.isfinite(phi_trial)):
+        raise ValueError("non-finite merit")
     return phi_trial <= (1.0 - 0.1 * alpha) * phi_base
 
 

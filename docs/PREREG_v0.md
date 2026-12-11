@@ -879,3 +879,19 @@ Purpose: replace the fixed-relaxation Picard iteration (relax 0.25), whose itera
   - Stage 0 (T080) runs in parallel as a check. If it shows that the convention changes the pressure defect materially (more than half of the squared defect), the chain is re-declared before any convergence claim.
 - **Merit and gate.** Merit and gate are as declared above. Every residual is computed by scripts/p2sr_merit.py from the same hydro run. Energy comes from that run's convergence_check, and mass from the previous accepted input.
 - **Review.** astra reviews this amendment and p2sr_merit.py in parallel with the trials. No acceptance decision is taken before that review.
+
+### P2-SR amendment A2: declared 2026-12-11 ~19:20 (UTC+8), after astra 1211-L and before any acceptance decision or Stage 0 analysis
+- **Scoring is read-only.** `batch.read_surftrans` merges in memory. Coordinates are used exactly as printed: the earlier rounding of SI seconds to 12 decimals moved 0.5004 ns to 0.5000 ns. `merge_surftrans` is the only writer.
+  - The it15 archive overwritten by the first seed scoring is regenerated from the raw rank files with the v1x9 (91561f30) merger.
+  - Every dispatched trial is verified pointwise against the declared blend (`scripts/p2sr_blend_check.py`; trans ≤ 1e-9, pwall ≤ 1e-6 relative). A trial that fails is rebuilt and rerun. Its data are kept and excluded.
+- **Validity of each evaluation** (`p2sr_merit.check_run`). All of the following must hold, or the evaluation is invalid:
+  - the budget reaches tstop;
+  - every rank feedback file has the identical analysis history;
+  - the radial feedback axis is uniform, so no column is missing;
+  - 0 ≤ trans ≤ 1 and pwall ≥ 0;
+  - the merits are finite.
+- **Energy and mass attribution.** Energy and mass are taken only from the convergence record whose `dir` matches the run. Missing evidence is reported as missing and fails the gate. A previous accepted mass ≤ 0 is an error.
+- **Quadrature.** Δt_n is the trapezoid width on the nodal target grid, with half widths at both endpoints. The same widths apply to Φ, the fill fraction and Stage 0.
+- **Re-declaration trigger for Stage 0, frozen before T080 is read.** Let A be the legacy feedback and C the full-cadence observer. On the common support of A, C and x_p, with annulus-time trapezoid weights w, re-declare the observation convention if 2 Σ w (F_C − F_A)² > Σ w (F_A − x_p)². Report the excluded weight. If the common support is below 95% of the target grid, the Stage 0 result is inconclusive and the convention is not changed.
+- **Evaluation budget.** The 12-evaluation cap counts the seed and every completed trial, including concurrent siblings.
+- **Required conservation checks:** the v1x9 Cu-mass ledger closes to within 1% of the source mass, and the wall-PE unplaced mass and energy are each below 1% of the admitted PE.

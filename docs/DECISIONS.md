@@ -1299,3 +1299,16 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - T079 x9 replay (the v1x7 vs v1x9 question is moot now that v1x9 is the line; Stage 0 re-runs the same source with the observer).
 
   The freed 32 cores go to the α = 1/2 and 1/8 trials. T080 Stage 0 takes the next 16.
+
+## 2026-12-11 19:20 UTC+8 — astra 1211-L outcome (P2-SR A1)
+- The update rule is correct on both builds (x + α(F−x) to 1e-16). Concurrent α siblings are legitimate. The seed definition is correct (it15: E −6.52%, M +14.59% vs it14; its own pwall_rel_l2 is 0.457, whereas the 0.469 in its JSON measures it14).
+- BLOCKER (my script): p2sr_merit.py called the ws merger, which rewrote it15's surface_transmission.npz with coordinates rounded to 12 decimals in SI. The α = 1/2 and 1/8 trials, built after the seed scoring, may therefore have used a different direction.
+  - Fixed: read-only `read_surftrans` and exact coordinates.
+  - The it15 archive is regenerated with the v1x9 merger, and every trial input is blend-checked before use. The α = 1/4 trial (T078 it16) was built before the overwrite.
+- BLOCKER: the merit script did no validity checks. Fixed with check_run, bounds and finite merits.
+- Majors fixed: record matching, the frozen Stage 0 trigger, trapezoid weights, budget counting, named conservation checks (PREREG A2).
+- Still open: the Stage 0 analysis-script majors (step join by t0 + dt, per-row radial interpolation, stencil attribution, support). They will be fixed before T080 is analysed; the T080 capture itself is GO.
+- GO/NO-GO after the fixes:
+  - trials: GO for those whose inputs pass the blend check;
+  - p2sr_merit.py: GO after astra re-checks round 2;
+  - observer capture: GO.
