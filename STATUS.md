@@ -1,4 +1,8 @@
-﻿- 2026-12-12 03:40:03 +08:00 — PlasmaPlume T080/T081 stage: monitor exit 0, no new events; 16 PLUTO ranks + T080 workers; CPU load avg 50.5% (not core count); T080/replay t_ns=732.5. No new ready T07 card or handoff.
+## 2026-12-12 03:40:43 +08:00 | routine heartbeat
+- Monitor exit 0 (EVENTS none); no jobs or files changed. Pending handoffs remain in the repository; no new ready-card action was taken on a clean monitor pass.
+- Monitor snapshot: 16 PLUTO ranks active; T080 replay at 732.5 ns. T078 it17 and both T081 r2 trials show terminal budget rows at 800 ns; deferred follow-up awaits a monitor event/escalation.
+
+- 2026-12-12 03:40:03 +08:00 — PlasmaPlume T080/T081 stage: monitor exit 0, no new events; 16 PLUTO ranks + T080 workers; CPU load avg 50.5% (not core count); T080/replay t_ns=732.5. No new ready T07 card or handoff.
 - T080 stage 0 replay active: 16 PLUTO ranks; T080 supervisors and P1 capacity worker present; no imaging/benchmark worker identified. CPU sample ~0.1/64 core-equivalents (2 s counter delta; likely idle). T080 replay latest t_ns=732.00 (unchanged); T075/T076 latest runs inspected are complete at 800 ns.
 - Monitor exit 10; output includes historical DEAD/FAIL/STALL records. No new unacknowledged task handoff or ready T07 card found; no main-thread message sent. ws is unchanged from fetched origin/ws; no jobs or ws files modified.
 - T080 stage 0 replay: 16 live PLUTO ranks, ~11.5/64 task CPU core-equivalents (2 s sample), no imaging/benchmark worker identified. Replay t_ns=732.00 (unchanged); T081 stage 1 r2 trials at 800.00 ns each, originals stopped at 50.50 and 60.50 ns.
