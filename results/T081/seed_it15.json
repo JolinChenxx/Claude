@@ -7,6 +7,12 @@
     "n_rank_files": 16,
     "n_analysis": 1601
   },
+  "ledger": {
+    "Cu_closure": 6.742120161101581e-06,
+    "pe_mass_unplaced": 0.0,
+    "pe_ekin_unplaced": 0.0,
+    "pass": true
+  },
   "Phi": 0.04903996956255102,
   "rms_trans_defect": 0.026606057829579095,
   "rms_p_over_pstar": 0.04903996956255102,
