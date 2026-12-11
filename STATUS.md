@@ -1,3 +1,7 @@
+﻿## 2026-12-11 11:08:57 +08:00 | PlasmaPlume workstation heartbeat
+- Active stage: T079 guard checks/replay A-B pending; ready T079 card is unclaimed by automation. Monitor exit 10; no actionable new event established from this truncated display.
+- Measured core use: 64/64 PLUTO rank slots; imaging/benchmark process matches: 10. Latest active budgets: it15/it15: 373.9969 ns; it14/it14: 141.4969 ns; it12/it12: 40.99977 ns; it12/it12: 37.49953 ns; it15/it15: 80.99946 ns; T079_replay_x7/T079_replay_x7: 27.49935 ns.
+
 ## 2026-12-11 11:04:48 +08:00 | T079 workstation heartbeat
 - Strict feedback merge passed on copies of it13c, it14b and T078 r3 it14; pressure history available for all three. Focused tests: 14 passed with the runtime DLL directory on PATH.
 - T079 fixed-source replay started (wrapper PID 53556), no Picard update; t_ns=2.349568e+001. 64/64 live PLUTO ranks; second replay waits for 16 free slots. T075 untouched.
@@ -96,3 +100,4 @@
 ﻿-
 
 2026-12-11 03:09:07 +08:00 — active: T077/T078 solver + imaging; monitor exit 0, no new FINISHED/CRASH/NaN events; 48 Pluto ranks plus imaging workers (64/64 allocation); latest t_ns: T077 it14b 204.99, T078 it13 373.98, T077 r36 retry1 25.50. New handoffs T077-1210H-checks, T077-imaging-ab, T077-it14b queued to main; no ready T07* card.-
+
