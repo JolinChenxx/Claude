@@ -1,3 +1,8 @@
+﻿## 2026-12-11 14:10:10 +08:00 | T074-T079 read-only heartbeat
+- Active stage: T077 it14b / T078 it16 solvers; 4 MPI launchers, 64 PLUTO ranks; sampled aggregate core counter reports 0/64 (counter exceeds 64, not reliable).
+- Latest advancing t_ns: T077 r25 it16 2.749979e+001; T078 r3 it16 2.899923e+001; T079 replays x7/x9 1.369857e+002/4.249973e+001.
+- Monitor exit 2; ready T079 handoff/card awaiting full execution outside this read-only automation; new actionable monitor events: 0.
+
 ## 2026-12-11 13:50:05 +08:00 | T077 it15 delivery + T079 replays
 - it15 frames, scorecard, report, metrics, summary, shock track and handoff pushed to ws (ea21d219); image 29/29 frames, shock track exit 0; scorecard shock RMSE 0.093.
 - it14c strict image still running (latest progress: [lipsim.image] done 154/154 snap=312 elapsed=1939.5s). T079 x7 t_ns=9.649903e+001 and x9 t_ns=3.049947e+001 active. 48 PLUTO ranks; T078 r3 remains active. Source 91561f30 was verified identical on shared fields; cumulative arrays present. T075 untouched.
