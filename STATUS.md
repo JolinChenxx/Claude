@@ -1,15 +1,10 @@
-## 2026-12-12 03:11:15 +08:00 | routine heartbeat
+﻿- 2026-12-12 03:40:03 +08:00 — PlasmaPlume T080/T081 stage: monitor exit 0, no new events; 16 PLUTO ranks + T080 workers; CPU load avg 50.5% (not core count); T080/replay t_ns=732.5. No new ready T07 card or handoff.
 - T080 stage 0 replay active: 16 PLUTO ranks; T080 supervisors and P1 capacity worker present; no imaging/benchmark worker identified. CPU sample ~0.1/64 core-equivalents (2 s counter delta; likely idle). T080 replay latest t_ns=732.00 (unchanged); T075/T076 latest runs inspected are complete at 800 ns.
 - Monitor exit 10; output includes historical DEAD/FAIL/STALL records. No new unacknowledged task handoff or ready T07 card found; no main-thread message sent. ws is unchanged from fetched origin/ws; no jobs or ws files modified.
-## 2026-12-12 02:43:15 +08:00 | routine heartbeat
 - T080 stage 0 replay: 16 live PLUTO ranks, ~11.5/64 task CPU core-equivalents (2 s sample), no imaging/benchmark worker identified. Replay t_ns=732.00 (unchanged); T081 stage 1 r2 trials at 800.00 ns each, originals stopped at 50.50 and 60.50 ns.
 - Monitor exit 0 (85 known); handoffs already reported, no T07 ready card. No jobs or ws files changed.
-
-
-## 2026-12-12 02:11:54 +08:00 | routine heartbeat
 - Monitor exit 10 with historical/known failure records and pending T079–T082 handoffs; no ready card with satisfied dependencies was started. No solver or worker changed.
 - Live snapshot from heartbeat: one 16-rank PLUTO job plus workers; CPU sample ~12.4/64. Latest budgets: T080 replay 732.0 ns; T081 a050 60.5 ns; a0125 50.5 ns. Remote state was available on this pass.
-
 - 2026-12-12 02:10:41 +08:00 — T080/T081 active: stage 0 replay and P2SR sensitivity runs monitored; monitor.py exit 10 (actionable events/handoffs queued to main thread). PLUTO: 16 ranks; worker/capacity Python processes present; measured task CPU sum 1243% (~12.4/64 cores). Latest budget t_ns: T080 replay 731.9999; T081 a0125 50.49971; T081 a050 60.49834.
 - 2026-12-12 01:40:13 +08:00 (UTC+8): T074/T075/T076+ read-only heartbeat; monitor exit 10, no new events (NO PROGRESS T080 replay and T081 a0125_r2 known); handoff inbox empty; no actionable T07 ready card on origin/ws. Active: T080 replay stage0, T081 solves; 16 PLUTO ranks, measured process CPU not interval-comparable (~20 process count; 16 ranks); latest t_ns T080 replay=731.5, T081 a0125_r2=800, a050=60.5, a050_r2=800, a0125=50.5.
 - 2026-12-12 01:10:23 +08:00 (UTC+8): none; read-only heartbeat, monitor exit 10 with only known events (83); no unacknowledged T07 handoff/ready card. Active T080 replay stage0 (supervisor+16 PLUTO ranks), T071 capacity and T080 overlap supervisors show stale STALL?; live solver CPU sample ~9.9/64 core-equivalents (PLUTO ranks 16, Python supervisors 3); imaging/benchmark workers none identified. Latest active budget: T080 replay t_ns=731.5; T078 it17=800.
