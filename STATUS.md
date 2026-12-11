@@ -1,3 +1,4 @@
+﻿- 2026-12-11 22:09:56 +08:00 — PlasmaPlume heartbeat: T078 r3 it16 active (latest budget t=800 ns); T080 Stage 0 active; T081 α=.5/.125 replays active (latest observed t≈294.5 ns); T077 it14b appears complete at 800 ns. Measured allocation: 64/64 Pluto ranks (4×16); total processor counter checked. New T077 handoffs and ready T079/T081/T082 were queued to main thread for triage. Monitor exit recorded from run; no ws edits.
 ## 2026-12-11 22:02:41 +08:00 | T081 A5 verification
 - Four dispatch checks and both scores passed at 2316ed8d, including it16 with the new manifest and A5 history checks. Outputs pushed to ws at 72ee6e9c. No new run launched.
 - 64/64 live PLUTO ranks; latest budgets: T078 it17 103.0 ns, T081 a050 r2 267.5 ns, a0125 r2 90.0 ns, T080 replay 308.0 ns. No job changed.
@@ -28,22 +29,3 @@
 - Published A3 seed, all three passing blends and a025 merit on ws 76b19240. a025 solver finished rc 0 at 800 ns. Strict band-b imaging/shock job T081_a025_image PID 7352 started with a 4-worker cap for the requested immediate image; frames, scorecard and handoff pending completion.
 - 64/64 solver ranks plus 4 imaging workers. speculative T078 it17 (quarter-step, contingent on it16): 42.5 ns; a050 r2: 64 ns; a0125 r2: 54.5 ns; T080 replay: 74.5 ns. Left it17 running; placed an operator hold at the it18 path, which the existing driver refuses before source build. No solver stopped; T075 untouched.
 
-## 2026-12-11 19:39:16 +08:00 | T078–T081 read-only heartbeat
-- 64/64 PLUTO ranks (four 16-rank MPI jobs); sampled host CPU 52/64 core-equivalents. No separate imaging/benchmark workers identified.
-- Latest active budgets: T078 r3 it17 24.50 ns; T081 a050 r2 60.50 ns; T081 a0125 r2 46.50 ns. Monitor exit 0 (no fresh events); no new handoff/ready T07 card. No message sent; ws/jobs untouched.
-
-## 2026-12-11 19:09:21 +08:00 | T078/T080/T081 read-only heartbeat
-- 64/64 PLUTO ranks (4 x 16); sampled host CPU 21.1/64 (normalized); no imaging or benchmark workers. T078 it16: 667.49 ns; T080 observer replay: 56.50 ns; T081 alpha 0.50 r2: 26.00 ns and alpha 0.125 r2: 26.00 ns.
-- Monitor exit 10: acknowledged T081 original stops and non-actionable stall/no-progress flags; no new actionable event, unacknowledged handoff, or ready T07 card. No notification.
-
-## 2026-12-11 19:07:30 +08:00 | T081 validated seed and r2 launches
-- Both r2 runs passed the pre-MPI blend check and started 16 ranks each. T078 r3 it16 remains the quarter-step trial. The grid.out guard passed on the seed; Phi=0.04903996956255102 with no missing evidence, ws 8fbc10b9. Restored archive unchanged.
-- 64/64 live PLUTO ranks. α=0.25: 658.99 ns; α=0.5 r2: 24.5 ns; α=0.125 r2: 25 ns; T080 replay: 56 ns. No replacements duplicated, no jobs stopped, T075 untouched.
-
-## 2026-12-11 19:04:34 +08:00 | T082 archive restored and trial inputs checked
-- T078 it15 archive backed up/restored with 91561f30 merger. T078 r3 it16 passed; stopped only failed T081 a050 and a0125 at 60.49834 and 50.49971 ns; data retained. Both fresh r2 source builds started with required blend PASS before MPI. Report/handoff ws 5f1005be.
-- 32 live PLUTO ranks; r2 jobs reserve 32 ranks when verified. Latest budgets: T078/pe2_thin_G0wr_v1x9_r3/it16 640.48 ns; T080/replay 55 ns. T079 x7 imaging exited 0. New merit rejected the intentionally nonuniform grid (188/188 radial columns); handed off, no bypass. T075 untouched.
-
-## 2026-12-11 18:39:43 +08:00 | T077–T081 read-only heartbeat
-- Active: T077 it16 / T078 it16 / T079 replay / T080 observer gate / T081 queued trial. 64 PLUTO ranks (4×16); T075 imaging/analysis workers active; benchmark workers none. Sampled total host use ~30/64 core-equivalents.
-- Latest T081 budget rows not present yet; T078/T079/T080 progress require concise targeted reads next pass. Monitor exit 10; only known historical alerts in output; no new handoff/ready T07 card on origin/ws. No notification.
