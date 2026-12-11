@@ -1,3 +1,7 @@
+## 2026-12-11 17:51:18 +08:00 | T079 replay imaging and production gate
+- Started strict v3 band-b T079 x7 replay imaging with 12 workers (PID 9044); [lipsim.image] done 19/154 snap=33 elapsed=146.4s. Test MPI jobs completed, 9/10 on both 2 and 4 ranks; report/logs at ws b29c074e.
+- 48 live PLUTO ranks plus 12 imaging workers; latest budgets: T077/pe2_thin_G0wr_r25/it16 392 ns; T078/pe2_thin_G0wr_v1x9_r3/it16 220.48 ns; T079_replay_x9 551.98 ns. T077 driver is capped at it16; no it17. T078 unchanged and no live job stopped. No additional solver launched pending the gate review.
+
 ## 2026-12-11 17:38:49 +08:00 | T077–T079 read-only heartbeat
 - Running: T077 it16 286.49 ns; T078 r3 it16 172.50 ns; T079 x9 replay 449.98 ns. 48 PLUTO ranks, 3 MPI launchers, no imaging/benchmark workers observed; sampled host CPU 18.2/64 normalized core-equivalents.
 - Monitor exit 0, no new events, changed handoffs or ready T07 cards. No alert; ws and jobs unchanged.
