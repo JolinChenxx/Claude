@@ -1,21 +1,29 @@
-﻿## 2026-12-12 07:40:44 +08:00 | T080/T081 active heartbeat
-- Monitor exit 0 (EVENTS: none; known alerts only); no new ready T07 card or handoff delta detected, so no main-thread message. T080 Stage 0 and two T081 round-1 runs are active; 32 PLUTO ranks, measured aggregate ~29/64 physical cores. Latest budgets: T081 it17_a050=34.9986 ns; it17_a0125=33.9988 ns. No ws writes or job changes.
+## 2026-12-12 07:43 +08:00 | T080 Stage 0 analysis handoff
+- Ran both requested pytest files twice (default and BLAS thread limits); both abort before assertions with Windows fatal 0xc06d007f in NumPy `leggauss`/`eigvalsh`. Updated stage0 script raised FileNotFoundError for missing `D:\sim_runs\T080\replay\source\target_source.npz`; exact diagnostics and observer identity pushed to ws at 20928177, with T080-stage0 handoff.
+- Observer-on/off T080 replay comparison against the stopped 642.4932 ns baseline is byte-identical across common budget/surftrans prefixes; baseline has no obs files. No analysis workaround or solver changes.
+- T081 round-1 runs left untouched and active: alpha=0.5 at 36.99865 ns; alpha=0.125 at 35.99947 ns. No other physics run started.
+
+
 ## 2026-12-12 07:37 +08:00 | T081 round-1 heartbeat
 - Both A7-gated jobs remain active at 31.0 ns (alpha=0.5) / 30.5 ns (alpha=0.125); 32 PLUTO ranks total, remaining 32 cores intentionally idle. No new dispatch and no Stage 0 run.
 - Frames/scorecard and dispatch report are on ws; captions repaired in commit 60bbdc5a. Cloud processed the image handoff (origin/ws a755bd1a). No new ready card acted on because current direction reserves the spare cores and defers Stage 0.
+
 ## 2026-12-12 07:33 +08:00 | T081 round-1 dispatch and frame handoff
 - Staged two round-1 inputs from it16; A7 dispatch passed for alpha=0.5 and 0.125, then started both 16-rank jobs through job.ps1. Early budgets: 27.999 ns each; 32/64 PLUTO rank slots allocated, 32 left idle as directed. No alpha=1/16 and no Stage 0 run started.
 - Strict-image frames/scorecard for a050_r2, a0125_r2, and prior it17 plus A7 manifests/report/handoff pushed to ws at 5079253a. Direct target-builder retry hit NumPy delay-load status 0xC06D007F; previously generated source bytes passed fresh A7 destination dispatch checks. Other ready/handoff work deferred because Claude reserved the remaining cores and deferred Stage 0.
 - 2026-12-12 07:10:56 +08:00 — T080/T081 follow-through. Read-only monitor.py exit 0 (EVENTS: none; known alerts only); no new handoff/card transition and no ready codex T07 card, so no main-thread message. PLUTO MPI ranks 0; two Python supervisor processes observed; aggregate CPU sample 0/64 cores. Active hydro trial progress unchanged; latest relevant T081 solver budgets are terminal at 800 ns. No ws files or jobs changed.
 - 2026-12-12 06:40:58 +08:00 — T080/T081 follow-through; monitor.py exit 0 (EVENTS: none; 83 known alerts). No new handoff or ready T07 card; no main-thread message queued. PLUTO ranks 0; active imaging/benchmark workers 0; two Python supervisors/workers observed. Aggregate workload CPU sample ~0/64 cores. Latest relevant budgets: T075 it11=800 ns; T081 a0125_r2 it16=800 ns; T081 a050_r2 it16=800 ns. No ws writes or job changes.- 2026-12-12 06:10:09 +08:00 — T080/T081 stage: monitor exit 0 (no new event); handoff inbox has T077-1210H-checks, T077-imaging-ab, T077-it14b, T079-1211J, T080 stage0, T081 stage1, T082 restore-verify notes; no new ready card identified. Worker process count not reliably measured by this pass; active budget snapshot includes T080 replay=800 ns, T079 replay_x9=642.493 ns, T081 a0125=50.5 ns and a050=60.5 ns; no ws changes.
+
 ## 2026-12-12 05:43:13 +08:00 | routine heartbeat
 - Monitor exit 0; no new events. No new card transition, PLUTO rank, or job change.
 - Three T081 strict image jobs and the T080 stage supervisor remain active; solver budgets remain terminal at 800 ns. No new physics run started; frames/scorecards/handoff are pending image completion.
+
 ## 2026-12-12 05:41:35 +08:00 | PlasmaPlume scheduled heartbeat
 - Read-only monitor.py exit 0 (no new events); T079鈥揟082 plus T077 handoffs remain known/unacknowledged; no ready T07* cards. No main-thread message sent because this run found no new handoff/card transition.
 - Active stage: T080/T081 image follow-through; PLUTO ranks 0; 4 related worker processes observed. Total core use unavailable (Get-Counter returned negative denominator). Latest T078/T081 solver budgets are terminal at 800 ns; current image jobs have no active hydro budget.
 - Pulled A7. Rescored the five records, ran decide (no dispatch), computed the it15/it16 pressure-defect split, and pushed these outputs at ws 445ce2e2. Reconstructed three run-local convergence records from driver records/source metadata; details and initial exceptions are documented in results/T081/rescore_a7.md.
 - Started strict v3 band-b +28 ns imaging/shock jobs for a050_r2 it16 (16 workers; 16/154), a0125_r2 it16 (16 workers; 19/154), and it17 (16 workers; 19/154). No solver ranks active; no hydro trial started. Figures/scorecards/handoff pending natural image completion.
+
 ## 2026-12-12 05:11:27 +08:00 | PlasmaPlume read-only heartbeat
 - monitor.py exit 0; new event lines: 0. Handoff inbox: 7; ready T07 cards: 0. No workstation actions taken.
 - Active stage: T080/T081 orchestration and replay verification; 0 PLUTO ranks, 0 imaging/benchmark workers; measured aggregate workload CPU approximately 0.1/64 physical cores.
@@ -35,4 +43,3 @@ replay=800; it16=800; it17=800; it16=800; it16=800; it16=60.49834; it16=50.49971
 - 2026-12-12 03:40:03 +08:00 鈥?PlasmaPlume T080/T081 stage: monitor exit 0, no new events; 16 PLUTO ranks + T080 workers; CPU load avg 50.5% (not core count); T080/replay t_ns=732.5. No new ready T07 card or handoff.
 - T080 stage 0 replay active: 16 PLUTO ranks; T080 supervisors and P1 capacity worker present; no imaging/benchmark worker identified. CPU sample ~0.1/64 core-equivalents (2 s counter delta; likely idle). T080 replay latest t_ns=732.00 (unchanged); T075/T076 latest runs inspected are complete at 800 ns.
 - Monitor exit 10; output includes historical DEAD/FAIL/STALL records. No new unacknowledged task handoff or ready T07 card found; no main-thread message sent. ws is unchanged from fetched origin/ws; no jobs or ws files modified.
-
