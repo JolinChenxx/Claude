@@ -13,3 +13,7 @@ ValueError: alpha must be one of (0.5, 0.25, 0.125, 0.0625)
 ```
 
 This is a diagnostic alpha outside the currently declared P2-SR chain alpha set. No code or acceptance-tool workaround was made. T081 round-1 jobs were not touched. At the last process check, 48 PLUTO ranks remained: the two T081 round-1 groups and T083 it15_obs.
+
+## Update 2026-12-12 08:35 UTC+8
+
+The diagnostic-only dispatch support was added on ws commit `d200e845`. Re-ran dispatch with `--diagnostic` against the same staged bytes and paths; it passed with max transmission blend error `1.1102230246251565e-16` and max pwall blend error `5.960464477539063e-08 Pa`. Manifest is `results/T083/manifest_eps.json` and is marked diagnostic. Launched `T083_it15_eps` with 16 ranks, v1x9o, `LIP_OBS_SOURCE=1`; first observed budget was 19.996 ns.
