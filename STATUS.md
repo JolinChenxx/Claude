@@ -1,8 +1,11 @@
+## 2026-12-12 13:50 +08:00 | task: none (routine heartbeat)
+- `monitor.py` exit 0, EVENTS none (83 known); T087 ref60=43.50 ns; T083 it15_obs=800, it15_eps=617.50, it16_obs=29.50 ns; T078 it17 strict images are active.
+- No new actionable event or newly ready T07* card; no jobs or ws files changed this pass.
 ## 2026-12-12 13:45 +08:00 | T087 checkout recovery / T078 round-1 / T086 correction
 - Pre-repair `git status`: interactive rebase on ws onto 5ef26693 (1,439 done / 211 remaining), STATUS.md AA, results/run_registry.csv modified; HEAD fb1a1899 (`[codex] registry: 2 rows from T072_it7_G0wr`). Full captured output: `results/T087/pre_repair_git_status_log.txt`. Aborted rebase, stashed all with `pre-1300 local`, checked out ws, reset to origin/ws 5be84367. Kept stash; no data deleted. Restored only absent result/handoff text and committed 264 small result/report files; pushed ws at da736632. Untracked raw artifacts remain uncommitted.
 - T087 uninterrupted 16-rank reference continues; latest budget t_ns=38.49939 (target 60). 20 ns checkpoint row 8 verified at 19.99618 ns; waiting for 40 ns checkpoint and reference completion before restart legs. Job T087_ref60.
 - T078 it17_a050 and it17_a0125 both completed rc=0 at 800 ns and A7-scored with matching manifests. Strict imaging/shock jobs running, 42/154 snapshots each. T086 per-ring 5 ns-window union correction appended; activated `pytest -q tests/test_p2sr_stage0.py`: 11 passed (12 tests expected by user card, only 11 collected). Results/handoff pushed.
-- Allocation snapshot: T083 32 PLUTO ranks + T087 16 ranks + two 8-worker imaging jobs ≈64 slots, so no additional 16-core slot is idle. No existing solver stopped.
+- Allocation snapshot: T083 32 PLUTO ranks + T087 16 ranks + two 8-worker imaging jobs 鈮?4 slots, so no additional 16-core slot is idle. No existing solver stopped.
 ## 2026-12-12 13:40:05 +08:00 | T074+ read-only heartbeat
 - Monitor exit 10; legacy DEAD/FAIL events; queued one alert for newly observed handoffs (T077/T079/T081-T083/T086/T087). No ws changes; dirty results artifacts left untouched.
-- Live measured: 32 PLUTO ranks (2 jobs) + 32 image workers (4 jobs × 8) = 64/64 cores. Latest active T07* budget.csv t_ns not found in scan.
+- Live measured: 32 PLUTO ranks (2 jobs) + 32 image workers (4 jobs 脳 8) = 64/64 cores. Latest active T07* budget.csv t_ns not found in scan.
