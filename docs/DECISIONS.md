@@ -1507,3 +1507,16 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - (2) Restart-equivalence qualification (astra test 2), which is needed by any windowed scheme.
   - (3) Declare A9 (draft in astra 1212-B) only after (1) and (2), then implement.
   - The user is told at each stage.
+
+## 2026-12-12 10:35 (UTC+8): T086: PE mass is dominated by block-release bursts; a non-causal terminal-scalar channel is confirmed
+- **Terminal scalars.** batch.py (91561f30, lines 313–319) sets the child hydro's DROP_M, DROP_A0, CRATER_D, CROWN_W and CRATER_R from the parent target's TERMINAL vaporised mass, mean melt depth and melt radius. All of them act from t = 0.
+  - Across the chain, DROP_M is 5.39–5.56 pg (the α=1/2 path reaches 4.1–4.9 pg) and DROP_A0 is 5.4–5.6 µm.
+  - Droplet mass (~5.5 pg) is about 3× the vapour mass, so this is a genuine non-causal feedback path in the whole-history map.
+- **PE switch.**
+  - Block (337.91 MPa) occupancy is confined to rings 0–6.
+  - The PE released within 5 ns after a block down-crossing is 61% of total PE for it15 x, 93% for it16 x, and 128% and 154% of the baseline total for latep and full.
+  - Down-crossings grow with feedback pressure: from 37 to 67 for it15 and from 57 to 85 for it16.
+  - So PE mass is essentially burst release of enthalpy accumulated while blocked. It depends on the timing and number of crossings of a pointwise 338 MPa threshold, and that pressure is linearly interpolated from 0.5 ns samples of a field with sub-ns spikes (Stage 0: |B−C| up to 516 MPa).
+  - q_overcap is the post-PE residual (zero), not the blocked excess. Noted.
+- **Implication.** Two structural sensitivities, the burst switch driven by sampled pressure and the terminal-scalar channel, explain the expansive and anti-correlated map. The first touches the user-approved P2-PE v2 physics, so any change to it is a physics amendment, not a numerical fix.
+- **Next.** astra 1212-C on the physics question. The windowed-scheme qualification (restart equivalence) proceeds independently, because any scheme needs it.
