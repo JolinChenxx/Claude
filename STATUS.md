@@ -1,4 +1,7 @@
-﻿## 2026-12-13 00:42:57 +08:00 | PlasmaPlume read-only heartbeat
+﻿## 2026-12-13 01:13:13 +08:00 | PlasmaPlume read-only heartbeat
+- Monitor exit 10; reported new actionable monitor findings to main thread (DEAD/FAIL/STALL? rows); no new handoff or owner:codex ready T07 card. No ws writes, jobs/cards unchanged; untracked artifacts untouched.
+- Active stage: T089 np8, 8/64 PLUTO ranks; no image/benchmark worker identified. Latest active budget t_ns=248.488 ns.
+## 2026-12-13 00:42:57 +08:00 | PlasmaPlume read-only heartbeat
 - monitor.py exit 0 (EVENTS none; 88 known); fetched origin/ws read-only: 11 existing handoffs, no owner:codex ready T07* card. No new actionable event; no main-thread notification.
 - Active stage: T089 np8, 8/64 PLUTO ranks (np32 completed); sampled CPU ~0.1/64 physical-core equivalents. Imaging/benchmark worker not identified; capacity and T080 stage0 Python workers present.
 - Latest active T089 np8 budget.csv t_ns=177.9913 ns. No ws writes; untracked artifacts untouched.
