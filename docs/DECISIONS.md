@@ -1602,3 +1602,18 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - all other fields from the production batch convergence-check code path;
   - the record is marked `"returncode_source": "rank-log recovery (diagnostic)"`.
   - It applies to eps and eps13. It is never valid for chain trials.
+
+## 2026-12-12 17:50 (UTC+8): T088: the physical observables also sit above the A8 thresholds at the 2^-10 floor
+- **eps record** (rank-log recovery, diagnostic): A7 Φ 0.0453; same-run energy mismatch −22.4% (it15: −6.5%); mass change −0.24%.
+- **A8 noise floor** (target-only solve, y2 = F(eps) vs y1 = F(it15), both harnesses exact):
+  - D_qabs = 0.200 (A8 threshold 0.05);
+  - D_M = 0.293 (threshold 0.10; PE 0.271, Knight 0.022);
+  - ring impulse ratio = 0.126 (threshold 0.10).
+- **Reading:**
+  - A 2^-10 input change moves absorbed energy by 20%, target mass flux by 29% (mostly PE) and the hydro's absorbed energy by about 16 points.
+  - Every A7 and A8 threshold (energy 5%, D_qabs 5%, D_M 10%, impulse 10%, pwall 0.10) is BELOW the map's own response to a 0.1% input change, so neither gate can be met by any deterministic iteration.
+  - In these measures the chain states it15, it16 and it17_a0125 (energy −6.5%, +5.8%, +0.9%) are statistically indistinguishable.
+- **Decision:**
+  - Prepare a floor-relative convergence definition (draft A9) with astra 1212-F. The floor comes from the diagnostic ensemble: eps, eps13, and the T089 decomposition replays.
+  - Declare it only after the ensemble is complete and the user has been told; the meaning of "converged" changes.
+  - No new chain dispatch.

@@ -1,1 +1,0 @@
-﻿T088 A8 noise-floor diagnostic and A7 eps score are complete; reviewed report and JSON outputs are in results/T088. No new hydro was launched or stopped. eps13 remains active. Please review the y1/y2 solve-to-solve response deltas and recovered convergence provenance.
