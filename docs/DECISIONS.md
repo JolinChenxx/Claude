@@ -1559,3 +1559,17 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - Its A7 gate: trans RMS 0.022 ✓; energy +0.9% ✓; mass vs parent 1.476 / 1.604 ng = −8% ✓; ledger ✓; pwall 0.447 ✗. The gate fails on pwall only.
   - Per A8 this step is a pre-declaration demonstration, not a prospective pass. The chain holds: no 1/16 and no next round. Imaging is running.
 - **T086 union (unique fractions, each history's own total).** PE released within 5 ns after a block down-crossing is 58% (it15 x), 66% (it16 x), 48–55% (latep/full). Burst release remains the majority mechanism; the earlier 61% and 93% overcounted. pytest Stage 0: 11 passed.
+
+## 2026-12-12 14:30 (UTC+8): T083 it15_obs: F is deterministic; Stage 0 on it15 has no trigger; round 1 frames
+- **Determinism.** The observer-on replay of it15 matches the original byte for byte: budget.csv and all 16 surftrans files. So the map F is deterministic, the observer is read-only over the full 800 ns, and run-to-run noise is excluded. The T084 expansion is genuine sensitivity.
+- **Stage 0 on it15 itself.** No trigger (support 0.9994, ratio 0.076). rel_w is A 0.443, B 0.443 and C 0.448. Observation is excluded for the reference state too.
+- **Round 1 frames** (results/T078/round1_imaging_scorecard.md):
+
+  | Run | 80–250 ns | n_sat at 150 ns | L730/L300 | τ | shock |
+  |---|---:|---:|---:|---:|---:|
+  | it17_a0125 (accepted round 1 step) | 0.32 | 642 | 0.178 | 228 | 0.083 |
+  | it17_a050 | 0.26 | 382 | 0.178 | 247 | 0.153 (fails the shock limit) |
+  | it15 | 0.25 | 480 | 0.201 | 253 | 0.096 |
+
+  it15 stays the reference. The accepted step trades a slightly brighter early phase for a faster late decay: the familiar two-cycle direction.
+- **Waiting for:** it15_eps (2^-10), which tests whether the sensitivity has a floor, and the T087 restarts.
