@@ -93,8 +93,10 @@ def main(argv=None):
     else:
         late = (tg >= a.split_ns * 1e-9)[:, None]
         yt, yp = xt, np.where(late, Fp, xp)
-    if not (np.isfinite(yt).all() and np.isfinite(yp).all() and (yp >= 0).all() and ((yt >= 0) & (yt <= 1)).all()):
+    if not (np.isfinite(yt).all() and np.isfinite(yp).all() and (yp >= 0).all()
+            and ((yt >= -1e-12) & (yt <= 1 + 1e-12)).all()):
         raise ValueError("applied fields not finite / in bounds")
+    yt = np.clip(yt, 0.0, 1.0)   # round-off only (|excess| <= 1e-12); the target model clips transmission to [0, 1] anyway
 
     o = tm.run(las, tm.Material(), r, t_end=num["t_end_ns"] * 1e-9, dt=num["dt_ns"] * 1e-9,
                shielding=grid_fn(tg, rg, yt, 1.0), phase_explosion=pe, wall_pressure=grid_fn(tg, rg, yp, 0.0))

@@ -1447,3 +1447,19 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - Round 1 finishes and is scored under A7. No further dispatch until T085 (late-pressure materiality, A8 harness) and T083 are read.
   - At most one more diagnostic hydro run.
   - Tools: `p2sr_merit.py project`; `scripts/a8_response.py` (runs with the production target tree on PYTHONPATH; the harness check is mode x).
+
+## 2026-12-12 09:25 (UTC+8): T085 late-pressure materiality
+- **Harness exact:** mode x reproduces it15 and it16 bit for bit.
+- **latep** (x before 30 ns, F_p after; transmission unchanged):
+
+  | State | D_qabs | D_M | Mpe | Kpe | Melt depth |
+  |---|---:|---:|---|---|---|
+  | it15 | 0.007 | 2.31 | 1.23 → 2.57 pg | 0.76 → 1.87 µJ | 11.6 → 10.9 µm |
+  | it16 | 0.009 | 2.60 | 1.12 → 2.76 pg | ×2.7 | 11.6 → 10.6 µm |
+- **Reading:**
+  - Late wall pressure is strongly material: through the PE v2 pressure limit it more than doubles the phase-explosion mass. It is NOT physically inert.
+  - Absorption is insensitive.
+  - This is a high-gain loop: high wall pressure suppresses PE, so the plume weakens and the pressure falls, so PE grows. It plausibly explains the expansive, anti-correlated map (T084) and the early/late two-cycle.
+- **Next:**
+  - mode full (it was blocked by a strict trans ≤ 1 guard at 2e-16 round-off; the guard now admits ≤ 1e-12 and clips, as the model itself does);
+  - a split of the D_M parts.
