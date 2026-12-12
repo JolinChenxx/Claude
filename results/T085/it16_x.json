@@ -1,0 +1,25 @@
+{
+  "mode": "x",
+  "D_qabs": 0.0,
+  "D_M": 0.0,
+  "ring_impulse_ratio_applied_vs_x": 0.0,
+  "max_abs_diff": {
+    "q_abs": 0.0,
+    "mdot_bp": 0.0,
+    "mdot_pe": 0.0
+  },
+  "E_J": {
+    "inc": 0.00039437976941255487,
+    "abs": 3.0543745364395336e-05,
+    "vap_latent": 2.2691553906080134e-06,
+    "overcap": 0.0,
+    "mass": 1.6042198825455332e-12,
+    "pe_mass": 1.124483013495216e-12,
+    "pe_latent": 2.235246895445047e-06,
+    "pe_blocked": 6.782902039133283e-08
+  },
+  "melt_depth_axis_end_m": 1.1584105583223157e-05,
+  "melt_radius_end_m": 9.565217391304347e-06,
+  "Kpe_total_J": 7.167994362506092e-07,
+  "Mpe_total_kg": 1.124483013495216e-12
+}

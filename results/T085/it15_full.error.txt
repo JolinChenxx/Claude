@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "D:\Codex\2026-11-11\wo\outputs\Claude\scripts\a8_response.py", line 127, in <module>
+    main()
+  File "D:\Codex\2026-11-11\wo\outputs\Claude\scripts\a8_response.py", line 97, in main
+    raise ValueError("applied fields not finite / in bounds")
+ValueError: applied fields not finite / in bounds
