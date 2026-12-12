@@ -1,33 +1,44 @@
+﻿## 2026-12-12 17:11:37 +08:00 | PlasmaPlume heartbeat
+- Read-only monitor exit 10; repeated legacy alerts only, no new event/handoff/ready card; no notification queued.
+- Active: T083_eps13 16 PLUTO ranks; T080_stage0 1 Python worker. Measured active rank/process allocation 16/64 cores; latest T083 budget t_ns pending check. Existing ws untracked outputs untouched.
 ## 2026-12-12 16:43 +08:00 | T088 routine heartbeat
 - monitor.py exit 0; EVENTS none. Routine pass only; no handoffs/cards/logs reread and no ready task started because monitor reported no event.
 - T083_eps13 remains running at latest known budget t_ns=44.99997 ns (16 PLUTO ranks); T087 ref60/restart20/restart40 completed. No job/data changes; pre-existing untracked artifacts untouched.
+
 ## 2026-12-12 16:41:49 +08:00 | PlasmaPlume heartbeat
 - monitor.py exit 10: new STALL? T083_eps13 alert (no writes for 67 min); latest budget t_ns=44.0 ns. Queued one actionable update to main thread; existing handoffs only, no new ready card confirmed from origin/ws.
 - 16 PLUTO ranks live (16-rank job); no imaging/benchmark workers evident. Measured utilization: 16/64 cores by active rank count (not instantaneous CPU); no jobs or ws files modified.
+
 
 ## 2026-12-12 16:10:52 +08:00
 - PlasmaPlume: T075 it10/it11 and T076 audit artifacts present; one 16-rank PLUTO MPI worker active (measured CPU 9.8%, about 6/64 physical cores); latest checked T075 budget row index 800 (no t_ns header verified).
 - Heartbeat monitor invocation was invalid (`--data-root` unsupported; accepted options are `--root` and `--state`); no monitor state change or actionable monitor result was produced. No handoff-to-codex note; ready cards found T086–T088 (not the scheduled scope T074+).
 
+
 ## 2026-12-12 15:42:44 +08:00 | T088 read-only heartbeat
 - monitor.py exit 0; EVENTS none (86 known), so no actionable update queued. Existing handoffs include T088; no new ready T07* card detected on ws.
 - T083 it15_eps13 active at 28.49928 ns; 16 PLUTO ranks, imaging/benchmark workers none. Processor load sample 52% across 64 physical cores (aggregate measure); no ws/job/data changes; untracked artifacts untouched.
+
 
 ## 2026-12-12 15:38 +08:00 | T088 eps13 progress
 - Corrected latest run snapshot: `D:\sim_runs\T083\it15_eps13` budget reached 24.99981 ns (16-rank v1x9o observer-on); job T083_eps13 remains running.
 - T087 comparison and T088 missing-exit-record blocker are pushed; no job stopped and no raw outputs changed.
 
+
 ## 2026-12-12 15:36 +08:00 | T088 / T087
 - T087 restart20/restart40 both reached 60 ns, exit 0. Final dumps, all 10 stored fields, budget histories, surftrans segments and parcel histories match ref60 exactly; direct wall-mask artifact absent and lip_restart marker differs. Report/handoff pushed (ws 2827c554).
 - T088 eps13 dispatch passed; 16-rank v1x9o observer-on job T083_eps13 running (latest budget tail follows; score/A8 items blocked by missing it15_eps job exit record/convergence_check, handoff pushed ws b72114b8). t_ns=2.499981e+001.
+
 
 ## 2026-12-12 15:12:35 +08:00 | T087 / T083 read-only heartbeat
 - monitor.py exit 10; queued one concise actionable update to the main thread: T081 initial trials DEAD, T083 it16_obs stalled at 29.499 ns, T087 ref60 completed. Existing handoffs were already present; no newly ready T07* card found on origin/ws.
 - No confirmed live PLUTO/imaging workers in the filtered process snapshot; measured aggregate host CPU at the sample was 0% (transient snapshot). Latest active T087 budgets: restart20=19.996 ns, restart40=39.999 ns; ref60=60 ns. No ws/job/data changes; untracked artifacts left untouched.
 
+
 ## 2026-12-12 15:11 +08:00 | T083 epsilon diagnostics / T087 progress
 - T083 it15_eps verified at 800 ns. Stage 0 completed (A2 no trigger). Empirical gain/correlation report pushed in ws commit 6f07c6d5. A7 score attempt raised FileNotFoundError for missing run convergence_check.json; reported without fabricating a substitute record.
 - T087 restart40 reached 60 ns; restart20 at 59.49974 ns and still running. Comparison deferred until both legs reach 60. Existing jobs/data unchanged.
+
 
 ## 2026-12-12 14:42:27 +08:00 | T087 / T083 read-only heartbeat
 - monitor.py exit 0 (EVENTS none; 84 known). No newly ready T07* card established; existing T077/T079/T081閳ユ彑083/T086閳ユ彑087 handoffs are already present. No new actionable event sent to main thread.
