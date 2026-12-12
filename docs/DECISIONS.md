@@ -1589,3 +1589,16 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - the A8 noise floor: target response at F(eps) vs F(it15), showing whether the physical observables (absorbed energy, PE/Knight mass, impulse) are stable under this floor;
   - the last allowed diagnostic hydro run, α = 2^-13, to confirm the plateau.
 - **Then** a scheme decision with astra and the user: define convergence relative to the measured floor (pre-registered, not tuned). The windowed implementation is deferred until this is settled, because windowing cannot beat an intrinsic floor.
+
+## 2026-12-12 17:25 (UTC+8): T087 restart equivalence PASSES; eps record recovery rule
+- **T087** (it15 inputs, v1x9, 16 ranks, 60 ns; restarts at 20 and 40 ns):
+  - final dumps bit-identical (all 10 fields, same SHA), with the same dt and step;
+  - stitched budget, all 16 surftrans rank histories and the parcel history reproduce the reference row for row.
+  - The `lip_restart` header marker (0 vs 1) and ~1e-17 differences in sidecar scalars have no effect on any state or history.
+  - **Verdict: v1x9 restart is exactly equivalent at these cut points.**
+  - Untested: wall-opening and closure cuts, and rollback after a rejected sibling. Those are needed before a windowed production scheme.
+- **eps convergence record.** No job exit record exists, because it was launched outside the batch driver. Authorised recovery rule for DIAGNOSTIC runs only:
+  - returncode = 0 iff every rank log ends with PLUTO's normal completion line AND budget.csv ends at tstop;
+  - all other fields from the production batch convergence-check code path;
+  - the record is marked `"returncode_source": "rank-log recovery (diagnostic)"`.
+  - It applies to eps and eps13. It is never valid for chain trials.
