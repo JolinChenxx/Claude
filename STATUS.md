@@ -1,4 +1,7 @@
-﻿## 2026-12-12 14:13:06 +08:00 | T087 read-only heartbeat
+## 2026-12-12 14:30 +08:00 | T087 / T083 / T081 follow-through
+- Started T087 restart20 from verified row 8 (19.99618 ns, step 287) and restart40 from verified row 16 (39.99903 ns, step 11978), each on 16 ranks in fresh dirs. Budgets now 36.0 / 44.5 ns; uninterrupted ref60 finished at 60 ns. T083 it15_obs budget/surftrans byte-identical to it15 (17/17 files); stage0 completed, no A2 trigger (support .9994; ratio .07604). T078 round-1 strict images complete; scorecard and frames pushed. 
+- T083 and T081 handoffs pushed with evidence. Active PLUTO: 32 T087 restart ranks plus 32 T083 eps/it16 ranks; no idle ranks. ws head 362af4fe.
+## 2026-12-12 14:13:06 +08:00 | T087 read-only heartbeat
 - Monitor exit 0 (no new actionable event); inbox directives including ready T087 were already present/acknowledged; T087 is now running, with no new ready card found.
 - Active: T087 restart-equivalence underway (ref60 56.5 ns, restart20 20.0 ns); T078 imaging workers continue. Measured total use ~46 cores/64; 0 live PLUTO ranks; latest active t_ns 800 (T083 it15_eps/it15_obs), T087 ref 56.5 and restart20 20.0.
 ## 2026-12-12 13:50 +08:00 | task: none (routine heartbeat)
