@@ -403,6 +403,16 @@ def invalid(run: Path, manifest: dict, reason: str) -> dict:
     return out
 
 
+def project_out(run: Path, out: Path) -> dict:
+    """A8 helper: F(x) projected exactly as score() does (fill: trans 1, pwall 0), written to `out` (the only write)."""
+    tg, rg, _, _ = load_source(run)
+    fb = strict_feedback(run)
+    Ft, outt = project(fb, "trans", tg, rg)
+    Fp, outp = project(fb, "pwall", tg, rg)
+    np.savez_compressed(out, t=tg, r=rg, trans=np.where(outt, 1.0, Ft), pwall=np.where(outp, 0.0, Fp))
+    return {"run": canon(run), "out": str(out), "digest": eval_digest(run), "npz_sha256": sha(out)}
+
+
 def gate(ev: dict, parent_mass_kg: float) -> dict:
     if not (math.isfinite(parent_mass_kg) and parent_mass_kg > 0):
         raise ValueError("parent vapour mass must be finite and positive")
@@ -524,6 +534,9 @@ def main(argv=None):
     s = sp.add_parser("score")
     s.add_argument("run", type=Path)
     s.add_argument("--manifest", type=Path)
+    pj = sp.add_parser("project")
+    pj.add_argument("run", type=Path)
+    pj.add_argument("--out", type=Path, required=True)
     v = sp.add_parser("invalid")
     v.add_argument("run", type=Path)
     v.add_argument("--manifest", type=Path, required=True)
@@ -536,6 +549,8 @@ def main(argv=None):
                        a.diagnostic)
     elif a.cmd == "score":
         out = score(run_path(a.run), json.loads(a.manifest.read_text()) if a.manifest else None)
+    elif a.cmd == "project":
+        out = project_out(run_path(a.run), a.out)
     elif a.cmd == "invalid":
         out = invalid(run_path(a.run), json.loads(a.manifest.read_text()), a.reason)
     else:

@@ -1434,3 +1434,16 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - T083 it15_eps: an α = 2^-10 step from it15. If ‖ΔF‖ stays ~‖F−x‖, there is a sensitivity floor.
   - The T081 round-1 trials continue as declared.
 - **If the floor is confirmed:** the convergence notion must be re-declared to cover the intrinsic variability. Candidates are an ensemble or noise-floor-relative criterion, or contractive aggregate observables (e.g. ring pressure impulse, frames). This is a scheme change: astra consultation now, PREREG amendment, and a user report before any use.
+
+## 2026-12-12 09:10 (UTC+8): astra 1212-A → A8 declared; P2-SR holds after round 1
+- **astra findings:**
+  - The map is expansive and oscillatory over the tested steps; small-step behaviour is still open, and the T083 runs will discriminate.
+  - Stage 0 rules out projection and cadence.
+  - The 30 ns split lies on the rising pulse: 85% of the incident fluence arrives after 30 ns, so an early-only gate is rejected.
+  - Pressure feeds back into the target through back-pressure suppression and the PE v2 limit. PE supplies 71% of it15's vapour mass.
+  - The chain also fails the 5% energy gate independently (it15 −6.5%, it16 +5.8%).
+- **Decisions:**
+  - A8 is declared as written by astra, before any A8 quantity is computed.
+  - Round 1 finishes and is scored under A7. No further dispatch until T085 (late-pressure materiality, A8 harness) and T083 are read.
+  - At most one more diagnostic hydro run.
+  - Tools: `p2sr_merit.py project`; `scripts/a8_response.py` (runs with the production target tree on PYTHONPATH; the harness check is mode x).

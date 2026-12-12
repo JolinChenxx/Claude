@@ -1003,3 +1003,34 @@ Tooling and bookkeeping only. The merit Φ, the Armijo rule, the gate thresholds
   The production campaign (tstop 800 ns = 1600 × 0.5 ns, dt ≈ 0.004 ns) is outside both cases. Its archives pass with 1602 budget rows and 1601 feedback rows.
 - **Stage 0 script.** The A2 trigger is evaluated on one common finite mask with annulus × trapezoid weights before T080 is analysed. The 1211-M majors are fixed first: end-step join, per-row radial interpolation, per-contributor cover flags, and input binding.
 - (A7 addendum, 2026-12-12 08:35) `dispatch --diagnostic` verifies diagnostic inputs at any 0 < α ≤ 1, for the T083 sensitivity run at α = 2^-10. The manifest and score identity are marked `diagnostic`, the binding covers the mark, and `decide` rejects any diagnostic record. Diagnostic runs never count towards or enter the P2-SR chain.
+
+### P2-SR amendment A8: declared 2026-12-12 ~09:10 (UTC+8), after Stage 0 (no trigger), T084 (map gain 4–9, anti-correlated) and astra 1212-A; before any A8 quantity has been computed on any state
+- **Scope.**
+  - A7 stays the definition of full-field convergence. All A7 verdicts are preserved and always reported.
+  - A8 adds a second, prospective endpoint: **target-response and ring-impulse convergence**. Both verdicts are reported. it15 stays the reference.
+  - Images, shock tracks and experimental agreement play no role in either decision.
+- **Same-run response.**
+  - For a completed hydro evaluation with input x, let y = F(x): the A7 projection with fill (`p2sr_merit.py project`).
+  - Re-solve the production target model only at y, unrelaxed, with the same case, initial state, grid and 800 ns horizon (`scripts/a8_response.py --mode full`).
+  - D_qabs = Σ A_i Δt_n |q_abs(y) − q_abs(x)| / Σ A_i Δt_n |q_abs(x)|, with target right-endpoint debits Δt_n and ring areas A_i. **Require D_qabs < 0.05.**
+  - D_M = Σ A Δt (|Δmdot_bp| + |Δmdot_pe|) / Σ A Δt (|mdot_bp| + |mdot_pe|), on the same baseline. **Require D_M < 0.10.**
+  - A zero denominator passes only with a zero numerator.
+  - Harness check: `--mode x` must reproduce the saved q_abs, mdot_bp and mdot_pe of x. Otherwise A8 is not evaluable for that state.
+- **Pressure data.**
+  - Ring impulse J_i(z) = Σ_n h_n p_ni(z), with A7 trapezoid widths over 0–800 ns.
+  - **Require Σ A_i |J_i(F_p) − J_i(x_p)| / Σ A_i |J_i(F_p)| < 0.10.** The 10% is a proposed numerical-accuracy scale taken from the P2-SR mass scale. It is declared here before any evaluation.
+  - Every ring's impulse, the A7 pressure residual, and its early/late split are published.
+- **Acceptance.**
+  - The A7 trial order and Armijo selection are unchanged.
+  - A8 convergence requires TWO CONSECUTIVE prospectively accepted hydro evaluations, each passing all three A8 tests plus:
+    - the A7 transmission RMS < 0.05;
+    - same-run energy mismatch |E_hydro − E_target| / E_target < 5%, recomputed from the matched joule records;
+    - accepted-parent vapour mass change < 10%;
+    - every A7 ledger < 1%.
+  - Evaluations already completed (it15, the round 0 siblings, and the round 1 siblings in flight) may demonstrate the calculation. They cannot supply either prospective pass.
+  - Before any convergence claim, the open tool items from 1211-N must be closed: dispatch inventory, invalid-run evidence, campaign and snapshot binding, the dt < Δt bound, and the PE cumulative checks.
+- **Chain control.**
+  - The round 1 siblings already dispatched (α=1/2 and α=1/8 from it16) are finished and scored under A7.
+  - No α = 1/16 or next-round dispatch until the late-pressure materiality test and T083 are read.
+  - At most one further diagnostic hydro run: an exact repeat if the it15 replay is not identical, or α = 2^-13 if the replay is identical and the 2^-10 response stays large.
+- **Late-pressure materiality (target only, zero hydro).** For it15 and it16, compute `a8_response.py --mode latep`: x transmission, x pressure before 30 ns, F_p from 30 ns on. Report D_qabs, D_M, PE kinetic and mass totals, and crater depth and radius against the saved baseline.
