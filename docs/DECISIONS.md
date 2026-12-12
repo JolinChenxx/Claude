@@ -1651,3 +1651,15 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **Running diagnostics allowed to finish:** eps13 (2^-13) and T089 np8/np32 (decomposition). They feed the sensitivity report. No other hydro.
 - **Deliverable:** results/FINAL/it15_closure_report.md, with frames first, then reproducibility, sensitivity, the source of the systematic defect, and open issues.
 - The 6-hourly reviews continue per charter. Acceptance-tool blockers are moot while the chain is closed; they are listed as open in the report.
+
+## 2026-12-13 00:35 (UTC+8): PAUSED by the user
+- **User (verbatim):** "完成收尾工作后暂停一切工作站巡检及你的指挥工作，等我与老师进一步沟通后我会再唤醒你并继续。"
+- **Cloud side:**
+  - the hourly-report, 4-hourly fallback and 6-hourly review crons are deleted;
+  - the handoff watcher is stopped.
+- **Workstation:**
+  - Codex lets eps13 and T089 finish, pushes their results (results/T083/T083-eps13.md, results/T089/T089.md), then stops its heartbeat;
+  - no new jobs.
+- **Pending when resumed:**
+  - read eps13, T089 and astra 1213-A (target/model + build; whether the PE burst is partly numerical);
+  - add them to the closure report §4 and §6.
