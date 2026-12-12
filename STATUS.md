@@ -1,4 +1,7 @@
-﻿## 2026-12-12 14:42:27 +08:00 | T087 / T083 read-only heartbeat
+## 2026-12-12 15:11 +08:00 | T083 epsilon diagnostics / T087 progress
+- T083 it15_eps verified at 800 ns. Stage 0 completed (A2 no trigger). Empirical gain/correlation report pushed in ws commit 6f07c6d5. A7 score attempt raised FileNotFoundError for missing run convergence_check.json; reported without fabricating a substitute record.
+- T087 restart40 reached 60 ns; restart20 at 59.49974 ns and still running. Comparison deferred until both legs reach 60. Existing jobs/data unchanged.
+## 2026-12-12 14:42:27 +08:00 | T087 / T083 read-only heartbeat
 - monitor.py exit 0 (EVENTS none; 84 known). No newly ready T07* card established; existing T077/T079/T081–T083/T086–T087 handoffs are already present. No new actionable event sent to main thread.
 - Active: T087 restart20=19.996 ns, restart40=39.999 ns; T083 it16_obs=29.499 ns. T087 ref60 reached 60.000 ns; 32 PLUTO ranks live, with capacity and T080 stage0 Python workers. No job or ws data changed; untracked artifacts untouched.
 
