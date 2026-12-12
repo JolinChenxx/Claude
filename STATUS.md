@@ -1,3 +1,6 @@
+## 2026-12-13 +08:00 | PAUSED by user
+- PAUSED by user 2026-12-13; resume only on explicit user instruction.
+
 ## 2026-12-13 00:13:25 +08:00 | PlasmaPlume read-only heartbeat
 - monitor.py exit 10; no newly observed FINISHED/CRASH/NaN event distinguished from known/stale alerts. Existing T089 decomposition handoff remains active; no new ready T07* card on fetched origin/ws. One concise update queued to main thread; ws untouched and untracked artifacts left alone.
 - Active PLUTO: T089 np8, 8 ranks; np32 completed at 800 ns. Latest np8 budget t_ns=134.9884. Imaging/benchmark process not identified; CPU/core-use sample not reliably captured.
@@ -122,11 +125,3 @@ p32_failed_guard_2d_20261212_1800 step-0 failures; queued one concise alert to m
 ## 2026-12-12 15:36 +08:00 | T088 / T087
 - T087 restart20/restart40 both reached 60 ns, exit 0. Final dumps, all 10 stored fields, budget histories, surftrans segments and parcel histories match ref60 exactly; direct wall-mask artifact absent and lip_restart marker differs. Report/handoff pushed (ws 2827c554).
 - T088 eps13 dispatch passed; 16-rank v1x9o observer-on job T083_eps13 running (latest budget tail follows; score/A8 items blocked by missing it15_eps job exit record/convergence_check, handoff pushed ws b72114b8). t_ns=2.499981e+001.
-
-## 2026-12-12 15:12:35 +08:00 | T087 / T083 read-only heartbeat
-- monitor.py exit 10; queued one concise actionable update to the main thread: T081 initial trials DEAD, T083 it16_obs stalled at 29.499 ns, T087 ref60 completed. Existing handoffs were already present; no newly ready T07* card found on origin/ws.
-- No confirmed live PLUTO/imaging workers in the filtered process snapshot; measured aggregate host CPU at the sample was 0% (transient snapshot). Latest active T087 budgets: restart20=19.996 ns, restart40=39.999 ns; ref60=60 ns. No ws/job/data changes; untracked artifacts left untouched.
-
-## 2026-12-12 15:11 +08:00 | T083 epsilon diagnostics / T087 progress
-- T083 it15_eps verified at 800 ns. Stage 0 completed (A2 no trigger). Empirical gain/correlation report pushed in ws commit 6f07c6d5. A7 score attempt raised FileNotFoundError for missing run convergence_check.json; reported without fabricating a substitute record.
-- T087 restart40 reached 60 ns; restart20 at 59.49974 ns and still running. Comparison deferred until both legs reach 60. Existing jobs/data unchanged.
