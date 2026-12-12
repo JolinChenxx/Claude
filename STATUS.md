@@ -1,3 +1,6 @@
+## 2026-12-12 14:28 +08:00 | T087 restart-equivalence progress
+- `monitor.py` exit 10 printed numerous historical/job alerts; no isolated new actionable T074+ event confirmed. No new handoff/card transition; existing T077–T087 notes remain.
+- T087 ref60 finished at 60 ns. restart20 and restart40 remain running: latest segment budgets 37.999 and 45.999 ns, respectively; 32 PLUTO ranks across two MPI launchers. CPU use not remeasured. No job stopped or data changed.
 ## 2026-12-12 14:30 +08:00 | T087 / T083 / T081 follow-through
 - Started T087 restart20 from verified row 8 (19.99618 ns, step 287) and restart40 from verified row 16 (39.99903 ns, step 11978), each on 16 ranks in fresh dirs. Budgets now 36.0 / 44.5 ns; uninterrupted ref60 finished at 60 ns. T083 it15_obs budget/surftrans byte-identical to it15 (17/17 files); stage0 completed, no A2 trigger (support .9994; ratio .07604). T078 round-1 strict images complete; scorecard and frames pushed. 
 - T083 and T081 handoffs pushed with evidence. Active PLUTO: 32 T087 restart ranks plus 32 T083 eps/it16 ranks; no idle ranks. ws head 362af4fe.
