@@ -1,0 +1,20 @@
+Command: python -m pytest -q tests/test_p2sr_stage0.py tests/test_merge_surftrans_guard.py
+Interpreter: D:\sim_tools\envs\lipsim\python.exe
+Attempts: default environment; then OPENBLAS_NUM_THREADS=1 and MKL_NUM_THREADS=1. Both terminate with Windows fatal exception code 0xc06d007f before test assertions run. This is the exact diagnostic prefix and traceback location from both attempts:
+
+Windows fatal exception: code 0xc06d007f
+
+Current thread 0x00003808 (most recent first):
+  File "D:\sim_tools\envs\lipsim\Lib\site-packages\numpy\linalg\_linalg.py", line 1354 in eigvalsh
+  File "D:\sim_tools\envs\lipsim\Lib\site-packages\numpy\polynomial\legendre.py", line 1511 in leggauss
+  File "D:\Codex\2026-11-11\wo\outputs\Claude\src\lipsim\optics\props.py", line 38 in <module>
+  File "<frozen importlib._bootstrap>", line 241 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 940 in exec_module
+  File "<frozen importlib._bootstrap>", line 690 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1147 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1176 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 241 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1232 in _handle_fromlist
+  File "<frozen importlib._bootstrap>", line 10 in _restore_line_source (tests/conftest.py)
+
+Exit code: 1; no assertion results were produced.

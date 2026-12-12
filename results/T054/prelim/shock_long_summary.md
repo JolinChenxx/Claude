@@ -1,0 +1,131 @@
+# Long-time shock summary (T054)
+
+c0 = 343.3 m/s (EOS table, rho0 = 1.204 kg/m^3, T0 = 293.1 K); gamma_eff = 1.4004; eps = 0.002; plume clock = solver - 28 ns
+
+## fine + FFc, axis
+- max front speed (thr 1.2, fine run): 5225 m/s at t = 30.0 ns (solver)
+  - t = 30.0 ns: R = 19.4 um, v = 5225 m/s (thr 1.2); v_eps = 5375 m/s, dp = 519
+  - t = 40.0 ns: R = 62.5 um, v = 3160 m/s (thr 1.2); v_eps = 3160 m/s, dp = 96.4
+  - t = 50.0 ns: R = 92.5 um, v = 2996 m/s (thr 1.2); v_eps = 3021 m/s, dp = 92.4
+  - t = 60.0 ns: R = 122.9 um, v = 2778 m/s (thr 1.2); v_eps = 3070 m/s, dp = 61.7
+  - t = 80.0 ns: R = 172.5 um, v = 2169 m/s (thr 1.2); v_eps = 2247 m/s, dp = 38.3
+  - t = 100.0 ns: R = 215.7 um, v = 2054 m/s (thr 1.2); v_eps = 2128 m/s, dp = 23.9
+  - t = 150.0 ns: R = 292.5 um, v = 960 m/s (thr 1.2); v_eps = 1681 m/s, dp = 10.6
+  - t = 200.0 ns: R = 354.9 um, v = 1188 m/s (thr 1.2); v_eps = 1231 m/s, dp = 5.93
+  - t = 300.0 ns: R = 435.0 um, v = -0 m/s (thr 1.2); v_eps = 1091 m/s, dp = 3.14
+  - t = 500.0 ns: R = 572.1 um, v = 0 m/s (thr 1.2); v_eps = 0 m/s, dp = 1.56
+  - t = 800.0 ns: R = 730.0 um, v = 446 m/s (thr 1.2); v_eps = 446 m/s, dp = 0.83
+  - t = 1000.0 ns: R = 810.0 um, v = 435 m/s (thr 1.2); v_eps = 435 m/s, dp = 0.657
+  - t = 1999.3 ns: R = 1230.0 um, v = 384 m/s (thr 1.2); v_eps = 400 m/s, dp = 0.313
+  - t = 2998.4 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 408 m/s, dp = 0.179
+  - t = 4999.9 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 368 m/s, dp = 0.0834
+  - t = 9998.5 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 384 m/s, dp = 0.0336
+  - t = 19999.1 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 321 m/s, dp = 0.0108
+  - t = 39996.9 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 321 m/s, dp = 0.00423
+  - t = 80000.0 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = nan m/s, dp = nan
+- M_v < 1.5: t = 784 ns;  M_rh < 1.5: t = 517 ns
+- M_v < 1.2: t = 63525 ns;  M_rh < 1.2: t = 1276 ns
+- M_v < 1.1: t = 63767 ns;  M_rh < 1.1: t = 2463 ns
+- M_v < 1.05: t = 63835 ns;  M_rh < 1.05: t = 3833 ns
+- M_v < 1.02: t = 63875 ns;  M_rh < 1.02: t = 7799 ns
+- dp < 0.5: t = 1313 ns (R = 995 um)
+- dp < 0.2: t = 2852 ns (R = 1633 um)
+- dp < 0.1: t = 4351 ns (R = 2233 um)
+- dp < 0.05: t = 7459 ns (R = 3347 um)
+- dp < 0.02: t = 12808 ns (R = 5319 um)
+- dp < 0.01: t = 21160 ns (R = 8232 um)
+
+## fine + FFc, face
+- max front speed (thr 1.2, fine run): 4000 m/s at t = 30.0 ns (solver)
+  - t = 30.0 ns: R = 21.2 um, v = 4000 m/s (thr 1.2); v_eps = 4000 m/s, dp = 13.3
+  - t = 40.0 ns: R = 56.2 um, v = 2700 m/s (thr 1.2); v_eps = 2800 m/s, dp = 46.6
+  - t = 50.0 ns: R = 78.8 um, v = 2000 m/s (thr 1.2); v_eps = 2200 m/s, dp = 39.1
+  - t = 60.0 ns: R = 101.2 um, v = 2300 m/s (thr 1.2); v_eps = 2000 m/s, dp = 37.7
+  - t = 80.0 ns: R = 138.8 um, v = 2000 m/s (thr 1.2); v_eps = 1804 m/s, dp = 26.3
+  - t = 100.0 ns: R = 171.7 um, v = 1735 m/s (thr 1.2); v_eps = 1795 m/s, dp = 19.3
+  - t = 150.0 ns: R = 241.3 um, v = 1122 m/s (thr 1.2); v_eps = 1168 m/s, dp = 10.1
+  - t = 200.0 ns: R = 293.0 um, v = 900 m/s (thr 1.2); v_eps = 931 m/s, dp = 6.8
+  - t = 300.0 ns: R = 391.4 um, v = 1263 m/s (thr 1.2); v_eps = 1306 m/s, dp = 3.83
+  - t = 500.0 ns: R = 518.8 um, v = 0 m/s (thr 1.2); v_eps = 1896 m/s, dp = 1.62
+  - t = 800.0 ns: R = 690.0 um, v = 446 m/s (thr 1.2); v_eps = 443 m/s, dp = 0.887
+  - t = 1000.0 ns: R = 770.0 um, v = 435 m/s (thr 1.2); v_eps = 451 m/s, dp = 0.705
+  - t = 1999.3 ns: R = 1190.0 um, v = 384 m/s (thr 1.2); v_eps = 400 m/s, dp = 0.338
+  - t = 2998.4 ns: R = 1520.0 um, v = 300 m/s (thr 1.2); v_eps = 424 m/s, dp = 0.207
+  - t = 4999.9 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 368 m/s, dp = 0.0951
+  - t = 9998.5 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 383 m/s, dp = 0.0399
+  - t = 19999.1 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 321 m/s, dp = 0.0127
+  - t = 39996.9 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 385 m/s, dp = 0.00482
+  - t = 80000.0 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = nan m/s, dp = nan
+- M_v < 1.5: t = 800 ns;  M_rh < 1.5: t = 534 ns
+- M_v < 1.2: t = 64265 ns;  M_rh < 1.2: t = 1358 ns
+- M_v < 1.1: t = 64525 ns;  M_rh < 1.1: t = 2655 ns
+- M_v < 1.05: t = 64592 ns;  M_rh < 1.05: t = 4188 ns
+- M_v < 1.02: t = 64632 ns;  M_rh < 1.02: t = 8811 ns
+- dp < 0.5: t = 1395 ns (R = 980 um)
+- dp < 0.2: t = 3049 ns (R = 1664 um)
+- dp < 0.1: t = 4804 ns (R = 2346 um)
+- dp < 0.05: t = 8396 ns (R = 3647 um)
+- dp < 0.02: t = 14613 ns (R = 5934 um)
+- dp < 0.01: t = 23771 ns (R = 9148 um)
+
+## fine + FF_partial, axis
+- max front speed (thr 1.2, fine run): 5225 m/s at t = 30.0 ns (solver)
+  - t = 30.0 ns: R = 19.4 um, v = 5225 m/s (thr 1.2); v_eps = 5375 m/s, dp = 519
+  - t = 40.0 ns: R = 62.5 um, v = 3160 m/s (thr 1.2); v_eps = 3160 m/s, dp = 96.4
+  - t = 50.0 ns: R = 92.5 um, v = 2996 m/s (thr 1.2); v_eps = 3021 m/s, dp = 92.4
+  - t = 60.0 ns: R = 122.9 um, v = 2778 m/s (thr 1.2); v_eps = 3070 m/s, dp = 61.7
+  - t = 80.0 ns: R = 172.5 um, v = 2169 m/s (thr 1.2); v_eps = 2247 m/s, dp = 38.3
+  - t = 100.0 ns: R = 215.7 um, v = 2054 m/s (thr 1.2); v_eps = 2128 m/s, dp = 23.9
+  - t = 150.0 ns: R = 292.5 um, v = 960 m/s (thr 1.2); v_eps = 1681 m/s, dp = 10.6
+  - t = 200.0 ns: R = 354.9 um, v = 1188 m/s (thr 1.2); v_eps = 1231 m/s, dp = 5.93
+  - t = 300.0 ns: R = 435.0 um, v = -0 m/s (thr 1.2); v_eps = 1091 m/s, dp = 3.14
+  - t = 500.0 ns: R = 572.1 um, v = 0 m/s (thr 1.2); v_eps = 0 m/s, dp = 1.56
+  - t = 800.0 ns: R = 735.0 um, v = 424 m/s (thr 1.2); v_eps = 381 m/s, dp = 0.83
+  - t = 999.7 ns: R = 815.0 um, v = 418 m/s (thr 1.2); v_eps = 393 m/s, dp = 0.711
+  - t = 1999.8 ns: R = 1235.0 um, v = 396 m/s (thr 1.2); v_eps = 408 m/s, dp = 0.358
+  - t = 2999.6 ns: R = 1590.0 um, v = 330 m/s (thr 1.2); v_eps = 404 m/s, dp = 0.204
+  - t = 5000.0 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 360 m/s, dp = 0.104
+  - t = 9999.2 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 384 m/s, dp = 0.0436
+  - t = 19999.3 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 368 m/s, dp = 0.0149
+- M_v < 1.5: t = 784 ns;  M_rh < 1.5: t = 517 ns
+- M_v < 1.2: t = 2860 ns;  M_rh < 1.2: t = 1445 ns
+- M_v < 1.1: t = 10094 ns;  M_rh < 1.1: t = 2755 ns
+- M_v < 1.05: t = 24363 ns;  M_rh < 1.05: t = 4456 ns
+- M_v < 1.02: t = 24514 ns;  M_rh < 1.02: t = 9572 ns
+- dp < 0.5: t = 1480 ns (R = 1037 um)
+- dp < 0.2: t = 3039 ns (R = 1686 um)
+- dp < 0.1: t = 5157 ns (R = 2473 um)
+- dp < 0.05: t = 9115 ns (R = 3896 um)
+- dp < 0.02: t = 16228 ns (R = 6453 um)
+- dp < 0.01: t = nan ns (R = nan um)
+
+## fine + FF_partial, face
+- max front speed (thr 1.2, fine run): 4000 m/s at t = 30.0 ns (solver)
+  - t = 30.0 ns: R = 21.2 um, v = 4000 m/s (thr 1.2); v_eps = 4000 m/s, dp = 13.3
+  - t = 40.0 ns: R = 56.2 um, v = 2700 m/s (thr 1.2); v_eps = 2800 m/s, dp = 46.6
+  - t = 50.0 ns: R = 78.8 um, v = 2000 m/s (thr 1.2); v_eps = 2200 m/s, dp = 39.1
+  - t = 60.0 ns: R = 101.2 um, v = 2300 m/s (thr 1.2); v_eps = 2000 m/s, dp = 37.7
+  - t = 80.0 ns: R = 138.8 um, v = 2000 m/s (thr 1.2); v_eps = 1804 m/s, dp = 26.3
+  - t = 100.0 ns: R = 171.7 um, v = 1735 m/s (thr 1.2); v_eps = 1795 m/s, dp = 19.3
+  - t = 150.0 ns: R = 241.3 um, v = 1122 m/s (thr 1.2); v_eps = 1168 m/s, dp = 10.1
+  - t = 200.0 ns: R = 293.0 um, v = 900 m/s (thr 1.2); v_eps = 931 m/s, dp = 6.8
+  - t = 300.0 ns: R = 391.4 um, v = 1263 m/s (thr 1.2); v_eps = 1306 m/s, dp = 3.83
+  - t = 500.0 ns: R = 518.8 um, v = 0 m/s (thr 1.2); v_eps = 1896 m/s, dp = 1.62
+  - t = 800.0 ns: R = 685.0 um, v = 445 m/s (thr 1.2); v_eps = 381 m/s, dp = 0.912
+  - t = 999.7 ns: R = 775.0 um, v = 430 m/s (thr 1.2); v_eps = 406 m/s, dp = 0.769
+  - t = 1999.8 ns: R = 1195.0 um, v = 396 m/s (thr 1.2); v_eps = 408 m/s, dp = 0.383
+  - t = 2999.6 ns: R = 1550.0 um, v = 330 m/s (thr 1.2); v_eps = 404 m/s, dp = 0.226
+  - t = 5000.0 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 376 m/s, dp = 0.116
+  - t = 9999.2 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 392 m/s, dp = 0.0503
+  - t = 19999.3 ns: R = nan um, v = nan m/s (thr 1.2); v_eps = 320 m/s, dp = 0.0178
+- M_v < 1.5: t = 800 ns;  M_rh < 1.5: t = 534 ns
+- M_v < 1.2: t = 2860 ns;  M_rh < 1.2: t = 1536 ns
+- M_v < 1.1: t = 10146 ns;  M_rh < 1.1: t = 2878 ns
+- M_v < 1.05: t = 25289 ns;  M_rh < 1.05: t = 4866 ns
+- M_v < 1.02: t = 25342 ns;  M_rh < 1.02: t = 10263 ns
+- dp < 0.5: t = 1578 ns (R = 1040 um)
+- dp < 0.2: t = 3239 ns (R = 1726 um)
+- dp < 0.1: t = 5657 ns (R = 2620 um)
+- dp < 0.05: t = 10020 ns (R = 4190 um)
+- dp < 0.02: t = 18247 ns (R = 7139 um)
+- dp < 0.01: t = nan ns (R = nan um)

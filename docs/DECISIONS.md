@@ -1,0 +1,1665 @@
+# User / supervisor decision record
+
+## 2026-11-12
+- **Supervisor (an original author of the paper):**
+  - Do not dwell on the first few frames; focus on the overall trend afterwards. The first frames may be affected by noise and by errors in the experiment's time-zero setting.
+  - Table 1 is wrong: "Beam waist radius" should be **diameter** (high fluence 22 µm, low fluence 31 µm).
+  - Raw images, pixel size and other details will be requested later.
+- **Supervisor:** the earlier PLUTO+Python result has a good overall trend, but late on the experiment fades while the simulation is still too bright.
+- **Supervisor:** the model's physical credibility and interpretability must be guaranteed. **Adjusting parameters to fit the results is not allowed.** Anything resembling fabrication is to be avoided.
+- **User:**
+  - Agrees with all strategies in PLAN §11 (self-written open-source code, calibration/blind-prediction logic, leaving spatter/NPs/3D out of the model).
+  - The workstation may be used without limit: install what is missing, and use disk and compute freely.
+  - Re-plan using the earlier PLUTO results.
+
+## 2026-11-15
+- **User:** the simulation proceeds mainly along Claude's / PLAN v2 recommendations. Specifically:
+  1. **Zero-fit logic accepted.** Agreement with the experiment should be **trend agreement first**: do not dwell on matching sizes. (Supervisor's view, reaffirmed.)
+  2. Semi-empirical branch B (PLAN §4.5): following Claude's recommendation, the self-consistent model is the main line. Branch B is enabled only if the ignition gate fails, as a parallel variant clearly labelled "semi-empirical", and does not replace the self-consistent result.
+  3. Spatter and nanoparticle dynamics are not modelled; they are listed as limitations.
+  4. Historical PLUTO 72-hour parameter search controller: **user agrees to stop it** (2026-11-15). The user expects it has already exited automatically at the end of its 72-hour window. T004 step 0 checks; if it is still running, stop it. Do not delete or move data.
+- Effect on PLAN: in §8, the trend metrics of brightness/evolution (P1, P2, P6, and the shape/direction of P3, P5) are the core of the judgement; absolute-size metrics are descriptive only.
+- **User (2026-11-15):** the scheduled tasks S4Plume_Daily0700/Hourly/Watchdog were set up by an earlier Codex session, not by the user, and the user agrees to disable them as recommended (disable only, do not delete; reversible).
+
+## 2026-11-15 (evening)
+- **User:** the whole job must be **finished within two weeks**; deliver **a relatively optimised first result within 24 hours**; keep Codex fully busy. Fable re-planned to PLAN v3.
+- **User:** "Once planning is done, have Codex start straight away and report the plan to me." → T008 and T009 (no new code needed) set to ready immediately.
+- PLAN v3 route: the production hydro core is the unmodified PLUTO 4.4-patch4; all physics goes in as our own reviewable user modules (table EOS, 1064 nm absorption, NEC radiation, evaporation source); lipsim handles property tables / target model / imaging / metrics. Energy and mass are still not inputs; the historical fitted values are not used. This replaces the 11-12 decision that "self-written code is the only production code". (Implemented under the user's instruction above; the items in PLAN v3 §15 are reported to the user and can be overruled at any time.)
+
+## 2026-11-18 08:15 (UTC+8) — stop the remaining T016 (v1b) members
+User: "1，停掉吧 按你的建议来". The two remaining v1b high-fluence members (4 of 6 v1b members had aborted with the energy NaN fixed in v1d; the rest were nearly stalled by the RKL step-ratio cap) are stopped. High-fluence members will be rerun with v1d after the T016s rmax_par A/B check.
+
+## 2026-11-18 08:20 (UTC+8) — standing authorization to stop failing or stalled computations
+User: "对于类似这种某些计算跑不下去需要停掉的情况，我授予你完全权限，你可以自己确定他是否需要停止，我只需要你能给我好的计算结果就行".
+Claude may decide on its own to stop workstation runs that are failing, stalled or superseded, and relays the stop to Codex in a handoff note that cites this entry. Conditions: data is never deleted; the reason, last state and stop time are recorded in results/ and STATE.md; the user is told at the next hourly report.
+
+## 2026-11-19 14:05 (UTC+8) — stop T016e_r low_thin_G1/it0 (standing authorization)
+Slow progress: ~13 ns of simulated time per hour at 515–555 ns, so ~18 h more to 800 ns. Its 16 cores are needed for T018 (phase explosion, the leading hypothesis for the high-fluence mismatch). The output up to ~555 ns is kept and used for the low-fluence grid comparison over 400–500 ns. Nothing is deleted.
+
+## 2026-11-19 16:40 (UTC+8) — stop T018 low members, rerun with build v1i (standing authorization)
+At 200 ns T018 low ran at dt ≈ 8e-4 ns (~34 ns/h; ~60 h for it0–it1). The limit was the explicit wall-exchange stability bound in the rarefied first gas cell. Build v1i integrates the same flux by backward Euler (no new parameter, same physics). The cloud A/B agrees within 0.6% on all budget terms and is 3.5× faster. The two low members are superseded and stopped. Their data (0–~210 ns) is kept as the v1h reference for the A/B at G0. High members are unaffected and continue on v1h.
+
+## 2026-11-19 17:00 (UTC+8) — v1i accepted; T018 high members stopped and rerun as T018c (standing authorization)
+T018b at G0 (low thin, 100/150/200 ns) agrees with v1h within 0.03% on E_internal, E_kinetic, M_Cu and E_src, within 1.4% on E_gas_abs and within 1.6% on E_wall. dt at 200 ns is 7.5e-2 ns against 8e-4 ns on v1h. The T018 high members (v1h, ~80 ns/h, trap wall-limited) are superseded: they are stopped and rerun on v1i (T018c), so that all phase-explosion results share one build. Data is kept.
+Literature lookup (ablation mass): closed as a documented partial result (DATA_NOTES: Gojani 2008, Semerok); no further sources are needed to proceed.
+
+## 2026-11-19 18:05 (UTC+8) — stop T016e low G0 it2 (standing authorization)
+it2 was a convergence confirmation of it1 (target absorption 21.0/21.6 µJ). The target absorption is final after ~300 ns, and both members were at ~870 ns, running ~40 ns/h (~11 h left). They are stopped, the data is kept, and the partial budgets are used for the convergence check. The 16 cores go to imaging and diagnostics.
+
+## 2026-11-20 02:30 (UTC+8) — time box on T018c high_trap_G0/it2 (standing authorization)
+From 63.4 to 63.6 ns, dt fell from 4e-3 to 1.6e-4 ns, with Mach 521 and Nrkl 33. The ConsToPrim repairs sit at the wall, z = 2.5 µm, at RKL stages 33–37: the known RKL-stage overshoot defect. Codex stops trap it2 alone if t advances < 1 ns in 60 min, and thin it2 becomes the reported member (thin and trap agree within 1–5% at it0 and it1). Data is kept.
+
+## 2026-11-20 03:00 (UTC+8) — stop T018c it2; withdraw the PE results (standing authorization)
+Both it2 members stall at ~63 ns: mass piles up near the wall because the PE source exceeds the choked evaporation flux 21×. That is an inconsistency in the PE model specification, not a solver defect. The runs are stopped, the data kept, and the PE results withdrawn (STATE/PREREG). The reported high-fluence result stays T016e it2 (PE off).
+
+## 2026-11-24 (UTC+8) — full machine for the project (user)
+User: "目前只有我一个人在用工作站，直接尽可能的用满算力即可". Cards may fill all 64 physical cores (AGENTS.md; 128 logical) with MPI ranks, postprocessing using the hyperthreads, instead of the earlier ~60-core background ceiling. T021 keeps its 16 cores; T023 takes 48.
+
+## 2026-11-24 (UTC+8) — v1k back pressure (user: "尽快能修复…热核留在壁面上的问题")
+The face-pinned hot core traces to a sonic Knight source feeding a wall cell at 10–100× p_sat (T018c 62 ns extract). The pre-declared v1 item, Knight with back pressure, is implemented as v1k (PREREG v1k) and run as T023 alongside T021, which is not stopped: its droplet bound is still informative, and both runs answer separate pre-registered questions.
+
+## 2026-11-24 15:45 (UTC+8) — requeue the T021/T023 postprocessing (standing authorization)
+Codex asked for permission. T021_T023_post_03 has a fixed order that puts the trap members ahead of the 21:00 deliverables. It is stopped at a completed-run boundary and its unfinished stages are requeued: T021 high it2, T023 low-thin latest, T023 high-thin it2, then the rest. Postprocessing only; no production stopped, no data deleted.
+
+## 2026-11-24 16:10 (UTC+8) — stop T024 (standing authorization); start T025
+The v1m early fields answer its PREREG question. Onset is 1.5 ns earlier, and from 35 ns on everything is identical to v1k within 2%. The remaining iterations would only reproduce v1k, so T024 is stopped and its data kept. The 16 cores go to T025 (v1k + droplet upper bound), the combination of the two pre-declared components, after T021 high it2 met its PREREG (a)–(c).
+
+## 2026-11-24 22:20 (UTC+8) — overnight plan (user: "持续工作，直到工作站的北京时间早上 7 点，给出规划")
+Autonomous until 07:00. Hourly reports stay short. A summary with updated figures is due at 07:00.
+1. Postprocessing first (priority-3 note): T026 high it1/it2, T025 low it1, then T027 iterations.
+2. Readings as soon as data arrive: T026 high (does the energy-limited bound keep the high-fluence decay?), T027 PREREG v1p (b).
+3. Decision rule fixed now. If T027 (b) changes σ_z/σ_x by < 5%, v1p is closed and the next pre-declared candidate, droplet kinematics (v1q: droplets launched at the measured 344 m/s, evaporating along their path), is declared, smoke-tested and run on the freed cores. If (b) changes ≥ 5%, the momentum source is first moved into a boundary-flux form (the ConsToPrim issue) before any further use.
+4. Free cores also go to a G1 (fine-grid) run of the current best model, v1n (T026 cases), high it0, to show that the headline metrics (decay, S1, σ_z) are grid-converged.
+5. No parameter is chosen from the comparison. Any new mechanism is pre-registered before its first result.
+
+## 2026-11-24 23:45 (UTC+8) — v1q started in parallel with T027 (plan change)
+16 cores are idle. v1q (droplets at the measured spatter top) is independent of the T027 reading, so it runs now instead of waiting for T027 (b). Pre-registered before any result.
+
+## 2026-11-25 00:40 (UTC+8) — close v1p, stop T027 high it2 (standing authorization)
+PREREG v1p (b), matched high it0 against T026 it0: σ_z/σ_x at 300 ns moves by +1.5% (sa) and +3.8% (thin), below the declared 5%. S1 is unchanged (0/20) and L730/L300 is 0.332 against 0.315. Vapour exit momentum is not the missing elongation mechanism, and it costs 1.5–15× more ConsToPrim. The remaining T027 production (high it2) is stopped and its data kept. Low it0 imaging stays as the confirmation. The freed cores go to T029 (v1q).
+
+## 2026-11-25 01:40 (UTC+8) — T029 ahead of low-value imaging (standing authorization)
+24 imaging workers held physical cores on T021 high it1, the lowest-priority item, and T029 could not start (8 cores free, 16 needed). Queue 07 is stopped at a member boundary and relaunched with ≤ 8 workers; T029 launches with 16 ranks. No production stopped, no data deleted.
+
+## 2026-11-25 16:50 — Direct MCP channel to the workstation (user)
+- The user connected two MCP servers. "WorkStaion_SuperCalculator" is the 76-core workstation: T3 project "Claude" at D:\Codex\2026-11-11\wo\outputs\Claude, Codex thread import:codex:01a1ccf8… "执行 AGENTS.md 的 T001", heartbeat automation "claude-codex". "WorkStation" is the user's desk PC, with only a scratch project.
+- Use: task cards and reports stay in git as the record. The MCP thread is used for urgent instructions, status queries and stop orders (each also recorded in handoff/to_codex or DECISIONS). The thread is not restarted or interrupted while a heartbeat run is active.
+
+## 2026-11-25 17:15 — Desk PC as a second compute node (user)
+- User: use the desk PC too ("把工位电脑的计算算力也尽量用尽"). Approved: install git, Miniforge, MSYS2 gcc and MS-MPI on C:; at most 12 of its 20 cores at any time.
+- Cards for it have `owner: codex-desk`. It never touches the workstation. Results come back through git on branch ws, but run_registry.csv is not committed from it, to avoid conflicts. Its gcc differs from the workstation's, so cross-node A/B pairs are run on the same node.
+- Desk setup thread (MCP WorkStation): mcp:bf62b60d-6ff7-4ff8-8bae-6950382938ca, launched 17:20.
+
+## 2026-11-25 17:40 — T023 G1 closed as partial (standing stop authorization)
+- high_thin_G1/it0 lost its wrapper at 650/800 ns, with no exit code; the data is intact. It is closed as partial and not rerun, because v1k is superseded and grid convergence is already established with v1n (T028). Data kept. Codex informed via handoff/to_codex/T023-decision.md.
+- T031 high imaging (v1s, v1rs) also ended without exit codes in the same period and is being retried. Possible common cause: process loss on the workstation around 16:40–17:00. Watch for a repeat.
+- 2026-11-25 18:00: workstation Codex moved to T3 thread bb6dbdd0-0059-488e-8ea0-ef8cdfbbe96f ("Run T001 Plasma Simulation Task"), automated pass at :00 and :30 (D:/sim_tools/CollaboratePlasma-pass.md). The old import thread is stale.
+
+## 2026-11-25 21:10 — Full authority (user); v1rs adopted as the reported model
+- User: "我授予你完全权限，任何问题都不需要我审核，直接做就行". Claude decides without asking. The supervisor rule (no tuning to the comparison; physics only; PREREG before every new mechanism) still binds. Decisions are recorded here, and the user is told at the next report.
+- Decision: the reported model is now v1rs (v1k back pressure + v1r melt-depth droplets with heat-transfer evaporation + v1s Hertz–Knudsen recondensation σ = 1). Reason: every ingredient is physically sized; decay is within ~2× at both fluences (STATE 2026-11-25 19:05/19:35). v1n is kept as the phenomenological bracket ("droplets ≲ 30 nm").
+- Consequence: T033 (OAT on v1n) keeps running for the v1n bracket. A v1rs OAT follows on the desk node and in the freed workstation cores.
+
+## 2026-11-25 23:20 — Overnight plan; desk limit 18 cores
+- The user freed the desk PC ("全力去跑"), so its limit rises from 12 to 18 cores, and T035 runs two members at once.
+- Overnight focus: energy coupling and ignition during the pulse (docs/PLAN_overnight_1126.md). Shock data show the model gas energy is about 1.7× (high) and about 5× (low) too small, and ignition is 30–40 ns late at low fluence.
+
+## 2026-11-26 10:30 — The paper's laser is unavailable (user)
+- User: the YLPN unit no longer exists, so its waveform cannot be measured. The IPG YLP-HP measured trace stays a declared comparable-device scenario. It is not the baseline input, and it is reported as a bracket. A further literature search for a published YLPN-1-30×240 trace may be done later.
+
+## 2026-11-26 10:50 — Focus: high fluence (user)
+- User: the targets are the high-fluence brightness trend and the plume size; low fluence is reference only. Low-fluence work (T038) finishes but gets no new cards. New physics is judged on the high-fluence metrics: L(t)/L(150) against the experiment, and σx, σz, zc against the experiment.
+- First step is a diagnostic, T041: the cloud smoke run puts 99.8% of the laser absorption in the Cu vapour within 4–8 µm of the face, while the experiment's luminous centroid is about 200 µm up at 50 ns. Hypothesis: the model lacks an absorption front that climbs the beam (laser-supported absorption in shock-heated air or in the expanding plume). The production-grid deposition profile decides it.
+
+- 2026-11-26 ~10:30 — High-fluence comparisons use the declared defocus scenario `high` (500 µm), selected by the instrument-only calibration on the 0–30 ns frames (PREREG_v0 "S4 defocus calibration"). Brightness trends at high fluence are normalised at 300 ns because the 50–160 ns experimental frames are saturated. (Claude, under full authority.)
+
+- 2026-11-26 ~19:10 — T042 reviewed. The v1m avalanche is inactive at high fluence: z90_abs stays at 3.5–4.5 µm, below the pre-registered 20 µm, so it is not adopted. FWHM 35 ns couples 45% more gas energy but leaves σz at 97 µm (exp 151), and the independent Fig. 3d shock fit is worse (log-RMSE 0.149 at best Δ = 2 ns vs 0.085 for the 60 ns Gaussian), so it stays a sensitivity case. Conclusion: at high fluence σz is insensitive to coupled energy (+45%), pulse shape, avalanche and every registered parameter (T034). The vertical-extent gap is structural, not in the energy input. (Claude, under full authority.)
+
+- 2026-11-26 ~19:55 — Occlusion calibration result (PREREG "Occlusion geometry"): in the experimental 0/20/30 ns frames 3–9% of the background-free signal lies below the face row, against 0% for O1 and 35–40% for O2. O1 (hard cut) is retained, and the "light below the face" seen in thr_bottom was a threshold artefact. In the same frames the experimental σz/σx rises 0.72 → 0.82 → 1.24 and the centroid rises 101 → 153 → 197 µm above the face. With O1 the model stays at 0.54–0.56 and 90–105 µm, because its unblurred band-b emission is concentrated in the first ~10 µm above the face until about 50 ns (z50 = 5 µm). The vertical gap is therefore a real early difference: the model's brightest emitter is the dense near-wall vapour layer, while the experimental emission is lifted by ~100 µm within the first 30 ns.
+
+- 2026-11-26 ~22:05 — T040 high G0 waveform chain, self-consistent it2 (vs T039 seeded): σx 147 / σz 106 µm, aspect 0.72, L500/L300 0.41, L730/L300 0.215. The seeded T039 gave aspect 0.77 and 0.19, so the self-consistent chain moves the waveform scenario back towards v1rs (0.68, 0.22). The waveform's shape gain is mostly a seeding effect. The scenario stays a bracket. The G1 check is pending.
+
+- 2026-11-27 ~03:35 — T044 reviewed: the v2.1 continuum fix changes the high-fluence metrics at ≥ 150 ns by < 0.3% in all five runs (σx, σz, zc, L500/L300, L730/L300). Its only effect is during the pulse (T039 emission z50 +5…13 µm, band power +20% at 30–60 ns). The pre-fix figures and the report stand for t ≥ 150 ns. The vertical-extent gap is not an imaging artefact.
+
+- 2026-11-27 ~08:10 — T045 reviewed. v1u (Cu I–IX with NIST levels, tables v1d to 3×10⁵ K) is adopted into the reported model, as pre-registered (a completeness fix). High fluence, Δ = 28 ns, D = 500 µm, band b sa, compared with the v1c2-imaged baselines:
+  - v1rs: σx/σz at 300 ns 148/102 → 140/104 µm, aspect 0.69 → 0.74; L500/L300 0.41 → 0.48; L730/L300 0.225 → 0.231; zc 162 → 171 µm; shock log-RMSE 0.086 → 0.087 (best Δ is still 28 ns).
+  - Waveform: aspect 0.76 → 0.77; L730/L300 0.216 → 0.203.
+  - The reported model is now v1rs + v1u (T045 high_v1rs_u). The vertical gap remains (σz 104–110 vs 151 µm).
+
+- 2026-11-29 — T046/T047 post-processing failed on the card's own L(t)/L(300) request: with tstop 320 ns the +28 ns image sets end at 260 ns (card design error by Claude). Amended: t28 sets use L(t)/L(250). All six solves had completed with rc 0; nothing is rerun.
+
+- 2026-11-29 — T046/T047 partial review (v1rs+v1u high, G0 vs G0w; rim images pending). At converged shielding (T047 it2):
+  - emission z50 changes by 4% / 11% / 35% / 13% / 46% at model 30/50/80/110/150 ns, and f_lt10 by ≤ 16%;
+  - band-b L(t)/L(250) on the +28 ns frames changes by −12% / −14% / −7% / −22% at 20/30/50/80 ns;
+  - image σz and zc at 0–80 ns change by < 2% (at 150 ns: σz +7%, zc +13 µm);
+  - E_gas_abs(150) changes by −7%.
+  By the pre-registered rule (> 20% in z50 or L at 0–80 ns: met at 80 ns), G0 is not converged near the wall, and production moves to G0w.
+  The resolution effect (≤ 22% in early brightness, < 2% in early image size and centroid) is about an order of magnitude smaller than the early model–experiment gap: at exp 30 ns, L/L(250) is 5.2–6.0 for the model against 0.79, and the centroid is about 140 µm against 197 µm above the face. The early discrepancy is therefore mainly missing physics.
+  Picard convergence (it0 → it2) lowers the early brightness more than the grid does (30 ns: 9.9 → 6.0).
+
+- 2026-11-29 — Rim occlusion (imaging v2r) result on the desk runs (T047 it2, +28 ns, band b sa, D = 500 µm):
+  - G0w early brightness L/L(250) at exp 20/30/50/80 ns: 4.54/5.21/4.27/2.30 without the shield, 1.40/1.91/2.45/1.63 with the narrow shield (melt radius), 1.13/1.61/2.16/1.75 with the wide shield (60 µm). The experiment gives 0.66/0.79/0.97/1.00.
+  - The early brightness excess falls from about 6× to about 2×.
+  - Image σz and centroid do not improve; the centroid even falls by about 20 µm at 20–50 ns, which is partly a saturation artefact of the 8-bit model frames.
+  - Provisionally adopted (geometric completeness, independent inputs). Final adoption waits for the late-time check on the production runs (T048 step 2), which must show that ≥ 150 ns stays good.
+
+- 2026-11-29 — T050 reviewed (T045 production, thin band-b budget).
+  - At model 30–70 ns the near-wall layer (z < 10 µm) emits 2–7× more than the region above 50 µm. The upper plume's band-b light is then 53–61% continuum, 16–24% Cu II, 10–13% Cu I and 11–13% N II.
+  - From 120 ns the upper plume dominates and is Cu II/Cu I-line light (Cu II 58–71%).
+  - So during the pulse the model's upper plume is a hot (30–60 kK), continuum-dominated and weak band-b emitter; in LTE its Cu I/II populations are depleted. The next candidate is ionization lag (non-LTE ionizing plasma) in the upper plume, which would raise the Cu I/II line emission at the same T_e. It is to be designed from rate data (registry lotz_a_cu) and pre-registered before implementation.
+
+- 2026-11-29 — T048 step 2 (rim shield on the T045 G0 production runs, band b sa, D = 500 µm, Δ = 28 ns, L/L300):
+  - v1rs+v1u at exp 20/30/50 ns: no shield 3.45/4.61/4.83, narrow shield 2.60/3.68/4.07, wide shield 1.76/2.67/3.22. The experiment gives 0.83/1.00/1.23.
+  - At ≥ 150 ns L/L300, σz and zc are unchanged (Δσz ≤ 2 µm; L730/L300 0.23 → 0.19–0.23). The shield therefore does not spoil the late match, and it is ADOPTED as part of the imaging (v2r, both bracket ends reported).
+  - On the G0 production grid the early reduction (×1.3–1.7) is smaller than on the desk G0w runs (×2.7–3.2); the T048 G0w production runs will settle this.
+- 2026-11-29 — T051 partial (emitter budget with the ionization-lag cap, t_dyn 30 ns, compared with T050 LTE; waveform run):
+  - Power above 50 µm: +13% / +37% / +64% at 50/70/90 ns. The 10–50 µm layer: +58% at 50 ns. The near-wall layer: +4%.
+  - Cu II share aloft: 17% → 29% at 50 ns.
+  - Ionization lag shifts emission upward, but only modestly (tens of %, not the ×5–10 needed). Imaging sets pending.
+
+- 2026-11-29 — S4 vs Fig. 3d time-base test (PREREG, data only): result INCONCLUSIVE.
+  - With the transferred high-fluence face row 68 and D = 475–500 µm, the S4 source-top lower bound exceeds the Fig. 3d shock by 24–74 µm at 20–80 ns. Consistency would need δ ≥ 24–26 ns.
+  - The result is dominated by the uncertainty of the face row (bracket 60.4–69.3): δ_min = 0 / 6 / 24 / 28 ns for rows 60.4 / 64 / 68 / 69.3.
+  - The same face-row uncertainty (about ±80 µm) applies to every absolute height above the face at high fluence (zc, peak lift). Only σz (second moment) and σx are robust. The robust early discrepancy is therefore σz: about 146 µm in the experiment at 30 ns against 78–88 µm in the model.
+  - Questions for the authors, through the user: (1) do the S4 plume images and the Fig. 3d pump–probe share t = 0; (2) where is the target surface in the S4 crops.
+
+- 2026-11-30 — T051 done. Ionization-lag imaging bracket v2n (t_dyn 10/30/100 ns; with and without the rim shield) on the T045 production runs: image L/L300 at 0–150 ns changes by ≤ 13%, σz by ≤ 2 µm, and late decay by ≤ 0.02. The early σz gap (model 72–88 µm against 92–146 µm) is unchanged. Ionization lag is EXCLUDED as the cause of the early morphology and is not pursued in the solver.
+
+- 2026-11-30 — T048 done. The reported configuration is now v1rs+v1u on G0w with imaging v2r (rim shield, narrow/wide bracket), Δ = 28 ns, D = 500 µm.
+  - High fluence, L/L300 / σx / σz at exp 20/30/50 ns (experiment 0.83/113/92, 1.00/117/146, 1.23/120/145):
+    - G0w narrow shield: 2.13/131/73, 2.90/139/79, 3.74/149/86;
+    - G0w wide shield: 1.74/127/74, 2.45/138/80, 3.32/151/87.
+  - ≥ 150 ns stays good: σx 141–148 against 132–145; late decay L730/L300 0.25–0.27 against 0.11, slightly worse than G0's 0.23. The shock log-RMSE is 0.083 (best Δ 26 ns).
+  - Net early improvement since the last report: brightness excess 4.6× → 2.5–2.9× at 30 ns.
+  - Residual early discrepancy, robust to the face row: the model's early plume is too WIDE (σx 127–151 against 113–120) and too SHORT (σz 73–87 against 92–146). The experiment shows a narrow, tall column during 20–80 ns; the model shows a flat, wide dome.
+  - Excluded since the supervisor's remark: spatter lifting (mass, energy, timing), a detached absorption front (LTE, 10³–10⁴), the near-wall grid (≤ 20%), ionization lag (≤ 13%), and a time-base offset (inconclusive, face-row dominated).
+
+- 2026-11-30 — Author reply, via the user: the experiment carries some error, and both open points (the S4/Fig. 3d shared t = 0, and the face row in the S4 crops) are left to our interpretation. Kept as is: one clock (Δ = 28 ns from Fig. 3d) and face row 68. Their uncertainty is stated as experimental error, and comparisons lean on σx, σz and brightness ratios. Next physics test: crater + crown collimation in the solver (user approved, 2026-11-30).
+
+## 2026-11-30: T052 issued (crater + crown collimation, v1x)
+- Cloud smoke result (not the adoption metric; it only shows the direction): with the walls the early σx falls clearly, from 37 to 22 µm at solver time 60 ns, but σz does not rise (31 against 33 µm). The PREREG adoption rule needs σx down AND σz up. The smoke suggests that collimation alone may only meet half of it. The workstation G0w run, with full imaging, decides.
+- The ConsToPrim warnings appear only inside the solid cells, which the mirror overwrites, so they are accepted. The wall is about 2 cells wide in r. This geometric resolution limit is recorded.
+
+## 2026-11-30: evaluation window moved to ≥ 80 ns; T053 issued
+- User, relaying the paper author: the experimental frames before 80 ns may not be stable. The target remains the plume's wall-hugging shape and its height. The PREREG "Evaluation window amendment" was written before any T052 result: the primary window is 80–300 ns, judged on σz and σz/σx. Frames < 80 ns are reported but do not decide adoption.
+- The workstation is idle, so T053 was added: a v1x radial convergence check (G0wr) and the wide-crown bracket. It runs in parallel with T052/T052b, 64 ranks in total.
+
+## 2026-11-30: T054 long-time shock (supervisor request)
+- The supervisor asked for the shock speed over a long time (initial speed, decay to the sound speed, disappearance) with the current best model, T048 high_u_G0w. A far-field continuation was chosen: a conservative remap at 800 ns onto a 30 mm grid, run to 80 µs. Running the fine grid to tens of µs would take days. The physics after 800 ns is plain blast-wave hydro with radiation; the target, droplet and breakdown sources are switched off. Definitions were pre-registered. T054 runs at low priority and does not delay T052/T052b/T053.
+
+## 2026-11-30: provenance fix (unblocks T054)
+- The six v1r size-scan cases used bare droplet_size values. This violation dates from 11-25 and was known. Registered as droplet_size_scan_10n/30n/100n (grade F, the scan declared under droplet_size_model) and referenced by '@'. The values are unchanged and the full test suite passes (63). T054 is ready again.
+
+## 2026-11-30: T052 done. v1x (narrow crown) improves height and wall-hugging but is not adopted under the PREREG rule
+- **Primary window 80–300 ns** (image_v2r_t28, band b, sa, 8 frames): σz and σz/σx are closer to the experiment in 8/8 frames.
+  - Mean |Δσz| 72 → 48 µm.
+  - Mean |Δ(σz/σx)| 0.42 → 0.21.
+  - σx unchanged (−1% at 150 and 300 ns).
+- **No-spoil checks:**
+  - Shock log-RMSE at +28 ns: 0.136 > 0.10, FAIL. The front is about 11% too far; best offset +21 ns gives 0.099.
+  - σx at 730 ns: +25% against T048, FAIL. Against the experiment both models miss by a similar amount: exp 110, T048 98, T052 123.
+  - L730/L300 0.257 → 0.235: pass.
+  - After 300 ns, σz overshoots the experiment (165 µm against 90–150 µm).
+- **Reading:** the collimation mechanism is real and goes in the supervisor's direction. A rigid crown that stays up indefinitely over-collimates: the shock is pushed forward and the late plume is held too tall.
+- **Numerics:** 77k ConsToPrim messages are in wall cells, as expected. 399 sit at r < R_c during the pulse (steps 719–7881) in the near-face ablation cells. The wall-free smoke reference shows the same kind (280 at the same place), so they are not caused by the walls.
+- **Pending:** the decision on the v1x family waits for T052b (waveform), T053 wide crown and T053 G0wr convergence. No parameter is changed to fit.
+
+## 2026-11-30: T052b done; T053 shocks; T055 issued
+- **T052b (waveform member):** the same verdict as T052.
+  - Primary window 8/8 closer for both σz and σz/σx: |Δσz| 66 → 51 µm; |Δ(σz/σx)| 0.36 → 0.28.
+  - Shock log-RMSE 0.270 (reference 0.192) FAIL; late σx +12–17% FAIL.
+  - All 1476 ConsToPrim messages are in wall cells. Not adopted.
+- **T053 shocks** (images pending):
+  - Wide crown, high_xw_G0w: log-RMSE 0.082 and R(800 ns) 737 µm, the same as T048. A crown at 60 µm does not push the shock.
+  - G0wr, high_xr_G0wr: 0.265 and 925 µm against 812 µm on G0w, so v1x is not radially converged on G0w.
+- **T055 issued:** a wall-free control on G0wr, to separate plume from wall resolution. It takes priority over T054 FF.
+
+## 2026-12-01: T054 preliminary (FFc 80 µs + FF to 25 µs) reviewed
+- **Speed estimators:**
+  - The 5-snapshot speed fit (M_v) is dominated by cell quantisation after 1 µs: the front moves in 40–80 µm cells over 250 ns samples. Its M < 1.2 crossings (~64 µs on FFc) are artefacts.
+  - Reported instead, both pre-registered quantities: M_RH from the pressure jump, which is smooth; and, as a robustness view, a kinematic speed fitted over a log-time window t/1.25–1.25t. This window was chosen after seeing the noise; it is a diagnostic presentation choice, not a model change.
+  - The two bracket the truth. The kinematic front (p > 1.002 p0) leads the smeared jump, and numerical dissipation lowers Δp.
+- **Axis results** (plume clock ≈ solver clock at µs scale):
+  - Peak speed about 5 km/s at shock formation (about 2 ns after the plume-clock zero).
+  - About 2.0 km/s at 100 ns, 0.8 km/s at 300 ns, 0.5 km/s at 800 ns.
+  - M = 1.1 at 2.5–4.5 µs (R about 1.7–2.1 mm).
+  - M = 1.05 at 3.8–4.5 µs (M_RH) to about 12 µs (kinematic).
+  - Δp/p0 = 5% at 7.5–9.1 µs (3.3–3.9 mm); Δp/p0 = 1% at 21 µs on FFc (8.2 mm). On FF Δp/p0 is 1.1% at 25 µs, still running.
+- **Resolution:** FF and FFc differ by about 20–25% in the late Δp crossing times, at the PREREG limit. The finer grid gives later times, so the final numbers wait for FF. The front positions agree with Fig. 3d over 0–1 µs.
+
+## 2026-12-01: T053 done. The v1x rigid crown family is rejected as is
+- **Radial convergence (high_xr_G0wr against T052):**
+  - Primary-window σz is +10–21% per frame and the aspect ratio about +13%, above the 10% PREREG limit. So v1x is not converged on G0w, and G0wr is its grid.
+  - The shock does not converge either: 0.136 → 0.265.
+  - The wall-free control T055 shows the base-model shock is converged (R(800 ns) −3%; log-RMSE 0.092). The shock change is therefore a wall-resolution effect: a resolved rigid crown collimates harder.
+- **On G0wr, the narrow crown:**
+  - Primary window: |Δσz| 31 µm (T048 72) and |Δ(σz/σx)| 0.16 (0.42). It is the closest any run has come.
+  - Shock 0.265: FAIL.
+  - σx at 300 and 730 ns: 134 and 148 µm, against 108 and 98 (T048) and exp 141 and 110. 730 ns fails.
+  - L730/L300 0.290.
+  - Not adopted. The final reference for G0wr is T055, whose images are pending.
+- **Wide crown (60 µm):** no morphology effect (|Δσz| 71 against 72) and the shock equals T048, so not adopted. Its run logged 8.5 M ConsToPrim messages at r < 60 µm and none in the wall. The location has been asked for. It is not decision-relevant, but its numerics are flagged.
+- **Conclusion:** collimation by the crater and crown is the first mechanism that moves the early wall-hugging plume toward the experiment, which supports the supervisor's hypothesis. A rigid, fully reflecting, permanent crown over-collimates: the shock is too fast and the late plume too wide and tall, and the effect grows with resolution. The next model must couple the spatter to the plume with finite momentum exchange instead of a rigid wall. Plan to be proposed to the user.
+
+## 2026-12-01: T053 wide-crown warnings located
+- The 8.5 M ConsToPrim messages are not spread through the plume. They come in two late bursts: steps 41k–46k (about 11k messages) and 51k–59k (8.5 M, peaking at 53k–56k).
+- They sit in two places: the crater-floor face cells (z = 0.4–1.4 µm, r = 18–34 µm, inside the 60 µm pocket), and a small patch on the axis at z = 6.4–7.1 µm. In the narrow-crown runs the same face region has only about 400 messages, all during the pulse.
+- Reading: the late, cold, rarefied gas in the wide pocket is reflected by the r = 60 µm wall while recondensation removes mass from the face cells, so the repairs fire.
+- The wide run is rejected for physics reasons anyway (no morphology effect), so this changes no decision. Any future crater geometry has to watch the face cells of a closed pocket at late times.
+
+## 2026-12-01: T056 issued after the v1x2 cloud smoke
+- v1x2 build: 63 tests pass.
+- CROWN_TB from the declared criterion is 150.49 ns on the solver clock (122.5 ns plume clock) with the T053 melt dimensions.
+- The smoke run (crown removed at a forced 35 ns) is stable. The removal gives a fluid repair transient of about 5 ns just outside the old crown, which then stops.
+- T056 (breakup, and crater-only) is ready on G0wr, above T054 FF in priority.
+
+## 2026-12-01: T055 done. G0wr becomes the comparison grid
+- **Shock** (base model, no walls, G0wr against G0w): R(800 ns) −3.2%; log-RMSE 0.092 against 0.083. Converged.
+- **Primary-window shape:** σz changes −11% to +5% per frame (max 11%, at 150 ns); σz/σx −9% to +15% (above 10% in 4 of 8 frames). By the PREREG letter the base model is not radially converged in shape, so G0wr is the comparison grid for every mechanism from now on.
+- **Against the experiment** nothing changes: |Δσz| 72.1 → 72.5 µm; |Δ(σz/σx)| 0.42 → 0.38.
+- **Late time on G0wr:** σx is 90–115 µm (exp 110–145); L730/L300 0.213 (exp 0.107).
+- The T048 conclusions stand. T056 is judged against T055, as already declared.
+
+## 2026-12-01: CORRECTION. Image metrics in the T052/T052b/T053/T055 reviews used the wrong defocus set
+- **What went wrong:** my reviews of 11-30 and 12-01 read metrics_b_sa_baseline.csv. The declared morphology comparison (S4 defocus calibration, PREREG 2026-11-26; used by report_1130 and by the Codex T052/T053 tables) is metrics_b_sa_high.csv. All numbers below are recomputed with the declared set. The earlier entries stand as written, and this entry supersedes their image numbers.
+- **T052 (narrow crown, G0w, against T048):**
+  - Primary window 8/8 closer for both σz and σz/σx: |Δσz| 52 → 31 µm; |Δ(σz/σx)| 0.42 → 0.27.
+  - σx change −1/−1/0/+5% at 150/300/500/730 ns: PASS. The "+25% at 730 ns" was the baseline set.
+  - L730/L300 0.258 → 0.218: PASS.
+  - Shock 0.136: FAIL, the only failing check. Not adopted.
+- **T052b (waveform, against T048 wf):** 8/8 closer; |Δσz| 47 → 34 µm. σx at 730 ns +17%: FAIL. L730/L300 0.258 → 0.182. Shock 0.270: FAIL.
+- **T053 narrow on G0wr (against T055):** 8/8 closer; |Δσz| 53 → 19 µm; |Δ(σz/σx)| 0.40 → 0.25. σx change +8/+16/+11/+10%: FAIL at 300 and 500 ns. L730/L300 0.208 → 0.256 (+0.048): pass. Shock 0.265: FAIL.
+- **T053 wide (against T048):** σz closer in 6/8 frames, σz/σx in 5/8 (< 2/3): primary FAIL; the means barely move (|Δσz| 52 → 50). σx +3 to +9%, L730/L300 +0.02 and shock 0.082 all pass. Not adopted, as before.
+- **T055 (against T048):** σz −9 to +5% and σz/σx −6 to +10% per frame, so within the 10% limit. The base model is radially converged in shape as well as in the shock, and the T055 verdict "G0wr becomes the comparison grid" is withdrawn for the base model. v1x is still unconverged on G0w (T053r against T052: σz +3 to +17%), so wall mechanisms stay on G0wr with T055 as the reference, as T056 already declares.
+- **Unchanged:** no mechanism is adopted. The narrow crown fails only on the shock on G0w, and on the shock plus mid-time width on G0wr. The review figures sent on 11-30 and 12-01 (review_T052_vs_T048.png, review_crown_family.png) used the baseline set and are regenerated with the declared set in report_1201.
+
+## 2026-12-01: T054 done (long-time shock, final)
+- Both far-field grids reached 80 µs with 0 ConsToPrim messages.
+- **Axis, fine grid FF:**
+  - M_RH < 1.1 at 2.8 µs; < 1.05 at 4.5 µs; < 1.02 at 9.6 µs.
+  - Kinematic speed (log-window fit, plotted only where Δp ≥ 0.004 = 2 eps; the cut is declared in report_1201): M < 1.1 at about 3.5 µs, < 1.05 at about 12 µs, < 1.02 at about 18 µs.
+  - Δp/p0 < 5% at 9.1 µs (3.9 mm); < 1% at 27.1 µs (10.2 mm). Along the face: 31.5 µs (11.7 mm).
+- **Resolution:** the FF and FFc 1% crossings differ by 28% (27.1 against 21.2 µs), above the 20% PREREG limit. So the "disappearance" time is resolution-limited and a lower bound. Front positions and speeds agree between the grids and with Fig. 3d.
+
+## 2026-12-01 22:10: T056 results (crater-only images; breakup diagnostics; breakup images pending)
+- **T056b, crater only (G0wr, against T055):**
+  - Primary window 8/8 closer for both σz and σz/σx: |Δσz| 52.6 → 38.1 µm; |Δ(σz/σx)| 0.40 → 0.32. σz at 80/150/300 ns is 96/104/124 µm (T055 86/87/109; exp 148/144/151).
+  - σx +4/+3/+9/+9%: pass. L730/L300 +0.002: pass.
+  - Shock log-RMSE 0.105 (limit 0.10): FAIL by 0.005; R(800 ns) 786 µm against 714 µm.
+  - Not adopted under the rule. It is the closest any mechanism has come to passing.
+- **T056a, crown removed at the capillary breakup time (150.49 ns solver):**
+  - Shock (0.265; R(800 ns) 925 µm) and emission z90 at 80–170 ns plume clock (213/254/292/312 µm) are identical to T053's permanent crown, to within 1 µm.
+  - So the shock acceleration and the lift are set before about 120 ns plume clock, while the crown is only 5–7 µm high (a 10–12 µm wall with the crater). The late crown does not matter.
+  - The images are pending but cannot change this; the verdict is not adopted (shock).
+  - Fluid ConsToPrim count around the breakup: 0.
+- **Reading:**
+  - The crater (a 4.8 µm wall) gives about 60–70% of the crown's lift for a fraction of its shock effect.
+  - The early wall height trades lift against shock speed.
+  - The crater is imposed at full depth from t = 0, which is an upper bound for early collimation. The real crater grows during the pulse.
+- **Next:** a three-way independent analysis (desk PC: gpt-6.2-astra high, gemini-4-carbon high; and Claude), as requested by the user (12-01 21:xx).
+
+## 2026-12-01 23:40: user approved the review plan N1 + N2 (docs/review_1202.md)
+- **N1 = T057:** light and source audit, post-processing only. The new scripts/nearface_budget.py has a smoke result (cloud smoke grid, 30–70 ns): the near-face layer has T_hot ≈ 1e5 K; its NEC loss is 1–2% of the local laser power; its thick-limit σT⁴ flux would be 14–39× the local laser power. This points to energy trapping near the face (no radiative transfer). To be confirmed on production runs.
+- **N2 = T058:** growing crater, v1x3. Code and a cloud smoke run tonight, then 2 G0wr runs.
+
+## 2026-12-02 00:xx: minor v1x2 bug found while writing v1x3
+- In lip_apply_walls, the top height H used for choosing the mirror face still included the crown after its breakup time. Cells under the old crown base (R_c ≤ r < R_c + W, z < D) were therefore mirrored radially instead of across the top face z = D.
+- It affects only T056a after 150 ns, on a ring 4.8 µm wide at the rim top. T056a's shock and z90 equal T053's, both set before the breakup, so no conclusion changes. Fixed in v1x3.
+
+## 2026-12-02 00:xx: T057 (N1 audit) first results
+- **Post-pulse evaporation (the "hot foot") is small.** The gross evaporated mass (net M_src plus recondensed) after the pulse end (144.7 ns) is 4.3% of the total for T055 and 4.2% for T056b. Recondensation dominates after the pulse. The hot-foot quench (B1) is therefore unlikely to matter by mass. Its energy effect is not excluded.
+- **Near-face energy trapping is confirmed during the pulse** (40–100 ns solver):
+  - About 97% of the laser power is deposited within 10 µm of the face.
+  - The NEC loss of that layer is 0.6–4.6% of the deposited power.
+  - Its axis T_hot is 37–108 kK.
+  - The thick-limit σT_hot⁴ π r_hot² is 4–24× the deposited power. This is an upper bound: the photosphere temperature can be lower than T_hot.
+  - This supports radiation transport (B2) as the next physics.
+- **Band-b thin power by layer (T055):** the share from z > 50 µm is 23 / 61 / 73 / 85 / 88% at 30 / 80 / 150 / 300 / 730 ns plume clock.
+  - Composition at 80–150 ns: Cu II 57–58%, Cu I 15–26%, continuum 10–22%.
+  - At 730 ns Cu I is 90%, so the slow late decay is a Cu I temperature/cooling issue.
+  - The early (30 ns) light is the near-face continuum, 50–70%.
+
+## 2026-12-02 00:xx: T058 issued (v1x3 smoke passed with caveats)
+- The smoke (crater only, growing) is stable to 50 ns.
+- ConsToPrim repairs are concentrated in cells on the rising rim (solid/fluid transitions) and in near-floor fluid cells next to the moving inner face: about 4.5k, against about 280 in the wall-free reference. This is accepted as a moving-wall transient on the coarse smoke grid. The production run is G0wr, and T058c is G0wrr.
+- Gas in cells that turn solid is overwritten (a small mass loss); the M_total drift is to be reported.
+- Four runs: xg, xgb, xg_G0wrr, wfxg, 64 cores, to use the workstation overnight as the user asked.
+
+## 2026-12-02 00:4x: T056a images; T056 done
+- **T056a (crown removed at breakup, G0wr, against T055):**
+  - |Δσz| 19.4 µm, |Δ(σz/σx)| 0.246: the same as T053's permanent crown.
+  - σx 152/156/143/133 µm at 150/300/500/730 ns: +8 to +14%; fails at 300 and 500 ns.
+  - L730/L300 0.349 against 0.208: worse by 0.14, FAIL.
+  - Shock 0.265: FAIL. Not adopted.
+- **T056 done:** crater only is a near-miss (shock 0.105); breakup is the same as the permanent crown, with an even slower late decay.
+
+## 2026-12-02 04:4x: T057 done (N1 audit)
+- **Post-pulse gross evaporation:** 4.28% (T055) and 4.15% (T056b). The hot foot is negligible by mass, so B1 is deprioritised.
+- **Near-face trapping during the pulse:** NEC loss is 0.6–4.6% of the deposited laser power; the thick-limit upper bound is 4–24×. This supports B2 (radiation transport) as the next physics.
+- **Self-absorbed emission height percentiles, unblurred (emission_layers):**
+
+  | plume clock | T055 z10 / z50 / z90 (µm) | T056b crater only z10 / z50 / z90 (µm) |
+  |---|---|---|
+  | 80 ns | 19 / 65 / 138 | 9 / 98 / 166 |
+  | 150 ns | 25 / 87 / 143 | 54 / 127 / 219 |
+  | 300 ns | 29 / 141 / 228 | 41 / 172 / 271 |
+
+  At 150 ns the crater creates a near-face dark layer (z10 = 54 µm, and only 0.3% of the light below 10 µm). This is a first detachment signature.
+- **Composition:** Cu II dominates band b at 80–150 ns and Cu I late (90% at 730 ns). The late decay is a Cu I cooling issue (B3 is tied to cooling and radiation).
+
+## 2026-12-02 07:xx: CORRECTION to the T057 "trapping" reading; B2 scope re-examined before any code
+- **Optically thin emission is an upper bound on radiative loss**; reabsorption can only reduce it. The thick (blackbody) limit is the other bound.
+- T057: the near-face layer's thin NEC loss (1–5% of the deposited laser power) is far below its blackbody bound (4–24×). So the layer is effectively thin and its loss is **emission-limited, not trapped**. Adding radiative transfer for the existing (continuum-dominated) emission can only redistribute or reduce at most a few % of the energy. The earlier statement that "trapping supports radiation transport" is withdrawn.
+- **Near-face structure (smoke grid, 60 ns, on the axis):**
+  - z < 1.5 µm: dense, cold vapour; ρ 480–690 kg/m³, T 1.1e4 K, Cu 84–91% neutral; the laser is absorbed here.
+  - z ≥ 2 µm: hot, thin plasma; T 7–10e4 K, ρ 2–22 kg/m³, Cu III–V dominant.
+- **The real gap is that line emission of Cu III+ is missing** (line lists exist only for stages I–II). NIST has only about 100 Cu III lines without A-values, and none for Cu IV+; physics.nist.gov is also blocked from the cloud.
+- **B2 options for the user:**
+  - continuum multigroup RT (about 1 day; small expected effect);
+  - complete high-ion line emission (atomic-data project, 1–3 days, uncertain);
+  - a pre-registered upper-bound bracket: the hot layer radiates at the blackbody limit with energy-conserving deposition (about half a day plus 1 run). This falsifies or confirms radiation as a lever before larger work.
+
+## 2026-12-02 09:xx: T058d (waveform member) diagnostics; T059 issued
+- **T058d (waveform + growing crater, G0wr):**
+  - Shock log-RMSE 0.229, against 0.192 for its base (T048 wf) and 0.270 for the static crown (T052b); R(800 ns) 812 µm.
+  - Emission z90 is 178/209/236/250 µm at 80/110/150/170 ns, against 138/166/204/218 µm for the base.
+  - Robustness member; the images are pending. The main T058a diagnostics are pending.
+- **T059 issued (B2 upper-bound bracket, user-approved):** the UB-a cloud smoke is stable. At 70 ns it radiated 18× the base, about 50% of the gas-absorbed energy. The thin-emission plume is more compact: σx 30 against 47 µm, σz 35 against 41 µm (unblurred, smoke grid).
+
+## 2026-12-02 09:xx: T058a diagnostics. The growing crater passes the shock check
+- **Shock:** log-RMSE 0.077 (limit 0.10; T055 0.092, static crater 0.105). Bias +0.025; best offset 24 ns gives 0.067. R(100/300/800 ns) is 226/462/761 µm (T055 216/435/714).
+- **Emission heights (self-absorbed, unblurred),** z10/z50/z90 at 80/110/150/170 ns:
+
+  | plume clock | T058a growing crater | T055 no walls |
+  |---|---|---|
+  | 80 ns | 17/95/155 | 19/65/138 |
+  | 110 ns | 20/92/157 | 17/56/133 |
+  | 150 ns | 24/105/198 | 25/87/143 |
+  | 170 ns | 25/109/218 | 31/93/168 |
+
+  The lift is about 60–70% of the static crater's; no near-face dark layer yet (z10 unchanged).
+- **The decision waits for:** the T058a images (primary window, σx, L730/L300) and the T058c convergence member.
+
+## 2026-12-02 11:3x: T059 scheduling
+- The batch controller cannot dequeue a member. To keep the user's full-use request without risking UB-a: UB-b now runs as T059b (16 ranks, separate root). The queued duplicate UB-b in T059_batch is stopped as superseded when it starts (standing authorization; data kept).
+
+## 2026-12-02 14:xx: v1x3 mass-conservation defect; T058 verdict deferred to the v1x3b rerun (T060)
+- The seven-run mass comparison (tasks/T058.report.md) shows that v1x3 deletes about 3.7e-12 kg of near-floor gas, because the whole outer surface rises with D(t).
+  - Other domain-mass drifts: T055 +4.7e-13 kg (equal to its net source); T056b −1.5e-12; T053 −1.1e-12 (static-wall mirror losses).
+- **Consequence:** T058a's shock pass (0.077) and lift are not adoptable until the v1x3b ring-wall rerun reproduces them.
+- **T058d images** (waveform + growing crater, with the same defect), for the record:
+  - Primary window 8/8 closer; |Δσz| 47 → 36 µm; |Δ(σz/σx)| 0.38 → 0.31.
+  - σx changes −1% to +3%.
+  - L730/L300 0.258 → 0.172.
+  - Shock 0.229 (its waveform base is 0.192).
+
+## 2026-12-02 15:xx: wall mirror is not mass-conservative (affects T052–T058)
+- Cloud smoke runs at 44.5 ns (smokew), M_Cu − M_src:
+  - wall-free: 0 (exact);
+  - static crown (v1x): −6.1e-14 of 1.41e-13 (43% of the evaporated Cu lost);
+  - growing crater v1x3 and v1x3b: about −3.8e-14 (24%).
+- **Cause:** solid cells are reset to mirror states only at the end of LipSource. During the RK hydro stages, fluid flows into solid cells, and that mass is deleted at the next reset. The v1x3b ring fix removes the outer-sweep defect but not this leak.
+- **Consequence:** all wall-model results (T052, T053, T056, T058) carry a numerical Cu sink of unknown production size. Their verdicts are on hold until the production M_Cu − M_src is known and a conservative wall exists. Plan: a stage-consistent mirror, i.e. PLUTO internal-boundary cells reset before every RK stage, so the HLLC normal mass flux at the wall is zero by symmetry.
+- T060 is not dispatched yet.
+
+## 2026-12-02 16:xx: v1x4 conservative walls verified in cloud smoke; T060 dispatched
+- Smoke (smokew, 44.5 ns), M_Cu − M_src as a share of M_src:
+
+  | run | Cu error | warnings |
+  |---|---|---|
+  | wall-free | 0 | 280 ConsToPrim |
+  | static crown, mirror v1x | −43.4% | |
+  | growing crater, mirror v1x3 | −23.3% | |
+  | static crown, v1x4 | −0.032% | 280 ConsToPrim (as wall-free), no NaN |
+  | growing crater, v1x4 | −0.032% | 2 ConsToPrim |
+
+  Domain-mass drift beyond the net source is +1.8e-15 and +0.9e-15 kg: ambient air in cells the walls claim or release, on the scale of the smoke grid.
+- Defects found and fixed on the way. Each is in pluto/lip; the overrides are registered in pluto/overrides/README.md:
+  1. Init() left vx3 unset (COMPONENTS 3). Only the v1x4 wall cells were affected, and it gave non-deterministic crashes. Production runs used mirror walls and PLUTO's zeroed startup array, so they are unaffected.
+  2. Conduction and Cu diffusion into 300 K wall cells cooled the gas next to the walls and removed Cu. Walls are now adiabatic and Cu-tight, as the mirror effectively was.
+  3. PLUTO's FluidInterfaceBoundary fills NGHOST = 3 cells from one side. It corrupts walls thinner than that and the fluid behind them, and it gives a non-zero mass flux at the wall face: the growing crater gained +42% Cu by 21 ns. Fixed with exact mirror face states after reconstruction, and the fill now stops at fluid cells.
+  4. A growing ring thinner than one cell flickered on and off. It is now at least one cell wide, and swept gas is handed to the fluid cell above.
+- Energy note: with conservative walls the static crown keeps more energy than the wall-free run at 44.5 ns (E_int 6.16e-5 against 5.14e-5 code units). The mirror wall had lost energy as well as Cu (4.41e-5). So the mirror-wall results (T052–T058) understate wall confinement in mass and in energy. Their verdicts stay void; T060 replaces them.
+- T060 dispatched: high_xg4 (growing crater only, main), high_xc4 (static crater), high_x4 (static crown), all on G0wr with build_v1x4.
+
+## 2026-12-02 22:xx: T059 UB-a (radiation upper bound, thin-emission limiter) images; interim reading
+- Image set image_v2r_t28, metrics_b_sa_high. Primary window 80–300 ns, 8 frames:
+  - σz is closer to the experiment in 6/8 frames, σz/σx in 6/8.
+  - Mean |Δσz| 52.6 → 44.8 µm: −15% of the T055 gap.
+  - Mean |Δ(σz/σx)| 0.396 → 0.384: −3%.
+  - The pre-declared bar for radiation to be a viable lever is −25% (|Δσz| ≤ 39 µm or |Δ(σz/σx)| ≤ 0.30). **UB-a misses it.**
+- No-spoil checks:
+  - σx +15% at 150 ns (fails ±10%); +7% at 200 ns, −3% at 250 ns, −5% at 300 ns.
+  - L730/L300 0.208 → 0.260 (worse by 0.052, fails).
+  - Shock log-RMSE 0.171 (fails; T055 0.092). R(800 ns) is 649 µm against T055's 714.
+- Physics: emission z50 rises 40 µm at 80–110 ns, but band-b brightness falls 20–160×. The upper-bound loss mostly removes heat instead of reshaping the plume.
+- **Reading:** the final verdict waits for UB-b, as the rule names "UB-a or UB-b". If UB-b also misses, radiation is excluded as the main cause and no full radiation-transport development follows.
+- Figures: results/report_1202n/figs/ (frames_window, frames_all, curves, window_bars, shock).
+
+## 2026-12-02 23:2x: independent review of the v1x4 code (desk PC, astra high)
+- docs/review_v1x4_astra.md. No finding invalidates T060/T061 at the pre-declared tolerances; the running builds stay as they are.
+- For the next build (v1x5), not to be applied to the running cards:
+  - a guard that logs and aborts when a hand-over finds no receiver;
+  - a ConsToPrim check on the receiver;
+  - a per-hand-over Cu counter to locate the −0.06% residual of the growing ring.
+
+## 2026-12-03 02:xx: T060 growing crater (v1x4, conservative walls) passes the adoption rule; adoption awaits the T061 G0wrr convergence member
+- **Primary window 80–300 ns, 8 frames, rim +28 ns, metrics_b_sa_high:**
+  - σz is closer to the experiment in 8/8 frames, σz/σx in 8/8.
+  - Mean |Δσz| 52.6 → 35.8 µm (T058a with the leaky walls: 41.2).
+  - Mean |Δ(σz/σx)| 0.396 → 0.281 (T058a: 0.316).
+- **No-spoil checks:**
+  - σx at ≥ 150 ns within −3.3 to +4.7% of T055 (limit ±10%). Pass.
+  - L730/L300 0.208 → 0.160 (better, not worse; experiment 0.107). Pass.
+  - Shock log-RMSE 0.082 (limit 0.10; T055 0.092). R(100/300/800 ns) = 226/476/786 µm. Pass.
+- **Conservation:** Cu −0.066% at 800 ns; domain drift +1.3e-15 kg. Pass.
+- **Emission heights** (z10/z50/z90, unblurred) at plume 80/110/150/170 ns: 16/100/162, 21/106/185, 27/119/206, 28/119/233 µm, against T055 19/65/138, 17/56/133, 25/87/143, 31/93/168. The emission centre sits 35–50 µm higher and the top 25–65 µm higher; there is no near-face dark layer yet.
+- **Conservative walls strengthen the effect** compared with the leaky v1x3 run (T058a). Cu that was being deleted at the rim now stays in the plume.
+- **Verdict:** passes every pre-declared criterion. Adoption is conditional on PREREG "T061": the G0wrr member high_xg4_G0wrr must give the same primary-window verdict. It runs now (50 ns at 02:00).
+- **Watch:** the static crown x4 shows Cu −0.29% at 200 ns. That is within 1% but 5× the growing crater; check at 300 ns.
+- **T062 export reviewed:** 321 frames, crop 125 × 230 cells, all T valid, hashes in tasks/T062.report.md. Done.
+
+## 2026-12-03 08:xx: 1203 three-way review consolidated (docs/review_1203.md)
+- Unanimous: T060 is adoptable as the effective rim model if the T061 G0wrr member agrees.
+- **R1 (new, PREREG before computing):** with the current S4 imaging model, no emission inside the measured shock can reach the experimental σz at 80 ns.
+  - The best single region gives 111 µm and an extreme two-layer split 116 µm, against 148.
+  - At 150–200 ns only an extreme bimodal split reaches it.
+  - The matched-window difference is only 3–7 µm.
+  - So the early primary window has an instrumental or metric component that hydro cannot close.
+- **Next steps** (E1–E4, pre-registered): PSF calibration from the 0–30 ns frames; T063 sunk growing crater; secondary metrics; absorption-front diagnostic. Deferred: spatter-curtain occlusion at 80 ns, radiation transport, 3D, CNT.
+
+## 2026-12-03 08:xx: T063 (sunk growing crater) withdrawn after its cloud smoke
+- The rising-surface representation cools the ambient air on the wall below the EOS table (1.85 million repairs).
+- The question is covered by T060 xc4 against xg4, and the knife-edge lift is < 0.5 px. Reason in PREREG. Nothing was sent to the workstation.
+
+## 2026-12-03 08:xx: E3 secondary metrics (reported, not judged; PREREG 1203)
+- The trough is computed on the unblurred, column-integrated band-b profile: its minimum between the face and the peak, divided by the peak. "no trough" means the peak is at the face.
+
+  | run | σz(300) − σz(80) | σz(80) | trough at 80 / 150 / 300 ns | peak height at 80 / 150 / 300 ns (µm) |
+  |---|---|---|---|---|
+  | experiment | +3 | 148 | (blurred only) | — |
+  | T055 | +23 | 86 | 0.46 / 0.37 / 0.37 | 64 / 86 / 193 |
+  | T058a (leaky walls, void) | +30 | 92 | no trough / 0.49 / 0.39 | 0 / 139 / 268 |
+  | T060 xg4 | +34 | 94 | no trough / 0.47 / 0.42 | 0 / 193 / 322 |
+  | T059 UB-a | −3 | 105 | 0.04 / 0.02 / 0.27 | 54 / 86 / 75 |
+- **Observation:**
+  - The wall runs lift the peak but keep about 45% of the peak brightness at the face, so they make no dark gap. Their σz growth (+30 to +34 µm) is the opposite of the experiment's flat σz.
+  - The radiation upper bound UB-a is the only run with a flat σz(t) (−3 µm) and a deep near-face dark gap (trough 0.02–0.04), but it loses 20–160× in brightness, σx and the shock.
+  - So near-face cooling or quenching reproduces the experiment's shape signature, while its magnitude is wrong. This supports a selective near-wall quench (Carbon rank 1b: cold-wall conduction or absorption-front rise) over a global radiative loss. To be checked with E4 and UB-b.
+
+## 2026-12-03 09:xx: conservative static crater (T060 xc4) and growing crater + crown (T061 xgb4), primary rim sets
+| run | σz at 80/150/300 ns | mean \|Δσz\| | mean \|Δ(σz/σx)\| | frames closer | σx at ≥ 150 ns against T055 | L730/L300 | σz(300) − σz(80) | Cu at 800 ns |
+|---|---|---|---|---|---|---|---|---|
+| T055 | 86/87/109 | 52.6 | 0.396 | — | — | 0.208 | +23 | 0 |
+| T060 xg4 growing | 94/105/128 | 35.8 | 0.281 | 8/8, 8/8 | −3.3 to +4.7% | 0.160 | +34 | −0.07% |
+| T060 xc4 static | 97/106/124 | 36.3 | 0.294 | 8/8, 8/8 | +0.8 to **+12.4% (fail)** | 0.186 | +28 | ≈0 |
+| T061 xgb4 growing + crown | 100/109/121 | 36.7 | 0.325 | 8/8, 8/8 | +4.3 to +8.3% | 0.214 (+0.006, ok) | +20 | −0.65% |
+- The shock tracks of xc4 and xgb4 are still pending, so no verdict on those two yet.
+- With conservative walls the three geometries give nearly the same primary-window gain (|Δσz| 36–37 µm). So the gain is robust to the geometry detail: the growing ring against the sunk static crater answers the coordinate-lift question (Carbon), with xc4 better than xg4 by only 0.5 µm.
+- The static crater fails σx (+12%). The crown adds nothing to the shape and makes the late ratio slightly worse. **xg4 remains the best and the only fully passing member.**
+
+## 2026-12-03 09:xx: instrument facts from the user and the author (via the user)
+- **S4 is the published pseudo-colour figure.** The raw frames are not available until the author returns, in a few days. Our frames come from inverting the colour LUT to 8-bit.
+- **Imaging objective NA 0.4**, as already used. **Focus:** set on the camera-side front edge of the sample (SI p. 2, lines 41–44). The plume is therefore defocused by d, the distance from the ablation spot to that front edge; our "high" scenario assumes d = 500 µm (disk R = 218 µm).
+- **Face line:** the author found the surface line from a separate background frame taken with the probe light only. That frame is not published, so our face row 68 stays an estimate from the emission edge.
+- **Consequences for the forward model (checked):**
+  1. With the focus on the front edge, rays from a plume point that would cross the focal plane below the edge hit the target surface first. That is exactly an image-plane cut at the face row, which the current pipeline already applies (no rows below the face). The model's occlusion is therefore geometrically consistent.
+  2. A polished-Cu specular reflection would fold that cut part of the disk back above the face row. That adds light near the face, the wrong direction for the dark gap; it stays low priority.
+  3. The camera is a cooled CCD (Bitran BU-55), not an ICCD, so Carbon's ICCD core-plus-halo PSF does not apply. A geometric defocus disk is the right PSF form.
+  4. σx(730 ns) = 110 µm already equals R/2 for R = 218 µm, so d cannot be much larger than 500 µm. Together with R1 this means the 80–200 ns experimental σz cannot be reached by emission inside the measured shock with the stated optics.
+- **Remaining instrument candidates:**
+  - the pseudo-colour inversion, whose faint-end compression can widen the wings; this needs the raw frames;
+  - the unknown spot-to-edge distance d.
+- **Asked of the author when available:** the raw frames, the probe background frame, and d.
+
+## 2026-12-03 12:xx: static crown (T060 x4) and measured waveform + growing crater (T061 wfxg4), primary rim sets
+- **x4 static crown:**
+  - σz 104/112/124 µm; |Δσz| 33.1, |Δ(σz/σx)| 0.299; 8/8 frames closer on both σz and σz/σx.
+  - σx +3.7 to **+14.4% (fails)**; L730/L300 0.233 (+0.025, within the limit).
+  - Cu −0.63% at 800 ns.
+  - It narrows the σz gap slightly more than xg4 but widens σx beyond the limit, as the leaky crown runs did. Not adoptable.
+- **wfxg4 growing crater with the measured laser waveform:**
+  - σz 103/105/126 µm; |Δσz| 36.7, |Δ(σz/σx)| 0.318; 8/8 frames closer on both.
+  - σx +1.3 to +6.2%; L730/L300 0.189; σz increment +23 µm.
+  - Cu +0.14%.
+  - It keeps the sign and size of the xg4 gain under the measured pulse shape.
+- The shock tracks of xc4, xgb4, x4 and wfxg4 are still pending.
+- **Ranking:** xg4 is still the only member that passes every check with its shock known. All four conservative-wall variants agree on a |Δσz| gain of 16–20 µm over T055.
+
+## 2026-12-03 13:xx: T059 final verdict (B2 radiation upper bound): radiation excluded as the main cause
+- **UB-b** (half the extra blackbody loss deposited into the dense cold layer), primary rim set:
+  - σz 100/97/94 µm at 80/150/300 ns; |Δσz| 53.6 µm (T055 52.6); |Δ(σz/σx)| 0.419 (T055 0.396);
+  - σx −6.6 to +8.7%; L730/L300 0.215.
+  - It moves the window the wrong way.
+- **UB-a:** |Δσz| 44.8 (−15%), |Δ(σz/σx)| 0.384 (−3%).
+- The pre-declared bar was −25% for UB-a or UB-b, and neither reaches it. **Per the rule, radiation is excluded as the main cause of the wall-hugging shape, and no full radiation-transport development follows.** T059 is closed.
+- The UB-a near-face dark-gap signature (E3) is kept as a qualitative hint for a selective near-wall quench; it is not an adoption.
+
+## 2026-12-03 14:xx: shock verdicts for the other conservative-wall members
+- Log-RMSE against Fig. 3d at fixed +28 ns (limit 0.10):
+  - T060 xc4 static crater 0.109 (fail);
+  - T060 x4 static crown 0.142 (fail);
+  - T061 xgb4 growing crater + crown 0.109 (fail);
+  - T061 wfxg4 measured waveform 0.231 (fail; its wall-free waveform base T048 wf was already 0.192).
+- T061 xg4_G0wrr, partial (17/21 points, to the current snapshot): 0.091.
+- **Verdicts:** xc4, x4 and xgb4 are not adoptable; each fails the shock and/or σx. wfxg4 is reported as the waveform sensitivity: the shape gain holds, while the shock offset is a property of the waveform input.
+- **T060 xg4 (growing crater only) is the only conservative-wall member that passes every pre-declared check.** Adoption still waits for the G0wrr primary-window images. The early imaging job was relaunched after a runtime-DLL path failure.
+
+## 2026-12-03 17:xx: growing crater ADOPTED (T060 xg4; convergence member T061 xg4_G0wrr agrees)
+- **G0wrr (Δr 0.25 µm near the axis) against G0wr in the primary window:**
+  - σz differs by −2.5% to +1.8% per frame and σz/σx by −4.9% to +0.7%, inside the 10% limit;
+  - 8/8 frames closer than T055 on both, the same verdict;
+  - |Δσz| 36.9 against 35.8 µm; |Δ(σz/σx)| 0.296 against 0.281;
+  - σx −2.6 to +3.3% (frames to 580 ns);
+  - partial shock log-RMSE 0.091 (17/21 points);
+  - Cu closure +0.14% at 600 ns.
+- **Per PREREG "T061" the growing crater (v1x4, crater only, melt-history geometry) is adopted.** The reported model is now v1rs + v1u + growing crater, T060 high_xg4_G0wr.
+- The G0wrr solver stalled near 630 ns (conduction-limited dt), so its late metrics (L730/L300, the 800 ns shock) are not available. It is stopped under T064 after its early products (standing authority; data kept).
+- 2026-12-03 ~18:55: T064 reviewed and marked done. E4 rule triggered (minimum ne_req/ne 3.78–7.85 < 10), so the pre-ionisation bracket was pre-registered (PREREG 'pre-ionisation bracket', v1y) before any v1y result.
+  - PLUTO caps user parameters at 32, and all are taken, so K is read from lip_tables/preion.txt. The first try added a 33rd parameter and segfaulted at start-up. The cloud test caught it.
+  - Cloud smoke sm_y10 (K = 10, smoke grid, 0–46 ns, serial) against sm_x4fg (v1x4 growing crater, K off):
+    - identical to 28 ns;
+    - gas absorption 4.67e-5 → 8.66e-5 J at 46 ns; target absorption 7.6e-6 → 3.0e-6 J (shielding);
+    - τ = 0.1 is reached at 247–344 µm over 37–42 ns, at the shock front, where the shocked air heats to 4–10e4 K;
+    - no ConsToPrim repairs, no NaN; Cu −0.048% at 46 ns; domain drift −3.4e-15 kg.
+    - The smoke grid is coarse. The 1e5 K shock-front cells point to a fast absorption wave at K = 10 and are only a numerical-health check, not a result. CSV: results/T065/smoke/.
+  - T065 set ready. (Claude)
+- 2026-12-03 ~19:15: T061 closed (done).
+  - G0wrr agrees with G0wr over the full 80–300 ns window: per-frame differences ≤ 5%, |Δσz| 36.9 µm. It was stopped at 630 ns by Claude because it was conduction-limited and stalled. The 800 ns acceptance and the late ratio are not available for it, and are not counted as a pass.
+  - xgb4 fails (shock 0.109).
+  - wfxg4 fails the shock (log-RMSE 0.231 against its own waveform base of 0.192). Its σz is 103–126 µm against 145–149 µm in the experiment.
+  - The growing-crater adoption (12-03 17:xx) stands. (Claude)
+
+## 2026-12-03 ~23:30: late image sets reviewed (T059 UB-b zero offset, T060 x4 +28 ns); T062 card closed
+- Commander session handed over to a new Claude session; protocol unchanged.
+- **T059 UB-b, unmasked zero offset** (`results/T059/high_ubb_G0wr/it2/image_v2u/`): recomputed from peak_lift.csv, median self-absorbed peak lift 91.1 µm over 150–630 ns, 0/20 frames at or above the experimental minimum. Matches the handoff. T059 stays closed (radiation excluded, 12-03 13:xx); the +28 ns unmasked set is reported only.
+- **T060 x4 static crown, unmasked +28 ns** (`results/T060/high_x4_G0wr/it2/image_v2u_t28/`): median 91.1 µm, 3/20 frames at the minimum (zero offset: 1/20). Matches the handoff. The x4 verdict (not adoptable, σx +14%) is unchanged. T060 stays running until the x4 emission layers are in.
+- The three peak-lift tables differ frame by frame (different SHA-256); the equal medians come from the ~10.7 µm row quantisation.
+- **T062** set to done (export reviewed 12-03 08:xx; only the card status was left). (Claude)
+
+## 2026-12-04 ~00:05: T065 timestep audit (handoff T065-dt) and early reading of PREREG (a)
+- **K=10 is slow, not stalled.** dt fell from 2.9 ps (62.5 ns) to 1.0–1.1 ps (72 ns). The RKL conduction stages sit at the cap (63 at rmax_par 1000) since 69 ns, so the stepping is conduction-limited. That is consistent with the pre-ionised shocked air being heated during the pulse. K=3 is source-limited (45 stages, below the cap).
+- **Health:** Cu residual −0.08% (K=10) and −0.09% (K=3); domain drift ≤ 3.9e-16 kg. No NaN or warnings since 60 ns. K=10 had 60 steps of low-energy repairs at 69.2–69.6 ns at the face (z = 0.125 µm), none after.
+- **Rate:** 3.6 ns/h (K=10) and 8.8 ns/h (K=3). At a constant rate, 145 ns (end of the pre-ionisation window) is reached Dec 4 ~20:00 / ~06:00, and 800 ns Dec 12 / Dec 7. The rate should rise after the pulse, when K switches off.
+- **Decision:** both runs continue. PREREG reading (a) uses only the 50–80 ns laser deposition, so it is read early from the snapshots (handoff/to_codex/T065-interim.md, post-processing only, with interim primary-rim images of the frames available). If (a) fails, the route is excluded at this level per PREREG, and both runs are stopped as superseded (data kept). If (a) holds, the runs continue to 800 ns for readings (b) and (c). (Claude)
+
+## 2026-12-04 ~00:55: T060 closed (done)
+- Final handoff reviewed against the card's acceptance:
+  - three runs at 800 ns, rc 0;
+  - 12 image sets and 9 diagnostics hash-verified (x4 emission_layers SHA-256 matches the report once CRLF is restored; git stores CSVs as LF per .gitattributes; 81 snapshots to 199.98 ns);
+  - Cu closure max |0.63|% (x4 at 800 ns) ≤ 1%; domain drift max 7.1e-14 kg ≤ 2e-13. All pass.
+- Verdicts unchanged:
+  - xg4 adopted (12-03 17:xx), with shock log-RMSE 0.0822;
+  - xc4 (0.109) and x4 (0.142) fail the shock and σx.
+- ConsToPrim: xg4 has 3875 of 21945 rank-log lines in fluid cells next to the moving wall, 9 unresolved, and none in solid cells. Recorded as a known near-wall repair load; not a closure issue (Cu −0.066% at 800 ns). (Claude)
+
+## 2026-12-04 ~02:50 (Beijing): T059 final UB-b set received (handoff T059)
+
+Codex delivered the fourth UB-b image set, `results/T059/high_ubb_G0wr/it2/image_v2u_t28/` (unmasked, +28 ns; summary `t_offset_ns` = 28 confirmed), plus the completed shock track (321 rows through 800 ns) and laser deposition (81 rows). Median self-absorbed peak lift over 150–630 ns is 91.1 µm; 0/20 frames reach the experimental minimum, the same as at zero offset. The radiation upper-bound verdict (T059: radiation is excluded as the cause of the σz gap) is unchanged. T059 stays done. Emission layers and near-face budgets are still being postprocessed; Codex may archive them when ready without a new handoff, and no decision depends on them. Handoff deleted.
+
+T065 status at this point: K=10 at 83.5 ns, K=3 at 530 ns. K=3 sped up strongly once the pulse window ended and passed the 300 ns conservation check (Cu −0.091%). The PREREG (a) interim imaging for K=10 is pending.
+
+## 2026-12-04 ~03:20 (Beijing): T059 diagnostics complete; T065 K=3 endpoint
+
+T059 (handoff): the production UB-b postprocessor exited 0. The emission-layer (81 rows), near-face (121) and source-budget (9 checkpoints) CSVs are archived and match the raw files by SHA-256; the height fractions sum to one within 2e-5. The diagnostic delivery is complete; T059 stays done, the verdict is unchanged, and the handoff is deleted.
+
+T065: K=3 reached 800 ns (rc 0, 26,898 s). All three conservation checks pass (Cu −0.099% at 800 ns). The formal postprocessor (T065_xgp3_post) is running per card item 4. K=10 is at 85.5 ns and its interim imaging is running on one core. No new card is issued for the 16 freed cores until PREREG (a) is read, because the next step depends on that verdict.
+
+## 2026-12-04 07:05 (Beijing): T065 PREREG (a) holds; K=3 dose response (reported, not judged)
+
+**(a), from the archived K=10 interim deposition (a8773c91):** z_abs_um over 50–80 ns is 632, 694, 624, 437, 592, 415, 467, 68, 369, 50, 31, 28, 42 µm, against 2.9–3.3 µm for T060. It exceeds 100 µm from 50 to 70 ns, so **(a) holds**: K=10 makes a detached absorption front in the shocked air. Per the 12-04 00:05 decision, both members continue to 800 ns (K=3 is already done). (b) and (c) are read on the final K=10 images. The interim handoff is not needed; the note to Codex is replaced (stop the K=3 interim imaging as superseded, keep its outputs).
+- Warning sign for the no-spoil checks: in K=10 the T > 10 kK region reaches z ≈ 650 µm at 50 ns and 988 µm at 80 ns, against 92 and 159 µm for T060. The deposition sits far above the target (f_Cu ≈ 0 before 55 ns), which looks like a laser-supported wave in the air. The Fig. 3d shock check may fail; this is to be read on the final shock track.
+
+**K=3 dose response, production primary rim (98ff01c9), my own scoring with the same metric as the adoption table; the T060 reproduction gives 35.8 / 0.281 exactly:**
+| run | σz at 80/150/300 ns | mean \|Δσz\| 80–300 | mean \|Δ(σz/σx)\| | σx at ≥ 150 ns against T060 |
+|---|---|---|---|---|
+| T060 xg4 | 94/105/128 | 35.8 | 0.281 | — |
+| T065 K=3 | 135/185/150 | 22.7 | 0.201 | −5% to −1% |
+- At K=3, σz(80) rises by +41 µm and both primary metrics improve. But σz overshoots at 150 ns (185 against an experimental 144), so the shape is not right yet. The shock log-RMSE and L730/L300 are pending (shock_track not yet archived).
+- Per PREREG, K=3 is reported, not judged. Even a full pass would trigger only (c): a separately pre-registered VUV photo-ionisation model, which goes to the user before it is declared. K is never adopted.
+
+## 2026-12-04 17:35 (Beijing): T065 handoff: K=10 drift accepted as boundary outflow; K=3 fails two no-spoil checks
+
+**K=10 mass drift (card blocked by Codex).** Domain drift = M_total − M0 − M_src is below 1e-15 kg through ~580 ns. It then grows smoothly and monotonically to −1.63e-12 kg at 800 ns (8× the 2e-13 limit). Cu closure passes at 100/300/800 ns (−0.07 to −0.09%). Domain: 1200 µm radial × 1500 µm axial, with open outer boundaries. The K=3 shock is already at R_axis 1205 µm and R_surf 891 µm at 800 ns, and K=10 is stronger. **Verdict: air leaving through the outer boundary after the shock reaches it, not a solver conservation failure.** The mass-drift check exists to catch interior mass errors, and this one appears only once the shock reaches the edge. K=10 is unblocked (card back to running) for formal postprocessing on the existing fields. Codex will confirm the time the shock reaches the boundary against the 580 ns onset. Frames after that time are boundary-affected and used for reporting only. The primary window and the 300 ns check are unaffected.
+
+**K=3 dose response, no-spoil checks (reported, not judged per PREREG).**
+| check | limit | T060 xg4 | K=3 |
+|---|---|---|---|
+| shock log-RMSE (+28 ns, Fig. 3d) | ≤ 0.10 | 0.082 | **0.929 (fail)**; best offset +8 ns still 0.744; R100 737 µm against 226 µm |
+| L730/L300 | ≤ T060 + 0.05 | 0.160 | **0.230 (fail, +0.070)** |
+| σx at ≥ 150 ns | ±10% | — | −5% to −1% (pass) |
+- The absorbed gas energy at 85 ns rises 1.56× (2.35e-4 J against 1.50e-4 J). The detached absorption drives a laser-supported wave in the air that more than triples the early shock radius. Even K=3 wrecks the Fig. 3d shock, so the σz gain from 35.8 to 22.7 µm comes with a shock that is grossly wrong.
+- Expected outcome for K=10, to be confirmed on its final images: (b) may pass, but (c) fails on the shock, so no VUV model would be triggered. The formal reading waits for the K=10 handoff.
+
+## 2026-12-04 18:05 (Beijing): T065 K=10 boundary timing confirmed; postprocessing parallelised
+
+- Boundary check (50781e19): the K=10 axial shock reaches 1450 µm (within 50 µm of the 1500 µm edge) at 622.5 ns, 42.5 ns after the ~580 ns drift onset and within the 50 ns margin. This is consistent with the outflow reading of fbefb5b1, which stands. Frames shown but excluded from verdicts: 630/730/740 ns at zero offset and 610/630/730/740 ns at +28 ns. No primary-window frame is affected; no K=3 frame is excluded.
+- K=10 formal diagnostics: z_abs 632 µm at 50 ns (PREREG (a) confirmed on the formal file). E_gas_abs at 85 ns is 2.57e-4 J, against 2.35e-4 J for K=3 and 1.50e-4 J for T060. The K=10 axial shock reaches 1475 µm at 800 ns (K=3: 1205 µm), so the shock spoil is worse than for K=3.
+- Codex question (question-T065): authorised stopping only the sequential wrapper (PID 44288) while keeping its running primary-rim child, then running the three remaining image sets and the emission layers as separate parallel jobs (one writer per output). The reason is time: the user wants the full frame-by-frame result soon, and the workstation is otherwise idle. Data are kept. The question handoff is deleted.
+
+## 2026-12-04 18:45 (Beijing): 1204 three-way review consolidated (docs/review_1204.md)
+- Requested by the user after the supervisor meeting: the supervisor rates the current model highly and wants the shock pre-ionisation line completed. Frame-by-frame figures: results/figures/frames_T065_{early,late}.png (bab691a9).
+- Unanimous:
+  - (a) holds, but the K = 3 σz gain is the wrong morphology (an air column) and must not be quoted as a gain;
+  - direct Cu-VUV photo-ionisation gives K − 1 ≈ 0.01–0.1 in the hot layer (three independent estimates);
+  - ≥ 32–37 µm of the 80 ns σz gap is instrumental (R1);
+  - next is an offline photon budget on T060 (E5) before any coupled run, and no K scan.
+- Accepted from Carbon: the measured Fig. 3d shock rejects strong detached air absorption on energy grounds (an LSD wave at ≳ 10 µm/ns against a measured 1.7–2.9 µm/ns). Both bracket members confirm it.
+- Erratum: brief_1204 quoted two emission-height rows at solver 52/122 ns as plume 80/150 ns; the correct values are at solver 108/178 ns (carbon found it). Corrected in the brief and in analysis_1204_claude; no conclusion changes.
+- Decision: finish T065 as declared; pre-register E5 (VUV ray budget with a blackbody upper bound, Δn_e with recombination, extra τ₁₀₆₄ in air, re-deposition heating, K = 3 band-b source split), using Carbon's internal gate (τ < 0.05 means excluded at physical magnitude; τ ≥ 0.2 means a T066 model, shown to the user first). E5 script in the cloud, run as a workstation card.
+
+## 2026-12-04 20:35 (UTC+8) T065 K=10 progress check resolved, no action
+- The stall alarm was a false trigger. The four controller PIDs only dispatch and collect, which is why their CPU totals are ~0.2 s. All 16 workers run at 0.98–1.00 CPU-s/s.
+- Returned snapshots (primary/wide/u0/u28): 79/116, 52/116, 54/119, 52/116.
+- Codex ETA 21:15–21:41.
+- Nothing stopped.
+- K=10 emission layers are archived (rc 0). Unblurred band-b on axis, z50/z90:
+  - plume 80 ns (solver 107.5): 187/408 µm, against K=3 190/284 and T060 100/162;
+  - plume 150 ns (solver 177.5): 357/608 µm, against K=3 221/551.
+- These are above the measured shock (232/351 µm), the same air-column morphology as K=3 but stronger, consistent with review_1204.
+
+## 2026-12-04 23:35 (UTC+8) Paused for the weekend
+- The workstation shuts down as usual from Friday night to Sunday night (user). The last Codex heartbeat was at 20:55. K=10 imaging was still running at that time and its state is unknown.
+- Paused: hourly reports, the 4-hourly check, the handoff watcher. Resume when the user says the workstation is back.
+- On resume:
+  - check whether the K=10 primary, wide, u0 and u28 imaging finished; if not, re-run only the missing image sets from the archived snapshots;
+  - then the formal (b)/(c) reading and the 4th row of the frame figures;
+  - then write the E5 script against the PREREG of ed22594b.
+
+## 2026-12-05 11:10 (UTC+8) Resumed
+- The user restarted the workstation early, by hand.
+- Codex was told to follow handoff/to_codex/T065-K10-resume.md (36ce5160): inventory first, then rerun only the missing K=10 image sets, primary rim first, and restart the heartbeat.
+- Handoff watcher, hourly reports and the 4-hourly check are re-armed.
+
+## 2026-12-05 15:30 (UTC+8) E5 cross sections frozen; T067 ready
+- Downloaded with the user's approval:
+  - GLOW ephoto_x{n2,o2,o}.dat (Fennelly & Torr 1992 bins);
+  - Verner phfit2.f (fit parameters parsed as text; the Fortran is not compiled or run).
+- Built data/atomic/vuv/xsec.tsv (scripts/build_vuv_xsec.py); SHA-256 of all files in data/atomic/vuv/README.md.
+- Spot checks against the reviewers' numbers, 1-atm absorption lengths:
+  - 12.07–12.65 eV: median 0.59 mm (0.08–1.4 mm);
+  - 12.65–15.58 eV: ~27 µm;
+  - > 15.58 eV: ~17 µm.
+- Thresholds: N 14.53, Ar 15.76, N+ 29.6, O+ 35.1 eV. Verner O I agrees with GLOW O I within 1% at 25–40 eV.
+- The table is frozen from here on. T067 is now ready (cloud self-test PASS with 410 bins).
+
+## 2026-12-05 15:20 (UTC+8) E5 script fix before any real result; weekend compute plan
+- **Synthetic end-to-end smoke test** (fake PLUTO run plus fake tables, cloud): photo-electrons in 300 K air produced an absurd extra 1064 nm absorption. The solver's factor e^x − 1 (Kramers ff plus Unsöld bf from LTE-excited levels) is e^45 at 300 K.
+  - **Fix, declared now before any E5 result on real snapshots:** for the extra electrons, keep e^x − 1 where T ≥ 1 eV (LTE, the solver's expression); below 1 eV use ff only, (1 − e^−x).
+  - K_eff is reported only where the LTE n_e ≥ 1e20 m⁻³.
+  - The gate is unchanged.
+  - After the fix the synthetic case is sane: τ ~ 1e-6. Self-test PASS. 1- and 2-worker runs give identical output.
+- **Parallel phase 1:** `--workers`; per-snapshot seeds [seed, n].
+- **User (weekend):** nobody uses the workstation, so use it fully. T067 no longer waits for T065.
+  - Main run: 24 workers.
+  - Declared checks (np2x, a3x0.1).
+  - Robustness set R1–R4, reported only, declared before any result: dx 1.25 µm, T061 G0wrr, 1e6 packets, T055 base model.
+  - Target: about 70 busy cores including the K=10 imaging.
+
+## 2026-12-05 15:50 (UTC+8) T065 K=10 primary rim: formal PREREG reading; the bracket is closed
+Primary window 80–300 ns, metrics_b_sa_high. The four boundary-affected frames 610/630/730/740 ns are shown but not judged.
+
+| | σz 80…300 ns (µm) | mean abs. Δσz | mean abs. Δ(σz/σx) | closer than T060 (σz / ratio) |
+|---|---|---|---|---|
+| experiment | 148 144 145 147 148 153 153 151 | | | |
+| T060 | 94 105 107 111 114 121 123 128 | 35.8 | 0.281 | |
+| K=3 | 135 185 185 188 181 161 157 150 | 22.7 | 0.201 | 5/8 / 6/8 |
+| K=10 | 167 205 208 214 216 216 215 210 | 58.0 | 0.502 | 1/8 / 1/8 |
+
+- **(a) holds:** z_abs is 632 µm at 50 ns.
+- **(b) triggered:** σz(80) rises by +72.7 µm, but mean |Δσz| gets worse (35.8 → 58.0). By the declared rule, the route is **excluded as a cause of the σz gap**. K=10 overshoots: σz 205–216 µm against 144–153 µm, σz/σx 1.6 against 1.07.
+- **(c) not reached:**
+  - |Δσz| and the ratio are both worse;
+  - shock log-RMSE 1.305 over solver < 600 ns (1.214 over all), 13× the 0.10 limit, which fails whatever the boundary does;
+  - σx after 150 ns is −8 to +7% against T060, a pass;
+  - L730/L300 = 0.322 is boundary-affected and not judged.
+  No automatic VUV model follows. E5 (T067) runs independently as the physical-magnitude closure.
+- **K=3** (dose response, reported only): improves |Δσz| (22.7), but the shock (0.929) and L730/L300 (0.230) fail and the morphology is an air column (review_1204).
+- **Bracket conclusion:** strong pre-ionisation of the shocked air can detach the absorption. It produces an elongated air column and a laser-supported shock that the measurement forbids. It does not reproduce the detached round core.
+- Frame figures regenerated with the K=10 row: results/figures/frames_T065_{early,late}.png.
+- The wide-rim and unmasked K=10 sets are still running; they are archive only and do not change this reading.
+
+## 2026-12-05 16:00 (UTC+8) E5 main run (T067, T060 xg4): gate = EXCLUDED at physical magnitude
+- **Declared gate** (PREREG_v0 E5): max τ_extra over 40–100 ns under UB is **1.2e-3**, against the exclusion limit 0.05, so 40× below it. Under LTE it is 1.0e-6. The static z_abs lift is 0.27 µm (UB) and 3e-4 µm (LTE), against the 20 µm open threshold.
+  - **The shock pre-ionisation hypothesis is excluded at physical magnitude.**
+  - The robustness set R1–R4 and the declared checks are still running; they are reported only and cannot reopen the gate unless the declared ray-count check moves τ by more than 10%.
+- **Checks:**
+  - photon closure 1.3e-15 (UB) and 1.8e-15 (LTE);
+  - beam reconstruction z_abs_rec within 20% of the solver's qlas z_abs in every defined row (4.5–5.5 against 4.2–5.2 µm).
+- **Magnitudes:**
+  - LTE VUV (> 12.07 eV) photon emission is 0.3–1.4e19 /s, about 45 W. That matches the review estimates of 50–200 W.
+  - The UB is about 3e21 /s, ~10 kW, above the 6.3 kW laser peak. It is energetically impossible, which is why it serves only as a bound.
+  - K_eff in cells with LTE n_e ≥ 1e20 reaches 1e3–1e4 (UB), but only in cool, dilute cells where α1064 stays negligible. In the hot contact layer recombination wins, as all three reviewers estimated.
+- **(iii) heating, reported only:** energy re-deposited in air within 100 µm of Cu over 40–100 ns, against the thermal proxy at 100 ns (2.3e-5 J):
+  - LTE 1.2e-6 J (5%);
+  - UB 2.9e-4 J (12×, but from an energetically impossible source).
+  - At physical magnitude, radiative pre-heating is a 5% effect.
+  - Residual caveat: the LTE source has no Cu VUV lines (only Cu I/II line lists exist, and their lines lie below 12 eV), so a Cu III line contribution is not counted. It would need to be ≥ 20× the continuum to matter for heating; for τ the UB covers it.
+- **Status:** T066 is not declared. The pre-ionisation route is closed. Next physics direction to be discussed with the user (supervisor) at the milestone.
+
+## 2026-12-05 16:05 (UTC+8) T065 closed
+- Final handoff 65e4bec5: the K=10 wide-rim and both unmasked image sets are verified and archived. Both members have all four image sets and all formal diagnostics.
+- Archive only: the formal reading (15:50 entry) rests on the primary rim and is unchanged. T065 → done.
+
+## 2026-12-05 16:15 (UTC+8) T067 closed: E5 robust; band split confirms the air-column reading
+- **Declared ray-count check:** np2x changes UB max τ by +1.1% (limit 10%), so the gate stands: **EXCLUDED**.
+- **UB max τ over 40–100 ns in every member,** all far below 0.05:
+
+  | member | max τ (UB) |
+  |---|---|
+  | main | 1.23e-3 |
+  | np2x | 1.25e-3 |
+  | np5x | 1.25e-3 |
+  | dx 1.25 µm | 0.90e-3 |
+  | T061 G0wrr | 1.91e-3 |
+  | T055 base | 1.58e-3 |
+  | α₃ × 0.1 | 5.96e-3 |
+
+  - The z_abs lift is ≤ 1.1 µm in every member.
+  - LTE max τ is about 1e-6 throughout.
+  - Worst photon closure over 500 rows is 2.4e-15.
+- **K=3 band-b source split** (self-absorbed, each part transferred separately):
+  - at plume 80 ns (solver 107.5): air lines 35% (z50 234 µm, at or above the measured shock of 232 µm), continuum 32% (z50 176 µm), Cu lines 32% (z50 82 µm);
+  - at plume 150 ns: Cu lines 49% (z50 147 µm), air lines 31% (z50 325 µm), continuum 19%.
+  - The K=3 σz gain therefore comes from air-line and continuum light high in the air column. The Cu-line emission is not lifted (Cu z50 82 µm, against the T060 total of 100 µm). This confirms the review_1204 reading.
+- T067 → done. The shock pre-ionisation line of work is complete. The next physics direction awaits the user and supervisor.
+
+## 2026-12-05 16:35 (UTC+8) Project paused by the user
+- **User:** "Pause all computation. The current results are already very good. Continue after I talk with the supervisor." The user will start a femtosecond-regime migration of the current model in a separate conversation.
+- **State at the pause:**
+  - Adopted model: T060 high_xg4_G0wr.
+  - Shock pre-ionisation is closed: T065 bracket reading plus E5/T067 EXCLUDED at physical magnitude.
+  - No workstation job is running. T038 is set to paused. Nothing was deleted.
+- **Not started:** the Cu I 510.55 nm non-LTE self-absorption direction (E6). Plan, for when it resumes:
+  - Phase A, upper bound n_l ≤ (g_l/g_0) n_0 on the lower levels of the band-b Cu lines: ~1 day;
+  - Phase B, collisional-radiative model, only if Phase A shows an effect: ~3–4 days, shown to the user before it runs.
+  - No PREREG has been written for it yet.
+- Hourly reports, the 4-hourly check and the handoff watcher are stopped.
+
+## 2026-12-05 17:45 (UTC+8) New sub-project: 10 ps ablation of Ti6Al4V (LIPSS, multi-pulse); review and plan
+- **User:** migrate the adopted model to the experimenters' 10 ps / 1030 nm / w0 ≈ 30 µm (27–32) / 5–40 mW @ 1 kHz Ti6Al4V LIPSS series; plume 0–800 ns vs pulse n; images later.
+  - Confirmed: 10 ps; 1 atm air; same side-view system; 1–2 powers first.
+  - Supervisor: power is the input, not fluence.
+  - The ns-Cu project stays paused as it was.
+- **Three-way review:** docs/review_ps_ti.md.
+  - Decision: 10 and 30 mW, n = 1 first.
+  - Source is a per-ring 1D two-temperature + two-phase hydro (two EOS, T_c ≈ 12/14.5 kK) handed to PLUTO.
+  - TiO/AlO chemistry and bands are added (TiO α head at 516.7 nm in band b).
+  - NP phase booked and bounded.
+  - Gate G1 (literature threshold ±30%, depth ×1.5) before any plume comparison; w0 locked bracket {27, 31, 32}.
+  - PREREG before viewing images.
+  - About 2.5–3 weeks to n = 1 at two powers.
+
+## 2026-12-05 20:00 (UTC+8) ps-Ti P0: registry, G1 references, PREREG A1
+- Registry entries psTi_* added (180b8220). Table 1 fluences are peak fluence at w0 = 31 µm.
+- No readable 10 ps N = 1 Ti reference was found (Cheng 2009 ×2 are closed access). G1 therefore runs at each reference's conditions (PREREG A1).
+- The TTM baseline is Hobmaier 2026 (Ti6Al4V, first principles). Lin 2008 is a sensitivity member.
+- Asked the user for: the Cheng 2009 PDFs, approval to download the Zenodo Data.zip, and the experimenters' D² data if any.
+
+## 2026-12-05 (UTC+8) ps-Ti split into its own repository
+- At the user's request, the ps-Ti6Al4V work moves to a separate repository, PlasmaPlume-psTi (initial commit 3ac1b43, made from this repository at 8d7ca3bc).
+- The ps-Ti files already committed here stay in place, with their history; nothing is deleted. New ps-Ti work goes only to the new repository.
+- Cheng et al., Appl. Phys. A 95, 739 (2009) was read in full: Ti6Al4V, 10 ps, 1064 nm, single pulse, F_th = 0.24 J/cm², depth ≈ 40 nm at 1 J/cm². It is now G1's primary 10 ps reference (recorded in the new repository).
+
+## 2026-12-05 20:40 (UTC+8) Resumed (user): E6 Phase A
+- **User:** "Continue the paused work." The ns-Cu line resumes with E6, the Cu I 510 nm non-LTE self-absorption direction. The ps-Ti work lives in its own repository and is not touched here.
+- PREREG E6 Phase A declared before any code (b055af13).
+- **Code:**
+  - `band_image(lower_ub=...)` and scenario `v2_rim_e6ub.yaml`.
+  - Tests: default bit-identical; the three Cu I lines (510.555, 515.324, 521.820 nm) selected; thin limit equal to LTE; never brighter with real path lengths.
+  - Full pytest 67 passed (cloud, rebuilt low-res tables).
+- **Observation while testing:** at the bound the 4p-lower lines (515/521) are optically thick even at the table's lowest density, because the bound raises n(4p) by ~1e4 at 4000 K. Phase A is therefore a very strong bound; a null result under it would be decisive.
+- Card T068 issued (ready). Hourly reports and the watcher are resumed.
+
+## 2026-12-05 21:05 (UTC+8) E6 Phase A (T068): (A0) EXCLUDED at physical magnitude; Phase B not done
+The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g_l n/Q) was imaged on T060 xg4, primary rim at +28 ns. Readings against T060 (LTE), 150–300 ns:
+
+| reading | T060 | E6 bound | change | declared threshold |
+|---|---|---|---|---|
+| peak lift (self-absorbed), median | 112.6 µm | 112.6 µm | 0 | ≥ 10 µm |
+| face/peak (high defocus, row sum) | 0.55–0.73 | 0.57–0.74 | +1.5 to +6% (face relatively brighter: away from the experiment) | ≥ 10% |
+| mean abs. Δσz, 80–300 ns | 35.8 | 38.1 | +2.3 (worse) | ≥ 3 µm |
+
+- **Centroid zc:** lower by up to 12 µm at 300 ns (205 against 217; experiment 392), so away from the experiment.
+- **Peak lift meeting the experimental lower bound** over 150–630 ns: 14/20 in both.
+- **No-spoil:** σx −3.7 to +2.5% against T060 after 150 ns.
+- **L730/L300:** 0.099 against T060 0.160 (experiment 0.107). This is a secondary, no-spoil quantity. It is reported but not used: the bound is not a model, and it cannot be adopted.
+- **Verdict by the declared rule (A0):** even the absolute statistical-weight bound on the lower levels cannot open a near-face dark gap or lift the core. Every morphology change is below threshold and goes away from the experiment.
+  - **Cu I non-LTE self-absorption is excluded as the dark-gap mechanism at physical magnitude.** The collisional-radiative Phase B is not done.
+  - The late dimming, which moves L730/L300 toward the experiment, is noted for the record only.
+- **Figures:** results/figures/frames_E6A_{early,late}.png. T068 → done.
+- **What is left for the dark gap and the detached core:** the instrument (E1′: author's raw frames, PSF wings, face row, spatter occlusion). That waits for data.
+
+## 2026-12-05 22:50 (UTC+8) Review 1205: stop Fig. S4 after an offline image audit; workstation paused
+- **Context:** the authors' raw images cannot be found (user). User: "Hold another three-way review; if it is already good, pause."
+- **The review was unanimous** (docs/review_1205.md): the reproduction is good enough to stop hydro and physics development, with qualified claims. Before pausing, do one offline image audit in the cloud. No further hydro or collisional-radiative runs on this dataset.
+- **Carbon's ghost lobe in the experimental frames was confirmed by Claude:** rows 3–7, ~10% of the peak, 20–180 ns, above the causal horizon.
+- **Late decay too slow** (τ ~245 against 182 ns) is added as a caveat.
+- **E1′b audit pre-registered.** Output is secondary only; no verdict changes.
+- The workstation is paused (handoff/to_codex/PAUSE-1205b.md).
+- Then a final report for the supervisor, then pause.
+
+## 2026-12-05 ~23:50 (UTC+8) E1′b audit done; final report; S4 work paused
+- **Audit** (results/audit_e1b, scripts/audit_e1b.py; declared bd86c70e). The primary metric and all verdicts are unchanged.
+  - **(a) Face row:** internal lower bound 70.25 (t = 0 upper 76.05). This conflicts with the transferred bracket 60.4–69.3, so the face row is uncertain.
+  - **(b) PSF:** σx alone gives R ≈ 210 µm, consistent with 218. With the edge width (experiment 11 rows) as well, no R is admissible: "unresolved", as allowed.
+  - **(c) Ghost:**
+    - A lobe at 8–12% of the peak sits above the causal horizon at 0–160 ns.
+    - The fixed-position criterion is met in 4 frames, not 5, so it is not confirmed by the letter.
+    - With conservatively causal-masked experimental σz, the primary mean |Δσz| goes 35.8 → 31.0 µm.
+  - **(d) Matched metrics:** the noise-matched model barely changes the primary window. The unclipped brightness log-RMSE is 0.42 (8-bit 0.28). The decay time is 242 against 182 ns.
+  - **(f) Bottom-boundary bracket at R = 218, found during (b):**
+    - The production chain is the sharp in-focus occluder extreme (|Δσz| 35.8).
+    - The no-occlusion extreme, cropped to the experiment's rows, gives 8.3 / 15.8 / 27.2 µm for face rows 60.4 / 70.25 / 76.05.
+    - The S4 edge is not sharp (~60 µm), so the truth lies between the two extremes. Most of the remaining σz gap is within this instrument-model uncertainty. It cannot be pinned without author data.
+  - **(e) E6 bound at late times:** σz(730) 118 against 108; L730/L300 0.099 against 0.107. Upper bound only.
+- **Final report:** docs/final_report_S4.md (Chinese, for the supervisor).
+- **S4 work paused** (user: "if it is already good, pause"; review_1205 unanimous).
+  - Workstation paused: PAUSE-1205b.
+  - No crons, no watcher.
+  - Resume entry: this entry, review_1205.md, final_report_S4.md.
+
+## 2026-12-06 Review 1206 (code and derivation audit); P1 polish declared
+- **Why:** the user asked for a three-way audit of the best model's code and derivations and to polish the model into a complete state. Reviewers astra and carbon, plus the commander's independent analysis (committed before reading the others).
+- **Result (docs/review_1206.md):**
+  - real bugs in imaging (I1–I6; the T060 frames show self-absorbed > thin, up to ×1.62 at 50 ns), in the target source (S1–S3; T_s frozen after 400 ns, cap bypass, axis rings) and in the source and wall coupling (S4–S8);
+  - Picard not self-consistent for T060 (P1);
+  - NEC non-monotone in T from missing Cu line data (N1);
+  - the audit (f) optics interpretation is too strong (R1).
+- **Cloud fixes committed** (code and tests only, no rerun): 2dc402ed, 99464e37, 9d6f1578. 71 tests pass.
+- **Decision:**
+  - final_report_S4.md is provisional;
+  - P1 polish is declared in PREREG_v0 (Stages A, B, C);
+  - the workstation stays paused, and Kurucz data is not downloaded, until the user approves (the user paused computation on 12-05; downloading needs explicit permission).
+
+## 2026-12-06 ~14:20 (UTC+8) User approved P1 polish: workstation restarted, Kurucz data downloaded
+- **User:** "全部同意 继续工作" (approve everything, continue).
+- **Kurucz .pos line lists for Cu I–III** (6.9 MB, 42,882 lines) are frozen under data/atomic/kurucz with SHA-256. The reader agrees with NIST on the band-b lines: wavelengths to 0.001 nm, A within 10–40%.
+- **NEC with the Kurucz lines** at 35 kK rises ×14–63 (ρ = 0.01: 7.5e9 → 4.7e11 W/m³/sr). It is now monotone up to ~35–45 kK. Above that, Cu IV dominates and is not covered; this is reported per PREREG.
+- **Cards:**
+  - T069: Stage A, re-imaging with v3_rim;
+  - T070: Stages B and C — v1x5 build, tables v1d_b / v1d_kz, three same-configuration Picard chains it3 → it5 seeded from T060 it2, stopped by the declared criterion.
+- **Monitoring:** watcher, hourly reports and the fallback check are restored.
+
+## 2026-12-06 19:00 (UTC+8) T070 it3 received (P1 polish)
+- All three members reached 800 ns, and the source tables cover 0–800 ns (S1 fix confirmed).
+  - Vaporised mass is 0.267 ng, −69% from the T060 it2 seed of 0.874 ng. This is consistent with the S2 cap fix and the S3 axis back-pressure fix.
+  - Target-model vs PLUTO absorption is 31.3 vs 52.1 µJ (66% apart), so the criterion is not met and it4 runs as declared.
+- **Flags for a read-only check** (sent to Codex):
+  - wall time under 1 h vs 6.3 h for T060;
+  - B and C target absorption equal to 8 digits despite very different NEC.
+  - Possibility to rule out: no breakdown in it3 (gas nearly transparent).
+- No reading of metrics before the Picard criterion is met.
+
+## 2026-12-06 ~19:30 (UTC+8) MILESTONE: the bug-fixed LTE model does not ignite
+- **T070-it3-check (read-only), all three members:**
+  - E_gas_abs = 4.1e-8 J (T060: 1.72e-4 J);
+  - peak T 6.5 kK at the first wall cell (T060: 100–134 kK);
+  - axial shock 104 / 197 / 270 µm at 100 / 200 / 300 ns (T060: 226 / 376 / 476; Fig. 3d ≈ 351 at 150 ns and 491 at 300 ns);
+  - 22.7k steps in 53 min (T060: 90k in 6.3 h).
+  - The B/C identity follows: the NEC hardly matters in cold gas. Both opt.bin hashes are verified.
+- **Cause (cloud check with the model's own Knight state and alpha_at):**
+  - T_s = 7020 K (cap): T_v = 4696 K, ρ_v = 68 kg/m³, α1064 = 2.8 m⁻¹, which is transparent;
+  - T_s = 10–11 kK (the S2 bypass, above T_c = 7800 K): T_v = 6.7–7.4 kK, α = 1.9e3–1.1e4 m⁻¹.
+  - **T060's ignition, and every earlier one, came from the cap-bypass bug.**
+- **Action:**
+  - T070 on hold: it4 finishes and is archived, no it5, no imaging. T069 continues; it is still valid for the imaging-bug attribution on the T060 fields.
+  - Drafted PREREG 'P1-ignition': the pre-registered v1m two-temperature avalanche. Quasi-steady e-folding is 0.6–2 ns in the near-surface vapour.
+  - **Asking the user**, since this is a milestone and the choice of ignition physics is a physics direction.
+
+## 2026-12-06 (UTC+8) User approved P1-ignition (v1m)
+- User: "同意启用 v1m" (approve enabling v1m).
+- PREREG 'P1-ignition' finalised. The reading rule (i) is: E_gas_abs ≥ 0.30 E_inc, and the shock at 300 ns within ±20% of Fig. 3d.
+- Card T071 issued (C v1d_kz G0wr, B v1d_b G0wr, C G0wrr; Picard it3 → it5). It starts after T070 it4 is archived. T070 ends at it4 as the no-ignition reference.
+
+## 2026-12-06 ~20:10 (UTC+8) Speed-up on the user's request ("抓紧时间做 用尽工作站算力")
+- **T070 it4 stopped** as superseded, under the standing authority. it3 already establishes the no-ignition reference. Data kept; T070 is done at it3.
+- **T071 starts at once** (64 cores).
+- **T069 takes all remaining cores**, ~10 workers, and fills the machine whenever T071 sits between iterations.
+- **Imaging v3:** RT_MIN raised to 1e-4 (×1.3 faster; ≤ 0.3% on dense-core test rows; 85f4f054).
+- **Policy:** T071 imaging starts as soon as any member converges.
+
+## 2026-12-06 ~20:15 (UTC+8) T070 closed
+- it4 had already finished before the stop. Target vs PLUTO absorption is 43.0 vs 53.5 µJ (24%). Vaporised mass is 1.27 ng (+376%: it3 left the target unshielded).
+- **Still oscillating, so not converged.** it3 remains the no-ignition reference.
+- Archive D:/sim_runs/T070_archive_1206, manifest results/T070/SHA256SUMS. T070 is done; T071 takes over.
+
+## 2026-12-06 ~21:00 (UTC+8) T071 C G0wrr numerical abort
+- it3 C G0wrr exited at ~37.5 ns: PrimToCons E = NaN on ranks 14/15, 32 radial ranks.
+- **The same log shows ignition under v1m:** "lip vmax" cells at T = 33–61 kK at 34–37 ns, moving at 2–7 km/s.
+- **Decision:**
+  - the G0wrr member is deferred, not retried;
+  - B/C G0wr continue (past 45 ns, no fault);
+  - the 32 freed cores go to T069 (~40 workers);
+  - G0wrr reruns at C G0wr's converged iteration with diagnostics.
+  - Root cause is not yet known: a hydro positivity failure at a strong ignition front on the finer grid is the leading guess. No tuning.
+
+## 2026-12-06 ~21:05 (UTC+8) T071 ignites on G0wr; T069 resized
+- **T071 it3 vmax log extract:** both G0wr members show cells at 48–70 kK from 30 ns on, moving up (j 48 → 112 by 45 ns). The v1m breakdown ignites the bug-fixed model on G0wr too. This is an interim log extract; the reading rule (i) is applied at the converged iteration.
+- **The workstation has 64 physical cores, not 76.** T069 is authorised to be replaced by 16 + 16 workers (32 + 32 = 64), recomputing unsaved snapshots (handoff/to_codex/T069-resize.md).
+
+## 2026-12-07 ~04:35 (UTC+8) T071 it3 (v1m, G0wr): ignites; not yet converged
+- **B and C G0wr reached 800 ns** (~6.0 h wall each).
+  - E_gas_abs is 76.5 µJ, 19.4% of E_inc (T060: 172 µJ, 44%; T070 no-ignition: 0.04 µJ).
+  - Peak T is 132 kK at 60 ns and 101–107 kK at 100 ns.
+  - The axial shock is 192 / 317 / 398 µm at solver 100 / 200 / 300 ns (plume 72 / 172 / 272). Fig. 3d is ≈ 226 / 380 / 470, so the model is about 15–17% short (T070 it3: 104 / 197 / 270).
+  - B ≈ C: the line data barely affects the bulk energetics in it3.
+- **Picard is not converged:** target 31.3 vs PLUTO 43.7 µJ (40%); the vaporised mass is still the shared it3 value of 0.27 ng. it4 is running.
+- **Interim against PREREG P1-ignition (i)**, which is applied only at the converged iteration: the shock is within ±20%; gas absorption is 19%, below the 30% bar.
+
+## 2026-12-07 ~08:35 (UTC+8) T069: T061 accepted as partial
+- T061 G0wrr it2 ends at 630 ns (an earlier authorised stop), so its frames 610 / 630 / 730 / 740 ns are unsupported by exact gates.
+- T061 is reported for its supported frames only. The late-time acceptance items (all finite, L730/L300) apply to T060.
+
+## 2026-12-07 ~09:05 (UTC+8) T071 it4 (v1m, G0wr)
+- **Picard:** target 38.6 vs PLUTO 43.9 µJ (13.7%); vaporised mass 0.72 ng (+172% from it3). Not converged; it5 is running, the last allowed iteration.
+- **E_gas_abs** = 85.1 µJ, 21.6% of E_inc (it3: 19.4%).
+- **Axial shock:** 197 / 326 / 410 µm at solver 100 / 200 / 300 ns (B), against Fig. 3d ≈ 226 / 380 / 470 at plume 72 / 172 / 272, so about 13% short. B ≈ C again.
+- **Outlook against PREREG P1-ignition (i)**, read at the converged iteration or at the it4/it5 bracket: the shock passes (±20%). Gas absorption is trending 19 → 22%, below the 30% bar. If it stays below, rule (iii) applies: report and consult the user before any other mechanism.
+
+## 2026-12-07 ~10:40 (UTC+8) T069: pixelwise tolerance
+- The T060 v3 imaging is complete: 29 finite frames, gain at 300 ns.
+- **Pixelwise SA ≤ thin:** 212 of 197k samples exceed by > 1e-9, max 1.0016 at faint pixels. The v2 chain gave up to 1.62.
+- **Ruling:** this is quadrature error (SA uses trapezoid nodes; thin uses exact profile areas). The card's 1e-9 was tighter than the declared < 1% quadrature accuracy, so the check is applied at 1% and both counts are reported. This is a numerical tolerance only; no physics or metric definition changes.
+
+## 2026-12-07 ~10:45 (UTC+8) T069 Stage A, T060: the imaging bugs do not move the S4 metrics
+- **v2r → v3r on T060 xg4 it2** (results/T069/T060_xg4/COMPARISON_T060.md):
+  - early unblurred SA/thin goes 1.26 / 1.35 / 1.62 → 0.86 / 0.88 / 0.88 at 20 / 30 / 50 ns, so the impossible excess is gone;
+  - the 8 primary frames change by ≤ 1%: σz 94.2 → 93.9 at 80 ns and 127.7 → 126.8 at 300 ns; σx ≤ 1.3 µm; zc ≤ 2.3 µm; L ≤ 2.6%;
+  - L730/L300 0.160 → 0.168; τ 250 → 253 ns; peak lift essentially unchanged.
+- **Reading:** the imaging bugs I1–I6 were real (non-physical early radiance), but after the 218 µm defocus blur and normalisation they leave the declared metrics within 1%. The early σz gap is not an imaging artefact. Stage A for T060 is done; T061 (partial) is still running.
+
+## 2026-12-07 ~12:45 (UTC+8) First S4 read-out of the bug-fixed model (T071 C G0wr it4, v2 quick look; not converged)
+- **scorecard_p1** (results/P1/scorecard_it4.md), T060 → T071 it4:
+  - shock log-RMSE 0.082 → 0.141 (adoption limit 0.10);
+  - σx ≥ 150 ns median −1.6% → −10.6%;
+  - primary |Δσz| 35.8 → 43.5 µm;
+  - L log-RMSE 0.23 / 0.28 → 0.27 / 0.31;
+  - L730/L300 0.160 → 0.141 (exp 0.107);
+  - τ 242 → 208 ns (exp 182).
+- **Frames:** the core is saturated at 150–200 ns under the 300 ns gain (it fades faster after 200 ns). Same morphology as before: brightest at the face, no detached core.
+- **Reading (interim):** the bug-fixed, v1m-ignited model reproduces the experiment less well than the bugged T060 on shock, σx and σz, and better on the late fading.
+  - Picard is still 14% apart, with vapour mass rising (0.27 → 0.72 ng); it5 decides.
+  - No verdict before it5 per PREREG P1-ignition.
+
+## 2026-12-07 ~13:05 (UTC+8) T069 done (Stage A)
+- T061 (25/29, partial as authorised) confirms T060: v3 vs v2 changes the primary frames by ≤ 2.4% (σz ≤ 2.4 µm, σx ≤ 2.9 µm), and early SA/thin goes 1.30–1.63 → 0.87–0.88.
+- At 1% tolerance there are no SA/thin excesses (max 1.0021).
+- Stage A is closed. The imaging bugs are real but immaterial to the declared metrics.
+
+## 2026-12-07 ~14:00 (UTC+8) Diagnosis: why the bug-fixed model is "too bright" and too small
+- **Energy:** T071 C it4 gas absorption is 85 µJ vs 172 µJ in T060 (ratio 0.50). The shock ratio T071/T060 is 0.87 / 0.87 / 0.86 at 100 / 200 / 300 ns, which equals 0.50^(1/5) (Sedov). The whole shock and size deficit is the halved coupled energy.
+- **Where the laser is absorbed:** in both runs, in the first 2–7 µm above the face (z_abs 2.2–3.3 µm, z90 4.4–6.9 µm; f_Cu ≈ 0.99). Ignition starts by 35 ns in both, so the timing is not the issue.
+  - B's absorbed power is 0.43–0.46× A's throughout the pulse (peak 1.46 vs 3.41 kW at 55 ns).
+  - The near-face vapour layer absorbs less. With the S2 fix, the Knight source at the cap gives ρ_v = 68 kg/m³ at 4.7 kK. The super-critical bypass gave 220–280 kg/m³ at 6.7–7.4 kK with 4–5× the mass flux.
+- **"Too bright":** the B Cu core holds 3.5× less internal energy (1.2e-5 vs 4.2e-5 J at 200 ns) and cools to T_mw = 12 kK by 200 ns (A: 23 kK).
+  - Its band b becomes Cu-I-dominated: 74–88% at 230–300 ns vs 26–37% in A.
+  - So L peaks at 200 ns and then fades fast. The model is not over-energetic; it is under-energetic and cooler, so Cu I lines dominate early.
+- **Physical reading:** the model's surface source at ≥ 0.9 T_c (Knight free evaporation at the cap) under-supplies dense absorbing vapour. Near-critical / explosive-boiling ablation is missing: the over-cap energy is discarded. The bypass bug had stood in for it.
+- **Next:** quantify the over-cap energy (asked of Codex), then propose a pre-registered, consistently specified near-critical ablation source to the user. Earlier phase-explosion version: T018, withdrawn for specification inconsistency.
+
+## 2026-12-07 ~14:00 (UTC+8) Over-cap energy quantified (results/P1/diag/target_cap.md)
+- In both T060 it2 and T071 C it4/it5, the axis T_s sits at the cap (7020 K) from 23 to 114 ns (~90 ns).
+- **Discarded over-cap energy:** 9.5 µJ (T060, 27% of target-absorbed), 12.9 µJ (T071 it4, 33%), 15.5 µJ (T071 it5, 37%).
+- **Energy-limited near-critical ejecta for 15.5 µJ:** 6.6 ng with Watson L_v(0.9 T_c) ≈ 2.3 MJ/kg, or 3.3 ng with L_v(T_b). Knight-evaporated mass is 0.69 ng.
+- This is the order of magnitude by which the source under-supplies dense absorbing vapour. A near-critical ablation source is proposed to the user (awaiting approval).
+
+## 2026-12-07 ~14:40 (UTC+8) P2-PE approved and implemented; card T072
+- User: "同意加入相爆炸" (agree to add phase explosion).
+- Code (5c240b52):
+  - target model `phase_explosion: near_critical`, with Watson L_v(T_cap) = 2.34 MJ/kg, sonic capacity 2.7e5 kg/m²/s and the back-pressure cut;
+  - PLUTO optional mdot_pe source and budget columns.
+- Cloud checks: conservation test, provenance clean, C syntax check.
+- **Target replay** (2-ring and 24-ring, 1 atm wall):
+  - PE adds 1.1 ng (transmission 0.4) to 3.9 ng (unshielded, capacity-limited) of near-critical vapour, against Knight 0.7–1.6 ng;
+  - the over-cap energy left is 0.4 µJ and 11.8 µJ respectively.
+- **Card T072:** PE + v1m, PE only, and PE + v1m G0wrr; Picard it6 → it8 seeded from T071 C it5; quick-look scorecard after every iteration.
+
+## 2026-12-07 ~15:20 (UTC+8) User: frames first; focus on over-brightness before 180 ns
+- **Standing rule:** every new result gets frame figures first (sent to Codex; memory frames-first).
+- **Decomposition** (thin band-b power from results/P1/diag/*_species.csv, relative to plume 300 ns):
+  - **20–50 ns:** the model is 2.0–5.0× its 300 ns value (exp L ratio 0.83–1.23). 51–63% of the power comes from within 10 µm of the face. Continuum is 38–62%, Cu II lines 22–40%. Same in T060 and T071.
+  - **80–200 ns:** the model is 2.1–5.0× (T071 it4) vs 1.3–2.1 (T060) vs ~1.3 (exp), from the core above 50 µm.
+    - In T071 it is Cu I lines rising to 73% at 200 ns as the core cools from 34 to 12 kK. L then drops 2.4× from 200 to 300 ns (exp 1.4×).
+    - This part is the under-energetic, fast-cooling core. P2-PE (more coupled energy) targets it.
+- **Continuum model check:** the hydrogenic Unsöld bf term lacks the parent-ion factor g₀/Q_z (carbon #11). With it, the Cu continuum at 510 nm drops to 0.43–0.65×, i.e. ~20–30% of the 20–50 ns power. It is not enough alone. It would also cut α1064 to 0.6–0.8×, i.e. less coupling. It stays a candidate correction, not run.
+- **Next:** read the T072 PE frames first; then decide on the near-face (< 10 µm, 20–50 ns) part.
+
+## 2026-12-07 ~17:45 (UTC+8) T071 C G0wr it5: frames and scorecard (v2 quick look)
+- **Camera L/L300** at 20 / 50 / 80 / 150 / 180 ns: 1.16 / 1.67 / 1.91 / 1.86 / 2.10 (exp 0.83 / 1.23 / 1.26 / 1.29 / 1.28). Saturated pixels: 520–990 (exp 0–68). The over-brightness before 180 ns is unchanged from it4.
+- **Scorecard:**
+  - shock log-RMSE 0.133 (it4: 0.141; T060: 0.082);
+  - σx ≥ 150 median −7.3%;
+  - primary |Δσz| 45.1 µm;
+  - L log-RMSE 0.30 / 0.33;
+  - L730/L300 0.174;
+  - τ 237 ns.
+- **P1-ignition final verdict:** waits for the it5 E_gas_abs / Picard numbers; the it5 summary is pending from Codex.
+
+## 2026-12-07 ~20:40 (UTC+8) T072 it6 partial look (PE-only member, through solver 110+ ns)
+- **The PE-only member (no v1m) ignites by itself;** its frames are as bright as T071 it5.
+- **Unblurred radiance, PE / T071 it5,** at 20–180 ns: spatial sum ×1.15–1.29, peak ×0.73–1.12.
+- **Under T071 it5's 300 ns gain,** PE still saturates (n_sat 522–940 at 50–180 ns; exp 0–68).
+- **Reading (interim):** PE puts more total radiance into the early plume; it does not dim it. Whether the declared, self-normalised L(t)/L(300) improves depends on PE's own 300 ns brightness, which is pending. No verdict before the iteration ends.
+
+## 2026-12-07 ~23:00 (UTC+8) T072 it6 G0wr done; rebalanced for speed
+- **BDPE G0wr and PE G0wr it6** both reached 800 ns. All rank logs show "Done"; the wrapper exit 1 was a receipt-path issue, not a solver abort. Full quick looks are running, 16 + 16 workers.
+- **Stopped, data kept** (standing authority):
+  - the partial-brightness job, which duplicated the PE quick look;
+  - BDPE G0wrr it6: 65 ns after ~7 h on 16 ranks. The convergence member moves to the final iteration, on 32 ranks.
+- **it7** started at once for BDPE and PE G0wr, without waiting for frames. Frames still go to the user first.
+- **Reports:** the user asked for 23:00 and 07:00 reports too (Beijing 07–23).
+
+## 2026-12-07 ~23:40 (UTC+8) T072 PE G0wr it6 (PE only, no v1m): frames and read-out (v2 quick look)
+- **Self-normalised L/L300**, PE vs exp:
+  - after 300 ns it now tracks the experiment: 400 ns 0.52 vs 0.54; 500 ns 0.29 vs 0.37; 580 ns 0.19 vs 0.20; 730 ns 0.10 vs 0.11;
+  - L730/L300 0.095 (exp 0.107; T060 0.160); τ(300–630) 172 ns (exp 182; T060 242);
+  - L log-RMSE 0.22 / 0.24 (T060 0.23 / 0.28; T071 it5 0.30 / 0.33).
+- **Remaining defect, 150–300 ns:** L/L300 is 1.75 / 1.79 / 1.71 / 1.37 at 150 / 180 / 200 / 250 ns (exp 1.29 / 1.28 / 1.40 / 1.26; T060 1.49 / 1.34 / 1.27 / 1.16). The model drops ×1.75 from 150 to 300 ns (exp ×1.29). Early saturation persists: n_sat 522–940 at 50–180 ns.
+- **σx ≥ 150** median −8.7%; primary |Δσz| 41.3 µm; shock pending.
+- **Reading (interim; it6 of ≤ 3; PREREG P2-PE read at convergence):** PE fixes the late decay and makes it better than T060. It does not yet fix the 150–300 ns plateau or the early saturation.
+- **Next:** BDPE it6 frames; it7 running for both.
+
+## 2026-12-09 ~22:00 (UTC+8) Commander back; review of the interim period (12-08 to 12-09, interim commander)
+- **Interim work (recorded in cards, PREREG and results, not in DECISIONS):**
+  - T072 PE it7/it8: the Picard 2-cycle traced to unrelaxed pwall;
+  - T073 imaging speed-ups;
+  - T074 frozen-field 3D ray radiative benchmark;
+  - T075 pwall relaxation, converging: pwall_rel_l2 0.17 → 0.08 → 0.04, mass ~3.5 ng Knight + ~0.43 ng admitted PE, E_gas_abs/E_inc 0.28;
+  - T076 self-absorbed NEC (R_p 100 µm primary), Stage 1 done.
+- **Best read-outs (v3, scorecard_p1):**
+  - **T072 PE it8 thin:** shock 0.098; L log-RMSE 0.22 / 0.25; L730/L300 0.128; τ 195 ns; σx −6%; |Δσz| 43.6. L/L300 at 150 / 160 / 180 / 200 ns: 1.67 / 1.56 / 1.41 / 1.32 (T060 1.47 / 1.44 / 1.34 / 1.27; exp 1.29 / 1.35 / 1.28 / 1.40); n_sat 0 from 180 ns.
+  - **T076 PE R100:** shock 0.097; L 0.21 / 0.23; but n_sat up to 200 ns.
+  - So the bug-fixed PE model is at T060 level from ~180 ns and better late. The remaining gap is 80–160 ns over-brightness and σz.
+- **New user rules (12-09):**
+  - key physics changes and high-cost runs need astra review;
+  - an astra code review every 6 hours (log: docs/astra_reviews.md);
+  - frames first;
+  - reports Beijing 07–23.
+- **Actions:**
+  - astra review 1209-A over 5c240b52..HEAD, including a go/no-go on T076 Stage 2;
+  - idle cores (48/64) given to T075 it10 v3 frames and read-only diagnostics of the 80–160 ns over-brightness;
+  - the watcher moved to scripts/watch_handoff.sh.
+
+## 2026-12-09 ~22:30 (UTC+8) User: review rules refined; three-way review after diagnostics
+- **Major changes:** astra first. Minor numerical changes may proceed directly. Every 6-hourly code review is complete: the full window diff, the affected paths, and a rotating full-module read.
+- **After the P1-diag2 diagnostics and the T075 it10 frames:**
+  - write an objective fact pack (no commander preference);
+  - run a three-way blind review: an independent Claude sub-session, astra, gemini carbon;
+  - synthesise the direction and a work plan, with an ETA for the current-stage goal (from 80 ns on, brightness and morphology at least at T060 level), under the constraints of speed and no unphysical or mathematically unsound steps.
+
+## 2026-12-09 ~22:00 (UTC+8) T075 it10 frames (v3): the near-converged PE model is worse than PE it8 at 150–200 ns
+- **T075 it10** (pwall-relaxed, pwall_rel_l2 0.08):
+  - shock 0.099;
+  - L log-RMSE 0.28 / 0.33 (PE it8 0.22 / 0.25; T060 0.24 / 0.26);
+  - L730/L300 0.119; τ 202 ns;
+  - σx −5.3%; |Δσz| 42.6 µm;
+  - the frames saturate at 150–200 ns.
+- **Reading:** PE it8's better 150–200 ns light sat at one extreme of the Picard 2-cycle (6.7 ng). As the loop converges, the bright-core phase returns. Input to the three-way review.
+
+## 2026-12-09 ~23:20 (UTC+8) User approved P2-PE v2; reviewed twice by astra; T077 launched (target: results by 12-11 08:00)
+- **Implementation (74c3611f → 9fa3a7ae → 25f03b55):** pressure-consistent T_lim, coexistence admits ejection, retained energy (never discarded), latent + kinetic debit, area-consistent gas credit, T_pe field.
+- **astra reviews:**
+  - 1209-B NO-GO: roundoff gate; debit/credit mismatch; H beyond the table.
+  - 1209-B2 GO-WITH-FIXES: area normalisation, kinetic energy. All fixes applied.
+- **Offline replay (300 MPa pulse):** PE 0.14 → 1.12 ng; discarded energy 2.5 µJ → 0.
+- **astra 1209-A (complete review of the interim period):**
+  - NO-GO for T076 Stage 2 (Voigt wings missing in the ray reference), so nec_esc is out of the race;
+  - forward._formal foreground-cancellation bug fixed (8abba110) and earlier frames being re-imaged;
+  - other majors queued: T073 exactness, Cowley fallback, scorecard reference mixing, T075 report mass double count, laser-audit reflected pass, fixed-source npz.
+- **Workstation:**
+  - T077 pe2_thin_G0wr (it11 → it13, T075 driver);
+  - T075 it11/12 tail;
+  - re-imaging with the forward fix;
+  - bf parent-ion imaging probe (diagnostic).
+- **6-hourly complete review:** 1209-C running.
+
+## 2026-12-10 ~01:15 UTC+8 — bf-parent imaging probe: hypothesis rejected
+- T075 it10 imaged with v3_rim_kz_bfprobe (parent-ion g0/Q bound-free factor) versus the fixed v3 imaging: L/L300 changes by ≤1% at 50–180 ns (80 ns: 2.13 → 2.12; 180 ns: 1.91 → 1.90). n_sat changes by ≤12. Scorecard identical within 0.01.
+- Conclusion: the early over-brightness is not a bound-free opacity bookkeeping artefact in imaging. The probe stays default-off. The remaining lever is the plasma state (energy coupling), i.e. T077 (P2-PE v2). The forward-fix re-imaging of T075 it10 also leaves the numbers unchanged (L log-RMSE 0.28/0.33, shock 0.099, |Δσz| 42.6).
+- T077 it11 is running (16 ranks, launched 23:20). It pauses after it11 for frames.
+
+## 2026-12-10 04:55 UTC+8 — T077 it11 reviewed: overshoot, continue Picard (it12 + relax-0.25 hedge)
+- it11 (P2-PE v2, thin, G0wr): rc 0, 800 ns. E_gas/E_inc 0.74 (T075 ~0.28). PE 3.79 ng, gas-admitted 3.79 ng (pe_norm closes), Knight 4.44 ng. Target abs 41.4 µJ vs PLUTO E_targ_abs 6.4 µJ (−84%), so the plume shields strongly. pwall_rel_l2 0.041. Picard gate not passed (first step after the physics change).
+- Score (not converged, so not judged): shock 0.185, model/exp +12–15% (T075 −8–10%); σx ≥150 ns +10%; |Δσz| 45.6; L log-RMSE ≥150/all 0.33/0.31; L730/L300 0.172; τ 277 ns. n_sat at 150/180 ns 274/170 (T075 820/732; T060 0/0). L/L300 at 150 ns 1.72 (T075 1.95, T060 1.47).
+- Reading: v2 moves the early saturation in the right direction. The shock brackets the fixed point (T075 below, T077 it11 above). Under the E^(1/5) scaling, the it11 gas energy is ~2.5–3× what the shock needs: an overshoot from computing the target with the old weak shielding.
+- Decision: it12 per protocol (relax 0.5). In parallel, a numerical hedge it12b with relax 0.25 (same fixed point; a minor numerical change, no astra needed). Neither is judged until the Picard gate passes. Clear-stop rule unchanged.
+
+## 2026-12-10 07:00 UTC+8 — astra 1209-D: conservation blocker in the growing crater; T077 it12 kept as diagnostic
+- 1209-D (6-hourly complete review, rotating module lip_glue.c + init.c), blocker: init.c:187 overwrites a cell that turns solid with ambient air, so Cu, momentum and energy are lost (8.3% of injected Cu in a controlled MPI test). This is pre-existing and affects T060/T075/T077 alike.
+  - Majors: PE radial remap (6% mis-placed, 11% PE kinetic energy short); sonic cap after normalisation (−1% mass); solid-bottom pressure export; NEC + wall-conduction double spending; scorecard lacks the 80–250 ns window and per-frame n_sat.
+- dtcheck with the real T075 it10 feedback: PE mass +1.4% (dt → dt/2), +0.7% (dt/2 → dt/4). Below 5%; the 1209-C/D timestep major is closed for production.
+- Actions:
+  - Patches for the blocker and the four majors requested from the reviewer (same thread). They will be applied, re-reviewed, and built as v1x8.
+  - Card T077-cu-balance: measure the actual Cu/mass/energy loss in T060, T075 it10 and T077 it11.
+  - T077 it12/it12b continue as diagnostic iterations (they inform the Picard trajectory). The scored sequence restarts on v1x8 from the latest iterate.
+  - scorecard_p1 now reports the L log-RMSE over 80–250 ns and n_sat at 150–250 ns.
+    - T075 it10: 0.38; n_sat 820/760/732/560/0.
+    - T077 it11: 0.24; n_sat 274/126/170/0/0.
+    - The T060 v3 metrics file is not in the repo; Codex is asked for it.
+
+## 2026-12-10 07:20 UTC+8 — Cu budget audit: the bug-fixed runs lose ~40% of injected Cu from the start; T060 does not
+- results/T077/cu_balance.md. Cleanest window, 30 ns (condensation negligible):
+  - T060: M_Cu = gross source (0% missing);
+  - T075 it10: 40% of the gross Cu source is missing (1.01e-14 vs 1.68e-14 kg);
+  - T077 it11: 49% (3.64e-14 vs 7.14e-14).
+  - At 100–800 ns the 'net' definition double-counts droplet sinks (T060 becomes negative), so only the early window is taken as evidence.
+- Reading: this matches the astra 1209-D blocker. Mass and its enthalpy are injected into, or left in, cells the growing crater turns solid, and erased. The bug-fixed lineage (T06x+ with a growing crater) therefore throws away a large part of the ablated Cu and its energy. That is a strong candidate for the 'energy coupling deficit' found in review_1209.
+- Decision: the conservation patch (astra round 2, in progress) is now the critical path, then build v1x8. it12/it12b continue as diagnostic. T077 it11 is being re-imaged with v3_rim_kz (the quick-look was v2, not comparable).
+
+## 2026-12-10 09:00 UTC+8 — CORRECTION to the 07:20 Cu-audit entry
+- The 07:20 reading is withdrawn. In v1x7 the budget column M_src (B[6]) already includes the admitted PE mass (lip_glue.c:534) and already subtracts recondensed Cu (:567), and it adds droplet re-evaporation (:598, :612). The audit's 'gross = M_src + M_pe' counted PE twice and recondensation twice. T060 has no PE, which is why it closed at 0%.
+- The correct test is M_Cu vs M_src. Codex is asked to recompute it. The apparent 40–49% loss is expected to be mostly this double count. The real wall-erasure loss (astra 1209-D blocker, 8.3% in one controlled transition) is still a bug to fix, but it is NOT shown to be the cause of the energy deficit.
+- Fix branch origin/fix/1209D (bd6c7a83, based on 8d7e9bae): wall transfer on mask change, PE annular remap before the sonic cap with capped/unplaced ledgers, exposed-fluid pwall export, wall-cooling clip, MPI tests. Next: an independent astra review (fresh thread), and a v1x8 build plus a smoke run in parallel. Production on v1x8 only after GO.
+
+## 2026-12-10 ~09:45 UTC+8 — corrected Cu audit confirms closure; it12 speed diagnosis
+- Corrected audit (M_src − M_Cu): T060 ≤0.07%, T075 it10 ≤0.04%, T077 it11 ≤0.32% over 30–800 ns. The wall-erasure bug is real but costs ≤0.33% Cu in production. It does not explain the energy deficit. The 07:20 '40–49%' reading stays withdrawn.
+- it12 speed (results/T077/it12_speed.md):
+  - Primary: dt ≈ 0.001–0.002 ns over 40–90 ns (it11 ~0.025). The limit is the kind-2 heat/radiation source limit (F_E = 0.2) at the axis cell next to the target floor. Plume T_max is 116 kK at 87 ns; RKL stages 16–17 (8 in it11).
+  - Hedge: dt recovered to 0.008–0.02 ns after 100 ns, but Nrkl reaches 63, and floor-repair warnings fill multi-GB logs.
+- Asked astra (1209-D thread) whether the v1x7 iterates can be scored with a documented limitation, given the measured ≤0.33%, with v1x8 as the confirmation run. Both runs continue meanwhile.
+
+## 2026-12-10 10:00 UTC+8 — scoring path for the deadline; v1x8 needs fix round 2
+- astra (1209-D thread): GO-with-limitation. T077 it12 and it12b (v1x7) are scored PROVISIONALLY against the PREREG criteria. Limitations: radial PE remap, stale rim pwall, and the PE KE shortfall. Adoption requires confirmation on v1x8.
+- astra 1210-E (independent): NO-GO for bd6c7a83. Open: unbooked ambient refill of released cells; PE sampled at g_time, so sub-step pulses are missed; receiver-T enthalpy; restart. Fix round 2 is requested from the patch author; 1210-E then re-reviews. The v1x8 build/smoke may continue for timing information only. No production on v1x8.
+- Deadline plan (12-11 08:00): deliver T077 it11 (v3 imaging) plus whichever of it12 / it12b completes, scored provisionally, with the limitations stated.
+
+## 2026-12-10 ~10:15 UTC+8 — T077 it11 with the same v3 imaging as T060/T075 (results/P1/scorecard_T077it11_v3.md)
+- 80–250 ns L log-RMSE: T060 0.16, T075 it10 0.38, T077 it11 0.26.
+- n_sat at 150/160/180/200 ns: T060 0/0/0/0; T075 820/760/732/560; T077 356/236/0/0.
+- Shock 0.185 (+12–15%); σx ≥150 ns +10%; τ 296 ns (exp 182, T060 245); L730/L300 0.19.
+- Reading: P2-PE v2 halves the early-window error relative to T075 and removes saturation from 180 ns on. It overshoots the energy (shock, width, slow late decay): the Picard first-step overshoot. Not yet at T060 level (0.16). Not scored, because the Picard gate failed.
+
+## 2026-12-10 11:00 UTC+8 — v1x8 still NO-GO (round 2); the deadline runs on v1x7
+- 1210-E round 2: the round-1 blockers are closed. New blocker: the per-step averaged sonic cap (one step admits 51% more PE than two). The author is doing round 3 (the cap is a new issue). v1x8 is not on the critical path for 12-11 08:00.
+- it12 and it12b have sped up (10:22: 134 ns and 330 ns). Standing order to Codex: on each 800 ns finish, v3 imaging, scorecard and handoff, then launch it13 from that member immediately (v1x7, the same relaxation). All provisional per the 1209-D GO-with-limitation.
+
+## 2026-12-10 ~11:15 UTC+8 — v1x8 smoke (bd6c7a83, diagnostic only)
+- 60 ns, 16 ranks, rc 0, seeded with the it11 source table. Cu closure at 60 ns: M_src − M_Cu = −6.5e-17 kg (v1x7 it11: +4.7e-15 kg, 0.45%). PE capped at 60 ns: 1.6e-17 kg, negligible. dt over 20–60 ns is on average 2.7× that of v1x7 it12, but the seeds differ (the smoke used the it11 table), so this is not a like-for-like speed claim.
+- Conclusion: the conservation patch behaves as intended at production scale. It waits for round 3 (the per-interval cap) before production. Nothing changes for the deadline path.
+
+## 2026-12-10 14:00 UTC+8 — it12 pair done, it13 pair running; v1x9 GO for fresh runs; T078 confirmation sequence
+- T077 it12 (relax 0.5) and it12b (relax 0.25) reached 800 ns, rc 0. The it12b wrapper exited abnormally after MPI, so no convergence JSON yet. Imaging of both is running (16 workers each). it13 and it13b are running from their own it12 (v1x7). About 61/64 cores busy.
+- astra 1210-E: GO for fresh, non-restarted production on fix/1209D 91561f30, with a clean directory per iteration. The rollback blocker is contained by the merge guard. Restart-only majors are deferred.
+- T078 card: v1x9 (91561f30) confirmation from T077 it11 with relax 0.25, started when cores free up. T077 v1x7 stays the deadline deliverable, scored provisionally. fix/1209D is not merged into ws while T077 v1x7 iterations still build sources from ws.
+
+## 2026-12-10 ~14:40 UTC+8 — T077 it12 / it12b frames: early over-brightness returns; Picard not converged
+- Frames (results/figures/frames_T077it12{,b}_{early,late}.png): both members are saturated again at 150–200 ns (the primary resembles T075; the hedge only slightly less so). Both are visibly worse than it11 in the early window.
+- it12b convergence: absorption mismatch −46.9%, source mass −28.8% vs the it11 seed, pwall rel-L2 0.74, trans rel-L2 0.11. The gate fails. it11 had +23% mass and −84% absorption mismatch: the sequence swings around the fixed point.
+- Reading: the it11 improvement may have been a first-step overshoot (too much ablated mass from unshielded transmission) and not a property of the self-consistent v2 state. it13/it13b decide between a damped oscillation and a 2-cycle.
+- Plan: metrics and shock tracks requested so both can be scored. If it13 lands again near it12 (a bright fixed point), v2 does not solve the early brightness: call a three-way blind review on the stall (charter), and report to the user honestly. If it13 swings back, the fixed point lies between: apply secant/Anderson acceleration on the scalar coupling (a numerical method, not physics) for it14.
+
+## 2026-12-10 ~15:40 UTC+8 — T077 it12/it12b scored (results/P1/scorecard_T077it12.md); T078 relaunch ruling
+- PE / E_gas/E_inc per iteration: it11 3.79 ng / 0.74 → it12 (relax 0.5) 0.53 ng / 0.26; it12b (relax 0.25) 2.69 ng / 0.58. The Picard map is strongly sensitive (transmission → PE mass). The fixed point probably lies near E_gas ≈ 0.4–0.5.
+- Late window (≥150 ns):
+  - it12b L log-RMSE 0.23 (T060 0.24); τ 188 ns (exp 182, T060 245); L730/L300 0.127 (exp 0.107).
+  - it12: τ 184, L730/L300 0.109. Late brightness decay is at or better than T060.
+- Early window 80–250 ns: 0.40 (it12) and 0.37 (it12b) vs T060 0.16. n_sat at 150/160/180/200 ns: 946/940/808/694 and 650/558/288/90 (T060 0). Shock 0.114 / 0.126 (limit 0.10).
+- The 80–250 ns over-brightness remains the gap. It was smallest at the highest-mass iterate (it11: 0.26), i.e. more ablated mass, which gives a cooler, denser core, means less saturation.
+- T078: the gate stop was due to a Windows NumPy DLL fault (0xc06d007f) at pytest collection, an environment fault, not a code assertion. Relaunched in a clean directory r3; the pytest rerun is recorded separately.
+
+## 2026-12-10 15:55 UTC+8 — it12c: secant on the Picard relaxation line (numerical)
+- From the it11 seed, the self-consistency residual (target vs hydro absorbed energy) along w: −84.4% (w=0), −46.9% (0.25), +65.4% (0.5). Root at w ≈ 0.354 (secant) to 0.375 (quadratic).
+- it12c is launched with relax 0.36 on the idle 16 cores. This is a numerical root-finding step on the declared Picard iteration; no physical parameter changes and no experimental data are used, so it is a minor numerical change under the charter. If it12c's residual is within ±10%, it becomes the provisional self-consistent state for scoring, and the next iteration from it12c tests the gate.
+
+## 2026-12-10 17:00 UTC+8 — astra 1210-G (imaging module) outcome
+- The early excess is physical, not camera-made: before the camera, L_radiance(150)/L_radiance(300) = 2.67 (it12) / 2.25 (it12b) vs exp 1.29. The 300 ns reference frames have n_sat = 0.
+- Accepted:
+  - it12c is labelled an 'energy-balanced candidate' if its mismatch is within ±10%, never 'converged'. The declared gate needs two consecutive passes, |mass change| < 10% and pwall_rel_l2 < 0.10. pwall_rel_l2 is computed before relaxation, so it12c cannot pass the pressure gate on this step.
+  - The scorecard now requires a positive 300 ns reference and flags incomplete early windows (fixed).
+  - The conftest restores LIPSIM_LINES exactly (fixed).
+- To check (card T077-imaging-checks): horizontal subpixel sampling (27% excess on a 7.6 µm test cylinder; effect on the real fields unmeasured) and Stark widths assigned by wavelength only (11 extra lines). Line-overlap transfer (≤2.3% on slabs) is noted and deferred.
+
+## 2026-12-10 ~20:00 UTC+8 — imaging fixes from 1210-G
+- Stark widths: the wavelength-only match gave the registry Cu I widths to 8 Cu II/III transitions (6 Cu I + 6 Cu II + 2 Cu III matched where 3 were intended). Fixed as a bug (registry intent): `forward.STARK_MATCH = "strict"` (Cu I only, ≤5 pm). "legacy" is kept for reproducing archived images. Test added. Because broader lines in optically thick early cores emit more, this may affect early brightness. Quantified by an A/B on T060, T075 and T077 it12b (card T077-imaging-ab) before any score uses it.
+- Subpixel sampling (Codex ff40805e, default unchanged): its mojibake docstrings were restored to UTF-8.
+
+## 2026-12-10 22:30 UTC+8 — T077 it13 outcome; continue hedge chain (it14b, relax 0.25)
+- it13 (relax 0.5 from it12): PE 1.99 ng, E_gas/E_inc 0.60, mismatch −50.9%, mass change +239%, pwall_rel_l2 0.75 → gate FAIL. The primary chain oscillates (+65% → −51%).
+- it13b (relax 0.25 from it12b): mismatch +13.3%, mass −58%, pwall 0.53, E_gas/E_inc 0.39 → FAIL, but closest to energy balance.
+- it13 score (imaged with strict Stark, so not directly comparable to the legacy-imaged it11/it12 until the A/B lands): 80–250 ns L RMSE 0.22 (T060 0.16; best post-fix), n_sat 244/66/0/0/0; but late decay too slow (L730/L300 0.249, τ 284 vs exp 182) and shock 0.157. Visually 150–250 ns frames are close to T060.
+- The early-bright vs late-decay trade-off tracks the PE mass (high PE: early OK, slow decay; low PE: fast decay, early saturation). The self-consistent PE mass lies between it12 and it13 (interpolated E_gas/E_inc ≈ 0.43 at zero mismatch).
+- Decision (numerical, no physics change): continue only the hedge chain, it14b from it13b at relax 0.25 (linear estimates of the map slope give a residual within ±10%). The primary chain is not advanced. it12c (secant from it11) continues.
+
+## 2026-12-10 23:40 UTC+8 — T077 it13b reviewed
+- Gate FAIL (mismatch +13.3%, mass −58%, pwall 0.53); PE 0.98 ng, E_gas/E_inc 0.39.
+- Score (strict Stark imaging): 80–250 ns RMSE 0.26, n_sat 432/298/0/0/0, L≥150 RMSE 0.30, L730/L300 0.208, τ 240 (T060 245, exp 182), |d(σz/σx)| 0.31 (T060 0.29). Shock pending. A balanced compromise between it12 (late OK, early saturated) and it13 (early OK, late slow); none of the post-fix iterates yet matches T060 on all metrics at once.
+- it14b (relax 0.25 from it13b) running since ~23:20 (first attempt stopped before MPI on a missing seed copy; retry clean). it12c finished; imaging.
+
+## 2026-12-11 03:10 UTC+8 — T077 it12c reviewed
+- Gate FAIL (mismatch +15.1%, mass −59.8%, pwall 0.74); PE 1.45 ng, E_gas/E_inc 0.37.
+- Score (strict Stark): late metrics are the best of any member including T060 — L730/L300 0.109 (exp 0.107; T060 0.168), τ 174 (exp 182; T060 245), shock log-RMSE 0.066 (T060 0.082, limit 0.10), L≥150 RMSE 0.26 (T060 0.24). Early window 0.34 with n_sat 742/634/406/84 at 150/160/180/200 ns (T060 0.16, n_sat 0): the remaining gap.
+- Note: it12c and it13b have similar energy balance (E_gas/E_inc 0.37 vs 0.39, mismatch +15% vs +13%) but different early brightness (0.34 vs 0.26); the early excess is not a single function of PE mass. it13c (relax 0.25 from it12c) launched (retry1 after a DLL-path preflight failure).
+
+## 2026-12-11 05:25 UTC+8 — imaging A/B (Stark legacy/strict × subpix 1/4) outcome
+- Subpixel sampling: ≤0.3% on L ratios, ≤6 px on n_sat, 80–250 ns RMSE changes ≤0.0004 → negligible; subpix 1 stays.
+- Stark legacy vs strict: identical to 8 digits for T060, T075 it10 and T077 it12b. Either the extra Cu II/III widths are negligible or the mode did not reach the workers; propagation check requested before concluding.
+- Important: T060 re-imaged with the current setup gives 80–250 ns RMSE 0.258 and n_sat 818/444/358/158/0 at 80/150/160/180/200 ns, versus the archived T060 score 0.16 with n_sat 0 (archive pre-gain delta up to 58%). The "T060 0.16" target therefore came from a different imaging configuration than the one used for T077. On the A/B setup: T060 0.26, it13 0.22, it13b 0.26, it12c 0.34 (it13/it13b/it12c imaged with the T077 setup; equivalence with the A/B setup to be confirmed). A like-for-like T060 scorecard (all frames + shock) is requested (results/T077/T060_matched.md) before any claim.
+
+## 2026-12-11 07:10 UTC+8 — it14b + T060_matched reviewed (08:00 deliverable)
+- T060 re-imaged with the T077 setup: 80–250 RMSE 0.26, n_sat 444/358/158/0, L≥150 0.20, L730/L300 0.138, τ 221, shock 0.082. This replaces the archived 0.16 as the like-for-like pre-fix target.
+- Stark check: legacy and strict propagate correctly; at the probed snapshot only Cu I lines have nonzero width, so the two modes agree. Closed.
+- it14b: gate FAIL (E +7.9%, M +6.5%, pwall 0.52; the closest member so far). 80–250 0.24, n_sat 474/380/78/0, L≥150 0.36, L730/L300 0.222, τ 287, shock 0.071.
+- Verdict against the goal: 80–250 ns brightness is at or better than T060 for it13/it14b, and the shock is better; late decay (≥300 ns) is still slower than T060 for the it13 family. Only it12c has the right decay, but it is too bright early. Summary: results/T077/summary_1211_0800.md.
+- Next: it13c (it12c line) and it15 (from it14b) running; the target is a member combining it14b's early window with it12c's decay.
+
+## 2026-12-11 09:20 UTC+8 — T077 it13c reviewed
+- Gate FAIL, but closest on energy so far: mismatch +2.66% (passes <5%), source mass −14.1% (limit 10%); pwall L2 0.556 refers to parent it12c.
+- Score (matched imaging): 80–250 0.30, n_sat 588/526/364/154, L≥150 0.29, L730/L300 0.183, τ 239, shock 0.082, σz(730) 148 um (exp 108).
+- Reading: Picard iterates from both lines (it12c→it13c, it13b→it14b) are moving toward the same middle point: early window 0.24–0.30, late L730/L300 0.18–0.22, τ 240–290. it12c's fast decay was a feature of an under-relaxed iterate and does not survive Picard. The converged post-fix state is likely to decay more slowly than T060 (0.138) and the experiment (0.107) — a physics or model gap at ≥300 ns, not a choice of iterate. To confirm with it14c/it15.
+
+## 2026-12-11 10:20 UTC+8 — T078 r3 it14 (v1x9 build) reviewed
+- Gate FAIL: energy mismatch +9.05%, source mass +2.22% (passes), pwall L2 0.529 (parent it13).
+- Score (matched imaging): 80–250 0.30, n_sat 550/506/442/232, L≥150 0.25, L730/L300 0.163, τ 218 (T060 221, exp 182), shock 0.073, σx −0.6% median.
+- Reading: the v1x9 line decays clearly faster late than the v1x7 iterates at a similar Picard stage (τ 218 vs 239–287; L730/L300 0.163 vs 0.18–0.22) and matches T060 on τ and shock. This qualifies the 09:20 note: part of the slow late decay appears to come from what v1x9 fixes over v1x7, not only from the physics. Early window (0.30, saturation to 200 ns) is still worse than T060 (0.26) and it14b (0.24). The v1x9 line becomes the main candidate for the late decay; continue T078 it15.
+
+## 2026-12-11 13:55 UTC+8 — T077 it15 (v1x7, relax 0.25 from it14b) reviewed
+- Score (matched imaging): 80–250 0.26 (= T060), n_sat 532/362/0/0 (T060 444/358/158/0), L≥150 0.27 (T060 0.20), L730/L300 0.090 (exp 0.107; T060 0.138), τ 168 (exp 182; T060 221), shock 0.093 (limit 0.10; T060 0.082), σx +4.7% median.
+- Against the goal: ties T060 on 80–250 ns brightness, saturates less, and is closer to the experiment on late decay (L730/L300 and τ both bracket the experiment from the fast side, by less than T060 misses it from the slow side). Worse than T060 on the ≥150 ns trend RMSE and shock (still within limit). First post-fix member to be at least as good as T060 on early brightness AND late decay at once.
+- Correction to the 09:20 reading: it14b → it15 swung τ from 287 to 168, so the late decay is not converging to a slow state; the iterates oscillate. The late-decay metrics are therefore sensitive to the Picard state, and it15 cannot be called "the" answer until its gate numbers are known (convergence_check pending) and the next iterate (it16) confirms it.
+- Next: it15 convergence_check; it16 from it15 (relax 0.25) on the freed slot; the v1x9 replay follows the it14c imaging.
+
+## 2026-12-11 14:15 UTC+8 — it15 gate numbers; it14c reviewed
+- it15 convergence: energy mismatch −6.1% (limit 5%), source mass +10.6% (limit 10%), pwall L2 0.447 (measured iteration 14), τ L2 0.045. FAIL but just outside both scalar thresholds; pwall remains the stiff residual, as in every iterate.
+- it14c (from it13c): 80–250 0.37, n_sat 736/630/520/366, L≥150 0.22, L730/L300 0.108 (exp 0.107), τ 186 (exp 182), shock 0.099. Late decay is on the experiment, but the early window is the worst since it12c. Gate JSON not yet published.
+- Picture: line A (it12c→it13c→it14c) keeps an excellent late decay with too-bright early frames; line B (it13b→it14b→it15) has now reached early brightness at T060 level with the late decay near the experiment. it15 remains the best single member; it16 decides whether it holds.
+
+## 2026-12-11 16:45 UTC+8 — T078 r3 it15 (v1x9) reviewed; Picard two-cycle
+- Gate FAIL: energy −6.5%, mass +14.6%, pwall 0.469. Score: 80–250 0.25, n_sat 480/284/84/0, L≥150 0.30, L730/L300 0.201, τ 253, shock 0.096.
+- Pattern across both builds: consecutive iterates alternate between "early OK / late slow" and "early bright / late on experiment":
+  - v1x9 it14 → it15: 80–250 0.30 → 0.25, τ 218 → 253;
+  - v1x7 line B it14b → it15: 0.24 → 0.26, τ 287 → 168;
+  - line A it13c → it14c: 0.30 → 0.37, τ 239 → 186.
+  This behaves like a Picard 2-cycle (the relax 0.25 iteration oscillates about the fixed point), consistent with the stuck pwall residual (0.45–0.53). No single iterate is a converged answer; the fixed point probably lies between alternating iterates. This is input to the safeguarded-relaxation proposal requested in astra 1211-K. Any such scheme is declared and reviewed before use. No tuning to the experiment.
+
+## 2026-12-11 17:50 UTC+8 — astra 1211-K outcome: v1x7 C blockers; production moves to v1x9
+- Two blockers in the ws v1x7 C code. (1) The exported wall pressure goes stale under a covered floor cell. (2) A same-clock wall transition can reset a newly solid cell before its contents transfer, and a reopened cell is refilled with ambient gas that is never booked. (2) changes the hydro solution itself. fix/1209D (v1x9) contains mask-based transitions and exposed-gas pressure sampling.
+- Decision (commander):
+  - The T077 v1x7 chain stops after it16; it16 runs to completion because it is close and its result is informative. No it17.
+  - T077 results stay valid as recorded but are flagged "v1x7: known wall-transition defect".
+  - The deliverable line moves to v1x9 (T078) after the 6/10 MPI wall-PE test failures (T079 item 3) are reconciled.
+- Recorded residuals are attributed per hydro run. The pwall value in the itN JSON measures run N−1, so no row certifies all three gates for one evaluation.
+- Next:
+  - PREREG amendment for astra's safeguarded scheme: frozen-source observation replay first, then a backtracking line search on an annulus-time-weighted merit Φ with two consecutive accepted evaluations and a cap of 12 evaluations;
+  - astra re-review before any run;
+  - direct fixes for the majors that are guards only.
+
+## 2026-12-11 18:00 UTC+8 — v1x9 MPI wall/PE gate: GO for fresh production runs
+- On the workstation, with production tables, at 2 and 4 ranks: 9 of 10 cases pass. Annular closure matches the analytic value exactly (4.2308e-18 kg); split order, refill, substep and restart refill all pass. The 6/10 failures seen in the 1211-J review were environment- or fixture-specific and did not reproduce.
+- The one failing case is an even-step restart with E_wall_unplaced −1.48e-26 J vs −2.96e-26 J. It is a rounding-level residual in a diagnostic counter near zero, judged against atol 1e-32 J; all five state fields agree to ≤2e-15. It is classed as a minor test-tolerance issue, not a physics defect. It also concerns restarts only, and production uses fresh runs.
+- Decision: v1x9 (91561f30) is the production build for the deliverable line (T078 and P2-SR), fresh runs only, consistent with the 1210-E scoped GO. P2-SR Stage 0 (the observation replay) needs read-only pressure instrumentation in the v1x9 C code; this is the next code task, and astra reviews it before the run.
+
+## 2026-12-11 18:40 UTC+8 — USER: T078 r3 it15 is the reference; the goal is coupling convergence
+- User (verbatim): "我感觉t078 r3 it15的结果是目前最好的，前期表现非常好，后期的差异几乎是肉眼不可见的。以这一结果为标准继续尝试，目标就做到数据、实际物理上耦合收敛即可"
+- Accordingly:
+  - T078 r3 it15 (v1x9) is the reference result and the P2-SR seed. The deliverable is a converged target–hydro coupling, i.e. passing the declared gate twice, on v1x9 starting from it15. Images of each accepted state are compared with T078 it15.
+  - PREREG P2-SR amendment A1: trials are build.py continuations with picard_relax = α; T078 it16 is the α = 1/4 trial; α = 1/2 and 1/8 run concurrently.
+- Stopped as superseded (standing authority; data kept):
+  - T077 it16 (v1x7 chain, frozen by the 1211-K blockers);
+  - T079 x9 replay (the v1x7 vs v1x9 question is moot now that v1x9 is the line; Stage 0 re-runs the same source with the observer).
+
+  The freed 32 cores go to the α = 1/2 and 1/8 trials. T080 Stage 0 takes the next 16.
+
+## 2026-12-11 19:20 UTC+8 — astra 1211-L outcome (P2-SR A1)
+- The update rule is correct on both builds (x + α(F−x) to 1e-16). Concurrent α siblings are legitimate. The seed definition is correct (it15: E −6.52%, M +14.59% vs it14; its own pwall_rel_l2 is 0.457, whereas the 0.469 in its JSON measures it14).
+- BLOCKER (my script): p2sr_merit.py called the ws merger, which rewrote it15's surface_transmission.npz with coordinates rounded to 12 decimals in SI. The α = 1/2 and 1/8 trials, built after the seed scoring, may therefore have used a different direction.
+  - Fixed: read-only `read_surftrans` and exact coordinates.
+  - The it15 archive is regenerated with the v1x9 merger, and every trial input is blend-checked before use. The α = 1/4 trial (T078 it16) was built before the overwrite.
+- BLOCKER: the merit script did no validity checks. Fixed with check_run, bounds and finite merits.
+- Majors fixed: record matching, the frozen Stage 0 trigger, trapezoid weights, budget counting, named conservation checks (PREREG A2).
+- Still open: the Stage 0 analysis-script majors (step join by t0 + dt, per-row radial interpolation, stencil attribution, support). They will be fixed before T080 is analysed; the T080 capture itself is GO.
+- GO/NO-GO after the fixes:
+  - trials: GO for those whose inputs pass the blend check;
+  - p2sr_merit.py: GO after astra re-checks round 2;
+  - observer capture: GO.
+
+## 2026-12-11 19:15 UTC+8 — T082 restore/verify outcome
+- The it15 archive was regenerated with the v1x9 merger (SHA256 0cc08200…). The after-merit copy is kept (583d6519…).
+- Blend check:
+  - α = 0.25 (T078 it16) PASSES (1e-16), so it is a valid trial;
+  - α = 0.5 and α = 0.125 FAIL (relative pressure deviation 3.6e-4 and 8.9e-5). They were stopped at 60 and 50 ns with data kept and excluded, and are relaunched fresh as T081_a050_r2 and T081_a0125_r2 behind a mandatory pre-MPI blend check.
+- The merit validity guard wrongly assumed a uniform radial axis; G0wr is non-uniform by design. It is replaced by a check against the run's own grid.out centres (188/188). That is a guard correction, not a change to the metric.
+
+## 2026-12-11 20:20 UTC+8 — astra 1211-L round 2 outcome
+- Round 2 (on 495ad22d): NO-GO for acceptance.
+  - The uniform-grid blocker was already fixed in 85f8f004 (grid.out).
+  - Two false-acceptance paths were found: a rank or a shared time slice missing from every rank, and NaN driving pressure giving Φ = 0.
+  - Majors: loose blend tolerances; record identity matched on the path tail only; a non-numeric rank file read; the forensic override honoured during scoring; ledger stops not specified.
+- All are fixed in code and in PREREG A3:
+  - returncode and budget history checks;
+  - rank ids 0..N−1 and analysis times matched against the budget;
+  - source validation and finite components;
+  - full-path record matching, with the run's own source only;
+  - a strict reader;
+  - per-node blend tolerance;
+  - named ledger stops inside the gate.
+- This is the second round on this issue. There is no disagreement left, but the fixes have not been independently verified, so per the charter a fresh blind reviewer gets no prior context and verifies the tool, and Codex re-scores the seed on real data. No acceptance decision until both are clean.
+
+## 2026-12-11 21:20 UTC+8 — P2-SR α = 1/4 trial (T078 it16) evaluated; blind verification NO-GO
+- Merit: Φ 0.04485 vs seed 0.04904 (−8.5%), which meets the sufficient decrease (≤ 0.04781). Ledger passes (Cu closure 3.5e-6, no PE loss). Gate: energy +5.76% (fail), mass −7.4% vs seed (pass), pwall_rel_l2 0.460 (fail), transmission RMS 0.024 (pass).
+- Images vs T078 it15: 80–250 0.26 (it15 0.25), L730/L300 0.176 (0.201), τ 262 (253), shock 0.088 (0.096), n_sat 520/360/0/0. Close to it15, with no swing: the safeguarded step damps the two-cycle seen with relax 0.25 Picard. (Formally this is the same update, but here it is checked against the merit.)
+- Not accepted yet. α = 1/2 takes precedence if it passes, and the acceptance tool failed blind verification (round 3): incomplete feedback passing on the first surviving time, an --archive bypass, a --json overwrite, no source-binary hash binding, and decision logic not enforced. It is being rewritten as a single strict decision tool.
+- Outlook, recorded honestly: Φ falls about 8% per step, while the unweighted pwall_rel_l2 does not move (0.457 → 0.460). Reaching < 0.10 within the 12-evaluation cap looks unlikely unless Stage 0 shows that most of that residual is observational.
+
+## 2026-12-12 04:40 (UTC+8): fourth blind pass NO-GO → A7; astra 1211-M read
+- **Fourth blind pass (b1c1ad88): NO-GO.**
+  - BLOCKER: one transcription error in CHAIN.json (energy 6 → .6, or Φ edited) produced false convergence. Fixed by record checksums verified in `decide`, plus Φ = max(components).
+  - MAJOR: the 1/16 manifest could be issued for a changed parent. Fixed: the current digest must equal the chain's base digest.
+  - MAJOR: same-print-time history collisions, and MINOR: non-integral tstop. Both fail closed. Declared unsupported (A7); production is unaffected.
+  - Verified fixed: stale-parent and edited-manifest cases; convergence on evaluation 12; 13 evaluations rejected; legitimate 1/16; pre-final row checks.
+- **astra 1211-M (72ee6e9c, props.py rotation).**
+  - Cap blocker: already fixed in A6, and confirmed by the blind pass.
+  - Stage 0 blocker and majors: still open. They will be fixed before T080 is analysed. T080 is not yet analysed.
+  - 1/16 after a passing larger α, invalid-trial representation, and seed binding: fixed in A7.
+  - props.py:349 Voigt damping floor 1e−5 gives >10× escape error at τ_D ~ 1e8. This is MAJOR for escape-table paths only; it15 uses thin NEC, which bypasses it. A card will be issued before any escape-path result is interpreted.
+  - Minors: forward.py line selection by centre and the empty-band IndexError; air vs vacuum λ (0.03%). Deferred, logged.
+  - Pressure gate verdict: reachable in principle at a fixed point; reachability from it15 within 12 evaluations is undetermined. Diagnostic requested: N(t)/D(t) early/late split of the pwall defect for it15 and it16, as a Codex card after the A7 re-scores.
+- The acceptance decision waits for the A7 re-score and its verification in astra 1211-N.
+
+## 2026-12-12 07:05 (UTC+8): A7 records → round 0 step it16, round 1 dispatched; astra 1211-N NO-GO for `decide`
+- **A7 re-score of the five evaluations** (results/T081/rescore_a7.md). All ledgers pass; all histories have 1602 budget and 1601 feedback rows at 800 ns.
+
+  | Evaluation | Φ | Energy mismatch | pwall_rel_l2 |
+  |---|---:|---:|---:|
+  | it15 (seed) | 0.04904 | −6.5% | 0.457 |
+  | α=1/2 r2 | 0.07938 | −37.3% | 0.567 |
+  | α=1/4 it16 | 0.04485 | +5.8% | 0.460 |
+  | α=1/8 r2 | 0.03735 | +12.6% | 0.426 |
+  | it17 (α=1/4 from it16) | 0.05831 | −21.6% | 0.494 |
+- **Round 0 step (by the declared rule).**
+  - α=1/2 fails Armijo (0.0794 > 0.0466).
+  - α=1/4 passes. it16 is the round 0 step, although α=1/8 has a lower Φ: the rule takes the first passing α.
+  - The gate fails on pwall and on energy.
+- **Round 1.** it17 fails Armijo (0.0583 > 0.0437). α=1/2 and α=1/8 from it16 are dispatched in parallel. α=1/16 waits for both. That makes 7 of 12 evaluations.
+- **Reading.** Energy mismatch and pwall are not monotone in α, which points to a strongly nonlinear or noisy map.
+- **pwall defect split (results/T081/pwall_defect_split.md).**
+  - 98–99% of the defect lies after 30 ns, so it is NOT an early ignition spike. It persists over the plume lifetime, near the axis (rings 1–6).
+  - Late relative defect: 0.459 for it15, 0.461 for it16.
+  - Stage 0 (T080 replay, finished at 800 ns) now decides whether this is observation and cadence error, which triggers the A2 re-declaration, or genuine coupling. The Stage 0 script fix is the critical path.
+- **astra 1211-N (43656d5d, image/forward+run+camera): NO-GO for `decide` as an automatic judge.**
+  - BLOCKERS: an omitted or null completed sibling can hide a ledger failure, so a dispatch inventory is needed; `invalid` can be issued without terminal evidence.
+  - Majors:
+    - campaign settings (tstop, cadence, grid, ranks, build) are not bound;
+    - the dt < Δt assumption is unverified;
+    - the dispatch digest is not taken from one snapshot;
+    - the energy % is not cross-checked against budget joules;
+    - PE cumulative monotonicity is not checked;
+    - Stage 0 (open);
+    - forward.py filter-edge line power (outside-centre wings omitted; thin path counts out-of-band wings): single-cell estimates are +3.2% / −20.4% / +5.8% for filters a/b/c;
+    - run.py image_summary P1/P2 fits on pre-gain L_radiance rather than camera L. The scorecard uses camera L, so registered metrics are unaffected.
+  - Minors: an empty band, gain fallback, rebin edge, and the segment filename parser.
+  - Confirmed correct: A7 record checksums, seed binding, α order and cap replay, scheduler semantics, units, quadrature, ledger, gate, and camera metrics (29 experimental frames reproduced).
+- **Commander decision.**
+  - The real chain is small and fully audited by hand: every sibling is present; no invalid records; identical campaign settings in every history (800 ns, 0.5 ns, 1602/1601 rows); every manifest is bound.
+  - None of the 1211-N false-acceptance paths applies to it. The round decisions above stand on the audited records.
+  - The tool fixes (inventory, invalid evidence, campaign binding, snapshot digest, energy cross-check, PE monotonicity) go in A8 before any convergence claim.
+  - The forward.py band-edge issue is an imaging convention change (major). It is logged for a separate PREREG with an A/B test and is not mixed into P2-SR.
+
+## 2026-12-12 07:35 (UTC+8): T081 round 0/1 frames (results/T081/scorecard_round1_images.md)
+- **80–250 ns log-RMSE:** it15 0.25; α=1/2 r2 0.38; α=1/8 r2 0.30; it17 0.37.
+- **n_sat at 150 ns:** 480 / 720 / 652 / 734.
+- **L730/L300:** 0.201 / 0.200 / 0.200 / 0.148 (experiment 0.107).
+- **Reading.** it17, which is F applied after the α=1/4 step, swings back to the "early bright / late on experiment" phase. The two-cycle therefore lives in the map F itself: one half-step does not damp it. it15 remains the best early frame.
+- **Round 1.** α=1/2 and α=1/8 from it16 are dispatched with A7 manifests (results/T081/round1_dispatch.md) and are running on 32 ranks. α=1/16 is not dispatched.
+
+## 2026-12-12 08:10 (UTC+8): Stage 0 (T080) result: NO A2 trigger; the pwall defect is genuine coupling
+- **Analysis** (results/T080/stage0_report.md): fixed script, it14b frozen input bound to the deployed bin. Mpe_cum and Kpe_cum are absent from the old NPZ; the v1x9 re-export derived them; declared and reported.
+- **Verdict:**
+  - common support 0.9994;
+  - 2Σw(C−A)²/Σw(A−x)² = 0.067, far below 1, so no trigger;
+  - A and B are identical (max 0.18 MPa), so the legacy sampling convention is exact;
+  - full cadence C changes the weighted defect only from 0.446 to 0.450, although pointwise |B−C| reaches 516 MPa: spikes that average out;
+  - 96% of the squared defect lies on exposed floor columns.
+- **Consequence under the pre-registered rule:**
+  - The 0.10 pwall gate stands. It is not an observation artefact.
+  - The defect (~0.45, 98% after 30 ns) is a real mismatch between successive iterates of the target–hydro map.
+  - Progress per accepted step is flat (0.457 → 0.460), so P2-SR is unlikely to converge within 12 evaluations (7 used).
+- **Next evidence, without new hydro:**
+  - an empirical gain and sign of the map from the round 0 siblings: ‖ΔF‖/‖Δx‖ with early/late split, and the ⟨ΔF, Δx⟩ correlation;
+  - T083 (observer-on it15/it16 replays): determinism of F, and Stage 0 on the chain states.
+
+  If the gain is above 1 with negative correlation (oscillatory), or the map is chaotic late, a re-declared convergence measure would be a scheme change. It needs a PREREG amendment, astra review and a user report before use. No change is made now.
+
+## 2026-12-12 08:25 (UTC+8): T084 map gain: the Picard map is far from contractive and oscillatory
+- **Results** (results/T084/map_gain.md):
+  - gain g = ‖ΔF‖/‖Δx‖ in pwall: 3.8 (α=1/2), 5.1 (α=1/4), 8.6 (α=1/8), and 6.4 for it16 → it17;
+  - correlation of ΔF with Δx: −0.60 to −0.71;
+  - trans behaves alike, and early and late alike.
+- **Reading:**
+  - g·α is roughly constant: 1.9, 1.3, 1.1 times ‖F−x‖. Shrinking the input change does not shrink the output change. F reacts to any small change of x by about the size of the current defect, with a strong anti-correlated, two-cycle component.
+  - Neither a deterministic contractive map with these step lengths nor a smooth map can show this. Either F is non-smooth or chaotic at the plume scale (sensitivity floor), or it is non-deterministic.
+  - Under either, the pointwise 0.10 pwall gate is unreachable by relaxation.
+- **Test (diagnostic, not a chain trial):**
+  - T083 it15_obs: identical-input replay, which tests determinism;
+  - T083 it15_eps: an α = 2^-10 step from it15. If ‖ΔF‖ stays ~‖F−x‖, there is a sensitivity floor.
+  - The T081 round-1 trials continue as declared.
+- **If the floor is confirmed:** the convergence notion must be re-declared to cover the intrinsic variability. Candidates are an ensemble or noise-floor-relative criterion, or contractive aggregate observables (e.g. ring pressure impulse, frames). This is a scheme change: astra consultation now, PREREG amendment, and a user report before any use.
+
+## 2026-12-12 09:10 (UTC+8): astra 1212-A → A8 declared; P2-SR holds after round 1
+- **astra findings:**
+  - The map is expansive and oscillatory over the tested steps; small-step behaviour is still open, and the T083 runs will discriminate.
+  - Stage 0 rules out projection and cadence.
+  - The 30 ns split lies on the rising pulse: 85% of the incident fluence arrives after 30 ns, so an early-only gate is rejected.
+  - Pressure feeds back into the target through back-pressure suppression and the PE v2 limit. PE supplies 71% of it15's vapour mass.
+  - The chain also fails the 5% energy gate independently (it15 −6.5%, it16 +5.8%).
+- **Decisions:**
+  - A8 is declared as written by astra, before any A8 quantity is computed.
+  - Round 1 finishes and is scored under A7. No further dispatch until T085 (late-pressure materiality, A8 harness) and T083 are read.
+  - At most one more diagnostic hydro run.
+  - Tools: `p2sr_merit.py project`; `scripts/a8_response.py` (runs with the production target tree on PYTHONPATH; the harness check is mode x).
+
+## 2026-12-12 09:25 (UTC+8): T085 late-pressure materiality
+- **Harness exact:** mode x reproduces it15 and it16 bit for bit.
+- **latep** (x before 30 ns, F_p after; transmission unchanged):
+
+  | State | D_qabs | D_M | Mpe | Kpe | Melt depth |
+  |---|---:|---:|---|---|---|
+  | it15 | 0.007 | 2.31 | 1.23 → 2.57 pg | 0.76 → 1.87 µJ | 11.6 → 10.9 µm |
+  | it16 | 0.009 | 2.60 | 1.12 → 2.76 pg | ×2.7 | 11.6 → 10.6 µm |
+- **Reading:**
+  - Late wall pressure is strongly material: through the PE v2 pressure limit it more than doubles the phase-explosion mass. It is NOT physically inert.
+  - Absorption is insensitive.
+  - This is a high-gain loop: high wall pressure suppresses PE, so the plume weakens and the pressure falls, so PE grows. It plausibly explains the expansive, anti-correlated map (T084) and the early/late two-cycle.
+- **Next:**
+  - mode full (it was blocked by a strict trans ≤ 1 guard at 2e-16 round-off; the guard now admits ≤ 1e-12 and clips, as the model itself does);
+  - a split of the D_M parts.
+
+## 2026-12-12 09:40 (UTC+8): T085 complete: PE v2 pressure switching drives the loop
+- **full mode (A8 demonstration only, not prospective):**
+
+  | State | D_qabs | D_M | Ring impulse ratio |
+  |---|---:|---:|---:|
+  | it15 | 0.27 | 2.24 | 0.16 |
+  | it16 | 0.25 | 2.81 | 0.12 |
+
+  Both states fail A8 by a wide margin, as expected.
+- **latep split:**
+  - D_M is 90% phase-explosion mass (D_M,pe 2.11 / 2.36) and only 0.20 / 0.24 Knight evaporation.
+  - The Mpe divergence peaks at about 100 ns, near the axis (ring 4, r ≈ 4.8 on the target ring grid).
+  - Applied late F_p falls intermittently below x_p on every ring. Near-axis deficits reach 226 MPa in 30–136 ns.
+- **Diagnosis:**
+  - The PE v2 surface limit T_lim(p_w) and the ejection block near 338 MPa turn wall pressure into a near-switch for phase-explosion mass. Late pressure drops release retained enthalpy as PE.
+  - In a whole-history Picard (waveform) iteration over 800 ns, this switch is iterated without causality, which gives a high gain and anti-correlation.
+  - The physical system is causal: the target at t sees only p_w(t' ≤ t).
+- **Candidate remedies (scheme change → astra 1212-B, then the user):**
+  - (1) Windowed waveform relaxation: converge the Picard loop on successive short time windows with hydro restarts. This is causal; the gain over a short window is small; the cost is about (iterations per window) × one full run.
+  - (2) Same-step coupling of the target response inside PLUTO.
+- No change is made before the review.
+
+## 2026-12-12 10:05 (UTC+8): astra 1212-B: windowed waveform relaxation is the recommended path, after qualification
+- **Findings:**
+  - The hard switch is the PE block at p_w ≥ 337.91 MPa (j = 0). T_lim itself is continuous.
+  - Retained enthalpy gives the switch memory.
+  - T084 secants show expansion along the tested directions. They do not prove non-uniqueness.
+  - Possible non-causal channel: batch.py derives DROP_M and DROP_A0 from the iteration's TERMINAL vapour mass and melt depth, and these affect the hydro from t = 0. This has to be checked first: T086.
+  - Restart writing exists, but reconstructing the accepted history across segments is the blocker; the old newest-segment merge changed PE by +89%.
+- **Recommendation:**
+  - Windowed relaxation, with immutable left checkpoints for both solvers.
+  - Target replay from zero over the committed prefix.
+  - Fresh hydro directories per trial from the same left dump.
+  - 8 ns windows bisected down to 1 ns.
+  - A budget of 12 full-run equivalents.
+  - Two-step self-reproduction per window, then an uninterrupted production replay as the verdict.
+
+  Same-step coupling in PLUTO costs more to implement. A causal pressure average fed into T_lim or the block would be a constitutive change and counts as tuning. Allowed only as an iteration predictor.
+- **Plan, staged:**
+  - (1) T086: terminal-scalar audit and switch occupancy; cheap.
+  - (2) Restart-equivalence qualification (astra test 2), which is needed by any windowed scheme.
+  - (3) Declare A9 (draft in astra 1212-B) only after (1) and (2), then implement.
+  - The user is told at each stage.
+
+## 2026-12-12 10:35 (UTC+8): T086: PE mass is dominated by block-release bursts; a non-causal terminal-scalar channel is confirmed
+- **Terminal scalars.** batch.py (91561f30, lines 313–319) sets the child hydro's DROP_M, DROP_A0, CRATER_D, CROWN_W and CRATER_R from the parent target's TERMINAL vaporised mass, mean melt depth and melt radius. All of them act from t = 0.
+  - Across the chain, DROP_M is 5.39–5.56 pg (the α=1/2 path reaches 4.1–4.9 pg) and DROP_A0 is 5.4–5.6 µm.
+  - Droplet mass (~5.5 pg) is about 3× the vapour mass, so this is a genuine non-causal feedback path in the whole-history map.
+- **PE switch.**
+  - Block (337.91 MPa) occupancy is confined to rings 0–6.
+  - The PE released within 5 ns after a block down-crossing is 61% of total PE for it15 x, 93% for it16 x, and 128% and 154% of the baseline total for latep and full.
+  - Down-crossings grow with feedback pressure: from 37 to 67 for it15 and from 57 to 85 for it16.
+  - So PE mass is essentially burst release of enthalpy accumulated while blocked. It depends on the timing and number of crossings of a pointwise 338 MPa threshold, and that pressure is linearly interpolated from 0.5 ns samples of a field with sub-ns spikes (Stage 0: |B−C| up to 516 MPa).
+  - q_overcap is the post-PE residual (zero), not the blocked excess. Noted.
+- **Implication.** Two structural sensitivities, the burst switch driven by sampled pressure and the terminal-scalar channel, explain the expansive and anti-correlated map. The first touches the user-approved P2-PE v2 physics, so any change to it is a physics amendment, not a numerical fix.
+- **Next.** astra 1212-C on the physics question. The windowed-scheme qualification (restart equivalence) proceeds independently, because any scheme needs it.
+
+## 2026-12-12 11:20 (UTC+8): astra 1212-C (PE physics) and 1212-D (6-hourly, eos/*): outcomes and fixes
+- **1212-C (physics).**
+  - **Keep P2-PE v2 as approved.** The sign of the pressure feedback is defensible. The 337.91 MPa switch is a model landmark from the 0.999 Tc regularisation, not an established Cu spinodal.
+  - **No independently derivable single relaxation time justifies smoothing the gate:** acoustic transit 0.03–0.3 ns for 0.1–1 µm, thermal 0.2–22 ns, nucleation needs a near-critical σ and J0. Any filter, dwell or rate limit would change user-approved physics and needs the user's approval. Iteration convergence must not set a physical time.
+  - **Pressure sampling.** Interval-impulse pressure can be pre-registered as a coupling-convention change, after a frozen-history qualification. A mean fitted to make PE insensitive would be constitutive.
+  - **Droplets.**
+    - CORRECTION: DROP_M is 5.43 ng, vapour 1.73 ng (ratio 3.1); my earlier "pg" was wrong by 10³. PE totals are 1.23 ng → 2.57 ng, etc.
+    - Droplet launch starts at 84.68 ns (DROP_T0) and is scheduled through 300 ns, so the non-causal dependence is the post-launch use of 800 ns terminal totals, not "from t = 0".
+    - The crater follows the clocked melt table D(t), R(t) when present.
+    - Recommended: a reference-droplet branch (DROP_M and DROP_A0 frozen at the it15 values, declared conditional) with a prefix-equivalence test. A causal droplet source would be new physics and need separate approval.
+  - T086's 61% and 93% count overlapping windows: event association, not unique fractions. The union is to be recomputed.
+- **1212-D blockers, all FIXED:**
+  - Stage 0 bound x_p only through the binary, which does not contain pwall_used. An external --source now needs --source-sha256 from the replay record. The binary must hold exactly the v1x9 field set. Only Mpe_cum and Kpe_cum may be declared, and only as absent.
+  - Stage 0 could bridge missing analysis times. `check_history` now runs before projection, in Stage 0 and in `project`.
+  - `invalid` dropped the diagnostic flag. Diagnostic manifests are now rejected, terminal evidence is required, and `score` must fail.
+  - `decide` had no inventory. A dispatch inventory is now required: every manifest from a base must occupy its slot, every record must match its manifest, and pending dispatches count towards the cap.
+- **1212-D majors:**
+  - a8_response: F is now bound to its projection record and run; a harness identity (x, F, case, module) is required for full and latep; the PE v2 cumulatives are required; ring-impulse vectors are emitted and mass is separated from energy. FIXED.
+  - EOS, open and logged for a prospective model revision; the registered it15 is preserved:
+    - IP-lowering non-convergence (0.29% pressure);
+    - c² inconsistent by 1.3% at the injection state;
+    - PE donor EOS mismatch: the donor at the switch state is 2.16 MPa above 337.91 MPa in the LTE table.
+- **T080 verdict stands** (re-checked by 1212-D). The T085 numbers stand; the new binding applies to future runs.
+
+## 2026-12-12 13:50 (UTC+8): checkout recovered; round 1 scored; T086 union
+- **Codex checkout.** It had been stuck in an interactive rebase since about 11:00, which blocked all ws work. The rebase was aborted, local work stashed (501 files kept) and the checkout reset to origin/ws. No data deleted. T087 is running: ref60 at 38.5 ns.
+- **Round 1 (base it16, Φ_base 0.04485), A7 scores:**
+
+  | α | Φ | energy | pwall | result |
+  |---|---:|---:|---:|---|
+  | 1/2 | 0.1075 | −65% | 0.634 | FAIL |
+  | 1/4 (it17) | 0.0583 | — | — | FAIL |
+  | 1/8 (it17_a0125) | 0.04368 | +0.9% | 0.447 | passes Armijo (≤ 0.04429) |
+
+  - **Round 1 step = it17_a0125.**
+  - Its A7 gate: trans RMS 0.022 ✓; energy +0.9% ✓; mass vs parent 1.476 / 1.604 ng = −8% ✓; ledger ✓; pwall 0.447 ✗. The gate fails on pwall only.
+  - Per A8 this step is a pre-declaration demonstration, not a prospective pass. The chain holds: no 1/16 and no next round. Imaging is running.
+- **T086 union (unique fractions, each history's own total).** PE released within 5 ns after a block down-crossing is 58% (it15 x), 66% (it16 x), 48–55% (latep/full). Burst release remains the majority mechanism; the earlier 61% and 93% overcounted. pytest Stage 0: 11 passed.
+
+## 2026-12-12 14:30 (UTC+8): T083 it15_obs: F is deterministic; Stage 0 on it15 has no trigger; round 1 frames
+- **Determinism.** The observer-on replay of it15 matches the original byte for byte: budget.csv and all 16 surftrans files. So the map F is deterministic, the observer is read-only over the full 800 ns, and run-to-run noise is excluded. The T084 expansion is genuine sensitivity.
+- **Stage 0 on it15 itself.** No trigger (support 0.9994, ratio 0.076). rel_w is A 0.443, B 0.443 and C 0.448. Observation is excluded for the reference state too.
+- **Round 1 frames** (results/T078/round1_imaging_scorecard.md):
+
+  | Run | 80–250 ns | n_sat at 150 ns | L730/L300 | τ | shock |
+  |---|---:|---:|---:|---:|---:|
+  | it17_a0125 (accepted round 1 step) | 0.32 | 642 | 0.178 | 228 | 0.083 |
+  | it17_a050 | 0.26 | 382 | 0.178 | 247 | 0.153 (fails the shock limit) |
+  | it15 | 0.25 | 480 | 0.201 | 253 | 0.096 |
+
+  it15 stays the reference. The accepted step trades a slightly brighter early phase for a faster late decay: the familiar two-cycle direction.
+- **Waiting for:** it15_eps (2^-10), which tests whether the sensitivity has a floor, and the T087 restarts.
+
+## 2026-12-12 15:20 (UTC+8): T083 eps (α = 2^-10) confirms a sensitivity floor; transmission defect is already at the floor
+- **Results** (results/T083/T083-eps.md). An input step of 1/1024 of the defect changes the output by ‖ΔF‖/‖F−x‖:
+  - transmission 1.20 overall (early 0.09, late 1.20);
+  - pressure 0.36 overall (early 0.14, late 0.36).
+
+  The gains are 1230 and 368, with correlation −0.09 and −0.38. Stage 0 on eps: no trigger (0.075). F is deterministic (T083 obs).
+- **Reading.** The late plume (> 30 ns) is hypersensitive: a 0.1% change of the target input changes late transmission by more than the whole current defect, and late pressure by about a third of it. So:
+  - the A7 transmission defect is already at the map's intrinsic floor;
+  - the pwall defect (0.457) is about 3× the floor (~0.16 in the same norm);
+  - pointwise convergence of the late fields is not attainable by ANY relaxation or windowing scheme. This is a property of the coupled dynamics, not of the iteration.
+- **Next (T088):**
+  - a genuine convergence record and A7 score for eps;
+  - the A8 noise floor: target response at F(eps) vs F(it15), showing whether the physical observables (absorbed energy, PE/Knight mass, impulse) are stable under this floor;
+  - the last allowed diagnostic hydro run, α = 2^-13, to confirm the plateau.
+- **Then** a scheme decision with astra and the user: define convergence relative to the measured floor (pre-registered, not tuned). The windowed implementation is deferred until this is settled, because windowing cannot beat an intrinsic floor.
+
+## 2026-12-12 17:25 (UTC+8): T087 restart equivalence PASSES; eps record recovery rule
+- **T087** (it15 inputs, v1x9, 16 ranks, 60 ns; restarts at 20 and 40 ns):
+  - final dumps bit-identical (all 10 fields, same SHA), with the same dt and step;
+  - stitched budget, all 16 surftrans rank histories and the parcel history reproduce the reference row for row.
+  - The `lip_restart` header marker (0 vs 1) and ~1e-17 differences in sidecar scalars have no effect on any state or history.
+  - **Verdict: v1x9 restart is exactly equivalent at these cut points.**
+  - Untested: wall-opening and closure cuts, and rollback after a rejected sibling. Those are needed before a windowed production scheme.
+- **eps convergence record.** No job exit record exists, because it was launched outside the batch driver. Authorised recovery rule for DIAGNOSTIC runs only:
+  - returncode = 0 iff every rank log ends with PLUTO's normal completion line AND budget.csv ends at tstop;
+  - all other fields from the production batch convergence-check code path;
+  - the record is marked `"returncode_source": "rank-log recovery (diagnostic)"`.
+  - It applies to eps and eps13. It is never valid for chain trials.
+
+## 2026-12-12 17:50 (UTC+8): T088: the physical observables also sit above the A8 thresholds at the 2^-10 floor
+- **eps record** (rank-log recovery, diagnostic): A7 Φ 0.0453; same-run energy mismatch −22.4% (it15: −6.5%); mass change −0.24%.
+- **A8 noise floor** (target-only solve, y2 = F(eps) vs y1 = F(it15), both harnesses exact):
+  - D_qabs = 0.200 (A8 threshold 0.05);
+  - D_M = 0.293 (threshold 0.10; PE 0.271, Knight 0.022);
+  - ring impulse ratio = 0.126 (threshold 0.10).
+- **Reading:**
+  - A 2^-10 input change moves absorbed energy by 20%, target mass flux by 29% (mostly PE) and the hydro's absorbed energy by about 16 points.
+  - Every A7 and A8 threshold (energy 5%, D_qabs 5%, D_M 10%, impulse 10%, pwall 0.10) is BELOW the map's own response to a 0.1% input change, so neither gate can be met by any deterministic iteration.
+  - In these measures the chain states it15, it16 and it17_a0125 (energy −6.5%, +5.8%, +0.9%) are statistically indistinguishable.
+- **Decision:**
+  - Prepare a floor-relative convergence definition (draft A9) with astra 1212-F. The floor comes from the diagnostic ensemble: eps, eps13, and the T089 decomposition replays.
+  - Declare it only after the ensemble is complete and the user has been told; the meaning of "converged" changes.
+  - No new chain dispatch.
+
+## 2026-12-12 18:10 (UTC+8): astra 1212-E/F: corrections, and a milestone decision for the user
+- **Correction to 15:20 and 17:50 (1212-F, 1212-E).**
+  - In native A7 units the 2^-10 transmission change is RMS 0.032, BELOW the 0.05 gate.
+  - The 0.36 pressure response is annulus-time weighted, so it cannot be multiplied into the unweighted pwall gate.
+  - It is therefore NOT established that every A7 threshold lies below the floor.
+  - More important: it15's own input→output target-mass defect (D_M 2.24) is about 7.6× the ε pair distance (0.29). So there is a SYSTEMATIC coupling inconsistency well above the measured sensitivity. The coupling is not "at the floor"; my earlier phrasing is withdrawn. One direction and one step size cannot rule out convergence under other schemes.
+- **1212-F (A9 design).**
+  - Keep it15 as the reference realisation and report the measured sensitivity.
+  - A proper floor needs local ensembles: 32 directions × 2 amplitudes = 64 diagnostic hydros per base, 128 for two bases. That is far beyond the current authorisation.
+  - With the remaining 3 chain slots, the defensible verdict today is "finite-amplitude sensitivity measured; convergence unestablished".
+  - No physics impact.
+- **1212-E (6-hourly; metrics + batch).** Archived round decisions reproduced; 115 tests pass.
+  - Blockers, all in acceptance tooling that is idle while the chain is on hold. They are deferred until the user picks a direction, and must be fixed before any new acceptance:
+    - `invalid` evidence is not tied to a job record;
+    - the inventory is reconciled only against rounds present in the chain;
+    - the Stage 0 external SHA comes from the caller;
+    - a degenerate time axis can yield support 1 or NaN;
+    - the a8 source is bound by directory name;
+    - the chain `score` accepts the diagnostic recovery marker and trusts the record's energy %.
+  - Provenance discrepancy to resolve: T080's replay verification records source `f4f3f72c…`, while the analysis used `02d40ee2…`. The it15 own-source Stage 0 (no trigger, 0.076) makes the observation conclusion robust either way.
+  - Majors logged: dispatch cap reservation, duplicate binary field names, harness code digest, campaign snapshot, dt < Δt evidence, PE cumulative monotonicity, image summary P1/P2 on radiance, and the norm mismatch in my floor claim.
+- **Milestone.** The direction now needs the user. See the 18:00 report: (A) close with it15 plus a sensitivity report; (B) causal windowed coupling (restart qualified) plus a pilot floor ensemble; (C) a PE-switch physics revision, which needs the user's approval.
+
+## 2026-12-13 00:20 (UTC+8): USER DECISION: option A (close with it15 plus a sensitivity report)
+- **User reply (verbatim):** "A".
+- P2-SR is closed:
+  - no further chain dispatch;
+  - the last accepted step stays round 1 α = 1/8 (it17_a0125);
+  - verdicts: A7 not converged (pwall); A8 not evaluable prospectively; "finite-amplitude sensitivity measured; convergence unestablished".
+- **Reference result:** T078 r3 it15 (v1x9).
+- **Running diagnostics allowed to finish:** eps13 (2^-13) and T089 np8/np32 (decomposition). They feed the sensitivity report. No other hydro.
+- **Deliverable:** results/FINAL/it15_closure_report.md, with frames first, then reproducibility, sensitivity, the source of the systematic defect, and open issues.
+- The 6-hourly reviews continue per charter. Acceptance-tool blockers are moot while the chain is closed; they are listed as open in the report.
+
+## 2026-12-13 00:35 (UTC+8): PAUSED by the user
+- **User (verbatim):** "完成收尾工作后暂停一切工作站巡检及你的指挥工作，等我与老师进一步沟通后我会再唤醒你并继续。"
+- **Cloud side:**
+  - the hourly-report, 4-hourly fallback and 6-hourly review crons are deleted;
+  - the handoff watcher is stopped.
+- **Workstation:**
+  - Codex lets eps13 and T089 finish, pushes their results (results/T083/T083-eps13.md, results/T089/T089.md), then stops its heartbeat;
+  - no new jobs.
+- **Pending when resumed:**
+  - read eps13, T089 and astra 1213-A (target/model + build; whether the PE burst is partly numerical);
+  - add them to the closure report §4 and §6.

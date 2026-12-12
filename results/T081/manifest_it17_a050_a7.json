@@ -1,0 +1,15 @@
+{
+  "run": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it17_a050/it17",
+  "seed": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it16",
+  "alpha": 0.5,
+  "hashes": {
+    "npz": "d2fa6ae2e36daef0c0b45a33457218d34d3ce896bf4a3fd1367a5ddf8a639a2f",
+    "bin": "40c277dd0358b526813a57d03773ff3f75c469d385ee56aea2a896aba382fd73",
+    "deployed_bin": "40c277dd0358b526813a57d03773ff3f75c469d385ee56aea2a896aba382fd73",
+    "ini": "dc9ec91ac6070f177a1a91bfd6def9bbdc3b4e4968a871a2f54e46b74f320d71"
+  },
+  "parent_digest": "9e7759ebd3d395727beaf39595da1fa2d14a1c4ea0bc0f9843c2833f9c7b1259",
+  "max_err_trans": 1.1102230246251565e-16,
+  "max_err_pwall_Pa": 1.1920928955078125e-07,
+  "binding": "7327996a085e7fa345dfa0a539484c04134476679007f62b0174d85924b2c354"
+}

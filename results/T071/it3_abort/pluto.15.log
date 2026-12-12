@@ -1,0 +1,236 @@
+
+   ___  __   __  ____________   
+  / _ \/ /  / / / /_  __/ __ \ 
+ / ___/ /__/ /_/ / / / / /_/ /  
+/_/  /____/\____/ /_/  \____/   
+=============================    v. 4.4-patch4 (Jun 2026)  
+
+> System:
+
+  sysconf.out file not found... 
+
+  - Basic data type size (Bytes):
+    o sizeof (char)     = 1
+    o sizeof (uchar)    = 1
+    o sizeof (uint16_t) = 2
+    o sizeof (short)    = 2
+    o sizeof (ushort)   = 2
+    o sizeof (int)      = 4
+    o sizeof (long)     = 4
+    o sizeof (*int)     = 8
+    o sizeof (float)    = 4
+    o sizeof (double)   = 8
+    o sizeof (*double)  = 8
+
+  - Structure data type (Bytes):
+    o sizeof (cmdLine)    = 64
+    o sizeof (Data)       = 272
+    o sizeof (Grid)       = 1024
+    o sizeof (Float_Vect) = 12
+    o sizeof (Image)      = 856
+    o sizeof (Output)     = 1768
+    o sizeof (RGB)        = 3
+    o sizeof (Runtime)    = 47008
+    o sizeof (Restart)    = 128
+    o sizeof (timeStep)   = 144
+    o sizeof (RBox)       = 112
+    o sizeof (State)      = 128
+    o sizeof (Sweep)      = 568
+
+> Local time:       Sun Dec 06 20:19:08 2026
+
+> Cmd line args:    -dec 32 1 
+
+> Header configuration:
+
+  PHYSICS:          HD
+  DIMENSIONS:       2
+  GEOMETRY:         Cylindrical
+  BODY_FORCE:       NO
+  RECONSTRUCTION:   Linear  (Primitive lim)
+  TIME STEPPING:    Runge-Kutta II
+  TRACERS:          2
+  VARIABLES:        7
+  ENTROPY_SWITCH:   NO
+  LOADED MODULES:
+
+  ROTATION:         NO
+  EOS:              PVTE_LAW
+  DIFFUSION TERMS:  Thermal Conduction [RKL]
+
+> Runtime configuration (pluto.ini):
+
+  +----------------------------------------------------------
+  | [Grid]
+  | 
+  | X1-grid    3  0.0  120  u  30.0  48  u  150.0  80  s  1200.0
+  | X2-grid    3  0.0  80  u  20.0  80  u  100.0  110  s  1500.0
+  | X3-grid    1  0.0  1  u  1.0
+  | 
+  | [Chombo Refinement]
+  | 
+  | Levels 4
+  | Ref_ratio 2 2 2 2 2
+  | Regrid_interval 2 2 2 2
+  | Refine_thresh 0.3
+  | Tag_buffer_size 3
+  | Block_factor 8
+  | Max_grid_size 64
+  | Fill_ratio 0.75
+  | 
+  | [Time]
+  | 
+  | CFL 0.3
+  | CFL_max_var 1.1
+  | tstop 800
+  | rmax_par 1000
+  | first_dt 1.e-5
+  | 
+  | [Solver]
+  | 
+  | Solver hllc
+  | 
+  | [Boundary]
+  | 
+  | X1-beg axisymmetric
+  | X1-end outflow
+  | X2-beg reflective
+  | X2-end outflow
+  | X3-beg outflow
+  | X3-end outflow
+  | 
+  | [Static Grid Output]
+  | 
+  | uservar 3 T qlas qrad
+  | dbl 2.5 -1 single_file
+  | flt -1.0 -1 single_file
+  | vtk -1.0 -1 single_file
+  | tab -1.0 -1
+  | ppm -1.0 -1
+  | png -1.0 -1
+  | log 1000
+  | analysis 0.5 -1
+  | 
+  | [Particles]
+  | 
+  | Nparticles 0 -1
+  | particles_dbl 1.0 -1
+  | particles_flt -1.0 -1
+  | particles_vtk -1.0 -1
+  | particles_tab -1.0 -1
+  | 
+  | [Parameters]
+  | 
+  | E_PULSE      0.0004
+  | D_BEAM       2.2e-05
+  | FWHM         6e-08
+  | T_PEAK       5.467847186e-08
+  | NEC_LIMIT    0
+  | P_AMB        101325
+  | T_AMB        293.15
+  | SRC_ON       1
+  | T_FLOOR      293.15
+  | DROP_M       6.901247299e-12
+  | DROP_TCAP    7020
+  | DROP_LV      4730000
+  | DROP_T0      8.467847186e-08
+  | DROP_T1      3e-07
+  | BACKP        1
+  | BD_ON        1
+  | SIG_EN       1e-19
+  | LOTZ_A       4.5e-18
+  | DROP_TB      2835
+  | VMOM         0
+  | DROP_VD      344
+  | DROP_TPL     0
+  | DROP_A0      3.526919275e-06
+  | DROP_RL      8000
+  | COND_SIG     1
+  | COND_TB      2835
+  | PULSE_TAB    0
+  | CROWN_ON     1
+  | CRATER_D     3.732189709
+  | CRATER_R     10.76086957
+  | CROWN_W      3.732189709
+  | CROWN_TB     0
+  +---------------------------------------------------------
+
+> Generating grid...
+
+     - Stretched grid on dim 0 (ratio: 1.034403)
+     - Stretched grid on dim 1 (ratio: 1.036182)
+  Global grid:
+  X1: [   0.0000, 1200.0000],    248 point(s), 3 ghosts
+  X2: [   0.0000, 1500.0000],    270 point(s), 3 ghosts
+
+  Local grid:
+  X1: [  30.0000,  50.0000],      8 point(s); 3 ghosts; Active zones = [3, 10]
+  X2: [   0.0000, 1500.0000],    270 point(s); 3 ghosts; Active zones = [3, 272]
+
+> Memory allocation
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 32
+> Proc size:            8 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+> Writing file #1 (dbl) to disk...
+> Writing file #2 (dbl) to disk...
+> Writing file #3 (dbl) to disk...
+> Writing file #4 (dbl) to disk...
+> Writing file #5 (dbl) to disk...
+> Writing file #6 (dbl) to disk...
+> Writing file #7 (dbl) to disk...
+> Writing file #8 (dbl) to disk...
+> Writing file #9 (dbl) to disk...
+> Writing file #10 (dbl) to disk...
+step:1000; t = 2.6536e+001; dt = 1.0474e-003; 3.3 %
+! lip vmax: step 1000 [i,j=3,4] |v|=1.123e-003 m/s vr=1.123e-003 vz=1.064e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 4.108118, Nrkl = 2]
+> Writing file #11 (dbl) to disk...
+step:2000; t = 2.7777e+001; dt = 1.8400e-003; 3.5 %
+! lip vmax: step 2000 [i,j=3,4] |v|=1.491e-003 m/s vr=1.491e-003 vz=1.181e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 2.498621, Nrkl = 2]
+step:3000; t = 2.9301e+001; dt = 1.5238e-003; 3.7 %
+! lip vmax: step 3000 [i,j=3,4] |v|=2.094e-003 m/s vr=2.094e-003 vz=1.296e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 2.725608, Nrkl = 4]
+> Writing file #12 (dbl) to disk...
+step:4000; t = 3.0463e+001; dt = 1.4325e-003; 3.8 %
+! lip vmax: step 4000 [i,j=3,4] |v|=2.700e-003 m/s vr=2.700e-003 vz=1.344e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 3.374596, Nrkl = 4]
+step:5000; t = 3.1811e+001; dt = 1.3950e-003; 4.0 %
+! lip vmax: step 5000 [i,j=3,4] |v|=3.604e-003 m/s vr=3.604e-003 vz=1.324e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 3.332188, Nrkl = 4]
+> Writing file #13 (dbl) to disk...
+step:6000; t = 3.3128e+001; dt = 1.3596e-003; 4.1 %
+! lip vmax: step 6000 [i,j=3,3] |v|=2.585e+003 m/s vr=2.585e+003 vz=3.467e+001 rho=3.775e+000 T=3.652e+003
+! lip dt-limit: step 6000 kind 3 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=3.775e+000 T=3.652e+003 rhoe=1.474e+007 q=-1.028e+005 dt_src=4.533e-010 s
+           [Mach = 3.461266, Nrkl = 4]
+step:7000; t = 3.4408e+001; dt = 1.3237e-003; 4.3 %
+! lip vmax: step 7000 [i,j=3,3] |v|=2.622e+003 m/s vr=2.622e+003 vz=-3.647e+001 rho=4.299e+000 T=3.136e+003
+! lip dt-limit: step 7000 kind 3 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=4.299e+000 T=3.136e+003 rhoe=1.306e+007 q=-1.542e+006 dt_src=4.891e-010 s
+           [Mach = 3.623285, Nrkl = 4]
+> Writing file #14 (dbl) to disk...
+step:8000; t = 3.5656e+001; dt = 1.2926e-003; 4.5 %
+! lip vmax: step 8000 [i,j=3,35] |v|=2.649e+003 m/s vr=2.644e+003 vz=-1.582e+002 rho=3.557e-001 T=2.043e+004
+           [Mach = 3.912923, Nrkl = 5]
+step:9000; t = 3.6877e+001; dt = 1.2670e-003; 4.6 %
+! lip vmax: step 9000 [i,j=3,34] |v|=4.931e+003 m/s vr=4.870e+003 vz=-7.730e+002 rho=2.001e-001 T=3.633e+004
+           [Mach = 4.395606, Nrkl = 5]
+> Writing file #15 (dbl) to disk...
+! PrimToCons(): E = NaN, rhoe = 1.#QOe+000, T = 1.000e+000
+! Abort

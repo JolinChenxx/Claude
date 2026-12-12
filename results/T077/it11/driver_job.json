@@ -1,0 +1,9 @@
+﻿{
+    "id":  "T077_pe2_thin_it11",
+    "pid":  44304,
+    "cmd":  "set \"PYTHONPATH=D:\\Codex\\2026-11-11\\wo\\outputs\\Claude\\src\"\u0026\u0026 set \"PYTHONUTF8=1\"\u0026\u0026 set \"PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%\"\u0026\u0026 \"D:\\sim_tools\\envs\\lipsim\\python.exe\" -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T077_preflight\\T077_it11.yaml",
+    "threads":  1,
+    "commit":  "2d0f5ce1",
+    "started":  "2026-12-09T23:15:13",
+    "dir":  "D:\\sim_runs\\T077_pe2_thin_it11"
+}

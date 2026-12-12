@@ -1,0 +1,21 @@
+{
+  "source": "D:\\sim_runs\\T087\\ref60",
+  "destination": "D:\\sim_runs\\T087\\restart20",
+  "restart_index": 8,
+  "time_ns": 19.99618,
+  "step": 287,
+  "restart_record_offset": 1024,
+  "restart_record_bytes": 128,
+  "checkpoint_bytes": 4060800,
+  "capture_attempt": 1,
+  "hashes": {
+    "data": "46d6a7c0e48e87be8136688cd9139cbeb8d34c7d46fed50152492c1f20c24111",
+    "lip_restart": "fadc200861a36ab63038648b19b8ba26ee3f35f63d32430f05bc269bab9d8d18",
+    "restart.out": "fe2e232cc4b58d38c578a1400dea94cf5534d4e1d93c1873775d03a47a6cf19a",
+    "dbl.out": "d265a68828cc8faa52cae5e2c334e4066d51dfcbc510428c95e0e7fd3947c8ea",
+    "budget.csv": "5c141ba289d3c1413f98bac4bcb0812fb61210a88c8d42ae1b1933982b70169c",
+    "droplets.csv": "ef33041c35ecf749ff0dc3760f169db3b89f910f6028eede20821d234a502576"
+  },
+  "surface_prefix_files": 16,
+  "lip_restart_header": "LIPRST1 7 19.996179265293897 19.983239787997093 0 0 0"
+}

@@ -1,0 +1,191 @@
+{
+  "seed": {
+    "run": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it15",
+    "digest": "2f9c711ac3e17bee8aa105217e1f45d65d4b53e7ddeab3f5a63d85a20343651a",
+    "identity": {
+      "seed": true
+    },
+    "history": {
+      "tstop_ns": 800.0,
+      "analysis_dt_ns": 0.5,
+      "n_budget": 1602,
+      "n_feedback": 1601,
+      "procs": 16
+    },
+    "ledger": {
+      "Cu_closure": 6.742120161101581e-06,
+      "pe_mass_unplaced": 0.0,
+      "pe_ekin_unplaced": 0.0,
+      "pass": true
+    },
+    "Phi": 0.04903996956255102,
+    "rms_trans_defect": 0.026606057829579095,
+    "rms_p_over_pstar": 0.04903996956255102,
+    "pwall_rel_l2": 0.4569867064847324,
+    "pwall_max_diff_Pa": 792736527.5359473,
+    "fill_fraction_annulus_time": 0.0006250000000000022,
+    "abs_diff_pct_same_run": -6.516313263121997,
+    "vapour_mass_kg": 1.7332066751974225e-12,
+    "record_sha256": "89fe969aca03105f4f7bb01e437fed44e91d7c7c3732f08e1a6ac9059abcf097"
+  },
+  "rounds": [
+    {
+      "base": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it15",
+      "trials": {
+        "0.5": {
+          "run": "d:/sim_runs/t081_a050_r2/pe2_thin_g0wr_v1x9_r3/it16",
+          "digest": "cd56217aedab6753379ae9632f7e43929139d411a6ce6d8314be3ffb177ed6d3",
+          "identity": {
+            "parent": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it15",
+            "alpha": 0.5,
+            "parent_digest": "2f9c711ac3e17bee8aa105217e1f45d65d4b53e7ddeab3f5a63d85a20343651a",
+            "input_hashes": {
+              "npz": "a0354f8516cd625fc934b46c388bfcb1e4d38f1c23ee6ac68a67efc61b30f8ff",
+              "bin": "f8927e67e1bac42b5108af75fd16c8b5a153f68da75f12ef71f42085d96aed6f",
+              "deployed_bin": "f8927e67e1bac42b5108af75fd16c8b5a153f68da75f12ef71f42085d96aed6f",
+              "ini": "e682c6e834e4f891efbb3af26b9fec2b338c3db8418232f67442841beac047cb"
+            }
+          },
+          "history": {
+            "tstop_ns": 800.0,
+            "analysis_dt_ns": 0.5,
+            "n_budget": 1602,
+            "n_feedback": 1601,
+            "procs": 16
+          },
+          "ledger": {
+            "Cu_closure": 1.3770945911116431e-05,
+            "pe_mass_unplaced": 0.0,
+            "pe_ekin_unplaced": 0.0,
+            "pass": true
+          },
+          "Phi": 0.07938085089816385,
+          "rms_trans_defect": 0.0389797016974119,
+          "rms_p_over_pstar": 0.07938085089816385,
+          "pwall_rel_l2": 0.567414108369172,
+          "pwall_max_diff_Pa": 1140948657.4135537,
+          "fill_fraction_annulus_time": 0.0006250000000000022,
+          "abs_diff_pct_same_run": -37.28739735912209,
+          "vapour_mass_kg": 2.246890200913997e-12,
+          "record_sha256": "7756035fbf6f9b4253db322148d3c0c1e33f9771bff9b51c0406fbfbd135538e"
+        },
+        "0.25": {
+          "run": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it16",
+          "digest": "9e7759ebd3d395727beaf39595da1fa2d14a1c4ea0bc0f9843c2833f9c7b1259",
+          "identity": {
+            "parent": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it15",
+            "alpha": 0.25,
+            "parent_digest": "2f9c711ac3e17bee8aa105217e1f45d65d4b53e7ddeab3f5a63d85a20343651a",
+            "input_hashes": {
+              "npz": "d4292a972034ea1b62a2fc52cc48eedf3effc253f6a0487f9b216386952c9536",
+              "bin": "6b891d35255ba9639d36883c9e34b65b146782b9cfdc8ece87416cff9d3cbccd",
+              "deployed_bin": "6b891d35255ba9639d36883c9e34b65b146782b9cfdc8ece87416cff9d3cbccd",
+              "ini": "cf32faf7ce07d8f6690cb61e85fc243495975514abfb92a540fabce68383420d"
+            }
+          },
+          "history": {
+            "tstop_ns": 800.0,
+            "analysis_dt_ns": 0.5,
+            "n_budget": 1602,
+            "n_feedback": 1601,
+            "procs": 16
+          },
+          "ledger": {
+            "Cu_closure": 3.511249057120841e-06,
+            "pe_mass_unplaced": 0.0,
+            "pe_ekin_unplaced": 0.0,
+            "pass": true
+          },
+          "Phi": 0.044854716248902755,
+          "rms_trans_defect": 0.024203607318538895,
+          "rms_p_over_pstar": 0.044854716248902755,
+          "pwall_rel_l2": 0.4600864748394061,
+          "pwall_max_diff_Pa": 881845584.6831579,
+          "fill_fraction_annulus_time": 0.0006250000000000022,
+          "abs_diff_pct_same_run": 5.755728626699375,
+          "vapour_mass_kg": 1.6042198825455332e-12,
+          "record_sha256": "510dbfabf1dbe91c1d5ea9ff67fe6c5d576802ddff567bbf7d97a707157e4563"
+        },
+        "0.125": {
+          "run": "d:/sim_runs/t081_a0125_r2/pe2_thin_g0wr_v1x9_r3/it16",
+          "digest": "44fbcffddee13a68f730b110eaf4748a4d160e5eb11657dd2b9ddba27655b5ef",
+          "identity": {
+            "parent": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it15",
+            "alpha": 0.125,
+            "parent_digest": "2f9c711ac3e17bee8aa105217e1f45d65d4b53e7ddeab3f5a63d85a20343651a",
+            "input_hashes": {
+              "npz": "586bfe5a0961c27f5bf322579567d5467a6bed8a29c18d5227891f8bf1e0e9bd",
+              "bin": "54b3c7f0e09879c18114e4156908412f9a1856a454826f3aa17aa3318ee26708",
+              "deployed_bin": "54b3c7f0e09879c18114e4156908412f9a1856a454826f3aa17aa3318ee26708",
+              "ini": "6726e069fc710d0e8db5198da9863158328363da9ac6d8b4b350a8165efc7630"
+            }
+          },
+          "history": {
+            "tstop_ns": 800.0,
+            "analysis_dt_ns": 0.5,
+            "n_budget": 1602,
+            "n_feedback": 1601,
+            "procs": 16
+          },
+          "ledger": {
+            "Cu_closure": 3.5652911149917127e-06,
+            "pe_mass_unplaced": 0.0,
+            "pe_ekin_unplaced": 0.0,
+            "pass": true
+          },
+          "Phi": 0.037347168004656664,
+          "rms_trans_defect": 0.021147087692974527,
+          "rms_p_over_pstar": 0.037347168004656664,
+          "pwall_rel_l2": 0.42571954659219197,
+          "pwall_max_diff_Pa": 654569708.7713727,
+          "fill_fraction_annulus_time": 0.0006250000000000022,
+          "abs_diff_pct_same_run": 12.56047023851885,
+          "vapour_mass_kg": 1.4287694399321726e-12,
+          "record_sha256": "090b924cf27bfd75ff1dc8faf85789a940ec7fedc37614e14c8b09d4f1cb85a7"
+        }
+      }
+    },
+    {
+      "base": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it16",
+      "trials": {
+        "0.25": {
+          "run": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it17",
+          "digest": "73e5a95e2751ef458c553735e8200da8844c36327a4ee433390449d24ccf3e34",
+          "identity": {
+            "parent": "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it16",
+            "alpha": 0.25,
+            "parent_digest": "9e7759ebd3d395727beaf39595da1fa2d14a1c4ea0bc0f9843c2833f9c7b1259",
+            "input_hashes": {
+              "npz": "4b31bff3c31fb74acd00ca9c88f9d5cef7a36af89d5d8a41cb0e6cfb4b53da4f",
+              "bin": "b9b727dc50d3211c9a30cacc6e5a6a0d7bde72f468854c55e987538d13fb66d3",
+              "deployed_bin": "b9b727dc50d3211c9a30cacc6e5a6a0d7bde72f468854c55e987538d13fb66d3",
+              "ini": "87e03372cece696f076c18f67441296eef040995a9873cf65aab19c308e47194"
+            }
+          },
+          "history": {
+            "tstop_ns": 800.0,
+            "analysis_dt_ns": 0.5,
+            "n_budget": 1602,
+            "n_feedback": 1601,
+            "procs": 16
+          },
+          "ledger": {
+            "Cu_closure": 6.220962991950888e-06,
+            "pe_mass_unplaced": 0.0,
+            "pe_ekin_unplaced": 0.0,
+            "pass": true
+          },
+          "Phi": 0.05830682408914046,
+          "rms_trans_defect": 0.02867766127029215,
+          "rms_p_over_pstar": 0.05830682408914046,
+          "pwall_rel_l2": 0.49432495288773903,
+          "pwall_max_diff_Pa": 998292871.1792147,
+          "fill_fraction_annulus_time": 0.0006250000000000022,
+          "abs_diff_pct_same_run": -21.581073818132623,
+          "vapour_mass_kg": 1.7763759592617687e-12,
+          "record_sha256": "433a7133325e2ffccee7e304b036382f265cbed6bca7bb30022e92fce440fadf"
+        }
+      }
+    }
+  ]
+}
