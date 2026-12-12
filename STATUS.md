@@ -1,4 +1,8 @@
-﻿## 2026-12-12 17:42:20 +08:00 | PlasmaPlume heartbeat
+## 2026-12-12 17:57 +08:00 | T089 decomposition replay blocker
+- Launched the requested observer-on T089 16-rank `-dec 8 2` and 32-rank default replays; each initial attempt and retry exited 1 at step 0 with `! LipSource: run with -dec N 1 (full z columns per rank)`. No bypass or data deletion; T089 report/handoff pushed on ws (`e7566f08`). No T089 run remains active; task awaits Claude's decomposition decision.
+- T088 items 1–2 were already completed and handed off (`results/T088/T088-a8floor.md`, ws `8ab285be`). Monitor exit 10: new T089 failures; T083_eps13 at 68.50 ns, last write 7 min ago; its 16-rank run is retained. No other physics job started.
+
+## 2026-12-12 17:42:20 +08:00 | PlasmaPlume heartbeat
 - Read-only monitor.py exit 0 (EVENTS none); no newly unacknowledged event/card confirmed, so no status escalation. Existing handoffs/cards are prior outstanding items; no work claimed.
 - Active: 16 PLUTO ranks; sampled CPU use ~14.6/64 physical cores; no visible imaging/benchmark workers. Active run latest t_ns not reliably identified; T081 a050 last observed at 60.50 ns (other discovered budgets are completed/stale).
 - No job or ws writes; untracked outputs untouched.
