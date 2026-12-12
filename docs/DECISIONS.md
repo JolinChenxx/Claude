@@ -1640,3 +1640,14 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - Provenance discrepancy to resolve: T080's replay verification records source `f4f3f72c…`, while the analysis used `02d40ee2…`. The it15 own-source Stage 0 (no trigger, 0.076) makes the observation conclusion robust either way.
   - Majors logged: dispatch cap reservation, duplicate binary field names, harness code digest, campaign snapshot, dt < Δt evidence, PE cumulative monotonicity, image summary P1/P2 on radiance, and the norm mismatch in my floor claim.
 - **Milestone.** The direction now needs the user. See the 18:00 report: (A) close with it15 plus a sensitivity report; (B) causal windowed coupling (restart qualified) plus a pilot floor ensemble; (C) a PE-switch physics revision, which needs the user's approval.
+
+## 2026-12-13 00:20 (UTC+8): USER DECISION: option A (close with it15 plus a sensitivity report)
+- **User reply (verbatim):** "A".
+- P2-SR is closed:
+  - no further chain dispatch;
+  - the last accepted step stays round 1 α = 1/8 (it17_a0125);
+  - verdicts: A7 not converged (pwall); A8 not evaluable prospectively; "finite-amplitude sensitivity measured; convergence unestablished".
+- **Reference result:** T078 r3 it15 (v1x9).
+- **Running diagnostics allowed to finish:** eps13 (2^-13) and T089 np8/np32 (decomposition). They feed the sensitivity report. No other hydro.
+- **Deliverable:** results/FINAL/it15_closure_report.md, with frames first, then reproducibility, sensitivity, the source of the systematic defect, and open issues.
+- The 6-hourly reviews continue per charter. Acceptance-tool blockers are moot while the chain is closed; they are listed as open in the report.
