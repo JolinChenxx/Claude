@@ -1,4 +1,7 @@
-﻿## 2026-12-12 15:12:35 +08:00 | T087 / T083 read-only heartbeat
+## 2026-12-12 15:36 +08:00 | T088 / T087
+- T087 restart20/restart40 both reached 60 ns, exit 0. Final dumps, all 10 stored fields, budget histories, surftrans segments and parcel histories match ref60 exactly; direct wall-mask artifact absent and lip_restart marker differs. Report/handoff pushed (ws 2827c554).
+- T088 eps13 dispatch passed; 16-rank v1x9o observer-on job T083_eps13 running (latest budget tail follows; score/A8 items blocked by missing it15_eps job exit record/convergence_check, handoff pushed ws b72114b8). t_ns=2.499981e+001.
+## 2026-12-12 15:12:35 +08:00 | T087 / T083 read-only heartbeat
 - monitor.py exit 10; queued one concise actionable update to the main thread: T081 initial trials DEAD, T083 it16_obs stalled at 29.499 ns, T087 ref60 completed. Existing handoffs were already present; no newly ready T07* card found on origin/ws.
 - No confirmed live PLUTO/imaging workers in the filtered process snapshot; measured aggregate host CPU at the sample was 0% (transient snapshot). Latest active T087 budgets: restart20=19.996 ns, restart40=39.999 ns; ref60=60 ns. No ws/job/data changes; untracked artifacts left untouched.
 
