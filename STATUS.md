@@ -1,3 +1,6 @@
+## 2026-12-12 14:40 +08:00 | task: none (routine heartbeat)
+- Monitor exit 0, EVENTS none (84 known); no new actionable event. Existing T077/T079/T081–T083/T086–T087 handoffs remain; no newly ready task established.
+- 32 PLUTO ranks across two launchers; capacity.py and T080 stage0 workers active. T087 restart20/restart40 were running at last detailed check (37.999/45.999 ns); no job/data changes.
 ## 2026-12-12 14:28 +08:00 | T087 restart-equivalence progress
 - `monitor.py` exit 10 printed numerous historical/job alerts; no isolated new actionable T074+ event confirmed. No new handoff/card transition; existing T077–T087 notes remain.
 - T087 ref60 finished at 60 ns. restart20 and restart40 remain running: latest segment budgets 37.999 and 45.999 ns, respectively; 32 PLUTO ranks across two MPI launchers. CPU use not remeasured. No job stopped or data changed.
