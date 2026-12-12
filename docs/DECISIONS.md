@@ -1617,3 +1617,26 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - Prepare a floor-relative convergence definition (draft A9) with astra 1212-F. The floor comes from the diagnostic ensemble: eps, eps13, and the T089 decomposition replays.
   - Declare it only after the ensemble is complete and the user has been told; the meaning of "converged" changes.
   - No new chain dispatch.
+
+## 2026-12-12 18:10 (UTC+8): astra 1212-E/F: corrections, and a milestone decision for the user
+- **Correction to 15:20 and 17:50 (1212-F, 1212-E).**
+  - In native A7 units the 2^-10 transmission change is RMS 0.032, BELOW the 0.05 gate.
+  - The 0.36 pressure response is annulus-time weighted, so it cannot be multiplied into the unweighted pwall gate.
+  - It is therefore NOT established that every A7 threshold lies below the floor.
+  - More important: it15's own input→output target-mass defect (D_M 2.24) is about 7.6× the ε pair distance (0.29). So there is a SYSTEMATIC coupling inconsistency well above the measured sensitivity. The coupling is not "at the floor"; my earlier phrasing is withdrawn. One direction and one step size cannot rule out convergence under other schemes.
+- **1212-F (A9 design).**
+  - Keep it15 as the reference realisation and report the measured sensitivity.
+  - A proper floor needs local ensembles: 32 directions × 2 amplitudes = 64 diagnostic hydros per base, 128 for two bases. That is far beyond the current authorisation.
+  - With the remaining 3 chain slots, the defensible verdict today is "finite-amplitude sensitivity measured; convergence unestablished".
+  - No physics impact.
+- **1212-E (6-hourly; metrics + batch).** Archived round decisions reproduced; 115 tests pass.
+  - Blockers, all in acceptance tooling that is idle while the chain is on hold. They are deferred until the user picks a direction, and must be fixed before any new acceptance:
+    - `invalid` evidence is not tied to a job record;
+    - the inventory is reconciled only against rounds present in the chain;
+    - the Stage 0 external SHA comes from the caller;
+    - a degenerate time axis can yield support 1 or NaN;
+    - the a8 source is bound by directory name;
+    - the chain `score` accepts the diagnostic recovery marker and trusts the record's energy %.
+  - Provenance discrepancy to resolve: T080's replay verification records source `f4f3f72c…`, while the analysis used `02d40ee2…`. The it15 own-source Stage 0 (no trigger, 0.076) makes the observation conclusion robust either way.
+  - Majors logged: dispatch cap reservation, duplicate binary field names, harness code digest, campaign snapshot, dt < Δt evidence, PE cumulative monotonicity, image summary P1/P2 on radiance, and the norm mismatch in my floor claim.
+- **Milestone.** The direction now needs the user. See the 18:00 report: (A) close with it15 plus a sensitivity report; (B) causal windowed coupling (restart qualified) plus a pilot floor ensemble; (C) a PE-switch physics revision, which needs the user's approval.
