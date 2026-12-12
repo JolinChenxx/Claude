@@ -1,4 +1,7 @@
-﻿## 2026-12-12 16:41:49 +08:00 | PlasmaPlume heartbeat
+## 2026-12-12 16:43 +08:00 | T088 routine heartbeat
+- monitor.py exit 0; EVENTS none. Routine pass only; no handoffs/cards/logs reread and no ready task started because monitor reported no event.
+- T083_eps13 remains running at latest known budget t_ns=44.99997 ns (16 PLUTO ranks); T087 ref60/restart20/restart40 completed. No job/data changes; pre-existing untracked artifacts untouched.
+## 2026-12-12 16:41:49 +08:00 | PlasmaPlume heartbeat
 - monitor.py exit 10: new STALL? T083_eps13 alert (no writes for 67 min); latest budget t_ns=44.0 ns. Queued one actionable update to main thread; existing handoffs only, no new ready card confirmed from origin/ws.
 - 16 PLUTO ranks live (16-rank job); no imaging/benchmark workers evident. Measured utilization: 16/64 cores by active rank count (not instantaneous CPU); no jobs or ws files modified.
 
@@ -29,4 +32,3 @@
 ## 2026-12-12 14:42:27 +08:00 | T087 / T083 read-only heartbeat
 - monitor.py exit 0 (EVENTS none; 84 known). No newly ready T07* card established; existing T077/T079/T081閳ユ彑083/T086閳ユ彑087 handoffs are already present. No new actionable event sent to main thread.
 - Active: T087 restart20=19.996 ns, restart40=39.999 ns; T083 it16_obs=29.499 ns. T087 ref60 reached 60.000 ns; 32 PLUTO ranks live, with capacity and T080 stage0 Python workers. No job or ws data changed; untracked artifacts untouched.
-
