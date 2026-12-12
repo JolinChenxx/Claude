@@ -1,7 +1,7 @@
-﻿## 2026-12-13 01:44:11 +08:00 | PlasmaPlume read-only heartbeat
-- monitor.py exit 0 (EVENTS none; 88 known); no new actionable FINISHED/CRASH/NaN, new handoff, or owner:codex ready T07* card. Fetched origin/ws read-only; no main-thread message queued. No ws writes; untracked artifacts untouched.
-- Active stage: T089 np8 (8/64 PLUTO ranks); np32 completed. No distinct imaging/benchmark worker identified; Python capacity/stage0 workers present. WMI sampled average CPU 52.5% across 2 sockets (~33.6/64 core-equivalents; broad system-wide sample).
-- Latest T089 np8 budget.csv t_ns=362.00 ns (np32=800.00 ns completed).
+﻿## 2026-12-13 02:11:20 +08:00 | PlasmaPlume read-only heartbeat
+- monitor.py exit 0 (EVENTS none; 88 known); no new actionable FINISHED/CRASH/NaN, unacknowledged handoff, or owner:codex ready T07* card. Fetched origin/ws read-only (ws is 2 commits behind); no main-thread message queued. No ws writes; untracked artifacts untouched.
+- Active stage: T089 np8 (8/64 PLUTO ranks), with capacity.py and T080 stage0 Python workers; measured PLUTO use 8/64, no imaging/benchmark worker identified.
+- Latest active T089 np8 budget.csv t_ns=482.494 ns.
 ## 2026-12-13 01:13:13 +08:00 | PlasmaPlume read-only heartbeat
 - Monitor exit 10; reported new actionable monitor findings to main thread (DEAD/FAIL/STALL? rows); no new handoff or owner:codex ready T07 card. No ws writes, jobs/cards unchanged; untracked artifacts untouched.
 - Active stage: T089 np8, 8/64 PLUTO ranks; no image/benchmark worker identified. Latest active budget t_ns=248.488 ns.
@@ -122,11 +122,3 @@ p32_failed_guard_2d_20261212_1800 step-0 failures; queued one concise alert to m
 - 16 PLUTO ranks live (16-rank job); no imaging/benchmark workers evident. Measured utilization: 16/64 cores by active rank count (not instantaneous CPU); no jobs or ws files modified.
 
 ## 2026-12-12 16:10:52 +08:00
-- PlasmaPlume: T075 it10/it11 and T076 audit artifacts present; one 16-rank PLUTO MPI worker active (measured CPU 9.8%, about 6/64 physical cores); latest checked T075 budget row index 800 (no t_ns header verified).
-- Heartbeat monitor invocation was invalid (`--data-root` unsupported; accepted options are `--root` and `--state`); no monitor state change or actionable monitor result was produced. No handoff-to-codex note; ready cards found T086闁炽儲褰?88 (not the scheduled scope T074+).
-
-## 2026-12-12 15:42:44 +08:00 | T088 read-only heartbeat
-- monitor.py exit 0; EVENTS none (86 known), so no actionable update queued. Existing handoffs include T088; no new ready T07* card detected on ws.
-- T083 it15_eps13 active at 28.49928 ns; 16 PLUTO ranks, imaging/benchmark workers none. Processor load sample 52% across 64 physical cores (aggregate measure); no ws/job/data changes; untracked artifacts untouched.
-
-
