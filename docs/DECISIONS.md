@@ -1544,3 +1544,18 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
     - c² inconsistent by 1.3% at the injection state;
     - PE donor EOS mismatch: the donor at the switch state is 2.16 MPa above 337.91 MPa in the LTE table.
 - **T080 verdict stands** (re-checked by 1212-D). The T085 numbers stand; the new binding applies to future runs.
+
+## 2026-12-12 13:50 (UTC+8): checkout recovered; round 1 scored; T086 union
+- **Codex checkout.** It had been stuck in an interactive rebase since about 11:00, which blocked all ws work. The rebase was aborted, local work stashed (501 files kept) and the checkout reset to origin/ws. No data deleted. T087 is running: ref60 at 38.5 ns.
+- **Round 1 (base it16, Φ_base 0.04485), A7 scores:**
+
+  | α | Φ | energy | pwall | result |
+  |---|---:|---:|---:|---|
+  | 1/2 | 0.1075 | −65% | 0.634 | FAIL |
+  | 1/4 (it17) | 0.0583 | — | — | FAIL |
+  | 1/8 (it17_a0125) | 0.04368 | +0.9% | 0.447 | passes Armijo (≤ 0.04429) |
+
+  - **Round 1 step = it17_a0125.**
+  - Its A7 gate: trans RMS 0.022 ✓; energy +0.9% ✓; mass vs parent 1.476 / 1.604 ng = −8% ✓; ledger ✓; pwall 0.447 ✗. The gate fails on pwall only.
+  - Per A8 this step is a pre-declaration demonstration, not a prospective pass. The chain holds: no 1/16 and no next round. Imaging is running.
+- **T086 union (unique fractions, each history's own total).** PE released within 5 ns after a block down-crossing is 58% (it15 x), 66% (it16 x), 48–55% (latep/full). Burst release remains the majority mechanism; the earlier 61% and 93% overcounted. pytest Stage 0: 11 passed.
