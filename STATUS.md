@@ -1,3 +1,7 @@
+## 2026-12-12 18:03 +08:00 | T089 corrected replays running
+- The corrected observer-on replays are progressing: np8 (`-dec 8 1`, 8 ranks) at 23.9937 ns; np32 (`-dec 32 1`, 32 ranks) at 26.4989 ns. PLUTO accepted the uneven 188-zone NX1 decomposition for 32 ranks. Previous invalid 2-D attempts remain preserved. No code/guard changes.
+- T083_eps13 is at 71.4990 ns. Combined active allocation: 56/64 PLUTO ranks (8 ranks free). T088 items 1–2 remain complete; no new hydro runs started.
+
 ## 2026-12-12 18:01 +08:00 | T089 corrected decomposition launch
 - Followed Claude's correction: fresh observer-on radial-only replays launched and confirmed running: `T089_np8_radial` (8 ranks, `-dec 8 1`) and `T089_np32_radial` (32 ranks, `-dec 32 1`); inputs match the staged manifest hashes. Earlier 2-D guard failures remain preserved and documented. ws progress committed/pushed as `caa6548b`.
 - `T083_eps13` remains running, last monitor value 68.50 ns (7 min since write). Combined allocations are 56/64 ranks, leaving 8 idle; the 32-rank decomposition is pending PLUTO's acceptance. T088 items 1–2 are complete.
