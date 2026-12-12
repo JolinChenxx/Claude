@@ -1,7 +1,11 @@
-﻿## 2026-12-12 18:40:35 +08:00 | PlasmaPlume heartbeat
+﻿## 2026-12-12 19:11:45 +08:00 | T074-T076+ read-only heartbeat
+- T075/T076+ active stage; handoff inbox contains T077-T089 notes; no new T07* codex-ready card found. Monitor exit 10; actionable events queued to main thread.
+- 56 MPI ranks (16+8+32) / 64 physical cores; total CPU 14.8% sampled. Latest active budget.csv t_ns not resolved in this pass.
+## 2026-12-12 18:40:35 +08:00 | PlasmaPlume heartbeat
 - monitor.py exit 10; EVENTS were two known NO PROGRESS T089 entries; no new actionable event. No handoff files or newly ready T07* card detected; no main-thread message queued.
 - T089 np32 56.00 ns, np8 37.50 ns, T083 it16_obs 29.50 ns. 56 PLUTO ranks active (measured worker allocation 56/64); no imaging/benchmark processes observed.
 - Read-only ws; existing untracked artifacts untouched.
+
 ## 2026-12-12 18:12:01 +08:00 | PlasmaPlume heartbeat
 - Read-only monitor.py exit 0 (EVENTS none; 87 previously reported events remain known). No new actionable event or unacknowledged handoff/ready card detected; no main-thread message queued.
 - Active T089 corrected replays: np8 27.50 ns (8 ranks), np32 35.50 ns (32 ranks); T083 it15_eps13 74.50 ns (16 ranks). PLUTO total 56/64 ranks; sampled total CPU ~21% (~13.7/64 physical-core equivalents). No imaging/benchmark workers; two separate stage/capacity Python workers.
@@ -82,5 +86,4 @@
  ## 2026-12-12 14:42:27 +08:00 | T087 / T083 read-only heartbeat
 - monitor.py exit 0 (EVENTS none; 84 known). No newly ready T07* card established; existing T077/T079/T081闁炽儲褰?83/T086闁炽儲褰?87 handoffs are already present. No new actionable event sent to main thread.
 - Active: T087 restart20=19.996 ns, restart40=39.999 ns; T083 it16_obs=29.499 ns. T087 ref60 reached 60.000 ns; 32 PLUTO ranks live, with capacity and T080 stage0 Python workers. No job or ws data changed; untracked artifacts untouched.
-
 
