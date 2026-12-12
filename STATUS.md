@@ -1,3 +1,7 @@
+﻿## 2026-12-12 15:42:44 +08:00 | T088 read-only heartbeat
+- monitor.py exit 0; EVENTS none (86 known), so no actionable update queued. Existing handoffs include T088; no new ready T07* card detected on ws.
+- T083 it15_eps13 active at 28.49928 ns; 16 PLUTO ranks, imaging/benchmark workers none. Processor load sample 52% across 64 physical cores (aggregate measure); no ws/job/data changes; untracked artifacts untouched.
+
 ## 2026-12-12 15:38 +08:00 | T088 eps13 progress
 - Corrected latest run snapshot: `D:\sim_runs\T083\it15_eps13` budget reached 24.99981 ns (16-rank v1x9o observer-on); job T083_eps13 remains running.
 - T087 comparison and T088 missing-exit-record blocker are pushed; no job stopped and no raw outputs changed.
@@ -14,19 +18,19 @@
 
 
 ## 2026-12-12 14:42:27 +08:00 | T087 / T083 read-only heartbeat
-- monitor.py exit 0 (EVENTS none; 84 known). No newly ready T07* card established; existing T077/T079/T081鈥揟083/T086鈥揟087 handoffs are already present. No new actionable event sent to main thread.
+- monitor.py exit 0 (EVENTS none; 84 known). No newly ready T07* card established; existing T077/T079/T081閳ユ彑083/T086閳ユ彑087 handoffs are already present. No new actionable event sent to main thread.
 - Active: T087 restart20=19.996 ns, restart40=39.999 ns; T083 it16_obs=29.499 ns. T087 ref60 reached 60.000 ns; 32 PLUTO ranks live, with capacity and T080 stage0 Python workers. No job or ws data changed; untracked artifacts untouched.
 
 
 
 ## 2026-12-12 14:40 +08:00 | task: none (routine heartbeat)
-- Monitor exit 0, EVENTS none (84 known); no new actionable event. Existing T077/T079/T081鈥揟083/T086鈥揟087 handoffs remain; no newly ready task established.
+- Monitor exit 0, EVENTS none (84 known); no new actionable event. Existing T077/T079/T081閳ユ彑083/T086閳ユ彑087 handoffs remain; no newly ready task established.
 - 32 PLUTO ranks across two launchers; capacity.py and T080 stage0 workers active. T087 restart20/restart40 were running at last detailed check (37.999/45.999 ns); no job/data changes.
 
 
 
 ## 2026-12-12 14:28 +08:00 | T087 restart-equivalence progress
-- `monitor.py` exit 10 printed numerous historical/job alerts; no isolated new actionable T074+ event confirmed. No new handoff/card transition; existing T077鈥揟087 notes remain.
+- `monitor.py` exit 10 printed numerous historical/job alerts; no isolated new actionable T074+ event confirmed. No new handoff/card transition; existing T077閳ユ彑087 notes remain.
 - T087 ref60 finished at 60 ns. restart20 and restart40 remain running: latest segment budgets 37.999 and 45.999 ns, respectively; 32 PLUTO ranks across two MPI launchers. CPU use not remeasured. No job stopped or data changed.
 
 
@@ -54,13 +58,14 @@
 - Pre-repair `git status`: interactive rebase on ws onto 5ef26693 (1,439 done / 211 remaining), STATUS.md AA, results/run_registry.csv modified; HEAD fb1a1899 (`[codex] registry: 2 rows from T072_it7_G0wr`). Full captured output: `results/T087/pre_repair_git_status_log.txt`. Aborted rebase, stashed all with `pre-1300 local`, checked out ws, reset to origin/ws 5be84367. Kept stash; no data deleted. Restored only absent result/handoff text and committed 264 small result/report files; pushed ws at da736632. Untracked raw artifacts remain uncommitted.
 - T087 uninterrupted 16-rank reference continues; latest budget t_ns=38.49939 (target 60). 20 ns checkpoint row 8 verified at 19.99618 ns; waiting for 40 ns checkpoint and reference completion before restart legs. Job T087_ref60.
 - T078 it17_a050 and it17_a0125 both completed rc=0 at 800 ns and A7-scored with matching manifests. Strict imaging/shock jobs running, 42/154 snapshots each. T086 per-ring 5 ns-window union correction appended; activated `pytest -q tests/test_p2sr_stage0.py`: 11 passed (12 tests expected by user card, only 11 collected). Results/handoff pushed.
-- Allocation snapshot: T083 32 PLUTO ranks + T087 16 ranks + two 8-worker imaging jobs 閳?4 slots, so no additional 16-core slot is idle. No existing solver stopped.
+- Allocation snapshot: T083 32 PLUTO ranks + T087 16 ranks + two 8-worker imaging jobs 闁?4 slots, so no additional 16-core slot is idle. No existing solver stopped.
 
 
 
 
 ## 2026-12-12 13:40:05 +08:00 | T074+ read-only heartbeat
 - Monitor exit 10; legacy DEAD/FAIL events; queued one alert for newly observed handoffs (T077/T079/T081-T083/T086/T087). No ws changes; dirty results artifacts left untouched.
-- Live measured: 32 PLUTO ranks (2 jobs) + 32 image workers (4 jobs 鑴?8) = 64/64 cores. Latest active T07* budget.csv t_ns not found in scan.
+- Live measured: 32 PLUTO ranks (2 jobs) + 32 image workers (4 jobs 閼?8) = 64/64 cores. Latest active T07* budget.csv t_ns not found in scan.
+
 
 
