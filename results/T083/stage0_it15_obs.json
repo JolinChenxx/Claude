@@ -1,0 +1,17 @@
+# P2-SR Stage 0: pressure observation replay
+
+Run `D:\sim_runs\T083\it15_obs`; input `D:\sim_runs\T083\it15_obs\source\target_source.npz`, bound to the deployed binary (sha256 `694d4c8b93260aa5…`). x_p = pwall_used. Weights: annulus area × trapezoid time. Early/late split at 30 ns.
+
+**A2 trigger:** no trigger: the defect is not explained by the observation convention/cadence. Common support 0.9994; 2Σw(C−A)² / Σw(A−x)² = 0.07604.
+
+| field | weight | rel_w | rel_w_early | rel_w_late | rms_over_pstar | share_exposed | share_covered | share_mixed | share_unattributed | frac_above_0.9Tc | frac_above_0.999Tc |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A legacy feedback (cover class: B proxy) | 0.9994 | 0.4429 | 0.3261 | 0.4436 | 0.04906 | 0.9674 | 0.01723 | 0.01532 | 0 | 0.007961 | 0.003354 |
+| B obs, step ending at analysis time | 0.9994 | 0.4428 | 0.3261 | 0.4436 | 0.04905 | 0.9678 | 0.01728 | 0.01488 | 0 | 0.007961 | 0.003354 |
+| C obs, full cadence | 0.9994 | 0.4481 | 0.2905 | 0.4489 | 0.04942 | 0.968 | 0.01669 | 0.01536 | 0 | 0.007928 | 0.003236 |
+
+- score-style pwall_rel_l2 of A (with the score's support fill): 0.456987
+- B: ambiguous joins 0; B weight on the common mask 1.0000
+- observer rows 16289072; gaps between consecutive steps 0
+- max |A−B| = 36.18 MPa (sampled cell / convention); max |B−C| = 623.6 MPa (cadence)
+
