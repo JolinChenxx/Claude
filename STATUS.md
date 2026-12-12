@@ -1,6 +1,13 @@
+﻿## 2026-12-12 20:41:44 +08:00 | PlasmaPlume read-only heartbeat
+- monitor.py exit 0 (EVENTS none); 11 existing handoffs remain, no new actionable transition. T07* cards are not owner: codex/ready; no task started.
+- Active PLUTO: 56 ranks (T089 np8=8, np32=32; T083 it15_eps13=16), 3 MPI launchers; measured core use unavailable (PerfCounter returned invalid denominator). Latest t_ns: T089 np32=367.99 ns, np8=62.50 ns, T083 eps13=468.98 ns. Other active: T080 stage0 Python worker; total observed PLUTO rank allocation 56/64.
+- monitor.py exit 0; left ws and untracked artifacts untouched. No new alert queued.
+
 ## 2026-12-12 20:11 +08:00 | PlasmaPlume routine heartbeat
 - monitor.py exit 0 (EVENTS none); no new handoff/ready-card transition, so no escalation. T089 np8=57.50 ns (`-dec 8 1`), np32=146.99 ns (`-dec 32 1`); T083_eps13=330.49 ns.
 - 56 PLUTO ranks active (T089 8+32, eps13 16); no new jobs or data changes. No ready card started because monitor reported no events.
+
+
 
 ## 2026-12-12 20:12:16 +08:00 | PlasmaPlume read-only heartbeat
 - Actionable monitor exit 10: new T089 dec8x2 / 
@@ -8,14 +15,20 @@ p32_failed_guard_2d_20261212_1800 step-0 failures; queued one concise alert to m
 - T089/T083 active stage: 56 PLUTO ranks; sampled aggregate ~40.8/64 physical-core equivalents. T075 iterations 9–11 budgets are all at t_ns=800 ns; no imaging/benchmark worker separately identified.
 - Read-only ws; untracked artifacts untouched. No card claimed or jobs changed.
 
+
+
 ## 2026-12-12 19:41 +08:00 | PlasmaPlume routine heartbeat
 - monitor.py exit 0 (EVENTS none); no new handoff/ready-card transition, so no escalation. T089 np8=52.00 ns (`-dec 8 1`), np32=88.00 ns (`-dec 32 1`); T083_eps13=237.48 ns.
 - 56 PLUTO ranks active (T089 8+32, eps13 16); no new jobs or data changes. No ready card started because monitor reported no events.
 
 
+
+
 ## 2026-12-12 19:40:41 +08:00 | PlasmaPlume read-only heartbeat
 - monitor.py exit 0 (EVENTS none); no new actionable event, handoff, or codex-ready T07* card. No task started.
 - Active PLUTO allocation: 56 ranks / 64 physical cores (three MPI workers); latest T075 and T076 budgets are 800 ns, last written Dec 9. No imaging/benchmark worker identified; two Python staging/capacity workers.
+
+
 
 ## 2026-12-12 19:12 +08:00 | PlasmaPlume routine heartbeat
 - monitor.py exit 0 (EVENTS none); no new handoff/ready-card transition, so no escalation. T089 np8=45.50 ns (8 ranks, `-dec 8 1`), np32=73.50 ns (32 ranks, `-dec 32 1`); T083_eps13=138.99 ns (16 ranks).
@@ -109,5 +122,4 @@ p32_failed_guard_2d_20261212_1800 step-0 failures; queued one concise alert to m
  ## 2026-12-12 14:42:27 +08:00 | T087 / T083 read-only heartbeat
 - monitor.py exit 0 (EVENTS none; 84 known). No newly ready T07* card established; existing T077/T079/T081闂佺偨鍎茶ぐ?83/T086闂佺偨鍎茶ぐ?87 handoffs are already present. No new actionable event sent to main thread.
 - Active: T087 restart20=19.996 ns, restart40=39.999 ns; T083 it16_obs=29.499 ns. T087 ref60 reached 60.000 ns; 32 PLUTO ranks live, with capacity and T080 stage0 Python workers. No job or ws data changed; untracked artifacts untouched.
-
 
