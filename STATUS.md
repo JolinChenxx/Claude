@@ -1,4 +1,8 @@
-﻿## 2026-12-13 01:13:13 +08:00 | PlasmaPlume read-only heartbeat
+﻿## 2026-12-13 01:44:11 +08:00 | PlasmaPlume read-only heartbeat
+- monitor.py exit 0 (EVENTS none; 88 known); no new actionable FINISHED/CRASH/NaN, new handoff, or owner:codex ready T07* card. Fetched origin/ws read-only; no main-thread message queued. No ws writes; untracked artifacts untouched.
+- Active stage: T089 np8 (8/64 PLUTO ranks); np32 completed. No distinct imaging/benchmark worker identified; Python capacity/stage0 workers present. WMI sampled average CPU 52.5% across 2 sockets (~33.6/64 core-equivalents; broad system-wide sample).
+- Latest T089 np8 budget.csv t_ns=362.00 ns (np32=800.00 ns completed).
+## 2026-12-13 01:13:13 +08:00 | PlasmaPlume read-only heartbeat
 - Monitor exit 10; reported new actionable monitor findings to main thread (DEAD/FAIL/STALL? rows); no new handoff or owner:codex ready T07 card. No ws writes, jobs/cards unchanged; untracked artifacts untouched.
 - Active stage: T089 np8, 8/64 PLUTO ranks; no image/benchmark worker identified. Latest active budget t_ns=248.488 ns.
 ## 2026-12-13 00:42:57 +08:00 | PlasmaPlume read-only heartbeat
@@ -125,7 +129,4 @@ p32_failed_guard_2d_20261212_1800 step-0 failures; queued one concise alert to m
 - monitor.py exit 0; EVENTS none (86 known), so no actionable update queued. Existing handoffs include T088; no new ready T07* card detected on ws.
 - T083 it15_eps13 active at 28.49928 ns; 16 PLUTO ranks, imaging/benchmark workers none. Processor load sample 52% across 64 physical cores (aggregate measure); no ws/job/data changes; untracked artifacts untouched.
 
-## 2026-12-12 15:38 +08:00 | T088 eps13 progress
-- Corrected latest run snapshot: `D:\sim_runs\T083\it15_eps13` budget reached 24.99981 ns (16-rank v1x9o observer-on); job T083_eps13 remains running.
-- T087 comparison and T088 missing-exit-record blocker are pushed; no job stopped and no raw outputs changed.
 
