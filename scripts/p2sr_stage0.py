@@ -103,7 +103,12 @@ def load_obs(run: Path, radii: np.ndarray) -> dict:
 RUN_INPUT_NOTES: list[str] = []
 
 
-def run_input(run: Path, source: Path | None = None, allow: tuple[str, ...] = ()) -> Path:
+V1X9_FIELDS = {"mdot", "Tv", "rhov", "uv", "Ts", "A", "mdot_pe", "T_pe", "Mpe_cum", "Kpe_cum"}
+REDERIVABLE = {"Mpe_cum", "Kpe_cum"}   # v1x9 re-export of a pre-v1x9 NPZ derives these; only their ABSENCE is allowed
+
+
+def run_input(run: Path, source: Path | None = None, allow: tuple[str, ...] = (),
+              source_sha256: str | None = None) -> Path:
     """The run's saved input: source/target_source.npz (build.py layout), target_source.npz at the run root, or, for
     a replay that keeps no copy, the explicit --source NPZ. Whatever is used must be the input the hydro actually read:
     the deployed lip_tables/target_source.bin must have identical axes and every field equal to the NPZ's. When the
@@ -116,11 +121,19 @@ def run_input(run: Path, source: Path | None = None, allow: tuple[str, ...] = ()
         raise ValueError(f"--source is not byte-identical to the run's own {cands[0].name}")
     if not cands and source is None:
         raise FileNotFoundError(f"{run}: no source/target_source.npz or target_source.npz; pass --source")
+    if not cands:
+        # 1212-D: pwall_used (x_p) is not in the deployed binary, so an external NPZ must be bound independently
+        if not source_sha256 or pm.sha(source) != source_sha256.lower():
+            raise ValueError("an external --source needs --source-sha256 from the replay's own record, and must match it")
+    if set(allow) - REDERIVABLE:
+        raise ValueError(f"only {sorted(REDERIVABLE)} may be declared re-derived")
     npz = cands[0] if cands else Path(source)
     binf = run / "lip_tables" / "target_source.bin"
     if not binf.is_file():
         raise FileNotFoundError(f"{run}: no deployed lip_tables/target_source.bin to bind the input to")
     axes, fields = pm.read_bin(binf)
+    if set(fields) != V1X9_FIELDS:
+        raise ValueError(f"{run}: deployed binary fields {sorted(fields)} are not the v1x9 PE v2 set")
     z = np.load(npz)
     if list(axes) != ["t", "r"] or not (np.array_equal(axes["t"], np.asarray(z["t"], float))
                                          and np.array_equal(axes["r"], np.asarray(z["r"], float))):
@@ -137,7 +150,7 @@ def run_input(run: Path, source: Path | None = None, allow: tuple[str, ...] = ()
                 d = np.abs(zk - v)
                 diffs[k] = (f"max |diff| {d.max():.4g}, max rel {float((d / np.maximum(np.abs(zk), 1e-300)).max()):.4g}, "
                             f"{int((d > 0).sum())}/{d.size} nodes")
-    bad = {k: m for k, m in diffs.items() if k not in allow}
+    bad = {k: m for k, m in diffs.items() if not (k in allow and m == "absent from the NPZ")}
     if bad:
         raise ValueError(f"{run}: deployed binary differs from {npz.name}: "
                          + "; ".join(f"{k}: {m}" for k, m in diffs.items()))
@@ -255,11 +268,14 @@ def stats(F, x, W, m, tg, cls):
     return out
 
 
-def analyse(run: Path, source: Path | None = None, allow: tuple[str, ...] = ()) -> tuple[dict, list[str]]:
+def analyse(run: Path, source: Path | None = None, allow: tuple[str, ...] = (),
+            source_sha256: str | None = None) -> tuple[dict, list[str]]:
     RUN_INPUT_NOTES.clear()
-    own = run_input(run, source, allow)
+    own = run_input(run, source, allow, source_sha256)
     tg, rg, _, xp = pm.load_source(run, own)
     fb = pm.strict_feedback(run)
+    nrank = len([f for f in run.glob("surftrans_*.txt") if f.stem.split("_", 1)[1].isdigit()])
+    pm.check_history(run, fb["t"], nrank)   # 1212-D: a missing analysis time must not be bridged by interpolation
     ru = fb["r"]
     obs = load_obs(run, ru)
 
@@ -316,10 +332,11 @@ def main(argv=None):
     ap.add_argument("run", type=Path)
     ap.add_argument("--source", type=Path, default=None)
     ap.add_argument("--out", type=Path, default=None)
-    ap.add_argument("--allow-rederived", default="", help="comma-separated binary fields allowed to differ (reported)")
+    ap.add_argument("--allow-rederived", default="", help="Mpe_cum,Kpe_cum only: allowed to be ABSENT from the NPZ")
+    ap.add_argument("--source-sha256", default=None, help="required with an external --source (from the replay record)")
     a = ap.parse_args(argv)
     allow = tuple(k for k in a.allow_rederived.split(",") if k)
-    _, lines = analyse(pm.run_path(a.run), a.source, allow)
+    _, lines = analyse(pm.run_path(a.run), a.source, allow, a.source_sha256)
     txt = "\n".join(lines)
     print(txt)
     if a.out:

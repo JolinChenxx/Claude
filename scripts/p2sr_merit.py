@@ -389,14 +389,27 @@ def score(run: Path, manifest: dict | None = None) -> dict:
     return out
 
 
-def invalid(run: Path, manifest: dict, reason: str) -> dict:
+def invalid(run: Path, manifest: dict, reason: str, evidence: Path) -> dict:
     """A7: a dispatched trial whose hydro run completed unusably (crash, failed validation). It counts towards the cap
-    and is a rejected step length (not a ledger stop). The manifest must still bind to the run."""
+    and is a rejected step length (not a ledger stop). The manifest must bind to the run and must not be diagnostic;
+    terminal evidence (the job's exit record / log) is hashed into the record; and `score` must actually fail on the run
+    (a scoreable run, including one with a ledger failure, can never be recorded invalid)."""
     if canon(manifest["run"]) != canon(run) or manifest.get("binding") != binding(manifest):
         raise ValueError("manifest does not bind to this run")
+    if manifest.get("diagnostic"):
+        raise ValueError("a diagnostic manifest cannot produce a chain record")
     if not reason.strip():
         raise ValueError("an invalid-trial record needs a reason")
-    out = {"run": canon(run), "invalid": reason.strip(),
+    if not Path(evidence).is_file() or Path(evidence).stat().st_size == 0:
+        raise ValueError("invalid needs a non-empty terminal evidence file (exit record or solver log)")
+    try:
+        score(run, manifest)
+    except (ValueError, FileNotFoundError, OSError, KeyError) as e:
+        score_error = f"{type(e).__name__}: {e}"
+    else:
+        raise ValueError("the run scores successfully; it cannot be recorded invalid")
+    out = {"run": canon(run), "invalid": reason.strip(), "score_error": score_error,
+           "evidence": {"path": str(evidence), "sha256": sha(evidence)},
            "identity": {"parent": canon(manifest["seed"]), "alpha": manifest["alpha"],
                         "parent_digest": manifest["parent_digest"], "input_hashes": manifest["hashes"]}}
     out["record_sha256"] = record_sum(out)
@@ -407,6 +420,7 @@ def project_out(run: Path, out: Path) -> dict:
     """A8 helper: F(x) projected exactly as score() does (fill: trans 1, pwall 0), written to `out` (the only write)."""
     tg, rg, _, _ = load_source(run)
     fb = strict_feedback(run)
+    check_history(run, fb["t"], record_for(run)["procs"])
     Ft, outt = project(fb, "trans", tg, rg)
     Fp, outp = project(fb, "pwall", tg, rg)
     np.savez_compressed(out, t=tg, r=rg, trans=np.where(outt, 1.0, Ft), pwall=np.where(outp, 0.0, Fp))
@@ -441,6 +455,16 @@ def decide(chain: dict) -> dict:
         raise ValueError("seed record lacks the seed identity")
     if canon(seed["run"]) != canon(SEED_RUN) or seed["digest"] != SEED_DIGEST:
         raise ValueError("seed record is not the declared reference evaluation (T078 r3 it15, A7 digest)")
+    inv = chain.get("inventory")
+    if not isinstance(inv, list):
+        raise ValueError("chain lacks the dispatch inventory (list of every chain dispatch manifest)")
+    for m in inv:
+        if m.get("binding") != binding(m) or m.get("diagnostic"):
+            raise ValueError(f"inventory manifest {m.get('run')} is unbound or diagnostic")
+    inv_runs = [canon(m["run"]) for m in inv]
+    if len(set(inv_runs)) != len(inv_runs):
+        raise ValueError("inventory lists a run twice")
+    listed = set()
     for k, rnd in enumerate(chain.get("rounds", [])):
         for a_s, v in rnd.get("trials", {}).items():
             if v is not None:
@@ -456,6 +480,7 @@ def decide(chain: dict) -> dict:
                 if v["run"] in seen:
                     raise ValueError(f"evaluation {v['run']} appears more than once")
                 seen.add(v["run"])
+    n_eval = max(n_eval, 1 + len(inv))   # every inventory dispatch counts (off-path and pending ones reserve capacity)
     if n_eval > EVAL_CAP:
         raise ValueError(f"chain has {n_eval} completed evaluations, above the cap {EVAL_CAP}")
     if not seed["ledger"]["pass"]:
@@ -468,6 +493,20 @@ def decide(chain: dict) -> dict:
         trials = rnd.get("trials", {})
         if set(trials) - {str(a) for a in ALPHAS}:
             raise ValueError(f"round {k}: undeclared alpha")
+        # every inventory dispatch from this base state must occupy its slot (completed or pending), and every completed
+        # record must come from an inventory manifest with the same inputs
+        for m in inv:
+            if canon(m["seed"]) == canon(base["run"]) and m["parent_digest"] == base.get("digest"):
+                slot = str(m["alpha"])
+                ev = trials.get(slot, "absent")
+                if ev == "absent":
+                    raise ValueError(f"round {k}: dispatched trial {m['run']} (alpha {slot}) is missing from the chain")
+                if ev is not None and (canon(ev["run"]) != canon(m["run"])
+                                       or ev["identity"].get("input_hashes") != m["hashes"]):
+                    raise ValueError(f"round {k}: slot {slot} record does not match its dispatch manifest")
+        for a_s, ev in trials.items():
+            if ev is not None and canon(ev["run"]) not in inv_runs:
+                raise ValueError(f"round {k}: completed trial {ev['run']} has no dispatch manifest in the inventory")
         if "0.0625" in trials and not all(trials.get(str(a)) is not None for a in ALPHAS[:3]):
             raise ValueError(f"round {k}: alpha 1/16 dispatched before 1/2, 1/4, 1/8 were all complete")
 
@@ -541,6 +580,7 @@ def main(argv=None):
     v.add_argument("run", type=Path)
     v.add_argument("--manifest", type=Path, required=True)
     v.add_argument("--reason", required=True)
+    v.add_argument("--evidence", type=Path, required=True)
     c = sp.add_parser("decide")
     c.add_argument("chain", type=Path)
     a = ap.parse_args(argv)
@@ -552,7 +592,7 @@ def main(argv=None):
     elif a.cmd == "project":
         out = project_out(run_path(a.run), a.out)
     elif a.cmd == "invalid":
-        out = invalid(run_path(a.run), json.loads(a.manifest.read_text()), a.reason)
+        out = invalid(run_path(a.run), json.loads(a.manifest.read_text()), a.reason, a.evidence)
     else:
         out = decide(json.loads(a.chain.read_text()))
     print(json.dumps(out, indent=2))

@@ -1520,3 +1520,27 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - q_overcap is the post-PE residual (zero), not the blocked excess. Noted.
 - **Implication.** Two structural sensitivities, the burst switch driven by sampled pressure and the terminal-scalar channel, explain the expansive and anti-correlated map. The first touches the user-approved P2-PE v2 physics, so any change to it is a physics amendment, not a numerical fix.
 - **Next.** astra 1212-C on the physics question. The windowed-scheme qualification (restart equivalence) proceeds independently, because any scheme needs it.
+
+## 2026-12-12 11:20 (UTC+8): astra 1212-C (PE physics) and 1212-D (6-hourly, eos/*): outcomes and fixes
+- **1212-C (physics).**
+  - **Keep P2-PE v2 as approved.** The sign of the pressure feedback is defensible. The 337.91 MPa switch is a model landmark from the 0.999 Tc regularisation, not an established Cu spinodal.
+  - **No independently derivable single relaxation time justifies smoothing the gate:** acoustic transit 0.03–0.3 ns for 0.1–1 µm, thermal 0.2–22 ns, nucleation needs a near-critical σ and J0. Any filter, dwell or rate limit would change user-approved physics and needs the user's approval. Iteration convergence must not set a physical time.
+  - **Pressure sampling.** Interval-impulse pressure can be pre-registered as a coupling-convention change, after a frozen-history qualification. A mean fitted to make PE insensitive would be constitutive.
+  - **Droplets.**
+    - CORRECTION: DROP_M is 5.43 ng, vapour 1.73 ng (ratio 3.1); my earlier "pg" was wrong by 10³. PE totals are 1.23 ng → 2.57 ng, etc.
+    - Droplet launch starts at 84.68 ns (DROP_T0) and is scheduled through 300 ns, so the non-causal dependence is the post-launch use of 800 ns terminal totals, not "from t = 0".
+    - The crater follows the clocked melt table D(t), R(t) when present.
+    - Recommended: a reference-droplet branch (DROP_M and DROP_A0 frozen at the it15 values, declared conditional) with a prefix-equivalence test. A causal droplet source would be new physics and need separate approval.
+  - T086's 61% and 93% count overlapping windows: event association, not unique fractions. The union is to be recomputed.
+- **1212-D blockers, all FIXED:**
+  - Stage 0 bound x_p only through the binary, which does not contain pwall_used. An external --source now needs --source-sha256 from the replay record. The binary must hold exactly the v1x9 field set. Only Mpe_cum and Kpe_cum may be declared, and only as absent.
+  - Stage 0 could bridge missing analysis times. `check_history` now runs before projection, in Stage 0 and in `project`.
+  - `invalid` dropped the diagnostic flag. Diagnostic manifests are now rejected, terminal evidence is required, and `score` must fail.
+  - `decide` had no inventory. A dispatch inventory is now required: every manifest from a base must occupy its slot, every record must match its manifest, and pending dispatches count towards the cap.
+- **1212-D majors:**
+  - a8_response: F is now bound to its projection record and run; a harness identity (x, F, case, module) is required for full and latep; the PE v2 cumulatives are required; ring-impulse vectors are emitted and mass is separated from energy. FIXED.
+  - EOS, open and logged for a prospective model revision; the registered it15 is preserved:
+    - IP-lowering non-convergence (0.29% pressure);
+    - c² inconsistent by 1.3% at the injection state;
+    - PE donor EOS mismatch: the donor at the switch state is 2.16 MPa above 337.91 MPa in the LTE table.
+- **T080 verdict stands** (re-checked by 1212-D). The T085 numbers stand; the new binding applies to future runs.
