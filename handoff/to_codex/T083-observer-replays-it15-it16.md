@@ -12,3 +12,13 @@ Purpose: diagnostic only (P2-SR Stage 0 extended to the actual chain states; rev
 4. Hand off `T083.md` with both trigger verdict lines, the tables and the determinism result.
 
 Do not touch the T081 round-1 runs.
+
+## Change 08:25 (before launch), after T084
+The it16 replay is replaced by a tiny-step sensitivity run. If it16_obs has already started, stop it (superseded; keep its data) and launch this instead.
+- `D:\sim_runs\T083\it15_eps`:
+  - a build.py continuation from it15 with `picard_relax = 0.0009765625` (2^-10), exactly as the T081 trials but with this α;
+  - v1x9o build, `LIP_OBS_SOURCE=1`, 16 ranks, 800 ns;
+  - run `p2sr_merit.py dispatch` first and save the manifest to results/T083/manifest_eps.json.
+- This is a DIAGNOSTIC. It is not a P2-SR trial and does not count towards the chain.
+- After it finishes, report the same gain and correlation table as T084 for it15 → it15_eps (all, early, late), plus ‖F_eps − F_15‖_w / ‖F_15 − x_15‖_w for pwall and trans.
+- Keep it15_obs (the determinism replay) as specified.

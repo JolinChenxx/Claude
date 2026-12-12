@@ -1419,3 +1419,18 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - T083 (observer-on it15/it16 replays): determinism of F, and Stage 0 on the chain states.
 
   If the gain is above 1 with negative correlation (oscillatory), or the map is chaotic late, a re-declared convergence measure would be a scheme change. It needs a PREREG amendment, astra review and a user report before use. No change is made now.
+
+## 2026-12-12 08:25 (UTC+8): T084 map gain: the Picard map is far from contractive and oscillatory
+- **Results** (results/T084/map_gain.md):
+  - gain g = ‖ΔF‖/‖Δx‖ in pwall: 3.8 (α=1/2), 5.1 (α=1/4), 8.6 (α=1/8), and 6.4 for it16 → it17;
+  - correlation of ΔF with Δx: −0.60 to −0.71;
+  - trans behaves alike, and early and late alike.
+- **Reading:**
+  - g·α is roughly constant: 1.9, 1.3, 1.1 times ‖F−x‖. Shrinking the input change does not shrink the output change. F reacts to any small change of x by about the size of the current defect, with a strong anti-correlated, two-cycle component.
+  - Neither a deterministic contractive map with these step lengths nor a smooth map can show this. Either F is non-smooth or chaotic at the plume scale (sensitivity floor), or it is non-deterministic.
+  - Under either, the pointwise 0.10 pwall gate is unreachable by relaxation.
+- **Test (diagnostic, not a chain trial):**
+  - T083 it15_obs: identical-input replay, which tests determinism;
+  - T083 it15_eps: an α = 2^-10 step from it15. If ‖ΔF‖ stays ~‖F−x‖, there is a sensitivity floor.
+  - The T081 round-1 trials continue as declared.
+- **If the floor is confirmed:** the convergence notion must be re-declared to cover the intrinsic variability. Candidates are an ensemble or noise-floor-relative criterion, or contractive aggregate observables (e.g. ring pressure impulse, frames). This is a scheme change: astra consultation now, PREREG amendment, and a user report before any use.
