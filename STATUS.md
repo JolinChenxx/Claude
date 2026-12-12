@@ -1,3 +1,7 @@
+## 2026-12-12 18:01 +08:00 | T089 corrected decomposition launch
+- Followed Claude's correction: fresh observer-on radial-only replays launched and confirmed running: `T089_np8_radial` (8 ranks, `-dec 8 1`) and `T089_np32_radial` (32 ranks, `-dec 32 1`); inputs match the staged manifest hashes. Earlier 2-D guard failures remain preserved and documented. ws progress committed/pushed as `caa6548b`.
+- `T083_eps13` remains running, last monitor value 68.50 ns (7 min since write). Combined allocations are 56/64 ranks, leaving 8 idle; the 32-rank decomposition is pending PLUTO's acceptance. T088 items 1–2 are complete.
+
 ## 2026-12-12 17:57 +08:00 | T089 decomposition replay blocker
 - Launched the requested observer-on T089 16-rank `-dec 8 2` and 32-rank default replays; each initial attempt and retry exited 1 at step 0 with `! LipSource: run with -dec N 1 (full z columns per rank)`. No bypass or data deletion; T089 report/handoff pushed on ws (`e7566f08`). No T089 run remains active; task awaits Claude's decomposition decision.
 - T088 items 1–2 were already completed and handed off (`results/T088/T088-a8floor.md`, ws `8ab285be`). Monitor exit 10: new T089 failures; T083_eps13 at 68.50 ns, last write 7 min ago; its 16-rank run is retained. No other physics job started.
