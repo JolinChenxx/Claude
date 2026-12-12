@@ -1,6 +1,7 @@
-# Workstation status
+﻿# Workstation status
 
-- 2026-12-13 05:44:36 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat; monitor.py exit 0 (EVENTS: none; 86 known-only); no non-gitkeep to_codex handoff or owner:codex ready T07* card. origin/ws fetched read-only; ws untouched, untracked artifacts preserved.
+- 2026-12-13 06:13:20 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat; monitor.py exit 0 (EVENTS: none; 86 known-only); no non-gitkeep handoff or owner:codex ready T07* card. origin/ws fetched read-only; ws untouched and untracked artifacts preserved.
+- Active stage: T080 stage0 Python worker active; T071 capacity helper also present. No PLUTO ranks or imaging/benchmark workers observed. Measured relevant simulation core use 0/64 (system aggregate reported 0%); T08* budget.csv not yet present, latest active-run t_ns unavailable.
 - Active stage: historical completed T089 decomposition (np8/np32 both 800.000 ns); no active PLUTO ranks or imaging/benchmark workers. Measured relevant CPU use 0/64 cores; unrelated Python helpers are not active simulation workers.
 - 2026-12-13 05:14:13 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat; monitor.py exit 0 (EVENTS: none; 86 previously reported only); no non-gitkeep to_codex handoff or owner:codex ready T07* card. Fetched origin/ws read-only; no ws changes; untracked artifacts untouched.
 - 2026-12-13 04:43:23 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat; monitor.py exit 10, new NO PROGRESS T089\np8 at 800 ns; one concise alert queued to main thread. No new handoff or owner:codex ready T07* card; ws untouched and untracked artifacts preserved.
