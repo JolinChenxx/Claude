@@ -1573,3 +1573,19 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 
   it15 stays the reference. The accepted step trades a slightly brighter early phase for a faster late decay: the familiar two-cycle direction.
 - **Waiting for:** it15_eps (2^-10), which tests whether the sensitivity has a floor, and the T087 restarts.
+
+## 2026-12-12 15:20 (UTC+8): T083 eps (α = 2^-10) confirms a sensitivity floor; transmission defect is already at the floor
+- **Results** (results/T083/T083-eps.md). An input step of 1/1024 of the defect changes the output by ‖ΔF‖/‖F−x‖:
+  - transmission 1.20 overall (early 0.09, late 1.20);
+  - pressure 0.36 overall (early 0.14, late 0.36).
+
+  The gains are 1230 and 368, with correlation −0.09 and −0.38. Stage 0 on eps: no trigger (0.075). F is deterministic (T083 obs).
+- **Reading.** The late plume (> 30 ns) is hypersensitive: a 0.1% change of the target input changes late transmission by more than the whole current defect, and late pressure by about a third of it. So:
+  - the A7 transmission defect is already at the map's intrinsic floor;
+  - the pwall defect (0.457) is about 3× the floor (~0.16 in the same norm);
+  - pointwise convergence of the late fields is not attainable by ANY relaxation or windowing scheme. This is a property of the coupled dynamics, not of the iteration.
+- **Next (T088):**
+  - a genuine convergence record and A7 score for eps;
+  - the A8 noise floor: target response at F(eps) vs F(it15), showing whether the physical observables (absorbed energy, PE/Knight mass, impulse) are stable under this floor;
+  - the last allowed diagnostic hydro run, α = 2^-13, to confirm the plateau.
+- **Then** a scheme decision with astra and the user: define convergence relative to the measured floor (pre-registered, not tuned). The windowed implementation is deferred until this is settled, because windowing cannot beat an intrinsic floor.

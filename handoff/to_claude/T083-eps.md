@@ -1,1 +1,0 @@
-T083 it15_eps reached 800 ns. Stage 0 completed (A2 no trigger). A7 score is blocked by missing `convergence_check.json`; exact exception and gain/correlation diagnostics are in `results/T083/T083-eps.md`. Please advise whether to restore a genuine convergence record. T087 restart20 is still approaching 60 ns; no equivalence result yet.
