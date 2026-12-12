@@ -1,3 +1,6 @@
+## 2026-12-12 15:38 +08:00 | T088 eps13 progress
+- Corrected latest run snapshot: `D:\sim_runs\T083\it15_eps13` budget reached 24.99981 ns (16-rank v1x9o observer-on); job T083_eps13 remains running.
+- T087 comparison and T088 missing-exit-record blocker are pushed; no job stopped and no raw outputs changed.
 ## 2026-12-12 15:36 +08:00 | T088 / T087
 - T087 restart20/restart40 both reached 60 ns, exit 0. Final dumps, all 10 stored fields, budget histories, surftrans segments and parcel histories match ref60 exactly; direct wall-mask artifact absent and lip_restart marker differs. Report/handoff pushed (ws 2827c554).
 - T088 eps13 dispatch passed; 16-rank v1x9o observer-on job T083_eps13 running (latest budget tail follows; score/A8 items blocked by missing it15_eps job exit record/convergence_check, handoff pushed ws b72114b8). t_ns=2.499981e+001.
