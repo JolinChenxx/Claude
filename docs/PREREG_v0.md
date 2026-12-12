@@ -1002,3 +1002,4 @@ Tooling and bookkeeping only. The merit Φ, the Armijo rule, the gate thresholds
 
   The production campaign (tstop 800 ns = 1600 × 0.5 ns, dt ≈ 0.004 ns) is outside both cases. Its archives pass with 1602 budget rows and 1601 feedback rows.
 - **Stage 0 script.** The A2 trigger is evaluated on one common finite mask with annulus × trapezoid weights before T080 is analysed. The 1211-M majors are fixed first: end-step join, per-row radial interpolation, per-contributor cover flags, and input binding.
+- (A7 addendum, 2026-12-12 08:35) `dispatch --diagnostic` verifies diagnostic inputs at any 0 < α ≤ 1, for the T083 sensitivity run at α = 2^-10. The manifest and score identity are marked `diagnostic`, the binding covers the mark, and `decide` rejects any diagnostic record. Diagnostic runs never count towards or enter the P2-SR chain.

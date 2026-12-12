@@ -261,6 +261,8 @@ def verify_record(rec: dict, where: str) -> None:
 
 def binding(m: dict) -> str:
     core = {k: m[k] for k in ("run", "seed", "alpha", "hashes", "parent_digest")}
+    if m.get("diagnostic"):
+        core["diagnostic"] = True
     return hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()
 
 
@@ -284,10 +286,15 @@ def ledger(run: Path) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- subcommands
-def dispatch(run: Path, seed: Path, alpha: float, chain: dict | None = None) -> dict:
-    if alpha not in ALPHAS:
+def dispatch(run: Path, seed: Path, alpha: float, chain: dict | None = None, diagnostic: bool = False) -> dict:
+    """With diagnostic=True any 0 < alpha <= 1 is verified (same blend and field checks); the manifest is marked
+    diagnostic and its scores can never enter a chain (decide rejects them)."""
+    if diagnostic:
+        if not (0.0 < alpha <= 1.0):
+            raise ValueError("diagnostic alpha must lie in (0, 1]")
+    elif alpha not in ALPHAS:
         raise ValueError(f"alpha must be one of {ALPHAS}")
-    if alpha == ALPHAS[-1]:
+    if alpha == ALPHAS[-1] and not diagnostic:
         d = decide(chain) if chain is not None else {}
         if not (d.get("status") == "dispatch alpha" and d.get("alpha") == alpha and d.get("authorised")
                 and canon(d["path"][-1]) == canon(seed)):
@@ -335,6 +342,8 @@ def dispatch(run: Path, seed: Path, alpha: float, chain: dict | None = None) -> 
             raise ValueError(f"NPZ field {k} differs from the deployed binary")
     m = {"run": canon(run), "seed": canon(seed), "alpha": alpha, "hashes": h, "parent_digest": eval_digest(seed),
          "max_err_trans": float(et.max()), "max_err_pwall_Pa": float(ep.max())}
+    if diagnostic:
+        m["diagnostic"] = True
     m["binding"] = binding(m)
     return m
 
@@ -369,6 +378,8 @@ def score(run: Path, manifest: dict | None = None) -> dict:
     ident = {"seed": True} if manifest is None else {"parent": canon(manifest["seed"]), "alpha": manifest["alpha"],
                                                        "parent_digest": manifest["parent_digest"],
                                                        "input_hashes": manifest["hashes"]}
+    if manifest is not None and manifest.get("diagnostic"):
+        ident["diagnostic"] = True
     out = {"run": canon(run), "digest": eval_digest(run), "identity": ident, "history": hist, "ledger": ledger(run),
            "Phi": max(rms_t, rms_p), "rms_trans_defect": rms_t, "rms_p_over_pstar": rms_p,
            "pwall_rel_l2": scaled_rel_l2(dp_, Fp), "pwall_max_diff_Pa": float(np.abs(dp_).max()),
@@ -424,6 +435,8 @@ def decide(chain: dict) -> dict:
         for a_s, v in rnd.get("trials", {}).items():
             if v is not None:
                 verify_record(v, f"round {k} alpha {a_s}")
+                if v.get("identity", {}).get("diagnostic"):
+                    raise ValueError(f"round {k} alpha {a_s}: a diagnostic evaluation cannot enter the chain")
     seen = {seed["run"]}
     n_eval = 1
     for rnd in chain.get("rounds", []):
@@ -507,6 +520,7 @@ def main(argv=None):
     d.add_argument("seed", type=Path)
     d.add_argument("alpha", type=float)
     d.add_argument("--chain", type=Path)
+    d.add_argument("--diagnostic", action="store_true", help="any 0 < alpha <= 1; manifest marked, never chain-eligible")
     s = sp.add_parser("score")
     s.add_argument("run", type=Path)
     s.add_argument("--manifest", type=Path)
@@ -518,7 +532,8 @@ def main(argv=None):
     c.add_argument("chain", type=Path)
     a = ap.parse_args(argv)
     if a.cmd == "dispatch":
-        out = dispatch(run_path(a.run), run_path(a.seed), a.alpha, json.loads(a.chain.read_text()) if a.chain else None)
+        out = dispatch(run_path(a.run), run_path(a.seed), a.alpha, json.loads(a.chain.read_text()) if a.chain else None,
+                       a.diagnostic)
     elif a.cmd == "score":
         out = score(run_path(a.run), json.loads(a.manifest.read_text()) if a.manifest else None)
     elif a.cmd == "invalid":
