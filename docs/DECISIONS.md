@@ -1485,3 +1485,25 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - (1) Windowed waveform relaxation: converge the Picard loop on successive short time windows with hydro restarts. This is causal; the gain over a short window is small; the cost is about (iterations per window) × one full run.
   - (2) Same-step coupling of the target response inside PLUTO.
 - No change is made before the review.
+
+## 2026-12-12 10:05 (UTC+8): astra 1212-B: windowed waveform relaxation is the recommended path, after qualification
+- **Findings:**
+  - The hard switch is the PE block at p_w ≥ 337.91 MPa (j = 0). T_lim itself is continuous.
+  - Retained enthalpy gives the switch memory.
+  - T084 secants show expansion along the tested directions. They do not prove non-uniqueness.
+  - Possible non-causal channel: batch.py derives DROP_M and DROP_A0 from the iteration's TERMINAL vapour mass and melt depth, and these affect the hydro from t = 0. This has to be checked first: T086.
+  - Restart writing exists, but reconstructing the accepted history across segments is the blocker; the old newest-segment merge changed PE by +89%.
+- **Recommendation:**
+  - Windowed relaxation, with immutable left checkpoints for both solvers.
+  - Target replay from zero over the committed prefix.
+  - Fresh hydro directories per trial from the same left dump.
+  - 8 ns windows bisected down to 1 ns.
+  - A budget of 12 full-run equivalents.
+  - Two-step self-reproduction per window, then an uninterrupted production replay as the verdict.
+
+  Same-step coupling in PLUTO costs more to implement. A causal pressure average fed into T_lim or the block would be a constitutive change and counts as tuning. Allowed only as an iteration predictor.
+- **Plan, staged:**
+  - (1) T086: terminal-scalar audit and switch occupancy; cheap.
+  - (2) Restart-equivalence qualification (astra test 2), which is needed by any windowed scheme.
+  - (3) Declare A9 (draft in astra 1212-B) only after (1) and (2), then implement.
+  - The user is told at each stage.
