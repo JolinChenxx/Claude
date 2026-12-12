@@ -1,4 +1,7 @@
-﻿## 2026-12-12 17:11:37 +08:00 | PlasmaPlume heartbeat
+## 2026-12-12 17:41 +08:00 | T088 items 1–2
+- Recovered T083 it15_eps convergence record under diagnostic rank-log rule; all 16 logs normal-complete and budget ends at 800 ns. A7 score passed record validation; handed off the A8 y1/y2 noise-floor diagnostics in ws commit 8ab285be.
+- A8 mode-x exact checks passed for both inputs on production v1x9 target tree; A8 solve-to-solve deltas: Dqabs 0.1996, DM 0.2927 (Knight 0.0219, PE 0.2709), impulse ratio 0.1262. T083_eps13 remains active at 61.50 ns (16 ranks); monitor exit 0, EVENTS none.
+## 2026-12-12 17:11:37 +08:00 | PlasmaPlume heartbeat
 - Read-only monitor exit 10; repeated legacy alerts only, no new event/handoff/ready card; no notification queued.
 - Active: T083_eps13 16 PLUTO ranks; T080_stage0 1 Python worker. Measured active rank/process allocation 16/64 cores; latest T083 budget t_ns pending check. Existing ws untracked outputs untouched.
 ## 2026-12-12 16:43 +08:00 | T088 routine heartbeat
