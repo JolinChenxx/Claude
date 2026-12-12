@@ -1,4 +1,8 @@
-﻿## 2026-12-12 19:11:45 +08:00 | T074-T076+ read-only heartbeat
+## 2026-12-12 19:12 +08:00 | PlasmaPlume routine heartbeat
+- monitor.py exit 0 (EVENTS none); no new handoff/ready-card transition, so no escalation. T089 np8=45.50 ns (8 ranks, `-dec 8 1`), np32=73.50 ns (32 ranks, `-dec 32 1`); T083_eps13=138.99 ns (16 ranks).
+- 56 PLUTO ranks active (T089 8+32, eps13 16); no new jobs or data changes. No ready card started because monitor reported no events.
+
+## 2026-12-12 19:11:45 +08:00 | T074-T076+ read-only heartbeat
 - T075/T076+ active stage; handoff inbox contains T077-T089 notes; no new T07* codex-ready card found. Monitor exit 10; actionable events queued to main thread.
 - 56 MPI ranks (16+8+32) / 64 physical cores; total CPU 14.8% sampled. Latest active budget.csv t_ns not resolved in this pass.
 ## 2026-12-12 18:40:35 +08:00 | PlasmaPlume heartbeat
