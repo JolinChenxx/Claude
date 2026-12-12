@@ -1,14 +1,19 @@
+﻿
+## 2026-12-12 18:12:01 +08:00 | PlasmaPlume heartbeat
+- Read-only monitor.py exit 0 (EVENTS none; 87 previously reported events remain known). No new actionable event or unacknowledged handoff/ready card detected; no main-thread message queued.
+- Active T089 corrected replays: np8 27.50 ns (8 ranks), np32 35.50 ns (32 ranks); T083 it15_eps13 74.50 ns (16 ranks). PLUTO total 56/64 ranks; sampled total CPU ~21% (~13.7/64 physical-core equivalents). No imaging/benchmark workers; two separate stage/capacity Python workers.
+- Read-only heartbeat only; no ws files changed; untracked artifacts untouched.
 ## 2026-12-12 18:03 +08:00 | T089 corrected replays running
 - The corrected observer-on replays are progressing: np8 (`-dec 8 1`, 8 ranks) at 23.9937 ns; np32 (`-dec 32 1`, 32 ranks) at 26.4989 ns. PLUTO accepted the uneven 188-zone NX1 decomposition for 32 ranks. Previous invalid 2-D attempts remain preserved. No code/guard changes.
-- T083_eps13 is at 71.4990 ns. Combined active allocation: 56/64 PLUTO ranks (8 ranks free). T088 items 1–2 remain complete; no new hydro runs started.
+- T083_eps13 is at 71.4990 ns. Combined active allocation: 56/64 PLUTO ranks (8 ranks free). T088 items 1鈥? remain complete; no new hydro runs started.
 
 ## 2026-12-12 18:01 +08:00 | T089 corrected decomposition launch
 - Followed Claude's correction: fresh observer-on radial-only replays launched and confirmed running: `T089_np8_radial` (8 ranks, `-dec 8 1`) and `T089_np32_radial` (32 ranks, `-dec 32 1`); inputs match the staged manifest hashes. Earlier 2-D guard failures remain preserved and documented. ws progress committed/pushed as `caa6548b`.
-- `T083_eps13` remains running, last monitor value 68.50 ns (7 min since write). Combined allocations are 56/64 ranks, leaving 8 idle; the 32-rank decomposition is pending PLUTO's acceptance. T088 items 1–2 are complete.
+- `T083_eps13` remains running, last monitor value 68.50 ns (7 min since write). Combined allocations are 56/64 ranks, leaving 8 idle; the 32-rank decomposition is pending PLUTO's acceptance. T088 items 1鈥? are complete.
 
 ## 2026-12-12 17:57 +08:00 | T089 decomposition replay blocker
 - Launched the requested observer-on T089 16-rank `-dec 8 2` and 32-rank default replays; each initial attempt and retry exited 1 at step 0 with `! LipSource: run with -dec N 1 (full z columns per rank)`. No bypass or data deletion; T089 report/handoff pushed on ws (`e7566f08`). No T089 run remains active; task awaits Claude's decomposition decision.
-- T088 items 1–2 were already completed and handed off (`results/T088/T088-a8floor.md`, ws `8ab285be`). Monitor exit 10: new T089 failures; T083_eps13 at 68.50 ns, last write 7 min ago; its 16-rank run is retained. No other physics job started.
+- T088 items 1鈥? were already completed and handed off (`results/T088/T088-a8floor.md`, ws `8ab285be`). Monitor exit 10: new T089 failures; T083_eps13 at 68.50 ns, last write 7 min ago; its 16-rank run is retained. No other physics job started.
 
 ## 2026-12-12 17:42:20 +08:00 | PlasmaPlume heartbeat
 - Read-only monitor.py exit 0 (EVENTS none); no newly unacknowledged event/card confirmed, so no status escalation. Existing handoffs/cards are prior outstanding items; no work claimed.
@@ -16,7 +21,7 @@
 - No job or ws writes; untracked outputs untouched.
 
 
-## 2026-12-12 17:41 +08:00 | T088 items 1–2
+## 2026-12-12 17:41 +08:00 | T088 items 1鈥?
 - Recovered T083 it15_eps convergence record under diagnostic rank-log rule; all 16 logs normal-complete and budget ends at 800 ns. A7 score passed record validation; handed off the A8 y1/y2 noise-floor diagnostics in ws commit 8ab285be.
 - A8 mode-x exact checks passed for both inputs on production v1x9 target tree; A8 solve-to-solve deltas: Dqabs 0.1996, DM 0.2927 (Knight 0.0219, PE 0.2709), impulse ratio 0.1262. T083_eps13 remains active at 61.50 ns (16 ranks); monitor exit 0, EVENTS none.
 
@@ -37,7 +42,7 @@
 
 ## 2026-12-12 16:10:52 +08:00
 - PlasmaPlume: T075 it10/it11 and T076 audit artifacts present; one 16-rank PLUTO MPI worker active (measured CPU 9.8%, about 6/64 physical cores); latest checked T075 budget row index 800 (no t_ns header verified).
-- Heartbeat monitor invocation was invalid (`--data-root` unsupported; accepted options are `--root` and `--state`); no monitor state change or actionable monitor result was produced. No handoff-to-codex note; ready cards found T086–T088 (not the scheduled scope T074+).
+- Heartbeat monitor invocation was invalid (`--data-root` unsupported; accepted options are `--root` and `--state`); no monitor state change or actionable monitor result was produced. No handoff-to-codex note; ready cards found T086鈥揟088 (not the scheduled scope T074+).
 
 
 
@@ -72,6 +77,6 @@
 
 
 ## 2026-12-12 14:42:27 +08:00 | T087 / T083 read-only heartbeat
-- monitor.py exit 0 (EVENTS none; 84 known). No newly ready T07* card established; existing T077/T079/T081閳ユ彑083/T086閳ユ彑087 handoffs are already present. No new actionable event sent to main thread.
+- monitor.py exit 0 (EVENTS none; 84 known). No newly ready T07* card established; existing T077/T079/T081闁炽儲褰?83/T086闁炽儲褰?87 handoffs are already present. No new actionable event sent to main thread.
 - Active: T087 restart20=19.996 ns, restart40=39.999 ns; T083 it16_obs=29.499 ns. T087 ref60 reached 60.000 ns; 32 PLUTO ranks live, with capacity and T080 stage0 Python workers. No job or ws data changed; untracked artifacts untouched.
-
+
