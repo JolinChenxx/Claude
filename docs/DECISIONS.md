@@ -1463,3 +1463,25 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **Next:**
   - mode full (it was blocked by a strict trans ≤ 1 guard at 2e-16 round-off; the guard now admits ≤ 1e-12 and clips, as the model itself does);
   - a split of the D_M parts.
+
+## 2026-12-12 09:40 (UTC+8): T085 complete: PE v2 pressure switching drives the loop
+- **full mode (A8 demonstration only, not prospective):**
+
+  | State | D_qabs | D_M | Ring impulse ratio |
+  |---|---:|---:|---:|
+  | it15 | 0.27 | 2.24 | 0.16 |
+  | it16 | 0.25 | 2.81 | 0.12 |
+
+  Both states fail A8 by a wide margin, as expected.
+- **latep split:**
+  - D_M is 90% phase-explosion mass (D_M,pe 2.11 / 2.36) and only 0.20 / 0.24 Knight evaporation.
+  - The Mpe divergence peaks at about 100 ns, near the axis (ring 4, r ≈ 4.8 on the target ring grid).
+  - Applied late F_p falls intermittently below x_p on every ring. Near-axis deficits reach 226 MPa in 30–136 ns.
+- **Diagnosis:**
+  - The PE v2 surface limit T_lim(p_w) and the ejection block near 338 MPa turn wall pressure into a near-switch for phase-explosion mass. Late pressure drops release retained enthalpy as PE.
+  - In a whole-history Picard (waveform) iteration over 800 ns, this switch is iterated without causality, which gives a high gain and anti-correlation.
+  - The physical system is causal: the target at t sees only p_w(t' ≤ t).
+- **Candidate remedies (scheme change → astra 1212-B, then the user):**
+  - (1) Windowed waveform relaxation: converge the Picard loop on successive short time windows with hydro restarts. This is causal; the gain over a short window is small; the cost is about (iterations per window) × one full run.
+  - (2) Same-step coupling of the target response inside PLUTO.
+- No change is made before the review.
