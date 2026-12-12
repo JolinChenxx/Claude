@@ -1,4 +1,7 @@
-﻿## 2026-12-12 23:42:27 +08:00 | PlasmaPlume read-only heartbeat
+## 2026-12-13 00:13:25 +08:00 | PlasmaPlume read-only heartbeat
+- monitor.py exit 10; no newly observed FINISHED/CRASH/NaN event distinguished from known/stale alerts. Existing T089 decomposition handoff remains active; no new ready T07* card on fetched origin/ws. One concise update queued to main thread; ws untouched and untracked artifacts left alone.
+- Active PLUTO: T089 np8, 8 ranks; np32 completed at 800 ns. Latest np8 budget t_ns=134.9884. Imaging/benchmark process not identified; CPU/core-use sample not reliably captured.
+## 2026-12-12 23:42:27 +08:00 | PlasmaPlume read-only heartbeat
 - monitor.py exit 0 (EVENTS none); fetched origin/ws read-only. Existing handoffs are known; no new actionable handoff or ready T07* card; no message queued. ws untouched; untracked artifacts untouched.
 - Active PLUTO: 8 single-rank workers; Python workers include T071/T080; imaging/benchmark process not identified. Sampled PLUTO CPU 6.3 cores; aggregate matched workload ~7 cores of 64. Latest active T089 np8 budget: 100.5 ns; T089 np32: 800 ns completed.
 
@@ -127,7 +130,3 @@ p32_failed_guard_2d_20261212_1800 step-0 failures; queued one concise alert to m
 ## 2026-12-12 15:11 +08:00 | T083 epsilon diagnostics / T087 progress
 - T083 it15_eps verified at 800 ns. Stage 0 completed (A2 no trigger). Empirical gain/correlation report pushed in ws commit 6f07c6d5. A7 score attempt raised FileNotFoundError for missing run convergence_check.json; reported without fabricating a substitute record.
 - T087 restart40 reached 60 ns; restart20 at 59.49974 ns and still running. Comparison deferred until both legs reach 60. Existing jobs/data unchanged.
-
-## 2026-12-12 14:42:27 +08:00 | T087 / T083 read-only heartbeat
-- monitor.py exit 0 (EVENTS none; 84 known). No newly ready T07* card established; existing T077/T079/T081闂備胶鍋ㄩ崕鑼躲亹?83/T086闂備胶鍋ㄩ崕鑼躲亹?87 handoffs are already present. No new actionable event sent to main thread.
-- Active: T087 restart20=19.996 ns, restart40=39.999 ns; T083 it16_obs=29.499 ns. T087 ref60 reached 60.000 ns; 32 PLUTO ranks live, with capacity and T080 stage0 Python workers. No job or ws data changed; untracked artifacts untouched.
