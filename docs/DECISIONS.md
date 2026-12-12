@@ -1401,3 +1401,21 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **L730/L300:** 0.201 / 0.200 / 0.200 / 0.148 (experiment 0.107).
 - **Reading.** it17, which is F applied after the α=1/4 step, swings back to the "early bright / late on experiment" phase. The two-cycle therefore lives in the map F itself: one half-step does not damp it. it15 remains the best early frame.
 - **Round 1.** α=1/2 and α=1/8 from it16 are dispatched with A7 manifests (results/T081/round1_dispatch.md) and are running on 32 ranks. α=1/16 is not dispatched.
+
+## 2026-12-12 08:10 (UTC+8): Stage 0 (T080) result: NO A2 trigger; the pwall defect is genuine coupling
+- **Analysis** (results/T080/stage0_report.md): fixed script, it14b frozen input bound to the deployed bin. Mpe_cum and Kpe_cum are absent from the old NPZ; the v1x9 re-export derived them; declared and reported.
+- **Verdict:**
+  - common support 0.9994;
+  - 2Σw(C−A)²/Σw(A−x)² = 0.067, far below 1, so no trigger;
+  - A and B are identical (max 0.18 MPa), so the legacy sampling convention is exact;
+  - full cadence C changes the weighted defect only from 0.446 to 0.450, although pointwise |B−C| reaches 516 MPa: spikes that average out;
+  - 96% of the squared defect lies on exposed floor columns.
+- **Consequence under the pre-registered rule:**
+  - The 0.10 pwall gate stands. It is not an observation artefact.
+  - The defect (~0.45, 98% after 30 ns) is a real mismatch between successive iterates of the target–hydro map.
+  - Progress per accepted step is flat (0.457 → 0.460), so P2-SR is unlikely to converge within 12 evaluations (7 used).
+- **Next evidence, without new hydro:**
+  - an empirical gain and sign of the map from the round 0 siblings: ‖ΔF‖/‖Δx‖ with early/late split, and the ⟨ΔF, Δx⟩ correlation;
+  - T083 (observer-on it15/it16 replays): determinism of F, and Stage 0 on the chain states.
+
+  If the gain is above 1 with negative correlation (oscillatory), or the map is chaotic late, a re-declared convergence measure would be a scheme change. It needs a PREREG amendment, astra review and a user report before use. No change is made now.
