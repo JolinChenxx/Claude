@@ -1,4 +1,6 @@
-﻿# Workstation status
+﻿## 2026-12-13 06:43:49 +08:00 | PlasmaPlume read-only heartbeat
+- Stage: no active PLUTO/MPI ranks; capacity.py and T080_stage0 Python workers present; measured compute use 0/64 cores.
+- T075 budget members checked at 800 ns; monitor exit 0, EVENTS none (86 known alerts). Inbox/ready-card check found no new actionable item.
 
 - 2026-12-13 06:13:20 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat; monitor.py exit 0 (EVENTS: none; 86 known-only); no non-gitkeep handoff or owner:codex ready T07* card. origin/ws fetched read-only; ws untouched and untracked artifacts preserved.
 - Active stage: T080 stage0 Python worker active; T071 capacity helper also present. No PLUTO ranks or imaging/benchmark workers observed. Measured relevant simulation core use 0/64 (system aggregate reported 0%); T08* budget.csv not yet present, latest active-run t_ns unavailable.
