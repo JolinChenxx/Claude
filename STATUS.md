@@ -1,7 +1,11 @@
+## 2026-12-12 08:05 +08:00 | T080 Stage 0 analysis completed and handed off
+- Pulled 94a6c74a. Correct frozen source is `D:\sim_runs\T079_replay_x9\source\target_source.npz` (SHA-256 02d40ee27673e5c6028e074bb45daa91f8eae0feeed18b8a73a8b442c9696513), identified by source_meta iteration 14/parent and exact hash match to it14b source. No-option binding reported only absent Mpe_cum/Kpe_cum; rerun with declared allow option completed. v1x9 builder job and matching binary SHA provenance documented. A2 verdict no trigger (support .9994, ratio .06677); outputs and table pushed at 09488cc6.
+- Activated-environment tests passed (16). T081 round-1 jobs remain active/untouched: alpha=.5 57.49806 ns; alpha=.125 47.99924 ns. No solver runs started/stopped.
+
+
 ## 2026-12-12 07:54 +08:00 | T080 Stage 0 rerun handoff
 - Pulled ws 31e33d33; reran tests in activated `lipsim`: 16 passed. Located the frozen iteration-14 NPZ by source_meta provenance and matching SHA across T077 it14b/T079 x7+x9/source export. Analyzer bound it to the specified replay and raised `ValueError: D:\sim_runs\T080\replay: deployed binary field Mpe_cum differs from target_source.npz`; exact error and input hash are pushed at 1313924e with a handoff. No workaround or job changes.
 - T081 round-1 jobs remain active/untouched: alpha=.5 at 45.99951 ns; alpha=.125 at 42.49916 ns. No additional solver jobs started.
-
 
 ## 2026-12-12 07:48 +08:00 | T080 Stage 0 rerun handoff
 - Pulled ws 45e85a4e. Activated `lipsim` with the conda hook; requested pytest suite passed: 15 passed in 6.95 s. Analyzer still raises `FileNotFoundError: D:\sim_runs\T080\replay: no source/target_source.npz or target_source.npz`; verbatim traceback committed with handoff at 73518488. No workaround or solver actions.
