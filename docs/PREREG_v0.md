@@ -1034,7 +1034,7 @@ Tooling and bookkeeping only. The merit Φ, the Armijo rule, the gate thresholds
   - No α = 1/16 or next-round dispatch until the late-pressure materiality test and T083 are read.
   - At most one further diagnostic hydro run: an exact repeat if the it15 replay is not identical, or α = 2^-13 if the replay is identical and the 2^-10 response stays large.
 - **Late-pressure materiality (target only, zero hydro).** For it15 and it16, compute `a8_response.py --mode latep`: x transmission, x pressure before 30 ns, F_p from 30 ns on. Report D_qabs, D_M, PE kinetic and mass totals, and crater depth and radius against the saved baseline.
-- (A8 addendum, 2026-12-12 17:25) **Round-off sensitivity diagnostic.** This is declared before the runs and replaces nothing. On the observer build v1x9o, with LIP_OBS_SOURCE=1, make two replays of it15's exact inputs that differ only in MPI decomposition: 16 ranks as `-dec 8 2`, and 32 ranks. Report:
+- (A8 addendum, 2026-12-12 17:25) **Round-off sensitivity diagnostic.** This is declared before the runs and replaces nothing. On the observer build v1x9o, with LIP_OBS_SOURCE=1, make two replays of it15's exact inputs that differ only in MPI decomposition: radial-only `-dec N 1` (8 ranks and a larger count), as required by the LipSource full-column guard (corrected 18:00). Report:
   - whether they are byte-identical to it15;
   - otherwise, the T084-style ‖ΔF‖/‖F−x‖ table (trans and pwall; all, early and late), with the time of first divergence.
 
