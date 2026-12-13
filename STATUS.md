@@ -1,3 +1,8 @@
+## 2026-12-14 03:13:51 +08:00 | PlasmaPlume T074+ read-only heartbeat
+- Monitor exit 10; reported events are repeated known/history (80 known); no new actionable T074+ FINISHED/CRASH/NaN identified. Handoff inbox empty; no ready T07* cards found. ws unchanged; untracked artifacts preserved.
+- Active stage: T080 helper still waits for original x9 exit; T074/T075/T076 runs appear terminal at 800 ns. Latest relevant budget t_ns: T075/T076 800; T080 replay 800; no newer active progress observed.
+- Measured live workload: 30 PLUTO + 1 MPI launcher tied to psTi (unrelated PlasmaPlume ranks 0); imaging/benchmark workers 2 Python process candidates (psti_img) plus 2 lipsim helpers; CPU counters averaged 50%, about 32/64 core-equivalent overall. No fresh alert sent.
+
 ## 2026-12-14 02:45:06 +08:00 | PlasmaPlume T074+ read-only heartbeat
 - Stage: no active T074-T076 computation; T080 helper waits for original x9 exit. Monitor exit 10, but displayed FINISHED/DEAD/STALL? events are historical or known; no fresh actionable PlasmaPlume event. Handoff inbox empty; no new ready owner:codex T07* card.
 - Measured worker processes: 0 PLUTO/MPI; 0 imaging/benchmark workers (Python process count alone is not a reliable worker metric); core use 0/64 attributable. Latest T075/T076 completed budgets 800 ns; T080 replay 800 ns; untracked artifacts untouched.
@@ -5,11 +10,9 @@
 - Active stage: T075 iterations it9-it11 and T076 C/PE iterations at terminal t_ns=800; latest relevant budgets all 800 ns. T080 stage0 helper remains pending; no relevant budget change.
 - Measured matching T074-T076 solver processes: 0 (process proxy; inspect suggests completed runs), imaging/benchmark workers 0 observed. Monitor exit 0 (EVENTS: none; 80 known). No new handoffs or ready T07* cards; ws unchanged, untracked artifacts preserved.
 
-
 ## 2026-12-14 01:45:14 +08:00 | PlasmaPlume T074+ read-only heartbeat
 - Active stage: T075 it11 and T076 PE/C R100 terminal at 800 ns; T080 helper remains running, waiting for original x9 exit. Monitor exit 10; no new PlasmaPlume process observed. Latest T075/T076 budget t_ns = 800; T080 replay = 800; T083 it16_obs = 29.49882; T087 restarts = 19.99618/39.99903 ns, ref = 60; T089 np8/np32 = 800 ns.
 - Measured workload: system CPU counter 69% (~44.2/64 cores); live PlasmaPlume PLUTO/MPI processes: 0 PLUTO, 0 MPI launchers. No new T07* ready card; existing handoffs/events are acknowledged/known. No ws changes, jobs untouched, untracked artifacts preserved.
-
 
 ## 2026-12-14 01:14:49 +08:00 | PlasmaPlume T074+ read-only heartbeat
 - Active stage: T075 iterations it9-it11 and T076 PE/C R100 at 800 ns; monitor exit 10 (completion events), no jobs altered.
@@ -19,12 +22,9 @@
 - Monitor exit 10; reported NO PROGRESS only for known psTi S2/S3 rows (67 known). Active stages: T080 replay 800 ns; T083 it16_obs 29.50 ns; T087 restart20/40 20/40 ns, ref60 60 ns; T089 np8/np32 800 ns; psTi M5/M6 S3 447.66/274.95 ns.
 - No new actionable event or unacknowledged card beyond existing handoffs; no jobs or ws files changed. Live PLUTO/MPI: 16 pluto + 2 mpiexec; measured CPU counter unavailable this sample (previous sample ~62.4% ≈40/64 cores).
 
-
-
 ## 2026-12-14 00:17:41 +08:00 | T083/T087/T089 handoff review
 - Reviewed all 11 incoming notes after ws fast-forward to 33d8c889; notes span historical requests, while current STATUS reports T080/T083/T087/T089 at terminal times and 63 PLUTO/MPI processes. No jobs started/stopped; all untracked result data preserved.
 - No executable ready card: T079鈥揟089 card front matter absent in local worktree (tracked task listings empty); latest project closure says paused by user. Asked main Astra to reconcile card ownership/readiness and stale handoffs before resuming.
-
 
 ## 2026-12-14 00:15:04 +08:00 | T083/T087/T089 read-only heartbeat
 - Monitor exit 10: actionable alert list is historical/known; T080 replay at 800 ns, T083 it16_obs at 29.49882 ns, T089 np8/np32 at 800 ns. T087 restart runs at 19.99618/39.99903 ns; ref60 at 60 ns.
@@ -59,7 +59,3 @@
 - Active stage: T080_stage0 helper waiting for original x9 exit; legacy T071 capacity helper remains. No active PLUTO/MPI ranks, imaging or benchmark workers observed. Process CPU sample was unavailable. Latest relevant budget t_ns=800 (completed runs); T083 it16 remains at 29.49882 ns.
 - Monitor exit 0 (no new actionable events; known events only); latest fetched origin/ws is 2 commits ahead of local ws. No new unacknowledged handoff or ready T07* card detected; ws was not changed and untracked artifacts remain untouched.
 - Active stage: T080_stage0 helper waiting for original x9 exit; legacy T071 capacity helper remains. No active PLUTO/MPI ranks, imaging or benchmark workers observed. Process CPU sample was not successfully captured, so measured cores are unavailable. Latest relevant budget t_ns=800 (completed runs); T083 it16 remains at 29.49882 ns.
-
-
-
-
