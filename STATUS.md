@@ -1,4 +1,8 @@
-﻿## 2026-12-14 00:15:04 +08:00 | T083/T087/T089 read-only heartbeat
+## 2026-12-14 00:17:41 +08:00 | T083/T087/T089 handoff review
+- Reviewed all 11 incoming notes after ws fast-forward to 33d8c889; notes span historical requests, while current STATUS reports T080/T083/T087/T089 at terminal times and 63 PLUTO/MPI processes. No jobs started/stopped; all untracked result data preserved.
+- No executable ready card: T079–T089 card front matter absent in local worktree (tracked task listings empty); latest project closure says paused by user. Asked main Astra to reconcile card ownership/readiness and stale handoffs before resuming.
+
+## 2026-12-14 00:15:04 +08:00 | T083/T087/T089 read-only heartbeat
 - Monitor exit 10: actionable alert list is historical/known; T080 replay at 800 ns, T083 it16_obs at 29.49882 ns, T089 np8/np32 at 800 ns. T087 restart runs at 19.99618/39.99903 ns; ref60 at 60 ns.
 - No ready owner:codex card found in inspected T077-T089; no new work started. Existing to_codex handoffs remain for Claude; ws has untracked result artifacts preserved; live solver counts: 24 pluto, 3 mpiexec.
 ## 2026-12-13 23:45:06 +08:00 | T074–T089 read-only heartbeat
