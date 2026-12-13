@@ -1,4 +1,7 @@
-﻿## 2026-12-13 08:12:33 +08:00 | T07 read-only workstation heartbeat
+﻿## 2026-12-13 08:42:02 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat
+- Monitor exit 0 (EVENTS none); origin/ws fetched read-only. No owner:codex ready T07* cards; handoffs exist but are old/unacknowledged, so no new actionable note and no message queued. ws and untracked artifacts untouched.
+- Active stage: T080 stage0 and T071 capacity Python helpers; no PLUTO/MPI ranks or imaging/benchmark workers detected. Relevant task-worker estimate 2/64 cores. Completed T089 np8/np32 budget latest t_ns=800 ns; active-run latest t_ns unavailable.
+## 2026-12-13 08:12:33 +08:00 | T07 read-only workstation heartbeat
 - Monitor exit 0 (EVENTS none); fetched origin/ws read-only. Existing handoffs remain unacknowledged; no actionable new event, so no main-thread message. No ready T07 card found.
 - No PLUTO/MPI ranks detected; no imaging/benchmark workers identifiable. PlasmaPlume use 0/64 cores. T089 np8 and np32 budget latest t_ns=800 ns (completed); no active budget progress.
 
