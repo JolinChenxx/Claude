@@ -1,28 +1,27 @@
-﻿## 2026-12-13 23:45:06 +08:00 | T074–T089 read-only heartbeat
+﻿## 2026-12-14 00:15:04 +08:00 | T083/T087/T089 read-only heartbeat
+- Monitor exit 10: actionable alert list is historical/known; T080 replay at 800 ns, T083 it16_obs at 29.49882 ns, T089 np8/np32 at 800 ns. T087 restart runs at 19.99618/39.99903 ns; ref60 at 60 ns.
+- No ready owner:codex card found in inspected T077-T089; no new work started. Existing to_codex handoffs remain for Claude; ws has untracked result artifacts preserved; live solver counts: 24 pluto, 3 mpiexec.
+## 2026-12-13 23:45:06 +08:00 | T074–T089 read-only heartbeat
 - No new actionable monitor events (exit 10 reports known historical DEAD/STALL entries); T075/T076 latest budgets at 800 ns, T077 latest active-output budget 480.4829 ns (stale since Dec 11); T080 helper active, waiting for original x9 exit.
 - Live PLUTO/MPI ranks: 63 processes; estimated core use 63/64. New handoffs are present for T083/T086/T087/T088/T089 and earlier cards; no T074+ ready card found from this read-only inspection.
-## 2026-12-13 23:14:46 +08:00 — routine workstation heartbeat
+
+ ## 2026-12-13 23:14:46 +08:00 — routine workstation heartbeat
 - Active runs: 295; latest budget rows: D:\sim_runs\T009\benchmark\default_n01: 100,2125,1465.15050269994,90.000000000000469,6536664082.1157475,5428672105.4031343,0.101325; D:\sim_runs\T009\benchmark\default_n08: 100,2125,1465.1505026999405,90.000000000000483,6536664082.1159477,5428672105.4031506,0.101325; D:\sim_runs\T009\benchmark\default_n16: 100,2125,1465.15050269994,90.000000000000483,6536664082.1159477,5428672105.4031525,0.101325; D:\sim_runs\T009\benchmark\default_n32: 100,2125,1465.1505026999382,90.000000000000142,6536664082.1158905,5428672105.4031639,0.101325; D:\sim_runs\T009\benchmark\default_n64: 100,2125,1465.150502699938,90.000000000000213,6536664082.1159477,5428672105.4031658,0.101325
 - Measured PLUTO workers: 56 / 64; monitor.py reported actionable events (see task thread); no task/job/files changed.
 
-## 2026-12-13 22:45:11 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat
+ ## 2026-12-13 22:45:11 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat
 - Active stage: T080_stage0 helper waiting; T071 capacity helper remains. No PLUTO/MPI ranks, imaging, or benchmark workers; measured host CPU averaged 0.4% (~0.3/64 core-equivalent; workers idle).
 - Latest relevant completed budget t_ns=800 (T080 replay, T089 np8/np32); no active solver budget progress. Monitor exit 10 but only a new stale psTi T002 no-progress item; T089 failures are known. No new handoff or ready owner:codex T07* card; ws unchanged, untracked artifacts preserved.
 
-
-## 2026-12-13 22:14:59 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat
+ ## 2026-12-13 22:14:59 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat
 - Active stage: T080_stage0 waiting for original x9; T071 capacity helper remains. PLUTO/MPI ranks 0/64; imaging/benchmark workers 0. Host CPU counters were uneven (2% and 100%), so core use is not attributable.
 - T075 it9-it11 and T076 audited budgets are complete at t_ns=800 ns; no active solver progress. Monitor exit 10 surfaced only stale historical psTi T002 no-progress lines; no fresh PlasmaPlume FINISHED/CRASH/NaN. Existing handoffs are repeated; no unacknowledged ready owner:codex T07* card. Untracked artifacts preserved; ws untouched.
 
-
-
-## 2026-12-13 21:44:13 +0800 | PlasmaPlume T074/T075/T076+ read-only heartbeat
+ ## 2026-12-13 21:44:13 +0800 | PlasmaPlume T074/T075/T076+ read-only heartbeat
 - No PLUTO ranks, imaging or benchmark workers observed; measured host load 50% CPU average (~32/64 core-equivalent; per-CPU 0%/100%).
 - Monitor exit 0 (47 known events only); no unacknowledged handoff or ready T07* card. Latest active-scope budget progress: none; completed budgets at 800 ns. ws untouched; untracked artifacts preserved.
 
-
-
-## 2026-12-13 21:24:22 +0800 | PlasmaPlume-psTi T002 active / resource incident
+ ## 2026-12-13 21:24:22 +0800 | PlasmaPlume-psTi T002 active / resource incident
 - Tables SHA256SUMS verified; PLUTO build passed. M1?M6 reruns active with required `-dec 8 1`; M1 S1 budget currently t_ns=2.498 ns (M2 3.995, M4 4.495). M1c/images/remaining members not launched yet.
 - Read-only process ancestry identified 3 concurrent M7 launches into the same output directory (one registered, two orphaned from my dispatcher race); 9 psTi mpiexec launchers total. Dispatcher helper stopped, simulations left untouched; handoff pushed on ws for exact-PID stop decision. No ns project files/run data/jobs touched.
 
@@ -31,3 +30,5 @@
 - Active stage: T080_stage0 helper waiting for original x9 exit; legacy T071 capacity helper remains. No active PLUTO/MPI ranks, imaging or benchmark workers observed. Process CPU sample was unavailable. Latest relevant budget t_ns=800 (completed runs); T083 it16 remains at 29.49882 ns.
 - Monitor exit 0 (no new actionable events; known events only); latest fetched origin/ws is 2 commits ahead of local ws. No new unacknowledged handoff or ready T07* card detected; ws was not changed and untracked artifacts remain untouched.
 - Active stage: T080_stage0 helper waiting for original x9 exit; legacy T071 capacity helper remains. No active PLUTO/MPI ranks, imaging or benchmark workers observed. Process CPU sample was not successfully captured, so measured cores are unavailable. Latest relevant budget t_ns=800 (completed runs); T083 it16 remains at 29.49882 ns.
+
+
