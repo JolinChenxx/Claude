@@ -1,4 +1,8 @@
-﻿## 2026-12-13 21:44:13 +0800 | PlasmaPlume T074/T075/T076+ read-only heartbeat
+## 2026-12-13 22:14:59 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat
+- Active stage: T080_stage0 waiting for original x9; T071 capacity helper remains. PLUTO/MPI ranks 0/64; imaging/benchmark workers 0. Host CPU counters were uneven (2% and 100%), so core use is not attributable.
+- T075 it9-it11 and T076 audited budgets are complete at t_ns=800 ns; no active solver progress. Monitor exit 10 surfaced only stale historical psTi T002 no-progress lines; no fresh PlasmaPlume FINISHED/CRASH/NaN. Existing handoffs are repeated; no unacknowledged ready owner:codex T07* card. Untracked artifacts preserved; ws untouched.
+
+## 2026-12-13 21:44:13 +0800 | PlasmaPlume T074/T075/T076+ read-only heartbeat
 - No PLUTO ranks, imaging or benchmark workers observed; measured host load 50% CPU average (~32/64 core-equivalent; per-CPU 0%/100%).
 - Monitor exit 0 (47 known events only); no unacknowledged handoff or ready T07* card. Latest active-scope budget progress: none; completed budgets at 800 ns. ws untouched; untracked artifacts preserved.
 
