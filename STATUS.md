@@ -1,3 +1,7 @@
+﻿## 2026-12-13 21:44:13 +0800 | PlasmaPlume T074/T075/T076+ read-only heartbeat
+- No PLUTO ranks, imaging or benchmark workers observed; measured host load 50% CPU average (~32/64 core-equivalent; per-CPU 0%/100%).
+- Monitor exit 0 (47 known events only); no unacknowledged handoff or ready T07* card. Latest active-scope budget progress: none; completed budgets at 800 ns. ws untouched; untracked artifacts preserved.
+
 ## 2026-12-13 21:24:22 +0800 | PlasmaPlume-psTi T002 active / resource incident
 - Tables SHA256SUMS verified; PLUTO build passed. M1?M6 reruns active with required `-dec 8 1`; M1 S1 budget currently t_ns=2.498 ns (M2 3.995, M4 4.495). M1c/images/remaining members not launched yet.
 - Read-only process ancestry identified 3 concurrent M7 launches into the same output directory (one registered, two orphaned from my dispatcher race); 9 psTi mpiexec launchers total. Dispatcher helper stopped, simulations left untouched; handoff pushed on ws for exact-PID stop decision. No ns project files/run data/jobs touched.
@@ -29,7 +33,7 @@
 - Active stage: T080_stage0 helper waiting for original x9; P1 capacity.py helper alive/parked. No PLUTO/MPI ranks, imaging, or benchmark workers. Measured host CPU averaged 0.9% (~0.6/64 core-equivalent). Latest completed relevant budget t_ns=800; no active solver budget progress.
 - Monitor exit 0; no new FINISHED/CRASH/NaN; inbox empty. Read-only origin/ws fetch; no ready actionable codex card. Existing untracked artifacts preserved.
 - Active stage: T080_stage0 helper waiting on x9; no PLUTO/MPI ranks or imaging/benchmark workers. Measured simulation use 0/64 cores. Latest available relevant budget t_ns=800 (completed); T080 has no active budget.
-- Monitor exit 0; no new FINISHED/CRASH/NaN. Handoffs T077鈥揟089 visible on origin/ws; queued one concise notice to the main thread. No ready owner:codex T07* card in origin task tree; ws untouched and untracked artifacts preserved.
+- Monitor exit 0; no new FINISHED/CRASH/NaN. Handoffs T077閳ユ彑089 visible on origin/ws; queued one concise notice to the main thread. No ready owner:codex T07* card in origin task tree; ws untouched and untracked artifacts preserved.
 - Active stage: T080_stage0.py waiting for original x9 and T071 capacity.py; no PLUTO ranks or imaging/benchmark workers. Measured host load 0% (~0/64 cores). No active T08* budget.csv; latest completed T089 np8/np32 and T087 restart checks at 800 ns / 60 ns.
 - Monitor exit 0 (EVENTS none; 81 known); fetched origin/ws read-only. No new actionable monitor event, handoff, or ready owner:codex T07* card; one concise status notice queued to main for visibility. Local ws is 2 commits behind; untracked results preserved.
 - Active stage: T080 stage0 waiting and T071 capacity helper. No PLUTO MPI ranks or imaging/benchmark workers; host CPU average 50.5%, estimated ~32/64 cores busy (system-wide, not attributable). Latest active-relevant observed budget t_ns: 800 ns (completed T080 replay/T089 np32 and np8); helpers have no active budget.csv progress.
