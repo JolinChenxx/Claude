@@ -1,4 +1,8 @@
-﻿## 2026-12-14 01:14:49 +08:00 | PlasmaPlume T074+ read-only heartbeat
+﻿## 2026-12-14 01:45:14 +08:00 | PlasmaPlume T074+ read-only heartbeat
+- Active stage: T075 it11 and T076 PE/C R100 terminal at 800 ns; T080 helper remains running, waiting for original x9 exit. Monitor exit 10; no new PlasmaPlume process observed. Latest T075/T076 budget t_ns = 800; T080 replay = 800; T083 it16_obs = 29.49882; T087 restarts = 19.99618/39.99903 ns, ref = 60; T089 np8/np32 = 800 ns.
+- Measured workload: system CPU counter 69% (~44.2/64 cores); live PlasmaPlume PLUTO/MPI processes: 0 PLUTO, 0 MPI launchers. No new T07* ready card; existing handoffs/events are acknowledged/known. No ws changes, jobs untouched, untracked artifacts preserved.
+
+## 2026-12-14 01:14:49 +08:00 | PlasmaPlume T074+ read-only heartbeat
 - Active stage: T075 iterations it9-it11 and T076 PE/C R100 at 800 ns; monitor exit 10 (completion events), no jobs altered.
 - Measured Plasma workers: T075 48 MPI ranks expected from three members; no T074/T075/T076 imaging/benchmark workers observed. System also has 8 unrelated psTi MPI ranks; total counted workload 56/64 cores. Latest t_ns: 800 ns across active T075/T076 budgets. Inbox empty; no ready T07* card.
 ## 2026-12-14 00:46:51 +08:00 | T080/T083/T087/T089 read-only heartbeat
@@ -42,5 +46,6 @@
 - Active stage: T080_stage0 helper waiting for original x9 exit; legacy T071 capacity helper remains. No active PLUTO/MPI ranks, imaging or benchmark workers observed. Process CPU sample was unavailable. Latest relevant budget t_ns=800 (completed runs); T083 it16 remains at 29.49882 ns.
 - Monitor exit 0 (no new actionable events; known events only); latest fetched origin/ws is 2 commits ahead of local ws. No new unacknowledged handoff or ready T07* card detected; ws was not changed and untracked artifacts remain untouched.
 - Active stage: T080_stage0 helper waiting for original x9 exit; legacy T071 capacity helper remains. No active PLUTO/MPI ranks, imaging or benchmark workers observed. Process CPU sample was not successfully captured, so measured cores are unavailable. Latest relevant budget t_ns=800 (completed runs); T083 it16 remains at 29.49882 ns.
+
 
 
