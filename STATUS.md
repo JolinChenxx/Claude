@@ -1,4 +1,8 @@
-﻿## 2026-12-13 20:14:22 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat
+## 2026-12-13 20:42:47 +0800 | PlasmaPlume-psTi T002 blocked / heartbeat
+- T002 lock and blocked report pushed to ws (`ec36a6b`). PLUTO MPI/PVTE/TC build succeeded; table generation failed twice at 48 workers and once in a 2-worker diagnostic with BrokenProcessPool. No M1?M6/M1c simulation or imaging jobs launched; no budget/snapshot exists.
+- T089 was not queried, changed, or stopped; retained the user's stated np8 allocation. No T002-ready work can proceed until table-worker failure is resolved.
+
+## 2026-12-13 20:14:22 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat
 - Active stage: T080_stage0 helper waiting for original x9 exit; T071 capacity helper parked. No PLUTO/MPI/imaging/benchmark workers; measured load snapshot ~1.3/64 core-equivalent.
 - Latest relevant budget t_ns=800 (T089 np8/np32 and completed T075/T076 runs); no active solver budget progress. Monitor exit 0 (known historical DEAD/STALL events only); no handoff files or ready T07 cards. Untracked artifacts preserved; ws untouched.
 
