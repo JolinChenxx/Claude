@@ -1,4 +1,7 @@
-﻿2026-12-13 13:43:14 +08:00 | PlasmaPlume T075/T076+ monitor: no new actionable events; active workers: capacity.py and T080 stage0 waiting; measured total CPU 0%/64-core host; latest active-task simulations T075/T076 budget t_ns=800 ns.
+﻿## 2026-12-13 14:12:31 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat
+- Monitor exit 0 (EVENTS none; 81 known); fetched origin/ws read-only. No new actionable monitor event, handoff, or ready owner:codex T07* card; one concise status notice queued to main for visibility. Local ws is 2 commits behind; untracked results preserved.
+- Active stage: T080 stage0 waiting and T071 capacity helper. No PLUTO MPI ranks or imaging/benchmark workers; host CPU average 50.5%, estimated ~32/64 cores busy (system-wide, not attributable). Latest active-relevant observed budget t_ns: 800 ns (completed T080 replay/T089 np32 and np8); helpers have no active budget.csv progress.
+2026-12-13 13:43:14 +08:00 | PlasmaPlume T075/T076+ monitor: no new actionable events; active workers: capacity.py and T080 stage0 waiting; measured total CPU 0%/64-core host; latest active-task simulations T075/T076 budget t_ns=800 ns.
 ## 2026-12-13 13:13:33 +08:00 | PlasmaPlume read-only heartbeat
 - Active stage: T080 stage0 waiting for original x9 exit; T071 capacity worker running/stale. No live PLUTO MPI ranks or imaging/benchmark workers; measured CPU ~1% (~1/64 cores).
 - Latest active task run budget: no active budget.csv; latest observed T089/np8 = 800 ns (Dec 13 03:32).
