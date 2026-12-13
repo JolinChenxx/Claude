@@ -1,4 +1,7 @@
-﻿[2026-12-13 10:13:52 +08:00] card: none; checked monitor (exit 0, EVENTS none), T080 stage0 remains running/waiting; live PLUTO/MPI ranks 0, python workers 2, measured CPU 0.0% (~0/64 cores); latest active t_ns: T080/replay 800, T079/replay_x9 642.49. No ready codex card or new actionable handoff started.
+﻿## 2026-12-13 10:43:14 +08:00 | T074+ read-only heartbeat
+- Monitor exit 0; no new actionable events. Unacknowledged handoffs T077–T089 observed and queued one notice to main; no ready T07 card found on fetched origin/ws.
+- Active: T080_stage0 helper waiting for original x9; T071_capacity helper remains alive/parked. PLUTO/MPI ranks 0; measured CPU load 51.5% (host-wide). Latest solver budget t_ns=800 (completed T089 np8); active T080 has no budget row yet.
+[2026-12-13 10:13:52 +08:00] card: none; checked monitor (exit 0, EVENTS none), T080 stage0 remains running/waiting; live PLUTO/MPI ranks 0, python workers 2, measured CPU 0.0% (~0/64 cores); latest active t_ns: T080/replay 800, T079/replay_x9 642.49. No ready codex card or new actionable handoff started.
 ## 2026-12-13 09:43:12 +08:00 | PlasmaPlume T074/T075/T076+ read-only heartbeat
 - Monitor exit 0 (EVENTS none); origin/ws fetched read-only. No newly actionable event, ready T07* card, or actionable handoff; no message queued. ws untouched; untracked artifacts preserved.
 - Active stage: T080_stage0.py and P1_ops capacity.py helpers; no PLUTO/MPI or imaging/benchmark workers. Relevant simulation core use 0/64. Latest active budget progress: T081 it16=50.50 ns, it16 alpha050=60.50 ns; other recent active-run budgets at 800 ns are completed; T080 stage0 has no budget.
