@@ -1,4 +1,8 @@
-﻿- 2026-12-13 21:13:15 +08:00 | none | Routine heartbeat: monitor exit 0; no unacknowledged T07 ready card or handoff; T074+ PLUTO ranks 0, imaging/benchmark workers 0; CPU 39% (~25/64 cores); no active T074+ budget.csv found. Historical psTi workers remain outside PlasmaPlume scope.
+## 2026-12-13 21:24:22 +0800 | PlasmaPlume-psTi T002 active / resource incident
+- Tables SHA256SUMS verified; PLUTO build passed. M1?M6 reruns active with required `-dec 8 1`; M1 S1 budget currently t_ns=2.498 ns (M2 3.995, M4 4.495). M1c/images/remaining members not launched yet.
+- Read-only process ancestry identified 3 concurrent M7 launches into the same output directory (one registered, two orphaned from my dispatcher race); 9 psTi mpiexec launchers total. Dispatcher helper stopped, simulations left untouched; handoff pushed on ws for exact-PID stop decision. No ns project files/run data/jobs touched.
+
+- 2026-12-13 21:13:15 +08:00 | none | Routine heartbeat: monitor exit 0; no unacknowledged T07 ready card or handoff; T074+ PLUTO ranks 0, imaging/benchmark workers 0; CPU 39% (~25/64 cores); no active T074+ budget.csv found. Historical psTi workers remain outside PlasmaPlume scope.
 - Monitor exit 0 (no new actionable events; known events only); latest fetched origin/ws is 2 commits ahead of local ws. No new unacknowledged handoff or ready T07* card detected; ws was not changed and untracked artifacts remain untouched.
 - Active stage: T080_stage0 helper waiting for original x9 exit; legacy T071 capacity helper remains. No active PLUTO/MPI ranks, imaging or benchmark workers observed. Process CPU sample was unavailable. Latest relevant budget t_ns=800 (completed runs); T083 it16 remains at 29.49882 ns.
 - Monitor exit 0 (no new actionable events; known events only); latest fetched origin/ws is 2 commits ahead of local ws. No new unacknowledged handoff or ready T07* card detected; ws was not changed and untracked artifacts remain untouched.
