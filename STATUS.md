@@ -1,3 +1,8 @@
+﻿## 2026-12-14 03:45:20 +08:00 | PlasmaPlume T074+ read-only heartbeat
+- Monitor exit 10, but events are historical/repeated DEAD/FAIL/STALL records; no fresh T074+ FINISHED/CRASH/NaN. Handoff files are stale T077-T089 notes; none newly appeared since prior heartbeat. No ready T07* cards; ws untouched, untracked artifacts preserved.
+- Active stage: no live T074/T075/T076 PLUTO ranks observed; T080 helper remains pending. Latest task-relevant budgets T075/T076/T080 are 800 ns (no newer active T07 progress).
+- Measured machine CPU counter sum 8958% ≈89.58 logical-core equivalents (64 physical-core capacity; counter can exceed physical count due to hyperthreads). psTi PLUTO ranks 30 + MPI launcher; task-relevant PlasmaPlume ranks 0. Imaging/benchmark workers not conclusively identifiable in broad process sample.
+
 ## 2026-12-14 03:13:51 +08:00 | PlasmaPlume T074+ read-only heartbeat
 - Monitor exit 10; reported events are repeated known/history (80 known); no new actionable T074+ FINISHED/CRASH/NaN identified. Handoff inbox empty; no ready T07* cards found. ws unchanged; untracked artifacts preserved.
 - Active stage: T080 helper still waits for original x9 exit; T074/T075/T076 runs appear terminal at 800 ns. Latest relevant budget t_ns: T075/T076 800; T080 replay 800; no newer active progress observed.
@@ -59,3 +64,4 @@
 - Active stage: T080_stage0 helper waiting for original x9 exit; legacy T071 capacity helper remains. No active PLUTO/MPI ranks, imaging or benchmark workers observed. Process CPU sample was unavailable. Latest relevant budget t_ns=800 (completed runs); T083 it16 remains at 29.49882 ns.
 - Monitor exit 0 (no new actionable events; known events only); latest fetched origin/ws is 2 commits ahead of local ws. No new unacknowledged handoff or ready T07* card detected; ws was not changed and untracked artifacts remain untouched.
 - Active stage: T080_stage0 helper waiting for original x9 exit; legacy T071 capacity helper remains. No active PLUTO/MPI ranks, imaging or benchmark workers observed. Process CPU sample was not successfully captured, so measured cores are unavailable. Latest relevant budget t_ns=800 (completed runs); T083 it16 remains at 29.49882 ns.
+
