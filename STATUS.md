@@ -1,15 +1,20 @@
+﻿## 2026-12-14 00:46:51 +08:00 | T080/T083/T087/T089 read-only heartbeat
+- Monitor exit 10; reported NO PROGRESS only for known psTi S2/S3 rows (67 known). Active stages: T080 replay 800 ns; T083 it16_obs 29.50 ns; T087 restart20/40 20/40 ns, ref60 60 ns; T089 np8/np32 800 ns; psTi M5/M6 S3 447.66/274.95 ns.
+- No new actionable event or unacknowledged card beyond existing handoffs; no jobs or ws files changed. Live PLUTO/MPI: 16 pluto + 2 mpiexec; measured CPU counter unavailable this sample (previous sample ~62.4% ≈40/64 cores).
+
+
 ## 2026-12-14 00:17:41 +08:00 | T083/T087/T089 handoff review
 - Reviewed all 11 incoming notes after ws fast-forward to 33d8c889; notes span historical requests, while current STATUS reports T080/T083/T087/T089 at terminal times and 63 PLUTO/MPI processes. No jobs started/stopped; all untracked result data preserved.
-- No executable ready card: T079–T089 card front matter absent in local worktree (tracked task listings empty); latest project closure says paused by user. Asked main Astra to reconcile card ownership/readiness and stale handoffs before resuming.
+- No executable ready card: T079鈥揟089 card front matter absent in local worktree (tracked task listings empty); latest project closure says paused by user. Asked main Astra to reconcile card ownership/readiness and stale handoffs before resuming.
 
 ## 2026-12-14 00:15:04 +08:00 | T083/T087/T089 read-only heartbeat
 - Monitor exit 10: actionable alert list is historical/known; T080 replay at 800 ns, T083 it16_obs at 29.49882 ns, T089 np8/np32 at 800 ns. T087 restart runs at 19.99618/39.99903 ns; ref60 at 60 ns.
 - No ready owner:codex card found in inspected T077-T089; no new work started. Existing to_codex handoffs remain for Claude; ws has untracked result artifacts preserved; live solver counts: 24 pluto, 3 mpiexec.
-## 2026-12-13 23:45:06 +08:00 | T074–T089 read-only heartbeat
+## 2026-12-13 23:45:06 +08:00 | T074鈥揟089 read-only heartbeat
 - No new actionable monitor events (exit 10 reports known historical DEAD/STALL entries); T075/T076 latest budgets at 800 ns, T077 latest active-output budget 480.4829 ns (stale since Dec 11); T080 helper active, waiting for original x9 exit.
 - Live PLUTO/MPI ranks: 63 processes; estimated core use 63/64. New handoffs are present for T083/T086/T087/T088/T089 and earlier cards; no T074+ ready card found from this read-only inspection.
 
- ## 2026-12-13 23:14:46 +08:00 — routine workstation heartbeat
+ ## 2026-12-13 23:14:46 +08:00 鈥?routine workstation heartbeat
 - Active runs: 295; latest budget rows: D:\sim_runs\T009\benchmark\default_n01: 100,2125,1465.15050269994,90.000000000000469,6536664082.1157475,5428672105.4031343,0.101325; D:\sim_runs\T009\benchmark\default_n08: 100,2125,1465.1505026999405,90.000000000000483,6536664082.1159477,5428672105.4031506,0.101325; D:\sim_runs\T009\benchmark\default_n16: 100,2125,1465.15050269994,90.000000000000483,6536664082.1159477,5428672105.4031525,0.101325; D:\sim_runs\T009\benchmark\default_n32: 100,2125,1465.1505026999382,90.000000000000142,6536664082.1158905,5428672105.4031639,0.101325; D:\sim_runs\T009\benchmark\default_n64: 100,2125,1465.150502699938,90.000000000000213,6536664082.1159477,5428672105.4031658,0.101325
 - Measured PLUTO workers: 56 / 64; monitor.py reported actionable events (see task thread); no task/job/files changed.
 
