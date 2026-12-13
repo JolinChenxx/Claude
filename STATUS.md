@@ -1,4 +1,7 @@
-﻿## 2026-12-14 00:46:51 +08:00 | T080/T083/T087/T089 read-only heartbeat
+﻿## 2026-12-14 01:14:49 +08:00 | PlasmaPlume T074+ read-only heartbeat
+- Active stage: T075 iterations it9-it11 and T076 PE/C R100 at 800 ns; monitor exit 10 (completion events), no jobs altered.
+- Measured Plasma workers: T075 48 MPI ranks expected from three members; no T074/T075/T076 imaging/benchmark workers observed. System also has 8 unrelated psTi MPI ranks; total counted workload 56/64 cores. Latest t_ns: 800 ns across active T075/T076 budgets. Inbox empty; no ready T07* card.
+## 2026-12-14 00:46:51 +08:00 | T080/T083/T087/T089 read-only heartbeat
 - Monitor exit 10; reported NO PROGRESS only for known psTi S2/S3 rows (67 known). Active stages: T080 replay 800 ns; T083 it16_obs 29.50 ns; T087 restart20/40 20/40 ns, ref60 60 ns; T089 np8/np32 800 ns; psTi M5/M6 S3 447.66/274.95 ns.
 - No new actionable event or unacknowledged card beyond existing handoffs; no jobs or ws files changed. Live PLUTO/MPI: 16 pluto + 2 mpiexec; measured CPU counter unavailable this sample (previous sample ~62.4% ≈40/64 cores).
 
