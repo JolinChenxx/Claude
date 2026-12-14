@@ -1,4 +1,8 @@
-﻿## 2026-12-15 07:17:50 +08:00 | T074+ read-only heartbeat
+﻿## 2026-12-15 07:18:10 +08:00 | none
+- Routine heartbeat: monitor exit 0, no new events; no card work or job control this pass.
+- T094 range X_L12 was last observed at 308 ns (06:50); it remains the pending T094c item. T080 stage0 helper remains active/waiting per previous status.
+
+## 2026-12-15 07:17:50 +08:00 | T074+ read-only heartbeat
 - Monitor was run on D:\sim_runs with monitor_state.json; exit 10 (actionable monitor event; details not isolated in this pass). New unacknowledged handoffs T093 and T094 reported to main thread; no jobs/cards/ws files changed.
 - Live core use and active-run latest t_ns not reliably isolated; ready-card applicability not fully established.
 
