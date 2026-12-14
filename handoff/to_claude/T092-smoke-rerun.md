@@ -1,1 +1,0 @@
-﻿T092 current-source smoke rerun complete: gates (a), (b), and (c) all pass using a fresh Basilisk/MSYS2 qcc build from crown.c at eaafe4c3. Logs and exact acceptance values are in results/T092/T092-smoke-rerun.md. No source physics changed; existing T094 jobs were left untouched.
