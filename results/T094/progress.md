@@ -31,3 +31,16 @@
 | X_L11_HA4 | `70 181.533 3.625 1.45227 0 3.625 0 1.375 655.664 0.00324203 14.875` | running |
 | X_L11_rg05 | `61 143.795 2.875 1.15036 0 2.875 0 1.125 549.043 0.0052772 12.125` | running |
 | X_L11_rg2 | `80 220.907 5.125 1.76726 2 0.875 1.15786 1.625 767.628 0.00334907 12.875` | running |
+
+## 2026-12-15 02:17 +08:00 — corrected-source matrix launch
+Verified source `spatter/crown.c` SHA-256 `6b654bf424a5bcd609ff69bb59cc87bd1ba531ee99a93a65bfa4c390f3a9e392`; T092 smoke binary `D:\sim_runs\T092\smoke_dc08\crown.exe` SHA-256 `b9bd1db7e57b8f91dcfb65a2e953614d587de1dbdf93a8978a1087ccbb9764bcd`; gates a/b/c passed (T092 report). New corrected-source matrix launched in `D:\sim_runs\T094\corrected_eaafe4c3`, OMP_NUM_THREADS=1 per earlier explicit commander instruction. Original run directories/processes remain untouched; their older executable hash is `29ed96443ddba2c2852bc2c877f1f727111bba0542062c4bc2817dd5efba6906`.
+| Run | Latest crown.log line | State |
+|---|---|---|
+| F_L11 | `27 0.734087 0 0.0058727 0 0 0 0.125 70.4905 0.00113372 0` | running |
+| X_L10 | `37 13.8222 0 0.110578 0 0 0 0.25 244.267 0.0088507 0` | running |
+| X_L11 | `36 14.6678 0.125 0.117342 0 0.125 0 0.375 216.822 0.00324203 6.375` | running |
+| X_L11_HA1 | `27 0.693125 0 0.005545 0 0 0 0.125 70.4902 0.000824432 0` | running |
+| X_L11_HA4 | `27 0.693125 0 0.005545 0 0 0 0.125 70.4902 0.000824432 0` | running |
+| X_L11_rg05 | `26 0.352726 0 0.00282181 0 0 0 0.125 62.1942 0.00053068 0` | running |
+| X_L11_rg2 | `27 0.696521 0 0.00557217 0 0 0 0.125 70.4901 0.000783645 0` | running |
+| X_L12 | `20 0.000178067 0 1.42453e-06 0 0 0 0.0625 10.5906 1.01053e-05 0` | running |
