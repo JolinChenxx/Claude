@@ -1,15 +1,17 @@
 """Instrumented replay of the production target model: depth-resolved T(r, z, t) and liquid fraction (spatter v0).
 
 Read-only diagnostics, no new physics. The production `lipsim.target.model` (on PYTHONPATH, e.g. the deployed
-91561f30 tree) is loaded from its source, and exactly one hook line is inserted after the per-step temperature
-update (`T = Tn`). The hook copies T every --snap-ns. Everything else is the production code path. The replay of the
+91561f30 tree) is loaded from its source, and exactly one hook line is inserted just before the per-step flux bookkeeping
+(after the P2-PE v2 enthalpy retention). The hook copies T every --snap-ns. Everything else is the production code path. The replay of the
 saved input x must reproduce the saved source exactly (q_abs, mdot_bp, mdot_pe: max |diff| == 0), otherwise it aborts.
 
     PYTHONPATH=<prod>/src python scripts/target_fields_replay.py --case CASE.yaml --x RUN/source/target_source.npz \
         [--F F.npz --mode full] --out fields.npz [--snap-ns 1.0] [--t-end-ns 800]
 
-Output npz: t_snap [s], r [m], zc [m] (cell centres below the surface), dz [m], T [nsnap, nr, nz] (K, float32),
-liquid [nsnap, nr, nz] (T >= T_m, bool), Tm, Ts [nt, nr], mdot_bp, mdot_pe, pwall_applied, trans_applied, t [s].
+Output npz: t_snap [s], r [m], zc [m] (cell centres below the surface), dz [m], T [nsnap, nr, nz] (K, float32; the
+final state of each step, after the P2-PE v2 retention), melt_indicator [nsnap, nr, nz] (T >= T_m from float64 T),
+melt_depth_hist [nt, nr] (production running melt depth), Tm, Ts, mdot_bp, mdot_pe, pwall_applied, trans_applied, t [s].
+The exact-reproduction gate compares every archived source array (finite, same shape, max |diff| == 0).
 """
 from __future__ import annotations
 
@@ -28,8 +30,9 @@ from scipy.interpolate import RegularGridInterpolator
 import lipsim
 from lipsim import params as P
 
-HOOK_ANCHOR = "        T = Tn\n        liq = T >= mat.Tm\n"
-HOOK_LINE = "        T = Tn\n        if _snap is not None: _snap(n, T)\n        liq = T >= mat.Tm\n"
+HOOK_ANCHOR = "        # book exactly the fluxes used in the last implicit solve\n"
+# astra 1215-A B4: after the P2-PE v2 enthalpy retention (which rewrites T[keep, 0]), i.e. the final state of the step
+HOOK_LINE = "        if _snap is not None: _snap(n, T)\n        # book exactly the fluxes used in the last implicit solve\n"
 SIG_ANCHOR = "phase_explosion=False, wall_pressure=None):"
 SIG_NEW = "phase_explosion=False, wall_pressure=None, _snap=None):"
 
@@ -62,6 +65,7 @@ def main(argv=None):
     ap.add_argument("--case", type=Path, required=True)
     ap.add_argument("--x", type=Path, required=True)
     ap.add_argument("--F", type=Path, default=None)
+    ap.add_argument("--F-record", type=Path, default=None, help="stdout JSON of `p2sr_merit.py project` for --F (required in full mode)")
     ap.add_argument("--mode", choices=("x", "full"), default="x")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--snap-ns", type=float, default=1.0)
@@ -83,6 +87,8 @@ def main(argv=None):
     if a.mode == "full":
         if a.F is None:
             raise ValueError("--mode full needs --F (p2sr_merit.py project output)")
+        if a.F_record is None or json.loads(a.F_record.read_text()).get("npz_sha256") != sha(a.F):
+            raise ValueError("full mode needs --F-record whose npz_sha256 matches --F (astra 1215-A B4)")
         F = np.load(a.F)
         if not (np.array_equal(np.asarray(F["t"], float), tg) and np.array_equal(np.asarray(F["r"], float), rg)):
             raise ValueError("F grid differs from x grid")
@@ -91,23 +97,33 @@ def main(argv=None):
     every = max(1, int(round(a.snap_ns * 1e-9 / dt)))
     snaps, tsn = [], []
 
+    melt = []
+
     def hook(n, T):
         if n % every == 0:
             snaps.append(T.astype(np.float32).copy())
+            melt.append(T >= tm_mat.Tm)          # melt indicator from float64 T (not a thermodynamic liquid fraction)
             tsn.append(n * dt)
 
     mat = tm.Material()
+    tm_mat = mat
     o = tm.run(las, mat, r, t_end=num["t_end_ns"] * 1e-9, dt=dt, shielding=grid_fn(tg, rg, yt, 1.0),
                phase_explosion=pe, wall_pressure=grid_fn(tg, rg, yp, 0.0), _snap=hook)
     if not np.array_equal(o["t"], tg):
         raise ValueError("solver time grid differs from the saved source grid")
-    diff = {k: float(np.abs(o[k] - np.asarray(x[k], float)).max()) for k in ("q_abs", "mdot_bp", "mdot_pe")}
+    keys = [k for k in ("q_abs", "mdot_bp", "mdot_pe", "mdot", "Ts", "Tv", "rhov", "uv", "A", "I_inc", "q_overcap", "T_pe")
+            if k in x.files and k in o]
+    for k in keys:
+        if o[k].shape != np.asarray(x[k]).shape or not np.isfinite(o[k]).all():
+            raise RuntimeError(f"replay output {k}: wrong shape or non-finite values")
+    diff = {k: float(np.abs(o[k] - np.asarray(x[k], float)).max()) for k in keys}
     if a.mode == "x" and any(v != 0.0 for v in diff.values()):
         raise RuntimeError(f"instrumented replay does not reproduce the saved source exactly: {diff}")
     dz = np.asarray(o["dz"], float)
     zc = np.cumsum(dz) - 0.5 * dz
     T = np.stack(snaps)
-    np.savez_compressed(a.out, t_snap=np.array(tsn), r=r, zc=zc, dz=dz, T=T, liquid=T >= mat.Tm, Tm=mat.Tm,
+    np.savez_compressed(a.out, t_snap=np.array(tsn), r=r, zc=zc, dz=dz, T=T, melt_indicator=np.stack(melt), Tm=mat.Tm,
+                        melt_depth_hist=o["melt_depth_hist"],
                         t=o["t"], Ts=o["Ts"], mdot_bp=o["mdot_bp"], mdot_pe=o["mdot_pe"],
                         pwall_applied=yp, trans_applied=yt)
     print(json.dumps({"mode": a.mode, "model_source": str(src_path), "model_sha256": src_sha,
