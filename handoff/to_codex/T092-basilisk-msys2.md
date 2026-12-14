@@ -32,13 +32,12 @@ Spatter v0, VOF route (panel 1215). **Deadline:** the Wednesday 12-16 14:00 Beij
    ```
    If OpenMP fails under msys gcc, compile without `-fopenmp` and say so.
 
-4. **Smoke test** (about 1–2 min on a few threads):
-   - Use the synthetic drive and melt files committed with this card: `spatter/test/drive_test.bin`, `spatter/test/melt_test.csv`.
-   - Command: `OMP_NUM_THREADS=4 ./crown drive_test.bin melt_test.csv 9 100 A`
-   - Compare the last line of `crown.log` with `spatter/test/crown_ref_L9_100ns.log`, which is Claude's Linux run. V_up_um3 and M_ej_ng must agree within 2%; adaptive meshes can differ in the last digits.
-   - Commit `crown.log` as `results/T092/smoke_crown.log`.
-
-5. **Thread scaling.** Same smoke case at level 10 to 100 ns with OMP_NUM_THREADS = 4, 8, 16 and 32. Report the wall times.
+4. **Smoke tests**, updated 2026-12-15 for crown.c at dc08bf37 or later. Run from /d/sim_runs/T092, each about 1–3 min:
+   - (a) **Frozen target + pressure pulse.** Create `melt_frozen.csv` with the two rows `0,0,0` and `800,0,0` under the header `t_ns,D_m,R_m`. Run `./crown <repo>/spatter/test/drive_test.bin melt_frozen.csv 10 100 A`. **Pass:** V_up_um3 < 1e-3 and |V_fix_um3| < 1e-6 at every logged time.
+   - (b) **Growing pool, zero pressure.** Copy drive_test.bin with all values after the 9-double header set to 0 (a 3-line Python script). Run `./crown drive_zero.bin <repo>/spatter/test/melt_test.csv 10 100 A`. **Pass:** V_up_um3 == 0, and V_liq_um3 at 99 ns within 5% of 1285.
+   - (c) **Synthetic pulse.** `./crown <repo>/spatter/test/drive_test.bin <repo>/spatter/test/melt_test.csv 10 100 A`. Compare with `spatter/test/crown_ref_L10_100ns.log`: V_up and M_ej within 2% at 100 ns.
+   - Commit the three crown.log files as `results/T092/smoke_{a,b,c}.log`.
+5. **Thread scaling.** Smoke case (c) at level 11 to 100 ns with OMP_NUM_THREADS = 4, 8, 16 and 32. Report the wall times.
 
 6. **Write `handoff/to_claude/T092.md`** with:
    - the versions, paths and SHA-256 values;
