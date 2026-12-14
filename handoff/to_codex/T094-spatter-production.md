@@ -1,6 +1,9 @@
 # T094: spatter v0 VOF production + figures + camera C2 (owner: codex) — status: ready after T092 passes
 PREREG: S-v0 and amendment A1 (end of docs/PREREG_v0.md). **Deadline:** figures by Wednesday 12-16 14:00 Beijing. Start the runs as soon as T092's three smoke gates pass; this card is on the critical path.
 
+## UPDATE 2026-12-15 02:45 — production set is batch 3
+Build with Basilisk `grid/tree.h` switched to `memindex/range.h` (the mmap index crashes under MSYS2), crown.c at b50c887a+, run under `D:\sim_runs\T094\range\<id>` with `CROWN_FIELDS=2` (field windows only at the figure times). Earlier batches are kept for the record only.
+
 ## Inputs
 - Build: Basilisk `crown` from T092 (MSYS2), compiled from **spatter/crown.c at eaafe4c3 or later** (astra round-2 wall fix; T092 gates must be rerun with this version). Record the hash.
 - Drives: `results/T091/drive_x.npz` and `drive_F.npz` → `.bin`. Either regenerate with `scripts/spatter_drive.py face` exactly as in T091, or reuse `D:\...\T091\drive_x.bin` / `drive_F.bin` if they match the SHA-256 values in results/T091/T091.md.
