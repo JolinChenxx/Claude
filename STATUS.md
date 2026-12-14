@@ -1,4 +1,8 @@
-﻿- 2026-12-15 04:59 +08:00 — T094 C2X/C2F still running; latest observed ~21/154 snapshots each. Received Claude direction to wait until C2 step 3 completes, then pull ws and rerun only the same T094 render command to overwrite figures with the fixed renderer (commit 921382d7); no other changes requested by that note. No jobs changed.
+﻿2026-12-15 05:17:56 +08:00 | task: none (heartbeat) | monitor: exit 0, no new events | core-use: 54.7/64 (CPU 85.5%) | latest budgets:
+  psTi\T003\M1e-t\S3\budget.csv t_ns=1.000000e+003
+  psTi\T003\M3e\S3\budget.csv t_ns=1.000000e+003
+  psTi\T003\M2e-t\S3\budget.csv t_ns=1.000000e+003
+- 2026-12-15 04:59 +08:00 — T094 C2X/C2F still running; latest observed ~21/154 snapshots each. Received Claude direction to wait until C2 step 3 completes, then pull ws and rerun only the same T094 render command to overwrite figures with the fixed renderer (commit 921382d7); no other changes requested by that note. No jobs changed.
 - 2026-12-15 04:58 +08:00 — T094 steps 2 and preview pack done: occlusion CSVs (81 rows each), rendered X/F figure suite, T094a pushed; committed preview pack (8 crown logs, X_L11/F_L11 facets+pieces, 24 near-field bins; 0.471 GiB) at ws c575b6a3. C2X/C2F are running in background, each 24 workers; latest 16/154 snapshots at ~04:58. No new simulations started; X_L12 solver run untouched.
 [2026-12-15 04:48:08 +08:00] card: none (scheduled read-only heartbeat); monitor exit 0, no newly detected actionable events; active stage: T080_stage0 waiting for original x9 exit; measured CPU 0% (~0/64 physical-core equivalents); active simulation t_ns: none observed; T075/T076 remain running cards, no ready T07* cards; existing handoffs are known-only; no alert sent.
 [2026-12-15 04:17:18 +08:00] card: none; routine heartbeat monitor exit 0, EVENTS: none (107 known alerts suppressed). No card or handoff inspection in routine pass; no new actionable event or alert sent.
