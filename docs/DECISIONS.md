@@ -1663,3 +1663,20 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **Pending when resumed:**
   - read eps13, T089 and astra 1213-A (target/model + build; whether the PE burst is partly numerical);
   - add them to the closure report §4 and §6.
+
+## 2026-12-14/15: re-activation with the spatter direction (user and supervisor), panel 1215, S-v0
+- **User (12-14):** the supervisor wants spatter morphology and fields coupled to the plasma, and the near-wall plume improved. Images are due Wednesday 12-16 14:00 Beijing.
+- **Panel 1215** (Claude + astra 6.3 + Carbon): docs/analysis_1215_synthesis.md.
+  - Wednesday: a one-way package.
+  - After Wednesday: a moving, flaring liquid surface with a vapour source that follows the surface.
+  - Checked facts:
+    - the conservative-wall tests make the old rigid-crown gain mostly an artefact;
+    - the it15 imaging already used the measured spatter mask;
+    - the R1 ceiling caps σz(80 ns) at about 116 µm.
+- **User authorizations (12-14):** the Basilisk download (cloud) is approved, and downloads and installs on the workstation are free from now on.
+- **Workstation inventory:** Fluent 2026 R1 is licensed. There is no WSL, so Basilisk goes through MSYS2 (T092).
+- **S-v0** (PREREG + amendment A1 and its addenda): Basilisk axisymmetric VOF driven by the it15 wall pressure, scenarios X and F; primary dx 0.25 µm. It passed astra 1215-A at round 2. Cards:
+  - T091: inputs (done; step 3 rerun with the fixed replay);
+  - T092: toolchain;
+  - T093: camera C0;
+  - T094: production + C2-erase.
