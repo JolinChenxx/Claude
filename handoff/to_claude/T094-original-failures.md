@@ -1,1 +1,0 @@
-﻿Original pre-refresh T094 jobs have now exited (7 failures: codes 134/139, with terminal times recorded); all directories preserved. Original X_L12 remains active. Corrected-source matrix continues in parallel; details updated in results/T094/build-refresh-20261215.md and progress.md.

@@ -289,6 +289,13 @@ event snapshots (t += 1.; t <= tend_nd) { /* every 10 ns */
      about 42 MB per snapshot in total. CROWN_FIELDS=0 in the environment skips them (cloud previews). */
   const char * ev = getenv ("CROWN_FIELDS");
   if (ev && atoi (ev) == 0) return 0;
+  if (ev && atoi (ev) == 2) {          /* only the figure times (solver clock, nearest 10 ns): S4 frames + 28 ns */
+    static const int keep[] = {50, 80, 110, 130, 160, 180, 210, 230, 280, 330, 530, 760};
+    bool hit = false;
+    for (int q = 0; q < (int)(sizeof(keep)/sizeof(keep[0])); q++)
+      if (tns == keep[q]) hit = true;
+    if (!hit) return 0;
+  }
   struct { int n; double L; const char * tag; } W[2] = {{1024, 128., "near"}, {1024, 512., "far"}};
   for (int w = 0; w < 2; w++) {
     sprintf (name, "fields_%s_%04d.bin", W[w].tag, tns);
