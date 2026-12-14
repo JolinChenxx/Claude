@@ -1,7 +1,7 @@
 /* Spatter v0 (panel 1215): axisymmetric two-phase VOF of the Cu melt pool driven by the plume pressure (one-way).
  *
  * Basilisk C (http://basilisk.fr). Build: qcc -O2 -Wall crown.c -o crown -lm  (add -fopenmp for threads)
- * Run:   ./crown drive.bin melt_history.csv [maxlevel=11] [t_end_ns=800] [mode=A|B]
+ * Run:   ./crown drive.bin melt_history.csv [maxlevel=12] [t_end_ns=800] [A|B] [H_A_um=2] [rho_gas=1]
  *
  * Units: length 1 um, velocity 100 m/s, density 8000 kg/m^3 (liquid Cu = 1)
  *        -> time 10 ns, pressure rho U^2 = 80 MPa.
@@ -44,11 +44,13 @@ p[top] = dirichlet (0.);
 #define UV 100.0     /* m/s */
 #define UT (UL/UV)   /* s */
 #define UP (8000.0*UV*UV) /* Pa */
-#define H_A 2.0      /* mode A: pressure applied to the interface below this height (um) */
 
-int maxlevel = 11;
+int maxlevel = 12;
 double t_end_ns = 800.;
 char mode = 'A';
+double H_A = 2.0;       /* mode A: pressure applied to interface cells below this height (um); declared, bracket 1/2/4 */
+double rho_gas = 1.0;   /* kg/m^3, numerical gas stand-in; declared bracket 0.5/2 */
+double LDOM = 512.;     /* domain size (um) */
 double tend_nd = 80.;   /* end time in code units (10 ns) */
 
 /* drive: p_ext(t, [z,] r) in Pa on a regular grid. Binary layout (little-endian doubles):
@@ -108,40 +110,53 @@ static void melt_at (double tns, double * D, double * R) {
 }
 
 scalar solid[];
+static double V_fix = 0.;     /* ledger: volume changed by the frozen-copper overwrite (um^3, should stay ~0) */
 
 static double pool_depth (double r, double D, double R) { return r < R ? 2.*D*(1. - sq(r/R)) : 0.; }
 
 int main (int argc, char * argv[]) {
-  if (argc < 3) { fprintf (stderr, "usage: crown drive.bin melt.csv [maxlevel] [t_end_ns] [A|B]\n"); return 1; }
+  if (argc < 3) {
+    fprintf (stderr, "usage: crown drive.bin melt.csv [maxlevel] [t_end_ns] [A|B] [H_A_um] [rho_gas]\n");
+    return 1;
+  }
   load_drive (argv[1]); load_melt (argv[2]);
   if (argc > 3) maxlevel = atoi (argv[3]);
   if (argc > 4) t_end_ns = atof (argv[4]);
   if (argc > 5) mode = argv[5][0];
+  if (argc > 6) H_A = atof (argv[6]);
+  if (argc > 7) rho_gas = atof (argv[7]);
+  if (mode == 'B' && nz < 2) { fprintf (stderr, "mode B needs a (t, z, r) drive (nz > 1)\n"); return 1; }
+  if (mode == 'A' && nz != 1) { fprintf (stderr, "mode A needs a face drive (nz = 1)\n"); return 1; }
   tend_nd = t_end_ns*1e-9/UT;
-  size (256.);
+  size (LDOM);
   origin (-16., 0.);
   init_grid (1 << 8);
-  rho1 = 1., rho2 = 1./8000.;             /* liquid, gas (1 kg/m^3) */
+  rho1 = 1., rho2 = rho_gas/8000.;
   mu1 = 4e-3/(8000.*UV*UL), mu2 = 1e-4/(8000.*UV*UL);
   f.sigma = 1.30/(UP*UL);
   DT = 0.01;                               /* 0.1 ns cap */
+  fprintf (stderr, "crown: maxlevel %d (dx %g um), t_end %g ns, mode %c, H_A %g um, rho_gas %g kg/m3, L0 %g um\n",
+           maxlevel, LDOM/(1 << maxlevel), t_end_ns, mode, H_A, rho_gas, LDOM);
   run();
+}
+
+static void set_solid (double tns) {
+  double D, R;
+  melt_at (tns, &D, &R);
+  foreach()
+    solid[] = (x < 0. && x < -pool_depth (y, D, R)) ? 1. : 0.;
 }
 
 event init (t = 0) {
   /* t = 0: no melt yet; everything below the face is solid Cu */
   refine (x < 2. && x > -14. && y < 30. && level < maxlevel);
   fraction (f, -x);
-  foreach() solid[] = x < 0.;
+  set_solid (0.);
 }
 
 /* solid mask and melting, then interfacial pressure (runs before tension.h adds sigma kappa) */
 event acceleration (i++) {
-  double tns = t*UT*1e9, D, R;
-  melt_at (tns, &D, &R);
-  foreach() {
-    solid[] = (x < 0. && x < -pool_depth (y, D, R)) ? 1. : 0.;
-  }
+  set_solid (t*UT*1e9);
   /* same convention as tension.h / reduced.h: whoever allocates phi first sets it, the others add */
   bool fresh = !f.phi.i;
   if (fresh) { scalar phi = new scalar; f.phi = phi; }
@@ -155,14 +170,34 @@ event acceleration (i++) {
       phi[] = itf ? pe : nodata;
     else if (phi[] < nodata)
       phi[] += pe;
+    else if (itf && pe != 0.)
+      phi[] = pe;                      /* astra 1215-A N1: allocated but undefined here, own contribution valid */
   }
 }
 
-/* penalisation: frozen solid */
+/* astra 1215-A B1: impermeable frozen copper. This user event runs before centered.h's projection (declared last):
+   faces touching a solid cell carry zero flux (uf = 0) and an almost vanishing specific volume (1/rho -> 1e-6 of the
+   liquid value), so the projection treats the solid as an infinitely dense, impermeable body. The VOF and momentum
+   are transported with this uf (conserving.h), so no copper crosses the wall. */
+event projection (i++) {
+  foreach_face()
+    if (solid[] > 0.5 || solid[-1] > 0.5) {
+      uf.x[] = 0.;
+      alphav.x[] = 1e-6*fm.x[];
+    }
+}
+
+/* frozen solid: centred velocity zero; volume fraction kept at 1. With zero face flux f cannot change there except
+   through mesh adaptation; the correction is booked in V_fix (ledger, reported). */
 event end_timestep (i++) {
-  foreach()
-    if (solid[]) { u.x[] = 0.; u.y[] = 0.; f[] = 1.; }
-  boundary ({u.x, u.y, f});
+  double dV = 0.;
+  foreach(reduction(+:dV))
+    if (solid[] > 0.5) {
+      u.x[] = 0.; u.y[] = 0.;
+      dV += (1. - f[])*dv()*2.*pi;
+      f[] = 1.;
+    }
+  V_fix += dV;
 }
 
 event adapt (i++) {
@@ -170,30 +205,58 @@ event adapt (i++) {
   /* the pool zone stays at the finest level: a flat, face-aligned interface carries no wavelet error but must
      receive the surface pressure */
   refine (y < 30. && x > -14. && x < 4. && level < maxlevel);
+  set_solid (t*UT*1e9);
 }
 
-/* remove tiny satellite debris below the grid scale only for output accounting (no change to the solution) */
-event logfile (t += 0.1; t <= tend_nd) { /* every 1 ns */
-  static FILE * fp = NULL;
-  if (!fp) { fp = fopen ("crown.log", "w"); fprintf (fp, "t_ns V_up_um3 H_um M_ej_ng n_drops H_conn_um\n"); }
-  double V = 0., H = 0.;
-  foreach(reduction(+:V) reduction(max:H))
-    if (x > 0. && !solid[]) {
-      V += f[]*dv()*2.*pi;          /* axi.h: dv() is r dr dz; times 2 pi */
-      if (f[] > 0.5 && x > H) H = x;
-    }
-  /* connected liquid: tag every non-solid liquid region; the one that reaches into the pool (x < 0) is the
-     connected crown/sheet; the others are detached drops or ligaments */
+/* liquid accounting (astra 1215-A B6): every non-solid liquid region is tagged; the one reaching below the face is
+   the pool-connected sheet; the others are detached pieces (axisymmetric: tori off the axis, not single drops). */
+typedef struct { double V, x, y, ux, uy, xmax; } Piece;
+
+static Piece * pieces (int * n, int * lab_pool) {
   scalar m[];
   foreach() m[] = (f[] > 1e-3 && !solid[]);
   int nd = tag (m);
+  Piece * P = calloc (nd + 1, sizeof(Piece));
   double lab = 0.;
   foreach(reduction(max:lab))
     if (x < -0.2 && m[] > lab) lab = m[];
-  double Hc = 0.;
-  foreach(reduction(max:Hc))
-    if (lab > 0. && m[] == lab && f[] > 0.5 && x > Hc) Hc = x;
-  fprintf (fp, "%g %g %g %g %d %g\n", t*UT*1e9, V, H, V*1e-18*8000.*1e12, lab > 0. ? nd - 1 : nd, Hc);
+  foreach (serial)
+    if (m[] > 0) {
+      int k = m[];
+      double w = f[]*dv()*2.*pi;
+      P[k].V += w; P[k].x += w*x; P[k].y += w*y; P[k].ux += w*u.x[]; P[k].uy += w*u.y[];
+      if (f[] > 0.5 && x > P[k].xmax) P[k].xmax = x;
+    }
+  for (int k = 1; k <= nd; k++)
+    if (P[k].V > 0.) { P[k].x /= P[k].V; P[k].y /= P[k].V; P[k].ux /= P[k].V; P[k].uy /= P[k].V; }
+  *n = nd; *lab_pool = lab;
+  return P;
+}
+
+event logfile (t += 0.1; t <= tend_nd) { /* every 1 ns */
+  static FILE * fp = NULL;
+  if (!fp) {
+    fp = fopen ("crown.log", "w");
+    fprintf (fp, "t_ns V_up_um3 H_um M_ej_ng n_drops H_conn_um M_det_ng crater_um V_liq_um3 V_fix_um3\n");
+  }
+  double V = 0., H = 0., Vl = 0., cr = 0.;
+  foreach(reduction(+:V) reduction(max:H) reduction(+:Vl) reduction(min:cr))
+    if (!solid[]) {
+      if (x > 0.) {
+        V += f[]*dv()*2.*pi;          /* axi.h: dv() is r dr dz; times 2 pi */
+        if (f[] > 0.5 && x > H) H = x;
+      }
+      Vl += f[]*dv()*2.*pi;
+      if (y < 1. && f[] > 0. && f[] < 1. && x < cr) cr = x;   /* crater bottom on the axis */
+    }
+  int nd, lp;
+  Piece * P = pieces (&nd, &lp);
+  double Hc = lp > 0 ? P[lp].xmax : 0., Vd = 0.;
+  for (int k = 1; k <= nd; k++)
+    if (k != lp) Vd += P[k].V;
+  free (P);
+  fprintf (fp, "%g %g %g %g %d %g %g %g %g %g\n", t*UT*1e9, V, H, V*1e-18*8000.*1e12, lp > 0 ? nd - 1 : nd, Hc,
+           Vd*1e-18*8000.*1e12, -cr, Vl, V_fix);
   fflush (fp);
 }
 
@@ -202,20 +265,36 @@ event snapshots (t += 1.; t <= tend_nd) { /* every 10 ns */
   int tns = (int) (t*UT*1e9 + 0.5);
   sprintf (name, "facets_%04d.dat", tns);
   FILE * fp = fopen (name, "w"); output_facets (f, fp); fclose (fp);
-  sprintf (name, "fields_%04d.bin", tns);
-  fp = fopen (name, "wb");
-  int n = 384; double x0 = -16., y0 = 0., L = 256., h = L/n;
-  double hdr[5] = {n, n, x0, y0, h}; fwrite (hdr, sizeof(double), 5, fp);
-  scalar * list = {f, u.x, u.y, p, solid};
-  for (scalar s in list)
-    for (int j = 0; j < n; j++)
-      for (int i = 0; i < n; i++) {
-        float v = interpolate (s, x0 + (i + 0.5)*h, y0 + (j + 0.5)*h);
-        fwrite (&v, sizeof(float), 1, fp);
-      }
+  /* detached pieces: label, volume (um^3), centroid z r (um), mean u_z u_r (m/s), equivalent sphere radius (um) */
+  int nd, lp;
+  Piece * P = pieces (&nd, &lp);
+  sprintf (name, "pieces_%04d.dat", tns);
+  fp = fopen (name, "w");
+  fprintf (fp, "# label V_um3 z_um r_um uz_ms ur_ms a_eq_um pool\n");
+  for (int k = 1; k <= nd; k++)
+    if (P[k].V > 0.)
+      fprintf (fp, "%d %g %g %g %g %g %g %d\n", k, P[k].V, P[k].x, P[k].y, P[k].ux*UV, P[k].uy*UV,
+               cbrt (3.*P[k].V/(4.*pi)), k == lp);
   fclose (fp);
+  free (P);
+  /* uniform-grid fields: near window (0.125 um over [-16, 112] x [0, 128]) and far window (0.5 um over [-16, 496]^2) */
+  struct { int n; double L; const char * tag; } W[2] = {{1024, 128., "near"}, {1024, 512., "far"}};
+  for (int w = 0; w < 2; w++) {
+    sprintf (name, "fields_%s_%04d.bin", W[w].tag, tns);
+    fp = fopen (name, "wb");
+    int n = W[w].n; double x0 = -16., y0 = 0., h = W[w].L/n;
+    double hdr[5] = {n, n, x0, y0, h}; fwrite (hdr, sizeof(double), 5, fp);
+    scalar * list = {f, u.x, u.y, p, solid};
+    for (scalar s in list)
+      for (int j = 0; j < n; j++)
+        for (int i = 0; i < n; i++) {
+          float v = interpolate (s, x0 + (i + 0.5)*h, y0 + (j + 0.5)*h);
+          fwrite (&v, sizeof(float), 1, fp);
+        }
+    fclose (fp);
+  }
 }
 
 event finish (t = tend_nd) {
-  fprintf (stderr, "finished at %g ns\n", t*UT*1e9);
+  fprintf (stderr, "finished at %g ns, V_fix %g um^3\n", t*UT*1e9, V_fix);
 }

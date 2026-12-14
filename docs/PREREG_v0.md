@@ -1089,3 +1089,31 @@ In both, the excess over 1 atm is applied as an interfacial pressure jump on the
 **Next steps:**
 - No S4 adoption claim follows from S-v0.
 - The two-way step is the moving, flaring liquid surface with a vapour source that follows the surface. It needs its own PREREG entry and an astra review before any hydro run.
+
+### S-v0 amendment A1 (astra 1215-A), declared 2026-12-15 ~01:30 (UTC+8), before any it15-driven VOF result was looked at
+- **Wall (B1).** Frozen copper is impermeable in the projection: faces touching a solid cell get uf = 0 and 1/ρ → 1e-6 of the liquid value. The frozen-copper overwrite of f is booked in a ledger (V_fix).
+  - **Verification gates**, which passed in the cloud at 0.5 µm:
+    - (a) frozen target under a 300 MPa pulse: V_up < 1e-4 µm³ and V_fix ≈ 1e-10 µm³;
+    - (b) growing pool with zero pressure: V_up = 0, and the pool volume equals the paraboloid volume.
+  - These gates are rerun on the workstation build.
+- **Wording (N4).** S-v0 has **no calibration to spatter measurements**. It does have declared choices:
+  - the mode-A cut H_A = 2 µm, with a bracket at 1 and 4 µm;
+  - the gas stand-in ρ_g = 1 kg/m³, with a bracket at 0.5 and 2;
+  - the paraboloid pool;
+  - excess pressure clipped at ≥ 0 (no sub-ambient suction);
+  - μ_l = 4 mPa·s.
+- **Scenario labels.** The F scenario uses **F-pressure | X-pool**: the F wall pressure on the X melt history. Changing only the pressure is the comparison. A self-consistent F-pool bracket (melt radius 10.76 µm) is a declared later member.
+- **Observables (B6/N5):**
+  - **H_any**, the highest liquid with f > 0.5 above the face, including detached pieces, is the primary "spatter top". Shadowgraphy sees droplets too.
+  - **H_conn**, the top of the pool-connected sheet, is secondary.
+  - M_above (liquid above the face), M_det (detached), the crater depth on the axis and the per-piece table (equivalent sizes, axisymmetric tori) are reported.
+- **Estimators (N5).** All on the experiment clock (solver − 28 ns), using the 1 ns log:
+  - rise speed: OLS slope of H_any over 130–440 ns, compared with both the published 344 m/s and the OLS slope of the digitised points over the same window (293 m/s);
+  - h RMSE: at the digitised times 90–640 ns;
+  - plateau: OLS slope over 480–640 ns (|slope| < 50 m/s) and the mean plateau-height residual against 160 µm.
+- **Grids.** The domain is 512 µm. Primary dx = 0.125 µm (maxlevel 12). Brackets at 0.25 and 0.5 µm (levels 11 and 10).
+- **Mode B** is on hold until a gas-validity mask excludes the artificial crater-wall cells of it15 (astra B5).
+- **Reduced-order model.** It is withdrawn as a fallback until it passes:
+  - a zero-drive test;
+  - mass and momentum ledgers;
+  - Bernoulli and Taylor–Culick limits (astra B2/B3).
