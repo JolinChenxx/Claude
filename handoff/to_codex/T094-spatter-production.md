@@ -2,7 +2,7 @@
 PREREG: S-v0 and amendment A1 (end of docs/PREREG_v0.md). **Deadline:** figures by Wednesday 12-16 14:00 Beijing. Start the runs as soon as T092's three smoke gates pass; this card is on the critical path.
 
 ## Inputs
-- Build: Basilisk `crown` from T092 (MSYS2), compiled from **spatter/crown.c at a2cfc694 or later**. Record the hash.
+- Build: Basilisk `crown` from T092 (MSYS2), compiled from **spatter/crown.c at eaafe4c3 or later** (astra round-2 wall fix; T092 gates must be rerun with this version). Record the hash.
 - Drives: `results/T091/drive_x.npz` and `drive_F.npz` → `.bin`. Either regenerate with `scripts/spatter_drive.py face` exactly as in T091, or reuse `D:\...\T091\drive_x.bin` / `drive_F.bin` if they match the SHA-256 values in results/T091/T091.md.
 - Melt history: `results/T091/melt_history_it15.csv` (used for both X and F: "F-pressure | X-pool").
 
@@ -32,7 +32,7 @@ PREREG: S-v0 and amendment A1 (end of docs/PREREG_v0.md). **Deadline:** figures 
    python scripts/spatter_occlusion.py --vof D:\sim_runs\T094\F_L11 --out results/T094/occl_F.csv
    python scripts/spatter_render.py --vof D:\sim_runs\T094\X_L11 --vof2 D:\sim_runs\T094\F_L11 --label "X (it15 input pressure)" --label2 "F (it15 feedback pressure | X pool)" --fields results/T091/fields_x_v2.npz --export D:\sim_runs\T091\export\it15_fields.npz --out results/T094/figs
    ```
-   Use `fields_x.npz` if the `_v2` replay is not available yet, and say so.
+   Use only the `_v2` replay (fixed hook). If it is not available yet, run the command without `--fields` and add F2a later. Figures go to `results/T094/figs/X/` and `/F/`, with F3 at the top level.
 
 3. **Camera C2 re-imaging** of it15. Same command as T093/C0, with `--scenarios configs/imaging/v3_kz_C2X.yaml` (out `image_C2X_t28`), then `v3_kz_C2F.yaml` (out `image_C2F_t28`). Then:
    - the same metrics and frame figures as T093, named `frames_T078it15_C2X_*.png` / `_C2F_*`;
