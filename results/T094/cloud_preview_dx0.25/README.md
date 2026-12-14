@@ -15,3 +15,11 @@ H_any (µm), experiment clock:
 - M_above (about 10 ng) and the crater depth (about 10–11 µm) change by less than about 3–8%.
 - The 0.125 µm runs (cloud and workstation T094) decide.
 - The experiment lies between X and F. Neither is selected (PREREG).
+
+## range.h memory-index check (2026-12-15 ~03:00)
+- X at dx 0.25 µm, rebuilt with memindex/range.h (the workstation production build) and CROWN_FIELDS=2: ran to 800 ns.
+- Against the default (virtual.h) build at 800 ns: V_up 1218.6 vs 1205.0 µm³ (1.1%), M_det 1.31 vs 1.28 ng; H, crater depth and R_conn identical. Adaptive-mesh detail differs during late breakup; acceptable.
+- `liquid_speed_X_range.png` shows liquid speed |u| (0–400 m/s, mirrored; grey = frozen Cu) at experiment-clock 82/132/202/302 ns.
+  - Max liquid speed: 325 → 245 m/s.
+  - Liquid pressure: up to 353 MPa early.
+  - Transient tension down to −88 MPa. The incompressible model allows tension; real liquid may cavitate (declared limitation).
