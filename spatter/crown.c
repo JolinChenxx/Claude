@@ -277,7 +277,10 @@ event snapshots (t += 1.; t <= tend_nd) { /* every 10 ns */
                cbrt (3.*P[k].V/(4.*pi)), k == lp);
   fclose (fp);
   free (P);
-  /* uniform-grid fields: near window (0.125 um over [-16, 112] x [0, 128]) and far window (0.5 um over [-16, 496]^2) */
+  /* uniform-grid fields: near window (0.125 um over [-16, 112] x [0, 128]) and far window (0.5 um over [-16, 496]^2);
+     about 42 MB per snapshot in total. CROWN_FIELDS=0 in the environment skips them (cloud previews). */
+  const char * ev = getenv ("CROWN_FIELDS");
+  if (ev && atoi (ev) == 0) return 0;
   struct { int n; double L; const char * tag; } W[2] = {{1024, 128., "near"}, {1024, 512., "far"}};
   for (int w = 0; w < 2; w++) {
     sprintf (name, "fields_%s_%04d.bin", W[w].tag, tns);
