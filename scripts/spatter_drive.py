@@ -8,7 +8,8 @@ face : wall pressure p_wall(r, t) on the target rings, excess over ambient (P_AM
        Writes <out>.npz (t [s], r [m], pwall [Pa]: for scripts/spatter_rom.py) and <out>.bin (spatter/crown.c, mode A:
        header nt nz=1 nr t0 dt z0 dz r0 dr, then values, r fastest, r and z in um, t in s).
 field: PLUTO gas pressure p(z, r, t) from scripts/export_plume.py (SI arrays [t, z, r]), excess over ambient,
-       resampled onto a uniform (z, r) grid for crown.c mode B. Times are the export frames (solver clock).
+       resampled onto a uniform (z, r) grid and linearly in time onto a uniform axis (--dt-ns; the PLUTO output
+       times are adaptive) for crown.c mode B. Solver clock.
 """
 from __future__ import annotations
 
@@ -60,13 +61,20 @@ def field(a):
     z, r, p = np.asarray(d["z_um"], float), np.asarray(d["r_um"], float), np.asarray(d["p"], float)
     zn = np.arange(0.0, a.zmax_um + 1e-9, a.dz_um)
     rn = np.arange(0.0, a.rmax_um + 1e-9, a.dz_um)
-    vals = np.empty((len(t), len(zn), len(rn)))
+    sp = np.empty((len(t), len(zn), len(rn)))
     for k in range(len(t)):
         tmp = np.array([np.interp(rn, r, p[k, i]) for i in range(len(z))])          # [z, rn]
-        vals[k] = np.array([np.interp(zn, z, tmp[:, j]) for j in range(len(rn))]).T  # [zn, rn]
-    vals = np.maximum(vals - P_AMB, 0.0)
-    if not np.allclose(np.diff(t), t[1] - t[0], rtol=1e-3):
-        raise ValueError("export frames are not uniformly spaced in time; crown.c mode B needs a uniform t axis")
+        sp[k] = np.array([np.interp(zn, z, tmp[:, j]) for j in range(len(rn))]).T  # [zn, rn]
+    # PLUTO output times are adaptive (irregular): resample linearly onto a uniform axis for the C reader
+    order = np.argsort(t)
+    t, sp = t[order], sp[order]
+    keep = np.concatenate([[True], np.diff(t) > 0])
+    t, sp = t[keep], sp[keep]
+    tu = np.arange(t[0], t[-1] + 1e-15, a.dt_ns * 1e-9)
+    k = np.clip(np.searchsorted(t, tu) - 1, 0, len(t) - 2)
+    w = ((tu - t[k]) / (t[k + 1] - t[k]))[:, None, None]
+    vals = np.maximum((1 - w) * sp[k] + w * sp[k + 1] - P_AMB, 0.0)
+    t = tu
     write_bin(Path(a.out).with_suffix(".bin"), t, zn, rn, vals)
     print(json.dumps({"export": str(a.export), "export_sha256": sha(a.export), "nt": len(t), "nz": len(zn), "nr": len(rn),
                       "p_max_MPa": float(vals.max() / 1e6), "bin_sha256": sha(Path(a.out).with_suffix(".bin"))}, indent=1))
@@ -86,6 +94,7 @@ def main(argv=None):
     g.add_argument("--zmax-um", type=float, default=240.0)
     g.add_argument("--rmax-um", type=float, default=120.0)
     g.add_argument("--dz-um", type=float, default=0.5)
+    g.add_argument("--dt-ns", type=float, default=1.0)
     a = ap.parse_args(argv)
     face(a) if a.cmd == "face" else field(a)
 
