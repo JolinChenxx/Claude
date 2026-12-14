@@ -1117,3 +1117,8 @@ In both, the excess over 1 atm is applied as an interfacial pressure jump on the
   - a zero-drive test;
   - mass and momentum ledgers;
   - Bernoulli and Taylor–Culick limits (astra B2/B3).
+- **(A1 addendum, 2026-12-15 ~01:00 UTC+8, before any it15-driven VOF result was looked at.)** Runtime check: in the cloud, 0.5 µm takes about 1.5 h for 800 ns on 2 threads. 0.125 µm costs about 64× more and cannot finish before the deadline. Therefore:
+  - **The primary grid is dx = 0.25 µm** (maxlevel 11).
+  - **0.125 µm** (maxlevel 12) is the convergence member, run as far as time allows and reported up to the time it reached.
+  - **0.5 µm** is the coarse member.
+  - A metric that moves by more than 10% between 0.25 and 0.125 µm, at the times both reached, is reported as not converged.
