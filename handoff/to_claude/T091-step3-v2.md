@@ -1,1 +1,0 @@
-﻿T091 step 3 fixed-hook rerun completed and passed: mode x exact across all archived fields; full replay used the validated T085 projection record. New v2 NPZ/JSON outputs and hashes are in results/T091/T091-step3-v2.md. Existing outputs remain untouched. T091 step 4 was already completed and handed off separately.

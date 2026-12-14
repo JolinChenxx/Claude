@@ -130,7 +130,9 @@ def f2a(fields_npz, label, out):
         ax.set_xlim(-25, 25); ax.set_ylim(-16, 0.5); ax.set_title(f"{te} ns", fontsize=9); ax.set_xlabel("r (um)", fontsize=8)
     axs[0].set_ylabel("depth (um)")
     fig.colorbar(im, ax=axs, shrink=0.8, label="T (K); cyan: melt front T_m")
-    fig.suptitle(f"F2a melt pool from the production target model (exact replay), {label}", fontsize=10)
+    fig.suptitle(f"F2a melt pool from the production target model (exact replay), {label}\n"
+                 f"colour capped at 7000 K; the first 10 nm cell reaches {float(T[:, :, 0].max()):.0f} K "
+                 "(P2-PE v2 retained enthalpy stored in one cell: numerical, see 1213-A)", fontsize=9)
     stamp(fig, label)
     fig.savefig(out / "F2a_meltpool_T.png", dpi=160, bbox_inches="tight"); plt.close(fig)
 
