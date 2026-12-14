@@ -279,8 +279,14 @@ def main(argv=None):
         sp = pd.read_csv(REPO / rim["spatter_csv"], comment="#")
         d_m = float(meta[rim.get("crater_depth_key", "melt_depth_mean_m")])
         r_m = float(rim["half_width_um"]) * 1e-6 if rim.get("half_width_um") else float(meta["melt_radius_m"])  # math
+        # S-v0 C2 (PREREG S-v0 amendment A1): optional time-dependent half-width w_um and crater depth d_um columns
+        # (computed liquid geometry); without them the behaviour is unchanged (C1: measured height, fixed width)
+        has_w, has_d = "w_um" in sp.columns, "d_um" in sp.columns
         def _hide(ts):
-            return (d_m + 1e-6 * float(np.interp(ts * 1e9 - a.t_offset_ns, sp.t_ns, sp.h_um, left=0.0)), r_m)  # math
+            te = ts * 1e9 - a.t_offset_ns  # math (plume-image clock, ns)
+            d = 1e-6 * float(np.interp(te, sp.t_ns, sp.d_um, left=0.0)) if has_d else d_m  # math
+            w = 1e-6 * float(np.interp(te, sp.t_ns, sp.w_um, left=0.0)) if has_w else r_m  # math
+            return (d + 1e-6 * float(np.interp(te, sp.t_ns, sp.h_um, left=0.0)), w)  # math
     jobs = [(idx[k][0], sc["filters"], tuple(num["self_absorption"]), dict(num, rim_hide_m=_hide(snap_t[k])) if rim else num, um, (h, w))
             for k in need]
     workers = int(num.get("workers", 1))
