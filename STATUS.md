@@ -1,4 +1,7 @@
-﻿- 2026-12-15 06:03 +08:00 — T094 steps 2–4 complete: reran only spatter_render after pulling ws at 1498f185 (fixed renderer 921382d7); C2X/C2F both finished 154/154, metrics/frames and C0/C1/C2 report created; T094b committed/pushed at 010eb562. Preview pack remains pushed. X_L12 range run is still active at 285 ns (PID 15672), left untouched; T094c remains for remaining matrix.
+﻿## 2026-12-15 06:17:55 +08:00 | none
+- Read-only heartbeat: monitor exit 0, EVENTS none; known alerts unchanged. Active stage T080 running; 2 Python workers observed, measured process CPU not equivalent to PLUTO core allocation; no active T07* budget.csv identified. No ready Codex card or new actionable handoff started.
+
+- 2026-12-15 06:03 +08:00 — T094 steps 2–4 complete: reran only spatter_render after pulling ws at 1498f185 (fixed renderer 921382d7); C2X/C2F both finished 154/154, metrics/frames and C0/C1/C2 report created; T094b committed/pushed at 010eb562. Preview pack remains pushed. X_L12 range run is still active at 285 ns (PID 15672), left untouched; T094c remains for remaining matrix.
 ## 2026-12-15 05:47:34 +08:00 | PlasmaPlume read-only heartbeat
 - Active orchestration: T080 stage0 supervisor waiting for original x9 exit; monitor exit 10, new T078 it15 imaging metric CSVs. No direct Pluto/MPI worker process observed; measured compute use 0/64 cores. Existing T077 budget endpoint is 800 ns; T087 restart run latest sampled 39.999 ns.
 - New actionable event queued once to main thread. Existing handoff files remain untouched; repository ws untouched, untracked artifacts preserved.
@@ -26,3 +29,4 @@
 - 2026-12-15 01:27:05 +08:00 閳?T093: started C0 it15 imaging on 16 workers (high, band b, +28 ns, v1d_kz). It15 solver is complete; C0 metrics pending. Original image_v3r_t28 directory and its metrics are absent locally, so rim comparison may need source data/review. T094 eight OMP=1 runs remain active; T092 native smoke/scaling remain active. No hydro launched.
 - 2026-12-15 01:20 +08:00 閳?T094 launched: all eight matrix runs active with OMP_NUM_THREADS=1 after current MSYS2 smoke gates (a閳ユ彿) passed; smoke-c matches reference exactly at 100 ns. UCRT64 native GCC 16.2 built crown_win; native smoke a/b passed, c and L11/30 ns baseline still running. Native single-thread speed pending, so no X_L12_omp yet. T094 latest logs about 56閳?09 ns; no new hydro/solver changes.
 - 2026-12-15 00:49 +08:00 閳?T092: T091 already complete. MSYS2 installed/updated; qcc built; drive/melt fixtures ready. Official Basilisk archive hash matches the card. Current crown source from dede4231 compiled separately as crown_eaafe4c3.exe.
+
