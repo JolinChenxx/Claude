@@ -44,3 +44,7 @@ Verified source `spatter/crown.c` SHA-256 `6b654bf424a5bcd609ff69bb59cc87bd1ba53
 | X_L11_rg05 | `26 0.352726 0 0.00282181 0 0 0 0.125 62.1942 0.00053068 0` | running |
 | X_L11_rg2 | `27 0.696521 0 0.00557217 0 0 0 0.125 70.4901 0.000783645 0` | running |
 | X_L12 | `20 0.000178067 0 1.42453e-06 0 0 0 0.0625 10.5906 1.01053e-05 0` | running |
+
+## 2026-12-15 02:24 +08:00 — original attempt exit status
+
+Original matrix (older executable hash `29ed96443ddba2c2852bc2c877f1f727111bba0542062c4bc2817dd5efba6906`): F_L11 exit 134 at 381 ns; X_L10 exit 139 at 608 ns; X_L11 exit 139 at 420 ns; HA1 exit 139 at 421 ns; HA4 exit 134 at 410 ns; rg05 exit 139 at 365 ns; rg2 exit 139 at 430 ns. No cause inferred; data retained. Original X_L12 remains running at 172 ns. Corrected-source matrix remains active under `corrected_eaafe4c3`; see following latest status table above.
