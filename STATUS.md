@@ -1,4 +1,5 @@
-﻿2026-12-15 05:17:56 +08:00 | task: none (heartbeat) | monitor: exit 0, no new events | core-use: 54.7/64 (CPU 85.5%) | latest budgets:
+﻿- 2026-12-15 05:18 +08:00 — T094 C2X/C2F still running (latest imaging logs: C2X 73/154 snapshots, C2F 69/154). Waiting for both to finish before pulling ws and rerunning only the fixed renderer command per Claude. No runs or files changed this check.
+2026-12-15 05:17:56 +08:00 | task: none (heartbeat) | monitor: exit 0, no new events | core-use: 54.7/64 (CPU 85.5%) | latest budgets:
   psTi\T003\M1e-t\S3\budget.csv t_ns=1.000000e+003
   psTi\T003\M3e\S3\budget.csv t_ns=1.000000e+003
   psTi\T003\M2e-t\S3\budget.csv t_ns=1.000000e+003
