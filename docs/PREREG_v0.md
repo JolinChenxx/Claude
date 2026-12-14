@@ -1039,3 +1039,53 @@ Tooling and bookkeeping only. The merit Φ, the Armijo rule, the gate thresholds
   - otherwise, the T084-style ‖ΔF‖/‖F−x‖ table (trans and pwall; all, early and late), with the time of first divergence.
 
   Purpose: decide whether the sensitivity floor seen at α = 2^-10 is reached from round-off alone, i.e. chaotic amplification of round-off. Diagnostic only: these runs never enter the chain. Together with eps13 they are the last diagnostic hydro runs before the floor-relative scheme decision.
+
+## Spatter v0 (S-v0): one-way melt-crown model driven by the it15 plume. Declared 2026-12-15 ~00:30 (UTC+8), before any run on it15 inputs
+Supervisor direction (2026-12-14): simulate the spatter (morphology and fields) and couple it to the plasma. Panel 1215: docs/analysis_1215_synthesis.md. S-v0 is **one-way** (plume → liquid). The plume (T078 r3 it15) is not changed, and no S4 adoption rule applies to S-v0.
+
+**Forcing scenarios.** Both are always reported, and neither is selected by agreement with the experiment:
+- **X:** the it15 target input pwall_used.
+- **F:** F(x), the A7 projection of it15's own wall-pressure feedback.
+
+In both, the excess over 1 atm is applied as an interfacial pressure jump on the liquid surface (p_liquid − p_gas = σκ + p_ext):
+- **Mode A (primary):** p_wall(r, t) on interface cells below z = 2 µm above the original face. Above that, the sheet gets no excess pressure. This is a declared geometric cut, not a fitted parameter.
+- **Mode B (bracket):** the it15 PLUTO gas pressure p(z, r, t), resampled uniformly in time and interpolated at the interface cell.
+
+**Liquid model** (spatter/crown.c, Basilisk axisymmetric VOF):
+- incompressible liquid Cu with registry ρ_l 8000 kg/m³ and σ 1.30 N/m; μ_l 4 mPa·s (Assael et al. 2012, liquid Cu near T_m; to be registered);
+- a gas stand-in with ρ_g 1 kg/m³ and μ_g 1e-4 Pa·s. These are numerical values: halving and doubling ρ_g is a declared sensitivity;
+- momentum-conserving VOF and height-function curvature.
+
+**Pool geometry:**
+- **Primary:** a paraboloid with depth 2D(t)(1 − r²/R(t)²) from the target melt history D(t), R(t). The area-mean depth equals D(t), and the axis depth 2D equals the it15 axis melt depth 11.6 µm at 800 ns.
+- **Bracket:** the per-ring running melt depth of the instrumented replay (T091 fields_X / fields_F).
+- Cells below the face outside the pool are solid (velocity zero each step, frozen Cu). The pool only grows, since the history is a running maximum.
+- Re-solidification and thermal coupling are not in v0 (declared limitation). The melt temperature field shown in figures comes from the target replay, not from the VOF.
+
+**Numerics:**
+- adaptive quadtree; the pool zone (r < 30 µm, −14 < z < 4 µm) stays at the finest level;
+- maxlevel 11 (0.125 µm) is primary;
+- levels 10 and 12 form the convergence bracket. A metric that moves by more than 10% between 11 and 12 is reported as not converged;
+- time step capped at 0.1 ns.
+
+**Reduced-order model (scripts/spatter_rom.py, cross-check):** a radial shallow-melt layer, an edge outflux into a crown sheet, a Taylor–Culick rim, and Rayleigh–Plateau and τ_c breakup. Same inputs, no parameters.
+
+**Reported, not fitted:**
+- (a) **Spatter top h(t).** Highest liquid point (f > 0.5) above the original face, as a connected sheet and as any liquid (droplets included). Compared with data/exp/paper/spatter_top_fig4e1.csv on the plume clock t_exp = t_solver − 28 ns. Points up to 640 ns only; the 1500 ns point is beyond the plotted range.
+- (b) Rise speed over 130–440 ns (exp clock) against 344 m/s.
+- (c) Plateau slope over 480–640 ns.
+- (d) Ejected liquid mass above the face and the droplet count and size distribution, against the assumed DROP_M of 5.43 ng.
+- (e) Crater depth and radius at 800 ns.
+
+**Proposed validation bands** (panel 1215; reported only in S-v0):
+- speed within ±20% of 344 m/s;
+- h(t) RMSE ≤ 25 µm (exp clock 90–640 ns);
+- plateau slope < 50 m/s.
+
+**Labels:**
+- S-v0 morphology and field figures: **C** (conditional on the it15 forcing).
+- Camera branches: C0 without the measured rim mask, C2 with computed liquid occlusion, C1 = the old measured-mask reference, label **M**.
+
+**Next steps:**
+- No S4 adoption claim follows from S-v0.
+- The two-way step is the moving, flaring liquid surface with a vapour source that follows the surface. It needs its own PREREG entry and an astra review before any hydro run.
