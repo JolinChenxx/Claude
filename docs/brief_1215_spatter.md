@@ -1,6 +1,6 @@
 # Panel 1215 brief: simulate the spatter and couple it to the plasma plume
 
-Independent expert review for a three-way blind panel. The other panel members answer the same brief separately; do not coordinate. Read-only: do not push anything. Clone https://github.com/JolinChenxx/Claude, branch ws at commit 76ce01a8.
+Independent expert review for a three-way blind panel. The other panel members answer the same brief separately; do not coordinate. Read-only: do not push anything. Clone https://github.com/JolinChenxx/Claude, branch ws at commit 72107e75.
 
 ## Context
 
