@@ -1,4 +1,7 @@
-﻿## 2026-12-15 07:18:10 +08:00 | none
+﻿## 2026-12-15 07:21:00 +08:00 | T094 scheduled read-only
+- Inspected only direct T094 matrix members' crown.log/job metadata; all eight runs are finished (exit 134/139), with final lines recorded in results/T094/progress.md; no simulation directories changed.
+- No jobs started/stopped; no ready card started because this scheduled pass is monitor-only.
+## 2026-12-15 07:18:10 +08:00 | none
 - Routine heartbeat: monitor exit 0, no new events; no card work or job control this pass.
 - T094 range X_L12 was last observed at 308 ns (06:50); it remains the pending T094c item. T080 stage0 helper remains active/waiting per previous status.
 
@@ -46,6 +49,7 @@
 - 2026-12-15 01:27:05 +08:00 閳?T093: started C0 it15 imaging on 16 workers (high, band b, +28 ns, v1d_kz). It15 solver is complete; C0 metrics pending. Original image_v3r_t28 directory and its metrics are absent locally, so rim comparison may need source data/review. T094 eight OMP=1 runs remain active; T092 native smoke/scaling remain active. No hydro launched.
 - 2026-12-15 01:20 +08:00 閳?T094 launched: all eight matrix runs active with OMP_NUM_THREADS=1 after current MSYS2 smoke gates (a閳ユ彿) passed; smoke-c matches reference exactly at 100 ns. UCRT64 native GCC 16.2 built crown_win; native smoke a/b passed, c and L11/30 ns baseline still running. Native single-thread speed pending, so no X_L12_omp yet. T094 latest logs about 56閳?09 ns; no new hydro/solver changes.
 - 2026-12-15 00:49 +08:00 閳?T092: T091 already complete. MSYS2 installed/updated; qcc built; drive/melt fixtures ready. Official Basilisk archive hash matches the card. Current crown source from dede4231 compiled separately as crown_eaafe4c3.exe.
+
 
 
 
