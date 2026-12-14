@@ -1,4 +1,5 @@
-﻿- 2026-12-15 05:18 +08:00 — T094 C2X/C2F still running (latest imaging logs: C2X 73/154 snapshots, C2F 69/154). Waiting for both to finish before pulling ws and rerunning only the fixed renderer command per Claude. No runs or files changed this check.
+﻿[2026-12-15 05:20 +08:00] card: none (scheduled T094 read-only progress); recorded current final crown.log line/timestamp and job state for all discovered original, corrected_eaafe4c3, and range matrix members; X_L12 active in all three batches; simulations untouched; no ready card considered (monitor-only scope).
+- 2026-12-15 05:18 +08:00 — T094 C2X/C2F still running (latest imaging logs: C2X 73/154 snapshots, C2F 69/154). Waiting for both to finish before pulling ws and rerunning only the fixed renderer command per Claude. No runs or files changed this check.
 2026-12-15 05:17:56 +08:00 | task: none (heartbeat) | monitor: exit 0, no new events | core-use: 54.7/64 (CPU 85.5%) | latest budgets:
   psTi\T003\M1e-t\S3\budget.csv t_ns=1.000000e+003
   psTi\T003\M3e\S3\budget.csv t_ns=1.000000e+003
@@ -21,6 +22,7 @@
 - 2026-12-15 01:27:05 +08:00 鈥?T093: started C0 it15 imaging on 16 workers (high, band b, +28 ns, v1d_kz). It15 solver is complete; C0 metrics pending. Original image_v3r_t28 directory and its metrics are absent locally, so rim comparison may need source data/review. T094 eight OMP=1 runs remain active; T092 native smoke/scaling remain active. No hydro launched.
 - 2026-12-15 01:20 +08:00 鈥?T094 launched: all eight matrix runs active with OMP_NUM_THREADS=1 after current MSYS2 smoke gates (a鈥揷) passed; smoke-c matches reference exactly at 100 ns. UCRT64 native GCC 16.2 built crown_win; native smoke a/b passed, c and L11/30 ns baseline still running. Native single-thread speed pending, so no X_L12_omp yet. T094 latest logs about 56鈥?09 ns; no new hydro/solver changes.
 - 2026-12-15 00:49 +08:00 鈥?T092: T091 already complete. MSYS2 installed/updated; qcc built; drive/melt fixtures ready. Official Basilisk archive hash matches the card. Current crown source from dede4231 compiled separately as crown_eaafe4c3.exe.
+
 
 
 
