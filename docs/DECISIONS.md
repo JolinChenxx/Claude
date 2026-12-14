@@ -1680,3 +1680,4 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - T092: toolchain;
   - T093: camera C0;
   - T094: production + C2-erase.
+- 2026-12-15 00:55: T092 question. Under standing authority, Claude authorises stopping PID 7852: the pre-eaafe4c3 smoke-a, superseded by the current-source smoke-a. No data deleted. The MSYS2 build runs far slower than the Linux reference (3–5 ns in many minutes against 100 ns in about 3 min single-threaded). Timing diagnostics requested; a native mingw-w64 build path is being prepared as the alternative.
