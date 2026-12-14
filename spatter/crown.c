@@ -49,7 +49,10 @@ int maxlevel = 12;
 double t_end_ns = 800.;
 char mode = 'A';
 double H_A = 2.0;       /* mode A: pressure applied to interface cells below this height (um); declared, bracket 1/2/4 */
-double rho_gas = 1.0;   /* kg/m^3, numerical gas stand-in; declared bracket 0.5/2 */
+double rho_gas = 1.0;
+#ifndef ALPHA_SOLID
+# define ALPHA_SOLID 1e-6    /* 1/rho on wall faces relative to the liquid; bracket 1e-5 (compile -DALPHA_SOLID=1e-5) */
+#endif   /* kg/m^3, numerical gas stand-in; declared bracket 0.5/2 */
 double LDOM = 512.;     /* domain size (um) */
 double tend_nd = 80.;   /* end time in code units (10 ns) */
 
@@ -180,10 +183,12 @@ event acceleration (i++) {
    liquid value), so the projection treats the solid as an infinitely dense, impermeable body. The VOF and momentum
    are transported with this uf (conserving.h), so no copper crosses the wall. */
 event projection (i++) {
+  face vector av = a;                  /* astra 1215-A r2 #1: the face acceleration must vanish on wall faces too */
   foreach_face()
     if (solid[] > 0.5 || solid[-1] > 0.5) {
       uf.x[] = 0.;
-      alphav.x[] = 1e-6*fm.x[];
+      av.x[] = 0.;
+      alphav.x[] = ALPHA_SOLID*fm.x[];
     }
 }
 
@@ -210,23 +215,26 @@ event adapt (i++) {
 
 /* liquid accounting (astra 1215-A B6): every non-solid liquid region is tagged; the one reaching below the face is
    the pool-connected sheet; the others are detached pieces (axisymmetric: tori off the axis, not single drops). */
-typedef struct { double V, x, y, ux, uy, xmax; } Piece;
+typedef struct { double V, x, y, ux, uy, xmax, Vbelow, rmax_up; } Piece;
 
 static Piece * pieces (int * n, int * lab_pool) {
   scalar m[];
   foreach() m[] = (f[] > 1e-3 && !solid[]);
   int nd = tag (m);
   Piece * P = calloc (nd + 1, sizeof(Piece));
-  double lab = 0.;
-  foreach(reduction(max:lab))
-    if (x < -0.2 && m[] > lab) lab = m[];
   foreach (serial)
     if (m[] > 0) {
       int k = m[];
       double w = f[]*dv()*2.*pi;
       P[k].V += w; P[k].x += w*x; P[k].y += w*y; P[k].ux += w*u.x[]; P[k].uy += w*u.y[];
       if (f[] > 0.5 && x > P[k].xmax) P[k].xmax = x;
+      if (x < 0.) P[k].Vbelow += w;
+      if (x > 0. && f[] > 0.5 && y > P[k].rmax_up) P[k].rmax_up = y;
     }
+  /* astra 1215-A r2 #4: the pool component is the one with the largest liquid volume below the face */
+  int lab = 0; double vb = 0.;
+  for (int k = 1; k <= nd; k++)
+    if (P[k].Vbelow > vb) { vb = P[k].Vbelow; lab = k; }
   for (int k = 1; k <= nd; k++)
     if (P[k].V > 0.) { P[k].x /= P[k].V; P[k].y /= P[k].V; P[k].ux /= P[k].V; P[k].uy /= P[k].V; }
   *n = nd; *lab_pool = lab;
@@ -237,7 +245,7 @@ event logfile (t += 0.1; t <= tend_nd) { /* every 1 ns */
   static FILE * fp = NULL;
   if (!fp) {
     fp = fopen ("crown.log", "w");
-    fprintf (fp, "t_ns V_up_um3 H_um M_ej_ng n_drops H_conn_um M_det_ng crater_um V_liq_um3 V_fix_um3\n");
+    fprintf (fp, "t_ns V_up_um3 H_um M_ej_ng n_drops H_conn_um M_det_ng crater_um V_liq_um3 V_fix_um3 R_conn_um\n");
   }
   double V = 0., H = 0., Vl = 0., cr = 0.;
   foreach(reduction(+:V) reduction(max:H) reduction(+:Vl) reduction(min:cr))
@@ -251,12 +259,12 @@ event logfile (t += 0.1; t <= tend_nd) { /* every 1 ns */
     }
   int nd, lp;
   Piece * P = pieces (&nd, &lp);
-  double Hc = lp > 0 ? P[lp].xmax : 0., Vd = 0.;
+  double Hc = lp > 0 ? P[lp].xmax : 0., Rc = lp > 0 ? P[lp].rmax_up : 0., Vd = 0.;
   for (int k = 1; k <= nd; k++)
     if (k != lp) Vd += P[k].V;
   free (P);
-  fprintf (fp, "%g %g %g %g %d %g %g %g %g %g\n", t*UT*1e9, V, H, V*1e-18*8000.*1e12, lp > 0 ? nd - 1 : nd, Hc,
-           Vd*1e-18*8000.*1e12, -cr, Vl, V_fix);
+  fprintf (fp, "%g %g %g %g %d %g %g %g %g %g %g\n", t*UT*1e9, V, H, V*1e-18*8000.*1e12, lp > 0 ? nd - 1 : nd, Hc,
+           Vd*1e-18*8000.*1e12, -cr, Vl, V_fix, Rc);
   fflush (fp);
 }
 

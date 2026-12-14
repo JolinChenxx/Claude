@@ -1,4 +1,4 @@
-# Spatter v0 camera branch C2-X (PREREG S-v0 A1): computed liquid occluder from the VOF scenario X (results/T094/occl_X.csv; erase-type upper bound, detached pieces transparent).
+# Spatter v0 camera branch C2-erase-X (PREREG S-v0 A1): computed pool-connected sheet (H_conn, R_conn) from VOF scenario X; erase-type ILLUSTRATIVE UPPER-BOUND mask (foreground removed too), detached pieces transparent.
 # Imaging scenarios v3r_kz (P1 polish Stage C): v3r with line_source nist+kurucz (Cu I-III, data/atomic/kurucz); use with v1d_kz tables.
 # Base v3r (P1 polish, PREREG 2026-12-06, review_1206): v2r with the spectral bug fixes. spectral v3 = per-line sinh grid
 # resolving the narrowest Voigt profile and ending at the filter edges, joint line+continuum transfer, dissolved levels

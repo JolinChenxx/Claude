@@ -1122,3 +1122,9 @@ In both, the excess over 1 atm is applied as an interfacial pressure jump on the
   - **0.125 µm** (maxlevel 12) is the convergence member, run as far as time allows and reported up to the time it reached.
   - **0.5 µm** is the coarse member.
   - A metric that moves by more than 10% between 0.25 and 0.125 µm, at the times both reached, is reported as not converged.
+- **(A1 addendum 2, astra 1215-A round 2, 2026-12-15 ~01:50 UTC+8, before any it15-driven result was looked at.)**
+  - **Wall faces:** the face acceleration is zeroed as well (uf = a = 0, 1/ρ = 1e-6 of the liquid value).
+  - **Gates rerun:** (a) V_up = 0 exactly; (b) V_up = 0 exactly and V_liq = 1274.7 µm³; (c) 1e-6 against 1e-5 gives V_up 286.400 against 286.399 µm³.
+  - **Pool component:** the tagged liquid piece with the largest volume below the face.
+  - **R_conn:** the largest r of that piece above the face.
+  - **Camera branch C2 is "C2-erase":** an illustrative upper-bound mask from (H_conn, R_conn). It removes foreground radiance too, and detached pieces are transparent. It is not the panel's physical ray-termination occlusion, which is post-Wednesday work.

@@ -46,7 +46,10 @@ def facets(path):
 def vof_frame(vof: Path, t_solver_ns):
     """Nearest VOF snapshot (written every 10 ns of solver time)."""
     k = int(round(t_solver_ns / 10.0)) * 10
-    return k, facets(vof / f"facets_{k:04d}.dat"), vof / f"fields_{k:04d}.bin"
+    fac = vof / f"facets_{k:04d}.dat"
+    if not fac.exists():
+        raise FileNotFoundError(f"missing VOF snapshot {fac}")
+    return k, facets(fac), vof / f"fields_near_{k:04d}.bin"
 
 
 def read_fields(path):
@@ -72,9 +75,10 @@ def read_log(vof: Path):
 
 
 def exp_top():
-    d = np.genfromtxt(REPO / "data/exp/paper/spatter_top_fig4e1.csv", delimiter=",", names=True, comments="#")
-    keep = d["t_ns"] <= 640
-    return d["t_ns"][keep], d["h_um"][keep]
+    import pandas as pd
+    d = pd.read_csv(REPO / "data/exp/paper/spatter_top_fig4e1.csv", comment="#")
+    d = d[d.t_ns <= 640]                 # PREREG S-v0: the 1500 ns point lies beyond the plotted range
+    return d.t_ns.to_numpy(float), d.h_um.to_numpy(float)
 
 
 def stamp(fig, label):
@@ -90,6 +94,8 @@ def f1(vof, label, out, zmax=200, rmax=120):
         draw_interface(ax, segs, "C0", 0.7)
         ax.set_xlim(-rmax, rmax); ax.set_ylim(-15, zmax); ax.set_aspect("equal")
         ax.set_title(f"{te} ns", fontsize=9); ax.set_xlabel("r (um)", fontsize=8); ax.tick_params(labelsize=7)
+        if abs((k - OFF) - te) > 0.5:
+            ax.text(0.02, 0.98, f"VOF {k - OFF:.0f} ns", transform=ax.transAxes, fontsize=6, va="top")
     axs[0].set_ylabel("z above original surface (um)")
     fig.suptitle(f"F1 spatter morphology (VOF liquid interface), {label}", fontsize=10)
     stamp(fig, label); fig.tight_layout(rect=(0, 0.02, 1, 0.95))
@@ -135,7 +141,7 @@ def f2b(vof, label, out):
     for j, te in enumerate(sel):
         k, segs, fb = vof_frame(vof, te + OFF)
         if not fb.exists():
-            continue
+            raise FileNotFoundError(f"missing near-window field file {fb}")
         z, r, F = read_fields(fb)
         liq = (F["f"] > 0.5) & (F["solid"] < 0.5)
         U = np.hypot(F["uz"], F["ur"]) * 100.0            # m/s (velocity unit 100 m/s)
@@ -146,11 +152,11 @@ def f2b(vof, label, out):
             ax = axs[i, j]
             im = ax.pcolormesh(r, z, A, cmap=cm, shading="nearest", norm=norm)
             draw_interface(ax, segs, "k", 0.5, mirror=False)
-            ax.set_xlim(0, 120); ax.set_ylim(-14, 200); ax.set_aspect("equal")
+            ax.set_xlim(0, 60); ax.set_ylim(-14, 100); ax.set_aspect("equal")
             if j == len(sel) - 1:
                 fig.colorbar(im, ax=ax, shrink=0.8, label=lab)
             if i == 0:
-                ax.set_title(f"{te} ns", fontsize=9)
+                ax.set_title(f"{te} ns (VOF {k - OFF:.0f} ns)", fontsize=9)
     for ax in axs[-1]:
         ax.set_xlabel("r (um)")
     for ax in axs[:, 0]:
@@ -216,14 +222,18 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
-    f1(a.vof, a.label, a.out)
-    f2b(a.vof, a.label, a.out)
-    f3([a.vof] + ([a.vof2] if a.vof2 else []), [a.label] + ([a.label2] if a.vof2 else []), a.rom, a.out)
+    scen = [(a.vof, a.label, "X")] + ([(a.vof2, a.label2, "F")] if a.vof2 else [])
+    for v, lab, tag in scen:                      # astra 1215-A r2 #3: each scenario gets its own figure set
+        o = a.out / tag
+        o.mkdir(parents=True, exist_ok=True)
+        f1(v, lab, o)
+        f2b(v, lab, o)
+        if a.export:
+            f4(v, a.export, lab, o)
+    f3([v for v, _, _ in scen], [lab for _, lab, _ in scen], a.rom, a.out)
     if a.fields:
         f2a(a.fields, a.label, a.out)
-    if a.export:
-        f4(a.vof, a.export, a.label, a.out)
-    print("figures:", sorted(glob.glob(str(a.out / "*.png"))))
+    print("figures:", sorted(glob.glob(str(a.out / "**" / "*.png"), recursive=True)))
 
 
 if __name__ == "__main__":

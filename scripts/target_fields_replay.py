@@ -30,9 +30,9 @@ from scipy.interpolate import RegularGridInterpolator
 import lipsim
 from lipsim import params as P
 
-HOOK_ANCHOR = "        # book exactly the fluxes used in the last implicit solve\n"
+HOOK_ANCHOR = "        # book exactly the fluxes used in the last implicit solve"
 # astra 1215-A B4: after the P2-PE v2 enthalpy retention (which rewrites T[keep, 0]), i.e. the final state of the step
-HOOK_LINE = "        if _snap is not None: _snap(n, T)\n        # book exactly the fluxes used in the last implicit solve\n"
+HOOK_LINE = "        if _snap is not None: _snap(n, T)\n        # book exactly the fluxes used in the last implicit solve"
 SIG_ANCHOR = "phase_explosion=False, wall_pressure=None):"
 SIG_NEW = "phase_explosion=False, wall_pressure=None, _snap=None):"
 
@@ -111,8 +111,10 @@ def main(argv=None):
                phase_explosion=pe, wall_pressure=grid_fn(tg, rg, yp, 0.0), _snap=hook)
     if not np.array_equal(o["t"], tg):
         raise ValueError("solver time grid differs from the saved source grid")
-    keys = [k for k in ("q_abs", "mdot_bp", "mdot_pe", "mdot", "Ts", "Tv", "rhov", "uv", "A", "I_inc", "q_overcap", "T_pe")
-            if k in x.files and k in o]
+    keys = ["q_abs", "mdot_bp", "mdot_pe", "mdot", "Ts", "Tv", "rhov", "uv", "A", "I_inc", "q_overcap", "T_pe"]
+    missing = [k for k in keys if k not in x.files or k not in o]
+    if missing:
+        raise RuntimeError(f"archived source / replay output lacks {missing} (astra 1215-A r2 #2: full key set required)")
     for k in keys:
         if o[k].shape != np.asarray(x[k]).shape or not np.isfinite(o[k]).all():
             raise RuntimeError(f"replay output {k}: wrong shape or non-finite values")
