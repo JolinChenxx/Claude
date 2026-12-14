@@ -1,0 +1,98 @@
+{
+ "source_run": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+ "description": "Export the gas fields of a finished PLUTO run for the molten-Cu spatter project (read-only; nothing is rerun).",
+ "array_order": "[time, z, r]",
+ "dtype": "float64",
+ "units": {
+  "rho": "kg/m^3",
+  "vr": "m/s",
+  "vz": "m/s",
+  "p": "Pa",
+  "T": "K",
+  "Y_cu": "1",
+  "tr1_raw": "1",
+  "T_valid": "bool[t]",
+  "t_ns": "ns (solver clock)",
+  "nfile": "PLUTO output number",
+  "r_edges_um": "um",
+  "z_edges_um": "um",
+  "r_um": "um",
+  "z_um": "um"
+ },
+ "conversions": {
+  "rho": "rho_code * 1",
+  "vr": "vx1_code * 1e3",
+  "vz": "vx2_code * 1e3",
+  "p": "prs_code * 1e6",
+  "T": "solver uservar T (EOS inversion T(rho, p, Y)), unchanged",
+  "Y_cu": "clip(tr1, 0, 1)"
+ },
+ "crop": {
+  "rmax_um_requested": 200.0,
+  "zmax_um_requested": 400.0,
+  "n_r": 125,
+  "n_z": 230,
+  "r_extent_um": [
+   0.0,
+   208.4175537704
+  ],
+  "z_extent_um": [
+   0.0,
+   416.087945438
+  ],
+  "full_grid_cells": [
+   188,
+   270
+  ]
+ },
+ "coverage": {
+  "frames": 321,
+  "t_first_ns": 0.0,
+  "t_last_ns": 800.0,
+  "dt_ns_min_max": [
+   2.417689,
+   2.570155999999999
+  ],
+  "subset": {
+   "file": "it15_fields_300_700.npz",
+   "frames": 160,
+   "t_first_ns": 302.4949,
+   "t_last_ns": 699.9788
+  },
+  "T_invalid_frames_ns": []
+ },
+ "files_missing": [],
+ "sha256": {
+  "it15_fields.npz": "51d0cac258843e286687be9d0d594a8f8e6f0bab30156670c4644e1a6d61dc6d",
+  "it15_fields_300_700.npz": "e86715a571548ebd71297e657efa0a86bdae49e38c0f988d362dab2e6faa82e9",
+  "grid.out": "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992",
+  "dbl.out": "f28e2e0ff32a0409ad8aac9e9d1870e99f8a3d73a170f0f0d5e9b0c384051c59",
+  "pluto.ini": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+  "budget.csv": "5b4712ab211893bb2497bbf11829723e529be1d9b5cc0c153745f111c74a51c2",
+  "droplets.csv": "2f6f9ce47ebf1301f32a89258924cea486933f98484513ba581e4f3b67d099cc",
+  "source/target_source.npz": "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+  "source/source_meta.json": "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+  "surface_transmission.npz": "0cc082007e3be21cb3842118cde406cfc03e456964712df870f8529f2c229277",
+  "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+  "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53"
+ },
+ "bytes": {
+  "it15_fields.npz": 450940074,
+  "it15_fields_300_700.npz": 240055165,
+  "grid.out": 23568,
+  "dbl.out": 31641,
+  "pluto.ini": 1554,
+  "budget.csv": 1064289,
+  "droplets.csv": 161322,
+  "source/target_source.npz": 26744186,
+  "source/source_meta.json": 1274,
+  "surface_transmission.npz": 1658889,
+  "lip_tables/eos.bin": 5808260,
+  "lip_tables/opt.bin": 8711332
+ },
+ "zip": {
+  "file": "it15.zip",
+  "sha256": "ccb496610b8ff93aebbd6ada94b74db96c1581a9a5ba7bb964af84c41e28b340",
+  "bytes": 735205856
+ }
+}
