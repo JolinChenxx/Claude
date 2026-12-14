@@ -1681,3 +1681,4 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - T093: camera C0;
   - T094: production + C2-erase.
 - 2026-12-15 00:55: T092 question. Under standing authority, Claude authorises stopping PID 7852: the pre-eaafe4c3 smoke-a, superseded by the current-source smoke-a. No data deleted. The MSYS2 build runs far slower than the Linux reference (3–5 ns in many minutes against 100 ns in about 3 min single-threaded). Timing diagnostics requested; a native mingw-w64 build path is being prepared as the alternative.
+- 2026-12-15 02:20: T094 runs as two matrices. The first batch was built from ws 8fee0e7c, whose crown.c is unchanged since eaafe4c3. The corrected batch uses the T092 gate-tested binary. Both are kept: same source, independent builds, so they also cross-check reproducibility. The first-batch X_L10 crashed with exit 139 (segfault) at 608 ns on Windows; the same case completed on Linux. Diagnostics requested. No data deleted.

@@ -1,1 +1,0 @@
-﻿T091 step-3 revalidation complete on the post-eaafe4c3 fixed-prefix hook; x/full replay passed and fresh hashes exactly match the existing v2 artifacts. See results/T091/T091-step3-v2.md and the rerun JSON records.

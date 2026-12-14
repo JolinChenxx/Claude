@@ -1,1 +1,0 @@
-﻿T094 corrected-source matrix is now running separately from the preserved earlier runs. T092 gates pass on the eaafe4c3 source; see results/T094/build-refresh-20261215.md and the 02:17 progress snapshot. No existing run was stopped.
