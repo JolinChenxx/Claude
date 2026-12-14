@@ -1,0 +1,1 @@
+﻿T091 step 4 rerun completed using the current uniform-time resampling path. Export manifest and drive_B_v2 JSON are committed; field input and large outputs remain on D:. The regenerated 801-frame, 1 ns drive binary is byte-identical to the previous drive_B. Details and hashes: results/T091/T091-step4-v2.md.
