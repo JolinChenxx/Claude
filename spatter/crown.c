@@ -25,7 +25,8 @@
  *
  * Output (every 10 ns of physical time): interface facets (facets_<t>.dat, x y pairs), fields on a uniform
  * grid (fields_<t>.bin: 5 doubles header n n x0 y0 h, then f, ux, uy, p, solid as float32 [y][x], 384^2 over the window x in [-16, 240], y in [0, 256] um),
- * and the log (crown.log: t_ns, liquid volume above the face, max height of liquid with f > 0.5, ejected mass).
+ * and the log (crown.log: t_ns, liquid volume above the face, max height of liquid with f > 0.5, ejected mass,
+ * number of detached liquid pieces, max height of the liquid connected to the pool).
  */
 #include "axi.h"
 #include "navier-stokes/centered.h"
@@ -174,17 +175,25 @@ event adapt (i++) {
 /* remove tiny satellite debris below the grid scale only for output accounting (no change to the solution) */
 event logfile (t += 0.1; t <= tend_nd) { /* every 1 ns */
   static FILE * fp = NULL;
-  if (!fp) { fp = fopen ("crown.log", "w"); fprintf (fp, "t_ns V_up_um3 H_um M_ej_ng n_drops\n"); }
+  if (!fp) { fp = fopen ("crown.log", "w"); fprintf (fp, "t_ns V_up_um3 H_um M_ej_ng n_drops H_conn_um\n"); }
   double V = 0., H = 0.;
   foreach(reduction(+:V) reduction(max:H))
     if (x > 0. && !solid[]) {
       V += f[]*dv()*2.*pi;          /* axi.h: dv() is r dr dz; times 2 pi */
       if (f[] > 0.5 && x > H) H = x;
     }
+  /* connected liquid: tag every non-solid liquid region; the one that reaches into the pool (x < 0) is the
+     connected crown/sheet; the others are detached drops or ligaments */
   scalar m[];
-  foreach() m[] = (f[] > 1e-3 && x > 0.5 && !solid[]);
+  foreach() m[] = (f[] > 1e-3 && !solid[]);
   int nd = tag (m);
-  fprintf (fp, "%g %g %g %g %d\n", t*UT*1e9, V, H, V*1e-18*8000.*1e12, nd);
+  double lab = 0.;
+  foreach(reduction(max:lab))
+    if (x < -0.2 && m[] > lab) lab = m[];
+  double Hc = 0.;
+  foreach(reduction(max:Hc))
+    if (lab > 0. && m[] == lab && f[] > 0.5 && x > Hc) Hc = x;
+  fprintf (fp, "%g %g %g %g %d %g\n", t*UT*1e9, V, H, V*1e-18*8000.*1e12, lab > 0. ? nd - 1 : nd, Hc);
   fflush (fp);
 }
 
