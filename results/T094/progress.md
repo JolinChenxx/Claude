@@ -48,3 +48,19 @@ Verified source `spatter/crown.c` SHA-256 `6b654bf424a5bcd609ff69bb59cc87bd1ba53
 ## 2026-12-15 02:24 +08:00 — original attempt exit status
 
 Original matrix (older executable hash `29ed96443ddba2c2852bc2c877f1f727111bba0542062c4bc2817dd5efba6906`): F_L11 exit 134 at 381 ns; X_L10 exit 139 at 608 ns; X_L11 exit 139 at 420 ns; HA1 exit 139 at 421 ns; HA4 exit 134 at 410 ns; rg05 exit 139 at 365 ns; rg2 exit 139 at 430 ns. No cause inferred; data retained. Original X_L12 remains running at 172 ns. Corrected-source matrix remains active under `corrected_eaafe4c3`; see following latest status table above.
+
+## Matched-time reproducibility check — first vs corrected batch (2026-12-15 02:44 +08:00)
+
+Compared all 11 numeric `crown.log` columns at equal integer `t_ns` values between `D:\sim_runs\T094\<id>` (first batch) and `D:\sim_runs\T094\corrected_eaafe4c3\<id>`. The `Δ vs other batch` column is the maximum absolute numeric difference over every shared row from `t_ns=0` through the listed shared endpoint. All shared rows match exactly in parsed numeric values (`Δ=0`).
+
+| Run | First batch last `t_ns` | Corrected batch last `t_ns` | Shared endpoint `t_ns` | Shared rows | Δ vs other batch (max abs, all fields) |
+|---|---:|---:|---:|---:|---:|
+| X_L11 | 420 | 213 | 213 | 214 | 0 |
+| F_L11 | 381 | 217 | 217 | 218 | 0 |
+| X_L12 | 180 | 87 | 87 | 88 | 0 |
+| X_L10 | 608 | 486 | 486 | 487 | 0 |
+| X_L11_HA1 | 421 | 202 | 202 | 203 | 0 |
+| X_L11_HA4 | 410 | 201 | 201 | 202 | 0 |
+| X_L11_rg05 | 365 | 171 | 171 | 172 | 0 |
+| X_L11_rg2 | 430 | 244 | 244 | 245 | 0 |
+
