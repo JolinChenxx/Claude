@@ -1,4 +1,5 @@
-﻿## 2026-12-15 01:16:00 +08:00 | PlasmaPlume T074+ read-only heartbeat
+﻿- 2026-12-15 01:20 +08:00 — T094 launched: all eight matrix runs active with OMP_NUM_THREADS=1 after current MSYS2 smoke gates (a–c) passed; smoke-c matches reference exactly at 100 ns. UCRT64 native GCC 16.2 built crown_win; native smoke a/b passed, c and L11/30 ns baseline still running. Native single-thread speed pending, so no X_L12_omp yet. T094 latest logs about 56–109 ns; no new hydro/solver changes.
+## 2026-12-15 01:16:00 +08:00 | PlasmaPlume T074+ read-only heartbeat
 - Monitor exit 0; EVENTS none. No actionable handoff or ready T07 card; origin/ws fetched read-only.
 - Stage: T080 stage0 waiting; capacity supervisor active. Measured worker core use unavailable (2 Python supervisors, no live PLUTO/MPI workers); latest T089 budget endpoint t_ns=800 ns.
 - 2026-12-15 00:49 +08:00 — T092: T091 already complete. MSYS2 installed/updated; qcc built; drive/melt fixtures ready. Official Basilisk archive hash matches the card. Current crown source from dede4231 compiled separately as crown_eaafe4c3.exe.
