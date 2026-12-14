@@ -56,10 +56,11 @@ def read_fields(path):
     raw = np.fromfile(path, dtype=np.uint8)
     hdr = np.frombuffer(raw[:40].tobytes(), "<f8")
     n, x0, y0, h = int(hdr[0]), hdr[2], hdr[3], hdr[4]
-    a = np.frombuffer(raw[40:].tobytes(), "<f4").reshape(5, n, n)          # [var][j = r][i = z]
+    a = np.frombuffer(raw[40:].tobytes(), "<f4").reshape(5, n, n)          # file order [var][j = r][i = z]
     z = x0 + (np.arange(n) + 0.5) * h
     r = y0 + (np.arange(n) + 0.5) * h
-    return z, r, dict(zip(("f", "uz", "ur", "p", "solid"), a))
+    # return [z][r] arrays (rows = z), as pcolormesh(r, z, A) expects (fix: the file is [r][z])
+    return z, r, {k: a[q].T for q, k in enumerate(("f", "uz", "ur", "p", "solid"))}
 
 
 def draw_interface(ax, segs, color="k", lw=0.8, mirror=True):
@@ -87,7 +88,7 @@ def stamp(fig, label):
 
 
 def f1(vof, label, out, zmax=200, rmax=120):
-    fig, axs = plt.subplots(1, len(T_EXP), figsize=(2.2 * len(T_EXP), 4.4), sharey=True)
+    fig, axs = plt.subplots(1, len(T_EXP), figsize=(2.2 * len(T_EXP), 3.0), sharey=True)
     for ax, te in zip(axs, T_EXP):
         k, segs, _ = vof_frame(vof, te + OFF)
         ax.axhspan(-20, 0, color="0.85", lw=0)
@@ -132,7 +133,7 @@ def f2a(fields_npz, label, out):
     fig.colorbar(im, ax=axs, shrink=0.8, label="T (K); cyan: melt front T_m")
     fig.suptitle(f"F2a melt pool from the production target model (exact replay), {label}\n"
                  f"colour capped at 7000 K; the first 10 nm cell reaches {float(T[:, :, 0].max()):.0f} K "
-                 "(P2-PE v2 retained enthalpy stored in one cell: numerical, see 1213-A)", fontsize=9)
+                 "(P2-PE v2 retained enthalpy stored in one cell: numerical, see 1213-A)", fontsize=9, y=1.12)
     stamp(fig, label)
     fig.savefig(out / "F2a_meltpool_T.png", dpi=160, bbox_inches="tight"); plt.close(fig)
 
@@ -174,7 +175,7 @@ def f3(vofs, labels, rom, out):
     ax.errorbar(te, he, xerr=10, yerr=5, fmt="ks", ms=4, capsize=2, label="Fig. 4e1 spatter top (exp.)")
     for v, lab, c in zip(vofs, labels, ("C0", "C3")):
         d = read_log(v)
-        ax.plot(d["t_ns"] - OFF, d["H_um"], color=c, lw=1.5, label=f"VOF highest liquid, {lab}")
+        ax.plot(d["t_ns"] - OFF, d["H_um"], ".", color=c, ms=2.0, label=f"VOF highest liquid (1 ns samples), {lab}")
         if "H_conn_um" in d.dtype.names:
             ax.plot(d["t_ns"] - OFF, d["H_conn_um"], color=c, lw=1.0, ls="--", label=f"VOF connected sheet, {lab}")
     if rom is not None and os.path.exists(rom):
@@ -185,6 +186,8 @@ def f3(vofs, labels, rom, out):
     ax.set_xlabel("t (ns, experiment clock)"); ax.set_ylabel("spatter top above surface (um)")
     ax.set_xlim(0, 740); ax.set_ylim(0, 260); ax.legend(fontsize=7)
     ax.set_title("F3 spatter top: one-way prediction vs Fig. 4e1 (not fitted)", fontsize=10)
+    ax.text(0.99, 0.02, "samples at 0 µm: the highest drop is under-resolved (liquid fraction < 0.5) at that instant",
+            transform=ax.transAxes, ha="right", fontsize=6, color="0.4")
     stamp(fig, "/".join(labels)); fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(out / "F3_spatter_top.png", dpi=170); plt.close(fig)
 
