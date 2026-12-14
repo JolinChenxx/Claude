@@ -1,0 +1,8 @@
+{
+ "pwall": "results\\T091\\drive_F.npz",
+ "melt": "results\\T091\\melt_history_it15.csv",
+ "rho": 8000.0,
+ "sigma": 1.3,
+ "mu": 0.004,
+ "rp": 1.89
+}
