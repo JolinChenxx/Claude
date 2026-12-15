@@ -1,3 +1,7 @@
+## 2026-12-15 10:49:37 +08:00 | T094e
+- F_L12_retry aborted at 195 ns (exit 134) after pressure Poisson warnings and the grid/events.h assertion. Handoff and progress pushed on ws at a049fa12.
+- X_L12 finished at 800 ns. No further workstation retry was started.
+
 # Codex workstation heartbeat
 
 ## 2026-12-15 10:48:52 +08:00 | PlasmaPlume heartbeat
