@@ -1,4 +1,7 @@
-﻿[2026-12-15 20:02:25 UTC+8] T095: verified WSL2 Ubuntu-24.04 (64 vCPU, 196 GiB), installed toolchain, built crown/qcc workaround, completed L10 100 ns smoke at OMP=1 (65.41 s). Production and scaling pending Basilisk build review. No running T095 jobs.
+﻿## 2026-12-15 20:19:22 +08:00 | PlasmaPlume heartbeat
+- T095 WSL toolchain/scaling launcher active; measured Windows simulation core use 0/64.
+- monitor.py exit 0, EVENTS none, 106 known; no active Windows budget t_ns. T079 replay x9 is inactive at 642.493 ns.
+- No ready T07* card. 16 handoffs are already listed in prior STATUS entries.
 
 ## 2026-12-15 19:52:15 +08:00
 - Heartbeat: no active PLUTO/mpiexec/crown/python workers; measured CPU process sum 86.67 s (no live core count available).
