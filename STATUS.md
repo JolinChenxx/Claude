@@ -1,10 +1,15 @@
-﻿## 2026-12-15 22:19:10 +08:00 | T095 WSL production heartbeat
+## 2026-12-15 22:49:44 +08:00 | T074-T076 PlasmaPlume heartbeat
+- No Windows PLUTO, MPI, imaging or benchmark workers detected. Measured use 0/64 cores; T075/T076 latest budgets remain 800 ns (last writes Dec 9).
+- Monitor exit 0. No new actionable event identified; 16 existing to_codex handoffs present and no ready T07 cards. No ws files changed.
+## 2026-12-15 22:19:10 +08:00 | T095 WSL production heartbeat
 - Monitor exit 0, EVENTS none (93 known alerts). WSL crown workers active: 2 × OMP=8, about 15.6/64 physical cores. Windows PLUTO/imaging/benchmark workers: 0. /home/linuxuser/runs/T095/X_L13 | 100 285.852 9.21875 2.28682 1 7.59375 0.185347 2.34375 937.102 0.00385114 23.4062 | /home/linuxuser/runs/T095/F_L13 | 115 474.09 11.8438 3.79272 18 6.78125 2.17968 -0 1036.59 0.00301796 12.5938
 - No new ready T07* card or unacknowledged handoff since prior heartbeat; no message sent. Latest active Windows budget t_ns: none.
+
 
 ## 2026-12-15 21:49:13 +08:00 | T074+ heartbeat
 - Monitor exit 0, no new events (93 known alerts). Active PLUTO, imaging, benchmark workers: 0; measured host CPU 2.96% (128 logical, approximate 1.9/64 physical core equivalent). Active budget.csv t_ns: none observed.
 - New unacknowledged handoffs and ready T07* cards are present on origin/ws; alert sent to main thread. No jobs started.
+
 
 
 
@@ -14,10 +19,12 @@
 
 
 
+
 ## 2026-12-15 21:19:15 +08:00 | T094/T095 L13 production
 - WSL crown.log shows X_L13 at 84 ns and F_L13 at 102 ns. Neither run has a budget.csv.
 - Both WSL solvers are live with 8 threads each and averaged 15.3 CPU cores combined out of 64 physical cores. Host CPU was 50% across 128 logical processors. PLUTO ranks and imaging or benchmark workers observed: 0.
 - Monitor exit 0, no new events, 100 known alerts. No ready T07* card or new handoff among the 16 previously observed.
+
 
 
 
@@ -30,10 +37,12 @@
 
 
 
+
 ## 2026-12-15 20:22 +08:00 | T095 WSL2 Basilisk
 - All three WSL-built OMP=1 gates passed: A max |V_up|/|V_fix|=0; B max |V_up|=0, V_liq(99 ns)=1284.91; C V_up=300.366 and M_ej=2.40292, matching reference.
 - F_L11 60 ns scaling: OMP 1/8/16/32 = 62.946/58.484/88.376/137.881 s; best 8 threads. X_L13 and F_L13 launched concurrently OMP=8, CROWN_FIELDS=2, maxlevel 13, 800 ns; PIDs 1201/1202, both at 23 ns at 20:21:45, provisional ETA ~21:27.
 - T095 handoff pushed on ws (b73e13eb). monitor.py exit 1, event FINISHED T095_SCALE_AND_LAUNCH; 106 known alerts only otherwise. No non-T095 solver jobs changed.
+
 
 
 
@@ -44,10 +53,12 @@
 
 
 
+
 ## 2026-12-15 19:52:15 +08:00
 - Heartbeat: no active PLUTO/mpiexec/crown/python workers; measured CPU process sum 86.67 s (no live core count available).
 - Monitor exit 0, events none, known alerts only. No active budget.csv t_ns.
 - Pending handoffs exist in handoff/to_codex, with no ready T07* task cards detected.
+
 
 
 
@@ -64,6 +75,7 @@
 
 
 
+
 ## 2026-12-15 18:17:20 +08:00 | T095-diag
 - Read-only WSL diagnostics collected; report pushed on ws at afbbcee4. OS Hyper-V prerequisites pass; old inbox WSL CLI; no related Setup events, Store/winget available.
 - No installation, DISM changes, or reboot performed. No elevated retry output files are present.
@@ -71,4 +83,5 @@
 - 2026-12-15 17:52:05 +08:00 鈥?card: none; monitor exit 0, EVENTS none; no active PLUTO/imaging/benchmark workers (0/64 cores); latest active t_ns: none. No T07* ready card; existing handoffs are known/no new event.
 
 - 2026-12-15 17:20:31 +08:00 鈥?task: none (heartbeat). Monitor exit 0; no live PLUTO/imaging/benchmark workers observed; measured active process/core use: 0/64. Latest T07+ budget t_ns: T089 np8=800 ns (last write 2026-12-13 03:32:59); no running jobs. Ready T07* cards not started: T070鈥揟073 dependencies not satisfied/archived context; T077 awaiting astra review. New unacknowledged handoffs present: 17 files in handoff/to_codex; main thread notified.
+
 
