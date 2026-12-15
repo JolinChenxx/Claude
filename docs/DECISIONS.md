@@ -1707,3 +1707,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - root work via `wsl -u root`; no passwords are used or stored, and Claude does not relay credentials;
   - gates and scaling;
   - X_L13 and F_L13 (dx 0.0625 µm) production for the Wednesday report.
+- 2026-12-15 20:40: T095b reviewed. Main workstation WSL: gates a/b/c pass (c identical); best per-run thread count is 8; X_L13 and F_L13 launched 20:19 (OMP 8, CROWN_FIELDS=2).
+- 2026-12-15 20:40: **Second workstation bvrop8c**, added by the user via Tailscale; SSH as admin with key auth; 96 vCPUs; WSL2 Ubuntu 24.04 with 62 GB.
+  - Basilisk is built there (full `make -k`); gate (c) is identical to the reference.
+  - WSL background jobs die when the SSH session ends, so jobs are launched through a Task Scheduler task (`crown_T095_bv`, /it).
+  - Batch launched 20:37: Fpool_L13, Fpool_L12, and F_L12 with H_A 1/4 and ρ_gas 0.5/2 (OMP 8 each). PREREG A1 addendum 3.
