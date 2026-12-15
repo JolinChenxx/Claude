@@ -270,3 +270,17 @@ The 2026-12-15 19:52 Windows monitor heartbeat predates these WSL runs and does 
 | F_L13 | `153 742.444 32.8438 5.93956 28 26.7188 2.31999 -0 1202.92 0.00301817 19.0938` | 0 | running, PID 1202, OMP=8 |
 
 Neither run has finished. No tuning or stop action taken.
+## Snapshot 2026-12-16 01:20:41 +08:00 (Asia/Shanghai)
+
+Read-only snapshot of the production matrix in D:\sim_runs\T094\range. Job state comes from each member's run metadata (exitcode.txt); crown-log timestamps are local time.
+
+| Matrix member | Current final crown.log line | Log timestamp (+08:00) | Job state |
+|---|---|---|---|
+| X_L11 | `800 1205.04 1.125 9.64028 5 1.125 1.22557 10.625 1676.85 0.00324958 36.875` | 2026-12-15 03:04:44 +08:00 | finished (exit 0) |
+| F_L11 | `800 1302.52 280.625 10.4202 32 0.875 8.13672 11.125 1675.84 0.00324387 27.125` | 2026-12-15 03:21:43 +08:00 | finished (exit 0) |
+| X_L12 | `800 1191.55 81.8125 9.53237 28 0.4375 9.0435 10.6875 1674.19 0.00267396 11.6875` | 2026-12-15 08:45:43 +08:00 | finished (exit 0) |
+| X_L10 | `800 1231.19 0.25 9.84956 2 0.25 0.785765 9.75 1696.42 0.00885252 11.25` | 2026-12-15 02:47:01 +08:00 | finished (exit 0) |
+| X_L11_HA1 | `800 1251.14 0.875 10.0091 7 0.875 1.26648 10.625 1676.97 0.00324948 35.625` | 2026-12-15 03:06:17 +08:00 | finished (exit 0) |
+| X_L11_HA4 | `800 1204.29 1.125 9.63434 5 1.125 1.22647 10.625 1676.97 0.00324966 37.125` | 2026-12-15 03:10:35 +08:00 | finished (exit 0) |
+| X_L11_rg05 | `800 1233.58 1.125 9.86867 12 1.125 1.81584 10.625 1679.48 0.00528055 38.125` | 2026-12-15 03:20:56 +08:00 | finished (exit 0) |
+| X_L11_rg2 | `800 1217.68 1.125 9.74146 7 1.125 1.58844 10.625 1677.27 0.00335341 38.125` | 2026-12-15 03:08:40 +08:00 | finished (exit 0) |
