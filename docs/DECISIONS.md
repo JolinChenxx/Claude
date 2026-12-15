@@ -1699,3 +1699,7 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - dx 0.0625 µm (maxlevel 13) for X and F on the workstation, with WSL and OpenMP.
   - As insurance, X_L13 runs in the cloud now (4 threads, CROWN_FIELDS=2). This exceeds the cloud's "light tests" rule; justified by the user's explicit deadline request.
   - The finer grid is reported as morphology and convergence evidence. No claims beyond the measured convergence.
+- 2026-12-15 18:15: T095-diag reviewed.
+  - Windows 11 Pro 22631; firmware virtualization on; Hyper-V requirements pass.
+  - The WSL binary is the old inbox 10.0.22621.1, and the previous install failed with a garbled native error.
+  - Next: `wsl --install --web-download` (in progress, UAC pending for the user). Fallback: `winget install Microsoft.WSL`, then install the distro.
