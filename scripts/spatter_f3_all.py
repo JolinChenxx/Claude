@@ -49,8 +49,8 @@ def main(argv=None):
     ax.set_xlim(0, 780); ax.set_ylim(0, 300); ax.legend(fontsize=6, loc="upper left", ncol=2)
     ax.set_title("F3-all: highest liquid H_any (raw 1 ns samples; lines = ±25 ns moving max, visual guide only)\n"
                  "vs Fig. 4e1, both pressure scenarios and both grids; one-way conditional calculation, not fitted", fontsize=8)
-    fig.text(0.995, 0.005, "[C] one-way, conditional on the it15 forcing; X = it15 input pressure, F = it15 feedback "
-             "pressure | X pool. Quantitative tests use the raw samples (scripts/spatter_metrics.py)", ha="right", va="bottom", fontsize=6, color="0.35")
+    fig.text(0.5, 0.005, "[C] one-way, conditional on the it15 forcing; X = it15 input pressure, F = it15 feedback "
+             "pressure | X pool. Quantitative tests use the raw samples (scripts/spatter_metrics.py)", ha="center", va="bottom", fontsize=6, color="0.35")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(a.out, dpi=170)
     print("wrote", a.out)
