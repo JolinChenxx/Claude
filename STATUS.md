@@ -1,4 +1,12 @@
-﻿- 2026-12-15 19:22:12 +08:00 — active tasks: none running; measured CPU 0% (~0/64 cores); latest active-run t_ns unavailable (no live PLUTO/imaging/benchmark workers). monitor.py exit 0, events none. Handoffs present: T077–T097 notes, no new ready T07* card.
+﻿## 2026-12-15 19:52:15 +08:00
+- Heartbeat: no active PLUTO/mpiexec/crown/python workers; measured CPU process sum 86.67 s (no live core count available).
+- Monitor exit 0, events none, known alerts only. No active budget.csv t_ns.
+- Pending handoffs exist in handoff/to_codex, with no ready T07* task cards detected.
+## 2026-12-15 19:51:39 +08:00
+- Heartbeat: no active PLUTO/mpiexec/crown/python workers; measured CPU process sum 86.67 s (no live core count available).
+- Monitor exit 0, events none, known alerts only. Latest relevant completed run T092_native_scale_1215_r2 reached 29 ns in log tail; no active budget.csv t_ns.
+- Handoffs pending in handoff/to_codex (T077 follow-ups through T097), but no ready T07* task cards detected.
+- 2026-12-15 19:22:12 +08:00 — active tasks: none running; measured CPU 0% (~0/64 cores); latest active-run t_ns unavailable (no live PLUTO/imaging/benchmark workers). monitor.py exit 0, events none. Handoffs present: T077–T097 notes, no new ready T07* card.
 - 2026-12-15 18:55:04 +08:00 — heartbeat: active PlasmaPlume handoffs present (T093–T097); no live PLUTO/imaging/benchmark workers observed; measured CPU 0.3% (~0.2/64 cores); monitor reports only known STALL? T079_replay_x9 (exit 10); latest budget.csv rows inspected, no active t_ns progression. No ready T07* card (T070 done; T071–T073/T077 running).
 - 2026-12-15 18:21:40 +08:00 — card: none; monitor exit 0, no live PLUTO/imaging/benchmark workers; measured core use 0/64; latest active t_ns: none; ready T07* not started (none found), unacknowledged handoffs reported to main thread.
 ## 2026-12-15 18:17:20 +08:00 | T095-diag
@@ -28,4 +36,6 @@
 ## 2026-12-15 15:24:02 +08:00 | T094 scheduled snapshot
 - Read-only inspected T094 range metadata and crown.log files; all finished. F_L12 and retry exit 134; remaining matrix members exit 0. No run directories modified.
 - T094 progress snapshot committed and pushed to ws; no simulation started or stopped.
+
+
 
