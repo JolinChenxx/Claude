@@ -1,4 +1,5 @@
-﻿- 2026-12-15 18:21:40 +08:00 — card: none; monitor exit 0, no live PLUTO/imaging/benchmark workers; measured core use 0/64; latest active t_ns: none; ready T07* not started (none found), unacknowledged handoffs reported to main thread.
+﻿- 2026-12-15 18:55:04 +08:00 — heartbeat: active PlasmaPlume handoffs present (T093–T097); no live PLUTO/imaging/benchmark workers observed; measured CPU 0.3% (~0.2/64 cores); monitor reports only known STALL? T079_replay_x9 (exit 10); latest budget.csv rows inspected, no active t_ns progression. No ready T07* card (T070 done; T071–T073/T077 running).
+- 2026-12-15 18:21:40 +08:00 — card: none; monitor exit 0, no live PLUTO/imaging/benchmark workers; measured core use 0/64; latest active t_ns: none; ready T07* not started (none found), unacknowledged handoffs reported to main thread.
 ## 2026-12-15 18:17:20 +08:00 | T095-diag
 - Read-only WSL diagnostics collected; report pushed on ws at afbbcee4. OS Hyper-V prerequisites pass; old inbox WSL CLI; no related Setup events, Store/winget available.
 - No installation, DISM changes, or reboot performed. No elevated retry output files are present.
@@ -28,4 +29,3 @@
 - T094 progress snapshot committed and pushed to ws; no simulation started or stopped.
 
 ## 2026-12-15 15:19:25 +08:00 | PlasmaPlume heartbeat
-- No live PLUTO ranks or imaging/benchmark workers; Windows CPU sample 0% (0/64 physical-core equivalents at reported precision). T074 benchmark finished; T075 it9-it11 and T076 C it5 R100 / PE it8 R100 and R50: latest t_ns=800 ns each.
