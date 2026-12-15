@@ -1,4 +1,8 @@
-﻿- 2026-12-15 17:52:05 +08:00 — card: none; monitor exit 0, EVENTS none; no active PLUTO/imaging/benchmark workers (0/64 cores); latest active t_ns: none. No T07* ready card; existing handoffs are known/no new event.
+## 2026-12-15 18:17:20 +08:00 | T095-diag
+- Read-only WSL diagnostics collected; report pushed on ws at afbbcee4. OS Hyper-V prerequisites pass; old inbox WSL CLI; no related Setup events, Store/winget available.
+- No installation, DISM changes, or reboot performed. No elevated retry output files are present.
+
+- 2026-12-15 17:52:05 +08:00 — card: none; monitor exit 0, EVENTS none; no active PLUTO/imaging/benchmark workers (0/64 cores); latest active t_ns: none. No T07* ready card; existing handoffs are known/no new event.
 - 2026-12-15 17:20:31 +08:00 — task: none (heartbeat). Monitor exit 0; no live PLUTO/imaging/benchmark workers observed; measured active process/core use: 0/64. Latest T07+ budget t_ns: T089 np8=800 ns (last write 2026-12-13 03:32:59); no running jobs. Ready T07* cards not started: T070–T073 dependencies not satisfied/archived context; T077 awaiting astra review. New unacknowledged handoffs present: 17 files in handoff/to_codex; main thread notified.
 ## 2026-12-15 16:52:45 +08:00 | PlasmaPlume heartbeat
 - No live PLUTO/MPI or imaging/benchmark workers; measured Windows CPU 0% (0/64 physical-core equivalent). No active T07+ budget advanced during this read-only heartbeat.
