@@ -1713,3 +1713,4 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - WSL background jobs die when the SSH session ends, so jobs are launched through a Task Scheduler task (`crown_T095_bv`, /it).
   - Batch launched 20:37: Fpool_L13, Fpool_L12, and F_L12 with H_A 1/4 and ρ_gas 0.5/2 (OMP 8 each). PREREG A1 addendum 3.
 - 2026-12-15 20:46: the cloud X_L13 insurance run was stopped at 98 ns (superseded by the main-workstation WSL X_L13, which is far faster). Its partial log is kept in the cloud scratch. The cloud returns to light tests only.
+- 2026-12-15 21:15: **USER DECISION:** the deliverable positioning is approved as written: "the one-way calculation produces the spatter morphology and fields, but does not yet reproduce the experiment quantitatively" (DELIVERABLE_1216 v3.1 one-line conclusion).
