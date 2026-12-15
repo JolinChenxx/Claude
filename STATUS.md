@@ -1,4 +1,8 @@
-﻿## 2026-12-15 08:28 +08:00 | T094d
+﻿## 2026-12-15 08:47 +08:00 | T094d
+- F_L12 remains active (range-index build, OMP=1, CROWN_FIELDS=2), latest crown.log t_ns=70; X_L12 remains complete at 800 ns.
+- No jobs started/stopped. Existing monitor events were historical/known; T094d handoff and X_L12 figures are already pushed.
+
+## 2026-12-15 08:28 +08:00 | T094d
 - Started F_L12 range-index hydro (drive_F, maxlevel 12, OMP=1, CROWN_FIELDS=2); latest sampled crown.log t_ns=47. X_L12 finished at 800 ns.
 - Rendered and pushed X_L12 figures plus handoff T094d; F_L12 remains running. No other hydro started.
 
