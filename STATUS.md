@@ -1,4 +1,7 @@
-﻿## 2026-12-15 08:18:46 +08:00 | none
+## 2026-12-15 08:49:36 +08:00 | none
+- Scheduled read-only PlasmaPlume heartbeat: monitor.py exit 10; fresh events include a stale DEAD job record, with no fresh FINISHED/CRASH/NaN isolated. Handoffs already queued once to main thread; no ready T07* card, no live PLUTO/MPI workers.
+- Measured total CPU 50.2% (~32.1/64 core-equivalent), from Python activity; T077 r25 it16 latest t_ns=480.4829. No card/job changes.
+## 2026-12-15 08:18:46 +08:00 | none
 - Routine heartbeat: monitor exit 0, no new FINISHED/CRASH/NaN; no jobs or cards changed.
 - Existing T077-T094 handoffs remain known; no owner=codex ready card was parsed. Latest known budgets: T089 np8/np32 and T080 replay at 800 ns; T087 restart20/40 at 19.996/39.999 ns.
 
