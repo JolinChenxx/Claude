@@ -1,3 +1,7 @@
+## 2026-12-15 10:58:36 +08:00 | T095
+- Stopped stale helper PIDs 25468 and 52820 at 10:56:57 Beijing time. Handoff pushed on ws at 388aad10.
+- WSL installation awaits Windows UAC in the disconnected jun session (session 2).
+
 ## 2026-12-15 10:55:09 +08:00 | T095
 - Pre-reboot safety check found no PLUTO, MPI, or crown jobs. P1 capacity.py (25468) and T080 run_stage0.py (52820) are still running.
 - T095 is waiting under step 0. The shell is unelevated. Blockers pushed on ws in 0f71adf9.
