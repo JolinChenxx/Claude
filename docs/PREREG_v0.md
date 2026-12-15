@@ -1128,3 +1128,8 @@ In both, the excess over 1 atm is applied as an interfacial pressure jump on the
   - **Pool component:** the tagged liquid piece with the largest volume below the face.
   - **R_conn:** the largest r of that piece above the face.
   - **Camera branch C2 is "C2-erase":** an illustrative upper-bound mask from (H_conn, R_conn). It removes foreground radiance too, and detached pieces are transparent. It is not the panel's physical ray-termination occlusion, which is post-Wednesday work.
+- **(A1 addendum 3, 2026-12-15 ~20:45 UTC+8, before any result of these members.)** Second workstation bvrop8c (WSL2 Ubuntu 24.04, gcc 13.3, Basilisk default memindex). Gate (c) is identical to the Linux reference. It adds:
+  - **F-pool (self-consistent F):** F pressure on the F melt history. The history is derived from the F target replay (results/T091/fields_F_v2.npz) by exactly the build.py D(t)/R(t) rule; the same rule reproduces the X history exactly. End state: D 4.26 µm, R 10.76 µm, against X 5.82 µm and 9.57 µm. Members at dx 0.125 and 0.0625 µm.
+  - **F sensitivity at dx 0.125 µm:** H_A 1 and 4 µm; ρ_gas 0.5 and 2 kg/m³. These mirror the X members of T094.
+  - Reported like S-v0: label C; no selection by agreement with the experiment.
+  - Main-workstation L13 (X, F; dx 0.0625 µm) runs since 20:19 as the finest convergence members.
