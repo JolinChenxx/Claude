@@ -1,3 +1,7 @@
+﻿## 2026-12-15 21:49:13 +08:00 | T074+ heartbeat
+- Monitor exit 0, no new events (93 known alerts). Active PLUTO, imaging, benchmark workers: 0; measured host CPU 2.96% (128 logical, approximate 1.9/64 physical core equivalent). Active budget.csv t_ns: none observed.
+- New unacknowledged handoffs and ready T07* cards are present on origin/ws; alert sent to main thread. No jobs started.
+
 ## 2026-12-15 21:26:30 +08:00 | T094 progress
 - Read-only inspection of the T094 range matrix. All eight production members finished with exit 0, final rows recorded in results/T094/progress.md.
 - No simulation/run directories were modified. No ready card was started because this scheduled pass only updates T094 progress.
