@@ -282,6 +282,8 @@ def main(argv=None):
     ap.add_argument("--vof2", type=Path, default=None)
     ap.add_argument("--label", default="X")
     ap.add_argument("--label2", default="F")
+    ap.add_argument("--tag", default="X", help="sub-folder name for --vof")
+    ap.add_argument("--tag2", default="F", help="sub-folder name for --vof2")
     ap.add_argument("--rom", default=None)
     ap.add_argument("--fields", default=None)
     ap.add_argument("--export", default=None)
@@ -289,7 +291,7 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
-    scen = [(a.vof, a.label, "X")] + ([(a.vof2, a.label2, "F")] if a.vof2 else [])
+    scen = [(a.vof, a.label, a.tag)] + ([(a.vof2, a.label2, a.tag2)] if a.vof2 else [])
     for v, lab, tag in scen:                      # astra 1215-A r2 #3: each scenario gets its own figure set
         o = a.out / tag
         o.mkdir(parents=True, exist_ok=True)
