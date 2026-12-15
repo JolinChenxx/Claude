@@ -159,3 +159,9 @@ Read-only inspection of T094 run metadata and crown.log files; no simulation/run
 | range | X_L12 | `800 1191.55 81.8125 9.53237 28 0.4375 9.0435 10.6875 1674.19 0.00267396 11.6875` | 2026-12-15 08:45:43 +08:00 | finished (exit 0) |
 | range | F_L12 | `195 995.065 57.4375 7.96052 32 41.4375 2.7818 7.6875 1327.32 0.00100771 22.4375` | stopped (exit 134, 2026-12-15 09:21 +08:00) |
 | range | F_L12_retry | launched 2026-12-15 09:30 +08:00, maxlevel 12, drive_F, CROWN_FIELDS=2, OMP_NUM_THREADS=1, stdout/stderr redirected to run.out/run.err | running |
+
+### F_L12 workstation retry
+
+| Batch | Run | Final crown.log row | Exit recorded | Status |
+|---|---|---|---|---|
+| range | F_L12_retry | `195 995.065 57.4375 7.96052 32 41.4375 2.7818 7.6875 1327.32 0.00100771 22.4375` | 2026-12-15 10:02:23 +08:00 | aborted (exit 134) |
