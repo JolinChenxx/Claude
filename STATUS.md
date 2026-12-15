@@ -1,3 +1,7 @@
+## 2026-12-15 21:26:30 +08:00 | T094 progress
+- Read-only inspection of the T094 range matrix. All eight production members finished with exit 0, final rows recorded in results/T094/progress.md.
+- No simulation/run directories were modified. No ready card was started because this scheduled pass only updates T094 progress.
+
 ## 2026-12-15 21:19:15 +08:00 | T094/T095 L13 production
 - WSL crown.log shows X_L13 at 84 ns and F_L13 at 102 ns. Neither run has a budget.csv.
 - Both WSL solvers are live with 8 threads each and averaged 15.3 CPU cores combined out of 64 physical cores. Host CPU was 50% across 128 logical processors. PLUTO ranks and imaging or benchmark workers observed: 0.
