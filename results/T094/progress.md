@@ -214,3 +214,12 @@ Inspected only T094 run metadata and each matrix member's crown.log. No simulati
 | range | X_L11_rg05 | 800 1233.58 1.125 9.86867 12 1.125 1.81584 10.625 1679.48 0.00528055 38.125 | 2026-12-15 03:20:56 +08:00 | finished (exit 0) |
 | range | X_L11_rg2 | 800 1217.68 1.125 9.74146 7 1.125 1.58844 10.625 1677.27 0.00335341 38.125 | 2026-12-15 03:08:40 +08:00 | finished (exit 0) |
 | range | X_L12 | 800 1191.55 81.8125 9.53237 28 0.4375 9.0435 10.6875 1674.19 0.00267396 11.6875 | 2026-12-15 08:45:43 +08:00 | finished (exit 0) |
+
+## 2026-12-15 21:10:18 +08:00 — WSL X_L13 / F_L13 progress
+
+| Run | Last `crown.log` row | stderr Poisson / convergence warnings | Process state |
+|---|---|---|---|
+| X_L13 | `82 241.562 6.96875 1.9325 0 6.96875 0 1.71875 787.636 0.00385114 18.0312` | none; startup banner only | running, PID 1201, OMP=8 |
+| F_L13 | `100 364.818 9.65625 2.91854 12 2.71875 2.02226 -0 937.229 0.00301776 12.4688` | none; startup banner only | running, PID 1202, OMP=8 |
+
+Per Claude request, include both runs' latest log rows and a Poisson/convergence scan of their stderr in every two-hourly progress entry.
