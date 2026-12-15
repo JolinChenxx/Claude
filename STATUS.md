@@ -1,4 +1,6 @@
-﻿## 2026-12-15 19:52:15 +08:00
+﻿[2026-12-15 20:02:25 UTC+8] T095: verified WSL2 Ubuntu-24.04 (64 vCPU, 196 GiB), installed toolchain, built crown/qcc workaround, completed L10 100 ns smoke at OMP=1 (65.41 s). Production and scaling pending Basilisk build review. No running T095 jobs.
+
+## 2026-12-15 19:52:15 +08:00
 - Heartbeat: no active PLUTO/mpiexec/crown/python workers; measured CPU process sum 86.67 s (no live core count available).
 - Monitor exit 0, events none, known alerts only. No active budget.csv t_ns.
 - Pending handoffs exist in handoff/to_codex, with no ready T07* task cards detected.
@@ -26,16 +28,4 @@
 ## 2026-12-15 15:53:30 +08:00 | PlasmaPlume heartbeat
 - No live PLUTO/imaging/benchmark workers; measured process count 0. Latest budget snapshots: T077 it16 480.48 ns; T078 r1/r2 40.9998/37.4995 ns; T079 replay_x9 642.493 ns; T081 a0125/a050 50.4997/60.4983 ns; T083 it16_obs 29.4988 ns.
 - monitor.py exit 0 (EVENTS none; 106 known alerts). New handoffs T077/T079/T081/T082/T083/T086閳ユ彑089/T093閳ユ彑097 and ready T079 were reported to main; no jobs started/stopped; no ready card claimed.
-
-
-## 2026-12-15 15:53:17 +08:00 | none
-- Routine monitor exit 0; EVENTS none (106 known), no jobs changed.
-- No ready card started in this pass; latest progress snapshots remain the existing historical tails reported above.
-
-
-## 2026-12-15 15:24:02 +08:00 | T094 scheduled snapshot
-- Read-only inspected T094 range metadata and crown.log files; all finished. F_L12 and retry exit 134; remaining matrix members exit 0. No run directories modified.
-- T094 progress snapshot committed and pushed to ws; no simulation started or stopped.
-
-
 
