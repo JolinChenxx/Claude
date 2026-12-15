@@ -1,4 +1,8 @@
-﻿## 2026-12-15 08:18:38 +08:00 | none
+﻿## 2026-12-15 08:18:46 +08:00 | none
+- Routine heartbeat: monitor exit 0, no new FINISHED/CRASH/NaN; no jobs or cards changed.
+- Existing T077-T094 handoffs remain known; no owner=codex ready card was parsed. Latest known budgets: T089 np8/np32 and T080 replay at 800 ns; T087 restart20/40 at 19.996/39.999 ns.
+
+## 2026-12-15 08:18:38 +08:00 | none
 - Read-only heartbeat: monitor.py exit 0; no new FINISHED/CRASH/NaN. New handoffs T077/T079/T081–T089/T093–T094 were queued once to main thread; no card or job changes.
 - Measured CPU 51.8% ≈33.2/64 core-equivalent; 2 Python workers observed. Latest sampled budgets: T089 np8/np32 and T080 replay = 800 ns; T087 restart20 = 19.996 ns, restart40 = 39.999 ns. No ready Codex card started (monitor-only scheduled scope).
 
