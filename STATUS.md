@@ -1,4 +1,8 @@
-﻿[2026-12-16 01:20:24 +08:00] T074+ heartbeat: Windows monitor exit 0, EVENTS none (70 known); Windows PLUTO/imaging/benchmark workers 0. WSL T095 crown PIDs 1201 and 1202 active, 8 threads each, 788% + 776% CPU (~16/64 cores); T078 it15/it16 budgets both 800 ns. Historical T077-T097 handoffs present; no T07* ready card in checkout. No new event or handoff sent.
+﻿## 2026-12-16 01:20 +08:00 | T094 progress
+- Read-only snapshot of all 8 production range matrix logs; all finished at 800 ns with exit 0. Progress pushed to ws as 01bf3628.
+- No T094 runs started, stopped, or modified.
+
+[2026-12-16 01:20:24 +08:00] T074+ heartbeat: Windows monitor exit 0, EVENTS none (70 known); Windows PLUTO/imaging/benchmark workers 0. WSL T095 crown PIDs 1201 and 1202 active, 8 threads each, 788% + 776% CPU (~16/64 cores); T078 it15/it16 budgets both 800 ns. Historical T077-T097 handoffs present; no T07* ready card in checkout. No new event or handoff sent.
 ## 2026-12-16 00:54 +08:00 | T094/T095 WSL L13
 - WSL X_L13 PID 1201 at 157 ns, six Poisson u.x nonconvergence warnings; F_L13 PID 1202 at 153 ns, no warnings. Both active, no stop/tune.
 - Progress rows/warning update pushed to ws as 4dca3a29; a transcribed F_L13 row was corrected and pushed as e31e03e7. Neither run is finished; no archive/render performed.
@@ -50,3 +54,4 @@
 ## 2026-12-15 19:51:39 +08:00
 
 ## 2026-12-15 18:17:20 +08:00 | T095-diag
+
