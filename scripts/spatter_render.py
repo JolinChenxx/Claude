@@ -257,6 +257,7 @@ def f5(vof, img_dir, label, out, series="high", sa="sa"):
         xc = float(np.interp(te, exp.t_ns, exp.xc_um)) / um - 0.5
         for sg in (1, -1):
             a.plot(xc + sg * pts[:, 1] / um, 68.0 - pts[:, 0] / um, ",", color="w", alpha=0.9)
+        a.set_xlim(-0.5, im.shape[1] - 0.5); a.set_ylim(im.shape[0] - 0.5, -0.5)
         a.set_title(f"{te} ns", fontsize=9); a.set_xticks([]); a.set_yticks([])
         # synthetic it15 (C0)
         a = ax[1, c]
@@ -266,6 +267,7 @@ def f5(vof, img_dir, label, out, series="high", sa="sa"):
         h, w = img.shape
         for sg in (1, -1):
             a.plot((w - 1) / 2 + sg * pts[:, 1] / um, (h - 0.5) - pts[:, 0] / um, ",", color="w", alpha=0.9)
+        a.set_xlim(-0.5, w - 0.5); a.set_ylim(h - 0.5, -0.5)
         a.set_xticks([]); a.set_yticks([])
     ax[0, 0].set_ylabel("S4 experiment\n+ spatter [I]", fontsize=8)
     ax[1, 0].set_ylabel("it15 band b (C0)\n+ spatter [C]", fontsize=8)
