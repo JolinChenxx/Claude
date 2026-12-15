@@ -1,0 +1,14 @@
+# F_L12 production copy (cloud Linux, range.h build, crown.c b50c887a+, dx 0.125 µm, 800 ns, 4 threads, CROWN_FIELDS=2)
+- **Why the cloud copy:** the workstation Windows build diverges at 195 ns in this case (T094d/e). This run has no Poisson warnings over 0–800 ns.
+- **End state (800 ns):**
+  - H 284.8 µm;
+  - M_above 10.52 ng;
+  - M_det 9.41 ng;
+  - crater 11.06 µm;
+  - V_fix 0.001 µm³.
+- **Reproducibility:** the earlier cloud F_L12 (default memindex) gives H 282.4 µm, M_above 10.49 ng, M_det 9.46 ng and crater 11.19 µm.
+- **Files:**
+  - crown.log;
+  - facets_*.dat and pieces_*.dat every 10 ns;
+  - fields_near_{0110,0160,0230,0330}.bin, the F2b times. The other figure-time dumps stay in the cloud scratch.
+- The renderer accepts this directory as `--vof results/T094/cloud_F_L12`.
