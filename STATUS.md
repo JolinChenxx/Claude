@@ -1,3 +1,4 @@
+﻿- 2026-12-15 20:53:03 +08:00 | card none | monitor exit 0, EVENTS none, 106 known alerts | active PLUTO/imaging/benchmark processes 0, measured total CPU unavailable (counter error) | no ready T07* card; no actionable new event or unacknowledged handoff
 ## 2026-12-15 20:22 +08:00 | T095 WSL2 Basilisk
 - All three WSL-built OMP=1 gates passed: A max |V_up|/|V_fix|=0; B max |V_up|=0, V_liq(99 ns)=1284.91; C V_up=300.366 and M_ej=2.40292, matching reference.
 - F_L11 60 ns scaling: OMP 1/8/16/32 = 62.946/58.484/88.376/137.881 s; best 8 threads. X_L13 and F_L13 launched concurrently OMP=8, CROWN_FIELDS=2, maxlevel 13, 800 ns; PIDs 1201/1202, both at 23 ns at 20:21:45, provisional ETA ~21:27.
@@ -28,18 +29,3 @@
 
 - 2026-12-15 17:52:05 +08:00 鈥?card: none; monitor exit 0, EVENTS none; no active PLUTO/imaging/benchmark workers (0/64 cores); latest active t_ns: none. No T07* ready card; existing handoffs are known/no new event.
 - 2026-12-15 17:20:31 +08:00 鈥?task: none (heartbeat). Monitor exit 0; no live PLUTO/imaging/benchmark workers observed; measured active process/core use: 0/64. Latest T07+ budget t_ns: T089 np8=800 ns (last write 2026-12-13 03:32:59); no running jobs. Ready T07* cards not started: T070鈥揟073 dependencies not satisfied/archived context; T077 awaiting astra review. New unacknowledged handoffs present: 17 files in handoff/to_codex; main thread notified.
-
-## 2026-12-15 16:52:45 +08:00 | PlasmaPlume heartbeat
-- No live PLUTO/MPI or imaging/benchmark workers; measured Windows CPU 0% (0/64 physical-core equivalent). No active T07+ budget advanced during this read-only heartbeat.
-- monitor.py exit 0 (EVENTS none; 106 known alerts only). No new unacknowledged handoff or ready T07 card; no jobs started/stopped.
-
-
-## 2026-12-15 16:17:35 +08:00 | PlasmaPlume heartbeat
-- No live PLUTO/MPI or imaging/benchmark workers; measured Windows CPU 0% (0/64 physical-core equivalent). Latest saved budgets: T077 it16 480.48 ns; T078 r1/r2 40.9998/37.4995 ns; T079 replay_x9 642.493 ns; T081 a0125/a050 50.4997/60.4983 ns; T083 it16_obs 29.4988 ns.
-- monitor.py exit 0 (EVENTS none; 106 known alerts only). No unacknowledged handoff or new ready T07 card; no jobs changed.
-
-
-## 2026-12-15 15:53:30 +08:00 | PlasmaPlume heartbeat
-- No live PLUTO/imaging/benchmark workers; measured process count 0. Latest budget snapshots: T077 it16 480.48 ns; T078 r1/r2 40.9998/37.4995 ns; T079 replay_x9 642.493 ns; T081 a0125/a050 50.4997/60.4983 ns; T083 it16_obs 29.4988 ns.
-- monitor.py exit 0 (EVENTS none; 106 known alerts). New handoffs T077/T079/T081/T082/T083/T086閳ユ彑089/T093閳ユ彑097 and ready T079 were reported to main; no jobs started/stopped; no ready card claimed.
-
