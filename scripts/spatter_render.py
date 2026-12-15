@@ -140,7 +140,15 @@ def f2a(fields_npz, label, out):
 
 def f2b(vof, label, out):
     sel = [80, 130, 200, 300]
-    fig, axs = plt.subplots(3, len(sel), figsize=(3.3 * len(sel), 9.6), sharex=True, sharey=True)
+    lim = {0: [0.0, 1.0], 1: [0.0, 0.0]}                  # per-row colour limits over all columns (|u|, |p|)
+    for te in sel:
+        _, _, fb = vof_frame(vof, te + OFF)
+        _, _, F = read_fields(fb)
+        liq = (F["f"] > 0.5) & (F["solid"] < 0.5)
+        if liq.any():
+            lim[0][1] = max(lim[0][1], float(np.nanmax(np.hypot(F["uz"], F["ur"])[liq]) * 100.0))
+            lim[1][1] = max(lim[1][1], float(np.nanmax(np.abs(F["p"][liq])) * 80.0))
+    fig, axs = plt.subplots(3, len(sel), figsize=(3.3 * len(sel), 6.4), sharex=True, sharey=True)
     for j, te in enumerate(sel):
         k, segs, fb = vof_frame(vof, te + OFF)
         if not fb.exists():
@@ -153,9 +161,10 @@ def f2b(vof, label, out):
                                                 (np.where(liq, P, np.nan), "RdBu_r", "p liquid (MPa)", None),
                                                 (F["f"] * (F["solid"] < 0.5), "Blues", "liquid fraction", None))):
             ax = axs[i, j]
-            im = ax.pcolormesh(r, z, A, cmap=cm, shading="nearest", norm=norm)
+            vmin, vmax = ((0.0, lim[0][1]) if i == 0 else (-lim[1][1], lim[1][1]) if i == 1 else (0.0, 1.0))
+            im = ax.pcolormesh(r, z, A, cmap=cm, shading="nearest", norm=norm, vmin=vmin, vmax=vmax)
             draw_interface(ax, segs, "k", 0.5, mirror=False)
-            ax.set_xlim(0, 60); ax.set_ylim(-14, 100); ax.set_aspect("equal")
+            ax.set_xlim(0, 50); ax.set_ylim(-14, 30); ax.set_aspect("equal")
             if j == len(sel) - 1:
                 fig.colorbar(im, ax=ax, shrink=0.8, label=lab)
             if i == 0:
@@ -215,6 +224,56 @@ def f4(vof, export, label, out):
     fig.savefig(out / "F4_spatter_plume.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 
 
+def f5(vof, img_dir, label, out, series="high", sa="sa"):
+    """Paper-Fig.-4-style composite: the computed liquid (VOF interface points, white) drawn on the S4 experimental
+    frames and on the it15 synthetic band-b frames (camera branch C0: blur, 300 ns gain, 8 bit as lipsim.image).
+    Placement on the experiment is illustrative [I]: face row 68 (bracket 60.4-69.3, DATA_NOTES), axis at the frame's
+    emission centroid column. On the synthetic frames the geometry is exact (bottom row = target face, axis = centre)."""
+    import pandas as pd
+    import yaml
+    from PIL import Image
+    import sys as _sys
+    _sys.path.insert(0, str(REPO / "src"))
+    from lipsim import params as P
+    from lipsim.image import camera
+    times = (80, 150, 200, 300, 500, 730)
+    meta = yaml.safe_load(open(REPO / "data/exp/meta.yaml"))["sets"][series]
+    files = {fr["t_ns"]: fr["file"] for fr in meta["frames"]}
+    um = float(meta["um_per_px"])
+    exp = pd.read_csv(REPO / f"data/exp/metrics_{series}.csv").groupby("t_ns", as_index=False).mean(numeric_only=True)
+    L_ref = float(np.interp(300, exp.t_ns, exp.L))
+    dfoc = P.get("defocus_um_scenarios")["high"]
+    d = np.load(Path(img_dir) / f"frames_b_{sa}.npz")
+    fr = {int(t): camera.blur(x, float(d["um_per_px"]), dfoc) for t, x in zip(d["t_ns"], d["radiance"]) if np.isfinite(x).all()}
+    g = camera.gain_for_reference(fr[min(fr, key=lambda t: abs(t - 300))], L_ref)
+    fig, ax = plt.subplots(2, len(times), figsize=(2.1 * len(times), 4.8))
+    for c, te in enumerate(times):
+        k, segs, _ = vof_frame(vof, te + OFF)
+        pts = np.concatenate(segs) if segs else np.zeros((0, 2))           # z, r (um)
+        # experiment
+        a = ax[0, c]
+        im = np.array(Image.open(REPO / f"data/exp/frames/{series}/{files[te]}"))
+        a.imshow(im, cmap="inferno", vmin=0, vmax=255)
+        xc = float(np.interp(te, exp.t_ns, exp.xc_um)) / um - 0.5
+        for sg in (1, -1):
+            a.plot(xc + sg * pts[:, 1] / um, 68.0 - pts[:, 0] / um, ",", color="w", alpha=0.9)
+        a.set_title(f"{te} ns", fontsize=9); a.set_xticks([]); a.set_yticks([])
+        # synthetic it15 (C0)
+        a = ax[1, c]
+        tt = min(fr, key=lambda t: abs(t - te))
+        img = camera.to_8bit(fr[tt], g)
+        a.imshow(img, cmap="inferno", vmin=0, vmax=255)
+        h, w = img.shape
+        for sg in (1, -1):
+            a.plot((w - 1) / 2 + sg * pts[:, 1] / um, (h - 0.5) - pts[:, 0] / um, ",", color="w", alpha=0.9)
+        a.set_xticks([]); a.set_yticks([])
+    ax[0, 0].set_ylabel("S4 experiment\n+ spatter [I]", fontsize=8)
+    ax[1, 0].set_ylabel("it15 band b (C0)\n+ spatter [C]", fontsize=8)
+    fig.suptitle(f"F5 computed spatter (white) on the S4 frames and the it15 synthetic frames, {label}", fontsize=10)
+    stamp(fig, label); fig.tight_layout(rect=(0, 0.03, 1, 0.95))
+    fig.savefig(out / "F5_spatter_on_frames.png", dpi=170); plt.close(fig)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--vof", type=Path, required=True)
@@ -224,6 +283,7 @@ def main(argv=None):
     ap.add_argument("--rom", default=None)
     ap.add_argument("--fields", default=None)
     ap.add_argument("--export", default=None)
+    ap.add_argument("--img", default=None, help="it15 C0 image directory (frames_b_sa.npz) for F5")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
@@ -235,6 +295,8 @@ def main(argv=None):
         f2b(v, lab, o)
         if a.export:
             f4(v, a.export, lab, o)
+        if a.img:
+            f5(v, a.img, lab, o)
     f3([v for v, _, _ in scen], [lab for _, lab, _ in scen], a.rom, a.out)
     if a.fields:
         f2a(a.fields, a.label, a.out)
