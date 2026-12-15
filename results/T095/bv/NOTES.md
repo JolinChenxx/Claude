@@ -42,3 +42,18 @@ H_any at exp 132/172/272/472/772 ns:
 ## Main workstation L13 (Codex 00:20 +08:00)
 - Both runs are at solver 149 ns, about 16 ns/h.
 - X_L13 has 4 u.x warnings, one of them with res 1.17 against tol 1e-3. Watch it.
+
+## F_L12_HA1: finished 800 ns, exit 0, 2 warnings
+- **Metrics:** rise 564.2 m/s, RMSE 78.1 um, plateau slope 394.8 m/s, residual +116.6 um.
+- **H_any at exp 132/172/272/472/772 ns:** 49.6, 79.3, 143.7, 240.6, 361.4 um.
+- **End state:** M_above 10.31 ng, M_det 9.55 ng, crater 11.06 um, 69 drops.
+- **H_A sensitivity is non-monotonic** (1/2/4 um: rise 564/396/466 m/s). H_any is set by the on-axis jet. M_above and the crater are robust.
+
+## Early-window grid check, L11/L12/L13 at the latest L13 row (04:44 +08:00)
+Values are H_any (um) / M_above (ng).
+
+| case | solver ns | 0.25 um | 0.125 um | 0.0625 um |
+|---|---|---|---|---|
+| X | 174 | 15.9 / 6.82 | 18.3 / 6.92 | 19.2 / 7.01 |
+| F | 165 | 32.6 / 6.27 | 38.8 / 6.50 | 40.3 / 6.53 |
+| F-pool | 158 | - | 31.3 / 6.60 | 33.4 / 6.66 |
