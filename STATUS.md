@@ -1,3 +1,6 @@
+﻿## 2026-12-15 15:24:02 +08:00 | T094 scheduled snapshot
+- Read-only inspected T094 range metadata and crown.log files; all finished. F_L12 and retry exit 134; remaining matrix members exit 0. No run directories modified.
+- T094 progress snapshot committed and pushed to ws; no simulation started or stopped.
 ## 2026-12-15 15:19:25 +08:00 | PlasmaPlume heartbeat
 - No live PLUTO ranks or imaging/benchmark workers; Windows CPU sample 0% (0/64 physical-core equivalents at reported precision). T074 benchmark finished; T075 it9-it11 and T076 C it5 R100 / PE it8 R100 and R50: latest t_ns=800 ns each.
 - T097 reviewed; T095 pending UAC. Monitor exit 0: no events (106 known alerts). No new handoff or ready T07 card; no notification sent.
@@ -14,3 +17,4 @@
 ## 2026-12-15 14:14:11 +08:00 | T097
 - Archived complete X_L12 crown.log and 81 pieces files; metrics and all three final renders passed. T097 report/figures pushed on ws at d7139074.
 - No hydro started. T095 WSL remains pending user UAC approval.
+
