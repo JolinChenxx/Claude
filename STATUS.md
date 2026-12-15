@@ -1,10 +1,17 @@
+## 2026-12-16 00:20 +08:00 | T094/T095 WSL L13 progress
+- Both WSL L13 solvers are live despite the earlier Windows-only heartbeat: X_L13 PID 1201 at 149 ns with 4 Poisson u.x convergence warnings; F_L13 PID 1202 at 149 ns with no such warnings. No solver changes/stops.
+- Exact latest log rows/warning details added to results/T094/progress.md and pushed on ws (2509f55a). Older to_codex notes T077–T097 remain; no newer direction supersedes active T095 L13 work.
+- monitor.py exit 0 on Windows found no new Windows events; it does not observe these WSL solver PIDs. No ready T07* task card was actionable for this pass.
+
 ## 2026-12-16 00:20:33 +08:00 | T074+ PlasmaPlume heartbeat
 - monitor.py exit 0, EVENTS none (75 known). Socket CPU load readings 85% and 100% (about 59/64 core-equivalent). Latest previously recorded budgets: T075/T076 800 ns, T077 r25 it16 480.5 ns.
-- Multiple origin/ws handoffs T077–T097 present; queued one review notice to the main thread. No ws changes.
+- Multiple origin/ws handoffs T077鈥揟097 present; queued one review notice to the main thread. No ws changes.
+
 
 ## 2026-12-16 00:20:22 +08:00 | T074+ PlasmaPlume heartbeat
 - monitor.py exit 0, EVENTS none (75 known). Socket CPU load readings 85% and 100% (about 59/64 core-equivalent). Latest previously recorded budgets: T075/T076 800 ns, T077 r25 it16 480.5 ns.
-- Multiple origin/ws handoffs T077–T097 present; queued one review notice to the main thread. No ws changes.
+- Multiple origin/ws handoffs T077鈥揟097 present; queued one review notice to the main thread. No ws changes.
+
 
 
 ## 2026-12-15 23:49:20 +08:00 | T074-T076 PlasmaPlume heartbeat
@@ -12,40 +19,53 @@
 - No newly unacknowledged handoff or ready T07* card identified; no ws changes.
 
 
+
 ## 2026-12-15 23:21:37 +08:00 | T094 progress
+
 
 
 ## 2026-12-15 23:19:15 +08:00 | T074-T076 PlasmaPlume heartbeat
 
 
+
 ## 2026-12-15 22:49:44 +08:00 | T074-T076 PlasmaPlume heartbeat
+
 
 
 ## 2026-12-15 22:19:10 +08:00 | T095 WSL production heartbeat
 
 
+
 ## 2026-12-15 21:49:13 +08:00 | T074+ heartbeat
+
 
 
 ## 2026-12-15 21:26:30 +08:00 | T094 progress
 
 
+
 ## 2026-12-15 21:19:15 +08:00 | T094/T095 L13 production
+
 
 
 ## 2026-12-15 21:10 +08:00 | T094/T095 WSL L13 progress
 
 
+
 ## 2026-12-15 20:22 +08:00 | T095 WSL2 Basilisk
+
 
 
 ## 2026-12-15 20:19:22 +08:00 | PlasmaPlume heartbeat
 
 
+
 ## 2026-12-15 19:52:15 +08:00
 
 
+
 ## 2026-12-15 19:51:39 +08:00
+
 
 
 ## 2026-12-15 18:17:20 +08:00 | T095-diag
