@@ -1,5 +1,6 @@
 ﻿# STATUS
 
+[2026-12-16 02:20:42 +08:00] T074+ PlasmaPlume heartbeat: monitor exit 0, no new events (70 known). WSL crowns 1201/1202 active at 789% + 779% CPU (~16/64 cores); Windows PLUTO/imaging/benchmark workers 0. T078 it15 budget latest t_ns=800.000. No new ready T07* card or unacknowledged handoff.
 [2026-12-16 01:50:06 +08:00] T074+ PlasmaPlume heartbeat: monitor exit 0, EVENTS none (70 known). WSL T095 crown PIDs 1201/1202 active, 8 threads each, 788% + 777% CPU (~16/64 cores); Windows PLUTO/imaging/benchmark workers 0. Active T095 output budget t_ns not found; T078 source history latest 800 ns. No ready T07* card or new handoff; existing T077-T097 handoffs are known.
 [2026-12-16 01:20:24 +08:00] T074+ heartbeat: Windows monitor exit 0, EVENTS none (70 known); Windows PLUTO/imaging/benchmark workers 0. WSL T095 crown PIDs 1201 and 1202 active, 8 threads each, 788% + 776% CPU (~16/64 cores); T078 it15/it16 budgets both 800 ns. Historical T077-T097 handoffs present; no T07* ready card in checkout. No new event or handoff sent.
 [2026-12-16 00:53:27 +08:00] heartbeat: active tasks T074-T076+; monitor exit 0, EVENTS none; handoffs present T077/T079/T081/T082/T083/T086/T087/T088/T089/T093-T097; ready T07* none; PLUTO/imaging/benchmark workers 0, measured process count 0, latest active t_ns unavailable (no live runs).
