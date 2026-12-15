@@ -284,3 +284,12 @@ Read-only snapshot of the production matrix in D:\sim_runs\T094\range. Job state
 | X_L11_HA4 | `800 1204.29 1.125 9.63434 5 1.125 1.22647 10.625 1676.97 0.00324966 37.125` | 2026-12-15 03:10:35 +08:00 | finished (exit 0) |
 | X_L11_rg05 | `800 1233.58 1.125 9.86867 12 1.125 1.81584 10.625 1679.48 0.00528055 38.125` | 2026-12-15 03:20:56 +08:00 | finished (exit 0) |
 | X_L11_rg2 | `800 1217.68 1.125 9.74146 7 1.125 1.58844 10.625 1677.27 0.00335341 38.125` | 2026-12-15 03:08:40 +08:00 | finished (exit 0) |
+
+## 2026-12-16 02:53 +08:00 — WSL L13 two-hour progress
+
+| Run | Last `crown.log` row | stderr Poisson warnings | State |
+|---|---|---:|---|
+| X_L13 | `174 875.811 19.1562 7.00649 20 8.15625 2.80095 8.03125 1273.63 0.0038513 16.7812` | 38 occurrences of `src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations`; latest residuals 0.00585478, 0.00136783, 0.0221435, 0.00169733, 0.00101486, 0.00991369 (tolerance 0.001) | running, PID 1201, OMP=8 |
+| F_L13 | `165 815.691 40.2812 6.52553 27 33.7812 2.30904 3.46875 1244.12 0.00301818 18.2812` | 0 | running, PID 1202, OMP=8 |
+
+Direct WSL process inspection confirms both are live; the Windows monitor process summary does not include them. No tuning/stopping performed.
