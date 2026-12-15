@@ -1,4 +1,4 @@
-# 飞溅（spatter）形貌、物理场及与等离子体羽流的结合：周三 12-16 交付说明（草稿 v1，12-15 12:40）
+# 飞溅（spatter）形貌、物理场及与等离子体羽流的结合：周三 12-16 交付说明（v2，12-15 13:00；全部图件见 `results/T094/final/`）
 
 **对应导师要求（12-14）：**
 1. 在模型中考虑飞溅，直接计算飞溅的形貌和物理场，并把飞溅与等离子体羽流结合起来；
@@ -28,18 +28,20 @@
 
 **没有用任何实验数据调参。** 论文 Fig. 4e1 的飞溅顶端高度只用于事后对比。
 
-## 2. 图件清单（标签：P 预测 / C 以 it15 驱动为条件的计算 / M 使用了实测输入 / I 示意）
+## 2. 图件清单（全部在 `results/T094/final/`；标签：P 预测 / C 以 it15 驱动为条件的计算 / M 使用了实测输入 / I 示意）
+
+子目录说明：`X_dx0.125`、`F_dx0.125` 是主图（0.125 µm 网格）；`X_dx0.25`、`F_dx0.25` 是 0.25 µm 网格的对照图。
 
 | 图 | 内容 | 文件 | 标签 |
 |---|---|---|---|
-| F1 | 飞溅形貌：各时刻 r–z 截面上的液面，包括熔坑、液冠和液滴 | 0.125 µm（主图）：`figs_L12/X/F1_morphology.png`、`figs_L12F/F/F1_morphology.png`；0.25 µm：`figs/{X,F}/F1_*.png` | C |
-| F1b | 熔坑与液冠根部放大 | `figs*/…/F1b_crater_zoom.png` | C |
-| F2a | 熔池温度场与熔化前沿，来自靶模型逐位精确重放 | `figs/F2a_meltpool_T.png` | C |
-| F2b | 液相物理场：速度、压力、液相分数 | `figs_L12/X/F2b_liquid_fields.png` 等 | C |
-| F3 | 飞溅顶端高度与 Fig. 4e1 对比；F3-all 把两种压力场景和两档网格画在同一张图上 | **`figs_L12/F3_all.png`**（主图）；`figs/F3_spatter_top.png` | C（实验点仅作对比） |
-| F4 | 飞溅叠加在 it15 羽流的温度场和 Cu 质量分数场上 | `figs*/…/F4_spatter_plume.png` | C |
-| F5 | 飞溅叠加在 S4 实验帧（位置为示意）和 it15 合成帧上 | `figs_L12/X/F5_*.png`、`figs_L12F/F/F5_*.png` | 实验帧 I，合成帧 C |
-| 相机分支 | 合成成像的三种遮挡：C0 无遮挡；C1 原实测遮挡；C2 计算液体遮挡（抹除式上限） | `results/figures/frames_T078it15_{C0,C2X,C2F}_*.png`，`camera_C0_C1_C2.md` | C1 为 M |
+| F1 | 飞溅形貌：各时刻 r–z 截面上的液面，包括熔坑、液冠和液滴 | `{X,F}_dx0.125/F1_morphology.png`（0.25 µm 对照同名） | C |
+| F1b | 熔坑与液冠根部放大 | `*/F1b_crater_zoom.png` | C |
+| F2a | 熔池温度场与熔化前沿，来自靶模型逐位精确重放 | `F2a_meltpool_T.png` | C |
+| F2b | 液相物理场：速度、压力、液相分数 | `*/F2b_liquid_fields.png` | C |
+| **F3-all** | 飞溅顶端高度：两种压力场景 × 两档网格，与 Fig. 4e1 对比 | `F3_all.png`（另有 `F3_spatter_top_dx0.25.png`） | C（实验点仅作对比） |
+| F4 | 飞溅叠加在 it15 羽流的温度场和 Cu 质量分数场上 | `*/F4_spatter_plume.png` | C |
+| **F5** | 飞溅叠加在 S4 实验帧（位置为示意）和 it15 合成帧上 | `*/F5_spatter_on_frames.png` | 实验帧 I，合成帧 C |
+| 相机 | 合成成像的遮挡分支：C0 无遮挡，C2X/C2F 为计算液体遮挡（抹除式上限）。C1（原实测遮挡）的数据见 `camera_C0_C1_C2.md` | `camera/frames_T078it15_{C0,C2X,C2F}_{early,late}.png` | C；C1 为 M |
 
 ## 3. 主要结果
 
