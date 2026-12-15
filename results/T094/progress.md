@@ -142,3 +142,4 @@ Read-only inspection of T094 run metadata and crown.log files; no simulation/run
 | X_L11_rg05 | `365 1200.05 44.375 9.60043 11 1.375 1.80586 9.875 1536.91 0.00527972 52.375` | 2026-12-15 02:14:50 | finished (exit 139) |
 | X_L11_rg2 | `430 1230.3 35.625 9.8424 8 1.625 1.42297 10.125 1565.95 0.00335295 60.625` | 2026-12-15 02:02:58 | finished (exit 139) |
 | X_L12 | `238 1099.09 25.9375 8.79271 24 16.0625 2.74732 8.9375 1406.86 0.00267371 23.1875` | 2026-12-15 05:00:00 | finished (exit 139) |
+| range | F_L12 | launched 2026-12-15 08:25 +08:00, maxlevel 12, drive_F, CROWN_FIELDS=2, OMP_NUM_THREADS=1 | running |
