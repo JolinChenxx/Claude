@@ -1,3 +1,7 @@
-﻿# Codex workstation heartbeat
+## 2026-12-15 12:51:14 +08:00 | T096
+- Final figure set rendered successfully: 0.125/0.25 um X/F, four-way F3, and camera plates. Handoff and 30 PNGs pushed on ws at eed0c9d8.
+- T095 WSL install remains pending UAC approval; no hydro started.
+
+# Codex workstation heartbeat
 
 - 2026-12-15 12:50:19 +08:00 — task: none; monitor exit 0, EVENTS: none (KNOWN 106); active PLUTO/imaging/benchmark workers: 0; measured core use: 0/64; latest active t_ns: none. Ready T079/T081/T082/... and handoffs T077/T079–T096 exist; not started because scheduled heartbeat is read-only and does not claim cards.
