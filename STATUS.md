@@ -1,4 +1,4 @@
-﻿[2026-12-15 11:19:32 +08:00] card: none; monitor: no PLUTO/mpiexec/imaging workers, measured 0/64 cores; latest inspected completed T089 np8/np32 t_ns=800; no ready card started because all T07* cards are running/done and new T077/T079/T081-T095 handoffs await execution. monitor.py corrected invocation exited 2 (script accepts --root, not --runs-root); no monitor state reset.
+[2026-12-15 11:22:03 +08:00] card: none; T094 read-only snapshot recorded and pushed (range: 8/10 finished 0, 2 aborted at exit 134); no running jobs observed; no ready card started because this scheduled pass is read-only T094 monitoring.[2026-12-15 11:19:32 +08:00] card: none; monitor: no PLUTO/mpiexec/imaging workers, measured 0/64 cores; latest inspected completed T089 np8/np32 t_ns=800; no ready card started because all T07* cards are running/done and new T077/T079/T081-T095 handoffs await execution. monitor.py corrected invocation exited 2 (script accepts --root, not --runs-root); no monitor state reset.
 ## 2026-12-15 10:58:36 +08:00 | T095
 - Stopped stale helper PIDs 25468 and 52820 at 10:56:57 Beijing time. Handoff pushed on ws at 388aad10.
 - WSL installation awaits Windows UAC in the disconnected jun session (session 2).
@@ -22,7 +22,7 @@
 
 ## 2026-12-15 09:50:24 +08:00 | scheduled read-only PlasmaPlume heartbeat
 - Active stage: T094 range batch, F_L12 (latest crown.log t_ns=172); F_L12_retry is also live at the same sampled latest t_ns=172; X_L12 reached 800 ns. T080 stage0 helper remains waiting.
-- monitor.py --root D:\sim_runs --state D:\sim_tools\monitor_state.json exited 0 (EVENTS: none); no ready T07* card or new handoff. Measured host load 91% 鈮?58.2/64 physical-core-equivalent; one crown_range solver plus one retry launcher observed.
+- monitor.py --root D:\sim_runs --state D:\sim_tools\monitor_state.json exited 0 (EVENTS: none); no ready T07* card or new handoff. Measured host load 91% �?58.2/64 physical-core-equivalent; one crown_range solver plus one retry launcher observed.
 - Read-only pass: no cards claimed, jobs started/stopped, or ws changes; untracked artifacts untouched.
 
 ## 2026-12-15 09:20 +08:00 | T094 scheduled snapshot
