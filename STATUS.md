@@ -1,4 +1,7 @@
-﻿## 2026-12-15 23:19:15 +08:00 | T074-T076 PlasmaPlume heartbeat
+﻿## 2026-12-15 23:21:37 +08:00 | T094 progress
+- Read-only snapshot of 8 T094 crown logs. No simulation process matched T094 run paths, so jobs are recorded finished/inactive.
+- No T094 simulation was started, stopped, or modified. T094 progress was committed and pushed on ws.
+## 2026-12-15 23:19:15 +08:00 | T074-T076 PlasmaPlume heartbeat
 - Monitor exit 0, EVENTS none (88 known alerts). PLUTO, imaging, benchmark workers: 0; measured Windows host CPU 50% across 128 logical processors (~32/64 physical-core equivalent). Active Windows budget t_ns: none in monitor 48 h window.
 - No ready T07* card or newly unacknowledged handoff identified; no message sent and no ws changes.
 
@@ -87,6 +90,7 @@
 - 2026-12-15 17:52:05 +08:00 閳?card: none; monitor exit 0, EVENTS none; no active PLUTO/imaging/benchmark workers (0/64 cores); latest active t_ns: none. No T07* ready card; existing handoffs are known/no new event.
 
 - 2026-12-15 17:20:31 +08:00 閳?task: none (heartbeat). Monitor exit 0; no live PLUTO/imaging/benchmark workers observed; measured active process/core use: 0/64. Latest T07+ budget t_ns: T089 np8=800 ns (last write 2026-12-13 03:32:59); no running jobs. Ready T07* cards not started: T070閳ユ彑073 dependencies not satisfied/archived context; T077 awaiting astra review. New unacknowledged handoffs present: 17 files in handoff/to_codex; main thread notified.
+
 
 
 
