@@ -1,3 +1,7 @@
+﻿## 2026-12-15 08:28 +08:00 | T094d
+- Started F_L12 range-index hydro (drive_F, maxlevel 12, OMP=1, CROWN_FIELDS=2); latest sampled crown.log t_ns=47. X_L12 finished at 800 ns.
+- Rendered and pushed X_L12 figures plus handoff T094d; F_L12 remains running. No other hydro started.
+
 ## 2026-12-15 08:49:36 +08:00 | none
 - Scheduled read-only PlasmaPlume heartbeat: monitor.py exit 10; fresh events include a stale DEAD job record, with no fresh FINISHED/CRASH/NaN isolated. Handoffs already queued once to main thread; no ready T07* card, no live PLUTO/MPI workers.
 - Measured total CPU 50.2% (~32.1/64 core-equivalent), from Python activity; T077 r25 it16 latest t_ns=480.4829. No card/job changes.
