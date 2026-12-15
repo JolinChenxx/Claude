@@ -1,4 +1,8 @@
-﻿## 2026-12-15 09:20 +08:00 | T094 scheduled snapshot
+﻿## 2026-12-15 09:50:24 +08:00 | scheduled read-only PlasmaPlume heartbeat
+- Active stage: T094 range batch, F_L12 (latest crown.log t_ns=172); F_L12_retry is also live at the same sampled latest t_ns=172; X_L12 reached 800 ns. T080 stage0 helper remains waiting.
+- monitor.py --root D:\sim_runs --state D:\sim_tools\monitor_state.json exited 0 (EVENTS: none); no ready T07* card or new handoff. Measured host load 91% ≈ 58.2/64 physical-core-equivalent; one crown_range solver plus one retry launcher observed.
+- Read-only pass: no cards claimed, jobs started/stopped, or ws changes; untracked artifacts untouched.
+## 2026-12-15 09:20 +08:00 | T094 scheduled snapshot
 - Read-only T094 range batch: F_L12 running at latest crown.log t_ns=195; X_L12 and other seven matrix members finished (800 ns).
 - No simulations started/stopped/modified; progress snapshot committed and pushed to ws.
 
