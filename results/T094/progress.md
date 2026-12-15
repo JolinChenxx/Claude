@@ -262,3 +262,11 @@ T094 matrix crown.log metadata snapshot. No T094 simulation process was present 
 | F_L13 | `149 712.786 29.9688 5.70229 27 24.2812 2.31414 -0 1193.54 0.00301817 18.7188` | none; startup banner only | running, PID 1202, OMP=8 |
 
 The 2026-12-15 19:52 Windows monitor heartbeat predates these WSL runs and does not enumerate WSL processes. Future two-hour updates will include each L13 log row and stderr warning scan.
+## 2026-12-16 00:54 +08:00 — WSL L13 warning update
+
+| Run | Last `crown.log` row | stderr Poisson warnings | State |
+|---|---|---:|---|
+| X_L13 | `157 737.366 16.8438 5.89893 17 6.21875 2.29206 7.28125 1225.08 0.00385124 17.5938` | 6 total; newest residuals 0.0115385 and 0.00284694, both after 100 relaxations at tolerance 0.001 | running, PID 1201, OMP=8 |
+| F_L13 | `153 742.444 32.8438 5.93956 28 26.7188 2.31999 2.31999 1202.92 0.00301817 19.0938` | 0 | running, PID 1202, OMP=8 |
+
+Neither run has finished. No tuning or stop action taken.
