@@ -1,4 +1,4 @@
-﻿# T094 progress
+# T094 progress
 
 - Updated: 
 2026-12-15 01:13:29 +08:00
@@ -267,6 +267,6 @@ The 2026-12-15 19:52 Windows monitor heartbeat predates these WSL runs and does 
 | Run | Last `crown.log` row | stderr Poisson warnings | State |
 |---|---|---:|---|
 | X_L13 | `157 737.366 16.8438 5.89893 17 6.21875 2.29206 7.28125 1225.08 0.00385124 17.5938` | 6 total; newest residuals 0.0115385 and 0.00284694, both after 100 relaxations at tolerance 0.001 | running, PID 1201, OMP=8 |
-| F_L13 | `153 742.444 32.8438 5.93956 28 26.7188 2.31999 2.31999 1202.92 0.00301817 19.0938` | 0 | running, PID 1202, OMP=8 |
+| F_L13 | `153 742.444 32.8438 5.93956 28 26.7188 2.31999 -0 1202.92 0.00301817 19.0938` | 0 | running, PID 1202, OMP=8 |
 
 Neither run has finished. No tuning or stop action taken.
