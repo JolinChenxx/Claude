@@ -83,22 +83,23 @@ def exp_top():
 
 
 def stamp(fig, label):
-    fig.text(0.995, 0.005, f"[C] one-way, conditional on it15 forcing {label}; times: experiment clock (solver - 28 ns)",
-             ha="right", va="bottom", fontsize=7, color="0.35")
+    fig.text(0.5, 0.002, f"[C] one-way, conditional on the it15 forcing ({label}); experiment clock = solver - 28 ns",
+             ha="center", va="bottom", fontsize=7, color="0.35")
 
 
-def f1(vof, label, out, zmax=200, rmax=120):
-    fig, axs = plt.subplots(1, len(T_EXP), figsize=(2.2 * len(T_EXP), 3.0), sharey=True)
+def f1(vof, label, out, zmax=300, rmax=150):
+    fig, axs = plt.subplots(1, len(T_EXP), figsize=(2.0 * len(T_EXP), 4.2), sharey=True)
     for ax, te in zip(axs, T_EXP):
         k, segs, _ = vof_frame(vof, te + OFF)
         ax.axhspan(-20, 0, color="0.85", lw=0)
         draw_interface(ax, segs, "C0", 0.7)
         ax.set_xlim(-rmax, rmax); ax.set_ylim(-15, zmax); ax.set_aspect("equal")
-        ax.set_title(f"{te} ns", fontsize=9); ax.set_xlabel("r (um)", fontsize=8); ax.tick_params(labelsize=7)
+        ax.set_title(f"{te} ns (VOF {k - OFF:.0f})", fontsize=8); ax.set_xlabel("r (um)", fontsize=8); ax.tick_params(labelsize=7)
         if abs((k - OFF) - te) > 0.5:
             ax.text(0.02, 0.98, f"VOF {k - OFF:.0f} ns", transform=ax.transAxes, fontsize=6, va="top")
     axs[0].set_ylabel("z above original surface (um)")
-    fig.suptitle(f"F1 spatter morphology (VOF liquid interface), {label}", fontsize=10)
+    fig.suptitle(f"F1 spatter morphology (VOF liquid interface; axisymmetric: off-axis pieces are tori), {label}\n"
+                 f"window r ±{rmax} um, z ≤ {zmax} um; pieces outside the window are not shown", fontsize=9)
     stamp(fig, label); fig.tight_layout(rect=(0, 0.02, 1, 0.95))
     fig.savefig(out / "F1_morphology.png", dpi=160); plt.close(fig)
     # zoom on the pool and crown base
@@ -107,7 +108,7 @@ def f1(vof, label, out, zmax=200, rmax=120):
         k, segs, _ = vof_frame(vof, te + OFF)
         ax.axhspan(-20, 0, color="0.85", lw=0)
         draw_interface(ax, segs, "C0", 0.9)
-        ax.set_xlim(-35, 35); ax.set_ylim(-14, 40); ax.set_aspect("equal"); ax.set_title(f"{te} ns", fontsize=9)
+        ax.set_xlim(-35, 35); ax.set_ylim(-14, 40); ax.set_aspect("equal"); ax.set_title(f"{te} ns (VOF {k - OFF:.0f})", fontsize=9)
         ax.set_xlabel("r (um)", fontsize=8)
     axs[0].set_ylabel("z (um)")
     fig.suptitle(f"F1b crater and crown base (zoom), {label}", fontsize=10)
@@ -193,8 +194,8 @@ def f3(vofs, labels, rom, out):
     tt = np.linspace(90, 640, 10)
     ax.plot(tt, 7 + 0.344 * (tt - 90), color="0.6", lw=0.8, ls="-.", label="344 m/s reference line")
     ax.set_xlabel("t (ns, experiment clock)"); ax.set_ylabel("spatter top above surface (um)")
-    ax.set_xlim(0, 740); ax.set_ylim(0, 260); ax.legend(fontsize=7)
-    ax.set_title("F3 spatter top: one-way prediction vs Fig. 4e1 (not fitted)", fontsize=10)
+    ax.set_xlim(0, 780); ax.set_ylim(0, 300); ax.legend(fontsize=7)
+    ax.set_title("F3 spatter top: one-way conditional calculation vs Fig. 4e1 (not fitted)", fontsize=10)
     ax.text(0.99, 0.02, "samples at 0 µm: the highest drop is under-resolved (liquid fraction < 0.5) at that instant",
             transform=ax.transAxes, ha="right", fontsize=6, color="0.4")
     stamp(fig, "/".join(labels)); fig.tight_layout(rect=(0, 0.03, 1, 1))
@@ -215,11 +216,12 @@ def f4(vof, export, label, out):
         draw_interface(ax, segs, "w", 1.0)
         ax.axhspan(-20, 0, color="0.5", lw=0)
         ax.set_xlim(-200, 200); ax.set_ylim(-15, 400); ax.set_aspect("equal")
-        ax.set_title(f"{te} ns (gas {tE[kE] - OFF:.0f} ns)", fontsize=9); ax.set_xlabel("r (um)", fontsize=8)
+        ax.set_title(f"{te} ns (gas {tE[kE] - OFF:.0f}, VOF {k - OFF:.0f})", fontsize=8); ax.set_xlabel("r (um)", fontsize=8)
     axs[0].set_ylabel("z (um)")
     fig.colorbar(im1, ax=axs, shrink=0.6, location="left", label="gas T (K), left half")
     fig.colorbar(im2, ax=axs, shrink=0.6, label="Cu mass fraction, right half")
-    fig.suptitle(f"F4 spatter (white: VOF liquid) on the it15 plasma plume, {label}", fontsize=10)
+    fig.suptitle(f"F4 spatter (white: VOF liquid) overlaid on the it15 plasma plume, {label}\n"
+                 "geometric overlay only: the gas solution does not see the liquid (one-way)", fontsize=9)
     stamp(fig, label)
     fig.savefig(out / "F4_spatter_plume.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 
@@ -272,7 +274,11 @@ def f5(vof, img_dir, label, out, series="high", sa="sa"):
     ax[0, 0].set_ylabel("S4 experiment\n+ spatter [I]", fontsize=8)
     ax[1, 0].set_ylabel("it15 band b (C0)\n+ spatter [C]", fontsize=8)
     fig.suptitle(f"F5 computed spatter (white) on the S4 frames and the it15 synthetic frames, {label}", fontsize=10)
-    stamp(fig, label); fig.tight_layout(rect=(0, 0.03, 1, 0.95))
+    fig.text(0.5, 0.035, "top [I]: experimental target surface not calibrated; placed at row 68 (estimated 60.4-69.3, i.e. ±~50 um), "
+             "horizontal centre at the emission centroid. bottom [C]: it15 C0 synthetic frame, target at the bottom edge. "
+             "White = computed liquid interface overlay, not a simulated occlusion image; 1 px = 10.7 um.",
+             ha="center", fontsize=6.5, color="0.25", wrap=True)
+    stamp(fig, label); fig.tight_layout(rect=(0, 0.07, 1, 0.95))
     fig.savefig(out / "F5_spatter_on_frames.png", dpi=170); plt.close(fig)
 
 
@@ -303,7 +309,7 @@ def main(argv=None):
             f5(v, a.img, lab, o)
     f3([v for v, _, _ in scen], [lab for _, lab, _ in scen], a.rom, a.out)
     if a.fields:
-        f2a(a.fields, a.label, a.out)
+        f2a(a.fields, "it15 target replay (forcing X); independent of the VOF grid", a.out)
     print("figures:", sorted(glob.glob(str(a.out / "**" / "*.png"), recursive=True)))
 
 

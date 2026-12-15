@@ -38,15 +38,19 @@ def main(argv=None):
     for item in a.log:
         lab, path = item.split("=", 1)
         L = np.genfromtxt(path, names=True)
-        t, h = envelope(L["t_ns"] - OFF, L["H_um"])
+        traw, hraw = L["t_ns"] - OFF, L["H_um"]
+        t, h = envelope(traw, hraw)
         col = styles.get(lab.strip()[0], "C2")
-        ls = "-" if "0.125" in lab else "--" if "0.25" in lab else ":"
-        ax.plot(t, h, color=col, ls=ls, lw=1.6, label=f"VOF highest liquid, {lab}")
+        fine = "0.125" in lab
+        ax.plot(traw, hraw, "o" if fine else "s", color=col, ms=1.4 if fine else 1.1, alpha=0.55, lw=0,
+                label=f"raw 1 ns H_any, {lab}")
+        ax.plot(t, h, color=col, ls="-" if fine else "--", lw=0.9, alpha=0.8, label=f"±25 ns max (visual guide), {lab}")
     ax.set_xlabel("t (ns, experiment clock)"); ax.set_ylabel("spatter top above surface (µm)")
-    ax.set_xlim(0, 740); ax.set_ylim(0, 300); ax.legend(fontsize=7, loc="upper left")
-    ax.set_title("F3-all: spatter top, both pressure scenarios and both grids, vs Fig. 4e1 (not fitted)", fontsize=9)
+    ax.set_xlim(0, 780); ax.set_ylim(0, 300); ax.legend(fontsize=6, loc="upper left", ncol=2)
+    ax.set_title("F3-all: highest liquid H_any (raw 1 ns samples; lines = ±25 ns moving max, visual guide only)\n"
+                 "vs Fig. 4e1, both pressure scenarios and both grids; one-way conditional calculation, not fitted", fontsize=8)
     fig.text(0.995, 0.005, "[C] one-way, conditional on the it15 forcing; X = it15 input pressure, F = it15 feedback "
-             "pressure | X pool; max over ±25 ns (drops near the grid scale flicker)", ha="right", va="bottom", fontsize=6, color="0.35")
+             "pressure | X pool. Quantitative tests use the raw samples (scripts/spatter_metrics.py)", ha="right", va="bottom", fontsize=6, color="0.35")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(a.out, dpi=170)
     print("wrote", a.out)
