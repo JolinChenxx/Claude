@@ -253,3 +253,12 @@ T094 matrix crown.log metadata snapshot. No T094 simulation process was present 
 | X_L11_rg2 | `430 1230.3 35.625 9.8424 8 1.625 1.42297 10.125 1565.95 0.00335295 60.625` | finished/inactive |
 | X_L12 | `238 1099.09 25.9375 8.79271 24 16.0625 2.74732 8.9375 1406.86 0.00267371 23.1875` | finished/inactive |
 
+
+## 2026-12-16 00:20 +08:00 — WSL L13 progress (event update)
+
+| Run | Last `crown.log` row | stderr Poisson / convergence warnings | Process state |
+|---|---|---|---|
+| X_L13 | `149 673.191 15.7812 5.38553 17 5.46875 2.29181 6.59375 1193.67 0.00385122 16.4688` | 4 occurrences: `src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations`; residuals 0.0198305, 1.17364, 0.00156096, 0.0429377 (tolerance 0.001) | running, PID 1201, OMP=8 |
+| F_L13 | `149 712.786 29.9688 5.70229 27 24.2812 2.31414 -0 1193.54 0.00301817 18.7188` | none; startup banner only | running, PID 1202, OMP=8 |
+
+The 2026-12-15 19:52 Windows monitor heartbeat predates these WSL runs and does not enumerate WSL processes. Future two-hour updates will include each L13 log row and stderr warning scan.
