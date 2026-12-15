@@ -1,4 +1,8 @@
-﻿## 2026-12-15 09:19:00 +08:00 | heartbeat (no card)
+﻿## 2026-12-15 09:20 +08:00 | T094 scheduled snapshot
+- Read-only T094 range batch: F_L12 running at latest crown.log t_ns=195; X_L12 and other seven matrix members finished (800 ns).
+- No simulations started/stopped/modified; progress snapshot committed and pushed to ws.
+
+## 2026-12-15 09:19:00 +08:00 | heartbeat (no card)
 - Monitor exit 0; no new FINISHED/CRASH/NaN event. Existing handoffs: 13; no card claimed or jobs changed.
 - Measured total CPU: 0% (~0/64 physical-core equivalent); active worker processes: capacity.py and T080 stage0; latest active-run samples checked in D:\sim_runs.
 
