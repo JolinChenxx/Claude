@@ -1703,3 +1703,7 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - Windows 11 Pro 22631; firmware virtualization on; Hyper-V requirements pass.
   - The WSL binary is the old inbox 10.0.22621.1, and the previous install failed with a garbled native error.
   - Next: `wsl --install --web-download` (in progress, UAC pending for the user). Fallback: `winget install Microsoft.WSL`, then install the distro.
+- 2026-12-15 19:10: the user installed WSL + Ubuntu manually in the admin session. T095 resumed with:
+  - root work via `wsl -u root`; no passwords are used or stored, and Claude does not relay credentials;
+  - gates and scaling;
+  - X_L13 and F_L13 (dx 0.0625 µm) production for the Wednesday report.
