@@ -12,10 +12,12 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+from scipy.interpolate import RegularGridInterpolator
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from lipsim.io import pluto  # noqa: E402
+from lipsim.tables.build import read_bin  # noqa: E402
 
 SNAPSHOT_TIMES = (108, 178, 188, 208, 228, 238, 278, 328, 358, 528, 788)
 
@@ -31,6 +33,28 @@ def main() -> None:
     output_dir = args.out
     output_dir.mkdir(parents=True, exist_ok=True)
     grid = pluto.read_grid(args.grid)
+    eos_axes, eos_fields = read_bin(run_dir / "lip_tables" / "eos.bin")
+    ne_axes = (eos_axes["log10_rho"], eos_axes["log10_T"], eos_axes["Y_cu"])
+    ne_interp = RegularGridInterpolator(
+        ne_axes,
+        np.log10(np.maximum(eos_fields["ne"], 1e-300)),
+        bounds_error=False,
+        fill_value=None,
+    )
+
+    def electron_density(rho, temperature, y_cu):
+        points = np.stack(
+            [
+                np.log10(np.maximum(rho, 1e-30)),
+                np.log10(np.maximum(temperature, 1.0)),
+                np.clip(y_cu, 0.0, 1.0),
+            ],
+            axis=-1,
+        )
+        for axis, index in zip(ne_axes, range(3)):
+            points[..., index] = np.clip(points[..., index], axis[0], axis[-1])
+        return 10.0 ** ne_interp(points)
+
     index = pluto.read_index(run_dir / "dbl.out")
     if len(index) != 321:
         raise ValueError(f"expected 321 dbl entries, found {len(index)}")
@@ -69,6 +93,10 @@ def main() -> None:
 
             if nfile in requested:
                 arrays = {name: value for name, value in values.items()}
+                arrays["ne"] = electron_density(values["rho"], values["T"], values["tr1"])
+                # No time-dependent VOF wall geometry is present in this PLUTO run.
+                # Keep an explicit placeholder, never claim it as a physical mask.
+                arrays["wall"] = np.zeros(values["rho"].shape, dtype=np.uint8)
                 arrays["r_um"] = r
                 arrays["z_um"] = z
                 arrays["t_ns"] = np.asarray(t)
