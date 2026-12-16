@@ -93,6 +93,41 @@ def to_pixels(ext, nzp, nxp):
     return out
 
 
+K_GD = 2.27e-4      # m^3/kg, Gladstone-Dale constant of air near 800 nm (declared; applied to all gas, Cu vapour included)
+
+
+def shock_shadow(snap_dir: Path, t_solver: float, W: float, Z: float, h=2.0):
+    """Weak-deflection shadowgraph contrast from an it15 native snapshot (T100), on a uniform h-um grid
+    x in [-W, W], z in [0, Z]. OPL(x, z) = 2 int_|x|^R K rho(r, z) r dr / sqrt(r^2 - x^2) (Abel projection of the
+    axisymmetric refractivity); contrast C = -laplacian(OPL), in units of its 99.5th-percentile |value| (display
+    normalisation, not a fitted parameter). Returns C (nz, nx), the snapshot time and the axial shock position."""
+    cands = sorted(Path(snap_dir).glob("it15_snap_*.npz"), key=lambda f: abs(int(f.stem.split("_")[-1]) - t_solver))
+    d = np.load(cands[0])
+    r, z, rho = d["r_um"], d["z_um"], d["rho"]
+    rr = np.arange(0, W + h, h) + h / 2; zz = np.arange(0, Z, h) + h / 2
+    from scipy.interpolate import RegularGridInterpolator
+    f = RegularGridInterpolator((z, r), rho, bounds_error=False, fill_value=None)
+    Zg, Rg = np.meshgrid(zz, rr, indexing="ij")
+    rho_u = f(np.stack([Zg, Rg], -1))
+    amb = np.median(rho[-20:, -20:])
+    dn = K_GD * (rho_u - amb)                                   # refractivity perturbation
+    xs = rr                                                     # |x| samples
+    A = np.zeros((len(xs), len(rr)))                            # Abel matrix (shell integration)
+    edges = np.r_[0.0, rr + h / 2]
+    for i, x in enumerate(xs):
+        lo = np.maximum(edges[:-1], x); hi = edges[1:]
+        ok = hi > lo
+        A[i, ok] = 2 * (np.sqrt(hi[ok] ** 2 - x ** 2) - np.sqrt(lo[ok] ** 2 - x ** 2))
+    opl = dn @ A.T                                              # (nz, nx_half) in um x refractivity
+    full = np.concatenate([opl[:, ::-1], opl], axis=1)
+    lap = (np.roll(full, 1, 0) + np.roll(full, -1, 0) + np.roll(full, 1, 1) + np.roll(full, -1, 1) - 4 * full) / h ** 2
+    lap[0, :] = lap[1, :]; lap[-1, :] = lap[-2, :]; lap[:, 0] = lap[:, 1]; lap[:, -1] = lap[:, -2]
+    C = -lap / (np.percentile(np.abs(lap), 99.5) + 1e-30)
+    prs = d["prs"]; col = prs[:, :3].mean(axis=1)
+    zs = float(z[np.nonzero(col > col[-30:].mean() * 1.2)[0].max()]) if (col > col[-30:].mean() * 1.2).any() else np.nan
+    return C, float(d["t_ns"]), zs
+
+
 def h_vis(ext_px):
     rows = np.nonzero((ext_px >= 0.1).any(axis=1))[0]
     return (ext_px.shape[0] - rows.min()) * UMPX if len(rows) else 0.0
@@ -117,7 +152,7 @@ def main(argv=None):
     g = camera.gain_for_reference(fr[min(fr, key=lambda t: abs(t - 300))], float(np.interp(300, exp.t_ns, exp.L)))
     a.out.mkdir(parents=True, exist_ok=True)
     log = np.genfromtxt(a.vof / "crown.log", names=True)
-    fig, ax = plt.subplots(3, len(times), figsize=(2.6 * len(times), 8.4))
+    fig, ax = plt.subplots(3, len(times), figsize=(2.9 * len(times), 9.6))
     rows = []
     for c, te in enumerate(times):
         tt = min(fr, key=lambda t: abs(t - te))
@@ -140,30 +175,43 @@ def main(argv=None):
         rows.append((te, k, tt, row["H_um"], row["H_conn_um"], hv_T, hv_D, b80))
         ext = [-W, W, 0, Z]
         ext2 = [-nx8 * f8 * H / 2, nx8 * f8 * H / 2, 0, nz8 * f8 * H]
-        ax[0, c].imshow(1 - disp, cmap="gray", vmin=0, vmax=1, extent=ext2)
-        ax[0, c].set_title(f"exp {te} ns (VOF snap exp {k - OFF:.0f}, img {tt})", fontsize=7)
-        ax[1, c].imshow(img, cmap="inferno", vmin=0, vmax=255, extent=ext)
-        ax[2, c].imshow(img, cmap="inferno", vmin=0, vmax=255, extent=ext)
+        zs = np.nan
+        if a.shock is not None:
+            C, tsn, zs = shock_shadow(a.shock, te + OFF, W, 600.0)
+            sg = np.clip(0.6 + 0.4 * C, 0, 1)[::-1]
+            ax[0, c].imshow(sg, cmap="gray", vmin=0, vmax=1, extent=[-W, W, 0, 600.0])
+            ax[2, c].imshow(sg, cmap="gray", vmin=0, vmax=1, extent=[-W, W, 0, 600.0])
+        else:
+            tsn = np.nan
+            for r_ in (0, 2):
+                ax[r_, c].set_facecolor("0.6")
         ov = np.zeros(disp.shape + (4,)); ov[..., 3] = np.clip(disp, 0, 1)
+        ax[0, c].imshow(ov, extent=ext2)
+        ax[0, c].set_title(f"exp {te} ns\n(VOF exp {k - OFF:.0f}, img {tt}, gas {tsn - OFF:.0f})", fontsize=7)
+        ax[1, c].imshow(img, cmap="inferno", vmin=0, vmax=255, extent=ext)
+        cm = plt.get_cmap("inferno")(img / 255.0); cm[..., 3] = np.clip(img / 160.0, 0, 0.85)
+        ax[2, c].imshow(cm, extent=ext)
         ax[2, c].imshow(ov, extent=ext2)
         for r_ in range(3):
-            ax[r_, c].set_xlim(-250, 250); ax[r_, c].set_ylim(0, 400)
+            ax[r_, c].set_xlim(-450, 450); ax[r_, c].set_ylim(0, 600)
             ax[r_, c].tick_params(labelsize=6)
-        ax[2, c].axhline(hv_T, color="c", lw=0.6, ls="--")
+        ax[2, c].axhline(hv_D, color="c", lw=0.6, ls="--")
         if np.isfinite(b80):
             ax[2, c].axhline(b80, color="lime", lw=0.6, ls=":")
-    ax[0, 0].set_ylabel("liquid shadow (D, 2 um)\nz (um)", fontsize=8); ax[1, 0].set_ylabel(f"emission band b\n({a.img_tag})", fontsize=8)
-    ax[2, 0].set_ylabel("composite\ncyan H_vis, green B80", fontsize=8)
-    shock_note = "shock shadow: not yet included (needs T100 fields)" if a.shock is None else "shock shadow included"
+        rows[-1] = rows[-1] + (zs,)
+    ax[0, 0].set_ylabel("synthetic shadowgraph\n(shock + liquid D)\nz (um)", fontsize=8); ax[1, 0].set_ylabel(f"emission band b\n({a.img_tag})", fontsize=8)
+    ax[2, 0].set_ylabel("composite (Fig. 4e2 style)\ncyan H_vis(D), green B80", fontsize=8)
+    shock_note = ("shock shadow: not included" if a.shock is None else
+                  "shock: -laplacian of the Abel-projected Gladstone-Dale refractivity of the it15 gas (display-normalised)")
     fig.suptitle(f"Synthetic Fig. 4e2-style composite [C], {a.label}", fontsize=10)
     fig.text(0.5, 0.012, f"One-way S-v0 liquid (revolved, opaque; shown: branch D, detached rings as broken drop rings, 2 um raster; metrics in table for T and D) over it15 band-b emission; 1 px = {UMPX} um; "
              f"experiment clock = solver - 28 ns; VOF nearest 10 ns snapshot. {shock_note}.", ha="center", fontsize=6, color="0.3", wrap=True)
     fig.tight_layout(rect=(0, 0.03, 1, 0.96))
     fig.savefig(a.out / "composite_4e2.png", dpi=170); plt.close(fig)
     with open(a.out / "composite_metrics.md", "w") as fp:
-        fp.write("| exp t (ns) | VOF solver ns | img t | H_any (um) | H_conn (um) | H_vis T (um) | H_vis D (um) | B80 axis (um) |\n|---|---|---|---|---|---|---|---|\n")
+        fp.write("| exp t (ns) | VOF solver ns | img t | H_any (um) | H_conn (um) | H_vis T (um) | H_vis D (um) | B80 axis (um) | shock axis (um) |\n|---|---|---|---|---|---|---|---|---|\n")
         for r in rows:
-            fp.write("| %d | %d | %d | %.1f | %.1f | %.1f | %.1f | %.1f |\n" % r)
+            fp.write("| %d | %d | %d | %.1f | %.1f | %.1f | %.1f | %.1f | %.0f |\n" % r)
     print(open(a.out / "composite_metrics.md").read())
 
 
