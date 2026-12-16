@@ -70,3 +70,9 @@ Read-only check of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact occu
 | F_L12_as5 | 3341 | Rl (running) | 274 1181.02 93.3125 9.44815 30 22.4375 5.72267 9.9375 1446.89 0.000982604 18.6875 | 2026-12-16 11:19:40 | 0 |
 
 No run directories or simulation processes were modified.
+## T098 completion update — 2026-12-16 12:10:20 +08:00 (Asia/Shanghai)
+
+- X_L12_rg2 (PID 3208, `/home/linuxuser/runs/T095/X_L12_rg2`) exited successfully. Detached-run metadata `run.out` reports `finished at 800 ns, V_fix 0.00288965 um^3`; `run.err` contains 0 exact occurrences of `warning: convergence for u.x not reached`. Final `crown.log` row: `800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875`.
+- Copied only `crown.log`, `facets_*.dat`, and `pieces_*.dat` to `results/T095/X_L12_rg2/`. SHA-256 verification passed for every copied file against the WSL source.
+- Render command: `python scripts/spatter_render.py --vof results/T095/X_L12_rg2 --label "X_L12_rg2 (0.125 um)" --tag X_L12_rg2 --out results/T095/figs`. It generated `F1_morphology.png` and `F1b_crater_zoom.png`, then failed in `f2b` because `results/T095/X_L12_rg2/fields_near_0110.bin` is absent. The requested copy set excludes fields files, so no fields were copied.
+- Metrics command: `python scripts/spatter_metrics.py 'X_L12_rg2 0.125=results/T095/X_L12_rg2/crown.log'`. Output: digitised Fig. 4e1 OLS 130–440 ns = 293.3 m/s; X_L12_rg2 rise = 84.7 m/s, RMSE = 55.3 um, plateau slope = 104.1 m/s, plateau residual = -105.7 um, log end = 772 ns (experiment clock).
