@@ -221,3 +221,16 @@ Read-only two-hourly check. All four L13 processes remain present in WSL. Existi
 | F_L13_mC | 6982 | `79 258.7 10.5312 2.0696 1 9.21875 0.0686061 1.03125 756.819 0.00526761 15.9688` | `78.9505 2.63452 448.405 9.23895 0.020604 0 0 56.6267 0.25` | 0 | running |
 
 Both jobs continue with mode-C log rows. The required partial snapshot remains scheduled for 2026-12-18 08:00 +08:00.
+
+## Snapshot 2026-12-17 07:20:32 +08:00
+
+Read-only WSL2 inspection of all six requested T095 runs. Warning counts are exact line counts in each un.err matching warning: convergence for u.x not reached. Process state/PID comes from WSL ps; no process was present for completed L12 runs.
+
+| Run | Final crown.log row | Log timestamp | u.x warning lines | Process state / PID |
+|---|---|---|---:|---|
+| X_L13 | 304 1180.56 36.0312 9.44446 18 19.5312 5.06717 9.59375 1492.38 0.00385152 24.5938 | 2026-12-17 07:12:32 +08:00 | 814 | Rsl / 1201 |
+| F_L13 | 264 1170.09 95.0938 9.36076 49 10.0312 6.46518 9.84375 1438.49 0.0030182 18.9062 | 2026-12-17 07:04:25 +08:00 | 228 | Rsl / 1202 |
+| X_L12_rg05 | 800 1198.31 89.9375 9.5865 34 0.3125 8.24002 10.6875 1674.92 0.00265316 18.6875 | 2026-12-17 03:46:00 +08:00 | 104 | absent |
+| X_L12_rg2 | 800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875 | 2026-12-16 11:48:42 +08:00 | 0 | absent |
+| X_L12_as5 | 800 1210.85 81.5625 9.68683 30 0.3125 8.40932 10.6875 1675.24 0.00249448 25.0625 | 2026-12-16 16:20:25 +08:00 | 0 | absent |
+| F_L12_as5 | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2026-12-16 15:46:28 +08:00 | 2 | absent |
