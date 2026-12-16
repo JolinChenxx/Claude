@@ -1133,7 +1133,7 @@ In both, the excess over 1 atm is applied as an interfacial pressure jump on the
   - **F sensitivity at dx 0.125 µm:** H_A 1 and 4 µm; ρ_gas 0.5 and 2 kg/m³. These mirror the X members of T094.
   - Reported like S-v0: label C; no selection by agreement with the experiment.
   - Main-workstation L13 (X, F; dx 0.0625 µm) runs since 20:19 as the finest convergence members.
-- **(A1 addendum 4, 2026-12-16 ~09:10 UTC+8, before any result of these members.)** Fill idle cores. The user asked for full use of both workstations.
+- **(A1 addendum 4, 2026-12-16 ~08:25 UTC+8, before any result of these members.)** Fill idle cores. The user asked for full use of both workstations.
   - **Thread count:** a 0-60 ns scaling probe on bvrop8c (L12, F drive) was fastest at OMP 8. 16 threads were slower and 32 far slower, so the extra capacity goes to more members at OMP 8. No running member is restarted.
   - **bvrop8c (WSL2):**
     - X_L12_lx and F_L12_lx: cross-platform replication of the production 0.125 µm members. X production was Windows/MSYS2 range.h; F production was cloud Linux.
