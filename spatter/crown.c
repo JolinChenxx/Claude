@@ -345,6 +345,24 @@ event poolgeom (t += 0.1; t <= tend_nd) {
                  x + seg[1].x*Delta, y + seg[1].y*Delta, u.x[]*UV, u.y[]*UV);
     }
   fclose (fp);
+  /* CROWN_POOLGEOM=2 (2026-12-16): also the pool-connected liquid cells reaching above the face, for a conservative
+     overlap raster. PLIC facets do not join across cells, so an even-odd ray test on them is unreliable. Binary:
+     int32 count, then float32 z r Delta f uz ur per leaf cell (um, um, um, -, m/s, m/s). */
+  if (atoi (ev) >= 2) {
+    sprintf (name, "poolcells_%04d.bin", tns);
+    fp = fopen (name, "wb");
+    int cnt = 0;
+    fwrite (&cnt, sizeof(int), 1, fp);
+    foreach (serial)
+      if (lab > 0 && (int) m[] == lab && x + Delta/2. > 0.) {
+        float rec[6] = {x, y, Delta, f[], u.x[]*UV, u.y[]*UV};
+        fwrite (rec, sizeof(float), 6, fp);
+        cnt++;
+      }
+    fseek (fp, 0, SEEK_SET);
+    fwrite (&cnt, sizeof(int), 1, fp);
+    fclose (fp);
+  }
 }
 
 event finish (t = tend_nd) {
