@@ -54,6 +54,9 @@ double rho_gas = 1.0;
 #ifndef ALPHA_SOLID
 # define ALPHA_SOLID 1e-6    /* 1/rho on wall faces relative to the liquid; bracket 1e-5 (compile -DALPHA_SOLID=1e-5) */
 #endif   /* kg/m^3, numerical gas stand-in; declared bracket 0.5/2 */
+#ifndef DTCAP
+# define DTCAP 0.01          /* time-step cap in code units (0.01 = 0.1 ns); numerical robustness bracket via -DDTCAP */
+#endif
 double LDOM = 512.;     /* domain size (um) */
 double tend_nd = 80.;   /* end time in code units (10 ns) */
 
@@ -223,7 +226,7 @@ int main (int argc, char * argv[]) {
   rho1 = 1., rho2 = rho_gas/8000.;
   mu1 = 4e-3/(8000.*UV*UL), mu2 = 1e-4/(8000.*UV*UL);
   f.sigma = 1.30/(UP*UL);
-  DT = 0.01;                               /* 0.1 ns cap */
+  DT = DTCAP;                              /* default 0.1 ns cap */
   fprintf (stderr, "crown: maxlevel %d (dx %g um), t_end %g ns, mode %c, H_A %g um, rho_gas %g kg/m3, L0 %g um\n",
            maxlevel, LDOM/(1 << maxlevel), t_end_ns, mode, H_A, rho_gas, LDOM);
   run();

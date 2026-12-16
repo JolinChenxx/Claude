@@ -1791,3 +1791,18 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - The gas table sha256 matches the bvrop8c production table (99987255…).
   - The source matches ce34aeab….
   - The crater sha256 differs (047c97… against 281d2dae…). This is only CRLF line endings: the CRLF conversion of the repo file reproduces 047c97…. fscanf parsing is unaffected, and the identical gas sha confirms the same values.
+
+## 2026-12-17 04:50: F_L12_mC crashed at 262 ns; relaunch batch on bvrop8c (Claude, standing authorization)
+- **X_L12_mC finished at 800 ns** (EXIT 0, V_fix 0.00265 µm³). Its final ledger: invalid fraction 0.1%, far-field 4.4%. The kill rule (more than 20% invalid) is not triggered.
+- **F_L12_mC aborted at 00:50 with EXIT 134**, at about 262 ns. The pressure Poisson solve diverged (res 1e4, then 1e12, then 1e18), followed by Basilisk `events.h: n < INT_MAX`.
+  - Up to 262 ns every crown.log metric is smooth: H 86.8 µm, H_conn 15.6 µm, M_above 9.30 ng.
+  - The ledger shows 0 invalid and 0 far-field samples. The pool interface |u| stays ≤ 192 m/s, so nothing in the pool geometry precedes the crash.
+  - From 259 ns the run crawled, at about 15 min/ns against 20 s/ns before. The slowdown starts exactly when the accidental duplicate runs launched (23:59:45), so it is OpenMP oversubscription. That is unrelated to the numerical divergence.
+  - The cause is not yet located: no restart dump, and pieces are written only every 10 ns.
+- **bvrop8c stood nearly idle 00:50–04:45** with only 2 members running. Discovered at the 04:44 fallback check.
+- **Relaunch (runall6, schtasks crown_T095_bv6, past /sd, then disabled).** 6 OMP-8 members:
+  - F_L12_mC_r1: identical binary, tests reproducibility;
+  - F_L12_mC_dt5 and F_L12_mC_dt25: time-step cap 0.05 / 0.025 ns instead of 0.1 ns. New compile option `-DDTCAP`; the default is unchanged, crown.c sha256 c2102941…;
+  - X_L12_mC_r1: replica noise;
+  - X_L11_mC and F_L11_mC: coarse members for the L11/L12/L13 mode C convergence ladder, and a fast fallback.
+- **The DTCAP brackets are numerical robustness variants, not physics.** If an F member with a smaller cap completes, its result is adopted only if it agrees with F_L12_mC up to 260 ns. The agreement is reported, and the result is labelled with its cap.
