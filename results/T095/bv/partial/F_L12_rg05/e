@@ -1,0 +1,49 @@
+crown: maxlevel 12 (dx 0.125 um), t_end 800 ns, mode A, H_A 2 um, rho_gas 0.5 kg/m3, L0 512 um
+src/poisson.h:219: warning: convergence for p not reached after 100 iterations
+  res: 77.8365 sum: 42925.5 nrelax: 100 tolerance: 52.6767
+src/poisson.h:219: warning: convergence for p not reached after 100 iterations
+  res: 84.3062 sum: 43381.1 nrelax: 100 tolerance: 52.6767
+src/poisson.h:219: warning: convergence for p not reached after 100 iterations
+  res: 61.5946 sum: 40631 nrelax: 100 tolerance: 52.6767
+src/poisson.h:219: warning: convergence for p not reached after 100 iterations
+  res: 25.7739 sum: 37510.2 nrelax: 100 tolerance: 25.4004
+src/poisson.h:219: warning: convergence for p not reached after 100 iterations
+  res: 25.9408 sum: 36064.2 nrelax: 100 tolerance: 25.4004
+src/poisson.h:219: warning: convergence for p not reached after 100 iterations
+  res: 110.097 sum: 46205.4 nrelax: 100 tolerance: 80.2575
+src/poisson.h:219: warning: convergence for p not reached after 100 iterations
+  res: 112.19 sum: 45217.4 nrelax: 100 tolerance: 65.0085
+src/poisson.h:219: warning: convergence for p not reached after 100 iterations
+  res: 131.32 sum: 44684.1 nrelax: 100 tolerance: 49.7722
+src/poisson.h:219: warning: convergence for p not reached after 100 iterations
+  res: 19.4058 sum: 41178 nrelax: 100 tolerance: 15.876
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.00773224 sum: 22510.1 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.00111523 sum: 22610 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 8.80005 sum: 24029.1 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.00217983 sum: 25531.7 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.00222473 sum: 26151.6 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.0379774 sum: 27253.1 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 11892.2 sum: 27960.7 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 790.542 sum: 29921.9 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 8.3372 sum: 30009.4 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.00333973 sum: 29599 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.22809 sum: 29191.3 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.0057707 sum: 28803.2 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.00298894 sum: 28537.1 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 19.5366 sum: 28236.5 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 92.7342 sum: 27443.7 nrelax: 100 tolerance: 0.001
