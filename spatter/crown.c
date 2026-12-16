@@ -238,7 +238,7 @@ event acceleration (i++) {
     if (itf && mode == 'C') {
       if (x < 0.) {
         pe = drive (t*UT, 0., y)/UP;
-        Af += Delta*y;
+        if (f[] > 1e-6 && f[] < 1. - 1e-6) Af += Delta*y;
       }
       else {
         coord n = interface_normal (point, f);
@@ -252,8 +252,10 @@ event acceleration (i++) {
           for (double sd = MC_STEP; sd <= MC_LMAX + 1e-9 && !ok; sd += MC_STEP)
             v = gas (t*UT, x + sd*n.x/nn + DP, fabs (y + sd*n.y/nn), &ok);
         pe = ok ? v/UP : 0.;
-        At += Delta*y;
-        if (!ok) Ab += Delta*y;
+        if (f[] > 1e-6 && f[] < 1. - 1e-6) {   /* ledger: true interface cells only (not gas cells over the solid face) */
+          At += Delta*y;
+          if (!ok) Ab += Delta*y;
+        }
       }
     }
     else if (itf)
