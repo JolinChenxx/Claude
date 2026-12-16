@@ -209,7 +209,7 @@ def main(argv=None):
     shock_note = ("shock shadow: not included" if a.shock is None else
                   "shock: -laplacian of the Abel-projected Gladstone-Dale refractivity of the it15 gas (display-normalised)")
     fig.suptitle(f"Synthetic Fig. 4e2-style composite [C], {a.label}", fontsize=10)
-    fig.text(0.5, 0.012, f"One-way S-v0 liquid (revolved, opaque; shown: branch D, detached rings as broken drop rings, 2 um raster; metrics in table for T and D) over it15 band-b emission; 1 px = {UMPX} um; "
+    fig.text(0.5, 0.012, f"{a.label or 'VOF'} liquid (revolved, opaque; shown: branch D, detached rings as broken drop rings, 2 um raster; metrics in table for T and D) over it15 band-b emission; 1 px = {UMPX} um; "
              f"experiment clock = solver - 28 ns; VOF nearest 10 ns snapshot. {shock_note}.", ha="center", fontsize=6, color="0.3", wrap=True)
     fig.tight_layout(rect=(0, 0.03, 1, 0.96))
     fig.savefig(a.out / "composite_4e2.png", dpi=170); plt.close(fig)
