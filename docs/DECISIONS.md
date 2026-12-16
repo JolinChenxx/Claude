@@ -1760,3 +1760,16 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **Runs:** X_L12_mC and F_L12_mC on bvrop8c (schtasks crown_T095_bv5): 0.125 µm, OMP 8, CROWN_FIELDS=2, CROWN_POOLGEOM=2.
 - **Inputs:** gas table /root/T095/gas_it15.bin (sha256 99987255…), crown source sha256 ce34aeab… (commit 1a52476e).
 - **Review status:** astra 1216-E round 2 (23:09) reports no remaining blocker; the runs stand.
+
+## 2026-12-17 00:46: accidental duplicate runs on bvrop8c stopped (Claude, standing authorization)
+- **What happened.** The schtasks entries crown_T095_bv2/bv3/bv4 were created on 12-16 with `/sc once /st 23:59`. They fired at 23:59 that night and relaunched runall2/3/4. That started 8 crown runs, all with the same binaries and inputs, in the directories of finished runs: X/F_L12_pc, X/F_L12_lx, X_L12_HA1, X_L12_HA4 and X/F_L12_pg.
+- **Action.** Killed at 00:46 12-17, at t of about 33 ns. Nothing was deleted.
+  - The truncated logs were kept as `crown_dup_rerun_1216_2359.log`.
+  - Each affected directory now holds a `DUP_RERUN_NOTE.txt`.
+  - The tasks show next run N/A and will not fire again.
+- **Impact.**
+  - Only files from t ≤ 33 ns (facets_0000–0030, poolcells_0000–0033) were rewritten, by an identical configuration. Every file after that is original. The pc poolcells_0034–0800 needed for S-v1a are intact.
+  - The original complete crown.log for lx/HA1/HA4 is in the repo under results/T095/bv/figs, and for pg under results/T102/vof.
+  - The pc crown.log beyond 33 ns is lost. pc has the same configuration as pg, so the pg log stands in.
+  - The 8 duplicates had also been competing for CPU with the mode C production runs.
+- **Prevention.** On bvrop8c, launch with a past start date (`/sd`) and `/run`, then `schtasks /change /disable` right after the run starts.
