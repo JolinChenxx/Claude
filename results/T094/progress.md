@@ -376,3 +376,13 @@ Read-only snapshot of all T094 range runs. Job state is from each run's `exitcod
 | X_L11_rg05 | `800 1233.58 1.125 9.86867 12 1.125 1.81584 10.625 1679.48 0.00528055 38.125` | 2026-12-15 03:20:56 | finished (exit 0) |
 | X_L11_rg2 | `800 1217.68 1.125 9.74146 7 1.125 1.58844 10.625 1677.27 0.00335341 38.125` | 2026-12-15 03:08:40 | finished (exit 0) |
 | X_L12 | `800 1191.55 81.8125 9.53237 28 0.4375 9.0435 10.6875 1674.19 0.00267396 11.6875` | 2026-12-15 08:45:43 | finished (exit 0) |
+
+
+## T095 WSL L13 snapshot — 2026-12-16 11:02:16 +08:00
+
+| Run | Current crown.log last row | Exact run.err warning count |
+|---|---|---:|
+| X_L13 | `212 1051.12 24.2188 8.40897 17 12.6562 2.80199 8.65625 1364.26 0.0038514 21.5938` | 209 |
+| F_L13 | `196 1001.17 59.0938 8.00937 38 13.0938 3.59898 8.03125 1339.87 0.00301818 18.7188` | 23 |
+
+Copied each crown.log and all present facets_*.dat / pieces_*.dat files to its results/T095/*_partial/ directory. SHA-256 matched source and destination for every file, and source hashes were stable during the copy. No fields or run state files were copied, and neither source run directory was modified.
