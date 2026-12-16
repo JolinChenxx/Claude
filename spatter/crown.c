@@ -201,6 +201,11 @@ static void melt_at (double tns, double * D, double * R) {
 }
 
 scalar solid[];
+/* CROWN_DIAG=<t0_ns>: diagnostics only (no effect on the solution). pediag holds the external jump pe (Pa) set on
+   interfacial cells by the acceleration event, nodata elsewhere (|v| >= 1e20 counts as unset: mesh adaptation
+   interpolates nodata into near-nodata values). */
+static double diag_t0 = -1.;
+scalar pediag[];
 static double V_fix = 0.;     /* ledger: volume changed by the frozen-copper overwrite (um^3, should stay ~0) */
 
 static double pool_depth (double r, double D, double R) { return r < R ? 2.*D*(1. - sq(r/R)) : 0.; }
@@ -219,6 +224,7 @@ int main (int argc, char * argv[]) {
   if (mode == 'B' && nz < 2) { fprintf (stderr, "mode B needs a (t, z, r) drive (nz > 1)\n"); return 1; }
   if ((mode == 'A' || mode == 'C') && nz != 1) { fprintf (stderr, "modes A and C need a face drive (nz = 1)\n"); return 1; }
   if (mode == 'C') load_gas ();
+  { const char * ed = getenv ("CROWN_DIAG"); if (ed) diag_t0 = atof (ed); }
   tend_nd = t_end_ns*1e-9/UT;
   size (LDOM);
   origin (-16., 0.);
@@ -293,6 +299,7 @@ event acceleration (i++) {
     }
     else if (itf)
       pe = ((mode == 'A') ? (x < H_A ? drive (t*UT, 0., y) : 0.) : drive (t*UT, x, y))/UP;
+    pediag[] = itf ? pe*UP : nodata;
     if (fresh)
       phi[] = itf ? pe : nodata;
     else if (phi[] < nodata)
@@ -301,6 +308,46 @@ event acceleration (i++) {
       phi[] = pe;                      /* astra 1215-A N1: allocated but undefined here, own contribution valid */
   }
   A_tot = At; A_bad = Ab; A_face = Af; A_far = Afar; S_mean = (At - Ab) > 0. ? Ss/(At - Ab) : 0.; T_samp = t*UT*1e9;
+}
+
+/* CROWN_DIAG: from t0 on, every step: dt, max |u| in liquid (f > 0.5) and gas (f < 0.5, not solid) with location,
+   max |pe| and the max jump of pe between face-adjacent interfacial cells with location (diag.log). A field window
+   (+-1.5 um) around the gas |u| maximum is written once it first exceeds 5 km/s, and around the largest pe jump at
+   every whole ns (diagwin_*.txt: x y Delta f ux uy p pe_Pa solid). */
+static void diag_window (const char * tag, double xc, double yc) {
+  char fn[96]; sprintf (fn, "diagwin_%s_%.2f.txt", tag, t*UT*1e9);
+  FILE * fp = fopen (fn, "w");
+  fprintf (fp, "# t_ns %.5f centre %g %g\n# x y Delta f ux_mps uy_mps p_Pa pe_Pa solid\n", t*UT*1e9, xc, yc);
+  foreach (serial)
+    if (fabs (x - xc) < 1.5 && fabs (y - yc) < 1.5)
+      fprintf (fp, "%g %g %g %g %g %g %g %g %g\n", x, y, Delta, f[], u.x[]*UV, u.y[]*UV, p[]*UP,
+               fabs (pediag[]) < 1e20 ? pediag[] : NAN, solid[]);
+  fclose (fp);
+}
+event diag (i++) {
+  if (diag_t0 < 0. || t*UT*1e9 < diag_t0) return 0;
+  static FILE * fp = NULL; static int fired = 0; static int last_ns = -1;
+  if (!fp) { fp = fopen ("diag.log", "w");
+    fprintf (fp, "t_ns i dt_ns ul_max xl yl ug_max xg yg pe_max_Pa xp yp dpe_max_Pa xj yj\n"); }
+  double ul = 0., ug = 0., pm = 0., jm = 0., xl = 0, yl = 0, xg = 0, yg = 0, xp = 0, yp = 0, xj = 0, yj = 0;
+  foreach (serial) {
+    if (solid[]) continue;
+    double s2 = sqrt (sq(u.x[]) + sq(u.y[]))*UV;
+    if (f[] > 0.5) { if (s2 > ul) ul = s2, xl = x, yl = y; }
+    else if (s2 > ug) ug = s2, xg = x, yg = y;
+    if (fabs (pediag[]) < 1e20) {
+      if (fabs (pediag[]) > pm) pm = fabs (pediag[]), xp = x, yp = y;
+      foreach_dimension() {
+        if (fabs (pediag[1]) < 1e20 && fabs (pediag[1] - pediag[]) > jm) jm = fabs (pediag[1] - pediag[]), xj = x, yj = y;
+      }
+    }
+  }
+  fprintf (fp, "%.5f %d %.4g %.4g %g %g %.4g %g %g %.4g %g %g %.4g %g %g\n", t*UT*1e9, i, dt*UT*1e9,
+           ul, xl, yl, ug, xg, yg, pm, xp, yp, jm, xj, yj);
+  fflush (fp);
+  if (!fired && ug > 5000.) { diag_window ("ugas", xg, yg); fired = 1; }
+  int ns = (int) floor (t*UT*1e9);
+  if (ns != last_ns) { diag_window ("jump", xj, yj); diag_window ("umax", xg, yg); last_ns = ns; }
 }
 
 /* mode C ledger every 1 ns: interface length-weighted area (sum Delta*r, um^2 / 2pi) above the face, the invalid

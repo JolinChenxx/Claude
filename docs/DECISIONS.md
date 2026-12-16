@@ -1811,3 +1811,18 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - The 30-minute scheduled task on the main workstation kept rewriting handoff/to_claude/T098.md after T098 was closed (04:38, 05:2x, 06:2x).
 - Paused it with enabled=false. It was not deleted.
 - T103 progress continues through the main thread's two-hourly snapshot and the dedicated T100/T101 thread.
+
+## 2026-12-17 07:20: F mode C diverges deterministically at 262 ns; diagnostic run and the registered ρ_gas bracket launched
+- **The divergence is deterministic.** All three F_L12 mode C reruns diverged between 260 and 264 ns: r1 (identical), dt5 (cap 0.05 ns, NaN from 262 ns) and dt25 (cap 0.025 ns, NaN at 260 ns). Same as the original. A smaller time-step cap does not cure it, so the DTCAP brackets are dropped. dt5 and dt25 were killed after going NaN, and r1 was killed while diverging (Poisson residual 1e16). No data was deleted.
+- **Not an input step.** The it15 crater and melt tables are smooth through 256–272 ns: D stays at 5.009 µm and R at 9.565 µm.
+- **Diagnostics.** crown.c gains `CROWN_DIAG=<t0_ns>`, a diagnostics-only option that does not affect the solution. Source sha256 10d49086….
+  - Every step from t0 it writes to diag.log: dt, max |u| in the liquid and in the gas with locations, max |pe|, and the max pe jump between adjacent interfacial cells.
+  - Field windows (diagwin_*.txt) go around the pe-jump maximum and the gas |u| maximum, every ns and once the gas |u| first exceeds 5 km/s.
+  - Smoke-tested in the cloud: level 9, mode A, 60 ns.
+- **bvrop8c (runall7/8, past /sd, then disabled):**
+  - F_L12_mC_diag: CROWN_DIAG = 255.
+  - The registered ρ_gas bracket 0.5 / 2 kg/m³ for mode C: X_L12_mC_rg2, F_L12_mC_rg2, X_L12_mC_rg05, F_L12_mC_rg05. This bracket is declared in crown.c and the PREREG; it is not new tuning. If F passes 262 ns at either ρ_gas, that is reported as a bracket member, not as the F production run.
+- **Already available for M1:**
+  - X_L12_mC complete;
+  - X_L11_mC and F_L11_mC complete (800 ns, no crash at L11);
+  - F_L12_mC to 262 ns.
