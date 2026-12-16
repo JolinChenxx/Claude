@@ -65,3 +65,11 @@ Values are H_any (um) / M_above (ng).
 | X_L12_rg2 | 84.7 | 55.3 | 104.1 | -105.7 | 10.05 |
 
 The production X_L12 (Windows) is 90.7 / 53.5 / 91.5 / -100.9 / 9.53. The M_above offset matches the known Windows vs Linux difference (cloud Linux X 0.125 preview: 10.05).
+
+## F_L12_lx: finished 800 ns, exit 0, 6 warnings. Full cross-platform replicate of the F production run
+| run | rise | RMSE | plateau slope | residual | end H_any | M_above | M_det | crater |
+|---|---|---|---|---|---|---|---|---|
+| F 0.125 cloud Linux (production) | 396.0 | 36.1 | 366.8 | +51.1 | 284.8 | 10.516 | 9.41 | 11.06 |
+| F 0.125 bvrop8c WSL | 404.3 | 37.3 | 373.0 | +53.8 | 288.7 | 10.534 | 9.02 | 11.19 |
+
+All PREREG metrics agree within 2.1% (rise), 3.3% (RMSE), 1.7% (plateau slope) and 2.7 um (residual). This was not in the 14:00 deliverable; it goes into the next report.
