@@ -14,3 +14,18 @@
   - X_L12_rg05: PID 3201, ho_gas=0.5, /home/linuxuser/runs/T095/X_L12_rg05; current row 26 0.392004 0 0.00313603 0 0 0 0.0625 62.9853 9.44331e-05 0.
   - X_L12_rg2: PID 3208, ho_gas=2, /home/linuxuser/runs/T095/X_L12_rg2; current row 28 1.29797 0 0.0103837 0 0 0 0.0625 79.6077 0.000195585 0.
 - Protected L13 runs remain live and untouched: X row 209 1042.54 23.7812 8.34028 17 12.2812 2.80195 8.59375 1351.05 0.00385139 21.2812 (188 warnings); F row 195 996.342 58.4688 7.97074 37 12.9062 3.53558 7.96875 1327.38 0.00301818 18.7188 (8 warnings).
+## T098: all four additional WSL members launched — 2026-12-16 08:58:48 +08:00 (Asia/Shanghai)
+
+- Production-input alpha-solid gate: X drive, L12, OMP=1, t=100 ns; crown_as5 gave V_up=281.465 um^3, 1.72% below the preregistered 286.399 um^3, with 0 u.x Poisson warnings. The synthetic smoke-C fixture also passed its reference check (V_up=300.365 vs 300.366 at 100 ns).
+- All four additional members are detached, OMP=8, CROWN_FIELDS=2, L12, t_end=800 ns, mode A, sharing the existing it15 source/melt_history.csv. No L13 job was touched.
+
+| Run | PID | Run directory | Latest crown.log row | u.x Poisson warnings |
+|---|---:|---|---|---:|
+| X_L13 | 1201 | /home/linuxuser/runs/T095/X_L13 | 210 1045.45 23.9688 8.36364 17 12.4062 2.80196 8.59375 1351.05 0.00385139 21.4062 | 190 |
+| F_L13 | 1202 | /home/linuxuser/runs/T095/F_L13 | 195 996.342 58.4688 7.97074 37 12.9062 3.53558 7.96875 1327.38 0.00301818 18.7188 | 8 |
+| X_L12_rg05 | 3201 | /home/linuxuser/runs/T095/X_L12_rg05 | 87 249.842 7.0625 1.99873 3 0.6875 1.42173 1.8125 825.113 0.00265065 13.5625 | 0 |
+| X_L12_rg2 | 3208 | /home/linuxuser/runs/T095/X_L12_rg2 | 114 356.424 10.9375 2.85139 18 1.5625 2.03924 2.9375 1027.5 0.00288798 13.1875 | 0 |
+| X_L12_as5 | 3334 | /home/linuxuser/runs/T095/X_L12_as5 | 10 0 0 0 0 0 0 -0 0 0 0 | 0 |
+| F_L12_as5 | 3341 | /home/linuxuser/runs/T095/F_L12_as5 | 9 0 0 0 0 0 0 -0 0 0 0 | 0 |
+
+All six crowns were live at the check; aggregate measured process CPU was about 45/64 core-equivalents.
