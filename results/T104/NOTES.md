@@ -36,3 +36,9 @@
 - F mode C follows F S-v0 within a few µm up to 234 ns (exp). Its continuation is pending the reruns.
 - The experiment still lies between X and F.
 - Still one-way in the sense that the gas field is it15 (no feedback from the liquid to PLUTO). S-v1a closes that loop.
+
+## Update 07:30: mode C grid ladder (L11 complete) and the F divergence
+- **X_L11_mC.** Its H_any flickers between the L12 curve and a lower branch. At L11 the leading liquid is a marginal fragment, a few cells across, that is repeatedly created and lost. The upper envelope follows L12 to about 580 ns. Its metrics (rise 79 m/s, residual −114 µm) reflect the lower branch, so H_any is not grid-robust at L11. H_vis and the L13 pair (T103) decide.
+- **F_L11_mC.** Complete with no crash: rise 439 m/s, residual +49 µm. It matches F_L12_mC within a few µm up to 234 ns.
+- **F_L12 mode C.** Diverges deterministically at about 262 ns, independent of the dt cap. Diagnosis is running in F_L12_mC_diag (CROWN_DIAG). Details in docs/DECISIONS.md 07:20.
+- **Figure:** fig/height_vs_4e1_L11L12.png.
