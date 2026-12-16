@@ -136,7 +136,7 @@ def h_vis(ext_px):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--vof", type=Path, required=True); ap.add_argument("--label", default="")
-    ap.add_argument("--img", type=Path, required=True); ap.add_argument("--img-tag", default="C2X stand-in until T101 C0")
+    ap.add_argument("--img", type=Path, required=True); ap.add_argument("--img-extra", type=Path, default=None, help="extra frames (same chain), e.g. results/T101/C0_extra") ap.add_argument("--img-tag", default="C2X stand-in until T101 C0")
     ap.add_argument("--shock", type=Path, default=None); ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--times", default=",".join(map(str, TIMES)))
     a = ap.parse_args(argv)
@@ -148,6 +148,11 @@ def main(argv=None):
     d = np.load(a.img)
     dfoc = P.get("defocus_um_scenarios")["high"]
     fr = {int(t): camera.blur(x, float(d["um_per_px"]), dfoc) for t, x in zip(d["t_ns"], d["radiance"]) if np.isfinite(x).all()}
+    if a.img_extra is not None:
+        dx = np.load(a.img_extra / "frames_b_sa.npz") if a.img_extra.is_dir() else np.load(a.img_extra)
+        for t, x in zip(dx["t_ns"], dx["radiance"]):
+            if np.isfinite(x).all() and int(t) not in fr:
+                fr[int(t)] = camera.blur(x, float(dx["um_per_px"]), dfoc)
     exp = pd.read_csv(REPO / "data/exp/metrics_high.csv").groupby("t_ns", as_index=False).mean(numeric_only=True)
     g = camera.gain_for_reference(fr[min(fr, key=lambda t: abs(t - 300))], float(np.interp(300, exp.t_ns, exp.L)))
     a.out.mkdir(parents=True, exist_ok=True)
