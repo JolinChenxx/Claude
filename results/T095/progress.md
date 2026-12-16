@@ -178,3 +178,18 @@ No simulation, process, or run directory was changed.
 | F_L13_mC | 6982 | `/home/linuxuser/runs/T095/F_L13_mC` | `21 0.00019103 0 1.52824e-06 0 0 0 0.03125 17.8532 1.12413e-06 0` | `20.9333 0.359773 0 0 -1 0 -1 5.99805 0` | 0 |
 
 Both modeC.log files contain rows; neither run.err contains a `load_gas` error. The pre-existing X_L13 and F_L13 were not touched.
+
+## Scheduled read-only progress snapshot - 2026-12-17 05:21:56 +08:00
+
+Read-only snapshot of all six requested WSL2 Ubuntu-24.04 runs. Warning counts are exact occurrences of warning: convergence for u.x not reached in each run.err. PID and process state are from WSL ps. Log timestamps are local time (+08:00). The separate mode-C runs X_L13_mC and F_L13_mC (PIDs 6980 and 6982) are not members of this requested set.
+
+| Run | PID | ps state | Current final crown.log row | Log timestamp (+08:00) | Warning count |
+|---|---:|---|---|---|---:|
+| X_L13 | 1201 | Rsl (running) | 296 1174.49 35.0312 9.3959 18 18.7812 5.06689 9.53125 1476.71 0.00385151 24.0938 | 2026-12-17 05:09:52 | 746 |
+| F_L13 | 1202 | Rsl (running) | 259 1164.99 92.7188 9.31993 47 9.65625 6.46126 9.78125 1438.5 0.00301818 18.9062 | 2026-12-17 04:59:40 | 188 |
+| X_L12_rg05 | none | absent (finished) | 800 1198.31 89.9375 9.5865 34 0.3125 8.24002 10.6875 1674.92 0.00265316 18.6875 | 2026-12-17 03:46:00 | 104 |
+| X_L12_rg2 | none | absent (finished) | 800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875 | 2026-12-16 11:48:42 | 0 |
+| X_L12_as5 | none | absent (finished) | 800 1210.85 81.5625 9.68683 30 0.3125 8.40932 10.6875 1675.24 0.00249448 25.0625 | 2026-12-16 16:20:25 | 0 |
+| F_L12_as5 | none | absent (finished) | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2026-12-16 15:46:28 | 2 |
+
+No simulation, process, or run directory was changed.
