@@ -147,3 +147,20 @@ No simulation, process, or run directory was changed.
 - Render command, using `D:\sim_tools\envs\lipsim\python.exe` with msys64 entries removed from PATH: `D:\sim_tools\envs\lipsim\python.exe scripts/spatter_render.py --vof results/T095/X_L12_rg05 --label "X_L12_rg05 (0.125 um)" --tag X_L12_rg05 --out results/T095/figs`. It generated the morphology and crater-zoom figures, then exited 1 at `f2b` because `results\T095\X_L12_rg05\fields_near_0110.bin` is absent. No fields were copied.
 - Metrics command, in the same environment: `D:\sim_tools\envs\lipsim\python.exe scripts/spatter_metrics.py 'X_L12_rg05 0.125=results/T095/X_L12_rg05/crown.log'`. Results: digitised Fig. 4e1 OLS 130-440 ns = 293.3 m/s; rise = 95.5 m/s; RMSE = 52.6 um; plateau slope = 151.4 m/s; plateau residual = -96.1 um; log end = 772 ns (experiment clock). Full stdout is saved in `results/T095/X_L12_rg05/metrics.txt`.
 - All four T098 members are terminal and reported. X_L12_rg2 completed at 800 ns with 0 warnings; X_L12_as5 completed at 800 ns with 0 warnings; F_L12_as5 completed at 800 ns with 2 warnings. Their completion rows, outputs, metrics, and render failures are recorded in earlier T098 updates above. No L13 run was accessed or changed.
+
+
+## Scheduled read-only progress snapshot - 2026-12-17 03:57:27 +08:00
+
+Read-only snapshot of all six requested WSL2 Ubuntu-24.04 runs. Warning counts are exact occurrences of warning: convergence for u.x not reached in each run.err. PID and process state are from WSL ps. Log timestamps are local time (+08:00).
+
+| Run | PID | ps state | Current final crown.log row | Log timestamp (+08:00) | Warning count |
+|---|---:|---|---|---|---:|
+| X_L13 | 1201 | Rsl (running) | 290 1169.66 34.2812 9.35728 18 18.2812 5.06677 9.46875 1475.32 0.0038515 23.6562 | 2026-12-17 03:53:16 | 702 |
+| F_L13 | 1202 | Rsl (running) | 255 1161.19 90.7812 9.28954 48 9.34375 6.45556 9.71875 1431.53 0.00301818 18.9062 | 2026-12-17 03:42:53 | 165 |
+| X_L12_rg05 | none | absent (finished) | 800 1198.31 89.9375 9.5865 34 0.3125 8.24002 10.6875 1674.92 0.00265316 18.6875 | 2026-12-17 03:46:00 | 104 |
+| X_L12_rg2 | none | absent (finished) | 800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875 | 2026-12-16 11:48:42 | 0 |
+| X_L12_as5 | none | absent (finished) | 800 1210.85 81.5625 9.68683 30 0.3125 8.40932 10.6875 1675.24 0.00249448 25.0625 | 2026-12-16 16:20:25 | 0 |
+| F_L12_as5 | none | absent (finished) | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2026-12-16 15:46:28 | 2 |
+
+No simulation, process, or run directory was changed.
+
