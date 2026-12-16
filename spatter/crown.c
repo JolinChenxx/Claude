@@ -313,6 +313,40 @@ event snapshots (t += 1.; t <= tend_nd) { /* every 10 ns */
   }
 }
 
+/* S-v1a input (astra 1216-C): pool-connected interface geometry every 1 ns, output only. Same event times as the
+   logfile, so the time-step sequence is unchanged. Enabled by CROWN_POOLGEOM=1. One line per interface segment of
+   the pool-connected piece: z1 r1 z2 r2 (um, solver frame: z = 0 at the original face) and the cell-centred
+   liquid velocity uz ur (m/s). The pool piece is the one with the largest liquid volume below the face. */
+event poolgeom (t += 0.1; t <= tend_nd) {
+  const char * ev = getenv ("CROWN_POOLGEOM");
+  if (!ev || atoi (ev) == 0) return 0;
+  scalar m[];
+  foreach() m[] = (f[] > 1e-3 && !solid[]);
+  int nd = tag (m);
+  double * vb = calloc (nd + 1, sizeof(double));
+  foreach (serial)
+    if (m[] > 0 && x < 0.) vb[(int) m[]] += f[]*dv();
+  int lab = 0; double best = 0.;
+  for (int k = 1; k <= nd; k++)
+    if (vb[k] > best) { best = vb[k]; lab = k; }
+  free (vb);
+  char name[80];
+  int tns = (int) (t*UT*1e9 + 0.5);
+  sprintf (name, "poolgeom_%04d.dat", tns);
+  FILE * fp = fopen (name, "w");
+  fprintf (fp, "# t_ns %d pool label %d of %d; z1 r1 z2 r2 (um) uz ur (m/s, cell-centred)\n", tns, lab, nd);
+  foreach (serial)
+    if (lab > 0 && (int) m[] == lab && f[] > 1e-6 && f[] < 1. - 1e-6) {
+      coord n = interface_normal (point, f);
+      double alpha = plane_alpha (f[], n);
+      coord seg[2];
+      if (facets (n, alpha, seg) == 2)
+        fprintf (fp, "%g %g %g %g %g %g\n", x + seg[0].x*Delta, y + seg[0].y*Delta,
+                 x + seg[1].x*Delta, y + seg[1].y*Delta, u.x[]*UV, u.y[]*UV);
+    }
+  fclose (fp);
+}
+
 event finish (t = tend_nd) {
   fprintf (stderr, "finished at %g ns, V_fix %g um^3\n", t*UT*1e9, V_fix);
 }
