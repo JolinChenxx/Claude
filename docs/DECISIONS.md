@@ -1806,3 +1806,8 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - X_L12_mC_r1: replica noise;
   - X_L11_mC and F_L11_mC: coarse members for the L11/L12/L13 mode C convergence ladder, and a fast fallback.
 - **The DTCAP brackets are numerical robustness variants, not physics.** If an F member with a smaller cap completes, its result is adopted only if it agrees with F_L12_mC up to 260 ns. The agreement is reported, and the result is labelled with its cap.
+
+## 2026-12-17 06:30: Codex scheduled task "T098 completion watcher" disabled
+- The 30-minute scheduled task on the main workstation kept rewriting handoff/to_claude/T098.md after T098 was closed (04:38, 05:2x, 06:2x).
+- Paused it with enabled=false. It was not deleted.
+- T103 progress continues through the main thread's two-hourly snapshot and the dedicated T100/T101 thread.
