@@ -1743,3 +1743,11 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **Build:** /root/T095/crown_pg, sha256 of the source ab86167d…f434.
 - **Runs:** X_L12_pg (primary) and F_L12_pg (bracket), 0.125 µm, H_A 2, ρ_gas 1, OMP 8, CROWN_FIELDS=0. Launched with schtasks crown_T095_bv3.
 - **Use:** these are the Linux geometry inputs for S-v1a. Their crown.log rows should reproduce X_L12_lx and F_L12_lx within cross-run noise.
+
+## 2026-12-16 19:45: S-v1a geometry export v2 (liquid cells)
+- **Why:** the segment export (CROWN_POOLGEOM=1) is not watertight. PLIC facets do not join across cells, so the even-odd ray raster miscounts. At 250 ns it gave more "pool liquid above the face" (1376 µm³) than all the liquid above the face (V_up 1118 µm³).
+- **Fix:** CROWN_POOLGEOM=2 (commit 72d2bf53, source sha256 4f55db43…) also writes the pool-connected liquid cells (z, r, Δ, f, u) that reach above the face. scripts/poolgeom_wall.py rasterises them by conservative sub-square overlap.
+- **Checks:**
+  - gate (c) at OMP 1 is bitwise identical to the reference;
+  - on the test case the deposited volume equals V_up (300.36 against 300.37 µm³ at 100 ns).
+- **Runs:** X_L12_pc and F_L12_pc launched on bvrop8c at 19:45 (schtasks crown_T095_bv4). They supersede X/F_L12_pg as the S-v1a input. The pg runs keep running; their segments are diagnostic only.
