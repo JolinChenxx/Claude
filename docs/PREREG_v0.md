@@ -1203,3 +1203,12 @@ Adopted from astra 1216-C (docs/astra_reviews.md). This is the first step of the
    - The modeC.log invalid fraction must be reported.
    - **Kill:** if the time-averaged invalid fraction of the above-face interface exceeds 20% over 50–800 ns in production, mode C is reported as not established and is not used for the height claim.
 6. **Reported, not selected:** spatter metrics (rise, RMSE, plateau, H_vis) and the composite. Label C; no adjustment to agreement.
+- **(Mode C amendment 1, 2026-12-16 ~23:40 UTC+8, after astra 1216-E and before any production result.)**
+  - **Gas table (B1):** the native it15 wall is masked at each native time, then interpolated as normalised (p·valid)/valid. Destination wall nodes and nodes outside the native coverage (r > 197.6 µm, z > 398.2 µm) are NaN. Table: z ≤ 398 µm, r ≤ 197.5 µm.
+  - **Sampling (B2):** a query point inside the analytic it15 ring wall at time t is invalid, and the march continues. Inside the table, interpolation clamps to the last interval; outside it, the far field is zero excess and is booked separately. A sample is never taken past the end of the table.
+  - **Branch rule:** the face branch applies to cells with x < Δ, i.e. cells touching or below the original face. An aligned interface at x = 0 therefore gets one consistent value, with no face/gas blending.
+  - **Ledger:** reconstructed segment length × radius. Logged: the invalid fraction, the far-field fraction, the mean march distance, and the sampling step's own time. Reported in addition to the registered time-mean kill rule (> 20% over 50–800 ns): the invalid fraction in the early window 50–200 ns, and its peak.
+  - **Gates passed (cloud, L10):**
+    - static equilibrium: with uniform 5 MPa on the face and in the gas, V_up at 40 ns is 0.0015 µm³, against 0 for zero pressure;
+    - affine sampling: p = 1e6 + 2e4 z + 3e4 r, maximum relative error 1.6e-8;
+    - the normal points into the gas.

@@ -102,8 +102,11 @@ static int gnt, gnz, gnr;
 static double gt0, gdt, gz0, gdz, gr0, gdr;
 static double * G = NULL;
 static int ncr = 0;
-static double crt[8192], crD[8192];
-static double A_tot = 0., A_bad = 0., A_face = 0.;     /* interface area above the face: total, invalid; below face */
+static double crt[8192], crD[8192], crR[8192];
+/* ledger (astra 1216-E): reconstructed interface length x radius (um^2, per radian) above the face branch: total,
+   invalid, far field (outside the table, zero excess by registration); face branch; mean march distance; the
+   solver time of the sampling step */
+static double A_tot = 0., A_bad = 0., A_far = 0., A_face = 0., S_mean = 0., T_samp = 0.;
 
 static void load_gas (void) {
   const char * fn = getenv ("CROWN_GAS"), * fc = getenv ("CROWN_CRATER");
@@ -113,34 +116,51 @@ static void load_gas (void) {
   double h[9];
   if (fread (h, sizeof(double), 9, fp) != 9) { fprintf (stderr, "bad gas header\n"); exit (1); }
   gnt = h[0], gnz = h[1], gnr = h[2]; gt0 = h[3]; gdt = h[4]; gz0 = h[5]; gdz = h[6]; gr0 = h[7]; gdr = h[8];
+  if (gnt < 2 || gnz < 2 || gnr < 2 || !(gdt > 0.) || !(gdz > 0.) || !(gdr > 0.)) {
+    fprintf (stderr, "bad gas table dimensions\n"); exit (1);
+  }
   size_t n = (size_t) gnt*gnz*gnr;
   G = malloc (n*sizeof(double));
   if (fread (G, sizeof(double), n, fp) != n) { fprintf (stderr, "short gas file\n"); exit (1); }
   fclose (fp);
   fp = fopen (fc, "r");
   if (!fp) { perror (fc); exit (1); }
-  while (ncr < 8192 && fscanf (fp, "%lf %lf %*f", &crt[ncr], &crD[ncr]) == 2) ncr++;
+  while (ncr < 8192 && fscanf (fp, "%lf %lf %lf", &crt[ncr], &crD[ncr], &crR[ncr]) == 3) ncr++;
   fclose (fp);
+  if (ncr < 2) { fprintf (stderr, "crater table needs >= 2 rows\n"); exit (1); }
+  for (int q = 1; q < ncr; q++)
+    if (!(crt[q] > crt[q-1]) || crD[q] < 0. || crR[q] < 0.) { fprintf (stderr, "crater table row %d invalid\n", q); exit (1); }
+  if (gt0*1e9 > 0.5 || (gt0 + (gnt - 1)*gdt)*1e9 < t_end_ns - 1e-6) {
+    fprintf (stderr, "gas table time range [%g, %g] ns does not cover [0, %g] ns\n", gt0*1e9, (gt0 + (gnt - 1)*gdt)*1e9, t_end_ns);
+    exit (1);
+  }
   fprintf (stderr, "mode C: gas table %d x %d x %d (dz %g dr %g um, dt %g ns), crater %d rows\n", gnt, gnz, gnr, gdz, gdr,
            gdt*1e9, ncr);
 }
 
-static double crater_DP (double tns) {
-  if (ncr == 0 || tns <= crt[0]) return ncr ? crD[0] : 0.;
+static double crater_lin (const double * v, double tns) {
+  if (tns <= crt[0]) return v[0];
   for (int n = 1; n < ncr; n++)
-    if (tns <= crt[n]) return crD[n-1] + (tns - crt[n-1])/(crt[n] - crt[n-1])*(crD[n] - crD[n-1]);
-  return crD[ncr-1];
+    if (tns <= crt[n]) return v[n-1] + (tns - crt[n-1])/(crt[n] - crt[n-1])*(v[n] - v[n-1]);
+  return v[ncr-1];
 }
+static double crater_DP (double tns) { return crater_lin (crD, tns); }
+static double crater_RP (double tns) { return crater_lin (crR, tns); }
 
 /* gas excess pressure (Pa) at PLUTO (z, r) and time ts (s): trilinear over valid corners only. Returns 0 and
    sets *ok = 0 if all corners are walls or z < 0; outside the table (far field) it returns 0 with *ok = 1. */
-static double gas (double ts, double zP, double r, int * ok) {
-  *ok = 1;
+static double gas (double ts, double zP, double r, int * ok, int * far) {
+  *ok = 1; *far = 0;
   if (zP < 0.) { *ok = 0; return 0.; }
+  /* astra 1216-E B2: a query inside the it15 ring wall is never gas, whatever its corners say */
+  double tns = ts*1e9, D = crater_DP (tns), R = crater_RP (tns);
+  if (D > 0. && R > 0. && zP < D && r >= R && r < R + (D > 0.5 ? D : 0.5)) { *ok = 0; return 0.; }
   double a = (ts - gt0)/gdt, b = (zP - gz0)/gdz, c = (r - gr0)/gdr;
-  if (b > gnz - 1.000001 || c > gnr - 1.000001) return 0.;
+  if (b > gnz - 1 + 1e-9 || c > gnr - 1 + 1e-9) { *far = 1; return 0.; }   /* registered far field: zero excess */
+  if (a > gnt - 1 + 1e-6) { *ok = 0; return 0.; }                           /* never past the table end */
   if (a < 0) a = 0; if (a > gnt - 1.000001) a = gnt - 1.000001;
-  if (b < 0) b = 0; if (c < 0) c = 0;
+  if (b < 0) b = 0; if (b > gnz - 1.000001) b = gnz - 1.000001;
+  if (c < 0) c = 0; if (c > gnr - 1.000001) c = gnr - 1.000001;
   int i = a, j = b, k = c; double wa = a - i, wb = b - j, wc = c - k, s = 0., ws = 0.;
   for (int di = 0; di < 2; di++)
     for (int dj = 0; dj < 2; dj++)
@@ -230,32 +250,42 @@ event acceleration (i++) {
   bool fresh = !f.phi.i;
   if (fresh) { scalar phi = new scalar; f.phi = phi; }
   scalar phi = f.phi;
-  double At = 0., Ab = 0., Af = 0.;
-  A_tot = A_bad = A_face = 0.;
-  foreach(reduction(+:At) reduction(+:Ab) reduction(+:Af)) {
+  double At = 0., Ab = 0., Af = 0., Afar = 0., Ss = 0.;
+  foreach(reduction(+:At) reduction(+:Ab) reduction(+:Af) reduction(+:Afar) reduction(+:Ss)) {
     bool itf = interfacial (point, f) && !solid[];
     double pe = 0.;
     if (itf && mode == 'C') {
-      if (x < 0.) {
+      /* face branch: cells that touch or lie below the original face (x < Delta), so an aligned interface at x = 0
+         gets one consistent value on both sides (astra 1216-E: no face/gas blending at x = 0) */
+      double Lr = 0.;
+      if (f[] > 1e-6 && f[] < 1. - 1e-6) {
+        coord nl = interface_normal (point, f), sg[2];
+        if (facets (nl, plane_alpha (f[], nl), sg) == 2)
+          Lr = sqrt (sq(sg[1].x - sg[0].x) + sq(sg[1].y - sg[0].y))*Delta*y;
+      }
+      if (x < Delta) {
         pe = drive (t*UT, 0., y)/UP;
-        if (f[] > 1e-6 && f[] < 1. - 1e-6) Af += Delta*y;
+        Af += Lr;
       }
       else {
         coord n = interface_normal (point, f);
         double nn = sqrt (sq(n.x) + sq(n.y));
-#ifdef MC_DEBUG
-        if (i < 2 && y < 3.) fprintf (stderr, "MC_DEBUG i %d x %g y %g f %g n %g %g\n", i, x, y, f[], n.x, n.y);
-#endif
-        int ok = 0;
-        double v = 0., DP = crater_DP (t*UT*1e9);
+
+        int ok = 0, far = 0;
+        double v = 0., DP = crater_DP (t*UT*1e9), sd = 0.;
         if (nn > 0.)
-          for (double sd = MC_STEP; sd <= MC_LMAX + 1e-9 && !ok; sd += MC_STEP)
-            v = gas (t*UT, x + sd*n.x/nn + DP, fabs (y + sd*n.y/nn), &ok);
+          for (sd = MC_STEP; sd <= MC_LMAX + 1e-9; sd += MC_STEP) {
+            v = gas (t*UT, x + sd*n.x/nn + DP, fabs (y + sd*n.y/nn), &ok, &far);
+            if (ok) break;
+          }
         pe = ok ? v/UP : 0.;
-        if (f[] > 1e-6 && f[] < 1. - 1e-6) {   /* ledger: true interface cells only (not gas cells over the solid face) */
-          At += Delta*y;
-          if (!ok) Ab += Delta*y;
-        }
+#ifdef MC_DEBUG
+        if (i < 3 && ok && !far)
+          fprintf (stderr, "MC_DEBUG t %g zP %.6f r %.6f v %.6f\n", t*UT, x + sd*n.x/nn + DP, fabs (y + sd*n.y/nn), v);
+#endif
+        At += Lr;
+        if (!ok) Ab += Lr;
+        else { Ss += Lr*sd; if (far) Afar += Lr; }
       }
     }
     else if (itf)
@@ -267,7 +297,7 @@ event acceleration (i++) {
     else if (itf && pe != 0.)
       phi[] = pe;                      /* astra 1215-A N1: allocated but undefined here, own contribution valid */
   }
-  A_tot = At; A_bad = Ab; A_face = Af;
+  A_tot = At; A_bad = Ab; A_face = Af; A_far = Afar; S_mean = (At - Ab) > 0. ? Ss/(At - Ab) : 0.; T_samp = t*UT*1e9;
 }
 
 /* mode C ledger every 1 ns: interface length-weighted area (sum Delta*r, um^2 / 2pi) above the face, the invalid
@@ -275,8 +305,11 @@ event acceleration (i++) {
 event modeC_log (t += 0.1; t <= tend_nd) {
   if (mode != 'C') return 0;
   static FILE * fp = NULL;
-  if (!fp) { fp = fopen ("modeC.log", "w"); fprintf (fp, "t_ns D_P_um A_above A_invalid frac_invalid A_below\n"); }
-  fprintf (fp, "%g %g %g %g %g %g\n", t*UT*1e9, crater_DP (t*UT*1e9), A_tot, A_bad, A_tot > 0. ? A_bad/A_tot : 0., A_face);
+  if (!fp) { fp = fopen ("modeC.log", "w");
+    fprintf (fp, "t_sample_ns D_P_um A_above A_invalid frac_invalid A_far frac_far A_face mean_march_um\n"); }
+  /* values of the last completed acceleration step, stamped with its own solver time (astra 1216-E); frac = -1: N/A */
+  fprintf (fp, "%.4f %g %g %g %g %g %g %g %g\n", T_samp, crater_DP (T_samp), A_tot, A_bad, A_tot > 0. ? A_bad/A_tot : -1.,
+           A_far, A_tot > 0. ? A_far/A_tot : -1., A_face, S_mean);
   fflush (fp);
 }
 
