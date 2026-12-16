@@ -1751,3 +1751,7 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - gate (c) at OMP 1 is bitwise identical to the reference;
   - on the test case the deposited volume equals V_up (300.36 against 300.37 µm³ at 100 ns).
 - **Runs:** X_L12_pc and F_L12_pc launched on bvrop8c at 19:45 (schtasks crown_T095_bv4). They supersede X/F_L12_pg as the S-v1a input. The pg runs keep running; their segments are diagnostic only.
+
+## 2026-12-16 20:20: the weekend of 12-19/20 stays on (user)
+- **User:** "周末两台工作站都保持开机，随意用尽全部算力". Both workstations stay on through 12-19/20, and all compute may be used.
+- **Consequence:** the full M2 plan (docs/analysis_1216_synthesis.md, W6–W10) is kept, with no weekend cuts. Hourly reports and monitoring continue over the weekend.
