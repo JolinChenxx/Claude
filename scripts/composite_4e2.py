@@ -136,7 +136,7 @@ def h_vis(ext_px):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--vof", type=Path, required=True); ap.add_argument("--label", default="")
-    ap.add_argument("--img", type=Path, required=True); ap.add_argument("--img-extra", type=Path, default=None, help="extra frames (same chain), e.g. results/T101/C0_extra") ap.add_argument("--img-tag", default="C2X stand-in until T101 C0")
+    ap.add_argument("--img", type=Path, required=True); ap.add_argument("--img-extra", type=Path, default=None, help="extra frames (same chain), e.g. results/T101/C0_extra"); ap.add_argument("--img-tag", default="C2X stand-in until T101 C0")
     ap.add_argument("--shock", type=Path, default=None); ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--times", default=",".join(map(str, TIMES)))
     a = ap.parse_args(argv)
