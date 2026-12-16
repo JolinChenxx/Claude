@@ -386,3 +386,22 @@ Read-only snapshot of all T094 range runs. Job state is from each run's `exitcod
 | F_L13 | `196 1001.17 59.0938 8.00937 38 13.0938 3.59898 8.03125 1339.87 0.00301818 18.7188` | 23 |
 
 Copied each crown.log and all present facets_*.dat / pieces_*.dat files to its results/T095/*_partial/ directory. SHA-256 matched source and destination for every file, and source hashes were stable during the copy. No fields or run state files were copied, and neither source run directory was modified.
+
+## Scheduled read-only progress snapshot 2026-12-16 11:22:09 +08:00
+
+Range run metadata checked under D:\sim_runs\T094\range (10 members). No new rows since the previous range snapshot. crown.log timestamps below are local time (+08:00); completion state is from run exit metadata.
+
+| Range member | Current final crown.log line | Log timestamp (+08:00) | Job state |
+|---|---|---|---|
+| F_L11 | 800 1302.52 280.625 10.4202 32 0.875 8.13672 11.125 1675.84 0.00324387 27.125 | 2026-12-15 03:21:43 | finished (exit 0) |
+| F_L12 | 195 995.065 57.4375 7.96052 32 41.4375 2.7818 7.6875 1327.32 0.00100771 22.4375 | 2026-12-15 09:19:52 | finished (exit 134) |
+| F_L12_retry | 195 995.065 57.4375 7.96052 32 41.4375 2.7818 7.6875 1327.32 0.00100771 22.4375 | 2026-12-15 10:00:45 | finished (exit 134) |
+| X_L10 | 800 1231.19 0.25 9.84956 2 0.25 0.785765 9.75 1696.42 0.00885252 11.25 | 2026-12-15 02:47:01 | finished (exit 0) |
+| X_L11 | 800 1205.04 1.125 9.64028 5 1.125 1.22557 10.625 1676.85 0.00324958 36.875 | 2026-12-15 03:04:44 | finished (exit 0) |
+| X_L11_HA1 | 800 1251.14 0.875 10.0091 7 0.875 1.26648 10.625 1676.97 0.00324948 35.625 | 2026-12-15 03:06:17 | finished (exit 0) |
+| X_L11_HA4 | 800 1204.29 1.125 9.63434 5 1.125 1.22647 10.625 1676.97 0.00324966 37.125 | 2026-12-15 03:10:35 | finished (exit 0) |
+| X_L11_rg05 | 800 1233.58 1.125 9.86867 12 1.125 1.81584 10.625 1679.48 0.00528055 38.125 | 2026-12-15 03:20:56 | finished (exit 0) |
+| X_L11_rg2 | 800 1217.68 1.125 9.74146 7 1.125 1.58844 10.625 1677.27 0.00335341 38.125 | 2026-12-15 03:08:40 | finished (exit 0) |
+| X_L12 | 800 1191.55 81.8125 9.53237 28 0.4375 9.0435 10.6875 1674.19 0.00267396 11.6875 | 2026-12-15 08:45:43 | finished (exit 0) |
+
+Related T094 imaging job metadata checked: T094_C2X PID 20968, exit 0; T094_C2F PID 17820, exit 0. No simulation was started, stopped, or modified.

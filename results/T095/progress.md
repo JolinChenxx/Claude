@@ -55,3 +55,18 @@ Read-only WSL snapshot. Warning counts are exact counts of `warning: convergence
 | X_L12_rg2 | 3208 | Rl (running) | `175 871.302 18.9375 6.97042 17 7.1875 2.39032 8.0625 1275.04 0.00288909 23.6875` | 2026-12-16 09:21:37 | 0 |
 | X_L12_as5 | 3334 | Rl (running) | `96 271.744 8.0625 2.17395 7 0.6875 1.78347 2.1875 908.572 0.00247384 12.6875` | 2026-12-16 09:21:38 | 0 |
 | F_L12_as5 | 3341 | Rl (running) | `104 384.168 9.5625 3.07334 16 4.0625 1.94818 -0 960.605 0.000977399 13.9375` | 2026-12-16 09:21:39 | 0 |
+
+## Scheduled read-only progress snapshot 2026-12-16 11:22:09 +08:00
+
+Read-only check of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact occurrences of warning: convergence for u.x not reached in un.err. Log timestamps are local time (+08:00). Process states and PIDs come from WSL ps.
+
+| Run | PID | ps state | Current final crown.log row | Log timestamp (+08:00) | Warning count |
+|---|---:|---|---|---|---:|
+| X_L13 | 1201 | Rsl (running) | 212 1051.12 24.2188 8.40897 17 12.6562 2.80199 8.65625 1364.26 0.0038514 21.5938 | 2026-12-16 10:29:10 | 213 |
+| F_L13 | 1202 | Rsl (running) | 197 1005.54 59.6562 8.04431 38 13.2188 3.56135 8.03125 1339.86 0.00301818 18.7188 | 2026-12-16 11:20:57 | 23 |
+| X_L12_rg05 | 3201 | Rl (running) | 198 993.803 20.6875 7.95043 21 10.1875 2.90764 8.4375 1340.44 0.00265237 24.1875 | 2026-12-16 11:17:11 | 0 |
+| X_L12_rg2 | 3208 | Rl (running) | 684 1263.41 64.4375 10.1073 33 0.5625 8.71997 10.6875 1649.73 0.00288962 15.0625 | 2026-12-16 11:20:50 | 0 |
+| X_L12_as5 | 3334 | Rl (running) | 225 1073.28 23.0625 8.58624 17 13.3125 2.6489 8.8125 1380.58 0.00249363 24.9375 | 2026-12-16 11:19:05 | 0 |
+| F_L12_as5 | 3341 | Rl (running) | 274 1181.02 93.3125 9.44815 30 22.4375 5.72267 9.9375 1446.89 0.000982604 18.6875 | 2026-12-16 11:19:40 | 0 |
+
+No run directories or simulation processes were modified.
