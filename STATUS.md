@@ -1,4 +1,9 @@
-﻿[2026-12-17 04:51:15 +08:00] PlasmaPlume heartbeat. monitor.py exit 0, EVENTS none (29 known). No Windows PLUTO/MPI or image/benchmark workers. WSL crown workers: 4 ranks, measured aggregate CPU 3108% ≈31.1/64 physical cores; T095 X_L13/F_L13 at t_ns 1169.66/1161.19, T103 X_L13_mC/F_L13_mC at 21.9000/20.9333 ns. No new actionable event or T07 ready card; existing handoffs pre-existing. No message sent because t3_thread_send unavailable in this environment.
+﻿## 2026-12-17 05:10:12 +08:00
+
+- Card T098: checked the four requested WSL members. X_L12_rg05, X_L12_rg2, X_L12_as5 and F_L12_as5 are all absent from ps and finished at 800 ns. Final rows, warning counts, copied outputs, metrics and render failures were already recorded. No L13 run was accessed.
+- No ws changes were needed. T098 handoff was already accepted and removed upstream.
+
+[2026-12-17 04:51:15 +08:00] PlasmaPlume heartbeat. monitor.py exit 0, EVENTS none (29 known). No Windows PLUTO/MPI or image/benchmark workers. WSL crown workers: 4 ranks, measured aggregate CPU 3108% ≈31.1/64 physical cores; T095 X_L13/F_L13 at t_ns 1169.66/1161.19, T103 X_L13_mC/F_L13_mC at 21.9000/20.9333 ns. No new actionable event or T07 ready card; existing handoffs pre-existing. No message sent because t3_thread_send unavailable in this environment.
 [2026-12-17 04:22:48 +08:00] T074/T075/T076+ heartbeat. monitor.py exit 0, EVENTS none (29 known); no live Windows PLUTO/MPI or imaging workers, 0/64 Windows task cores. WSL rank/worker snapshot checked; no active T07 budget.csv, latest T075/T076 terminal t_ns=800. Existing handoffs unchanged, no ready Codex T07 card; no alert sent.
 [2026-12-17 04:12:53 +08:00] T100 exported it15 gas fields; refreshed 11 full-grid snapshots with EOS-table ne and explicit wall placeholder. Pressure window is complete (321 frames, 0–800 ns; 28.39 MB). Dynamic VOF wall geometry is unavailable, so wall arrays are all-zero placeholders and not valid for mode-B sampling; this is recorded in README/report/handoff. Source run untouched. ws commits 6021c236/f9a97d4c pushed; report copied to D:\Sync\T100. T101/T103 incoming cards remain for next execution.
 [2026-12-17 04:03 +08:00] T103: built mode-C executable and verified gas table hash. Launched X_L13_mC PID 6980 (modeC t=21.9000 ns, 0 u.x warnings) and F_L13_mC PID 6982 (t=20.9333 ns, 0 warnings); both active with valid modeC rows, no load_gas error. Existing X_L13/F_L13 left untouched. Partial snapshot due 2026-12-18 08:00 +08:00.
@@ -10,11 +15,15 @@
 [2026-12-17 01:53:04 +08:00] task none; monitor exit 0, no new events; no live PLUTO/imaging/benchmark workers, measured CPU 32.1/64 cores; latest active T07 run t_ns unavailable (no active jobs, newest budgets are historical through Dec 14); 20 ws handoffs currently present and at least 4 added since prior heartbeat, queued one main-thread alert.
 [2026-12-17 01:22:58 +08:00] task none; monitor exit 0, no live PLUTO/imaging/benchmark workers, measured CPU 0.0% (~0/64 cores), latest active-run t_ns unavailable (no active jobs); 16 unacknowledged handoffs present, no ready T07* cards.
 [2026-12-17 01:22:31 +08:00] task none; monitor exit 0, no live PLUTO/imaging/benchmark workers, measured CPU 0.0% (~0/64 cores), latest active-run t_ns unavailable (no active jobs); 16 unacknowledged handoffs present, no ready T07* cards.
+
 ## 2026-12-17 00:52:37 +08:00 | PlasmaPlume T074+ heartbeat
 - monitor.py exit 0, no new events (29 known); no active Windows PLUTO/MPI, imaging, or benchmark processes detected. Processor load sampling unavailable; current 64-core use unmeasured. Latest active budget t_ns unavailable; no active local run budgets identified.
 - No new actionable event; fetched ws handoffs/cards pre-exist the last heartbeat. Inbox and ready-card inspection completed. Local ws is six commits behind origin/ws; left untouched.
+
 ## 2026-12-17 00:22:04 +08:00 | PlasmaPlume T074+ heartbeat
+
 ## 2026-12-16 23:51:41 +08:00 | PlasmaPlume T074+ heartbeat
+
 ## 2026-12-16 22:51:46 +08:00 | PlasmaPlume heartbeat
 - No active PLUTO/MPI workers found; sampled CPU use 35.1% of 64 logical-core capacity. T075 it9/10/11 and T076 C it5/PE it8 runs have latest budget t_ns=800.000.
 - Monitor exit 10 reported only previously acknowledged FINISHED T101_extra_210. No ready T07 cards and no new T074闁炽儲褰?76 handoff; no main-thread alert sent.
@@ -29,3 +38,5 @@
 [2026-12-16 22:10:00 +08:00] T100/T101 follow-up complete: regenerated it15 pressure window across all 321 dbl files (0闂?00 ns, 28.4 MB, zero wall mask as directed). Re-ran C0 imaging in activated lipsim env with msys64 PATH entries removed; all 154 snapshots completed. Archived frames, high SA metrics and T093 reference; handoffs pushed to ws 8c31feea. No simulation processes touched.
 [2026-12-16 21:51:44 +08:00] T101 imaging active: PLUTO ranks 0; image parent plus 16 workers, measured process CPU unavailable from short-interval sampling (cumulative process time indicates loaded workers). Latest T101 budget.csv t_ns unavailable for imaging. monitor.py exit 0, EVENTS none (29 known); T101 retry failed earlier and is tracked as known. No new T07* ready card or unacknowledged handoff; existing T077+ handoffs are historical.
 [2026-12-16 21:22:36 +08:00] task T077+ heartbeat. monitor exit 10 with known FINISHED T101_C0_img exit -1066598273; handoffs T077/T079/T081-T101 present. Active imaging workers 1 parent plus 16 Python workers, total CPU 13.3% (~8.5/64 cores). Latest active budget t_ns unavailable for T101 retry, T081/T083 completed at 800 ns.
+
+
