@@ -52,22 +52,20 @@ def main() -> None:
     z_window = np.flatnonzero(z <= 400.0)
     if r_window.size == 0 or z_window.size == 0:
         raise ValueError("pressure window is empty")
-    pressure_frames = [i for i, (_, t, _, _) in enumerate(index) if t <= 200.0 + 1e-6]
-    pressure = np.empty((len(pressure_frames), z_window.size, r_window.size), dtype=np.float32)
-    wall = np.empty(pressure.shape, dtype=np.uint8)
-    window_times = np.empty(len(pressure_frames), dtype=np.float64)
-    cursor = 0
+    pressure_values = []
+    wall_values = []
+    window_times = []
+    unreadable = []
 
     for nfile, t, _, variables in index:
-        if t <= 200.0 + 1e-6:
+        try:
             snapshot = pluto.read_snapshot(run_dir, nfile, grid)
             values = snapshot.vars
-            pressure[cursor] = (values["prs"][np.ix_(z_window, r_window)] * 1.0e6).astype(np.float32)
+            pressure_values.append((values["prs"][np.ix_(z_window, r_window)] * 1.0e6).astype(np.float32))
             # PLUTO stores tr2 as the fixed crater wall; it is not the dynamic
             # spatter wall requested by T100. The latter needs separate VOF data.
-            wall[cursor].fill(0)
-            window_times[cursor] = t
-            cursor += 1
+            wall_values.append(np.zeros((z_window.size, r_window.size), dtype=np.uint8))
+            window_times.append(t)
 
             if nfile in requested:
                 arrays = {name: value for name, value in values.items()}
@@ -76,24 +74,22 @@ def main() -> None:
                 arrays["t_ns"] = np.asarray(t)
                 arrays["nfile"] = np.asarray(nfile, dtype=np.int32)
                 np.savez_compressed(output_dir / f"it15_snap_{requested[nfile]}.npz", **arrays)
-        elif nfile in requested:
-            values = pluto.read_snapshot(run_dir, nfile, grid).vars
-            arrays = {name: value for name, value in values.items()}
-            arrays["r_um"] = r
-            arrays["z_um"] = z
-            arrays["t_ns"] = np.asarray(t)
-            arrays["nfile"] = np.asarray(nfile, dtype=np.int32)
-            np.savez_compressed(output_dir / f"it15_snap_{requested[nfile]}.npz", **arrays)
+        except (OSError, ValueError, KeyError) as error:
+            unreadable.append((nfile, t, str(error)))
 
-    if cursor != len(pressure_frames):
-        raise ValueError(f"expected {len(pressure_frames)} pressure frames through 200 ns, found {cursor}")
+    if unreadable:
+        print("Unreadable dbl entries:")
+        for nfile, t, error in unreadable:
+            print(f"{nfile} {t:.9g} ns: {error}")
+    if not pressure_values:
+        raise ValueError("no pressure frames could be read")
     np.savez_compressed(
         output_dir / "it15_p_window.npz",
-        t=window_times,
+        t=np.asarray(window_times),
         r=r[r_window],
         z=z[z_window],
-        p=pressure,
-        wall=wall,
+        p=np.stack(pressure_values),
+        wall=np.stack(wall_values),
     )
 
 
