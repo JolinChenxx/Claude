@@ -164,3 +164,17 @@ Read-only snapshot of all six requested WSL2 Ubuntu-24.04 runs. Warning counts a
 
 No simulation, process, or run directory was changed.
 
+
+
+## T103 mode-C launch ? 2026-12-17 04:02 +08:00
+
+- Built `/home/linuxuser/src/T095/crown_mc` from `spatter/crown.c` with `/home/linuxuser/basilisk/src/qcc -O2 -Wall -fopenmp`; source SHA-256 `ce34aeabef575879c2a6a6fdddb687991d890d9171b7584e0787a7335b758033`.
+- Mode-C gas table: `/mnt/d/sim_tools/T095/gas_it15.bin`, SHA-256 `99987255a482038fdf5d68e7c91150d8e070a0deadb834a5f25eb2c047d0ed78`. Inputs: T100 window SHA-256 `ac3bfa016b1c8b478b0b984befa1acb89ca1e8bfd133a870fcedd272a771dfb5`; crater SHA-256 `047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f`.
+- Launched detached with OMP_NUM_THREADS=8, CROWN_FIELDS=2, CROWN_POOLGEOM=2, CROWN_GAS and CROWN_CRATER set. Both use the existing L13 drive and it15 melt history.
+
+| Run | PID | Run directory | Latest crown.log row | Latest modeC.log row | u.x warning count |
+|---|---:|---|---|---|---:|
+| X_L13_mC | 6980 | `/home/linuxuser/runs/T095/X_L13_mC` | `22 0.00182654 0 1.46123e-05 0 0 0 0.03125 26.8738 1.40262e-06 0` | `21.9000 0.3735 0 0 -1 0 -1 10.4746 0` | 0 |
+| F_L13_mC | 6982 | `/home/linuxuser/runs/T095/F_L13_mC` | `21 0.00019103 0 1.52824e-06 0 0 0 0.03125 17.8532 1.12413e-06 0` | `20.9333 0.359773 0 0 -1 0 -1 5.99805 0` | 0 |
+
+Both modeC.log files contain rows; neither run.err contains a `load_gas` error. The pre-existing X_L13 and F_L13 were not touched.
