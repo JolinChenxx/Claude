@@ -57,3 +57,11 @@ Values are H_any (um) / M_above (ng).
 | X | 174 | 15.9 / 6.82 | 18.3 / 6.92 | 19.2 / 7.01 |
 | F | 165 | 32.6 / 6.27 | 38.8 / 6.50 | 40.3 / 6.53 |
 | F-pool | 158 | - | 31.3 / 6.60 | 33.4 / 6.66 |
+
+## X_L12_HA4 (bvrop8c) and X_L12_rg2 (main WSL): finished 800 ns, exit 0
+| run | rise | RMSE | plateau slope | residual | M_above |
+|---|---|---|---|---|---|
+| X_L12_HA4 | 109.5 | 54.6 | 122.0 | -100.2 | 10.12 |
+| X_L12_rg2 | 84.7 | 55.3 | 104.1 | -105.7 | 10.05 |
+
+The production X_L12 (Windows) is 90.7 / 53.5 / 91.5 / -100.9 / 9.53. The M_above offset matches the known Windows vs Linux difference (cloud Linux X 0.125 preview: 10.05).
