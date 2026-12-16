@@ -1,4 +1,4 @@
-﻿# T095 progress
+# T095 progress
 
 - WSL2 Ubuntu-24.04 is running with 64 vCPU and about 196 GiB available; kernel `5.10.16.3-microsoft-standard-WSL2`.
 - Basilisk tarball SHA-256: `ab82d30e2825e9632580b7870e6be390fab656962a1667ccc0baac27d36261a5`. GCC 13.2.0; qcc-built executable uses `qcc -O2 -Wall -fopenmp crown.c -o crown -lm`. Source SHA-256: `3f0dcbe4cb37c938621216b95c4471de075d189ab77584dad8e67f8636055cf6`.
@@ -6,15 +6,17 @@
 - Sequential F_L11 60 ns scaling completed: OMP 1 = 62.946 s / 57.19 ns/min; 8 = 58.484 s / 61.55 ns/min; 16 = 88.376 s / 40.73 ns/min; 32 = 137.881 s / 26.11 ns/min. Best: 8 threads.
 - X_L13 and F_L13 launched at 2026-12-15 20:19:50 +08, OMP=8, `CROWN_FIELDS=2`, maxlevel 13, mode A, 800 ns; PIDs 1201 and 1202. At 20:21:45 both were at 23 ns; linear initial estimate is about 65 minutes remaining, provisional.
 
-## T098 partial launch 鈥?2026-12-16 08:48:52 +08:00 (Asia/Shanghai)
+## T098 partial launch — 2026-12-16 08:48:52 +08:00 (Asia/Shanghai)
 
 - crown_as5 built successfully from spatter/crown.c with qcc -O2 -Wall -fopenmp -DALPHA_SOLID=1e-5 crown.c -o crown_as5 -lm.
-- The existing synthetic smoke-C fixture with crown_as5 reached 100 ns and gave V_up=300.365 um^3 (reference 300.366). The registered production-input L12 gate is still running at 65 ns with no Poisson warnings; it must reach 100 ns to verify the expected V_up鈮?86.399 um^3 before the as5 members launch.
+- The existing synthetic smoke-C fixture with crown_as5 reached 100 ns and gave V_up=300.365 um^3 (reference 300.366). The registered production-input L12 gate is still running at 65 ns with no Poisson warnings; it must reach 100 ns to verify the expected V_up≈286.399 um^3 before the as5 members launch.
 - Detached default-build members launched OMP=8, CROWN_FIELDS=2, maxlevel 12, 800 ns, mode A, using the same it15 source/melt_history.csv and X drive as X_L13:
-  - X_L12_rg05: PID 3201, ho_gas=0.5, /home/linuxuser/runs/T095/X_L12_rg05; current row 26 0.392004 0 0.00313603 0 0 0 0.0625 62.9853 9.44331e-05 0.
-  - X_L12_rg2: PID 3208, ho_gas=2, /home/linuxuser/runs/T095/X_L12_rg2; current row 28 1.29797 0 0.0103837 0 0 0 0.0625 79.6077 0.000195585 0.
+  - X_L12_rg05: PID 3201, 
+ho_gas=0.5, /home/linuxuser/runs/T095/X_L12_rg05; current row 26 0.392004 0 0.00313603 0 0 0 0.0625 62.9853 9.44331e-05 0.
+  - X_L12_rg2: PID 3208, 
+ho_gas=2, /home/linuxuser/runs/T095/X_L12_rg2; current row 28 1.29797 0 0.0103837 0 0 0 0.0625 79.6077 0.000195585 0.
 - Protected L13 runs remain live and untouched: X row 209 1042.54 23.7812 8.34028 17 12.2812 2.80195 8.59375 1351.05 0.00385139 21.2812 (188 warnings); F row 195 996.342 58.4688 7.97074 37 12.9062 3.53558 7.96875 1327.38 0.00301818 18.7188 (8 warnings).
-## T098: all four additional WSL members launched 鈥?2026-12-16 08:58:48 +08:00 (Asia/Shanghai)
+## T098: all four additional WSL members launched — 2026-12-16 08:58:48 +08:00 (Asia/Shanghai)
 
 - Production-input alpha-solid gate: X drive, L12, OMP=1, t=100 ns; crown_as5 gave V_up=281.465 um^3, 1.72% below the preregistered 286.399 um^3, with 0 u.x Poisson warnings. The synthetic smoke-C fixture also passed its reference check (V_up=300.365 vs 300.366 at 100 ns).
 - All four additional members are detached, OMP=8, CROWN_FIELDS=2, L12, t_end=800 ns, mode A, sharing the existing it15 source/melt_history.csv. No L13 job was touched.
@@ -30,7 +32,7 @@
 
 All six crowns were live at the check; aggregate measured process CPU was about 45/64 core-equivalents.
 
-## T098 progress 鈥?2026-12-16 09:01:57 +08:00
+## T098 progress — 2026-12-16 09:01:57 +08:00
 
 Read-only progress snapshot; all six WSL crowns are still live. Per-process CPU sample sums to about 45.9 core-equivalents out of 64. Warning counts are exact occurrences of `warning: convergence for u.x not reached` in each run's `run.err`.
 
@@ -58,7 +60,8 @@ Read-only WSL snapshot. Warning counts are exact counts of `warning: convergence
 
 ## Scheduled read-only progress snapshot 2026-12-16 11:22:09 +08:00
 
-Read-only check of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact occurrences of warning: convergence for u.x not reached in un.err. Log timestamps are local time (+08:00). Process states and PIDs come from WSL ps.
+Read-only check of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact occurrences of warning: convergence for u.x not reached in 
+un.err. Log timestamps are local time (+08:00). Process states and PIDs come from WSL ps.
 
 | Run | PID | ps state | Current final crown.log row | Log timestamp (+08:00) | Warning count |
 |---|---:|---|---|---|---:|
@@ -70,12 +73,12 @@ Read-only check of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact occu
 | F_L12_as5 | 3341 | Rl (running) | 274 1181.02 93.3125 9.44815 30 22.4375 5.72267 9.9375 1446.89 0.000982604 18.6875 | 2026-12-16 11:19:40 | 0 |
 
 No run directories or simulation processes were modified.
-## T098 completion update 鈥?2026-12-16 12:10:20 +08:00 (Asia/Shanghai)
+## T098 completion update — 2026-12-16 12:10:20 +08:00 (Asia/Shanghai)
 
 - X_L12_rg2 (PID 3208, `/home/linuxuser/runs/T095/X_L12_rg2`) exited successfully. Detached-run metadata `run.out` reports `finished at 800 ns, V_fix 0.00288965 um^3`; `run.err` contains 0 exact occurrences of `warning: convergence for u.x not reached`. Final `crown.log` row: `800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875`.
 - Copied only `crown.log`, `facets_*.dat`, and `pieces_*.dat` to `results/T095/X_L12_rg2/`. SHA-256 verification passed for every copied file against the WSL source.
 - Render command: `python scripts/spatter_render.py --vof results/T095/X_L12_rg2 --label "X_L12_rg2 (0.125 um)" --tag X_L12_rg2 --out results/T095/figs`. It generated `F1_morphology.png` and `F1b_crater_zoom.png`, then failed in `f2b` because `results/T095/X_L12_rg2/fields_near_0110.bin` is absent. The requested copy set excludes fields files, so no fields were copied.
-- Metrics command: `python scripts/spatter_metrics.py 'X_L12_rg2 0.125=results/T095/X_L12_rg2/crown.log'`. Output: digitised Fig. 4e1 OLS 130鈥?40 ns = 293.3 m/s; X_L12_rg2 rise = 84.7 m/s, RMSE = 55.3 um, plateau slope = 104.1 m/s, plateau residual = -105.7 um, log end = 772 ns (experiment clock).
+- Metrics command: `python scripts/spatter_metrics.py 'X_L12_rg2 0.125=results/T095/X_L12_rg2/crown.log'`. Output: digitised Fig. 4e1 OLS 130–440 ns = 293.3 m/s; X_L12_rg2 rise = 84.7 m/s, RMSE = 55.3 um, plateau slope = 104.1 m/s, plateau residual = -105.7 um, log end = 772 ns (experiment clock).
 
 ## Scheduled read-only progress snapshot 2026-12-16 13:21:24 +08:00
 
@@ -105,15 +108,15 @@ Read-only check of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact occu
 | X_L12_as5 | 3334 | Rl (running) | 313 1180 31.4375 9.43997 25 8.4375 7.27634 9.6875 1494.69 0.0024941 25.0625 | 2026-12-16 15:19:03 | 0 |
 | F_L12_as5 | 3341 | Rl (running) | 782 1313.85 279.062 10.5108 67 0.0625 9.61761 11.0625 1666.5 0.000983626 19.0625 | 2026-12-16 15:19:21 | 2 |
 
-## T098 completion update 鈥?2026-12-16 16:10 +08:00
+## T098 completion update — 2026-12-16 16:10 +08:00
 
 - F_L12_as5 (PID 3341, `/home/linuxuser/runs/T095/F_L12_as5`) is absent from WSL `ps`. Its `run.err` ends with `finished at 800 ns, V_fix 0.000983831 um^3`, and its final `crown.log` row is `800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625`. Exact warning count for `warning: convergence for u.x not reached` in `run.err`: 2. Retained detached-run files do not include a numeric process exit code.
 - Copied only `crown.log`, `facets_*.dat`, and `pieces_*.dat` to `results/T095/F_L12_as5/`. Byte comparisons passed for every copied file.
 - Render command, run with the activated `D:\sim_tools\envs\lipsim` environment and all msys64 PATH entries removed: `python scripts/spatter_render.py --vof results/T095/F_L12_as5 --label "F_L12_as5 (0.125 um)" --tag F_L12_as5 --out results/T095/figs`. It wrote `F1_morphology.png` and `F1b_crater_zoom.png`, then failed in `f2b` with `FileNotFoundError: results\\T095\\F_L12_as5\\fields_near_0110.bin`. No fields files were copied.
-- Metrics command: `python scripts/spatter_metrics.py "F_L12_as5 0.125=results/T095/F_L12_as5/crown.log"`. Output: digitised Fig. 4e1 OLS 130鈥?40 ns = 293.3 m/s; F_L12_as5 rise = 399.1 m/s, RMSE = 36.2 um, plateau slope = 366.6 m/s, plateau residual = +51.3 um, log end = 772 ns (experiment clock).
+- Metrics command: `python scripts/spatter_metrics.py "F_L12_as5 0.125=results/T095/F_L12_as5/crown.log"`. Output: digitised Fig. 4e1 OLS 130–440 ns = 293.3 m/s; F_L12_as5 rise = 399.1 m/s, RMSE = 36.2 um, plateau slope = 366.6 m/s, plateau residual = +51.3 um, log end = 772 ns (experiment clock).
 - X_L12_rg05 (PID 3201) and X_L12_as5 (PID 3334) remain live. X_L12_rg2 (PID 3208) remains absent and its completed result was recorded earlier. F_L12_as5 is terminal; T098 remains in progress.
 
-## T098 completion update 鈥?2026-12-16 17:17 +08:00
+## T098 completion update — 2026-12-16 17:17 +08:00
 
 - X_L12_as5 (PID 3334, `/home/linuxuser/runs/T095/X_L12_as5`) is absent from WSL `ps`. Its detached output `run.err` ends with `finished at 800 ns, V_fix 0.00249448 um^3`; the final `crown.log` row is `800 1210.85 81.5625 9.68683 30 0.3125 8.40932 10.6875 1675.24 0.00249448 25.0625`. Exact warning count for `warning: convergence for u.x not reached` in `run.err`: 0. The retained detached-run files do not record a numeric process exit code.
 - Copied only `crown.log`, `facets_*.dat`, and `pieces_*.dat` into `results/T095/X_L12_as5/`. All 163 copied files passed SHA-256 comparison against their WSL sources. Total copied size: 1,963,992 bytes.
@@ -136,10 +139,11 @@ Read-only snapshot of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact o
 
 No simulation, process, or run directory was changed.
 
-## T098 completion update 鈥?2026-12-17 03:49 +08:00
 
-- X_L12_rg05 (PID 3201, /home/linuxuser/runs/T095/X_L12_rg05) is absent from WSL ps. Detached un.out ends with # Quadtree, 8085 steps, 540928 CPU, 6.833e+04 real, 5.86e+03 points.step/s, 41 var, and final crown.log row is 800 1198.31 89.9375 9.5865 34 0.3125 8.24002 10.6875 1674.92 0.00265316 18.6875. Exact count of warning: convergence for u.x not reached in un.err: 104. The retained detached-run metadata has no numeric exit-code field.
-- Copied only crown.log, acets_*.dat, and pieces_*.dat to esults/T095/X_L12_rg05/. Every copied file passed byte comparison against its WSL source. crown.log SHA-256 on source and copy: eac165e1623a1f640974ae8171e0f5c559f77743edc87f96b9b1e9c4f1e479f5.
-- Render command, using D:\sim_tools\envs\lipsim\python.exe with msys64 entries removed from PATH: python scripts/spatter_render.py --vof results/T095/X_L12_rg05 --label "X_L12_rg05 (0.125 um)" --tag X_L12_rg05 --out results/T095/figs. It generated the morphology and crater-zoom figures, then exited 1 at 2b because esults\\T095\\X_L12_rg05\\fields_near_0110.bin is absent. No fields were copied.
-- Metrics command, in the same environment: python scripts/spatter_metrics.py 'X_L12_rg05 0.125=results/T095/X_L12_rg05/crown.log'. Results: digitised Fig. 4e1 OLS 130-440 ns = 293.3 m/s; rise = 95.5 m/s; RMSE = 52.6 um; plateau slope = 151.4 m/s; plateau residual = -96.1 um; log end = 772 ns (experiment clock). Full stdout is saved in esults/T095/X_L12_rg05/metrics.txt.
+## T098 completion update - 2026-12-17 03:49 +08:00
+
+- X_L12_rg05 (PID 3201, `/home/linuxuser/runs/T095/X_L12_rg05`) is absent from WSL `ps`. Detached `run.out` ends with `# Quadtree, 8085 steps, 540928 CPU, 6.833e+04 real, 5.86e+03 points.step/s, 41 var`, and final `crown.log` row is `800 1198.31 89.9375 9.5865 34 0.3125 8.24002 10.6875 1674.92 0.00265316 18.6875`. Exact count of `warning: convergence for u.x not reached` in `run.err`: 104. The retained detached-run metadata has no numeric exit-code field.
+- Copied only `crown.log`, `facets_*.dat`, and `pieces_*.dat` to `results/T095/X_L12_rg05/`. Every copied file passed byte comparison against its WSL source. `crown.log` SHA-256 on source and copy: `eac165e1623a1f640974ae8171e0f5c559f77743edc87f96b9b1e9c4f1e479f5`.
+- Render command, using `D:\sim_tools\envs\lipsim\python.exe` with msys64 entries removed from PATH: `D:\sim_tools\envs\lipsim\python.exe scripts/spatter_render.py --vof results/T095/X_L12_rg05 --label "X_L12_rg05 (0.125 um)" --tag X_L12_rg05 --out results/T095/figs`. It generated the morphology and crater-zoom figures, then exited 1 at `f2b` because `results\T095\X_L12_rg05\fields_near_0110.bin` is absent. No fields were copied.
+- Metrics command, in the same environment: `D:\sim_tools\envs\lipsim\python.exe scripts/spatter_metrics.py 'X_L12_rg05 0.125=results/T095/X_L12_rg05/crown.log'`. Results: digitised Fig. 4e1 OLS 130-440 ns = 293.3 m/s; rise = 95.5 m/s; RMSE = 52.6 um; plateau slope = 151.4 m/s; plateau residual = -96.1 um; log end = 772 ns (experiment clock). Full stdout is saved in `results/T095/X_L12_rg05/metrics.txt`.
 - All four T098 members are terminal and reported. X_L12_rg2 completed at 800 ns with 0 warnings; X_L12_as5 completed at 800 ns with 0 warnings; F_L12_as5 completed at 800 ns with 2 warnings. Their completion rows, outputs, metrics, and render failures are recorded in earlier T098 updates above. No L13 run was accessed or changed.
