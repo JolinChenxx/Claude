@@ -1714,3 +1714,14 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - Batch launched 20:37: Fpool_L13, Fpool_L12, and F_L12 with H_A 1/4 and ρ_gas 0.5/2 (OMP 8 each). PREREG A1 addendum 3.
 - 2026-12-15 20:46: the cloud X_L13 insurance run was stopped at 98 ns (superseded by the main-workstation WSL X_L13, which is far faster). Its partial log is kept in the cloud scratch. The cloud returns to light tests only.
 - 2026-12-15 21:15: **USER DECISION:** the deliverable positioning is approved as written: "the one-way calculation produces the spatter morphology and fields, but does not yet reproduce the experiment quantitatively" (DELIVERABLE_1216 v3.1 one-line conclusion).
+
+## 2026-12-16 09:10: fill both workstations (user: "要用满算力尽快取得结果")
+- **Scaling probe on bvrop8c** (L12, F drive, 0-60 ns, run concurrently):
+  - OMP 8 reached 45 ns;
+  - OMP 16 reached 22 ns;
+  - OMP 32 reached 1 ns in the same wall time.
+  Basilisk OpenMP does not scale past about 8 threads here, so the idle cores go to more members at OMP 8. The probe was stopped; its data is kept in /root/T095/scal.
+- **Running members are kept.** crown has no restart dump, so the L13 members cannot be re-threaded without losing more than 13 h.
+- **New members (PREREG A1 addendum 4):**
+  - bvrop8c: X_L12_lx, F_L12_lx, X_L12_HA1, X_L12_HA4;
+  - main WSL (card T098): X_L12_rg05, X_L12_rg2, X_L12_as5, F_L12_as5.
