@@ -104,3 +104,11 @@ Read-only check of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact occu
 | X_L12_rg2 | none | absent (finished) | 800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875 | 2026-12-16 11:48:42 | 0 |
 | X_L12_as5 | 3334 | Rl (running) | 313 1180 31.4375 9.43997 25 8.4375 7.27634 9.6875 1494.69 0.0024941 25.0625 | 2026-12-16 15:19:03 | 0 |
 | F_L12_as5 | 3341 | Rl (running) | 782 1313.85 279.062 10.5108 67 0.0625 9.61761 11.0625 1666.5 0.000983626 19.0625 | 2026-12-16 15:19:21 | 2 |
+
+## T098 completion update — 2026-12-16 16:10 +08:00
+
+- F_L12_as5 (PID 3341, `/home/linuxuser/runs/T095/F_L12_as5`) is absent from WSL `ps`. Its `run.err` ends with `finished at 800 ns, V_fix 0.000983831 um^3`, and its final `crown.log` row is `800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625`. Exact warning count for `warning: convergence for u.x not reached` in `run.err`: 2. Retained detached-run files do not include a numeric process exit code.
+- Copied only `crown.log`, `facets_*.dat`, and `pieces_*.dat` to `results/T095/F_L12_as5/`. Byte comparisons passed for every copied file.
+- Render command, run with the activated `D:\sim_tools\envs\lipsim` environment and all msys64 PATH entries removed: `python scripts/spatter_render.py --vof results/T095/F_L12_as5 --label "F_L12_as5 (0.125 um)" --tag F_L12_as5 --out results/T095/figs`. It wrote `F1_morphology.png` and `F1b_crater_zoom.png`, then failed in `f2b` with `FileNotFoundError: results\\T095\\F_L12_as5\\fields_near_0110.bin`. No fields files were copied.
+- Metrics command: `python scripts/spatter_metrics.py "F_L12_as5 0.125=results/T095/F_L12_as5/crown.log"`. Output: digitised Fig. 4e1 OLS 130–440 ns = 293.3 m/s; F_L12_as5 rise = 399.1 m/s, RMSE = 36.2 um, plateau slope = 366.6 m/s, plateau residual = +51.3 um, log end = 772 ns (experiment clock).
+- X_L12_rg05 (PID 3201) and X_L12_as5 (PID 3334) remain live. X_L12_rg2 (PID 3208) remains absent and its completed result was recorded earlier. F_L12_as5 is terminal; T098 remains in progress.
