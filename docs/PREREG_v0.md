@@ -1174,3 +1174,14 @@ Adopted from astra 1216-C (docs/astra_reviews.md). This is the first step of the
    - G < 0 is reported as worsening.
    - A split across drives is scenario dependence; a split across refinements is numerically unresolved.
 9. **Follow-up:** a resolved primary G ≥ 3 µm warrants further testing only. Adoption needs the separately frozen §5 gates of the design draft. Every later mechanism is registered before implementation.
+- **(S-v1a amendment A, 2026-12-16 ~18:20 UTC+8, before any implementation or result.)** Frame and wall composition, fixed from the archived it15 setup (results/T078/it15_setup).
+  - **The control's frame:** it15 uses the v1x3b ring wall on a flat surface (CROWN_W = +D, growing crater from crater.txt).
+    - PLUTO z = 0 is the original surface and the source floor for r < R(t).
+    - The crater is represented as a ring R ≤ r < R + D of height D + H_crown.
+  - **The mismatch:** the VOF crater is a pushed-in dish. At 150 ns, the X liquid surface is at −6.6 µm on the axis, −3 µm at r = 6 µm and about 0 at r = 8 µm. A rigid shift of the dish onto the flat PLUTO floor would cover active floor rings, which is invalid under item 4.
+  - **Composition (declared):** wall_moving = (the control's own ring/crater solid) ∪ (VOF pool-connected liquid with z_V > 0), where z_P = z_V + D_P(t) and D_P(t) is the control's crater.txt depth.
+    - Below the original face, the control geometry is kept unchanged.
+    - The test therefore isolates the above-face crown/sheet/jet geometry, which is the S-v1 question. The floor source cells can never be covered.
+    - Any VOF liquid above the face at r < R (for example the axis jet) is wall at z_P ≥ D_P.
+    - The dish-shaped cavity is not represented. This is a declared limitation, left to S-v1b (surface-following source).
+  - **Wall velocity:** at faces of control-solid cells it is zero; at faces of VOF-liquid cells it is the liquid velocity of the nearest interface segment.
