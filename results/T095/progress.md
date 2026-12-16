@@ -210,3 +210,14 @@ Existing copies of crown.log, facets_*.dat, and pieces_*.dat for all four were r
 Metrics command for X_L12_rg2: D:\sim_tools\envs\lipsim\python.exe scripts/spatter_metrics.py "X_L12_rg2 0.125=results/T095/X_L12_rg2/crown.log". Results: digitised Fig. 4e1 OLS 130-440 ns 293.3 m/s; rise 84.7 m/s; RMSE 55.3 um; plateau slope 104.1 m/s; plateau residual -105.7 um; log end 772 ns.
 
 Metrics command for F_L12_as5: D:\sim_tools\envs\lipsim\python.exe scripts/spatter_metrics.py "F_L12_as5 0.125=results/T095/F_L12_as5/crown.log". Results: digitised Fig. 4e1 OLS 130-440 ns 293.3 m/s; rise 399.1 m/s; RMSE 36.2 um; plateau slope 366.6 m/s; plateau residual +51.3 um; log end 772 ns.
+
+## T103 progress ? 2026-12-17 06:15 +08:00
+
+Read-only two-hourly check. All four L13 processes remain present in WSL. Existing X_L13 (PID 1201) and F_L13 (PID 1202) remain untouched. Warning counts are occurrences of `warning: convergence for u.x not reached` in each run.err.
+
+| Run | PID | Latest crown.log row | Latest modeC.log row | u.x warnings | State |
+|---|---:|---|---|---:|---|
+| X_L13_mC | 6980 | `84 254.235 10.4688 2.03388 4 0.34375 1.42463 1.78125 800.92 0.00247381 14.0938` | `83.9412 2.78835 449.984 1.01101 0.00224676 0 0 68.7513 0.250329` | 0 | running |
+| F_L13_mC | 6982 | `79 258.7 10.5312 2.0696 1 9.21875 0.0686061 1.03125 756.819 0.00526761 15.9688` | `78.9505 2.63452 448.405 9.23895 0.020604 0 0 56.6267 0.25` | 0 | running |
+
+Both jobs continue with mode-C log rows. The required partial snapshot remains scheduled for 2026-12-18 08:00 +08:00.
