@@ -1142,3 +1142,35 @@ In both, the excess over 1 atm is applied as an interfacial pressure jump on the
     - X_L12_rg05 and X_L12_rg2: ρ_gas sensitivity at 0.125 µm.
     - X_L12_as5 and F_L12_as5: the registered ALPHA_SOLID bracket (1e-5 against 1e-6), using compile-time -DALPHA_SOLID=1e-5.
   - All members are reported with label C. H_A = 2 µm, ρ_gas = 1 and ALPHA_SOLID = 1e-6 remain the production choices. No member is selected by agreement with the experiment.
+
+## S-v1a: geometry-only moving liquid wall (registered 2026-12-16 ~16:50 UTC+8, before any implementation or result)
+Adopted from astra 1216-C (docs/astra_reviews.md). This is the first step of the two-way coupling in docs/S-v1_design_draft.md. All results are conditional on the it15 forcing.
+
+1. **Freeze before the first S4-scored run:** input hashes, build, masks, the face→PLUTO-floor transform, camera settings, verification tolerances and the analysis script. The tolerances get their own dated amendment, written before the gates are run.
+2. **Scenarios:**
+   - primary: Linux X pressure on the X pool;
+   - mandatory bracket: Linux F pressure on the X pool, same build;
+   - both at 0.125 µm VOF, H_A = 2 µm, ρ_gas = 1 kg/m³.
+   - Windows runs and the H_A / ρ_gas variants are sensitivities only.
+3. **Geometry input:**
+   - pool-connected interface every 1 ns on the solver clock (crown CROWN_POOLGEOM=1), with frozen connectivity, detachment and interpolation rules;
+   - 2 ns subsampling as a cadence check.
+4. **Paired runs:** each G0wr moving-wall run is paired with the it15 growing-crater control. Identical admitted Knight/PE budgets are replayed per ring and per time at the original floor cells. If the liquid covers an active injection site, that pair is invalid; moving the source belongs to S-v1b.
+5. **Verification gates, which must pass before any S4 reading:**
+   - conservation ledger: gas mass, Cu, momentum and energy, including wall impulse and p dV work;
+   - static-wall regression against v1x4, including a thin wall crossing an MPI partition;
+   - analytic moving piston: advance and retreat legs, refinement, and split-restart agreement.
+   - Also report the G0wrr and halved-step sensitivity of the paired effect.
+6. **Imaging:** C0, band b high-defocus SA, the registered 300 ns normalisation, experiment time = solver − 28 ns. All eight frames: 80, 150, 160, 180, 200, 250, 260 and 300 ns.
+7. **Metric:** E = mean over the 8 frames of |σz − σz,S4|, and G = E_control − E_moving. Report:
+   - signed G;
+   - every frame's residual;
+   - aspect-ratio error;
+   - shock log-RMSE;
+   - early light log-RMSE;
+   - L730/L300.
+8. **Decision:**
+   - If both scenarios give G < 3 µm across the registered numerical checks, S-v1b gets priority.
+   - G < 0 is reported as worsening.
+   - A split across drives is scenario dependence; a split across refinements is numerically unresolved.
+9. **Follow-up:** a resolved primary G ≥ 3 µm warrants further testing only. Adoption needs the separately frozen §5 gates of the design draft. Every later mechanism is registered before implementation.
