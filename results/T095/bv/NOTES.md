@@ -73,3 +73,17 @@ The production X_L12 (Windows) is 90.7 / 53.5 / 91.5 / -100.9 / 9.53. The M_abov
 | F 0.125 bvrop8c WSL | 404.3 | 37.3 | 373.0 | +53.8 | 288.7 | 10.534 | 9.02 | 11.19 |
 
 All PREREG metrics agree within 2.1% (rise), 3.3% (RMSE), 1.7% (plateau slope) and 2.7 um (residual). This was not in the 14:00 deliverable; it goes into the next report.
+
+## X_L12_lx and X_L12_HA1: both finished 800 ns, exit 0, 0 warnings
+| run | rise | RMSE | plateau slope | residual | end H_any | M_above | M_det | crater |
+|---|---|---|---|---|---|---|---|---|
+| X 0.125 Windows (production) | 90.7 | 53.5 | 91.5 | -100.9 | 81.8 | 9.532 | 9.04 | 10.688 |
+| X 0.125 bvrop8c WSL (replicate) | 85.8 | 54.4 | 119.4 | -101.1 | 83.8 | 10.098 | 8.57 | 10.688 |
+| X H_A 1 um | 165.8 | 36.7 | 88.5 | -74.5 | 99.9 | 9.783 | 9.17 | 10.688 |
+
+**X replicate.**
+- Rise, RMSE and residual agree within about 5%. The X plateau slope differs by 30%; it is threshold-flicker dominated, as the deliverable notes.
+- M_above: the Linux runs agree with each other (cloud preview 10.05, bvrop8c 10.10, H_A4 10.12, rg2 10.05). The Windows production run, at 9.53, is the outlier: a platform effect of about 6% on X M_above.
+- **Next deliverable revision:** state the X M_above range as platform-dependent, 9.5 (Windows) against 10.1 (Linux).
+
+**X H_A sensitivity** (1/2/4 um, rise 166/91/110 m/s) is non-monotonic as in F. No tuning: H_A stays at 2 um.
