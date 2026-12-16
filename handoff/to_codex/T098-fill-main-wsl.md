@@ -1,4 +1,4 @@
-# T098: fill the main-workstation WSL with four 0.125 µm members (owner: codex) — status: ready
+# T098: fill the main-workstation WSL with four 0.125 µm members (owner: codex) — status: done
 Registered in PREREG A1 addendum 4 (docs/PREREG_v0.md); the reasoning is in docs/DECISIONS.md, 2026-12-16 08:25. The user wants both workstations fully used.
 
 **Do not touch the running X_L13 / F_L13.**

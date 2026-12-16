@@ -1773,3 +1773,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - The pc crown.log beyond 33 ns is lost. pc has the same configuration as pg, so the pg log stands in.
   - The 8 duplicates had also been competing for CPU with the mode C production runs.
 - **Prevention.** On bvrop8c, launch with a past start date (`/sd`) and `/run`, then `schtasks /change /disable` right after the run starts.
+
+## 2026-12-17 04:10: T098 closed; T103 issues mode C L13 convergence members on the main WSL
+- **T098 accepted.** All four 0.125 µm members reached 800 ns.
+  - X_L12_rg05: rise 95.5 m/s, plateau residual −96 µm, 104 warnings.
+  - X_L12_rg2 and X_L12_as5: rise 88.8 m/s, residual −103 µm.
+  - F_L12_as5: rise 399 m/s, residual +51 µm.
+  - The X and F rise rates are insensitive to the regularisation/solid-alpha choices tested.
+  - The f2b render failures are expected: fields were excluded by the card.
+- **T103.** The main WSL had only X_L13/F_L13 running, about 16 of 64 vCPU. Following the user's "use all the compute", it now adds X_L13_mC and F_L13_mC as the grid-convergence pair of the registered mode C configuration. Same inputs, sha256-checked against the bvrop8c production table. This is not a new mechanism, so no new PREREG. The convergence result is for M2. A partial is due 12-18 08:00 for M1.
