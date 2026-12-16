@@ -349,3 +349,14 @@ Read-only snapshot of T094 run metadata and `crown.log` files. No simulation/run
 | range/X_L11_rg05 | `800 1233.58 1.125 9.86867 12 1.125 1.81584 10.625 1679.48 0.00528055 38.125` | 2026-12-15 03:20:56 | finished (exit 0) |
 | range/X_L11_rg2 | `800 1217.68 1.125 9.74146 7 1.125 1.58844 10.625 1677.27 0.00335341 38.125` | 2026-12-15 03:08:40 | finished (exit 0) |
 | range/X_L12 | `800 1191.55 81.8125 9.53237 28 0.4375 9.0435 10.6875 1674.19 0.00267396 11.6875` | 2026-12-15 08:45:43 | finished (exit 0) |
+
+## Snapshot 2026-12-16 08:08:14 +08:00 (Asia/Shanghai) — WSL L13 partial logs and geometry
+
+Read-only snapshot of the live WSL runs. Copied and SHA-256 verified crown.log plus all currently present acets_*.dat and pieces_*.dat files: X_L13 43 files (494,889 bytes), F_L13 41 files (783,620 bytes). No run fields or run-directory files were changed.
+
+| Run | Latest crown.log row | un.err u.x Poisson nonconvergence warnings | State |
+|---|---|---:|---|
+| X_L13 | 206 1033.39 23.4062 8.26708 17 11.9062 2.80189 8.59375 1351.05 0.00385139 20.9688 | 166 (latest residual 0.00488424; tolerance 0.001) | running, PID 1201, OMP=8 |
+| F_L13 | 192 983.059 56.6562 7.86447 34 12.4062 3.51579 7.84375 1310.82 0.00301818 18.7188 | 4 (latest residual 0.00117514; tolerance 0.001) | running, PID 1202, OMP=8 |
+
+Snapshot files: esults/T095/X_L13_partial/ and esults/T095/F_L13_partial/. The 05:22 and 07:21 snapshot headings did not include L13 rows; no contemporaneous row copies were archived, so those historical rows are not reconstructed. Include both L13 rows and warning counts in each subsequent two-hour progress update; repeat the file snapshot at 11:00 +08:00 for the noon check.
