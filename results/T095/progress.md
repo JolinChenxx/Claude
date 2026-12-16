@@ -193,3 +193,20 @@ Read-only snapshot of all six requested WSL2 Ubuntu-24.04 runs. Warning counts a
 | F_L12_as5 | none | absent (finished) | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2026-12-16 15:46:28 | 2 |
 
 No simulation, process, or run directory was changed.
+
+## T098 final verification — 2026-12-17 06:12 +08:00
+
+All four additional L12 members are absent from WSL ps, and each run.out contains the normal completion line at 800 ns. Detached-run files retain the launch PID and stdout/stderr but no numeric exit-code record, so numeric exit codes cannot be independently confirmed. No retry was made.
+
+| Run | Final crown.log row | Exact u.x warning count | run.out summary |
+|---|---|---:|---|
+| X_L12_rg05 | 800 1198.31 89.9375 9.5865 34 0.3125 8.24002 10.6875 1674.92 0.00265316 18.6875 | 104 | 8085 steps, 540928 CPU, 6.833e+04 real, 5.86e+03 points.step/s |
+| X_L12_rg2 | 800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875 | 0 | 8055 steps, 81854.2 CPU, 1.089e+04 real, 3.76e+04 points.step/s |
+| X_L12_as5 | 800 1210.85 81.5625 9.68683 30 0.3125 8.40932 10.6875 1675.24 0.00249448 25.0625 | 0 | 8159 steps, 206946 CPU, 2.66e+04 real, 1.52e+04 points.step/s |
+| F_L12_as5 | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2 | 8395 steps, 189233 CPU, 2.456e+04 real, 2.06e+04 points.step/s |
+
+Existing copies of crown.log, facets_*.dat, and pieces_*.dat for all four were retained. Earlier T098 progress entries document byte/hash verification. No fields were copied. Existing renders produced both PNGs per member and failed at the later f2b panel because fields_near_0110.bin is absent. Metrics were run for all four members. The two missing metrics output files were generated in this pass with D:\sim_tools\envs\lipsim\python.exe after prepending that environment's directories and removing all msys64 PATH entries.
+
+Metrics command for X_L12_rg2: D:\sim_tools\envs\lipsim\python.exe scripts/spatter_metrics.py "X_L12_rg2 0.125=results/T095/X_L12_rg2/crown.log". Results: digitised Fig. 4e1 OLS 130-440 ns 293.3 m/s; rise 84.7 m/s; RMSE 55.3 um; plateau slope 104.1 m/s; plateau residual -105.7 um; log end 772 ns.
+
+Metrics command for F_L12_as5: D:\sim_tools\envs\lipsim\python.exe scripts/spatter_metrics.py "F_L12_as5 0.125=results/T095/F_L12_as5/crown.log". Results: digitised Fig. 4e1 OLS 130-440 ns 293.3 m/s; rise 399.1 m/s; RMSE 36.2 um; plateau slope 366.6 m/s; plateau residual +51.3 um; log end 772 ns.
