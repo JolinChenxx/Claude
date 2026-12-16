@@ -1725,3 +1725,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **New members (PREREG A1 addendum 4):**
   - bvrop8c: X_L12_lx, F_L12_lx, X_L12_HA1, X_L12_HA4;
   - main WSL (card T098): X_L12_rg05, X_L12_rg2, X_L12_as5, F_L12_as5.
+
+## 2026-12-16 10:15: bvrop8c batch 2 is slower than batch 1; affinity pinning
+- **Observed:** F_L12_lx needs 37 min for facets 250→280 ns. In batch 1, F_L12_rg2 and Fpool_L12 needed about 5 min for the same span.
+  - The host is at 50% load with no competing process, and WSL shows each crown at about 730% CPU.
+  - Current rates are 20-60 ns/h for the L12 members; Fpool_L13 and F_L12_rg05 are at about 0.
+- **Action:** each crown is pinned with `taskset -a` to 8 distinct physical cores (even logical CPUs, 3 runs per NUMA node). This is non-destructive and recorded in /root/T095/runs/pinning.txt.
+  - The rate over 3 min afterwards was unchanged within noise.
+  - The slowdown is therefore probably the solver time step at this stage (fast thin jets and drops), not scheduling.
+- **Consequence:** batch 2 (addendum 4) will not reach 800 ns before 14:00. The deliverable reports it only as partial early-time replication, or not at all; the members keep running.
