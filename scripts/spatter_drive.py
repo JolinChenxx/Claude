@@ -80,6 +80,37 @@ def field(a):
                       "p_max_MPa": float(vals.max() / 1e6), "bin_sha256": sha(Path(a.out).with_suffix(".bin"))}, indent=1))
 
 
+def gas(a):
+    """Mode-C gas table from the T100 it15 pressure window: excess over ambient (floored at 0, as in field mode) on a
+    uniform (t, z_P, r) grid in the PLUTO frame. The it15 ring wall is reconstructed analytically from crater.txt
+    (v1x3b: solid for R <= r < R + max(D, dr_cell) and z_P < D; crown height 0 in it15, verified on the T100 snapshot
+    at 527.5 ns: wall cells hold T = 293 K and v = 0 exactly). Wall points are NaN."""
+    d = np.load(a.window)
+    t, z, r, p = np.asarray(d["t"], float), np.asarray(d["z"], float), np.asarray(d["r"], float), np.asarray(d["p"], float)
+    cr = np.loadtxt(a.crater)
+    zn = np.arange(0.0, a.zmax_um + 1e-9, a.dz_um); rn = np.arange(0.0, a.rmax_um + 1e-9, a.dz_um)
+    tu = np.arange(t[0], t[-1] + 1e-9, a.dt_ns)
+    out = np.empty((len(tu), len(zn), len(rn)))
+    k = np.clip(np.searchsorted(t, tu) - 1, 0, len(t) - 2)
+    for q, tt in enumerate(tu):
+        w = (tt - t[k[q]]) / (t[k[q] + 1] - t[k[q]])
+        pp = (1 - w) * p[k[q]] + w * p[k[q] + 1]
+        tmp = np.array([np.interp(rn, r, pp[i]) for i in range(len(z))])
+        sl = np.array([np.interp(zn, z, tmp[:, j]) for j in range(len(rn))]).T
+        sl = np.maximum(sl - P_AMB, 0.0)
+        D = float(np.interp(tt, cr[:, 0], cr[:, 1])); R = float(np.interp(tt, cr[:, 0], cr[:, 2]))
+        if D > 0 and R > 0:
+            Wd = max(D, a.dr_wall_um)
+            ring = (rn >= R) & (rn < R + Wd)
+            sl[np.ix_(zn < D, ring)] = np.nan
+        out[q] = sl
+    write_bin(Path(a.out).with_suffix(".bin"), tu * 1e-9, zn, rn, out)
+    print(json.dumps({"window": str(a.window), "window_sha256": sha(a.window), "crater_sha256": sha(a.crater),
+                      "nt": len(tu), "nz": len(zn), "nr": len(rn), "dz_um": a.dz_um, "dt_ns": a.dt_ns,
+                      "nan_frac": float(np.isnan(out).mean()), "p_max_MPa": float(np.nanmax(out) / 1e6),
+                      "bin_sha256": sha(Path(a.out).with_suffix(".bin"))}, indent=1))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -95,8 +126,17 @@ def main(argv=None):
     g.add_argument("--rmax-um", type=float, default=120.0)
     g.add_argument("--dz-um", type=float, default=0.5)
     g.add_argument("--dt-ns", type=float, default=1.0)
+    h = sp.add_parser("gas")
+    h.add_argument("--window", required=True, help="results/T100/it15_p_window.npz")
+    h.add_argument("--crater", required=True, help="results/T078/it15_setup/lip_tables/crater.txt")
+    h.add_argument("--out", required=True)
+    h.add_argument("--zmax-um", type=float, default=400.0)
+    h.add_argument("--rmax-um", type=float, default=200.0)
+    h.add_argument("--dz-um", type=float, default=0.5)
+    h.add_argument("--dt-ns", type=float, default=2.5)
+    h.add_argument("--dr-wall-um", type=float, default=0.5, help="PLUTO radial cell near the rim (v1x4 minimum width)")
     a = ap.parse_args(argv)
-    face(a) if a.cmd == "face" else field(a)
+    {"face": face, "field": field, "gas": gas}[a.cmd](a)
 
 
 if __name__ == "__main__":

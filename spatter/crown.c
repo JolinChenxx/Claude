@@ -1,7 +1,8 @@
 /* Spatter v0 (panel 1215): axisymmetric two-phase VOF of the Cu melt pool driven by the plume pressure (one-way).
  *
  * Basilisk C (http://basilisk.fr). Build: qcc -O2 -Wall crown.c -o crown -lm  (add -fopenmp for threads)
- * Run:   ./crown drive.bin melt_history.csv [maxlevel=12] [t_end_ns=800] [A|B] [H_A_um=2] [rho_gas=1]
+ * Run:   ./crown drive.bin melt_history.csv [maxlevel=12] [t_end_ns=800] [A|B|C] [H_A_um=2] [rho_gas=1]
+ *        mode C also needs env CROWN_GAS (gas table, NaN = wall) and CROWN_CRATER (it15 crater.txt); see load_gas()
  *
  * Units: length 1 um, velocity 100 m/s, density 8000 kg/m^3 (liquid Cu = 1)
  *        -> time 10 ns, pressure rho U^2 = 80 MPa.
@@ -89,6 +90,70 @@ static double drive (double ts, double zum, double rum) { /* ts in s, z r in um 
   return s;
 }
 
+/* mode C (panel 1216 W3, PREREG S-v1 mode-C amendment): hybrid pressure. Below the original face (x < 0), the face
+   drive as in mode A. Above it, the it15 gas pressure on the GAS SIDE of the interface: march from the interface
+   along its unit normal (pointing into the gas) in steps of MC_STEP um up to MC_LMAX um, and take the first point
+   where the PLUTO gas is valid. Frame: z_P = z_V + D_P(t), with D_P from the it15 crater.txt. Wall cells are NaN in
+   the gas table. No valid gas point: zero pressure, booked in modeC.log. Never clamped to a nearby row.
+   Gas table: env CROWN_GAS (same binary layout as the drive, NaN = wall). Crater: env CROWN_CRATER (t_ns D_um R_um). */
+#define MC_STEP 0.25
+#define MC_LMAX 8.0
+static int gnt, gnz, gnr;
+static double gt0, gdt, gz0, gdz, gr0, gdr;
+static double * G = NULL;
+static int ncr = 0;
+static double crt[8192], crD[8192];
+static double A_tot = 0., A_bad = 0., A_face = 0.;     /* interface area above the face: total, invalid; below face */
+
+static void load_gas (void) {
+  const char * fn = getenv ("CROWN_GAS"), * fc = getenv ("CROWN_CRATER");
+  if (!fn || !fc) { fprintf (stderr, "mode C needs CROWN_GAS and CROWN_CRATER\n"); exit (1); }
+  FILE * fp = fopen (fn, "rb");
+  if (!fp) { perror (fn); exit (1); }
+  double h[9];
+  if (fread (h, sizeof(double), 9, fp) != 9) { fprintf (stderr, "bad gas header\n"); exit (1); }
+  gnt = h[0], gnz = h[1], gnr = h[2]; gt0 = h[3]; gdt = h[4]; gz0 = h[5]; gdz = h[6]; gr0 = h[7]; gdr = h[8];
+  size_t n = (size_t) gnt*gnz*gnr;
+  G = malloc (n*sizeof(double));
+  if (fread (G, sizeof(double), n, fp) != n) { fprintf (stderr, "short gas file\n"); exit (1); }
+  fclose (fp);
+  fp = fopen (fc, "r");
+  if (!fp) { perror (fc); exit (1); }
+  while (ncr < 8192 && fscanf (fp, "%lf %lf %*f", &crt[ncr], &crD[ncr]) == 2) ncr++;
+  fclose (fp);
+  fprintf (stderr, "mode C: gas table %d x %d x %d (dz %g dr %g um, dt %g ns), crater %d rows\n", gnt, gnz, gnr, gdz, gdr,
+           gdt*1e9, ncr);
+}
+
+static double crater_DP (double tns) {
+  if (ncr == 0 || tns <= crt[0]) return ncr ? crD[0] : 0.;
+  for (int n = 1; n < ncr; n++)
+    if (tns <= crt[n]) return crD[n-1] + (tns - crt[n-1])/(crt[n] - crt[n-1])*(crD[n] - crD[n-1]);
+  return crD[ncr-1];
+}
+
+/* gas excess pressure (Pa) at PLUTO (z, r) and time ts (s): trilinear over valid corners only. Returns 0 and
+   sets *ok = 0 if all corners are walls or z < 0; outside the table (far field) it returns 0 with *ok = 1. */
+static double gas (double ts, double zP, double r, int * ok) {
+  *ok = 1;
+  if (zP < 0.) { *ok = 0; return 0.; }
+  double a = (ts - gt0)/gdt, b = (zP - gz0)/gdz, c = (r - gr0)/gdr;
+  if (b > gnz - 1.000001 || c > gnr - 1.000001) return 0.;
+  if (a < 0) a = 0; if (a > gnt - 1.000001) a = gnt - 1.000001;
+  if (b < 0) b = 0; if (c < 0) c = 0;
+  int i = a, j = b, k = c; double wa = a - i, wb = b - j, wc = c - k, s = 0., ws = 0.;
+  for (int di = 0; di < 2; di++)
+    for (int dj = 0; dj < 2; dj++)
+      for (int dk = 0; dk < 2; dk++) {
+        double v = G[((size_t)(i + di)*gnz + (j + dj))*gnr + (k + dk)];
+        if (isnan (v)) continue;
+        double w = (di ? wa : 1 - wa)*(dj ? wb : 1 - wb)*(dk ? wc : 1 - wc);
+        s += w*v; ws += w;
+      }
+  if (ws < 1e-12) { *ok = 0; return 0.; }
+  return s/ws;
+}
+
 /* melt history: t_ns, D_m, R_m (non-decreasing enforced) */
 static int nm = 0;
 static double * mt, * mD, * mR;
@@ -129,7 +194,8 @@ int main (int argc, char * argv[]) {
   if (argc > 6) H_A = atof (argv[6]);
   if (argc > 7) rho_gas = atof (argv[7]);
   if (mode == 'B' && nz < 2) { fprintf (stderr, "mode B needs a (t, z, r) drive (nz > 1)\n"); return 1; }
-  if (mode == 'A' && nz != 1) { fprintf (stderr, "mode A needs a face drive (nz = 1)\n"); return 1; }
+  if ((mode == 'A' || mode == 'C') && nz != 1) { fprintf (stderr, "modes A and C need a face drive (nz = 1)\n"); return 1; }
+  if (mode == 'C') load_gas ();
   tend_nd = t_end_ns*1e-9/UT;
   size (LDOM);
   origin (-16., 0.);
@@ -164,10 +230,33 @@ event acceleration (i++) {
   bool fresh = !f.phi.i;
   if (fresh) { scalar phi = new scalar; f.phi = phi; }
   scalar phi = f.phi;
-  foreach() {
+  double At = 0., Ab = 0., Af = 0.;
+  A_tot = A_bad = A_face = 0.;
+  foreach(reduction(+:At) reduction(+:Ab) reduction(+:Af)) {
     bool itf = interfacial (point, f) && !solid[];
     double pe = 0.;
-    if (itf)
+    if (itf && mode == 'C') {
+      if (x < 0.) {
+        pe = drive (t*UT, 0., y)/UP;
+        Af += Delta*y;
+      }
+      else {
+        coord n = interface_normal (point, f);
+        double nn = sqrt (sq(n.x) + sq(n.y));
+#ifdef MC_DEBUG
+        if (i < 2 && y < 3.) fprintf (stderr, "MC_DEBUG i %d x %g y %g f %g n %g %g\n", i, x, y, f[], n.x, n.y);
+#endif
+        int ok = 0;
+        double v = 0., DP = crater_DP (t*UT*1e9);
+        if (nn > 0.)
+          for (double sd = MC_STEP; sd <= MC_LMAX + 1e-9 && !ok; sd += MC_STEP)
+            v = gas (t*UT, x + sd*n.x/nn + DP, fabs (y + sd*n.y/nn), &ok);
+        pe = ok ? v/UP : 0.;
+        At += Delta*y;
+        if (!ok) Ab += Delta*y;
+      }
+    }
+    else if (itf)
       pe = ((mode == 'A') ? (x < H_A ? drive (t*UT, 0., y) : 0.) : drive (t*UT, x, y))/UP;
     if (fresh)
       phi[] = itf ? pe : nodata;
@@ -176,6 +265,17 @@ event acceleration (i++) {
     else if (itf && pe != 0.)
       phi[] = pe;                      /* astra 1215-A N1: allocated but undefined here, own contribution valid */
   }
+  A_tot = At; A_bad = Ab; A_face = Af;
+}
+
+/* mode C ledger every 1 ns: interface length-weighted area (sum Delta*r, um^2 / 2pi) above the face, the invalid
+   part, and the part below the face */
+event modeC_log (t += 0.1; t <= tend_nd) {
+  if (mode != 'C') return 0;
+  static FILE * fp = NULL;
+  if (!fp) { fp = fopen ("modeC.log", "w"); fprintf (fp, "t_ns D_P_um A_above A_invalid frac_invalid A_below\n"); }
+  fprintf (fp, "%g %g %g %g %g %g\n", t*UT*1e9, crater_DP (t*UT*1e9), A_tot, A_bad, A_tot > 0. ? A_bad/A_tot : 0., A_face);
+  fflush (fp);
 }
 
 /* astra 1215-A B1: impermeable frozen copper. This user event runs before centered.h's projection (declared last):

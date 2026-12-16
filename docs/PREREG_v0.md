@@ -1185,3 +1185,21 @@ Adopted from astra 1216-C (docs/astra_reviews.md). This is the first step of the
     - Any VOF liquid above the face at r < R (for example the axis jet) is wall at z_P ≥ D_P.
     - The dish-shaped cavity is not represented. This is a declared limitation, left to S-v1b (surface-following source).
   - **Wall velocity:** at faces of control-solid cells it is zero; at faces of VOF-liquid cells it is the liquid velocity of the nearest interface segment.
+
+## S-v1 mode C: whole-interface gas pressure (panel 1216 W3; registered 2026-12-16 ~22:00 UTC+8, before any result)
+1. **Pressure on the VOF interface:**
+   - Below the original face (z_V < 0, inside the pushed-in crater): the it15 face drive, exactly as mode A.
+   - Above the face: the it15 gas pressure on the gas side of the interface. Start at the interface cell, march along the unit interface normal (Basilisk interface_normal, which points into the gas; checked: n = (+1, 0) above a flat liquid) in steps of 0.25 µm up to 8 µm. Take the first point where the PLUTO gas is valid: trilinear interpolation over non-wall corners only.
+   - **No valid point:** zero pressure, booked in modeC.log as an invalid area fraction. Never clamped to a nearby row.
+   - This replaces the arbitrary H_A of mode A.
+2. **Frame:** z_P = z_V + D_P(t), with D_P(t) from the it15 crater.txt (PREREG S-v1a amendment A).
+3. **Gas table:** scripts/spatter_drive.py gas, built from results/T100/it15_p_window.npz (all 321 dbl, 0–800 ns).
+   - Excess over 1 atm, floored at 0, the same convention as field mode.
+   - Uniform grid 0.5 µm × 0.5 µm × 2.5 ns over z_P ≤ 400 µm and r ≤ 200 µm. Outside the table, the excess is 0.
+   - The it15 v1x3b ring wall is reconstructed analytically: R ≤ r < R + max(D, 0.5 µm), z_P < D, crown height 0. This was verified on the T100 527.5 ns snapshot, where the wall cells hold T = 293 K and v = 0 exactly. Wall points are NaN.
+4. **Members:** X and F face drives (Linux, bvrop8c build), 0.125 µm, ρ_gas = 1, OMP 8, CROWN_FIELDS=2, 800 ns.
+5. **Gate before production:**
+   - The test case (L10, 100 ns) runs in modes A and C. Mode C must run without NaN or crash.
+   - The modeC.log invalid fraction must be reported.
+   - **Kill:** if the time-averaged invalid fraction of the above-face interface exceeds 20% over 50–800 ns in production, mode C is reported as not established and is not used for the height claim.
+6. **Reported, not selected:** spatter metrics (rise, RMSE, plateau, H_vis) and the composite. Label C; no adjustment to agreement.
