@@ -135,3 +135,11 @@ Read-only snapshot of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact o
 | F_L12_as5 | none | absent (finished) | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2026-12-16 15:46:28 | 2 |
 
 No simulation, process, or run directory was changed.
+
+## T098 completion update — 2026-12-17 03:49 +08:00
+
+- X_L12_rg05 (PID 3201, /home/linuxuser/runs/T095/X_L12_rg05) is absent from WSL ps. Detached un.out ends with # Quadtree, 8085 steps, 540928 CPU, 6.833e+04 real, 5.86e+03 points.step/s, 41 var, and final crown.log row is 800 1198.31 89.9375 9.5865 34 0.3125 8.24002 10.6875 1674.92 0.00265316 18.6875. Exact count of warning: convergence for u.x not reached in un.err: 104. The retained detached-run metadata has no numeric exit-code field.
+- Copied only crown.log, acets_*.dat, and pieces_*.dat to esults/T095/X_L12_rg05/. Every copied file passed byte comparison against its WSL source. crown.log SHA-256 on source and copy: eac165e1623a1f640974ae8171e0f5c559f77743edc87f96b9b1e9c4f1e479f5.
+- Render command, using D:\sim_tools\envs\lipsim\python.exe with msys64 entries removed from PATH: python scripts/spatter_render.py --vof results/T095/X_L12_rg05 --label "X_L12_rg05 (0.125 um)" --tag X_L12_rg05 --out results/T095/figs. It generated the morphology and crater-zoom figures, then exited 1 at 2b because esults\\T095\\X_L12_rg05\\fields_near_0110.bin is absent. No fields were copied.
+- Metrics command, in the same environment: python scripts/spatter_metrics.py 'X_L12_rg05 0.125=results/T095/X_L12_rg05/crown.log'. Results: digitised Fig. 4e1 OLS 130-440 ns = 293.3 m/s; rise = 95.5 m/s; RMSE = 52.6 um; plateau slope = 151.4 m/s; plateau residual = -96.1 um; log end = 772 ns (experiment clock). Full stdout is saved in esults/T095/X_L12_rg05/metrics.txt.
+- All four T098 members are terminal and reported. X_L12_rg2 completed at 800 ns with 0 warnings; X_L12_as5 completed at 800 ns with 0 warnings; F_L12_as5 completed at 800 ns with 2 warnings. Their completion rows, outputs, metrics, and render failures are recorded in earlier T098 updates above. No L13 run was accessed or changed.
