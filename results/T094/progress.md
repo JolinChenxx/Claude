@@ -405,3 +405,6 @@ Range run metadata checked under D:\sim_runs\T094\range (10 members). No new row
 | X_L12 | 800 1191.55 81.8125 9.53237 28 0.4375 9.0435 10.6875 1674.19 0.00267396 11.6875 | 2026-12-15 08:45:43 | finished (exit 0) |
 
 Related T094 imaging job metadata checked: T094_C2X PID 20968, exit 0; T094_C2F PID 17820, exit 0. No simulation was started, stopped, or modified.
+## Scheduled read-only progress snapshot 2026-12-16 13:21:24 +08:00
+
+Read-only T094 range snapshot. All 10 range members retain the same final crown.log rows, timestamps, and exit states recorded in the 2026-12-16 11:22:09 snapshot above. Each run's exitcode.txt and crown.log were checked again. No new rows or metadata changes were observed.

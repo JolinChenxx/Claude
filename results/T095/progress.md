@@ -76,3 +76,18 @@ No run directories or simulation processes were modified.
 - Copied only `crown.log`, `facets_*.dat`, and `pieces_*.dat` to `results/T095/X_L12_rg2/`. SHA-256 verification passed for every copied file against the WSL source.
 - Render command: `python scripts/spatter_render.py --vof results/T095/X_L12_rg2 --label "X_L12_rg2 (0.125 um)" --tag X_L12_rg2 --out results/T095/figs`. It generated `F1_morphology.png` and `F1b_crater_zoom.png`, then failed in `f2b` because `results/T095/X_L12_rg2/fields_near_0110.bin` is absent. The requested copy set excludes fields files, so no fields were copied.
 - Metrics command: `python scripts/spatter_metrics.py 'X_L12_rg2 0.125=results/T095/X_L12_rg2/crown.log'`. Output: digitised Fig. 4e1 OLS 130–440 ns = 293.3 m/s; X_L12_rg2 rise = 84.7 m/s, RMSE = 55.3 um, plateau slope = 104.1 m/s, plateau residual = -105.7 um, log end = 772 ns (experiment clock).
+
+## Scheduled read-only progress snapshot 2026-12-16 13:21:24 +08:00
+
+Read-only WSL2 Ubuntu-24.04 snapshot. Warning counts are exact occurrences of `warning: convergence for u.x not reached` in each run's `run.err`. Process state and PID are from `ps`.
+
+| Run | PID | ps state | Current final `crown.log` row | Log timestamp (+08:00) | Warning count |
+|---|---:|---|---|---|---:|
+| X_L13 | 1201 | Rsl (running) | `215 1059.21 24.5938 8.47369 17 13.0312 2.80208 8.65625 1364.27 0.0038514 21.9062` | 2026-12-16 12:50:17 | 240 |
+| F_L13 | 1202 | Rsl (running) | `199 1014.55 60.8438 8.11642 39 13.5312 3.57055 8.09375 1339.85 0.00301818 18.7812` | 2026-12-16 12:51:08 | 23 |
+| X_L12_rg05 | 3201 | Rl (running) | `230 1083.82 24.3125 8.67057 21 14.9375 2.90885 8.8125 1390.93 0.00265241 22.8125` | 2026-12-16 13:18:26 | 1 |
+| X_L12_rg2 | 3208 | absent (finished) | `800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875` | 2026-12-16 11:48:42 | 0 |
+| X_L12_as5 | 3334 | Rl (running) | `271 1143.72 27.6875 9.14975 21 15.8125 4.18305 9.3125 1443.13 0.00249399 25.0625` | 2026-12-16 13:19:17 | 0 |
+| F_L12_as5 | 3341 | Rl (running) | `477 1311.81 169.562 10.4945 72 3.0625 9.01987 10.9375 1588.76 0.000983294 18.9375` | 2026-12-16 13:20:32 | 1 |
+
+No simulation or run directory was modified.
