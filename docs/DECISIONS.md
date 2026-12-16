@@ -1782,3 +1782,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - The X and F rise rates are insensitive to the regularisation/solid-alpha choices tested.
   - The f2b render failures are expected: fields were excluded by the card.
 - **T103.** The main WSL had only X_L13/F_L13 running, about 16 of 64 vCPU. Following the user's "use all the compute", it now adds X_L13_mC and F_L13_mC as the grid-convergence pair of the registered mode C configuration. Same inputs, sha256-checked against the bvrop8c production table. This is not a new mechanism, so no new PREREG. The convergence result is for M2. A partial is due 12-18 08:00 for M1.
+
+## 2026-12-17 04:20: T100 closed; T103 launch verified
+- **T100 accepted.**
+  - The snapshots now carry n_e from the run's EOS table, which W2 needs.
+  - The wall arrays are zero placeholders, as expected. Mode C never used them: it masks walls with NaN in the gas table and rejects in-ring points analytically from crater.txt.
+- **T103 launch checked.**
+  - The gas table sha256 matches the bvrop8c production table (99987255…).
+  - The source matches ce34aeab….
+  - The crater sha256 differs (047c97… against 281d2dae…). This is only CRLF line endings: the CRLF conversion of the repo file reproduces 047c97…. fscanf parsing is unaffected, and the identical gas sha confirms the same values.
