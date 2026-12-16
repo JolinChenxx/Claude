@@ -1759,4 +1759,4 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 ## 2026-12-16 23:10: VOF mode C production launched (panel 1216 W3)
 - **Runs:** X_L12_mC and F_L12_mC on bvrop8c (schtasks crown_T095_bv5): 0.125 µm, OMP 8, CROWN_FIELDS=2, CROWN_POOLGEOM=2.
 - **Inputs:** gas table /root/T095/gas_it15.bin (sha256 99987255…), crown source sha256 ce34aeab… (commit 1a52476e).
-- **Review status:** launched while astra 1216-E round 2 is pending. The runs will be discarded if it reports a remaining blocker. Results are not used before the review clears.
+- **Review status:** astra 1216-E round 2 (23:09) reports no remaining blocker; the runs stand.
