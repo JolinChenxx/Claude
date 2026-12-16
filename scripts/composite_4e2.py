@@ -11,6 +11,13 @@ Channels:
     Branch D (declared, diagnostic): a detached ring (pieces file) is a Rayleigh-Plateau broken ring of drops that
       occupies 0.42 of its circumference. That is d/lambda = 1.89*2a / 9.02a: Rayleigh-Plateau drop diameter
       1.89*2a, spacing 9.02a. So a ray crossing it is blocked with probability 0.42 instead of 1.
+    Ring geometry (fix 2026-12-17): a detached piece of volume V at radius r0 is a ring whose tube cross-section radius
+      is a_t = sqrt(V / (2 pi^2 r0)), not the sphere-equivalent a_eq of the whole ring (which overstated the band
+      thickness 5-9x). Pieces near the axis (r0 < 2 a_eq) stay spheres of radius a_eq.
+    Branch R (drop realisation, display default): each detached ring is broken into N = round(2 pi r0 / (9.02 a_t))
+      drops of equal volume V/N (sphere radius r_d), evenly spaced in azimuth with a random phase (fixed seed per
+      piece label), and each 3D drop is projected as an opaque disc at x = r0 cos(theta). Same Rayleigh-Plateau
+      statistics as D, but as drops instead of an averaged band.
   Fine raster at 0.25 um, integrated over camera pixels (10.72 um). Displayed as transmission (1 = no shadow).
   H_vis = the highest pixel row whose mean extinction (1 - transmission) is >= 0.1 (PREREG W1 definition, draft).
   Shock shadow: the transverse Laplacian of the line-of-sight integrated refractive index (Gladstone-Dale air)
@@ -67,11 +74,30 @@ def shadow_fine(vof: Path, t_solver: float, W: float, Z: float, branch="T"):
         for p in det:
             keep &= np.hypot(pts[:, 0] - p[2], pts[:, 1] - p[3]) > p[6] + 0.25
         P = pts[keep]
-        for p in det:                                      # broken rings of drops
-            z0, r0, a = p[2], p[3], max(p[6], 0.05)
-            j0, j1 = int(max(z0 - a, 0) / H), int(min(z0 + a, Z) / H) + 1
-            for j in range(j0, min(j1, nz)):
-                ext[j, np.abs(xc) <= r0 + a] = np.maximum(ext[j, np.abs(xc) <= r0 + a], OCC_D)
+        zc = (np.arange(nz) + 0.5) * H
+        for p in det:
+            V, z0, r0, aeq = p[1], p[2], p[3], max(p[6], 0.05)
+            if r0 < 2 * aeq:                               # on-axis blob: one sphere
+                drops = [(0.0, aeq)]
+            else:
+                at = np.sqrt(V / (2 * np.pi ** 2 * r0))
+                if branch == "D":                          # averaged broken ring, tube radius a_t
+                    j0, j1 = int(max(z0 - at, 0) / H), int(min(z0 + at, Z) / H) + 1
+                    for j in range(j0, min(j1, nz)):
+                        m = np.abs(xc) <= r0 + at
+                        ext[j, m] = np.maximum(ext[j, m], OCC_D)
+                    continue
+                n = max(1, int(round(2 * np.pi * r0 / (9.02 * at))))
+                rd = (3 * V / n / (4 * np.pi)) ** (1 / 3)
+                ph = np.random.default_rng(int(p[0]) * 7919 + k).uniform(0, 2 * np.pi)
+                drops = [(r0 * np.cos(ph + 2 * np.pi * i / n), rd) for i in range(n)]
+            for x0, rr in drops:                           # opaque disc projection of each sphere
+                j0, j1 = int(max(z0 - rr, 0) / H), min(int(min(z0 + rr, Z) / H) + 1, nz)
+                i0, i1 = max(int((x0 - rr + W) / H), 0), min(int((x0 + rr + W) / H) + 1, nx)
+                if j1 <= j0 or i1 <= i0:
+                    continue
+                dz, dx = zc[j0:j1, None] - z0, xc[None, i0:i1] - x0
+                ext[j0:j1, i0:i1] = np.maximum(ext[j0:j1, i0:i1], (dz ** 2 + dx ** 2 <= rr ** 2).astype(float))
     zi = (P[:, 0] / H).astype(int)
     ok = (zi >= 0) & (zi < nz)
     Rout = np.full(nz, -1.0)
@@ -157,7 +183,7 @@ def main(argv=None):
     g = camera.gain_for_reference(fr[min(fr, key=lambda t: abs(t - 300))], float(np.interp(300, exp.t_ns, exp.L)))
     a.out.mkdir(parents=True, exist_ok=True)
     log = np.genfromtxt(a.vof / "crown.log", names=True)
-    fig, ax = plt.subplots(3, len(times), figsize=(2.9 * len(times), 9.6))
+    fig, ax = plt.subplots(4, len(times), figsize=(2.9 * len(times), 12.4))
     rows = []
     for c, te in enumerate(times):
         tt = min(fr, key=lambda t: abs(t - te))
@@ -165,19 +191,19 @@ def main(argv=None):
         nzp, nxp = img.shape
         W, Z = nxp * UMPX / 2, nzp * UMPX
         sh = {}; fine = {}
-        for br in ("T", "D"):
+        for br in ("T", "D", "R"):
             e, k = shadow_fine(a.vof, te + OFF, W, Z, br)
             sh[br] = to_pixels(e, nzp, nxp); fine[br] = e
-        f8 = 8                                             # display raster 2 um
-        eD = fine["D"]; nz8, nx8 = eD.shape[0] // f8, eD.shape[1] // f8
+        f8 = 4                                             # display raster 1 um
+        eD = fine["R"]; nz8, nx8 = eD.shape[0] // f8, eD.shape[1] // f8
         disp = eD[: nz8 * f8, : nx8 * f8].reshape(nz8, f8, nx8, f8).mean(axis=(1, 3))[::-1]
         row = log[np.argmin(abs(log["t_ns"] - (te + OFF)))]
-        hv_T, hv_D = h_vis(sh["T"]), h_vis(sh["D"])
+        hv_T, hv_D, hv_R = h_vis(sh["T"]), h_vis(sh["D"]), h_vis(sh["R"])
         # plume bottom at grayscale 80 on the axis column band (main component: lowest row >= 80 below the peak)
         col = img[:, nxp // 2 - 1: nxp // 2 + 2].max(axis=1)
         above = np.nonzero(col >= 80)[0]
         b80 = (nzp - above.max() - 1) * UMPX if len(above) else np.nan
-        rows.append((te, k, tt, row["H_um"], row["H_conn_um"], hv_T, hv_D, b80))
+        rows.append((te, k, tt, row["H_um"], row["H_conn_um"], hv_T, hv_D, hv_R, b80))
         ext = [-W, W, 0, Z]
         ext2 = [-nx8 * f8 * H / 2, nx8 * f8 * H / 2, 0, nz8 * f8 * H]
         zs = np.nan
@@ -200,23 +226,29 @@ def main(argv=None):
         for r_ in range(3):
             ax[r_, c].set_xlim(-450, 450); ax[r_, c].set_ylim(0, 600)
             ax[r_, c].tick_params(labelsize=6)
-        ax[2, c].axhline(hv_D, color="c", lw=0.6, ls="--")
+        ax[2, c].axhline(hv_R, color="c", lw=0.6, ls="--")
+        zw, zz = 150.0, 150.0                              # zoom: liquid only, native 0.25 um raster
+        eR = fine["R"]; i0, i1 = int((W - zw) / H), int((W + zw) / H); jz = int(zz / H)
+        ax[3, c].imshow(1 - eR[:jz, i0:i1][::-1], cmap="gray", vmin=0, vmax=1, extent=[-zw, zw, 0, zz], interpolation="nearest")
+        ax[3, c].axhline(hv_R, color="c", lw=0.6, ls="--")
+        ax[3, c].set_xlim(-zw, zw); ax[3, c].set_ylim(0, zz); ax[3, c].tick_params(labelsize=6)
         if np.isfinite(b80):
             ax[2, c].axhline(b80, color="lime", lw=0.6, ls=":")
         rows[-1] = rows[-1] + (zs,)
-    ax[0, 0].set_ylabel("synthetic shadowgraph\n(shock + liquid D)\nz (um)", fontsize=8); ax[1, 0].set_ylabel(f"emission band b\n({a.img_tag})", fontsize=8)
-    ax[2, 0].set_ylabel("composite (Fig. 4e2 style)\ncyan H_vis(D), green B80", fontsize=8)
+    ax[0, 0].set_ylabel("synthetic shadowgraph\n(shock + liquid R: drops)\nz (um)", fontsize=8); ax[1, 0].set_ylabel(f"emission band b\n({a.img_tag})", fontsize=8)
+    ax[2, 0].set_ylabel("composite (Fig. 4e2 style)\ncyan H_vis(R), green B80", fontsize=8)
+    ax[3, 0].set_ylabel("zoom: liquid shadow R\n(0.25 um raster, drops)\nz (um)", fontsize=8)
     shock_note = ("shock shadow: not included" if a.shock is None else
                   "shock: -laplacian of the Abel-projected Gladstone-Dale refractivity of the it15 gas (display-normalised)")
     fig.suptitle(f"Synthetic Fig. 4e2-style composite [C], {a.label}", fontsize=10)
-    fig.text(0.5, 0.012, f"{a.label or 'VOF'} liquid (revolved, opaque; shown: branch D, detached rings as broken drop rings, 2 um raster; metrics in table for T and D) over it15 band-b emission; 1 px = {UMPX} um; "
+    fig.text(0.5, 0.012, f"{a.label or 'VOF'} liquid (revolved, opaque; shown: branch R, each detached ring realised as its Rayleigh-Plateau drops (random azimuthal phase, fixed seed), 1 um raster; metrics in table for T, D and R) over it15 band-b emission; 1 px = {UMPX} um; "
              f"experiment clock = solver - 28 ns; VOF nearest 10 ns snapshot. {shock_note}.", ha="center", fontsize=6, color="0.3", wrap=True)
     fig.tight_layout(rect=(0, 0.03, 1, 0.96))
     fig.savefig(a.out / "composite_4e2.png", dpi=170); plt.close(fig)
     with open(a.out / "composite_metrics.md", "w") as fp:
-        fp.write("| exp t (ns) | VOF solver ns | img t | H_any (um) | H_conn (um) | H_vis T (um) | H_vis D (um) | B80 axis (um) | shock axis (um) |\n|---|---|---|---|---|---|---|---|---|\n")
+        fp.write("| exp t (ns) | VOF solver ns | img t | H_any (um) | H_conn (um) | H_vis T (um) | H_vis D (um) | H_vis R (um) | B80 axis (um) | shock axis (um) |\n|---|---|---|---|---|---|---|---|---|---|\n")
         for r in rows:
-            fp.write("| %d | %d | %d | %.1f | %.1f | %.1f | %.1f | %.1f | %.0f |\n" % r)
+            fp.write("| %d | %d | %d | %.1f | %.1f | %.1f | %.1f | %.1f | %.1f | %.0f |\n" % r)
     print(open(a.out / "composite_metrics.md").read())
 
 

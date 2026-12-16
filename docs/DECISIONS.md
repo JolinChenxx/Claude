@@ -1826,3 +1826,15 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - X_L12_mC complete;
   - X_L11_mC and F_L11_mC complete (800 ns, no crash at L11);
   - F_L12_mC to 262 ns.
+
+## 2026-12-17 08:10: composite renderer: ring-thickness fix and drop-realisation branch R (user question on "rows of black lines")
+- **User question.** In the composite, the spatter looks like horizontal black lines rather than fluid or drops.
+- **Cause 1 (geometry, real).** In the axisymmetric VOF every detached piece is a ring around the axis. Seen side-on, a ring projects to a horizontal segment of half-length r0.
+- **Cause 2 (bug).** composite_4e2.py used a_eq, the sphere-equivalent radius of the whole ring, as the ring's tube half-thickness. The true tube radius is a_t = sqrt(V/(2π² r0)), about 0.4 µm against a_eq ≈ 3.6 µm for the largest X ring at 790 ns. The bands were 5–9× too thick, and H_vis(D) was inflated.
+- **Fix.**
+  - Branch D now uses a_t.
+  - New branch R breaks each ring into its Rayleigh–Plateau drops: N = round(2π r0 / 9.02 a_t) drops of equal volume, even azimuthal spacing, random phase with a fixed seed. Each drop is projected as an opaque disc.
+  - R is the display default.
+  - A fourth row shows the liquid at 0.25 µm (±150 µm × 0–150 µm), where the individual drops are visible.
+- **Corrected H_vis.** The table has T, D and R. For X mode C at exp 150/210/330/500/760 ns: D = 10.7/21.4/21.4/42.9/64.3 µm (before: 32/43/64/86/107); R = 32/43/43/54/64.
+- **Limit (honest).** Drops from one ring all sit at the same height, so the image still shows rows of drops. The model has no 3D, non-axisymmetric scatter in drop velocity. A 3D VOF at 0.125 µm is out of reach. Any added random dispersion would be a free parameter, so none is added. The planned parcel module (W7) gives detached drops their own trajectories (drag, evaporation), which spreads them only slightly.

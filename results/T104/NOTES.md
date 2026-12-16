@@ -42,3 +42,16 @@
 - **F_L11_mC.** Complete with no crash: rise 439 m/s, residual +49 µm. It matches F_L12_mC within a few µm up to 234 ns.
 - **F_L12 mode C.** Diverges deterministically at about 262 ns, independent of the dt cap. Diagnosis is running in F_L12_mC_diag (CROWN_DIAG). Details in docs/DECISIONS.md 07:20.
 - **Figure:** fig/height_vs_4e1_L11L12.png.
+
+## Update 08:10: H_vis corrected (ring tube thickness) and branch R (drop realisation)
+See docs/DECISIONS.md 08:10. The H_vis table above used the old branch D, whose ring thickness was 5–9× too large. Corrected values (µm) at exp 150/210/330/500/760 ns:
+
+| run | H_vis T | H_vis D (fixed) | H_vis R (drops) |
+|---|---|---|---|
+| X mode C | 32/43/43/64/64 | 10.7/21.4/21.4/42.9/64.3 | 32/43/43/54/64 |
+| X S-v0 | 21/32/32/54/86 | 21/21/32/43/43 | 21/21/32/54/86 |
+| F S-v0 | 32/54/96/150/236 | 32/54/96/150/225 | 32/54/96/150/225 |
+
+Figures:
+- fig/X_mC, fig/X_Sv0 and fig/F_Sv0, file composite_4e2.png;
+- row 4 is the 0.25 µm liquid zoom.
