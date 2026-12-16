@@ -360,3 +360,19 @@ Read-only snapshot of the live WSL runs. Copied and SHA-256 verified crown.log p
 | F_L13 | 192 983.059 56.6562 7.86447 34 12.4062 3.51579 7.84375 1310.82 0.00301818 18.7188 | 4 (latest residual 0.00117514; tolerance 0.001) | running, PID 1202, OMP=8 |
 
 Snapshot files: esults/T095/X_L13_partial/ and esults/T095/F_L13_partial/. The 05:22 and 07:21 snapshot headings did not include L13 rows; no contemporaneous row copies were archived, so those historical rows are not reconstructed. Include both L13 rows and warning counts in each subsequent two-hour progress update; repeat the file snapshot at 11:00 +08:00 for the noon check.
+## Snapshot 2026-12-16 09:22:32 +08:00 (Asia/Shanghai)
+
+Read-only snapshot of all T094 range runs. Job state is from each run's `exitcode.txt`; log timestamps are the `crown.log` modification times.
+
+| Range member | Current final `crown.log` line | Log timestamp (+08:00) | Job state |
+|---|---|---|---|
+| F_L11 | `800 1302.52 280.625 10.4202 32 0.875 8.13672 11.125 1675.84 0.00324387 27.125` | 2026-12-15 03:21:43 | finished (exit 0) |
+| F_L12 | `195 995.065 57.4375 7.96052 32 41.4375 2.7818 7.6875 1327.32 0.00100771 22.4375` | 2026-12-15 09:19:52 | finished (exit 134) |
+| F_L12_retry | `195 995.065 57.4375 7.96052 32 41.4375 2.7818 7.6875 1327.32 0.00100771 22.4375` | 2026-12-15 10:00:45 | finished (exit 134) |
+| X_L10 | `800 1231.19 0.25 9.84956 2 0.25 0.785765 9.75 1696.42 0.00885251 11.25` | 2026-12-15 02:47:01 | finished (exit 0) |
+| X_L11 | `800 1205.04 1.125 9.64028 5 1.125 1.22557 10.625 1676.85 0.00324958 36.875` | 2026-12-15 03:04:44 | finished (exit 0) |
+| X_L11_HA1 | `800 1251.14 0.875 10.0091 7 0.875 1.26648 10.625 1676.97 0.00324948 35.625` | 2026-12-15 03:06:17 | finished (exit 0) |
+| X_L11_HA4 | `800 1204.29 1.125 9.63434 5 1.125 1.22647 10.625 1676.97 0.00324966 37.125` | 2026-12-15 03:10:35 | finished (exit 0) |
+| X_L11_rg05 | `800 1233.58 1.125 9.86867 12 1.125 1.81584 10.625 1679.48 0.00528055 38.125` | 2026-12-15 03:20:56 | finished (exit 0) |
+| X_L11_rg2 | `800 1217.68 1.125 9.74146 7 1.125 1.58844 10.625 1677.27 0.00335341 38.125` | 2026-12-15 03:08:40 | finished (exit 0) |
+| X_L12 | `800 1191.55 81.8125 9.53237 28 0.4375 9.0435 10.6875 1674.19 0.00267396 11.6875` | 2026-12-15 08:45:43 | finished (exit 0) |
