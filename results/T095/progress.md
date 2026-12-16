@@ -120,3 +120,18 @@ Read-only check of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact occu
 - Render command, run with the activated `D:\sim_tools\envs\lipsim` environment after removing all msys64 PATH entries: `python scripts/spatter_render.py --vof results/T095/X_L12_as5 --label "X_L12_as5 (0.125 um)" --tag X_L12_as5 --out results/T095/figs`. It created `F1_morphology.png` and `F1b_crater_zoom.png`, then exited 1 with `FileNotFoundError: results\\T095\\X_L12_as5\\fields_near_0110.bin` in `f2b`. No fields files were copied.
 - Metrics command, in the same activated and PATH-cleaned environment: `python scripts/spatter_metrics.py "X_L12_as5 0.125=results/T095/X_L12_as5/crown.log"`. Results: digitised Fig. 4e1 OLS 130-440 ns = 293.3 m/s; X_L12_as5 rise = 88.8 m/s, RMSE = 55.2 um, plateau slope = 117.3 m/s, plateau residual = -102.8 um, log end = 772 ns (experiment clock). Full stdout is saved in `results/T095/X_L12_as5/metrics.txt`.
 - X_L12_rg05 (PID 3201) remains live. At 17:17 +08:00 its latest row is `298 1168.71 31.3125 9.34967 25 18.1875 4.03862 9.5625 1479.9 0.00265305 22.8125`; exact warning count is 71. X_L12_rg2 and F_L12_as5 are terminal and already recorded above. T098 remains in progress.
+
+## Scheduled read-only progress snapshot 2026-12-16 17:22:58 +08:00
+
+Read-only snapshot of all six WSL2 Ubuntu-24.04 runs. Warning counts are exact occurrences of warning: convergence for u.x not reached in each run.err. Log timestamps are local time (+08:00); PID and state come from ps -eo pid,stat,comm,args. X_L13, F_L13, and X_L12_rg05 remain present in ps; the other three are absent.
+
+| Run | PID | ps state | Current final crown.log row | Log timestamp (+08:00) | Warning count |
+|---|---:|---|---|---|---:|
+| X_L13 | 1201 | Rsl (running) | 230 1093.43 26.5938 8.7474 17 14.7188 2.80241 8.84375 1389.07 0.00385142 23.5312 | 2026-12-16 17:13:42 | 320 |
+| F_L13 | 1202 | Rsl (running) | 211 1062.39 67.7812 8.49915 44 12.9062 4.07626 7.71875 1363.51 0.00301818 18.7812 | 2026-12-16 17:19:11 | 38 |
+| X_L12_rg05 | 3201 | Rl (running) | 300 1170.28 31.5625 9.36223 25 18.4375 4.03875 9.5625 1479.91 0.00265305 22.8125 | 2026-12-16 17:21:58 | 74 |
+| X_L12_rg2 | none | absent (finished) | 800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875 | 2026-12-16 11:48:42 | 0 |
+| X_L12_as5 | none | absent (finished) | 800 1210.85 81.5625 9.68683 30 0.3125 8.40932 10.6875 1675.24 0.00249448 25.0625 | 2026-12-16 16:20:25 | 0 |
+| F_L12_as5 | none | absent (finished) | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2026-12-16 15:46:28 | 2 |
+
+No simulation, process, or run directory was changed.
