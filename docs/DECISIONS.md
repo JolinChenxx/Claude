@@ -1734,3 +1734,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - The rate over 3 min afterwards was unchanged within noise.
   - The slowdown is therefore probably the solver time step at this stage (fast thin jets and drops), not scheduling.
 - **Consequence:** batch 2 (addendum 4) will not reach 800 ns before 14:00. The deliverable reports it only as partial early-time replication, or not at all; the members keep running.
+
+## 2026-12-16 16:48: S-v1a geometry export started on bvrop8c (PREREG S-v1a item 3)
+- **Code:** crown.c gained CROWN_POOLGEOM=1 (commit f4207877), which writes pool-connected interface segments and velocity every 1 ns.
+  - It is output only.
+  - Gate (c) at OMP 1 is bitwise identical with the option on and off, and identical to spatter/test/crown_ref_L10_100ns.log.
+  - At OMP 2 the logs differ in the last digit whether or not the option is on (reduction order), so the on/off check must be done at OMP 1.
+- **Build:** /root/T095/crown_pg, sha256 of the source ab86167d…f434.
+- **Runs:** X_L12_pg (primary) and F_L12_pg (bracket), 0.125 µm, H_A 2, ρ_gas 1, OMP 8, CROWN_FIELDS=0. Launched with schtasks crown_T095_bv3.
+- **Use:** these are the Linux geometry inputs for S-v1a. Their crown.log rows should reproduce X_L12_lx and F_L12_lx within cross-run noise.
