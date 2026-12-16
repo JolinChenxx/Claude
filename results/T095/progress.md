@@ -29,3 +29,16 @@
 | F_L12_as5 | 3341 | /home/linuxuser/runs/T095/F_L12_as5 | 9 0 0 0 0 0 0 -0 0 0 0 | 0 |
 
 All six crowns were live at the check; aggregate measured process CPU was about 45/64 core-equivalents.
+
+## T098 progress — 2026-12-16 09:01:57 +08:00
+
+Read-only progress snapshot; all six WSL crowns are still live. Per-process CPU sample sums to about 45.9 core-equivalents out of 64. Warning counts are exact occurrences of `warning: convergence for u.x not reached` in each run's `run.err`.
+
+| Run | PID | Latest crown.log row | Warning count | State |
+|---|---:|---|---:|---|
+| X_L13 | 1201 | `210 1045.45 23.9688 8.36364 17 12.4062 2.80196 8.59375 1351.05 0.00385139 21.4062` | 190 | running |
+| F_L13 | 1202 | `195 996.342 58.4688 7.97074 37 12.9062 3.53558 7.96875 1327.38 0.00301818 18.7188` | 8 | running |
+| X_L12_rg05 | 3201 | `91 259.908 7.5625 2.07926 5 0.5625 1.44691 1.9375 865.277 0.00265066 14.1875` | 0 | running |
+| X_L12_rg2 | 3208 | `118 387.117 11.5625 3.09694 21 1.9375 2.18751 3.1875 1055.91 0.002888 11.5625` | 0 | running |
+| X_L12_as5 | 3334 | `30 3.08519 0.0625 0.0246815 0 0.0625 0 0.1875 128.131 0.000351696 4.9375` | 0 | running |
+| F_L12_as5 | 3341 | `30 2.83973 0.0625 0.0227179 0 0.0625 0 0.1875 128.131 0.000373346 4.9375` | 0 | running |
