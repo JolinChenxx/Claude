@@ -1,4 +1,5 @@
-# T106: S-v1a gate 2.1 disabled-path regression, plus a 109C load snapshot (owner: codex) — status: ready
+# T106: S-v1a gate 2.1 disabled-path regression, plus a 109C load snapshot (owner: codex) — status: runninstarted: 2026-12-17 19:18 +08:00
+g
 The user wants 109C fully used (bvrop8c is being retired). The rules are in docs/PREREG_v0.md "S-v1a amendment B" (gate 2) and astra 1217-D in docs/astra_reviews.md. **Do not touch** X_L13, F_L13, X_L13_mC or F_L13_mC (T103).
 
 1. **Load snapshot first.** Record in results/S-v1a_gates/T106_report.md the current CPU use on Windows and in WSL (cores busy out of 76, and out of 64 in WSL), with the running jobs.
