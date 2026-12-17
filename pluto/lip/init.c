@@ -124,7 +124,16 @@ int lip_is_solid(double r, double z, double t_ns) { return solid_w(r, 0.0, z, t_
    g_time through its sub-stages: a cell that turned solid at a sub-stage had its mass, Cu, momentum and energy pushed
    into Vc, which RKL then overwrote from Uc (pushed content lost); the geometry also flickered between sub-stage times. */
 static double t_wall = -1.0;
-int lip_solid_ij(Grid *grid, int i, int j) { return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], t_wall < 0.0 ? g_time : t_wall); }
+extern int lip_wall_table_on(void);
+extern int lip_wall_solid_committed(int i, int j);
+extern void lip_wall_epoch(Data *d, Grid *grid);
+/* S-v1a step 2: with lip_tables/wall.bin the committed epoch mask (control U VOF) is the geometry; else legacy v1x4 */
+int lip_solid_ij(Grid *grid, int i, int j)
+{
+  if (lip_wall_table_on()) return lip_wall_solid_committed(i, j);
+  return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], t_wall < 0.0 ? g_time : t_wall);
+}
+int lip_control_solid(Grid *grid, int i, int j, double t) { return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], t); }
 
 static int solid_w(double r, double dr, double z, double t_ns)
 {
@@ -188,7 +197,7 @@ static void wall_update(const Data *d, Grid *grid)
   t_done = g_time;
   TOT_LOOP(k, j, i) {
     int s = lip_solid_ij(grid, i, j);
-    if (s && !solid_prev[j][i] && fresh && !first && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND) {
+    if (s && !solid_prev[j][i] && fresh && !first && !lip_wall_table_on() && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND) {
       int jj = j + 1;
       while (jj <= JEND && lip_solid_ij(grid, i, jj)) jj++;
       if (jj <= JEND) {
@@ -219,6 +228,7 @@ void UserDefBoundary(const Data *d, RBox *box, int side, Grid *grid)
 {
   (void)box;
   if (side != 0 || g_inputParam[CROWN_ON] < 0.5) return;
+  lip_wall_epoch((Data *)d, grid);   /* S-v1a: no-op without a wall table; else once per full step */
   wall_update(d, grid);
 }
 
@@ -226,6 +236,7 @@ void UserDefBoundary(const Data *d, RBox *box, int side, Grid *grid)
 void lip_apply_walls(Data *d, Grid *grid)
 {
   if (g_inputParam[CROWN_ON] < 0.5) return;
-  t_wall = g_time;   /* the only place the wall geometry advances (once per full step; Vc -> Uc follows in RKL/hydro) */
+  if (!lip_wall_table_on())
+    t_wall = g_time;   /* legacy: the only place the wall geometry advances (once per full step) */
   wall_update(d, grid);
 }

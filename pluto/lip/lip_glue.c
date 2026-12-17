@@ -204,6 +204,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
   (void)V;
   lip_init();
   if (grid->nproc[JDIR] != 1) { printLog("! LipSource: run with -dec N 1 (full z columns per rank)\n"); QUIT_PLUTO(1); }
+  { extern void lip_wall_epoch(Data *, Grid *); if (g_inputParam[CROWN_ON] > 0.5) lip_wall_epoch(d, grid); }   /* S-v1a */
   int nz = grid->np_int[JDIR];
   if (q_las == NULL) {
     q_las = ARRAY_2D(NX2_TOT, NX1_TOT, double);

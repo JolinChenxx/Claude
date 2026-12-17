@@ -1341,3 +1341,65 @@ Its fix list:
 - **Review:** astra reviews the result.
 
 If none qualifies, F mode C is reported as L11 (complete) plus L12 up to 260 ns.
+
+### S-v1a amendment B (2026-12-17 ~17:00 UTC+8, after astra 1217-B, before any gate run)
+**1. Wall velocity (B6).** At VOF wall cells it is the volume-weighted liquid velocity of the cell (CROWN_POOLGEOM=2 cells), in the PLUTO frame: w_r = u_r, w_z = u_z + dD_P/dt. This replaces "nearest interface segment" in amendment A. Control solid: w = 0, and it takes precedence in the union.
+
+**2. Table and geometry (B3/B5/F4).**
+- Table format v2 is fail closed: magic SV1AWAL2, version 2, coordinate arrays, m/s.
+- Frame k applies on [t0 + (k − ½)dt, t0 + (k + ½)dt).
+- One geometry epoch per full step at step-start time, keyed on the step number. It is immutable through RK2 and RKL.
+- Every mask change is handled by one conservative transaction (wall_move.c header), and the counters are booked.
+- Before any hydro run, preflight every adjacent mask pair, plus the 2 ns subsample. Report covered and uncovered volume, maximum changed-region thickness, isolated cells, components without donors, and the maximum directional displacement.
+
+**3. Gate tolerances (frozen; from astra 1217-B).**
+
+*Gate 1, conservation:*
+
+| check | limit |
+|---|---|
+| remap per transaction, relative | ≤ 1e-12 |
+| per-step ledger | ≤ 1e-10 |
+| cumulative ledger, ideal gas | ≤ 1e-9 |
+| cumulative ledger, production PVTE/RKL | ≤ 1e-6 |
+| missing transfers, ambient creations, invalid states, covered active sources | 0 |
+
+*Gate 2, static regression:*
+
+| check | limit |
+|---|---|
+| disabled path | bitwise against the unchanged build, same decomposition |
+| stationary masks with the hook active, same decomposition | normalised L∞ ≤ 1e-12 |
+| stationary masks with the hook active, across decompositions (serial, -dec 2 1, -dec 16 1) | ≤ 1e-10 |
+| static wall mass, tracer and energy flux | ≤ 1e-13 |
+| static wall work | 0 |
+| uniform-pressure gas, \|v\|/c0 after 1000 steps | ≤ 1e-11 |
+
+*Gate 3, analytic piston:*
+- **Setup:** ideal gas γ = 1.4, ρ0 = 1, c0 = 1, piston w = ±0.2, T = 0.5, Δx = 1/400 and 1/800, frames every Δx/(4|w|) and also twice that interval, passive Cu 0.25. Also a planar axial piston on the cylindrical grid, and an annulus test.
+- **References:**
+
+| | advance | retreat |
+|---|---|---|
+| p2 | 0.9397205673 | 0.5367481986 |
+| ρ2 | 1.2157091796 | 0.8153726976 |
+| wave speed | 1.1271742650 | 0.76 (rarefaction tail) |
+| impulse | 0.4698602836 | 0.2683740993 |
+| work | 0.0939720567 | −0.0536748199 |
+
+- **Limits (coarse / fine):**
+
+| quantity | coarse | fine |
+|---|---|---|
+| shock speed | 3% | 2% |
+| plateau p, relative to the jump | 6% | 4% |
+| plateau v | 5% | 3% |
+| plateau ρ | 8% | 5% |
+| impulse and work | 5% | 3% |
+
+- **Also required:**
+  - Cu error ≤ 1e-11;
+  - geometric residual ≤ Δx;
+  - fine-grid L1 ≤ 0.85 × coarse;
+  - no failure counters;
+  - advance–reverse runs across an MPI cut, with restarts before, after and between switches, agreeing to ≤ 1e-10.

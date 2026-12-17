@@ -80,3 +80,293 @@ void lip_wall_flux(const Sweep *sweep, int beg, int end, double dt, Grid *grid)
     if (own) lip_wall_ledger[g_dir == IDIR ? 0 : 1] += sf * Pw * A * wk * dt;
   }
 }
+
+/* ===================================================================================================================
+ * S-v1a step 2 (astra 1217-B B3/B4/B5/F4): wall table v2, geometry epoch, conservative cover/uncover transaction.
+ *
+ * Active only when lip_tables/wall.bin exists (legacy v1x4 path untouched otherwise, bitwise).
+ * Table v2 (little endian): char magic[8] = "SV1AWAL2"; int32 version = 2, nt, nr, nz; double t0_ns, dt_ns;
+ *   double rc[nr], zc[nz] (PLUTO cell centres, um); then per frame uint8 mask[nz][nr], float32 wz[nz][nr],
+ *   float32 wr[nz][nr] (m/s, already in the PLUTO frame: w_z = u_z + dD_P/dt). Frame k is used for
+ *   t in [t0 + (k - 1/2) dt, t0 + (k + 1/2) dt) (nearest frame, ties up); t beyond the table: QUIT (fail closed).
+ * Geometry epoch: once per full step (keyed on g_stepNumber), at the first of UserDefBoundary(side 0) or LipSource,
+ *   at t = g_time (step start). New solid = control solid (solid_w at t) U VOF mask of the frame. If any cell changes,
+ *   one global transaction (dense arrays, MPI_Allreduce SUM; the grid is 188 x 270):
+ *   1. every owned old-gas cell contributes Q = U dV (all NVAR conserved), V = dV;
+ *   2. covering cells (old gas -> new solid), in global-index order, hand Q to the first persistent-gas cell found by a
+ *      BFS through old-gas cells, neighbours ordered by alignment with the wall velocity (ties: +z, +r, -r, -z);
+ *   3. uncovered components (old solid -> new gas, 4-connected, labelled in global-index order) are mixed with their
+ *      4-adjacent persistent-gas donors: U_mix = sum_D Q / (sum_D V + sum_N V), assigned to D U N;
+ *      a component without donors keeps ambient (Init) gas and is booked as created (gate: must stay 0);
+ *   4. each rank writes back its owned changed cells (ConsToPrim, failures counted); the halo exchange follows in
+ *      Boundary(). Conservation residual of the transaction (gas totals before vs after) is booked per component.
+ * =================================================================================================================== */
+#ifdef PARALLEL
+#include <mpi.h>
+#endif
+
+static int tab_on = -1;
+double *lip_wall_rc = NULL, *lip_wall_zc = NULL;
+static FILE *tab_fp = NULL;
+static int tab_nt, tab_nr, tab_nz;
+static double tab_t0, tab_dt;
+static long tab_hdr;
+static int *gi2t = NULL, *gj2t = NULL;              /* global cell index -> table index (-1 outside) */
+static unsigned char *fr_mask = NULL; static float *fr_wz = NULL, *fr_wr = NULL;
+static int fr_k = -1;
+static unsigned char **solid_c = NULL;              /* committed local mask (incl. ghosts) */
+static long ep_step = -1;
+static double t_epoch = -1.0;
+double lip_wall_tx[8] = {0};    /* covers, uncovers, created cells, failed routes, ConsToPrim failures, max rel residual,
+                                   transactions, P_w floor (copy) */
+
+int lip_wall_table_on(void)
+{
+  if (tab_on >= 0) return tab_on;
+  tab_fp = fopen("lip_tables/wall.bin", "rb");
+  tab_on = (tab_fp != NULL);
+  if (!tab_on) return 0;
+  char magic[8]; int hdr[4];
+  if (fread(magic, 1, 8, tab_fp) != 8 || memcmp(magic, "SV1AWAL2", 8) != 0 || fread(hdr, sizeof(int), 4, tab_fp) != 4
+      || hdr[0] != 2) { printLog("! wall.bin: bad magic/version\n"); QUIT_PLUTO(1); }
+  tab_nt = hdr[1]; tab_nr = hdr[2]; tab_nz = hdr[3];
+  if (fread(&tab_t0, sizeof(double), 1, tab_fp) != 1 || fread(&tab_dt, sizeof(double), 1, tab_fp) != 1
+      || tab_nt < 1 || tab_nr < 1 || tab_nz < 1 || !(tab_dt > 0.0)) { printLog("! wall.bin: bad header\n"); QUIT_PLUTO(1); }
+  double *rc = malloc(tab_nr * sizeof(double)), *zc = malloc(tab_nz * sizeof(double));
+  if (fread(rc, sizeof(double), tab_nr, tab_fp) != (size_t)tab_nr || fread(zc, sizeof(double), tab_nz, tab_fp) != (size_t)tab_nz)
+    { printLog("! wall.bin: truncated coordinates\n"); QUIT_PLUTO(1); }
+  tab_hdr = ftell(tab_fp);
+  fr_mask = malloc((size_t)tab_nr * tab_nz); fr_wz = malloc((size_t)tab_nr * tab_nz * sizeof(float));
+  fr_wr = malloc((size_t)tab_nr * tab_nz * sizeof(float));
+  print("> S-v1a: moving-wall table lip_tables/wall.bin, %d frames x %d x %d, t0 %g dt %g ns\n", tab_nt, tab_nr, tab_nz, tab_t0, tab_dt);
+  lip_wall_rc = rc; lip_wall_zc = zc;           /* coordinate maps are built against the grid in wall_maps */
+  return 1;
+}
+
+static void wall_maps(Grid *grid)
+{
+  if (gi2t != NULL) return;
+  int NI = grid->np_tot_glob[IDIR], NJ = grid->np_tot_glob[JDIR];
+  gi2t = malloc(NI * sizeof(int)); gj2t = malloc(NJ * sizeof(int));
+  for (int ig = 0; ig < NI; ig++) {
+    gi2t[ig] = -1;
+    for (int q = 0; q < tab_nr; q++) if (fabs(lip_wall_rc[q] - grid->x_glob[IDIR][ig]) < 1.0e-6 * (1.0 + fabs(lip_wall_rc[q]))) { gi2t[ig] = q; break; }
+  }
+  for (int jg = 0; jg < NJ; jg++) {
+    gj2t[jg] = -1;
+    for (int q = 0; q < tab_nz; q++) if (fabs(lip_wall_zc[q] - grid->x_glob[JDIR][jg]) < 1.0e-6 * (1.0 + fabs(lip_wall_zc[q]))) { gj2t[jg] = q; break; }
+  }
+}
+
+static void load_frame(int k)
+{
+  if (k == fr_k) return;
+  size_t n = (size_t)tab_nr * tab_nz;
+  long off = tab_hdr + (long)k * (long)(n + 2 * n * sizeof(float));
+  if (fseek(tab_fp, off, SEEK_SET) != 0 || fread(fr_mask, 1, n, tab_fp) != n || fread(fr_wz, sizeof(float), n, tab_fp) != n
+      || fread(fr_wr, sizeof(float), n, tab_fp) != n) { printLog("! wall.bin: frame %d unreadable\n", k); QUIT_PLUTO(1); }
+  for (size_t q = 0; q < n; q++)
+    if (!isfinite(fr_wz[q]) || !isfinite(fr_wr[q]) || fr_mask[q] > 1) { printLog("! wall.bin: frame %d invalid record\n", k); QUIT_PLUTO(1); }
+  fr_k = k;
+}
+
+/* VOF wall at global cell (ig, jg) of the loaded frame, with its velocity (code units) */
+static int vof_at(int ig, int jg, double *wr, double *wz)
+{
+  int a = gi2t[ig], b = gj2t[jg];
+  *wr = *wz = 0.0;
+  if (a < 0 || b < 0) return 0;                 /* outside the table window: no VOF contribution */
+  size_t q = (size_t)b * tab_nr + a;
+  if (!fr_mask[q]) return 0;
+  *wr = fr_wr[q] * 1.0e-3; *wz = fr_wz[q] * 1.0e-3;
+  return 1;
+}
+
+int lip_wall_solid_committed(int i, int j) { return solid_c != NULL && solid_c[j][i]; }
+double lip_wall_epoch_time(void) { return t_epoch; }
+
+extern int lip_control_solid(Grid *grid, int i, int j, double t);   /* init.c: v1x3b/v1x4 control geometry at t */
+
+static int gI(Grid *grid, int i) { return grid->beg[IDIR] + (i - IBEG); }
+static int gJ(Grid *grid, int j) { return grid->beg[JDIR] + (j - JBEG); }
+
+static void reduce_sum(double *a, size_t n)
+{
+#ifdef PARALLEL
+  MPI_Allreduce(MPI_IN_PLACE, a, (int)n, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+#else
+  (void)a; (void)n;
+#endif
+}
+
+static void transaction(Data *d, Grid *grid, unsigned char **snew)
+{
+  int NI = grid->np_tot_glob[IDIR], NJ = grid->np_tot_glob[JDIR];
+  int I0 = grid->gbeg[IDIR], I1 = grid->gend[IDIR], J0 = grid->gbeg[JDIR], J1 = grid->gend[JDIR];
+  size_t NC = (size_t)NI * NJ;
+  static double *Q = NULL, *V = NULL, *os = NULL, *ns = NULL, *gwr = NULL, *gwz = NULL;
+  static int *stamp = NULL, *queue = NULL; static unsigned char *chg = NULL, *made = NULL;
+  if (Q == NULL) {
+    Q = malloc(NVAR * NC * sizeof(double)); V = malloc(NC * sizeof(double)); os = malloc(NC * sizeof(double));
+    ns = malloc(NC * sizeof(double)); gwr = malloc(NC * sizeof(double)); gwz = malloc(NC * sizeof(double));
+    stamp = malloc(NC * sizeof(int)); queue = malloc(NC * sizeof(int)); chg = malloc(NC); made = malloc(NC);
+  }
+  memset(Q, 0, NVAR * NC * sizeof(double)); memset(V, 0, NC * sizeof(double)); memset(os, 0, NC * sizeof(double));
+  memset(ns, 0, NC * sizeof(double)); memset(gwr, 0, NC * sizeof(double)); memset(gwz, 0, NC * sizeof(double));
+  static double **vp = NULL, **up = NULL; static uint16_t fl[1];
+  if (vp == NULL) { vp = ARRAY_2D(1, NVAR, double); up = ARRAY_2D(1, NVAR, double); }
+  int i, j, nv;
+  for (j = JBEG; j <= JEND; j++) for (i = IBEG; i <= IEND; i++) {          /* 1. owned contributions */
+    size_t c = (size_t)gJ(grid, j) * NI + gI(grid, i);
+    os[c] = solid_c[j][i]; ns[c] = snew[j][i]; V[c] = grid->dV[0][j][i];
+    gwr[c] = wall_wr[j][i]; gwz[c] = wall_wz[j][i];
+    if (!solid_c[j][i]) {
+      NVAR_LOOP(nv) vp[0][nv] = d->Vc[nv][0][j][i];
+      PrimToCons(vp, up, 0, 0);
+      NVAR_LOOP(nv) Q[nv * NC + c] = up[0][nv] * V[c];
+    }
+  }
+  reduce_sum(Q, NVAR * NC); reduce_sum(V, NC); reduce_sum(os, NC); reduce_sum(ns, NC); reduce_sum(gwr, NC); reduce_sum(gwz, NC);
+  double before[NVAR], after[NVAR], scale[NVAR];
+  NVAR_LOOP(nv) before[nv] = after[nv] = scale[nv] = 0.0;
+  for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {
+    size_t c = (size_t)jg * NI + ig;
+    if (os[c] < 0.5) NVAR_LOOP(nv) { before[nv] += Q[nv * NC + c]; scale[nv] += fabs(Q[nv * NC + c]); }
+  }
+  memset(chg, 0, NC); memset(made, 0, NC);
+  for (size_t c = 0; c < NC; c++) stamp[c] = -1;
+#define OLDGAS(c) (os[c] < 0.5)
+#define NEWGAS(c) (ns[c] < 0.5)
+#define PERSIST(c) (OLDGAS(c) && NEWGAS(c))
+  /* 2. covers: BFS through old gas to the first persistent-gas cell, neighbours by wall-velocity alignment */
+  int tag = 0;
+  for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {
+    size_t c0 = (size_t)jg * NI + ig;
+    if (!(OLDGAS(c0) && !NEWGAS(c0))) continue;
+    int dz[4] = {1, 0, 0, -1}, dr[4] = {0, 1, -1, 0}, ord[4] = {0, 1, 2, 3};
+    double al[4];
+    for (int q = 0; q < 4; q++) al[q] = gwz[c0] * dz[q] + gwr[c0] * dr[q];
+    for (int a = 0; a < 4; a++) for (int b = a + 1; b < 4; b++)                 /* stable sort, descending alignment */
+      if (al[ord[b]] > al[ord[a]] + 1e-300) { int t = ord[a]; ord[a] = ord[b]; ord[b] = t; }
+    tag++;
+    int h = 0, n = 0, found = -1;
+    queue[n++] = (int)c0; stamp[c0] = tag;
+    while (h < n && found < 0) {
+      int c = queue[h++], cj = c / NI, ci = c % NI;
+      for (int q = 0; q < 4; q++) {
+        int nj = cj + dz[ord[q]], ni = ci + dr[ord[q]];
+        if (ni < I0 || ni > I1 || nj < J0 || nj > J1) continue;
+        int cc = nj * NI + ni;
+        if (stamp[cc] == tag || !OLDGAS(cc)) continue;
+        stamp[cc] = tag;
+        if (PERSIST(cc)) { found = cc; break; }
+        queue[n++] = cc;
+      }
+    }
+    if (found < 0) { lip_wall_tx[3] += 1.0; continue; }
+    NVAR_LOOP(nv) { Q[nv * NC + found] += Q[nv * NC + c0]; Q[nv * NC + c0] = 0.0; }
+    chg[found] = 1; lip_wall_tx[0] += 1.0;
+  }
+  /* 3. uncovered components mixed with their persistent-gas donors */
+  for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {
+    size_t c0 = (size_t)jg * NI + ig;
+    if (!(!OLDGAS(c0) && NEWGAS(c0)) || chg[c0] == 2) continue;
+    tag++;
+    int h = 0, n = 0;
+    queue[n++] = (int)c0; stamp[c0] = tag; chg[c0] = 2;
+    while (h < n) {                                                             /* component N */
+      int c = queue[h++], cj = c / NI, ci = c % NI;
+      int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {cj + 1 <= J1, ci + 1 <= I1, ci - 1 >= I0, cj - 1 >= J0};
+      for (int q = 0; q < 4; q++) if (okb[q]) {
+        int cc = nb[q];
+        if (stamp[cc] == tag || chg[cc] == 2) continue;
+        if (!OLDGAS(cc) && NEWGAS(cc)) { stamp[cc] = tag; chg[cc] = 2; queue[n++] = cc; }
+      }
+    }
+    int nN = n;
+    double sq[NVAR], sV = 0.0; int nD = 0;
+    NVAR_LOOP(nv) sq[nv] = 0.0;
+    int tagD = ++tag;
+    for (int m = 0; m < nN; m++) {                                              /* donors D */
+      int c = queue[m], cj = c / NI, ci = c % NI;
+      int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {cj + 1 <= J1, ci + 1 <= I1, ci - 1 >= I0, cj - 1 >= J0};
+      for (int q = 0; q < 4; q++) if (okb[q]) {
+        int cc = nb[q];
+        if (stamp[cc] == tagD || !PERSIST(cc)) continue;
+        stamp[cc] = tagD; queue[nN + nD++] = cc;
+        NVAR_LOOP(nv) sq[nv] += Q[nv * NC + cc];
+        sV += V[cc];
+      }
+    }
+    lip_wall_tx[1] += nN;
+    if (nD == 0) { for (int m = 0; m < nN; m++) made[queue[m]] = 1; lip_wall_tx[2] += nN; continue; }
+    for (int m = 0; m < nN; m++) sV += V[queue[m]];
+    for (int m = 0; m < nN + nD; m++) {
+      int c = queue[m];
+      NVAR_LOOP(nv) Q[nv * NC + c] = sq[nv] / sV * V[c];
+      if (m >= nN) chg[c] = 1;
+    }
+  }
+  /* conservation residual of the transaction (created cells excluded: they are ambient and booked) */
+  for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {
+    size_t c = (size_t)jg * NI + ig;
+    if (NEWGAS(c) && !made[c]) NVAR_LOOP(nv) after[nv] += Q[nv * NC + c];
+  }
+  NVAR_LOOP(nv) {
+    double r = fabs(after[nv] - before[nv]) / (scale[nv] > 0.0 ? scale[nv] : 1.0);
+    if (r > lip_wall_tx[5]) lip_wall_tx[5] = r;
+  }
+  lip_wall_tx[6] += 1.0;
+  /* 4. write back owned changed cells */
+  double v0[NVAR];
+  for (j = JBEG; j <= JEND; j++) for (i = IBEG; i <= IEND; i++) {
+    size_t c = (size_t)gJ(grid, j) * NI + gI(grid, i);
+    if (!NEWGAS(c) || !chg[c]) continue;
+    if (made[c]) {
+      Init(v0, grid->x[IDIR][i], grid->x[JDIR][j], 0.0);
+      NVAR_LOOP(nv) d->Vc[nv][0][j][i] = v0[nv];
+      continue;
+    }
+    NVAR_LOOP(nv) up[0][nv] = Q[nv * NC + c] / V[c];
+    fl[0] = 0;
+    int err = ConsToPrim(up, vp, 0, 0, fl);
+    if (err != 0 || fl[0] != 0 || !(vp[0][RHO] > 0.0) || !(vp[0][PRS] > 0.0)) lip_wall_tx[4] += 1.0;
+    NVAR_LOOP(nv) d->Vc[nv][0][j][i] = vp[0][nv];
+  }
+#undef OLDGAS
+#undef NEWGAS
+#undef PERSIST
+}
+
+/* once per full step, before either operator: commit the geometry and run the transaction if the mask changed */
+void lip_wall_epoch(Data *d, Grid *grid)
+{
+  if (!lip_wall_table_on()) return;
+  if ((long)g_stepNumber == ep_step && solid_c != NULL) return;
+  ep_step = g_stepNumber; t_epoch = g_time;
+  wall_alloc(); wall_maps(grid);
+  int k = (int)floor((g_time - tab_t0) / tab_dt + 0.5);
+  if (k >= tab_nt) { printLog("! S-v1a: t = %g ns beyond the wall table\n", g_time); QUIT_PLUTO(1); }
+  if (k >= 0) load_frame(k);
+  int first = (solid_c == NULL);
+  if (first) solid_c = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
+  static unsigned char **snew = NULL;
+  if (snew == NULL) snew = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
+  int i, j, I0 = grid->gbeg[IDIR];
+  double nchg = 0.0;
+  for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) {
+    int ig = gI(grid, i), jg = gJ(grid, j), sgn = 1;
+    if (ig < I0) { ig = 2 * I0 - 1 - ig; sgn = -1; }                            /* axis: even mask, odd w_r */
+    int ctrl = lip_control_solid(grid, i, j, g_time);
+    double wr = 0.0, wz = 0.0;
+    int v = (k >= 0) ? vof_at(ig, jg, &wr, &wz) : 0;
+    snew[j][i] = (unsigned char)(ctrl || v);
+    if (ctrl || !v) wr = wz = 0.0;                                              /* control solid takes precedence */
+    lip_wall_set_velocity(i, j, sgn * wr, wz);
+    if (!first && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND && snew[j][i] != solid_c[j][i]) nchg += 1.0;
+  }
+  reduce_sum(&nchg, 1);
+  if (!first && nchg > 0.0) transaction(d, grid, snew);
+  for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) solid_c[j][i] = snew[j][i];
+  lip_wall_tx[7] = lip_wall_ledger[3];
+}
