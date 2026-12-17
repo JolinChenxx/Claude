@@ -205,6 +205,12 @@ scalar solid[];
    interfacial cells by the acceleration event, nodata elsewhere (|v| >= 1e20 counts as unset: mesh adaptation
    interpolates nodata into near-nodata values). */
 static double diag_t0 = -1.;
+/* CROWN_NOBUB=1 (numerical regularisation, PREREG mode C amendment 2): every step, enclosed gas pockets (gas regions
+   other than the largest, exterior one; Basilisk remove_droplets(f, -1, 1e-4, bubbles = true)) are filled with
+   liquid. An incompressible gas pocket a few cells across has no physical pressure here, and its collapse made the
+   pressure Poisson solve diverge (F_L12 mode C, 262 ns). The added liquid volume is booked in V_bub (um^3). */
+static int nobub = 0;
+static double V_bub = 0.;
 scalar pediag[];
 static double V_fix = 0.;     /* ledger: volume changed by the frozen-copper overwrite (um^3, should stay ~0) */
 
@@ -225,6 +231,7 @@ int main (int argc, char * argv[]) {
   if ((mode == 'A' || mode == 'C') && nz != 1) { fprintf (stderr, "modes A and C need a face drive (nz = 1)\n"); return 1; }
   if (mode == 'C') load_gas ();
   { const char * ed = getenv ("CROWN_DIAG"); if (ed) diag_t0 = atof (ed); }
+  { const char * eb = getenv ("CROWN_NOBUB"); nobub = eb && atoi (eb) > 0; if (nobub) fprintf (stderr, "crown: CROWN_NOBUB on\n"); }
   tend_nd = t_end_ns*1e-9/UT;
   size (LDOM);
   origin (-16., 0.);
@@ -356,10 +363,10 @@ event modeC_log (t += 0.1; t <= tend_nd) {
   if (mode != 'C') return 0;
   static FILE * fp = NULL;
   if (!fp) { fp = fopen ("modeC.log", "w");
-    fprintf (fp, "t_sample_ns D_P_um A_above A_invalid frac_invalid A_far frac_far A_face mean_march_um\n"); }
+    fprintf (fp, "t_sample_ns D_P_um A_above A_invalid frac_invalid A_far frac_far A_face mean_march_um V_bub_um3\n"); }
   /* values of the last completed acceleration step, stamped with its own solver time (astra 1216-E); frac = -1: N/A */
-  fprintf (fp, "%.4f %g %g %g %g %g %g %g %g\n", T_samp, crater_DP (T_samp), A_tot, A_bad, A_tot > 0. ? A_bad/A_tot : -1.,
-           A_far, A_tot > 0. ? A_far/A_tot : -1., A_face, S_mean);
+  fprintf (fp, "%.4f %g %g %g %g %g %g %g %g %g\n", T_samp, crater_DP (T_samp), A_tot, A_bad, A_tot > 0. ? A_bad/A_tot : -1.,
+           A_far, A_tot > 0. ? A_far/A_tot : -1., A_face, S_mean, V_bub);
   fflush (fp);
 }
 
@@ -380,6 +387,13 @@ event projection (i++) {
 /* frozen solid: centred velocity zero; volume fraction kept at 1. With zero face flux f cannot change there except
    through mesh adaptation; the correction is booked in V_fix (ledger, reported). */
 event end_timestep (i++) {
+  if (nobub) {
+    double v0 = 0., v1 = 0.;
+    foreach(reduction(+:v0)) if (!solid[]) v0 += f[]*dv()*2.*pi;
+    remove_droplets (f, -1, 1e-4, true);
+    foreach(reduction(+:v1)) if (!solid[]) v1 += f[]*dv()*2.*pi;
+    V_bub += v1 - v0;
+  }
   double dV = 0.;
   foreach(reduction(+:dV))
     if (solid[] > 0.5) {
@@ -551,5 +565,5 @@ event poolgeom (t += 0.1; t <= tend_nd) {
 }
 
 event finish (t = tend_nd) {
-  fprintf (stderr, "finished at %g ns, V_fix %g um^3\n", t*UT*1e9, V_fix);
+  fprintf (stderr, "finished at %g ns, V_fix %g um^3, V_bub %g um^3\n", t*UT*1e9, V_fix, V_bub);
 }

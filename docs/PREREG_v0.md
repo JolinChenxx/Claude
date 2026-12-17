@@ -1280,3 +1280,20 @@ These are corrections from the review. They are labelled post hoc. The registere
 - **N3.** Sensitivity S_up_norad: as S_up, without σT⁴.
 - **N4.** E/h_ev is called the "conditional evaporation capacity".
 - **W7 note.** W7 replaces the legacy DROP source and never adds to it.
+
+### S-v1 mode C amendment 2: enclosed-bubble regularisation (2026-12-17 ~11:15 UTC+8, after the F divergence diagnosis, before any F result past 262 ns)
+- **Finding (F_L12_mC_diag, CROWN_DIAG).** The divergence at 262.0 ns starts at z ≈ 44.7 µm, r ≈ 1.9 µm, inside the axial jet. A gas pocket a few cells across is enclosed by the liquid there:
+  - at 257–259 ns it sits at z ≈ 42.6–43.3, r ≈ 0.5–0.8 µm, with p ≈ 12 MPa;
+  - it is carried up with the jet at about 320 m/s.
+
+  Within one step the liquid |u| jumps from 494 m/s to 7×10⁵ m/s. All F L12 mode C variants diverge at 260–270 ns. F L11 does not resolve the pocket and survives.
+- **Regularisation (numerical, declared).** With CROWN_NOBUB=1, every step, every gas region other than the largest (exterior) one is filled with liquid, using Basilisk `remove_droplets(f, -1, 1e-4, bubbles = true)`.
+  - **Rationale:** in the incompressible two-phase model an enclosed gas pocket has no physical pressure, and plume gas cannot reach it. Pockets of a few cells are below resolution in any case.
+  - **Ledger:** the added liquid volume is V_bub, reported in modeC.log and at the end. If V_bub exceeds 1% of V_up at any time, the result is flagged.
+- **Adoption.** F mode C with CROWN_NOBUB is adopted as the F mode C result only if all four hold:
+  1. it agrees with the unregularised F_L12_mC up to 260 ns (H_any and M_above within 2%, V_up within 1%);
+  2. V_bub stays below 1% of V_up;
+  3. X_L12_mC_nb reproduces X_L12_mC within the replica noise (X_L12_mC_r1);
+  4. astra reviews it.
+
+  Otherwise F mode C is reported as L11 only, plus L12 up to 260 ns.

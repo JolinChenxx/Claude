@@ -1857,3 +1857,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - W4 gates are no longer expected by 12-18 morning. Target: implementation 12-17/18, gates 12-18/19, paired runs 12-19/20 (both machines on over the weekend), imaging and composites 12-20/21.
   - M1 (12-18 12:00) carries the one-way mode C composites, the W2 budget, the mode C grid ladder, the F status, and the S-v1a design with its review.
   - Fallback order for M2, unchanged (synthesis §3): verified moving-wall composite, then the verified mode C composite with the thermal budget, then the registered one-way composite.
+
+## 2026-12-17 11:15: F divergence diagnosed (enclosed gas pocket in the axial jet); bvrop8c runs killed by closed console windows
+- **Diagnosis and fix.** See PREREG mode C amendment 2 (crown.c CROWN_NOBUB, source sha256 3c2cd0ec…). Launched on bvrop8c: F_L12_mC_nb and X_L12_mC_nb.
+- **Runs killed.** At about 10:50, six bvrop8c runs ended without an EXIT line: F_L12_mC_diag (its diagnostics were already captured), X_L12_mC_r1, X/F_L12_mC_rg05 and X_L12_mC_rg2 (which had reached 698 ns).
+  - The schtasks result was 0xC000013A (console closed / Ctrl+C). The /it tasks open visible console windows on the bvrop8c desktop.
+  - The two oldest runs survived.
+  - The killed directories were renamed `*_killed1050`; nothing was deleted.
+  - The four sensitivity/replica runs were relaunched at 11:06.
+- **New launch method.** All bvrop8c launches now go through a hidden-window VBS (`wscript run<N>.vbs` running wsl with window style 0), so no console window can be closed by accident.
