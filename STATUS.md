@@ -1,3 +1,5 @@
+[2026-12-17 17:22:04 +08:00] T094/T098 scheduled snapshot pushed as f929388d. All 18 T094 rows are unchanged. T095 X_L13 is at 343 ns (1127 u.x warnings, Rsl PID 1201) and F_L13 is at 293 ns (344 warnings, Rsl PID 1202). The four requested L12 runs are at 800 ns with processes absent (104, 0, 0, 2 warnings). Card execution was outside this scheduled monitoring pass.
+
 [2026-12-17 17:12:11 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C: four live WSL crown workers averaging 31.6/64 core equivalents. PLUTO/MPI ranks, imaging and benchmark workers: 0.
 No active budget.csv. Latest crown.log t_ns (X/F): T095 mode A 342/293; T103 mode C 243/159.
 Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert queued.
@@ -63,5 +65,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 [2026-12-17 04:51:15 +08:00] PlasmaPlume heartbeat. monitor.py exit 0, EVENTS none (29 known). No Windows PLUTO/MPI or image/benchmark workers. WSL crown workers: 4 ranks, measured aggregate CPU 3108% 閳?1.1/64 physical cores; T095 X_L13/F_L13 at t_ns 1169.66/1161.19, T103 X_L13_mC/F_L13_mC at 21.9000/20.9333 ns. No new actionable event or T07 ready card; existing handoffs pre-existing. No message sent because t3_thread_send unavailable in this environment.
 
 [2026-12-17 04:22:48 +08:00] T074/T075/T076+ heartbeat. monitor.py exit 0, EVENTS none (29 known); no live Windows PLUTO/MPI or imaging workers, 0/64 Windows task cores. WSL rank/worker snapshot checked; no active T07 budget.csv, latest T075/T076 terminal t_ns=800. Existing handoffs unchanged, no ready Codex T07 card; no alert sent.
-
-[2026-12-17 04:12:53 +08:00] T100 exported it15 gas fields; refreshed 11 full-grid snapshots with EOS-table ne and explicit wall placeholder. Pressure window is complete (321 frames, 0閳?00 ns; 28.39 MB). Dynamic VOF wall geometry is unavailable, so wall arrays are all-zero placeholders and not valid for mode-B sampling; this is recorded in README/report/handoff. Source run untouched. ws commits 6021c236/f9a97d4c pushed; report copied to D:\Sync\T100. T101/T103 incoming cards remain for next execution.
