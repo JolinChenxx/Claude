@@ -27,6 +27,13 @@ Switch to the fallback only when CJ is unavailable: the thread fails, or reports
 
 The 8mq t3code (Junlin `codex_0297dc23…`, relay `codex`) is no longer the default. Use it only if 109C is unreachable.
 
+## Working location (user, 2026-12-17)
+- Do **not** write project files into the Sync folder (/Users/junlin/Sync/PlasmaPlume is an sshfs mount of the user's Mac Sync folder; it was emptied on 12-17 at the user's request after verification).
+- Claude's working clone: **/home/alex82/work/PlasmaPlume** (local disk, shallow clone of ws; GitHub ws is canonical). Untracked user files (results/ppt_group_20261204, results/P1/ignition_before_after.png) and .claude/settings.local.json live only there.
+- Handoff watcher: `bash scripts/watch_handoff.sh /home/alex82/work/PlasmaPlume 120 300` (run_in_background).
+- Write to Sync only when the user asks.
+- Compute: bvrop8c retired for new work (user, 12-17); all new runs go to 109C, filled as far as possible.
+
 ## Workflow
 - Working branch `ws`. When Codex writes `handoff/to_claude/*` and pushes, Claude's session poller (`git ls-remote` on origin/ws, re-armed after every wake, plus a 4-hourly fallback) picks it up. The `handoff` workflow only lists pending handoffs and lints card status lines as warnings; it never fails, and it does not wake a desktop-app session.
 - After being woken: `git pull`, read the handoff file and the matching report, review against the card's acceptance criteria, then (a) mark the card `done` and issue/unlock the next card, or (b) fix the code and reissue, or (c) go to the user for decisions that need them. Delete handled handoff files.
