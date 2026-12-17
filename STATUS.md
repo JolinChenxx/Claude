@@ -1,3 +1,5 @@
+[2026-12-17 22:15:36 +08:00] T108 piston checks and six restarts published in 4502abdb. Replay job continues: base 2.699928e+001 ns, ctrlW 2.699928e+001 ns, rplR queued. Check job.ps1 status -Id T108-replay on the next pass, then finish the report and handoff. Pass assigned to T108. Existing T103/T107 jobs left alone.
+
 [2026-12-17 21:54:40 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs have 48 live PLUTO ranks and T095/T103 L13 have four live WSL crown workers. Imaging and benchmark workers 0. Host CPU averaged 71.8%, or 45.9/64 normalized physical-core equivalents.
 Latest t_ns from T107 budget.csv: dryX_mC 55.99909, dryX_pc 56.49965, dryF_pc 54.49896. L13 crown.log X/F: T095 358/300, T103 271/175.
 No new actionable event identified. Inbox unchanged and no ready T07 card. No alert queued. Monitor ran, but its exit-code line was lost in output truncation.
@@ -80,8 +82,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 
 [2026-12-17 10:22:54 +08:00] PlasmaPlume heartbeat. T095/T103 four WSL crown workers running (~31.5/64 cores by process CPU; host sample 50%). Windows PLUTO/MPI and imaging/benchmark workers: 0. No active budget.csv. crown.log t_ns: T095 X/F 316/272, T103 X/F 183/114; latest mode C samples 182.9754/113.9615 ns. Monitor exit 0, no new events (29 known). Inbox unchanged and no ready card.
 
-[2026-12-17 09:51:48 +08:00] PlasmaPlume T074/T075/T076+ read-only heartbeat. monitor.py exit 0, EVENTS none (29 known). No Windows PLUTO/MPI/imaging/benchmark workers; sampled CPU 49.0% (~31.4/64 cores system-wide). No active budget.csv t_ns reported. No new handoff or ready T07 card; existing inbox notes unchanged, no message sent.
-
-## 2026-12-17 09:23:21 +08:00 | PlasmaPlume read-only heartbeat
-- Monitor exit 0; no new events. Local Windows process scan found no active PLUTO, MPI, imaging or benchmark workers; measured total CPU 0% (~0/64 cores).
-- Active task stage: no active workstation worker; known T079 stall and completed T077 remain recorded by monitor. Latest active-run t_ns: none available. Fetched origin/ws contains no executable ready T07x card and handoffs are present but already on origin.
