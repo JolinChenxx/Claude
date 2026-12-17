@@ -1,3 +1,7 @@
+[2026-12-17 18:53:47 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C L13 X/F pairs are running on four WSL workers averaging 31.7/64 core equivalents. PLUTO/MPI ranks, imaging and benchmark workers each 0.
+No active budget.csv. Latest crown.log t_ns (X/F) is 349/296 for T095 and 256/166 for T103.
+Monitor exit 0 (29 known events). Inbox unchanged, no ready T07 card and no alert queued.
+
 [2026-12-17 18:23:46 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C are running L13 X/F pairs on four WSL crown processes averaging 31.7/64 core equivalents. PLUTO/MPI ranks, imaging and benchmark workers: 0.
 No active budget.csv. Latest crown.log t_ns (X/F): T095 347/295, T103 252/164.
 Monitor exit 0 (29 known events). Inbox unchanged, no ready T07 card and no alert queued.
@@ -69,5 +73,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 [2026-12-17 06:14:32 +08:00] T098 completed and reported all four additional L12 members. Final rows and warning counts (104, 0, 0, 2), existing render failures, and metrics are in results/T095/progress.md; progress, two metrics files, and Claude handoff pushed as 81dd384b. T098 runs are terminal; no L13 run inspected. No T098 job remains running.
 
 [2026-12-17 05:52:06 +08:00] PlasmaPlume T074/T075/T076+ read-only heartbeat. monitor.py exit 0, no fresh events (29 known). No Windows PLUTO/MPI/image/benchmark workers; sampled system CPU 0.75% (~0.5/64 cores). No active T07 budgets; latest active t_ns unavailable. origin/ws handoffs pre-existing, no ready T07 cards; no alert sent.
-
-[2026-12-17 05:21:56 +08:00] T094/T098 read-only cadence snapshot committed to ws (607a2f17, cleanup 59b4eb28). T094 range: 10 members unchanged, final rows and exit states recorded. WSL T095: X_L13 PID 1201 Rsl at t=1174.49 ns, 746 u.x warnings; F_L13 PID 1202 Rsl at t=1164.99 ns, 188 warnings. X_L12_rg05, X_L12_rg2, X_L12_as5 and F_L12_as5 absent from ps with final rows at 800 ns; warning counts 104, 0, 0, 2. Separate mode-C PIDs 6980/6982 are running. No simulation or run directory changed.
