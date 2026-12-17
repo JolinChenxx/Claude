@@ -1445,3 +1445,15 @@ The maximum fallback distance (cells) is recorded. A group still unresolved abor
 **4. Reporting.** Paired-run results report the fallback counts, volumes and distances.
 
 **5. Adoption threshold.** For the primary geometry, fallback volume must stay ≤ 1% of the covered/uncovered volume over the run. Otherwise the result is labelled "topology-limited".
+
+### S-v1a amendment E (2026-12-17 ~21:15 UTC+8, before any formal gate run)
+**1. Runtime composition clock.** VOF wall cells are clipped below the control crater depth at each epoch time, using the same continuous clock as the control (wall_move.c build_mask, lip_crater_depth). Floor overlap is therefore 0 at runtime by construction.
+
+**2. Intentional numerical change at thin walls.**
+- A gas cell whose adjacent solid run is no thicker than NGHOST (2 cells) and has gas behind it is reconstructed at first order when a wall table is active.
+- Reason: the reference mirror fill (FluidInterfaceBoundary) writes such cells from both sides, which contaminates the gas-side slope (astra 1217-D B1, reproduced).
+- Gate 2.2 is therefore evaluated as follows:
+  - **(a) Thick stationary walls.** Table-on against legacy must agree to 1e-12, same decomposition. A local serial check already passes bitwise: 16 × 500 cells, a 3-cell-thick ledge plus the bottom block, inflow −0.2, T = 0.01, gas-cell differences exactly 0.
+  - **(b) Thin stationary walls.** Table-on is compared against itself across decompositions (≤ 1e-10). Its difference from legacy is reported, not gated.
+
+**3. Decomposition rule.** A rank must own at least NGHOST cells in each decomposed direction (astra 1217-E). MPI gate runs use at least 32 radial cells.

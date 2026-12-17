@@ -19,9 +19,13 @@ void Init(double *v, double x1, double x2, double x3)
   g_gamma = 1.4;
   v[RHO] = 1.0; v[VX1] = 0.0; v[VX2] = 0.0; v[PRS] = 1.0 / 1.4; v[TRC] = 0.25;
   { const char *e = getenv("PISTON_V0"); if (e) { v[VX2] = atof(e); v[VX1] = 0.5 * atof(e); } }   /* leak test: flow onto static walls */
+  { const char *e = getenv("STATIC_VZ"); if (e) { v[VX2] = atof(e); v[VX1] = 0.0; } }               /* gate 2.2 inflow */
 }
 
 void InitDomain(Data *d, Grid *grid) { (void)d; (void)grid; }
+
+/* gate 2.2 static wall (thick): the bottom block z < 0 plus a 3-cell-thick ledge 0.30 <= z < 0.3075, r < 0.02 */
+int static_wall(double r, double z) { return z < 0.0 || (z >= 0.30 && z < 0.3075 && r < 0.02); }
 
 void Analysis(const Data *d, Grid *grid)
 {
@@ -30,8 +34,10 @@ void Analysis(const Data *d, Grid *grid)
   lip_wall_terminal(grid);
   double m = 0, cu = 0, mz = 0, e = 0;
   int i, j, k = 0;
+  extern int lip_wall_table_on(void);
+  int legacy = !lip_wall_table_on() && getenv("STATIC_WALL") != NULL;
   DOM_LOOP(k, j, i) {
-    if (lip_wall_solid_committed(i, j)) continue;
+    if (legacy ? static_wall(grid->x[IDIR][i], grid->x[JDIR][j]) : lip_wall_solid_committed(i, j)) continue;
     double dV = grid->dV[k][j][i], rho = d->Vc[RHO][k][j][i], vz = d->Vc[VX2][k][j][i], vr = d->Vc[VX1][k][j][i];
     m += rho * dV; cu += rho * d->Vc[TRC][k][j][i] * dV; mz += rho * vz * dV;
     e += (d->Vc[PRS][k][j][i] / (g_gamma - 1.0) + 0.5 * rho * (vz * vz + vr * vr)) * dV;
@@ -49,8 +55,11 @@ void UserDefBoundary(const Data *d, RBox *box, int side, Grid *grid)
   lip_wall_epoch((Data *)d, grid);
   int i, j, k = 0, nv;
   double v0[NVAR];
+  extern int lip_wall_table_on(void);
+  int legacy = !lip_wall_table_on() && getenv("STATIC_WALL") != NULL;   /* gate 2.2: same static wall, no table */
   TOT_LOOP(k, j, i) {
-    if (lip_wall_solid_committed(i, j)) {
+    int sol = legacy ? static_wall(grid->x[IDIR][i], grid->x[JDIR][j]) : lip_wall_solid_committed(i, j);
+    if (sol) {
       d->flag[k][j][i] |= FLAG_INTERNAL_BOUNDARY;
       Init(v0, grid->x[IDIR][i], grid->x[JDIR][j], 0.0);
       NVAR_LOOP(nv) d->Vc[nv][k][j][i] = v0[nv];
