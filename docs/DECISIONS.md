@@ -1838,3 +1838,22 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - A fourth row shows the liquid at 0.25 µm (±150 µm × 0–150 µm), where the individual drops are visible.
 - **Corrected H_vis.** The table has T, D and R. For X mode C at exp 150/210/330/500/760 ns: D = 10.7/21.4/21.4/42.9/64.3 µm (before: 32/43/64/86/107); R = 32/43/43/54/64.
 - **Limit (honest).** Drops from one ring all sit at the same height, so the image still shows rows of drops. The model has no 3D, non-axisymmetric scatter in drop velocity. A 3D VOF at 0.125 µm is out of reach. Any added random dispersion would be a free parameter, so none is added. The planned parcel module (W7) gives detached drops their own trajectories (drag, evaporation), which spreads them only slightly.
+
+## 2026-12-17 10:20: F mode C instability is general; S-v1a re-planned after astra 1217-B
+- **F_L12_mC_rg2 (ρ_gas 2) also diverged**, at 269–270 ns (NaN from 270). It was killed, and no data was deleted. Every F L12 mode C variant diverges between 260 and 270 ns:
+  - ρ_gas 1, run three times;
+  - dt caps 0.05 and 0.025 ns;
+  - ρ_gas 2.
+
+  X L12 and F L11 do not diverge. The gas table is the same for X and F, so the trigger is F-specific liquid geometry. F_L12_mC_diag (CROWN_DIAG from 255 ns) is about 20 min from the window. F_L12_mC_rg05 is still running (at 158 ns).
+- **astra 1217-B (design).** Design A is kept, but implementation follows the review order:
+  1. wall traction P_w and the static reflection;
+  2. the geometry epoch and the conservative MPI transaction;
+  3. the analytic piston;
+  4. production tables and replay.
+
+  Before the first gate run, the gate tolerances proposed in the review are frozen in a dated S-v1a amendment B.
+- **Re-plan.**
+  - W4 gates are no longer expected by 12-18 morning. Target: implementation 12-17/18, gates 12-18/19, paired runs 12-19/20 (both machines on over the weekend), imaging and composites 12-20/21.
+  - M1 (12-18 12:00) carries the one-way mode C composites, the W2 budget, the mode C grid ladder, the F status, and the S-v1a design with its review.
+  - Fallback order for M2, unchanged (synthesis §3): verified moving-wall composite, then the verified mode C composite with the thermal budget, then the registered one-way composite.
