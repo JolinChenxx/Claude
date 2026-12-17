@@ -13,12 +13,19 @@ Project: reproduce, through simulation, Fig. S4 in the supplementary material of
 ## Standing authorizations
 - Stopping workstation runs that are failing, stalled or superseded is Claude's decision (user, 2026-11-18, docs/DECISIONS.md). Never delete data; record the reason; tell the user at the next report.
 
-## Reviews on the 8mq workstation (t3code, user 2026-12-16)
-The DESKTOP-8MQBTK5 t3code server has two Codex provider instances. For any astra review, or other Codex thread Claude launches there:
-1. **First choice:** `providerInstanceId: codex_0297dc23-8373-4ded-8a16-451302c9c836`, display name "ChatGPT - Junlin账号". This is the user's own account.
-2. **Fallback:** `providerInstanceId: codex`, display name "Codex". This is a relay API.
+## GPT accounts for all GPT work (user, 2026-12-17; supersedes the 12-16 8mq rule)
+For daily patrols, code reviews (astra), Codex card execution and any other GPT work, use the **workstation DESKTOP-109C162** t3code (environment `bf40d498-1ee7-47ff-9ce7-813c1be2d442`):
+1. **First choice:** "ChatGPT - junlin" (CJ), `providerInstanceId: codex_3b88f436-cdba-41bd-8c4c-c9a72b83db49`. This is the user's own account. Reviews run on gpt-6.3-astra, effort high, in a scratch workspace and read-only.
+2. **Fallback:** "API - AI Pixel" (AA, the previous relay), `providerInstanceId: codex`.
 
-Use the fallback only when the Junlin account is out of quota: the thread fails, or reports a quota, usage or rate limit. In that case relaunch the same message on the fallback, and note the switch in docs/astra_reviews.md.
+Switch to the fallback only when CJ is unavailable: the thread fails, or reports a quota, usage or rate limit. In that case relaunch the same message on AA, and note the switch in docs/astra_reviews.md.
+
+**Already moved to CJ on 12-17:**
+- the main Codex thread bb6dbdd0;
+- the card thread mcp:aaafb9e0;
+- the 30-minute patrol thread.
+
+The 8mq t3code (Junlin `codex_0297dc23…`, relay `codex`) is no longer the default. Use it only if 109C is unreachable.
 
 ## Workflow
 - Working branch `ws`. When Codex writes `handoff/to_claude/*` and pushes, Claude's session poller (`git ls-remote` on origin/ws, re-armed after every wake, plus a 4-hourly fallback) picks it up. The `handoff` workflow only lists pending handoffs and lints card status lines as warnings; it never fails, and it does not wake a desktop-app session.
