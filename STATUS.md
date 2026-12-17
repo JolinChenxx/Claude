@@ -1,3 +1,7 @@
+[2026-12-17 19:53:50 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C L13 pairs are running on four WSL crown workers averaging 31.7/64 core equivalents by process CPU. Live PLUTO ranks, imaging and benchmark workers: 0.
+No active budget.csv. Latest crown.log t_ns (X/F): T095 352/298, T103 262/169.
+Monitor exit 10 for T106 A8/B8 (exit 0, budget.csv 20.00 ns each), already handed off and accepted on origin/ws. Inbox unchanged, no ready T07 card, no alert queued.
+
 [2026-12-17 19:25:23 +08:00] T106 passed at 16 x 1 and 8 x 1 and was handed off in fe6ed591. All four PLUTO runs finished. T103/L13 VOF processes were active at the read-only check: X_L13/F_L13 at 350/297 ns and X_L13_mC/F_L13_mC at 258.9091/167.9569 ns. This pass was assigned to T106.
 
 [2026-12-17 19:24:25 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C are running on four WSL workers using 32.1/64 core equivalents after the T106 repeat. No live PLUTO ranks after the repeat (16 during the sample), imaging or benchmark workers observed.
@@ -71,8 +75,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 [2026-12-17 07:20:32 +08:00] T094/T098 progress cadence check. T094 range runs terminal with final rows and exit states recorded. WSL T095 X_L13 PID 1201 Rsl at 304 ns (814 u.x warnings), F_L13 PID 1202 Rsl at 264 ns (228 warnings); four L12 members finished at 800 ns, with warning counts 104, 0, 0, 2. No simulation or run directory changed.
 
 [2026-12-17 07:22:46 +08:00] PlasmaPlume T074/T075/T076+ heartbeat. monitor.py exit 0, EVENTS none (29 known). Windows PLUTO/MPI/imaging/benchmark worker count 0; sampled system CPU 0.1% (~0.1/64 physical cores). No current active local budget.csv identified, latest active-run t_ns unavailable. No new actionable event or unacknowledged handoff/ready card observed; no message sent. ws left untouched; untracked artifacts left untouched.
-
-[2026-12-17 06:54:07 +08:00] PlasmaPlume T074/T075/T076+ read-only heartbeat. monitor.py exit 0, 29 known events; no Windows PLUTO/MPI/imaging/benchmark workers (0/64 task cores). WSL T095/T103 crown workers: 4 active, aggregate 31.5/64 physical cores; no active budget.csv, so latest active t_ns unavailable. Existing handoffs and ready cards unchanged; no message sent.
-
-[2026-12-17 06:23:18 +08:00] PlasmaPlume T074/T075/T076+ read-only heartbeat. monitor.py exit 0, no new events (29 known); no Windows PLUTO/MPI/image/benchmark workers. WSL T095/T103 crown workers: 4 鑴?~7.8 cores = ~31.4/64 physical cores by sampled CPU; latest T103 mode-C rows 83.94/78.95 ns (latest earlier recorded budget values). No active T07 budget.csv found. Inbox handoffs are pre-existing and no ready Codex T07 card; no alert sent.
-
