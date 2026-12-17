@@ -1,4 +1,5 @@
-# T107: fill 109C. S-v1a engineering dry runs, piston MPI checks and a load audit (owner: codex) — status: ready
+# T107: fill 109C. S-v1a engineering dry runs, piston MPI checks and a load audit (owner: codex) — status: runninstarted: 2026-12-17 19:59 +08:00
+g
 The user wants 109C fully used; bvrop8c is retired for new work. **Do not touch** the four T103/L13 VOF members. Everything here is an **engineering dry run, not scored**: source replay is not implemented yet and astra 1217-D items B4–B6 are still open. Label every output "dry run".
 
 1. **Load audit.**
