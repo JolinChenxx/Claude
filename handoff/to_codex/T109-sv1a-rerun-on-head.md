@@ -1,4 +1,5 @@
-# T109: S-v1a reruns on current ws HEAD (owner: codex) — status: ready
+# T109: S-v1a reruns on current ws HEAD (owner: codex) — status: runninstarted: 2026-12-18 07:15:14 +08:00
+g
 Engineering verification, not scored. Build ONE Windows MPI PVTE+TC/RKL executable from ws HEAD (this card's commit or later) with the T106/T108 recipe, `wall_move.o` in the extra objects. Record its SHA-256. **Do not touch T103.**
 
 Why: T107 ran on c59136f3, which predates amendment D (donorless/trapped fallbacks, v2b floor-fixed tables) and the astra 1217-E fixes (runtime floor clip, thin-wall-only first order, wall_epochs.log). Its two aborts are therefore not evidence against the current code. T108 rplR aborted on a cover straddle (ctrl ring open at its step start, replay step starts after the legacy ring wall covered it); HEAD now moves a straddle amount to the first open cell above and aborts only on a non-straddle.
