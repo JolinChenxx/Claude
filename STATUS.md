@@ -1,3 +1,7 @@
+[2026-12-18 01:22:02 +08:00] T094/T098 scheduled snapshot pushed in f179fa15. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
+T095 X_L13 reached 368 ns (1249 warnings, Rsl PID 1201) and F_L13 reached 305 ns (508 warnings, Rsl PID 1202). The four L12 runs are at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
+This scheduled pass was scoped to read-only simulation monitoring.
+
 [2026-12-18 00:54:36 +08:00] PlasmaPlume heartbeat. T107 dryX_mC and dryX_pc have 32 live PLUTO ranks. T095/T103 L13 have four WSL crown workers. Imaging and benchmark workers 0. Sampled host CPU 64% (41.0/64 normalized physical-core equivalents).
 Latest budget.csv t_ns. T107 dryX_mC 83.99884 (unchanged since the prior heartbeat), dryX_pc 110.49700. T095/T103 crown.log X/F 367/304 and 282/183. T108 replay awaits review after the previously reported rplR abort.
 Monitor exit 0. Inbox unchanged and no ready card on origin/ws. No alert queued.
@@ -93,5 +97,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 [2026-12-17 13:53:02 +08:00] PlasmaPlume heartbeat. Four active WSL crown workers average 31.6/64 core equivalents by process CPU. Live PLUTO/MPI, imaging and benchmark workers all 0. No active budget.csv. Latest crown.log t_ns (X/F) is 329/283 for T095 mode A and 214/138 for T103 mode C. Monitor exit 0 (29 known events). Inbox unchanged and no ready T07 card.
 
 [2026-12-17 13:22:59 +08:00] PlasmaPlume heartbeat. Four WSL crown workers at 31.6/64 core equivalents by process CPU. No live PLUTO/MPI, imaging or benchmark workers. No active budget.csv. Latest crown.log t_ns (X/F) is 327/281 for T095 mode A and 210/135 for T103 mode C. Monitor exit 0 (29 known events). Inbox unchanged and no ready T07 card.
-
-[2026-12-17 13:21:55 +08:00] T094/T098 scheduled snapshot pushed as f049ad89. T094 range and direct-run rows unchanged. T095 X_L13 PID 1201 Rsl at 327 ns (1003 u.x warnings) and F_L13 PID 1202 Rsl at 281 ns (308 warnings). All four requested L12 processes are absent at 800 ns (104, 0, 0, 2 warnings). This pass was limited to scheduled read-only monitoring.
