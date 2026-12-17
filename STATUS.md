@@ -1,3 +1,7 @@
+[2026-12-18 05:54:51 +08:00] PlasmaPlume heartbeat. T107 dryX_mC is running on 16 PLUTO ranks at budget.csv t_ns 252.9991. Four WSL L13 crown workers are live. Crown log X/F t_ns is 387/315 for T095 and 303/196 for T103.
+Host CPU averaged 21.0% across three samples (13.4/64 normalized physical-core equivalents). No imaging or benchmark workers identified. T108 replay awaits review.
+Monitor exit 0. Fetched inbox unchanged, no ready card, and no alert queued.
+
 [2026-12-18 05:25:12 +08:00] PlasmaPlume heartbeat. T107 dryX_mC is running on 16 PLUTO ranks with budget.csv t_ns 168.9835. Four WSL L13 crown workers are live, with crown.log X/F t_ns 384/315 for T095 and 301/195 for T103.
 Imaging and benchmark workers 0. Two-second host CPU sample 54.8% (35.1/64 normalized physical-core equivalents). T108 replay awaits review.
 Monitor exit 0. Inbox unchanged and no ready card on fetched ws. No alert queued.
@@ -107,7 +111,3 @@ Latest crown.log t_ns (X/F) is 350/297 for T095 and 259/168 for T103. T106 A16/B
 Monitor exit 10 (A16/B16 completion, one notification sent). No unacknowledged handoff or ready T07 card.
 
 [2026-12-17 19:22:05 +08:00] T094/T098 scheduled snapshot pushed as a12249e9. All 18 T094 rows are unchanged. T095 X_L13 is at 350 ns (1173 u.x warnings, Rsl PID 1201) and F_L13 is at 297 ns (394 warnings, Rsl PID 1202). The four requested L12 runs are at 800 ns with processes absent (104, 0, 0, 2 warnings). This pass was limited to scheduled read-only monitoring.
-
-[2026-12-17 18:53:47 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C L13 X/F pairs are running on four WSL workers averaging 31.7/64 core equivalents. PLUTO/MPI ranks, imaging and benchmark workers each 0.
-No active budget.csv. Latest crown.log t_ns (X/F) is 349/296 for T095 and 256/166 for T103.
-Monitor exit 0 (29 known events). Inbox unchanged, no ready T07 card and no alert queued.
