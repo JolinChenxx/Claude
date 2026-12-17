@@ -1,3 +1,5 @@
+[2026-12-17 19:25:23 +08:00] T106 passed at 16 x 1 and 8 x 1 and was handed off in fe6ed591. All four PLUTO runs finished. T103/L13 VOF processes were active at the read-only check: X_L13/F_L13 at 350/297 ns and X_L13_mC/F_L13_mC at 258.9091/167.9569 ns. This pass was assigned to T106.
+
 [2026-12-17 19:24:25 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C are running on four WSL workers using 32.1/64 core equivalents after the T106 repeat. No live PLUTO ranks after the repeat (16 during the sample), imaging or benchmark workers observed.
 Latest crown.log t_ns (X/F) is 350/297 for T095 and 259/168 for T103. T106 A16/B16 exited 0 at 20.00 ns. A8/B8 also exited 0 by follow-up, budget.csv t_ns 2.000000e+001 / 2.000000e+001.
 Monitor exit 10 (A16/B16 completion, one notification sent). No unacknowledged handoff or ready T07 card.
@@ -74,4 +76,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 
 [2026-12-17 06:23:18 +08:00] PlasmaPlume T074/T075/T076+ read-only heartbeat. monitor.py exit 0, no new events (29 known); no Windows PLUTO/MPI/image/benchmark workers. WSL T095/T103 crown workers: 4 鑴?~7.8 cores = ~31.4/64 physical cores by sampled CPU; latest T103 mode-C rows 83.94/78.95 ns (latest earlier recorded budget values). No active T07 budget.csv found. Inbox handoffs are pre-existing and no ready Codex T07 card; no alert sent.
 
-[2026-12-17 06:15 +08:00] T103 progress: X_L13_mC PID 6980 running, latest modeC 83.9412 ns, 0 u.x warnings; F_L13_mC PID 6982 running, latest modeC 78.9505 ns, 0 warnings. Existing X_L13/F_L13 still running and untouched. Partial snapshot due 2026-12-18 08:00 +08:00. No T098 action.
