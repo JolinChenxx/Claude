@@ -1,3 +1,5 @@
+[2026-12-17 20:04:03 +08:00] T107 load audit and six piston dry checks published in d4d362b9. Moving-wall dry jobs: dryX_mC at 25 ns (latest dbl), dryX_pc at 25 ns (latest dbl), dryF_pc at 25 ns (latest dbl). Finalize after terminal status using job.ps1 with RunRoot D:\sim_runs\T107. T103/L13 read-only progress: X_L13 353 ns, F_L13 298 ns, X_L13_mC 262.9250 ns, F_L13_mC 169.9500 ns. Pass assigned to T107.
+
 [2026-12-17 19:53:50 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C L13 pairs are running on four WSL crown workers averaging 31.7/64 core equivalents by process CPU. Live PLUTO ranks, imaging and benchmark workers: 0.
 No active budget.csv. Latest crown.log t_ns (X/F): T095 352/298, T103 262/169.
 Monitor exit 10 for T106 A8/B8 (exit 0, budget.csv 20.00 ns each), already handed off and accepted on origin/ws. Inbox unchanged, no ready T07 card, no alert queued.
