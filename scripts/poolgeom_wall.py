@@ -129,28 +129,67 @@ def raster(seg, D, rE, zE):
     return hit.astype(np.uint8), wz, wr
 
 
+def preflight(prev, cur, dV):
+    """Adjacent-frame check (S-v1a amendment B / astra 1217-B B3): covered/uncovered cells and volume, the largest
+    changed component (cells, extent in z and r), and uncovered components with no adjacent persistent gas cell."""
+    from scipy import ndimage
+    cov = (cur == 1) & (prev == 0); unc = (cur == 0) & (prev == 1)
+    out = dict(n_cover=int(cov.sum()), n_uncover=int(unc.sum()), V_cover=float((dV * cov).sum()), V_uncover=float((dV * unc).sum()))
+    gas = (prev == 0) & (cur == 0)
+    big, ext_z, ext_r, nodon = 0, 0, 0, 0
+    for m, isunc in ((cov, False), (unc, True)):
+        lab, n = ndimage.label(m)
+        for k, sl in enumerate(ndimage.find_objects(lab), start=1):
+            sz = int((lab[sl] == k).sum())
+            big = max(big, sz); ext_z = max(ext_z, sl[0].stop - sl[0].start); ext_r = max(ext_r, sl[1].stop - sl[1].start)
+            if isunc:
+                comp = lab == k
+                if not (ndimage.binary_dilation(comp) & gas).any():
+                    nodon += 1
+    out.update(max_component_cells=big, max_extent_z_cells=int(ext_z), max_extent_r_cells=int(ext_r), uncover_no_donor=nodon)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--geom", required=True); ap.add_argument("--grid", required=True); ap.add_argument("--crater", required=True)
     ap.add_argument("--t0", type=int, default=0); ap.add_argument("--t1", type=int, default=800); ap.add_argument("--stride", type=int, default=1)
     ap.add_argument("--rmax", type=float, default=150.0); ap.add_argument("--zmax", type=float, default=450.0)
     ap.add_argument("--out", required=True); ap.add_argument("--check", default=None, help="crown.log for the volume check")
+    ap.add_argument("--v1", action="store_true", help="legacy v1 header and nearest-segment fallback (diagnostic only)")
     a = ap.parse_args(argv)
+    import hashlib, json
     rE, zE = read_grid(a.grid)
     rE = rE[rE[:, 0] < a.rmax]; zE = zE[zE[:, 0] < a.zmax]
     Dp = crater_depth(a.crater)
     times = list(range(a.t0, a.t1 + 1, a.stride))
     log = np.genfromtxt(a.check, names=True) if a.check else None
     dV = (np.pi * (rE[:, 1] ** 2 - rE[:, 0] ** 2))[None, :] * (zE[:, 1] - zE[:, 0])[:, None]   # um^3 per cell
+    rc, zc = 0.5 * (rE[:, 0] + rE[:, 1]), 0.5 * (zE[:, 0] + zE[:, 1])
+    pre, prev = [], None
     with open(a.out, "wb") as fp:
-        fp.write(struct.pack("<3i2d", len(times), len(rE), len(zE), float(times[0]), float(a.stride)))
+        if a.v1:
+            fp.write(struct.pack("<3i2d", len(times), len(rE), len(zE), float(times[0]), float(a.stride)))
+        else:   # v2 (S-v1a amendment B): magic, version, dims, times, cell centres; w_z in the PLUTO frame (+ dD_P/dt)
+            fp.write(b"SV1AWAL2"); fp.write(struct.pack("<4i2d", 2, len(times), len(rE), len(zE), float(times[0]), float(a.stride)))
+            fp.write(rc.astype("<f8").tobytes()); fp.write(zc.astype("<f8").tobytes())
         for t in times:
             if (Path(a.geom) / f"poolcells_{t:04d}.bin").exists():
                 frac, wz, wr, Vdep = raster_cells(load_cells(a.geom, t), Dp(t), rE, zE)
                 m = (frac >= 0.5).astype(np.uint8)
-            else:                         # segment fallback (diagnostic only: PLIC facets are not watertight)
+            elif a.v1:                    # segment fallback (diagnostic only: PLIC facets are not watertight)
                 m, wz, wr = raster(load_frame(a.geom, t), Dp(t), rE, zE); Vdep = np.nan
+            else:
+                raise SystemExit(f"poolcells_{t:04d}.bin missing: v2 tables are fail closed")
+            if not a.v1:
+                dDdt = (Dp(t + 0.5) - Dp(t - 0.5)) * 1.0e3          # um/ns -> m/s
+                wz = np.where(m > 0, wz + dDdt, 0.0).astype(np.float32); wr = np.where(m > 0, wr, 0.0).astype(np.float32)
+                if not (np.isfinite(wz).all() and np.isfinite(wr).all()):
+                    raise SystemExit(f"non-finite wall velocity at {t} ns")
             fp.write(m.tobytes()); fp.write(wz.astype("<f4").tobytes()); fp.write(wr.astype("<f4").tobytes())
+            if prev is not None:
+                pf = preflight(prev, m, dV); pf["t_ns"] = t; pre.append(pf)
+            prev = m
             if log is not None and (t % 50 == 0):
                 row = log[np.argmin(abs(log["t_ns"] - t))]
                 Vpool = row["V_up_um3"] - row["M_det_ng"] / 8.0e-3
@@ -158,6 +197,15 @@ def main(argv=None):
                 print(f"t {t:4d} ns  D_P {Dp(t):5.2f}  wall cells {int(m.sum()):5d}  V_wall {Vw:8.1f} um3  "
                       f"deposited {Vdep:8.1f}  VOF pool-connected above face ~{Vpool:8.1f} um3  ratio {Vw / Vpool if Vpool > 0 else np.nan:5.2f}  "
                       f"max |w| {float(np.hypot(wz, wr).max()):6.1f} m/s")
+    sha = hashlib.sha256(Path(a.out).read_bytes()).hexdigest()
+    summ = dict(out=str(a.out), sha256=sha, frames=len(times), nr=len(rE), nz=len(zE), version=1 if a.v1 else 2,
+                max_cover=max((p["n_cover"] for p in pre), default=0), max_uncover=max((p["n_uncover"] for p in pre), default=0),
+                max_component_cells=max((p["max_component_cells"] for p in pre), default=0),
+                max_extent_z=max((p["max_extent_z_cells"] for p in pre), default=0),
+                max_extent_r=max((p["max_extent_r_cells"] for p in pre), default=0),
+                uncover_no_donor_total=sum(p["uncover_no_donor"] for p in pre))
+    Path(str(a.out) + ".preflight.json").write_text(json.dumps(dict(summary=summ, frames=pre), indent=1))
+    print(json.dumps(summ, indent=1))
 
 
 if __name__ == "__main__":
