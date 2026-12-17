@@ -39,6 +39,92 @@ static double B_par[2];  /* v1r: launched, evaporated droplet mass (kg, global) 
 static double preion_K_in = 0.0;  /* v1y bracket (PREREG 2026-12-03): K from lip_tables/preion.txt; absent = off */
 static double B[9];   /* budget: inc, gas_abs, targ_abs, esc, rad, rad_limited, mass_src, energy_src, wall (gas->target) */
 
+/* S-v1a source replay (PREREG S-v1a item 4, astra 1217-B B6 / 1217-E (b)): env LIP_REPLAY=write|read.
+   write: per LipSource call, the admitted Knight + PE extensive contributions of every owned floor ring (j = JBEG):
+          mass (= Cu mass, kg), total energy (J) and z momentum (kg m/s, only if VMOM) are appended to
+          replay_<rank>.bin as {tau0, dtau, n, n x (ig, m, E, pz)}; tau is the source clock (sum of LipSource dt, SI),
+          so Strang half calls and alternating calls give contiguous intervals.
+   read:  the same files (LIP_REPLAY_DIR, same -dec) are replayed: each call injects, per ring, the recorded amounts
+          integrated over the overlap of [tau, tau + dt] with the recorded intervals (totals preserved). Back-pressure
+          gating, PE normalisation and admission caps are NOT re-evaluated. evap_now keeps its meaning (replayed mass > 0).
+          A replayed amount > 0 on a floor cell that is solid (covered) aborts the run (pair invalid). */
+static int    rp_mode = -1;                     /* 0 off, 1 write, 2 read */
+static FILE  *rp_fp = NULL;
+static double rp_tau = 0.0;
+static double *rp_m = NULL, *rp_E = NULL, *rp_pz = NULL;   /* per local column i: this call's amounts */
+typedef struct { double t0, dt; int n; int *ig; double *m, *E, *pz; } RpRec;
+static RpRec *rp_rec = NULL; static long rp_nrec = 0, rp_cur = 0;
+long lip_replay_covered = 0;
+static void replay_init(Grid *grid)
+{
+  if (rp_mode >= 0) return;
+  const char *e = getenv("LIP_REPLAY");
+  rp_mode = !e ? 0 : !strcmp(e, "write") ? 1 : !strcmp(e, "read") ? 2 : -2;
+  if (rp_mode == -2) { printLog("! LIP_REPLAY must be write or read\n"); QUIT_PLUTO(1); }
+  if (rp_mode == 0) return;
+  rp_m = ARRAY_1D(NX1_TOT, double); rp_E = ARRAY_1D(NX1_TOT, double); rp_pz = ARRAY_1D(NX1_TOT, double);
+  char fn[1024]; const char *dir = getenv("LIP_REPLAY_DIR");
+  snprintf(fn, sizeof fn, "%s/replay_%d.bin", (rp_mode == 2 && dir) ? dir : ".", prank);
+  int hdr[4] = {0x52504C31, grid->nproc[IDIR], grid->beg[IDIR], grid->np_int[IDIR]};
+  if (rp_mode == 1) {
+    rp_fp = fopen(fn, "wb"); fwrite(hdr, sizeof(int), 4, rp_fp);
+    print("> S-v1a replay: recording admitted Knight/PE sources to %s\n", fn);
+    return;
+  }
+  FILE *fp = fopen(fn, "rb"); int h2[4];
+  if (fp == NULL || fread(h2, sizeof(int), 4, fp) != 4 || memcmp(h2, hdr, sizeof hdr)) {
+    printLog("! S-v1a replay: %s missing or decomposition mismatch\n", fn); QUIT_PLUTO(1);
+  }
+  long cap = 1024;
+  rp_rec = malloc(cap * sizeof(RpRec));
+  for (;;) {
+    double td[2]; int n;
+    if (fread(td, sizeof(double), 2, fp) != 2 || fread(&n, sizeof(int), 1, fp) != 1) break;
+    if (rp_nrec == cap) { cap *= 2; rp_rec = realloc(rp_rec, cap * sizeof(RpRec)); }
+    RpRec *r = &rp_rec[rp_nrec++];
+    r->t0 = td[0]; r->dt = td[1]; r->n = n;
+    r->ig = malloc((n ? n : 1) * sizeof(int)); r->m = malloc((n ? n : 1) * sizeof(double));
+    r->E = malloc((n ? n : 1) * sizeof(double)); r->pz = malloc((n ? n : 1) * sizeof(double));
+    for (int q = 0; q < n; q++) {
+      double v3[3];
+      if (fread(&r->ig[q], sizeof(int), 1, fp) != 1 || fread(v3, sizeof(double), 3, fp) != 3) { printLog("! replay truncated\n"); QUIT_PLUTO(1); }
+      r->m[q] = v3[0]; r->E[q] = v3[1]; r->pz[q] = v3[2];
+    }
+  }
+  fclose(fp);
+  print("> S-v1a replay: %ld recorded source intervals read from %s\n", rp_nrec, fn);
+}
+/* read mode: fill rp_m/E/pz for [rp_tau, rp_tau + dtau] by overlap integration */
+static void replay_fetch(Grid *grid, double dtau)
+{
+  for (int i = 0; i < NX1_TOT; i++) rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
+  double a = rp_tau, b = rp_tau + dtau;
+  while (rp_cur < rp_nrec && rp_rec[rp_cur].t0 + rp_rec[rp_cur].dt <= a) rp_cur++;
+  for (long q = rp_cur; q < rp_nrec && rp_rec[q].t0 < b; q++) {
+    RpRec *r = &rp_rec[q];
+    double lo = fmax(a, r->t0), hi = fmin(b, r->t0 + r->dt);
+    if (hi <= lo || r->dt <= 0.0) continue;
+    double f = (hi - lo) / r->dt;
+    for (int n = 0; n < r->n; n++) {
+      int i = r->ig[n] - grid->beg[IDIR] + IBEG;
+      if (i < IBEG || i > IEND) continue;
+      rp_m[i] += f * r->m[n]; rp_E[i] += f * r->E[n]; rp_pz[i] += f * r->pz[n];
+    }
+  }
+}
+static void replay_write(Grid *grid, double dtau)
+{
+  int n = 0;
+  for (int i = IBEG; i <= IEND; i++) if (rp_m[i] != 0.0 || rp_E[i] != 0.0 || rp_pz[i] != 0.0) n++;
+  double td[2] = {rp_tau, dtau};
+  fwrite(td, sizeof(double), 2, rp_fp); fwrite(&n, sizeof(int), 1, rp_fp);
+  for (int i = IBEG; i <= IEND; i++) if (rp_m[i] != 0.0 || rp_E[i] != 0.0 || rp_pz[i] != 0.0) {
+    int ig = grid->beg[IDIR] + (i - IBEG); double v3[3] = {rp_m[i], rp_E[i], rp_pz[i]};
+    fwrite(&ig, sizeof(int), 1, rp_fp); fwrite(v3, sizeof(double), 3, rp_fp);
+  }
+  fflush(rp_fp);
+}
+
 void lip_init(void)
 {
   if (lip_ready) return;
@@ -205,6 +291,9 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
   lip_init();
   if (grid->nproc[JDIR] != 1) { printLog("! LipSource: run with -dec N 1 (full z columns per rank)\n"); QUIT_PLUTO(1); }
   { extern void lip_wall_epoch(Data *, Grid *); if (g_inputParam[CROWN_ON] > 0.5) lip_wall_epoch(d, grid); }   /* S-v1a */
+  replay_init(grid);
+  if (rp_mode == 1) for (i = 0; i < NX1_TOT; i++) rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
+  if (rp_mode == 2) replay_fetch(grid, dt_SI);
   int nz = grid->np_int[JDIR];
   if (q_las == NULL) {
     q_las = ARRAY_2D(NX2_TOT, NX1_TOT, double);
@@ -424,7 +513,13 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     for (j = JBEG; j <= JEND; j++) {
       double v[NVAR];
       int nv;
-      if (lip_solid_ij(grid, i, j)) { q_las[j][i] = q_rad[j][i] = 0.0; continue; }  /* v1x4: no sources in walls */
+      if (lip_solid_ij(grid, i, j)) {
+        if (rp_mode == 2 && j == JBEG && rp_m[i] > 0.0) {             /* S-v1a: replayed source on a covered cell */
+          lip_replay_covered++;
+          printLog("! S-v1a replay: active floor ring i=%d covered at t=%g (pair invalid)\n", i, g_time); QUIT_PLUTO(1);
+        }
+        q_las[j][i] = q_rad[j][i] = 0.0; continue;                     /* v1x4: no sources in walls */
+      }
       NVAR_LOOP(nv) v[nv] = d->Vc[nv][k][j][i];
       double rho = v[RHO] * LIP_RHO_SI, Y = lip_Y(v), T = T_cell[j][i];
       double vr = v[VX1] * LIP_VEL_SI, vz = v[VX2] * LIP_VEL_SI;
@@ -477,7 +572,13 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       }
 #endif
       int evap_now = 0;
-      if (j == JBEG && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
+      if (rp_mode == 2 && j == JBEG && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
+        pw_cell[i] = v[PRS] * LIP_PRS_SI;
+        if (rp_m[i] > 0.0) evap_now = 1;
+        m += rp_m[i] / dV; mY += rp_m[i] / dV; E += rp_E[i] / dV; pz += rp_pz[i] / dV;
+        B[6] += rp_m[i]; B[7] += rp_E[i]; if (rp_pz[i] != 0.0) B_mom[0] += rp_pz[i];
+      }
+      if (rp_mode != 2 && j == JBEG && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
         double mdot = lip_src_get(&lip_src, s_mdot, t_SI, r);
         pw_cell[i] = v[PRS] * LIP_PRS_SI;          /* wall-cell gas pressure, Picard input of the target model */
         if (mdot > 0.0) {
@@ -504,17 +605,18 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
              E − ½ρv² negative in the first cells -> ConsToPrim repairs). The pressure accelerates the vapour. */
           if (dm > 0.0) evap_now = 1;
           m += dm; mY += dm; E += dm * hv;
+          if (rp_mode == 1) { rp_m[i] += dm * dV; rp_E[i] += dm * hv * dV; }
           /* v1p (PREREG 2026-11-24): the vapour leaves the Knudsen layer with the Knight exit velocity u_v (normal to
              the face, +z), so it carries momentum dm*u_v. hv already contains u_v^2/2, so the energy is consistent; the
              mixing with the cell gas is inelastic and cannot make the internal energy negative. */
-          if (g_inputParam[VMOM] > 0.5) { pz += dm * uv; B_mom[0] += dm * uv * dV; }
+          if (g_inputParam[VMOM] > 0.5) { pz += dm * uv; B_mom[0] += dm * uv * dV; if (rp_mode == 1) rp_pz[i] += dm * uv * dV; }
           B[6] += dm * dV; B[7] += dm * hv * dV;
         }
       }
       /* P2-PE (PREREG_v0 'P2-PE', registry phase_explosion_v2_model): near-critical ejecta at (T_cap, rho_sat(T_cap)) with
          u = m_pe / rho_sat, mass and stagnation enthalpy only (as the Knight source, no direct momentum); none against a
          wall-cell pressure >= p_sat(T_cap). */
-      if (j == JBEG && s_mpe >= 0 && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
+      if (rp_mode != 2 && j == JBEG && s_mpe >= 0 && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
         double mpe = lip_src_get(&lip_src, s_mpe, t_SI, r) * pe_norm;   /* P2-PE v2: area-consistent credit */
         if (mpe > 0.0) {
           const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;   /* registry k_B, A_Cu, amu */
@@ -532,6 +634,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
             double hpe = lip_eos_e(&lip_eos, rs, Tc, 1.0) + psat / rs + 0.5 * u * u;
             double dm = mpe / dz[0] * dt_SI;
             m += dm; mY += dm; E += dm * hpe; evap_now = 1;
+            if (rp_mode == 1) { rp_m[i] += dm * dV; rp_E[i] += dm * hpe * dV; }
             B[6] += dm * dV; B[7] += dm * hpe * dV; B_pe[0] += dm * dV;
             /* v2 diagnostic only (astra 1209-C): M_pe_suppressed records the mass a live veto would have suppressed */
             if (s_tpe >= 0 && v[PRS] * LIP_PRS_SI >= psat) B_pe[1] += dm * dV;
@@ -689,6 +792,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     printLog("! lip dt-limit: step %ld kind %d (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=%d,%d] rho=%.3e T=%.3e rhoe=%.3e q=%.3e dt_src=%.3e s\n",
              g_stepNumber, lim_kind, lim_i, lim_j, lim_rho, lim_T, lim_rhoe, lim_q, 1.0 / inv_src);
   Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl);
+  if (rp_mode == 1) replay_write(grid, dt_SI);
+  if (rp_mode >= 1) rp_tau += dt_SI;
   lip_apply_walls(d, grid);   /* v1x crater/crown (no-op unless CROWN_ON) */
 }
 
