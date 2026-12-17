@@ -1906,3 +1906,15 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - X_L12_mC_rg2.
 - **M1 for F uses the registered fallback:** F_L11_mC (complete, composite in results/T104/fig/F_L11_mC) plus F_L12_mC up to 260 ns.
 - **F_L11 mode C H_vis(R)** at exp 150/210/330/500/760: 32/54/86/139/214 µm.
+
+## 2026-12-17 16:10: F L12 mode C closed (all regularisations fail at 262 ns); F uses the registered fallback
+- **Every F L12 mode C variant diverged at 262–270 ns:**
+  - F_L12_mC_jet (forced maxlevel in the jet): 262 ns;
+  - F_L12_mC_nb (amendment 2, fills every enclosed gas region): 262–263 ns. Its ledger shows **no fill at all before 261.9 ns**, then 8.95 µm³ during the blow-up.
+  - Together with nb2 and ext (14:10), the enclosed-pocket hypotheses are ruled out as the trigger.
+- **The input is ruled out.** The it15 gas pressure at the blow-up location (z_P ≈ 49.7 µm, r ≈ 1.9 µm) is about 3 kPa, below ambient, so the excess is 0. It is smooth through 250–275 ns. The trigger is F-specific liquid dynamics at L12 (a jet or sheet pinch at density ratio 8000), not the forcing.
+- **Decision.** No more compute on F L12 mode C. F mode C is reported as F_L11_mC (complete) plus F_L12_mC up to 260 ns, as registered (amendment 3 fallback), and the limitation is stated.
+- **Killed:** the hung processes of F_L12_mC_ext and F_L12_mC_nb, and the paused superseded runs F_L12_mC_rg05 and X_L12_mC_nb. No data was deleted.
+- **Resumed:** X_L12_mC_rg05.
+- **Launched:** the ρ_gas bracket for the F result actually used, F_L11_mC_rg05 and F_L11_mC_rg2.
+- **X_L12_mC_rg2 complete:** rise 169.5 m/s (against 170.7 at ρ_gas 1), RMSE 34.4 µm (34.0), plateau slope 89.7 m/s (99.7). X mode C is insensitive to ρ_gas 2.
