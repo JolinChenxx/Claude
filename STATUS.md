@@ -1,3 +1,5 @@
+[2026-12-18 07:07:44 +08:00] T103 partial snapshot pushed in 668d3341. Latest copied t(ns): X/F 390/317, mode C X/F 307.9091/198.9474. T107 terminal: X_pc 800 ns, X_mC rejection at 487.521242 ns, F_pc abort after 58.99947 ns budget. T108 base/write identical at 40 ns, read aborted at 29.0591 ns. Host sampled about 66 idle logical CPU equivalents out of 128. No new launches per request.
+
 [2026-12-18 06:55:33 +08:00] PlasmaPlume heartbeat. T107 dryX_mC aborted (exit 1, last budget.csv t_ns 487.4965). T108 replay awaits review.
 Four WSL crown workers live. Latest crown.log X/F t_ns 390/317 for T095 and 307/199 for T103. PLUTO ranks, imaging and benchmark workers 0. Host CPU 90.3% (57.8/64 normalized physical-core equivalents).
 Monitor exited 0. Process and exit-file inspection confirmed the new abort and one alert was sent. Inbox unchanged and no ready card.
@@ -112,4 +114,3 @@ Monitor exit 10 for unchanged budgets of completed T106 runs. No new actionable 
 No active budget.csv. Latest crown.log t_ns (X/F): T095 352/298, T103 262/169.
 Monitor exit 10 for T106 A8/B8 (exit 0, budget.csv 20.00 ns each), already handed off and accepted on origin/ws. Inbox unchanged, no ready T07 card, no alert queued.
 
-[2026-12-17 19:25:23 +08:00] T106 passed at 16 x 1 and 8 x 1 and was handed off in fe6ed591. All four PLUTO runs finished. T103/L13 VOF processes were active at the read-only check: X_L13/F_L13 at 350/297 ns and X_L13_mC/F_L13_mC at 258.9091/167.9569 ns. This pass was assigned to T106.
