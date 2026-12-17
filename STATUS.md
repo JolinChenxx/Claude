@@ -1,3 +1,5 @@
+[2026-12-17 15:22:06 +08:00] T094/T098 scheduled snapshot pushed as 44497983. All 18 T094 rows match the previous snapshot. T095 X_L13 is at 335 ns (1068 u.x warnings, Rsl PID 1201) and F_L13 is at 287 ns (324 warnings, Rsl PID 1202). The four requested L12 runs are at 800 ns with processes absent (104, 0, 0, 2 warnings). This scheduled pass was limited to read-only monitoring.
+
 [2026-12-17 14:53:14 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C are running on four WSL crown workers averaging 31.6/64 core equivalents by process CPU. PLUTO/MPI ranks and imaging or benchmark workers all 0. No active budget.csv. Latest crown.log t_ns (X/F) is 334/286 for mode A and 224/145 for mode C. Monitor exit 0 (29 known events). Inbox unchanged and no ready T07 card.
 
 [2026-12-17 14:23:23 +08:00] PlasmaPlume heartbeat. Four WSL crown workers average 31.6/64 core equivalents by process CPU. PLUTO/MPI ranks, imaging and benchmark workers: 0. No active budget.csv. Latest crown.log t_ns (X/F): T095 mode A 331/284, T103 mode C 219/141. Monitor exit 0 (29 known events). Inbox unchanged and no ready T07 card.
@@ -61,5 +63,3 @@
 [2026-12-17 04:03 +08:00] T103: built mode-C executable and verified gas table hash. Launched X_L13_mC PID 6980 (modeC t=21.9000 ns, 0 u.x warnings) and F_L13_mC PID 6982 (t=20.9333 ns, 0 warnings); both active with valid modeC rows, no load_gas error. Existing X_L13/F_L13 left untouched. Partial snapshot due 2026-12-18 08:00 +08:00.
 
 [2026-12-17 03:52:51 +08:00] PlasmaPlume T074/T075/T076+ heartbeat. monitor.py exit 0, EVENTS none (29 known); no live Windows PLUTO/MPI, imaging or benchmark workers, 0/64 task cores. System CPU sampled at 25.1%. No active T07 budget.csv; latest active-run t_ns unavailable (historical T075/T076 at 800 ns). No T07 ready card. Existing T077-T101 handoffs unchanged and previously recorded; no new alert sent.
-
-[2026-12-17 03:49:00 +08:00] T098 heartbeat. Completed final L12 member X_L12_rg05 at 800 ns, 104 exact u.x convergence warnings; copied/verified allowed outputs, metrics recorded, render stopped at missing fields_near_0110.bin. All four T098 members terminal; completion and handoff pushed to ws. No L13 access.
