@@ -1918,3 +1918,11 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **Resumed:** X_L12_mC_rg05.
 - **Launched:** the ρ_gas bracket for the F result actually used, F_L11_mC_rg05 and F_L11_mC_rg2.
 - **X_L12_mC_rg2 complete:** rise 169.5 m/s (against 170.7 at ρ_gas 1), RMSE 34.4 µm (34.0), plateau slope 89.7 m/s (99.7). X mode C is insensitive to ρ_gas 2.
+
+## 2026-12-17 19:35: user rule, bvrop8c retired after its current runs; all new compute on 109C
+- **Rule.** Nothing new is dispatched to bvrop8c. The runs already there finish: X_L12_mC_rg05, F_L12_rg05 and Fpool_L13.
+- **Where new work goes.** Everything new goes to 109C (WSL 64 vCPU plus the Windows side for PLUTO), with the aim of using all of it.
+- **Immediate fill:**
+  - T106, the S-v1a gate-2 disabled-path baseline (two it15 PLUTO builds, 16 ranks each);
+  - X_L12_mC_rg05 and X_L11 replicas are not needed;
+  - from 12-18 on, the S-v1a gates and the paired runs (3 × 16-rank PLUTO), the W7 source runs and the final VOF re-runs all go to 109C.
