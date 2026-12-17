@@ -1,3 +1,7 @@
+[2026-12-17 17:53:48 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C are running L13 X/F pairs on four WSL crown workers using 32.0/64 core equivalents. PLUTO/MPI ranks, imaging and benchmark workers: 0.
+No active budget.csv. Latest crown.log t_ns (X/F): T095 345/294, T103 248/162.
+Monitor exit 0 (29 known events). Inbox unchanged, no ready T07 card and no alert queued.
+
 [2026-12-17 17:23:27 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C are running on four WSL crown workers using 32.0/64 core equivalents. PLUTO/MPI ranks, imaging and benchmark workers: 0.
 No active budget.csv. Latest crown.log t_ns (X/F): T095 mode A 343/293, T103 mode C 245/160.
 Monitor exit 0 (29 known events). Inbox unchanged, no ready T07 card and no alert queued.
@@ -65,5 +69,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 [2026-12-17 05:21:56 +08:00] T094/T098 read-only cadence snapshot committed to ws (607a2f17, cleanup 59b4eb28). T094 range: 10 members unchanged, final rows and exit states recorded. WSL T095: X_L13 PID 1201 Rsl at t=1174.49 ns, 746 u.x warnings; F_L13 PID 1202 Rsl at t=1164.99 ns, 188 warnings. X_L12_rg05, X_L12_rg2, X_L12_as5 and F_L12_as5 absent from ps with final rows at 800 ns; warning counts 104, 0, 0, 2. Separate mode-C PIDs 6980/6982 are running. No simulation or run directory changed.
 
 [2026-12-17 05:23:16 +08:00] PlasmaPlume T074/T075/T076+ heartbeat. monitor.py exit 0, no new events (29 known); 4 active WSL crown workers use about 31.3/64 physical cores (T095 X_L13/F_L13 and T103 X_L13_mC/F_L13_mC). No active T07 budget.csv found, so current T07 t_ns is unavailable. No ready T07 card or new unacknowledged handoff; no alert sent.
-
-[2026-12-17 04:51:15 +08:00] PlasmaPlume heartbeat. monitor.py exit 0, EVENTS none (29 known). No Windows PLUTO/MPI or image/benchmark workers. WSL crown workers: 4 ranks, measured aggregate CPU 3108% 閳?1.1/64 physical cores; T095 X_L13/F_L13 at t_ns 1169.66/1161.19, T103 X_L13_mC/F_L13_mC at 21.9000/20.9333 ns. No new actionable event or T07 ready card; existing handoffs pre-existing. No message sent because t3_thread_send unavailable in this environment.
