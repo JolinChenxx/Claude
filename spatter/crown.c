@@ -211,6 +211,19 @@ static double diag_t0 = -1.;
    pressure Poisson solve diverge (F_L12 mode C, 262 ns). The added liquid volume is booked in V_bub (um^3). */
 static int nobub = 0;
 static double V_bub = 0.;
+/* astra 1217-C follow-up (PREREG mode C amendment 3): three independent F controls, each off by default.
+   CROWN_NOBUB=2      fill only UNDERRESOLVED ENCLOSED gas components. Gas = !solid && 1-f > 1e-4, tagged; a component
+                      touching the open top (x) or side (r) boundary is exterior and never filled; an enclosed one is
+                      filled only if its bounding box is <= NB*Delta_min in both directions (CROWN_NOBUB_N, default 4).
+                      Resolved enclosed cavities are kept and counted. Added liquid volume, axial momentum, |momentum|
+                      and kinetic energy (density change times the cell velocity, code units) are booked.
+   CROWN_EXTONLY=1    keep pockets; mode C applies no plume pressure on interface cells whose gas neighbours all belong
+                      to enclosed components (surface tension unchanged); booked as A_encl.
+   CROWN_JETREF=1     keep pockets and forcing; force maxlevel in the axial jet strip r < 6 um, 0 < z < 150 um. */
+static int extonly = 0, jetref = 0, nb_n = 4;
+static double P_bub = 0., Pabs_bub = 0., K_bub = 0., V_keep = 0., A_encl = 0.;
+static long n_fill = 0, n_keep_max = 0, n_keep_solid = 0;
+scalar extg[];
 scalar pediag[];
 static double V_fix = 0.;     /* ledger: volume changed by the frozen-copper overwrite (um^3, should stay ~0) */
 
@@ -231,7 +244,11 @@ int main (int argc, char * argv[]) {
   if ((mode == 'A' || mode == 'C') && nz != 1) { fprintf (stderr, "modes A and C need a face drive (nz = 1)\n"); return 1; }
   if (mode == 'C') load_gas ();
   { const char * ed = getenv ("CROWN_DIAG"); if (ed) diag_t0 = atof (ed); }
-  { const char * eb = getenv ("CROWN_NOBUB"); nobub = eb && atoi (eb) > 0; if (nobub) fprintf (stderr, "crown: CROWN_NOBUB on\n"); }
+  { const char * eb = getenv ("CROWN_NOBUB"); nobub = eb ? atoi (eb) : 0; if (nobub) fprintf (stderr, "crown: CROWN_NOBUB %d\n", nobub); }
+  { const char * en = getenv ("CROWN_NOBUB_N"); if (en) nb_n = atoi (en); }
+  { const char * ee = getenv ("CROWN_EXTONLY"); extonly = ee && atoi (ee) > 0; if (extonly) fprintf (stderr, "crown: CROWN_EXTONLY on\n"); }
+  { const char * ej = getenv ("CROWN_JETREF"); jetref = ej && atoi (ej) > 0; if (jetref) fprintf (stderr, "crown: CROWN_JETREF on\n"); }
+  if (nobub == 2) fprintf (stderr, "crown: NOBUB_N %d (fill enclosed gas components with bbox <= %d Delta_min)\n", nb_n, nb_n);
   tend_nd = t_end_ns*1e-9/UT;
   size (LDOM);
   origin (-16., 0.);
@@ -257,6 +274,7 @@ event init (t = 0) {
   refine (x < 2. && x > -14. && y < 30. && level < maxlevel);
   fraction (f, -x);
   set_solid (0.);
+  foreach() extg[] = 1.;
 }
 
 /* solid mask and melting, then interfacial pressure (runs before tension.h adds sigma kappa) */
@@ -266,8 +284,8 @@ event acceleration (i++) {
   bool fresh = !f.phi.i;
   if (fresh) { scalar phi = new scalar; f.phi = phi; }
   scalar phi = f.phi;
-  double At = 0., Ab = 0., Af = 0., Afar = 0., Ss = 0.;
-  foreach(reduction(+:At) reduction(+:Ab) reduction(+:Af) reduction(+:Afar) reduction(+:Ss)) {
+  double At = 0., Ab = 0., Af = 0., Afar = 0., Ss = 0., Ae = 0.;
+  foreach(reduction(+:At) reduction(+:Ab) reduction(+:Af) reduction(+:Afar) reduction(+:Ss) reduction(+:Ae)) {
     bool itf = interfacial (point, f) && !solid[];
     double pe = 0.;
     if (itf && mode == 'C') {
@@ -295,6 +313,12 @@ event acceleration (i++) {
             if (ok) break;
           }
         pe = ok ? v/UP : 0.;
+        if (extonly) {                 /* amendment 3 control 1: no plume pressure on enclosed-gas interfaces */
+          int extf = 0;
+          foreach_neighbor(1)
+            if (!solid[] && f[] < 0.5 && extg[] > 0.5) extf = 1;
+          if (!extf) { pe = 0.; Ae += Lr; }
+        }
 #ifdef MC_DEBUG
         if (i < 3 && ok && !far)
           fprintf (stderr, "MC_DEBUG t %g zP %.6f r %.6f v %.6f\n", t*UT, x + sd*n.x/nn + DP, fabs (y + sd*n.y/nn), v);
@@ -314,6 +338,7 @@ event acceleration (i++) {
     else if (itf && pe != 0.)
       phi[] = pe;                      /* astra 1215-A N1: allocated but undefined here, own contribution valid */
   }
+  A_encl = Ae;
   A_tot = At; A_bad = Ab; A_face = Af; A_far = Afar; S_mean = (At - Ab) > 0. ? Ss/(At - Ab) : 0.; T_samp = t*UT*1e9;
 }
 
@@ -363,10 +388,11 @@ event modeC_log (t += 0.1; t <= tend_nd) {
   if (mode != 'C') return 0;
   static FILE * fp = NULL;
   if (!fp) { fp = fopen ("modeC.log", "w");
-    fprintf (fp, "t_sample_ns D_P_um A_above A_invalid frac_invalid A_far frac_far A_face mean_march_um V_bub_um3\n"); }
+    fprintf (fp, "t_sample_ns D_P_um A_above A_invalid frac_invalid A_far frac_far A_face mean_march_um V_bub_um3 t_now_ns P_bub_x Pabs_bub K_bub n_fill n_keep_max n_keep_solid V_keep_um3 A_encl\n"); }
   /* values of the last completed acceleration step, stamped with its own solver time (astra 1216-E); frac = -1: N/A */
-  fprintf (fp, "%.4f %g %g %g %g %g %g %g %g %g\n", T_samp, crater_DP (T_samp), A_tot, A_bad, A_tot > 0. ? A_bad/A_tot : -1.,
-           A_far, A_tot > 0. ? A_far/A_tot : -1., A_face, S_mean, V_bub);
+  fprintf (fp, "%.4f %g %g %g %g %g %g %g %g %g %.4f %g %g %g %ld %ld %ld %g %g\n", T_samp, crater_DP (T_samp), A_tot, A_bad,
+           A_tot > 0. ? A_bad/A_tot : -1., A_far, A_tot > 0. ? A_far/A_tot : -1., A_face, S_mean, V_bub,
+           t*UT*1e9, P_bub, Pabs_bub, K_bub, n_fill, n_keep_max, n_keep_solid, V_keep, A_encl);
   fflush (fp);
 }
 
@@ -386,14 +412,62 @@ event projection (i++) {
 
 /* frozen solid: centred velocity zero; volume fraction kept at 1. With zero face flux f cannot change there except
    through mesh adaptation; the correction is booked in V_fix (ledger, reported). */
-event end_timestep (i++) {
-  if (nobub) {
-    double v0 = 0., v1 = 0.;
-    foreach(reduction(+:v0)) if (!solid[]) v0 += f[]*dv()*2.*pi;
-    remove_droplets (f, -1, 1e-4, true);
-    foreach(reduction(+:v1)) if (!solid[]) v1 += f[]*dv()*2.*pi;
-    V_bub += v1 - v0;
+static void gas_components (void) {
+  /* amendment 3: tag gas (non-solid, 1-f > 1e-4); exterior = touches the open top or side boundary */
+  scalar g[];
+  foreach() g[] = (!solid[] && 1. - f[] > 1e-4);
+  int n = tag (g);
+  int * ext = calloc (n + 1, sizeof(int)), * sol = calloc (n + 1, sizeof(int)), * fill = calloc (n + 1, sizeof(int));
+  double * x0 = malloc ((n + 1)*sizeof(double)), * x1 = malloc ((n + 1)*sizeof(double));
+  double * y0 = malloc ((n + 1)*sizeof(double)), * y1 = malloc ((n + 1)*sizeof(double));
+  double * vol = calloc (n + 1, sizeof(double));
+  for (int k = 0; k <= n; k++) x0[k] = y0[k] = HUGE, x1[k] = y1[k] = -HUGE;
+  double Xt = X0 + L0, Yt = Y0 + L0;
+  foreach (serial)
+    if (g[] > 0) {
+      int k = g[];
+      if (x - Delta/2. < x0[k]) x0[k] = x - Delta/2.;
+      if (x + Delta/2. > x1[k]) x1[k] = x + Delta/2.;
+      if (y - Delta/2. < y0[k]) y0[k] = y - Delta/2.;
+      if (y + Delta/2. > y1[k]) y1[k] = y + Delta/2.;
+      vol[k] += (1. - f[])*dv()*2.*pi;
+      if (x + Delta > Xt - 1e-9 || y + Delta > Yt - 1e-9) ext[k] = 1;
+      int ts = 0;
+      foreach_neighbor(1) if (solid[] > 0.5) ts = 1;
+      if (ts) sol[k] = 1;
+    }
+  int anyext = 0;
+  for (int k = 1; k <= n; k++) anyext |= ext[k];
+  if (!anyext && n > 0) {            /* cannot happen with open boundaries; fail safe: keep the largest by volume */
+    int kb = 1; for (int k = 2; k <= n; k++) if (vol[k] > vol[kb]) kb = k;
+    ext[kb] = 1;
   }
+  double dmin = L0/(1 << maxlevel), lim = nb_n*dmin + 1e-9;
+  long nk = 0, nks = 0; double vk = 0.;
+  for (int k = 1; k <= n; k++)
+    if (!ext[k]) {
+      if (nobub == 2 && x1[k] - x0[k] <= lim && y1[k] - y0[k] <= lim) fill[k] = 1;
+      else { nk++; vk += vol[k]; if (sol[k]) nks++; }
+    }
+  if (nk > n_keep_max) n_keep_max = nk;
+  if (nks > n_keep_solid) n_keep_solid = nks;
+  V_keep = vk;
+  double dv_ = 0., dp = 0., dpa = 0., dk = 0.; long nf = 0;
+  foreach (serial) {
+    int k = g[];
+    extg[] = (k > 0 && ext[k]) ? 1. : 0.;
+    if (k > 0 && fill[k]) {
+      double dV = (1. - f[])*dv()*2.*pi, dm = dV*(1. - rho2), s2 = sq(u.x[]) + sq(u.y[]);
+      dv_ += dV; dp += dm*u.x[]; dpa += dm*sqrt (s2); dk += 0.5*dm*s2; nf++;
+      f[] = 1.;
+    }
+  }
+  V_bub += dv_; P_bub += dp; Pabs_bub += dpa; K_bub += dk; n_fill += nf;
+  free (ext); free (sol); free (fill); free (x0); free (x1); free (y0); free (y1); free (vol);
+}
+
+/* frozen solid first (astra 1217-C F1), then the bubble controls. */
+event end_timestep (i++) {
   double dV = 0.;
   foreach(reduction(+:dV))
     if (solid[] > 0.5) {
@@ -402,6 +476,15 @@ event end_timestep (i++) {
       f[] = 1.;
     }
   V_fix += dV;
+  if (nobub == 1) {                  /* amendment 2 (superseded; kept as the record of F_L12_mC_nb / X_L12_mC_nb) */
+    double v0 = 0., v1 = 0.;
+    foreach(reduction(+:v0)) if (!solid[]) v0 += f[]*dv()*2.*pi;
+    remove_droplets (f, -1, 1e-4, true);
+    foreach(reduction(+:v1)) if (!solid[]) v1 += f[]*dv()*2.*pi;
+    V_bub += v1 - v0;
+  }
+  if (nobub == 2 || extonly)
+    gas_components ();
 }
 
 event adapt (i++) {
@@ -409,6 +492,8 @@ event adapt (i++) {
   /* the pool zone stays at the finest level: a flat, face-aligned interface carries no wavelet error but must
      receive the surface pressure */
   refine (y < 30. && x > -14. && x < 4. && level < maxlevel);
+  if (jetref)
+    refine (y < 6. && x > 0. && x < 150. && level < maxlevel);
   set_solid (t*UT*1e9);
 }
 
@@ -565,5 +650,6 @@ event poolgeom (t += 0.1; t <= tend_nd) {
 }
 
 event finish (t = tend_nd) {
-  fprintf (stderr, "finished at %g ns, V_fix %g um^3, V_bub %g um^3\n", t*UT*1e9, V_fix, V_bub);
+  fprintf (stderr, "finished at %g ns, V_fix %g um^3, V_bub %g um^3, n_fill %ld, P_bub %g, K_bub %g\n", t*UT*1e9, V_fix,
+           V_bub, n_fill, P_bub, K_bub);
 }

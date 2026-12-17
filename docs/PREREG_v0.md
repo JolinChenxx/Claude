@@ -1297,3 +1297,47 @@ These are corrections from the review. They are labelled post hoc. The registere
   4. astra reviews it.
 
   Otherwise F mode C is reported as L11 only, plus L12 up to 260 ns.
+
+### S-v1 mode C amendment 3 (2026-12-17 ~12:10 UTC+8, after astra 1217-C, before any F result past 262 ns)
+astra 1217-C withheld adoption of amendment 2. Its blockers:
+- the largest gas component, ranked by leaf-cell count, is not guaranteed to be the exterior gas;
+- filling unrestricted cavities can erase physical ones;
+- filling creates momentum.
+
+Its fix list:
+- restore the solid before filling;
+- treat the diagnosis as a pocket-associated projection instability, not a proven collapse;
+- tighten the adoption criteria.
+
+**Amendment 2 status.** CROWN_NOBUB=1 is retained as a sensitivity only. Its runs F_L12_mC_nb and X_L12_mC_nb continue.
+
+**Three independent F_L12 controls** (crown.c sha256 d35eec52…; each off by default; launched 12:08):
+1. **F_L12_mC_nb2 (CROWN_NOBUB=2, N=4).**
+   - Gas = non-solid and 1−f > 1e-4, tagged.
+   - A component is exterior when it touches the open top or side boundary, and is never filled.
+   - An enclosed component is filled only when its bounding box is ≤ 4 Δ_min (0.5 µm at L12) in both directions. Resolved enclosed cavities are kept and counted, with solid-contacting ones counted separately.
+   - The solid overwrite runs first.
+   - Booked: V_bub, the added axial momentum, the |momentum|, the kinetic energy and the fill count.
+   - The cutoff bracket N = 2 and 8 runs when slots free up.
+2. **F_L12_mC_ext (CROWN_EXTONLY=1).** Pockets are kept. The plume pressure is not applied on interface cells whose gas neighbours all belong to enclosed components. Surface tension is unchanged. Booked as A_encl.
+3. **F_L12_mC_jet (CROWN_JETREF=1).** Pockets and forcing are kept. Maxlevel is forced in r < 6 µm, 0 < z < 150 µm.
+
+**Reading.**
+- If only (1) survives, the failure is pocket-intrinsic.
+- If (2) survives, the plume forcing on the pockets drives it.
+- If (3) survives, it is adaptation coarsening around the jet.
+
+**Adoption (frozen now, before any of these results passes 262 ns).** A control is adopted as F mode C only if all of the following hold:
+- **Completion:** it reaches 800 ns with finite solver residuals.
+- **Agreement up to 260 ns** with F_L12_mC, at every 10 ns:
+  - V_up within 1%;
+  - M_det and H_conn within 5% or 1 µm, whichever is larger;
+  - H_any within 2 µm;
+  - the leading piece's identity (pool-connected or detached) unchanged.
+- **Ledger (NOBUB=2):** V_bub ≤ 0.1% of V_up at every 1 ns row, and the added |momentum| ≤ 0.1% of the total liquid |momentum|.
+- **Topology:** no fill of a resolved cavity (by construction), and n_keep_solid reported.
+- **Robustness:** the registered F observables (rise 130–440 ns, RMSE 90–640 ns, plateau slope) agree within 10% across the surviving controls. If only one survives, it is reported as conditional on that regularisation.
+- **Replica noise:** X_L12_mC_r1 against X_L12_mC, max |ΔH_any| and |ΔV_up|/V_up over 10 ns rows. Agreement with X uses 2× that noise.
+- **Review:** astra reviews the result.
+
+If none qualifies, F mode C is reported as L11 (complete) plus L12 up to 260 ns.
