@@ -1,3 +1,5 @@
+[2026-12-18 07:17:15 +08:00] T109 built from be0846f7, verified v2b hashes, and launched rplR2, dryF_pc2 and dryX_mC2. dryX_pc2 and ctrlW800 are queued behind the 90% CPU cap (fourth launch projected 116.8/128). Check job.ps1 status -Id T109-queue. Interim push after rplR2 and dryF_pc2 are terminal. Local report draft and collector are under D:\sim_tools\T109. T103 left alone.
+
 [2026-12-18 07:07:44 +08:00] T103 partial snapshot pushed in 668d3341. Latest copied t(ns): X/F 390/317, mode C X/F 307.9091/198.9474. T107 terminal: X_pc 800 ns, X_mC rejection at 487.521242 ns, F_pc abort after 58.99947 ns budget. T108 base/write identical at 40 ns, read aborted at 29.0591 ns. Host sampled about 66 idle logical CPU equivalents out of 128. No new launches per request.
 
 [2026-12-18 06:55:33 +08:00] PlasmaPlume heartbeat. T107 dryX_mC aborted (exit 1, last budget.csv t_ns 487.4965). T108 replay awaits review.
@@ -109,8 +111,4 @@ Latest t_ns: T107 budget.csv dryX_mC 35.99935, dryX_pc 35.99968, dryF_pc 35.4998
 Monitor exit 10 for unchanged budgets of completed T106 runs. No new actionable event, unacknowledged handoff or ready T07 card. No alert queued.
 
 [2026-12-17 20:04:03 +08:00] T107 load audit and six piston dry checks published in d4d362b9. Moving-wall dry jobs: dryX_mC at 25 ns (latest dbl), dryX_pc at 25 ns (latest dbl), dryF_pc at 25 ns (latest dbl). Finalize after terminal status using job.ps1 with RunRoot D:\sim_runs\T107. T103/L13 read-only progress: X_L13 353 ns, F_L13 298 ns, X_L13_mC 262.9250 ns, F_L13_mC 169.9500 ns. Pass assigned to T107.
-
-[2026-12-17 19:53:50 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C L13 pairs are running on four WSL crown workers averaging 31.7/64 core equivalents by process CPU. Live PLUTO ranks, imaging and benchmark workers: 0.
-No active budget.csv. Latest crown.log t_ns (X/F): T095 352/298, T103 262/169.
-Monitor exit 10 for T106 A8/B8 (exit 0, budget.csv 20.00 ns each), already handed off and accepted on origin/ws. Inbox unchanged, no ready T07 card, no alert queued.
 
