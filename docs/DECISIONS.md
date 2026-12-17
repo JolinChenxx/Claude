@@ -1926,3 +1926,10 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - T106, the S-v1a gate-2 disabled-path baseline (two it15 PLUTO builds, 16 ranks each);
   - X_L12_mC_rg05 and X_L11 replicas are not needed;
   - from 12-18 on, the S-v1a gates and the paired runs (3 × 16-rank PLUTO), the W7 source runs and the final VOF re-runs all go to 109C.
+
+## 2026-12-17 19:50: T106 accepted. S-v1a gate 2.1 (disabled path) passes
+- **Builds.** A is pluto/lip at 9b136354, before any S-v1a code. B is at 7373da38: steps 1–2 plus the 1217-D B1–B3 fixes, with wall_move.o, the update_stage.c override, and no wall.bin.
+- **Result.** At both -dec 16 1 and -dec 8 1, the 20 ns it15 fields are bitwise identical (sha256 1a8d0611…), and all 288 step/dt log entries match.
+- **Gate 2.1 passes.** Gate 2.2 (stationary masks with the hook active, cross-decomposition) and gates 1 and 3 wait for the B4–B6 fixes and the astra re-review.
+- **109C load at 19:18.** WSL is about 32 of 64 vCPU (the four T103/L13 VOF members). The Windows counter read 91%, which needs a second look at the next card.
+- **Timing.** An it15 PLUTO run reaches 20 ns in 34 s on 16 ranks.
