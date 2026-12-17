@@ -1933,3 +1933,14 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **Gate 2.1 passes.** Gate 2.2 (stationary masks with the hook active, cross-decomposition) and gates 1 and 3 wait for the B4–B6 fixes and the astra re-review.
 - **109C load at 19:18.** WSL is about 32 of 64 vCPU (the four T103/L13 VOF members). The Windows counter read 91%, which needs a second look at the next card.
 - **Timing.** An it15 PLUTO run reaches 20 ns in 34 s on 16 ranks.
+
+## 2026-12-17 20:30: T107 issued to fill 109C; F_L12_pc wall table fails preflight; local working copy
+- **T107.**
+  - A load audit, because the Windows side read 91% busy.
+  - Three 16-rank it15 moving-wall dry runs (dryX_mC, dryX_pc, dryF_pc), unscored: replay and the 1217-D B4–B6 items are still open.
+  - Piston MPI decomposition checks.
+- **F_L12_pc v2 table** (sha256 of the .gz eeb7f7f5…).
+  - Preflight: 13 uncovered cells with no donor, components up to 56 cells, 32 cells thick in z.
+  - It fails the amendment-B preflight. The dry run should abort, fail closed.
+  - The F bracket stays skipped, as in amendment C.
+- **Working copy.** At the user's request, Claude no longer writes in the Sync mount. The working clone is /home/alex82/work/PlasmaPlume (local disk; GitHub ws is canonical). How the existing Sync copy is moved is waiting on the user's choice.
