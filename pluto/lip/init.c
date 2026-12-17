@@ -56,7 +56,8 @@ void InitDomain(Data *d, Grid *grid)
   print("> v1y: initial state read from remap_in/, t0 = %g\n", t0);
 }
 
-void Analysis(const Data *d, Grid *grid) { lip_analysis(d, grid); }
+void Analysis(const Data *d, Grid *grid) {
+  { extern void lip_wall_terminal(Grid *); lip_wall_terminal(grid); }   /* S-v1a terminal ledger record */ lip_analysis(d, grid); }
 
 /* v1x crater + melt crown (PREREG 2026-11-30 'crater collimation'). The z = 0 face of the domain is the crater floor.
  * Solid: (r >= R_c and z < D) or (R_c <= r < R_c + W and z < D + h(t)), with h(t) the measured spatter-top height on the
@@ -132,6 +133,12 @@ int lip_solid_ij(Grid *grid, int i, int j)
 {
   if (lip_wall_table_on()) return lip_wall_solid_committed(i, j);
   return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], t_wall < 0.0 ? g_time : t_wall);
+}
+void lip_crater_depth(double t, double *D, double *R)   /* S-v1a: control crater depth/radius on the control clock */
+{
+  double d = g_inputParam[CRATER_D], r = g_inputParam[CRATER_R];
+  if (crater_dyn()) crater_geom(t, &d, &r);
+  *D = d; *R = r;
 }
 int lip_control_solid(Grid *grid, int i, int j, double t) { return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], t); }
 

@@ -340,10 +340,22 @@ void States (const Sweep *sweep, int beg, int end, Grid *grid)
   if (lip_wall_table_on()) {
     /* S-v1a (astra 1217-D B1): first order in every gas cell that touches a wall face, so no gas-side slope uses
        a ghost value filled from the other side of a thin wall or across a rank cut */
+    /* astra 1217-E: only where the mirror stencil is ambiguous, i.e. the adjacent solid run is no thicker than NGHOST
+       and has gas behind it (FluidInterfaceBoundary fills it from both sides); thick walls keep the reference PLM */
+    int ngh_ = GetNghost(), np_ = grid->np_tot[g_dir];
     for (i = beg; i <= end; i++){
       int bC = (sweep->flag[i] & FLAG_INTERNAL_BOUNDARY) != 0;
-      int bM = (sweep->flag[i-1] & FLAG_INTERNAL_BOUNDARY) != 0, bP = (sweep->flag[i+1] & FLAG_INTERNAL_BOUNDARY) != 0;
-      if (!bC && (bM || bP)) NVAR_LOOP(nv) vp[i][nv] = vm[i][nv] = stateC->v[i][nv];
+      if (bC) continue;
+      int thin = 0, n;
+      if (i + 1 < np_ && (sweep->flag[i+1] & FLAG_INTERNAL_BOUNDARY)) {
+        for (n = 0; i + 1 + n < np_ && (sweep->flag[i+1+n] & FLAG_INTERNAL_BOUNDARY); n++);
+        if (n <= ngh_ && i + 1 + n < np_) thin = 1;
+      }
+      if (i - 1 >= 0 && (sweep->flag[i-1] & FLAG_INTERNAL_BOUNDARY)) {
+        for (n = 0; i - 1 - n >= 0 && (sweep->flag[i-1-n] & FLAG_INTERNAL_BOUNDARY); n++);
+        if (n <= ngh_ && i - 1 - n >= 0) thin = 1;
+      }
+      if (thin) NVAR_LOOP(nv) vp[i][nv] = vm[i][nv] = stateC->v[i][nv];
     }
   }
   for (i = beg; i < end; i++){

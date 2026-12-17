@@ -6,10 +6,12 @@
 #include "pluto.h"
 extern void lip_wall_epoch(Data *d, Grid *grid);
 extern int lip_wall_solid_committed(int i, int j);
-extern double lip_wall_ledger[5], lip_wall_tx[10];
+extern double lip_wall_ledger[5], lip_wall_tx[14];
 extern long lip_wall_moving_faces;
 
 int lip_control_solid(Grid *grid, int i, int j, double t) { (void)grid; (void)i; (void)j; (void)t; return 0; }
+void lip_crater_depth(double t, double *D, double *R) { (void)t; *D = -1.0e30; *R = 0.0; }   /* no control crater */
+extern void lip_wall_terminal(Grid *grid);
 
 void Init(double *v, double x1, double x2, double x3)
 {
@@ -25,6 +27,7 @@ void Analysis(const Data *d, Grid *grid)
 {
   static FILE *fp = NULL;
   if (fp == NULL) { fp = fopen("piston.log", "w"); fprintf(fp, "t mass cu mz energy I_r I_z work Pw_floor covers uncovers created failed c2p_fail max_res tx moving_faces\n"); }
+  lip_wall_terminal(grid);
   double m = 0, cu = 0, mz = 0, e = 0;
   int i, j, k = 0;
   DOM_LOOP(k, j, i) {

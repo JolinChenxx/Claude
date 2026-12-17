@@ -78,3 +78,20 @@ These are still preliminary runs. B4 (restart), B5 (diagnostics, R_V) and B6 (un
 - Maximum transaction round-trip residual 3.0e-16.
 
 **Harness caveat.** In a closed 0.04 µm-wide cylindrical box with an initial flow, gas mass oscillates at about 1e-5 relative **even with no internal solids at all**: table mask all zero, so our wall code is inert. This is a test-harness or boundary artifact (radial reflective boundary at r = 0.04, reached immediately), not the wall code. In the piston runs, where no wave reaches a boundary, mass is conserved to 1e-15. The formal gate-1 runs must use far boundaries that waves do not reach, or include the boundary fluxes in the ledger. Open item.
+
+## astra 1217-E fixes (21:40)
+- **B6 runtime clock.** VOF cells are clipped at z_P < D_P(t) on the control clock (lip_crater_depth), so the floor overlap is 0 at runtime by construction.
+- **Stationary reconstruction.** First order is applied only where the adjacent solid run is no thicker than NGHOST and has gas behind it. Thick walls keep the reference PLM. This is to be verified by gate 2.2 on 109C.
+- **B4 restart.** Phase-0 (pre-transaction) and phase-1 (post) records. Geometry comes from the last phase-1 record before the restart time; ledgers and counters from the phase-0 record at the restart time; missing records fail closed; later records are truncated. The first epoch's records are held until the run is known not to be a restart.
+  - Test: restarts from ten consecutive checkpoints, including #2 at a switch step (4 changed cells). The final covers, transactions, impulse and work are identical to the uninterrupted run. Fields are bitwise identical at two further checkpoints.
+- **B5.** Terminal record (phase 2, from Analysis); covered, uncovered and fallback volumes; finite checks; stable tie sort; table length and coordinate checks.
+- **Piston regression, 16 radial cells:**
+
+| case | shock | plateau p | impulse | counters | max residual |
+|---|---|---|---|---|---|
+| advance, coarse | 0.40% | 0.84% | 0.010% | 0 | 3e-16 |
+| retreat, coarse | — | 0.47% | 0.081% | 0 | 2e-16 |
+| advance, fine | 0.12% | 0.34% | 0.011% | 0 | 2e-16 |
+| retreat, fine | — | 0.39% | 0.028% | 0 | 2e-16 |
+
+**Still open before the formal gates:** the full gate-1 balance (actual boundary fluxes, sources, geometry terms, PVTE/RKL); static mass, tracer and energy flux diagnostics; gate-2.2 stationary runs on 109C; the source-first parcel-weight exclusion; adversarial fallback tests; and, before any scored run, source replay.

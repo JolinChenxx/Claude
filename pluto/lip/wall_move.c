@@ -120,7 +120,7 @@ static int fr_k = -1;
 static unsigned char **solid_c = NULL;              /* committed local mask (incl. ghosts) */
 static long ep_step = -1;
 static double t_epoch = -1.0;
-double lip_wall_tx[10] = {0};    /* covers, uncovers, created cells, failed routes, ConsToPrim failures, max rel residual,
+double lip_wall_tx[14] = {0};    /* covers, uncovers, created cells, failed routes, ConsToPrim failures, max rel residual,
                                    transactions, P_w floor (copy) */
 
 int lip_wall_table_on(void)
@@ -139,6 +139,11 @@ int lip_wall_table_on(void)
   if (fread(rc, sizeof(double), tab_nr, tab_fp) != (size_t)tab_nr || fread(zc, sizeof(double), tab_nz, tab_fp) != (size_t)tab_nz)
     { printLog("! wall.bin: truncated coordinates\n"); QUIT_PLUTO(1); }
   tab_hdr = ftell(tab_fp);
+  { long cur = ftell(tab_fp); fseek(tab_fp, 0, SEEK_END); long len = ftell(tab_fp); fseek(tab_fp, cur, SEEK_SET);
+    long want = tab_hdr + (long)tab_nt * 9L * (long)tab_nr * (long)tab_nz;
+    if (len != want) { printLog("! wall.bin: length %ld, expected %ld\n", len, want); QUIT_PLUTO(1); }
+    for (int q = 0; q < tab_nr; q++) if (!isfinite(rc[q]) || (q && rc[q] <= rc[q-1])) { printLog("! wall.bin: bad r centres\n"); QUIT_PLUTO(1); }
+    for (int q = 0; q < tab_nz; q++) if (!isfinite(zc[q]) || (q && zc[q] <= zc[q-1])) { printLog("! wall.bin: bad z centres\n"); QUIT_PLUTO(1); } }
   fr_mask = malloc((size_t)tab_nr * tab_nz); fr_wz = malloc((size_t)tab_nr * tab_nz * sizeof(float));
   fr_wr = malloc((size_t)tab_nr * tab_nz * sizeof(float));
   print("> S-v1a: moving-wall table lip_tables/wall.bin, %d frames x %d x %d, t0 %g dt %g ns\n", tab_nt, tab_nr, tab_nz, tab_t0, tab_dt);
@@ -250,8 +255,11 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
     int dz[4] = {1, 0, 0, -1}, dr[4] = {0, 1, -1, 0}, ord[4] = {0, 1, 2, 3};
     double al[4];
     for (int q = 0; q < 4; q++) al[q] = gwz[c0] * dz[q] + gwr[c0] * dr[q];
-    for (int a = 0; a < 4; a++) for (int b = a + 1; b < 4; b++)                 /* stable sort, descending alignment */
-      if (al[ord[b]] > al[ord[a]] + 1e-300) { int t = ord[a]; ord[a] = ord[b]; ord[b] = t; }
+    for (int a = 1; a < 4; a++) {                                               /* stable insertion sort, descending */
+      int key = ord[a], b = a - 1;                                              /* alignment; ties keep +z,+r,-r,-z */
+      while (b >= 0 && al[ord[b]] < al[key]) { ord[b + 1] = ord[b]; b--; }
+      ord[b + 1] = key;
+    }
     tag++;
     int h = 0, n = 0, found = -1;
     queue[n++] = (int)c0; stamp[c0] = tag;
@@ -283,14 +291,14 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
         }
       }
       if (found < 0) { lip_wall_tx[3] += 1.0; continue; }
-      lip_wall_tx[7] += 1.0;
+      lip_wall_tx[7] += 1.0; lip_wall_tx[12] += V[c0];
     }
     NVAR_LOOP(nv) { Q[nv * NC + found] += Q[nv * NC + c0]; Q[nv * NC + c0] = 0.0; }
-    chg[found] = 1; lip_wall_tx[0] += 1.0;
+    chg[found] = 1; lip_wall_tx[0] += 1.0; lip_wall_tx[10] += V[c0];
   }
   /* 3. uncovered components and their persistent-gas donors (astra 1217-D B2): components that share a donor are
         merged (union-find), and each group is mixed ONCE from the post-cover snapshot, every donor counted once. */
-  static int *comp = NULL, *uf = NULL; static double *gq = NULL, *gv = NULL;
+  static int *comp = NULL, *uf = NULL; static double *gq = NULL, *gv = NULL; static char *fbc = NULL;
   if (comp == NULL) { comp = malloc(NC * sizeof(int)); uf = malloc(NC * sizeof(int)); }
   for (size_t c = 0; c < NC; c++) comp[c] = -1;
   int ncomp = 0;
@@ -325,6 +333,8 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
   for (size_t c = 0; c < NC; c++) xdon[c] = -1;
   if (ncomp > 0) {
     char *hasd = calloc(ncomp, 1);
+    fbc = realloc(fbc, ncomp);
+    memset(fbc, 0, ncomp);
     for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {
       int c = jg * NI + ig;
       if (!PERSIST(c)) continue;
@@ -359,12 +369,15 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
       }
       if (best < 0) continue;                                                   /* stays donorless: abort below */
       lip_wall_tx[8] += 1.0; if (best > lip_wall_tx[9]) lip_wall_tx[9] = best;
+      fbc[r0] = 1;
     }
     free(hasd);
   }
   if (ncomp > 0) {
     gq = realloc(gq, (size_t)ncomp * NVAR * sizeof(double)); gv = realloc(gv, (size_t)ncomp * sizeof(double));
     int *gd = calloc(ncomp, sizeof(int));
+    char *fbg = calloc(ncomp, 1);
+    for (int x = 0; x < ncomp; x++) if (fbc[x]) fbg[FIND(x)] = 1;
     for (int g = 0; g < ncomp; g++) { gv[g] = 0.0; NVAR_LOOP(nv) gq[(size_t)g * NVAR + nv] = 0.0; }
     for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {    /* group sums from the snapshot */
       int c = jg * NI + ig, g = -1;
@@ -379,7 +392,7 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
     }
     for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {    /* assign once */
       int c = jg * NI + ig, g = -1;
-      if (comp[c] >= 0) { g = FIND(comp[c]); lip_wall_tx[1] += 1.0; }
+      if (comp[c] >= 0) { g = FIND(comp[c]); lip_wall_tx[1] += 1.0; lip_wall_tx[11] += V[c]; if (fbg[g]) lip_wall_tx[13] += V[c]; }
       else if (PERSIST(c)) {
         int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {jg + 1 <= J1, ig + 1 <= I1, ig - 1 >= I0, jg - 1 >= J0};
         for (int q = 0; q < 4 && g < 0; q++) if (okb[q] && comp[nb[q]] >= 0) g = FIND(comp[nb[q]]);
@@ -390,7 +403,7 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
       NVAR_LOOP(nv) Q[nv * NC + c] = gq[(size_t)g * NVAR + nv] / gv[g] * V[c];
       chg[c] = 1;
     }
-    free(gd);
+    free(gd); free(fbg);
   }
 #undef FIND
   /* 4. stage, validate and measure (astra 1217-D B3): every rank converts every changed cell identically; any failed
@@ -398,6 +411,10 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
   static double *stg = NULL;
   stg = realloc(stg, NVAR * NC * sizeof(double));
   int bad = (lip_wall_tx[3] > 0.0) || (lip_wall_tx[2] > 0.0), nbad = 0;
+  for (size_t c = 0; c < NC; c++) {                                             /* inputs must be finite */
+    if (!isfinite(V[c])) bad = 1;
+    NVAR_LOOP(nv) if (!isfinite(Q[nv * NC + c])) bad = 1;
+  }
   for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {
     size_t c = (size_t)jg * NI + ig;
     if (!NEWGAS(c)) continue;
@@ -421,6 +438,8 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
     double r = fabs(after[nv] - before[nv]) / (scale[nv] > 0.0 ? scale[nv] : 1.0);
     if (r > res) res = r;
   }
+  if (!isfinite(res)) { bad = 1; res = HUGE_VAL; }
+  NVAR_LOOP(nv) if (!isfinite(after[nv]) || !isfinite(before[nv])) bad = 1;
   if (res > lip_wall_tx[5]) lip_wall_tx[5] = res;
   lip_wall_tx[6] += 1.0;
   if (bad || res > 1.0e-12) {
@@ -448,67 +467,98 @@ static int frame_of(double t)
   if (k >= tab_nt) { printLog("! S-v1a: t = %g ns beyond the wall table\n", t); QUIT_PLUTO(1); }
   return k;
 }
+extern void lip_crater_depth(double t, double *D, double *R);   /* init.c: control crater depth/radius at t */
 static void build_mask(Grid *grid, double t, unsigned char **m, int setvel)
 {
   int k = frame_of(t);
   load_frame(k);
+  double Dt, Rt;
+  lip_crater_depth(t, &Dt, &Rt);                                /* same clock as the control (astra 1217-E B6) */
   int i, j, I0 = grid->gbeg[IDIR];
   for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) {
     int ig = gI(grid, i), jg = gJ(grid, j), sgn = 1, il = i;
     if (ig < I0) { ig = 2 * I0 - 1 - ig; sgn = -1; il = ig - grid->beg[IDIR] + IBEG; }
     int ctrl = lip_control_solid(grid, il, j, t);
     double wr = 0.0, wz = 0.0;
-    int v = vof_at(ig, jg, &wr, &wz);
+    int v = vof_at(ig, jg, &wr, &wz) && grid->x[JDIR][j] >= Dt;   /* amendment A: never below the original face */
     m[j][i] = (unsigned char)(ctrl || v);
     if (setvel) { if (ctrl || !v) wr = wz = 0.0; lip_wall_set_velocity(i, j, sgn * wr, wz); }
   }
 }
 
-/* per-step record (astra 1217-D B5) and restart source (B4): rank 0 appends one line per epoch to wall_epochs.log */
-static void epoch_record(Grid *grid, int k, double nchg)
+/* Records (astra 1217-D B5, 1217-E B4/B5): rank 0 writes wall_epochs.log. Phase 0 = start of a step BEFORE its
+   transaction (= the state a checkpoint at this time holds: ledgers through the previous step); phase 1 = after the
+   transaction; phase 2 = terminal (lip_wall_terminal, from Analysis). The very first epoch's records are held in
+   memory until the second epoch shows that the run is not a restart (startup Boundary precedes RestartFromFile). */
+#define NREC 25
+static char *rec_buf = NULL; static size_t rec_len = 0;
+static void epoch_record(Grid *grid, int k, double nchg, int phase, int hold)
 {
   double led[5], vg = 0.0;
   for (int q = 0; q < 5; q++) led[q] = lip_wall_ledger[q];
   for (int j = JBEG; j <= JEND; j++) for (int i = IBEG; i <= IEND; i++) if (!solid_c[j][i]) vg += grid->dV[0][j][i];
   reduce_sum(led, 5); reduce_sum(&vg, 1);
   if (prank != 0) return;
-  static FILE *fp = NULL;
-  if (fp == NULL) {
-    fp = fopen("wall_epochs.log", "a");
-    fprintf(fp, "# step t_epoch_ns frame nchg I_r I_z work Pw_floor swept_V covers uncovers created failed c2p max_res transactions V_gas fb_cover fb_groups fb_maxdist"
-                " (per radian, code units; ledgers cumulative to the start of this step)\n");
-  }
-  fprintf(fp, "%ld %.17g %d %g %.17g %.17g %.17g %g %.17g %g %g %g %g %g %.3e %g %.17g %g %g %g\n", g_stepNumber, g_time, k,
-          nchg, led[0], led[1], led[2], led[3], led[4], lip_wall_tx[0], lip_wall_tx[1], lip_wall_tx[2], lip_wall_tx[3],
-          lip_wall_tx[4], lip_wall_tx[5], lip_wall_tx[6], vg, lip_wall_tx[7], lip_wall_tx[8], lip_wall_tx[9]);
-  fflush(fp);
+  char line[1024];
+  snprintf(line, sizeof line, "%ld %.17g %d %g %.17g %.17g %.17g %g %.17g %g %g %g %g %g %.3e %g %.17g %g %g %g %.17g %.17g %.17g %.17g %d\n",
+           g_stepNumber, g_time, k, nchg, led[0], led[1], led[2], led[3], led[4], lip_wall_tx[0], lip_wall_tx[1], lip_wall_tx[2],
+           lip_wall_tx[3], lip_wall_tx[4], lip_wall_tx[5], lip_wall_tx[6], vg, lip_wall_tx[7], lip_wall_tx[8], lip_wall_tx[9],
+           lip_wall_tx[10], lip_wall_tx[11], lip_wall_tx[12], lip_wall_tx[13], phase);
+  if (hold) { rec_buf = realloc(rec_buf, rec_len + strlen(line) + 1); memcpy(rec_buf + rec_len, line, strlen(line) + 1); rec_len += strlen(line); return; }
+  FILE *fp = fopen("wall_epochs.log", "a");
+  if (ftell(fp) == 0)
+    fprintf(fp, "# step t_epoch_ns frame nchg I_r I_z work Pw_floor swept_V covers uncovers created failed c2p max_res transactions V_gas"
+                " fb_cover fb_groups fb_maxdist V_cover V_uncover V_fb_cover V_fb_uncover phase(0 pre,1 post,2 terminal)"
+                " (per radian, code units)\n");
+  if (rec_len) { fputs(rec_buf, fp); rec_len = 0; }
+  fputs(line, fp);
+  fclose(fp);
 }
 
-/* B4: after a restart the committed geometry is that of the last epoch record strictly before the restart time; the
-   ledgers/counters are restored from the record AT the restart time if present (start of the next step), else from
-   the last earlier record. No transaction is run for the restore itself. */
+void lip_wall_terminal(Grid *grid) { if (lip_wall_table_on() && solid_c != NULL) epoch_record(grid, frame_of(g_time), 0.0, 2, 0); }
+
+/* B4 (1217-E): geometry = last phase-1 record strictly before the restart time; ledgers/counters = the phase-0 record
+   AT the restart time (the checkpoint state); missing -> fail closed. Later records are truncated (branch). */
 static void restart_restore(Grid *grid)
 {
+  rec_len = 0;                                                  /* the startup epoch's held records are discarded */
   FILE *fp = fopen("wall_epochs.log", "r");
   if (fp == NULL) { printLog("! S-v1a restart: wall_epochs.log missing\n"); QUIT_PLUTO(1); }
-  char line[1024]; double best_t = -1e300, rec_at[20], rec_b[20]; int have_at = 0, have_b = 0;
+  char line[1024]; double best_t = -1e300, rec_at[NREC], rec_b[NREC]; int have_at = 0, have_b = 0;
+  size_t cap = 1 << 20, used = 0; char *keep = malloc(cap); keep[0] = 0;
   while (fgets(line, sizeof line, fp)) {
     if (line[0] == '#') continue;
-    double r[20];
-    if (sscanf(line, "%lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf", &r[0], &r[1], &r[2], &r[3],
-               &r[4], &r[5], &r[6], &r[7], &r[8], &r[9], &r[10], &r[11], &r[12], &r[13], &r[14], &r[15], &r[16], &r[17], &r[18],
-               &r[19]) != 20) continue;
-    if (fabs(r[1] - g_time) <= 1e-12 * (1.0 + fabs(g_time))) { memcpy(rec_at, r, sizeof r); have_at = 1; }
-    else if (r[1] < g_time && r[1] >= best_t) { best_t = r[1]; memcpy(rec_b, r, sizeof r); have_b = 1; }
+    double r[NREC]; int n = 0; char *p = line, *e;
+    for (n = 0; n < NREC; n++) { r[n] = strtod(p, &e); if (e == p) break; p = e; }
+    if (n != NREC) continue;
+    int at = fabs(r[1] - g_time) <= 1e-12 * (1.0 + fabs(g_time));
+    if (at && r[24] == 0.0) { memcpy(rec_at, r, sizeof r); have_at = 1; }
+    if (r[1] < g_time && !at) {
+      if (r[24] == 1.0 && r[1] >= best_t) { best_t = r[1]; memcpy(rec_b, r, sizeof r); have_b = 1; }
+      size_t L = strlen(line);
+      if (used + L + 1 > cap) { cap *= 2; keep = realloc(keep, cap); }
+      memcpy(keep + used, line, L + 1); used += L;
+    }
   }
   fclose(fp);
-  if (!have_b) { printLog("! S-v1a restart: no epoch record before t = %g\n", g_time); QUIT_PLUTO(1); }
+  if (!have_b || !have_at) {
+    printLog("! S-v1a restart at t = %.12g: incomplete epoch history (post-before %d, pre-at %d)\n", g_time, have_b, have_at);
+    QUIT_PLUTO(1);
+  }
   build_mask(grid, rec_b[1], solid_c, 0);
-  double *rr = have_at ? rec_at : rec_b;
-  for (int q = 0; q < 5; q++) lip_wall_ledger[q] = (prank == 0) ? rr[4 + q] : 0.0;
-  for (int q = 0; q < 7; q++) lip_wall_tx[q] = rr[9 + q];
-  for (int q = 7; q < 10; q++) lip_wall_tx[q] = rr[10 + q];
-  print("> S-v1a restart: geometry from the epoch at t = %.12g ns, ledgers from %s\n", rec_b[1], have_at ? "the restart epoch" : "the last earlier epoch");
+  for (int q = 0; q < 5; q++) lip_wall_ledger[q] = (prank == 0) ? rec_at[4 + q] : 0.0;
+  for (int q = 0; q < 7; q++) lip_wall_tx[q] = rec_at[9 + q];
+  for (int q = 7; q < 14; q++) lip_wall_tx[q] = rec_at[10 + q];
+#ifdef PARALLEL
+  MPI_Barrier(MPI_COMM_WORLD);
+#endif
+  if (prank == 0) {                                             /* branch: drop records at/after the restart time */
+    FILE *fw = fopen("wall_epochs.log", "w");
+    fprintf(fw, "# (restarted at t = %.17g; later records truncated)\n", g_time);
+    fputs(keep, fw); fclose(fw);
+  }
+  free(keep);
+  print("> S-v1a restart: geometry from the epoch at t = %.12g ns, ledgers from the pre-transaction record at t = %.12g ns\n", rec_b[1], g_time);
 }
 
 /* once per full step, before either operator: commit the geometry and run the transaction if the mask changed */
@@ -524,13 +574,14 @@ void lip_wall_epoch(Data *d, Grid *grid)
   if (restarted) restart_restore(grid);
   static unsigned char **snew = NULL;
   if (snew == NULL) snew = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
-  build_mask(grid, g_time, snew, 1);
   int i, j, k = frame_of(g_time);
+  if (!first) epoch_record(grid, k, 0.0, 0, 0);                 /* phase 0: checkpoint-equivalent state */
+  build_mask(grid, g_time, snew, 1);
   double nchg = 0.0;
   if (!first)
     for (j = JBEG; j <= JEND; j++) for (i = IBEG; i <= IEND; i++) if (snew[j][i] != solid_c[j][i]) nchg += 1.0;
   reduce_sum(&nchg, 1);
   if (!first && nchg > 0.0) transaction(d, grid, snew);
   for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) solid_c[j][i] = snew[j][i];
-  epoch_record(grid, k, nchg);
+  epoch_record(grid, k, nchg, 1, first);                        /* phase 1 (held for the very first epoch) */
 }
