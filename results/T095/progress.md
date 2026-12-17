@@ -234,3 +234,17 @@ Read-only WSL2 inspection of all six requested T095 runs. Warning counts are exa
 | X_L12_rg2 | 800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875 | 2026-12-16 11:48:42 +08:00 | 0 | absent |
 | X_L12_as5 | 800 1210.85 81.5625 9.68683 30 0.3125 8.40932 10.6875 1675.24 0.00249448 25.0625 | 2026-12-16 16:20:25 +08:00 | 0 | absent |
 | F_L12_as5 | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2026-12-16 15:46:28 +08:00 | 2 | absent |
+## Scheduled read-only progress snapshot - 2026-12-17 09:21:47 +08:00
+
+Read-only snapshot of all six requested WSL2 Ubuntu-24.04 runs. Warning counts are exact matching lines in run.err. PID and process state are from WSL ps -p. Log timestamps are local time (+08:00). X_L13 (PID 1201) and F_L13 (PID 1202) remain present; the four L12 processes are absent. Separate mode-C PIDs 6980 and 6982 are present but are not in this requested set.
+
+| Run | Final crown.log row | Log timestamp | u.x warning lines | Process state / PID |
+|---|---|---|---:|---|
+| X_L13 | 312 1186.22 37.0312 9.48976 19 20.2812 5.06736 9.65625 1494.48 0.00385153 25.0938 | 2026-12-17 09:12:05 +08:00 | 874 | Rsl / 1201 |
+| F_L13 | 270 1177.57 97.8438 9.42055 50 10.4688 6.46506 9.90625 1438.59 0.00301821 18.9062 | 2026-12-17 09:12:48 +08:00 | 262 | Rsl / 1202 |
+| X_L12_rg05 | 800 1198.31 89.9375 9.5865 34 0.3125 8.24002 10.6875 1674.92 0.00265316 18.6875 | 2026-12-17 03:46:00 +08:00 | 104 | absent |
+| X_L12_rg2 | 800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875 | 2026-12-16 11:48:42 +08:00 | 0 | absent |
+| X_L12_as5 | 800 1210.85 81.5625 9.68683 30 0.3125 8.40932 10.6875 1675.24 0.00249448 25.0625 | 2026-12-16 16:20:25 +08:00 | 0 | absent |
+| F_L12_as5 | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2026-12-16 15:46:28 +08:00 | 2 | absent |
+
+No simulation, process, or run directory was changed.
