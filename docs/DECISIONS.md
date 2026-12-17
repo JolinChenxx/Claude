@@ -1944,3 +1944,17 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - It fails the amendment-B preflight. The dry run should abort, fail closed.
   - The F bracket stays skipped, as in amendment C.
 - **Working copy.** At the user's request, Claude no longer writes in the Sync mount. The working clone is /home/alex82/work/PlasmaPlume (local disk; GitHub ws is canonical). How the existing Sync copy is moved is waiting on the user's choice.
+
+## 2026-12-17 20:50: Sync copy emptied (user's choice); T107 partial results
+- **Sync.** The user chose "copy, then Claude empties Sync".
+  - Before deleting it was verified that every branch and commit is on origin. obs/p2sr-stage0 exists as origin/obs/p2sr-stage0. There were no stashes and no unpushed ws commits.
+  - 108 untracked files (results/ppt_group_20261204, results/P1/ignition_before_after.png, .claude/settings.local.json) were copied to /home/alex82/work/PlasmaPlume; sha256 identical.
+  - /Users/junlin/Sync/PlasmaPlume was then emptied, and the directory itself kept.
+- **T107 partial.**
+  - Windows load audit at 19:59: COMSOL batch is the main native Windows load (not ours), plus WSL. There is spare logical CPU, and the 91% at T106 was a one-off sample.
+  - The three it15 moving-wall dry runs (dryX_mC, dryX_pc, dryF_pc) are running, and their tables loaded.
+  - **Piston MPI checks:**
+    - all six runs complete with zero counters;
+    - 2 × 1 matches serial;
+    - retreat 4 × 1 matches to roundoff;
+    - **advance 4 × 1 differs from serial by about 3e-5 relative** (ρ, v_z, p). That breaks the frozen cross-decomposition limit (1e-10). Open item for the B4–B6 fix round and the astra re-review.
