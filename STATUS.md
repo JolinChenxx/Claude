@@ -1,3 +1,7 @@
+[2026-12-17 17:12:11 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C: four live WSL crown workers averaging 31.6/64 core equivalents. PLUTO/MPI ranks, imaging and benchmark workers: 0.
+No active budget.csv. Latest crown.log t_ns (X/F): T095 mode A 342/293; T103 mode C 243/159.
+Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert queued.
+
 [2026-12-17 15:23:07 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C are running on four WSL crown workers averaging 31.6/64 core equivalents by process CPU. PLUTO/MPI ranks, imaging and benchmark workers all 0. No active budget.csv. Latest crown.log t_ns (X/F) is 336/287 for mode A and 229/148 for mode C. Monitor exit 0, inbox unchanged, no ready T07 card.
 
 [2026-12-17 15:22:06 +08:00] T094/T098 scheduled snapshot pushed as 44497983. All 18 T094 rows match the previous snapshot. T095 X_L13 is at 335 ns (1068 u.x warnings, Rsl PID 1201) and F_L13 is at 287 ns (324 warnings, Rsl PID 1202). The four requested L12 runs are at 800 ns with processes absent (104, 0, 0, 2 warnings). This scheduled pass was limited to read-only monitoring.
@@ -61,5 +65,3 @@
 [2026-12-17 04:22:48 +08:00] T074/T075/T076+ heartbeat. monitor.py exit 0, EVENTS none (29 known); no live Windows PLUTO/MPI or imaging workers, 0/64 Windows task cores. WSL rank/worker snapshot checked; no active T07 budget.csv, latest T075/T076 terminal t_ns=800. Existing handoffs unchanged, no ready Codex T07 card; no alert sent.
 
 [2026-12-17 04:12:53 +08:00] T100 exported it15 gas fields; refreshed 11 full-grid snapshots with EOS-table ne and explicit wall placeholder. Pressure window is complete (321 frames, 0閳?00 ns; 28.39 MB). Dynamic VOF wall geometry is unavailable, so wall arrays are all-zero placeholders and not valid for mode-B sampling; this is recorded in README/report/handoff. Source run untouched. ws commits 6021c236/f9a97d4c pushed; report copied to D:\Sync\T100. T101/T103 incoming cards remain for next execution.
-
-[2026-12-17 04:03 +08:00] T103: built mode-C executable and verified gas table hash. Launched X_L13_mC PID 6980 (modeC t=21.9000 ns, 0 u.x warnings) and F_L13_mC PID 6982 (t=20.9333 ns, 0 warnings); both active with valid modeC rows, no load_gas error. Existing X_L13/F_L13 left untouched. Partial snapshot due 2026-12-18 08:00 +08:00.
