@@ -1,7 +1,7 @@
 # Replaced upstream PLUTO files (PLAN v3 §5 rule 2)
 
-The physics enters through official extension points (init.c, pvte_law.c, userdef_output.c) plus seven
-replaced upstream files (the last four only in v1 builds with `--tc`). The full diffs against the official 4.4-patch4 sources are in this directory and
+The physics enters through official extension points (init.c, pvte_law.c, userdef_output.c) plus ten
+replaced upstream files (count corrected 2026-12-17, astra 1217-B note) (the last four only in v1 builds with `--tc`). The full diffs against the official 4.4-patch4 sources are in this directory and
 are also regenerated automatically in every build's `build_provenance.json` (`scripts/build_pluto.py`).
 
 | Upstream file | Replacement | Reason |
@@ -20,3 +20,8 @@ are also regenerated automatically in every build's `build_provenance.json` (`sc
 | Src/fluid_interface_boundary.c | pluto/lip/fluid_interface_boundary.c | v1x4: the mirror fill stops at the first fluid cell (upstream overwrote fluid cells behind walls thinner than NGHOST); the solid-left branch uses MAX(send,0) as intended (upstream MAX(sbeg,0)); the flag buffer is filled over the range the fill loops read. |
 
 No file of the hydro core (Riemann solvers, time stepping, geometry, MPI) is modified. The two v1x4 reconstruction-side changes act only at internal-boundary faces.
+
+| Src/Time_Stepping/update_stage.c | pluto/lip/update_stage.c | S-v1a step 1 (2026-12-17, astra 1217-B F1): one added call `lip_wall_flux(&sweep, nbeg-1, nend, dt, grid)` after AdvectFlux and before RightHandSide, only with INTERNAL_BOUNDARY_REFLECT. In pluto/lip/wall_move.c it replaces the fluxes at fluid|solid faces with the moving-piston flux (zero mass, tracer and tangential flux; normal traction P_w with PLUTO's pressure split kept; energy P_w w). For w = 0 (every static v1x4 face) it leaves the solver flux untouched and only books the traction. |
+| (plm_states.c, fluid_interface_boundary.c, S-v1a step 1) | | The mirror uses v_n → 2w_n − v_n (lip_wall_wn), which is identical to the v1x4 sign flip for w = 0. |
+
+The hydro core is no longer untouched: update_stage.c (above) adds a flux replacement at internal-boundary faces only, and it is the identity for static walls.

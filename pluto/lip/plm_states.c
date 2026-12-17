@@ -335,14 +335,15 @@ void States (const Sweep *sweep, int beg, int end, Grid *grid)
    ---------------------------------------------- */
 
 #if (INTERNAL_BOUNDARY == YES) && (INTERNAL_BOUNDARY_REFLECT == YES)
+  extern double lip_wall_wn(int);
   for (i = beg; i < end; i++){
     int bL = (sweep->flag[i] & FLAG_INTERNAL_BOUNDARY) != 0, bR = (sweep->flag[i+1] & FLAG_INTERNAL_BOUNDARY) != 0;
     if (!bL && bR){
       NVAR_LOOP(nv) vm[i+1][nv] = vp[i][nv];
-      vm[i+1][VXn] *= -1.0;
+      vm[i+1][VXn] = 2.0*lip_wall_wn(i+1) - vm[i+1][VXn];   /* S-v1a: wall-frame mirror; = -v for w = 0 */
     }else if (bL && !bR){
       NVAR_LOOP(nv) vp[i][nv] = vm[i+1][nv];
-      vp[i][VXn] *= -1.0;
+      vp[i][VXn] = 2.0*lip_wall_wn(i) - vp[i][VXn];
     }
   }
 #endif

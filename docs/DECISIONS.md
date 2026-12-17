@@ -1880,3 +1880,12 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - F_L12_rg05 (744/800);
   - Fpool_L13.
 - **Rule.** At most 6 OMP-8 runs on bvrop8c (48 physical cores). Paused runs resume as slots free up, in this order: X_L12_mC_rg2, then the rg05 pair, then the nb pair.
+
+## 2026-12-17 13:10: S-v1a step 1 code (astra 1217-B B1/F1/F2)
+- **Code.**
+  - pluto/lip/wall_move.c: wall traction P_w, the moving-piston flux, the ledger, and per-cell wall velocities. With no table loaded they are zero.
+  - pluto/lip/update_stage.c: the hook after AdvectFlux.
+  - plm_states.c 7b and fluid_interface_boundary.c: the wall-frame mirror.
+- **Static walls (w = 0).** The solver flux is untouched and the traction is only booked, so the static regression is bitwise by construction.
+- **Build.** Compiles and links in the cloud (serial, PVTE + TC, it15 definitions.h). With gcc 14, upstream PLUTO needs `-std=gnu99` and relaxed implicit-declaration and pointer-type errors; this goes into local_make.
+- **Not yet done:** step 2 (geometry epoch, conservative transaction, tables v2, preflight), step 3 (replay), FluidInterfaceBoundary np_tot (F3, kept separate so the disabled path stays bitwise), the gate amendment B, and the gate card.

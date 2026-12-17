@@ -19,6 +19,7 @@
 #include "pluto.h"
 
 #if INTERNAL_BOUNDARY_REFLECT == YES
+extern double lip_wall_wn(int);
 /* ********************************************************************* */
 void FluidInterfaceBoundary(const Sweep *sweep, int beg, int end, Grid *grid)
 /*! 
@@ -55,7 +56,7 @@ void FluidInterfaceBoundary(const Sweep *sweep, int beg, int end, Grid *grid)
       for (i1 = sbeg; i1 <= send; i1++){
         if (!b[i1]) break;   /* lipsim v1x4: fill solid cells only (thin walls) */
         NVAR_LOOP(nv) v[i1][nv] = v[2*sbeg-i1-1][nv];
-        v[i1][VXn] *= -1.0;
+        v[i1][VXn] = 2.0*lip_wall_wn(i1) - v[i1][VXn];   /* S-v1a: wall-frame mirror; = -v for w = 0 */
       } 
     }
 
@@ -71,7 +72,7 @@ void FluidInterfaceBoundary(const Sweep *sweep, int beg, int end, Grid *grid)
       for (i1 = sbeg; i1 >= send; i1--){
         if (!b[i1]) break;   /* lipsim v1x4: fill solid cells only (thin walls) */
         NVAR_LOOP(nv) v[i1][nv] = v[2*sbeg-i1+1][nv];
-        v[i1][VXn] *= -1.0;
+        v[i1][VXn] = 2.0*lip_wall_wn(i1) - v[i1][VXn];
       } 
     }
   }
