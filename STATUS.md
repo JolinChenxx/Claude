@@ -1,3 +1,5 @@
+[2026-12-17 11:52:56 +08:00] PlasmaPlume heartbeat. Four WSL crown workers average 31.6/64 cores by process CPU. No live PLUTO/MPI ranks or imaging/benchmark workers. No active budget.csv. Latest crown.log t_ns (X/F) is 321/276 for T095 mode A and 199/125 for T103 mode C. Monitor exit 0 (29 known events). Inbox unchanged and no ready card.
+
 [2026-12-17 11:23:05 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C: four live WSL crown workers using ~31.6/64 cores by process CPU (Windows host snapshot 51%). No live PLUTO/MPI, imaging or benchmark workers. No active budget.csv. Latest crown.log t_ns (X/F): T095 319/275, T103 194/121. Monitor exit 0 (29 known), inbox unchanged, no ready T07 card.
 
 [2026-12-17 11:22:20 +08:00] T094/T098 scheduled read-only snapshot pushed as 15b8886f. T094 range unchanged (eight exit 0, two exit 134). T095 X_L13 PID 1201 Rsl at 319 ns (942 u.x warnings) and F_L13 PID 1202 Rsl at 275 ns (299 warnings). Four L12 members reached 800 ns and their processes are absent (104, 0, 0, 2 warnings). This pass only sampled existing runs.
