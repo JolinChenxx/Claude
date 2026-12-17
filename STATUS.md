@@ -1,3 +1,7 @@
+[2026-12-18 07:22:04 +08:00] T094/T098 scheduled snapshot pushed in 60f106d8. All 18 T094 final rows, timestamps and exit states matched the previous snapshot.
+T095 X_L13 reached 391 ns (1303 warnings, Rsl PID 1201) and F_L13 reached 318 ns (545 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
+This pass was scoped to scheduled read-only monitoring, so no task cards were started.
+
 [2026-12-18 07:17:15 +08:00] T109 built from be0846f7, verified v2b hashes, and launched rplR2, dryF_pc2 and dryX_mC2. dryX_pc2 and ctrlW800 are queued behind the 90% CPU cap (fourth launch projected 116.8/128). Check job.ps1 status -Id T109-queue. Interim push after rplR2 and dryF_pc2 are terminal. Local report draft and collector are under D:\sim_tools\T109. T103 left alone.
 
 [2026-12-18 07:07:44 +08:00] T103 partial snapshot pushed in 668d3341. Latest copied t(ns): X/F 390/317, mode C X/F 307.9091/198.9474. T107 terminal: X_pc 800 ns, X_mC rejection at 487.521242 ns, F_pc abort after 58.99947 ns budget. T108 base/write identical at 40 ns, read aborted at 29.0591 ns. Host sampled about 66 idle logical CPU equivalents out of 128. No new launches per request.
@@ -109,6 +113,3 @@ Monitor exit 0, no new events. Fetched inbox unchanged and no ready T07 card. No
 [2026-12-17 20:24:30 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs: 48 live PLUTO ranks. T095/T103 L13: four WSL crown workers. Combined CPU use 63.7/64 core equivalents (33.5 PLUTO, 30.2 WSL). Imaging and benchmark workers: 0.
 Latest t_ns: T107 budget.csv dryX_mC 35.99935, dryX_pc 35.99968, dryF_pc 35.49982. Crown logs X/F: T095 354/298, T103 265/171.
 Monitor exit 10 for unchanged budgets of completed T106 runs. No new actionable event, unacknowledged handoff or ready T07 card. No alert queued.
-
-[2026-12-17 20:04:03 +08:00] T107 load audit and six piston dry checks published in d4d362b9. Moving-wall dry jobs: dryX_mC at 25 ns (latest dbl), dryX_pc at 25 ns (latest dbl), dryF_pc at 25 ns (latest dbl). Finalize after terminal status using job.ps1 with RunRoot D:\sim_runs\T107. T103/L13 read-only progress: X_L13 353 ns, F_L13 298 ns, X_L13_mC 262.9250 ns, F_L13_mC 169.9500 ns. Pass assigned to T107.
-
