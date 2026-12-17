@@ -1958,3 +1958,6 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
     - 2 × 1 matches serial;
     - retreat 4 × 1 matches to roundoff;
     - **advance 4 × 1 differs from serial by about 3e-5 relative** (ρ, v_z, p). That breaks the frozen cross-decomposition limit (1e-10). Open item for the B4–B6 fix round and the astra re-review.
+
+## 2026-12-17 23:10 — T108 piston part accepted (S-v1a MPI/restart)
+Reviewed results/S-v1a_gates/T108_report.md (ws 4502abdb). Static thick wall: legacy vs table at 1/2/16 ranks bitwise identical (one DBL hash). Advancing piston serial vs 16x1 (32 radial cells): final DBL bitwise identical, counters identical, ledger deltas <= 1.4e-17. Six 16-rank restarts: fields byte-identical, ledger deltas <= 1.4e-19 (summation order only). Accepted as the MPI part of gate 2 for the piston harness. The T107 4x1 advancing difference (~3e-5) used fewer radial cells per rank than NGHOST and is outside the amendment E decomposition rule; not a defect. The it15 replay part of T108 (base / ctrlW / rplR to 40 ns) is still running; acceptance of replay waits for its comparison CSV.
