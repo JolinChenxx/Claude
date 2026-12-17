@@ -1,3 +1,7 @@
+[2026-12-18 06:55:33 +08:00] PlasmaPlume heartbeat. T107 dryX_mC aborted (exit 1, last budget.csv t_ns 487.4965). T108 replay awaits review.
+Four WSL crown workers live. Latest crown.log X/F t_ns 390/317 for T095 and 307/199 for T103. PLUTO ranks, imaging and benchmark workers 0. Host CPU 90.3% (57.8/64 normalized physical-core equivalents).
+Monitor exited 0. Process and exit-file inspection confirmed the new abort and one alert was sent. Inbox unchanged and no ready card.
+
 [2026-12-18 06:24:53 +08:00] PlasmaPlume heartbeat. T107 dryX_mC is running on 16 PLUTO ranks at budget.csv t_ns 375.9962. Four WSL L13 crown workers are live. Crown log X/F t_ns is 388/317 for T095 and 305/198 for T103.
 Host CPU averaged 41.2% over three samples (26.4/64 normalized physical-core equivalents). No imaging or benchmark workers identified. T108 replay awaits review.
 Monitor exit 0. Fetched inbox unchanged and no ready card. No alert queued.
@@ -109,7 +113,3 @@ No active budget.csv. Latest crown.log t_ns (X/F): T095 352/298, T103 262/169.
 Monitor exit 10 for T106 A8/B8 (exit 0, budget.csv 20.00 ns each), already handed off and accepted on origin/ws. Inbox unchanged, no ready T07 card, no alert queued.
 
 [2026-12-17 19:25:23 +08:00] T106 passed at 16 x 1 and 8 x 1 and was handed off in fe6ed591. All four PLUTO runs finished. T103/L13 VOF processes were active at the read-only check: X_L13/F_L13 at 350/297 ns and X_L13_mC/F_L13_mC at 258.9091/167.9569 ns. This pass was assigned to T106.
-
-[2026-12-17 19:24:25 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C are running on four WSL workers using 32.1/64 core equivalents after the T106 repeat. No live PLUTO ranks after the repeat (16 during the sample), imaging or benchmark workers observed.
-Latest crown.log t_ns (X/F) is 350/297 for T095 and 259/168 for T103. T106 A16/B16 exited 0 at 20.00 ns. A8/B8 also exited 0 by follow-up, budget.csv t_ns 2.000000e+001 / 2.000000e+001.
-Monitor exit 10 (A16/B16 completion, one notification sent). No unacknowledged handoff or ready T07 card.
