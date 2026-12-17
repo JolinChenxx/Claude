@@ -120,7 +120,7 @@ static int fr_k = -1;
 static unsigned char **solid_c = NULL;              /* committed local mask (incl. ghosts) */
 static long ep_step = -1;
 static double t_epoch = -1.0;
-double lip_wall_tx[8] = {0};    /* covers, uncovers, created cells, failed routes, ConsToPrim failures, max rel residual,
+double lip_wall_tx[10] = {0};    /* covers, uncovers, created cells, failed routes, ConsToPrim failures, max rel residual,
                                    transactions, P_w floor (copy) */
 
 int lip_wall_table_on(void)
@@ -208,11 +208,12 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
   int I0 = grid->gbeg[IDIR], I1 = grid->gend[IDIR], J0 = grid->gbeg[JDIR], J1 = grid->gend[JDIR];
   size_t NC = (size_t)NI * NJ;
   static double *Q = NULL, *V = NULL, *os = NULL, *ns = NULL, *gwr = NULL, *gwz = NULL;
-  static int *stamp = NULL, *queue = NULL; static unsigned char *chg = NULL, *made = NULL;
+  static int *stamp = NULL, *queue = NULL, *qd = NULL, *xdon = NULL; static unsigned char *chg = NULL, *made = NULL;
   if (Q == NULL) {
     Q = malloc(NVAR * NC * sizeof(double)); V = malloc(NC * sizeof(double)); os = malloc(NC * sizeof(double));
     ns = malloc(NC * sizeof(double)); gwr = malloc(NC * sizeof(double)); gwz = malloc(NC * sizeof(double));
     stamp = malloc(NC * sizeof(int)); queue = malloc(NC * sizeof(int)); chg = malloc(NC); made = malloc(NC);
+    qd = malloc(NC * sizeof(int)); xdon = malloc(NC * sizeof(int));
   }
   memset(Q, 0, NVAR * NC * sizeof(double)); memset(V, 0, NC * sizeof(double)); memset(os, 0, NC * sizeof(double));
   memset(ns, 0, NC * sizeof(double)); memset(gwr, 0, NC * sizeof(double)); memset(gwz, 0, NC * sizeof(double));
@@ -266,7 +267,24 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
         queue[n++] = cc;
       }
     }
-    if (found < 0) { lip_wall_tx[3] += 1.0; continue; }
+    if (found < 0) {                       /* amendment D fallback: route through any cells to the nearest persistent gas */
+      tag++; h = 0; n = 0; queue[n++] = (int)c0; stamp[c0] = tag; qd[0] = 0;
+      while (h < n && found < 0) {
+        int c = queue[h], dd = qd[h]; h++;
+        int cj = c / NI, ci = c % NI;
+        for (int q = 0; q < 4; q++) {
+          int nj = cj + dz[ord[q]], ni = ci + dr[ord[q]];
+          if (ni < I0 || ni > I1 || nj < J0 || nj > J1) continue;
+          int cc = nj * NI + ni;
+          if (stamp[cc] == tag) continue;
+          stamp[cc] = tag;
+          if (PERSIST(cc)) { found = cc; if (dd + 1 > lip_wall_tx[9]) lip_wall_tx[9] = dd + 1; break; }
+          qd[n] = dd + 1; queue[n++] = cc;
+        }
+      }
+      if (found < 0) { lip_wall_tx[3] += 1.0; continue; }
+      lip_wall_tx[7] += 1.0;
+    }
     NVAR_LOOP(nv) { Q[nv * NC + found] += Q[nv * NC + c0]; Q[nv * NC + c0] = 0.0; }
     chg[found] = 1; lip_wall_tx[0] += 1.0;
   }
@@ -301,6 +319,49 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
       if (first < 0) first = r; else if (r != first) uf[r] = first;
     }
   }
+  /* amendment D fallback: a group with no adjacent persistent-gas donor takes, as donors, all persistent-gas cells at
+     the minimal BFS distance (through any cells) from its cells; groups sharing such a donor are merged, so every
+     donor is still debited once */
+  for (size_t c = 0; c < NC; c++) xdon[c] = -1;
+  if (ncomp > 0) {
+    char *hasd = calloc(ncomp, 1);
+    for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {
+      int c = jg * NI + ig;
+      if (!PERSIST(c)) continue;
+      int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {jg + 1 <= J1, ig + 1 <= I1, ig - 1 >= I0, jg - 1 >= J0};
+      for (int q = 0; q < 4; q++) if (okb[q] && comp[nb[q]] >= 0) hasd[FIND(comp[nb[q]])] = 1;
+    }
+    for (int r0 = 0; r0 < ncomp; r0++) {
+      if (FIND(r0) != r0 || hasd[r0]) continue;
+      tag++; int h = 0, n = 0;
+      for (size_t c = 0; c < NC; c++) if (comp[c] >= 0 && FIND(comp[c]) == r0) { stamp[c] = tag; qd[n] = 0; queue[n++] = (int)c; }
+      int best = -1;
+      while (h < n) {
+        int c = queue[h], dd = qd[h]; h++;
+        if (best >= 0 && dd >= best) break;
+        int cj = c / NI, ci = c % NI;
+        int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {cj + 1 <= J1, ci + 1 <= I1, ci - 1 >= I0, cj - 1 >= J0};
+        for (int q = 0; q < 4; q++) if (okb[q]) {
+          int cc = nb[q];
+          if (stamp[cc] == tag) continue;
+          stamp[cc] = tag;
+          if (PERSIST(cc)) {
+            best = dd + 1;
+            int r = FIND(r0), o = -1;
+            int nb2[4] = {cc + NI, cc + 1, cc - 1, cc - NI}, cj2 = cc / NI, ci2 = cc % NI;
+            int okb2[4] = {cj2 + 1 <= J1, ci2 + 1 <= I1, ci2 - 1 >= I0, cj2 - 1 >= J0};
+            for (int q2 = 0; q2 < 4; q2++) if (okb2[q2] && comp[nb2[q2]] >= 0) { o = FIND(comp[nb2[q2]]); break; }
+            if (o < 0 && xdon[cc] >= 0) o = FIND(xdon[cc]);
+            if (o >= 0 && o != r) uf[o] = r;
+            xdon[cc] = r;
+          } else { qd[n] = dd + 1; queue[n++] = cc; }
+        }
+      }
+      if (best < 0) continue;                                                   /* stays donorless: abort below */
+      lip_wall_tx[8] += 1.0; if (best > lip_wall_tx[9]) lip_wall_tx[9] = best;
+    }
+    free(hasd);
+  }
   if (ncomp > 0) {
     gq = realloc(gq, (size_t)ncomp * NVAR * sizeof(double)); gv = realloc(gv, (size_t)ncomp * sizeof(double));
     int *gd = calloc(ncomp, sizeof(int));
@@ -311,6 +372,7 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
       else if (PERSIST(c)) {
         int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {jg + 1 <= J1, ig + 1 <= I1, ig - 1 >= I0, jg - 1 >= J0};
         for (int q = 0; q < 4 && g < 0; q++) if (okb[q] && comp[nb[q]] >= 0) g = FIND(comp[nb[q]]);
+        if (g < 0 && xdon[c] >= 0) g = FIND(xdon[c]);
         if (g >= 0) { NVAR_LOOP(nv) gq[(size_t)g * NVAR + nv] += Q[nv * NC + c]; gd[g]++; }
       }
       if (g >= 0) gv[g] += V[c];
@@ -321,6 +383,7 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
       else if (PERSIST(c)) {
         int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {jg + 1 <= J1, ig + 1 <= I1, ig - 1 >= I0, jg - 1 >= J0};
         for (int q = 0; q < 4 && g < 0; q++) if (okb[q] && comp[nb[q]] >= 0) g = FIND(comp[nb[q]]);
+        if (g < 0 && xdon[c] >= 0) g = FIND(xdon[c]);
       }
       if (g < 0) continue;
       if (gd[g] == 0) { made[c] = 1; lip_wall_tx[2] += 1.0; continue; }
@@ -412,12 +475,12 @@ static void epoch_record(Grid *grid, int k, double nchg)
   static FILE *fp = NULL;
   if (fp == NULL) {
     fp = fopen("wall_epochs.log", "a");
-    fprintf(fp, "# step t_epoch_ns frame nchg I_r I_z work Pw_floor swept_V covers uncovers created failed c2p max_res transactions V_gas"
+    fprintf(fp, "# step t_epoch_ns frame nchg I_r I_z work Pw_floor swept_V covers uncovers created failed c2p max_res transactions V_gas fb_cover fb_groups fb_maxdist"
                 " (per radian, code units; ledgers cumulative to the start of this step)\n");
   }
-  fprintf(fp, "%ld %.17g %d %g %.17g %.17g %.17g %g %.17g %g %g %g %g %g %.3e %g %.17g\n", g_stepNumber, g_time, k, nchg,
-          led[0], led[1], led[2], led[3], led[4], lip_wall_tx[0], lip_wall_tx[1], lip_wall_tx[2], lip_wall_tx[3],
-          lip_wall_tx[4], lip_wall_tx[5], lip_wall_tx[6], vg);
+  fprintf(fp, "%ld %.17g %d %g %.17g %.17g %.17g %g %.17g %g %g %g %g %g %.3e %g %.17g %g %g %g\n", g_stepNumber, g_time, k,
+          nchg, led[0], led[1], led[2], led[3], led[4], lip_wall_tx[0], lip_wall_tx[1], lip_wall_tx[2], lip_wall_tx[3],
+          lip_wall_tx[4], lip_wall_tx[5], lip_wall_tx[6], vg, lip_wall_tx[7], lip_wall_tx[8], lip_wall_tx[9]);
   fflush(fp);
 }
 
@@ -428,12 +491,13 @@ static void restart_restore(Grid *grid)
 {
   FILE *fp = fopen("wall_epochs.log", "r");
   if (fp == NULL) { printLog("! S-v1a restart: wall_epochs.log missing\n"); QUIT_PLUTO(1); }
-  char line[1024]; double best_t = -1e300, rec_at[17], rec_b[17]; int have_at = 0, have_b = 0;
+  char line[1024]; double best_t = -1e300, rec_at[20], rec_b[20]; int have_at = 0, have_b = 0;
   while (fgets(line, sizeof line, fp)) {
     if (line[0] == '#') continue;
-    double r[17];
-    if (sscanf(line, "%lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf", &r[0], &r[1], &r[2], &r[3], &r[4],
-               &r[5], &r[6], &r[7], &r[8], &r[9], &r[10], &r[11], &r[12], &r[13], &r[14], &r[15], &r[16]) != 17) continue;
+    double r[20];
+    if (sscanf(line, "%lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf", &r[0], &r[1], &r[2], &r[3],
+               &r[4], &r[5], &r[6], &r[7], &r[8], &r[9], &r[10], &r[11], &r[12], &r[13], &r[14], &r[15], &r[16], &r[17], &r[18],
+               &r[19]) != 20) continue;
     if (fabs(r[1] - g_time) <= 1e-12 * (1.0 + fabs(g_time))) { memcpy(rec_at, r, sizeof r); have_at = 1; }
     else if (r[1] < g_time && r[1] >= best_t) { best_t = r[1]; memcpy(rec_b, r, sizeof r); have_b = 1; }
   }
@@ -443,6 +507,7 @@ static void restart_restore(Grid *grid)
   double *rr = have_at ? rec_at : rec_b;
   for (int q = 0; q < 5; q++) lip_wall_ledger[q] = (prank == 0) ? rr[4 + q] : 0.0;
   for (int q = 0; q < 7; q++) lip_wall_tx[q] = rr[9 + q];
+  for (int q = 7; q < 10; q++) lip_wall_tx[q] = rr[10 + q];
   print("> S-v1a restart: geometry from the epoch at t = %.12g ns, ledgers from %s\n", rec_b[1], have_at ? "the restart epoch" : "the last earlier epoch");
 }
 

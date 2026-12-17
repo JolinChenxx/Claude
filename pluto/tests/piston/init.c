@@ -6,7 +6,7 @@
 #include "pluto.h"
 extern void lip_wall_epoch(Data *d, Grid *grid);
 extern int lip_wall_solid_committed(int i, int j);
-extern double lip_wall_ledger[5], lip_wall_tx[8];
+extern double lip_wall_ledger[5], lip_wall_tx[10];
 extern long lip_wall_moving_faces;
 
 int lip_control_solid(Grid *grid, int i, int j, double t) { (void)grid; (void)i; (void)j; (void)t; return 0; }
@@ -16,6 +16,7 @@ void Init(double *v, double x1, double x2, double x3)
   (void)x1; (void)x2; (void)x3;
   g_gamma = 1.4;
   v[RHO] = 1.0; v[VX1] = 0.0; v[VX2] = 0.0; v[PRS] = 1.0 / 1.4; v[TRC] = 0.25;
+  { const char *e = getenv("PISTON_V0"); if (e) { v[VX2] = atof(e); v[VX1] = 0.5 * atof(e); } }   /* leak test: flow onto static walls */
 }
 
 void InitDomain(Data *d, Grid *grid) { (void)d; (void)grid; }

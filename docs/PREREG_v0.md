@@ -1419,3 +1419,29 @@ If none qualifies, F mode C is reported as L11 (complete) plus L12 up to 260 ns.
 **Mandatory F bracket.** Stays as registered (F pressure on the X pool, F_L12_pc). F mode C has no complete L12 geometry (divergence at 262 ns, DECISIONS 16:10). This scenario is skipped unless compute allows, and the skip is reported.
 
 **Metrics.** The decision rule (G, E, signed G < 3 µm, and so on) is unchanged and is evaluated for each geometry separately. A split between the two X geometries is reported as model dependence.
+
+### S-v1a amendment D (2026-12-17 ~21:00 UTC+8, after the union preflight, before any scored run)
+**1. Floor compliance (amendment A).** VOF wall cells whose centre lies below the control depth (z_P < D_P(t)) are removed from the tables (scripts/wall_table_floorfix.py). Tables v2b sha256:
+- X_L12_mC: b216a001…
+- X_L12_pc: 73dc2bc8…
+- F_L12_pc: d598f3fa…
+
+The union preflight then shows floor overlap 0 for all three.
+
+**2. Topology fallbacks.** These are conservative and booked; they are not silent:
+- **(a) Trapped cover.** A covered cell with no old-gas path to persistent gas routes its content through any cells to the nearest persistent-gas cell (BFS; ties as in the alignment order). Counted as fb_cover.
+- **(b) Donorless uncover group.** The group takes all persistent-gas cells at the minimal BFS distance as donors. Groups that share such a donor are merged, so every donor is debited once. Counted as fb_groups.
+
+The maximum fallback distance (cells) is recorded. A group still unresolved aborts the run (fail closed).
+
+**3. Union preflight (VOF ∪ control, strides 1 and 2) of the v2b tables:**
+
+| table | donorless | trapped | when |
+|---|---|---|---|
+| X_L12_mC | 2 | 1 | 488, 793 / 532 ns |
+| X_L12_pc | 0 | 0 | |
+| F_L12_pc | 14 | 20 | 165–255 and 593 ns |
+
+**4. Reporting.** Paired-run results report the fallback counts, volumes and distances.
+
+**5. Adoption threshold.** For the primary geometry, fallback volume must stay ≤ 1% of the covered/uncovered volume over the run. Otherwise the result is labelled "topology-limited".

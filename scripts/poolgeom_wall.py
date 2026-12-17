@@ -208,5 +208,83 @@ def main(argv=None):
     print(json.dumps(summ, indent=1))
 
 
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Union preflight (astra 1217-D B6): python scripts/poolgeom_wall.py-preflight is run as
+#   python -c "import sys; sys.argv=[...]; ..."  -- or via:  python scripts/poolgeom_wall.py --preflight TABLE.bin
+# ---------------------------------------------------------------------------------------------------------------
+def read_v2(path):
+    b = Path(path).read_bytes()
+    assert b[:8] == b"SV1AWAL2", "not a v2 table"
+    ver, nt, nr, nz = struct.unpack_from("<4i", b, 8); t0, dt = struct.unpack_from("<2d", b, 24)
+    off = 40; rc = np.frombuffer(b, "<f8", nr, off); off += 8 * nr; zc = np.frombuffer(b, "<f8", nz, off); off += 8 * nz
+    n = nr * nz; fr = 9 * n
+    def frame(k):
+        o = off + k * fr
+        return np.frombuffer(b, np.uint8, n, o).reshape(nz, nr)
+    return nt, t0, dt, rc, zc, frame
+
+
+def control_mask(rc, rE, zc, D, R):
+    """it15 v1x3b ring wall: R <= r < R + max(D, dr), z < D (crown height 0)."""
+    dr = rE[:, 1] - rE[:, 0]
+    W = np.maximum(D, dr)
+    ring = (rc >= R) & (rc < R + W) & (D > 0) & (R > 0)
+    return (zc[:, None] < D) & ring[None, :]
+
+
+def union_preflight(table, grid, crater, stride):
+    from scipy import ndimage
+    nt, t0, dt, rc, zc, frame = read_v2(table)
+    rE, zE = read_grid(grid); rE = rE[:len(rc)]; zE = zE[:len(zc)]
+    c = np.loadtxt(crater)
+    dV = (np.pi * (rE[:, 1] ** 2 - rE[:, 0] ** 2))[None, :] * (zE[:, 1] - zE[:, 0])[:, None]
+    four = ndimage.generate_binary_structure(2, 1)
+    out, prev, tprev = [], None, None
+    for k in range(0, nt, stride):
+        t = t0 + k * dt
+        D, R = float(np.interp(t, c[:, 0], c[:, 1])), float(np.interp(t, c[:, 0], c[:, 2]))
+        vof = frame(k).astype(bool); ctl = control_mask(rc, rE, zc, D, R)
+        floor_overlap = int((vof & (zc[:, None] < D) & (rc[None, :] < R)).sum())
+        m = vof | ctl
+        if prev is not None:
+            cov = m & ~prev; unc = ~m & prev; pers = ~m & ~prev; oldgas = ~prev
+            lab_og, _ = ndimage.label(oldgas, four)
+            ok_og = set(np.unique(lab_og[pers])) - {0}
+            trapped = int(sum(1 for l in np.unique(lab_og[cov]) if l and l not in ok_og))
+            iso, big, ez, er, nod = 0, 0, 0, 0, 0
+            for mm, isunc in ((cov, False), (unc, True)):
+                lab, n = ndimage.label(mm, four)
+                for q, sl in enumerate(ndimage.find_objects(lab), start=1):
+                    comp = lab[sl] == q; sz = int(comp.sum())
+                    iso += sz == 1; big = max(big, sz)
+                    ez = max(ez, int(comp.any(axis=1).sum())); er = max(er, int(comp.any(axis=0).sum()))
+                    if isunc and not (ndimage.binary_dilation(lab == q, four) & pers).any():
+                        nod += 1
+            out.append(dict(t=t, n_cover=int(cov.sum()), n_uncover=int(unc.sum()), V_cover=float((dV * cov).sum()),
+                            V_uncover=float((dV * unc).sum()), max_component=big, thick_z=ez, thick_r=er, isolated=iso,
+                            donorless_uncover=nod, trapped_cover=trapped, floor_overlap=floor_overlap))
+        prev = m
+    s = dict(table=str(table), stride=stride, pairs=len(out),
+             **{f"max_{key}": max((o[key] for o in out), default=0) for key in
+                ("n_cover", "n_uncover", "max_component", "thick_z", "thick_r", "isolated", "floor_overlap")},
+             donorless_total=sum(o["donorless_uncover"] for o in out), trapped_total=sum(o["trapped_cover"] for o in out),
+             frames_with_donorless=[round(o["t"], 3) for o in out if o["donorless_uncover"]][:20],
+             frames_with_trapped=[round(o["t"], 3) for o in out if o["trapped_cover"]][:20])
+    return s, out
+
+
 if __name__ == "__main__":
-    main()
+    import sys, json
+    if len(sys.argv) > 1 and sys.argv[1] == "--preflight":
+        # --preflight TABLE GRID CRATER OUT.json : union (VOF U control) preflight at 1 and 2 frame strides
+        tab, grid, crater, outp = sys.argv[2:6]
+        res = {}
+        for st in (1, 2):
+            s1, frames = union_preflight(tab, grid, crater, st)
+            res[f"stride{st}"] = dict(summary=s1, pairs=frames)
+            print(json.dumps(s1))
+        Path(outp).write_text(json.dumps(res, indent=1))
+    else:
+        main()

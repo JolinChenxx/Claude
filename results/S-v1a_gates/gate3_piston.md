@@ -67,3 +67,14 @@ These are still preliminary runs. B4 (restart), B5 (diagnostics, R_V) and B6 (un
   - the final ledgers are identical.
 - **R_V** = ΔV_gas + ∫ s_f w A dt. Maximum |R_V| = 0.62 Δz·A, against the frozen limit Δz.
 - **The 16-radial-cell serial advance passes**: shock 0.40%, p 0.84%, impulse 0.004%. The earlier 4 × 1 MPI difference is attributed to 1 radial cell per rank being fewer than NGHOST = 2; the MPI recheck uses 16 radial cells.
+
+## Amendment D fallbacks, synthetic test (21:00)
+**Setup.** 16 × 500 cylindrical cells, a 1-cell solid shell around a 5 × 5 gas pocket.
+- Frame 1 covers the whole pocket: trapped.
+- Frame 2 re-opens it inside the shell: donorless.
+
+**Result.**
+- fb_cover = 25 (maximum distance 4 cells), fb_groups = 1, no abort.
+- Maximum transaction round-trip residual 3.0e-16.
+
+**Harness caveat.** In a closed 0.04 µm-wide cylindrical box with an initial flow, gas mass oscillates at about 1e-5 relative **even with no internal solids at all**: table mask all zero, so our wall code is inert. This is a test-harness or boundary artifact (radial reflective boundary at r = 0.04, reached immediately), not the wall code. In the piston runs, where no wave reaches a boundary, mass is conserved to 1e-15. The formal gate-1 runs must use far boundaries that waves do not reach, or include the boundary fluxes in the ledger. Open item.
