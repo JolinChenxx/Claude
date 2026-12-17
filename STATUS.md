@@ -1,3 +1,7 @@
+[2026-12-18 07:25:45 +08:00] PlasmaPlume heartbeat. T109 rplR2 exited 1 at budget t_ns 28.99933 and one alert was queued. T109 dryF_pc2 28.99889, dryX_mC2 28.99889 and dryX_pc2 18.43418 ns are live. ctrlW800 waits on the CPU cap.
+48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers found. Host load was 49.6/64 normalized core equivalents (99.2/128 from queue telemetry). Latest crown.log X/F t_ns for T095 392/318 and T103 309/200.
+Fetched origin/ws. T109 handoff is already in execution and no ready card was found.
+
 [2026-12-18 07:22:04 +08:00] T094/T098 scheduled snapshot pushed in 60f106d8. All 18 T094 final rows, timestamps and exit states matched the previous snapshot.
 T095 X_L13 reached 391 ns (1303 warnings, Rsl PID 1201) and F_L13 reached 318 ns (545 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This pass was scoped to scheduled read-only monitoring, so no task cards were started.
@@ -109,7 +113,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 car
 [2026-12-17 20:54:31 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs active with 48 PLUTO ranks. T095/T103 L13 active with four WSL crown workers. Imaging and benchmark workers 0. Host CPU averaged 66.9%, or 42.8/64 on a normalized physical-core scale.
 Latest t_ns. T107 budget.csv dryX_mC 44.49913, dryX_pc 43.99938, dryF_pc 42.99894. Crown logs X/F show T095 356/299 and T103 268/172.
 Monitor exit 0, no new events. Fetched inbox unchanged and no ready T07 card. No alert queued.
-
-[2026-12-17 20:24:30 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs: 48 live PLUTO ranks. T095/T103 L13: four WSL crown workers. Combined CPU use 63.7/64 core equivalents (33.5 PLUTO, 30.2 WSL). Imaging and benchmark workers: 0.
-Latest t_ns: T107 budget.csv dryX_mC 35.99935, dryX_pc 35.99968, dryF_pc 35.49982. Crown logs X/F: T095 354/298, T103 265/171.
-Monitor exit 10 for unchanged budgets of completed T106 runs. No new actionable event, unacknowledged handoff or ready T07 card. No alert queued.
