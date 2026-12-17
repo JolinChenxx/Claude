@@ -39,3 +39,17 @@ The [per-field comparison CSV](T108/piston_comparison.csv) and complete wall epo
 ## it15 replay progress
 
 Base and ctrlW were still running, with latest budget rows near 26.5 ns. The background replay wrapper launches rplR only after ctrlW exits zero and all 16 rank files exist. Final 40 ns field and budget comparisons, replay sizes, wall times and the final handoff are pending. Query with `scripts/win/job.ps1 status -Id T108-replay`. Once the three jobs finish, run `D:\sim_tools\envs\lipsim\python.exe D:\sim_tools\T108\compare.py replay` from the checkout to produce the comparison CSV and collect the logs. Use PLUTO elapsed times from the rank-zero logs for reporting.
+
+## Replay final result
+
+**Blocked.** Base and ctrlW reached 40 ns at step 11459 and produced byte-identical DBLs (SHA-256 `2e06b422ac9dccb26b0351cc063527716599c6bb17023feed2bec50987e17d11`). All ten per-field differences were zero. rplR exited 1 before writing a 40 ns DBL, so the requested read/write comparison at 40 ns is unavailable.
+
+| Case | Exit | Last budget t (ns) | M_src (kg) | E_src (J) | Wall time |
+|---|---:|---:|---:|---:|---|
+| base | 0 | 40 | See budget CSV | See budget CSV | 47m 33s, PLUTO |
+| ctrlW | 0 | 40 | 5.9442112289e-14 | 3.8366454185e-09 | 46m 38s, PLUTO |
+| rplR | 1 | 28.99933 | 9.4077053424e-15 | 1.3773187980e-08 | 511.38 s, wrapper; no PLUTO elapsed footer |
+
+rplR rank 1 logged a ConsToPrim internal-energy/temperature warning at step 3649, stage 3, followed by `! S-v1a replay: active floor ring i=4 covered at t=29.0591 (pair invalid)`. This was the prescribed no-wall.bin case. The last budget rows above refer to different simulation times.
+
+The 16 [replay files](T108/replay_sizes.csv) total 6,904,356 bytes: rank 0 has 3,282,176, rank 1 has 413,436, and ranks 2-15 have 229,196 each. The [per-field comparison](T108/replay_comparison.csv), complete budgets and rank logs accompany the report.

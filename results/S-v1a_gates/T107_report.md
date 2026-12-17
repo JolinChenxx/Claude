@@ -39,3 +39,15 @@ All six piston jobs (w = +0.2 and -0.2, each serial and at 2 x 1 and 4 x 1) exit
 The largest advancing 4-rank versus serial field deltas were rho 3.50e-5, vz 1.11e-5 and pressure 3.21e-5. The corresponding relative differences were 2.65e-5, 4.24e-5 and 3.22e-5. Both 2-rank cases matched the serial tabulated physical fields. The retreating 4-rank tabulated differences were at roundoff, up to 1.0e-15 in vz. The unused vx3 slot contains uninitialized subnormal values and is listed for transparency. Every piston run reported zero created cells, failed routes, conversion failures and pressure floors.
 
 Local diagnostic adjustment: the supplied piston init opened the same piston.log on every rank, and upstream PLUTO skips native MPI tab output. A [local patch](T107/dry_piston_diagnostics.patch) reduces rank-local inventories, ledgers and face counts to global values and writes only on rank zero. The transaction counters are already global on each rank. Parallel pluto.ini files use dbl output at t = 0.5 in place of tab. Those fields were converted to the native serial tab order and precision before comparison and analysis. The checked-in solver physics and test files were unchanged.
+
+## Moving-wall dry run final results
+
+| Dry run | Exit | Last budget t (ns) | Last DBL t (ns) | Wall time | Terminal event |
+|---|---:|---:|---:|---|---|
+| dryX_mC | 1 | 487.4965 | 487.4965 | 10h 43m 44s, wrapper | Transaction rejected at 487.521242 ns |
+| dryX_pc | 0 | 800 | 800 | 7h 33m 41s, PLUTO | Reached tstop |
+| dryF_pc | 1 | 58.99947 | 57.49971 | 2h 52m 43s, wrapper | Rank 1 energy NaN at step 27866, stage 10 |
+
+The T107 build wrote no wall_epochs.log for any run. Per-epoch created, failed, fb_cover, fb_groups and c2p counters are unavailable. The rank-zero dryX_mC rejection explicitly reported failed routes 0, donorless cells 2, invalid states 0, and residual 0. The dryF_pc abort was a ConsToPrim failure at (r,z) = (11.75, 3.375), with negative energy followed by NaN. The logs contain no transaction-rejection line for dryF_pc. Its exact abort time was not logged.
+
+Rank-log excerpts include every S-v1a line and the terminal output. Full logs remain under D:\sim_runs\T107. The excerpts and dryF_pc MPI abort output are in [T107](T107/). The gzipped near-300 ns DBLs are dryX_mC at 299.9922 ns and dryX_pc at 299.9968 ns, both output #120. dryF_pc stopped before reaching that output. These remain unscored engineering dry runs.

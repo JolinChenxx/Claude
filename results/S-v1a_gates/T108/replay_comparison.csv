@@ -1,0 +1,11 @@
+comparison,variable,max_abs_delta,reference_max_abs,normalised_delta
+ctrlW_vs_base,rho,0.0,50.17892501675675,0.0
+ctrlW_vs_base,vx1,0.0,13.74013531335056,0.0
+ctrlW_vs_base,vx2,0.0,25.20857171320314,0.0
+ctrlW_vs_base,vx3,0.0,0.0,0
+ctrlW_vs_base,prs,0.0,364.91341498530016,0.0
+ctrlW_vs_base,tr1,0.0,1.0000000000000009,0.0
+ctrlW_vs_base,tr2,0.0,0.0,0
+ctrlW_vs_base,T,0.0,118513.98502225836,0.0
+ctrlW_vs_base,qlas,0.0,1.95365594558017e+19,0.0
+ctrlW_vs_base,qrad,0.0,9.836940721964347e+16,0.0
