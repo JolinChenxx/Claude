@@ -1,3 +1,7 @@
+[2026-12-17 20:24:30 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs: 48 live PLUTO ranks. T095/T103 L13: four WSL crown workers. Combined CPU use 63.7/64 core equivalents (33.5 PLUTO, 30.2 WSL). Imaging and benchmark workers: 0.
+Latest t_ns: T107 budget.csv dryX_mC 35.99935, dryX_pc 35.99968, dryF_pc 35.49982. Crown logs X/F: T095 354/298, T103 265/171.
+Monitor exit 10 for unchanged budgets of completed T106 runs. No new actionable event, unacknowledged handoff or ready T07 card. No alert queued.
+
 [2026-12-17 20:04:03 +08:00] T107 load audit and six piston dry checks published in d4d362b9. Moving-wall dry jobs: dryX_mC at 25 ns (latest dbl), dryX_pc at 25 ns (latest dbl), dryF_pc at 25 ns (latest dbl). Finalize after terminal status using job.ps1 with RunRoot D:\sim_runs\T107. T103/L13 read-only progress: X_L13 353 ns, F_L13 298 ns, X_L13_mC 262.9250 ns, F_L13_mC 169.9500 ns. Pass assigned to T107.
 
 [2026-12-17 19:53:50 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C L13 pairs are running on four WSL crown workers averaging 31.7/64 core equivalents by process CPU. Live PLUTO ranks, imaging and benchmark workers: 0.
@@ -75,5 +79,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 [2026-12-17 07:53:09 +08:00] PlasmaPlume T074/T075/T076+ read-only heartbeat. monitor.py exit 0, no fresh events (29 known). Windows/WSL PLUTO, imaging and benchmark workers: 0, measured 0/64 physical cores. No active budget.csv, latest active t_ns unavailable. Existing handoffs are pre-existing and T075/T076 are running, not ready; no alert sent.
 
 [2026-12-17 07:20:32 +08:00] T094/T098 progress cadence check. T094 range runs terminal with final rows and exit states recorded. WSL T095 X_L13 PID 1201 Rsl at 304 ns (814 u.x warnings), F_L13 PID 1202 Rsl at 264 ns (228 warnings); four L12 members finished at 800 ns, with warning counts 104, 0, 0, 2. No simulation or run directory changed.
-
-[2026-12-17 07:22:46 +08:00] PlasmaPlume T074/T075/T076+ heartbeat. monitor.py exit 0, EVENTS none (29 known). Windows PLUTO/MPI/imaging/benchmark worker count 0; sampled system CPU 0.1% (~0.1/64 physical cores). No current active local budget.csv identified, latest active-run t_ns unavailable. No new actionable event or unacknowledged handoff/ready card observed; no message sent. ws left untouched; untracked artifacts left untouched.
