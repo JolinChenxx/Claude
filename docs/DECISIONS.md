@@ -1889,3 +1889,20 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
 - **Static walls (w = 0).** The solver flux is untouched and the traction is only booked, so the static regression is bitwise by construction.
 - **Build.** Compiles and links in the cloud (serial, PVTE + TC, it15 definitions.h). With gcc 14, upstream PLUTO needs `-std=gnu99` and relaxed implicit-declaration and pointer-type errors; this goes into local_make.
 - **Not yet done:** step 2 (geometry epoch, conservative transaction, tables v2, preflight), step 3 (replay), FluidInterfaceBoundary np_tot (F3, kept separate so the disabled path stays bitwise), the gate amendment B, and the gate card.
+
+## 2026-12-17 14:10: amendment-3 F controls nb2 and ext also diverge at 262 ns; pocket hypotheses weakened
+- **F_L12_mC_nb2 (NOBUB=2, N=4).** EXIT 134 at 262 ns.
+  - The ledger at 261.9 ns shows n_fill = 0 and V_keep = 0: no enclosed gas component existed at failure.
+  - n_keep_max = 1 earlier, so one resolved enclosed cavity existed at some point and was not filled.
+- **F_L12_mC_ext (EXTONLY).** Diverged at 262 ns (Poisson residual 1e18).
+  - An enclosed component of 0.69 µm³ existed, and the forcing on it was removed (A_encl = 1.56).
+  - Removing the plume forcing on enclosed interfaces does not prevent the failure.
+- **Reading.**
+  - Neither the "enclosed pocket collapse" nor the "forcing on the pocket" mechanism is sufficient.
+  - The likely trigger is a pinching gas neck or channel in the jet. It is not yet enclosed; tag() counts diagonal contact as connected.
+  - F_L12_mC_jet (forced maxlevel in the jet) is still running (239 ns).
+- **Resumed (SIGCONT).**
+  - F_L12_mC_nb (amendment 2, fills every enclosed component every step);
+  - X_L12_mC_rg2.
+- **M1 for F uses the registered fallback:** F_L11_mC (complete, composite in results/T104/fig/F_L11_mC) plus F_L12_mC up to 260 ns.
+- **F_L11 mode C H_vis(R)** at exp 150/210/330/500/760: 32/54/86/139/214 µm.
