@@ -1,3 +1,7 @@
+[2026-12-18 01:24:24 +08:00] PlasmaPlume heartbeat. T107 dry runs have 32 live PLUTO ranks. T095/T103 L13 have four WSL crown workers. Imaging and benchmark workers 0. Sampled host CPU 53% (33.9/64 physical-core equivalents).
+Latest t_ns from budget.csv for T107 dryX_mC and dryX_pc were 85.49912 and 186.49520. Crown.log X/F t_ns for T095 and T103 were 368/305 and 284/184. T108 replay awaits review after the previously reported rplR abort.
+Monitor exit 0. Inbox unchanged and no ready card on origin/ws. No alert queued.
+
 [2026-12-18 01:22:02 +08:00] T094/T098 scheduled snapshot pushed in f179fa15. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 368 ns (1249 warnings, Rsl PID 1201) and F_L13 reached 305 ns (508 warnings, Rsl PID 1202). The four L12 runs are at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This scheduled pass was scoped to read-only simulation monitoring.
@@ -95,5 +99,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 [2026-12-17 14:23:23 +08:00] PlasmaPlume heartbeat. Four WSL crown workers average 31.6/64 core equivalents by process CPU. PLUTO/MPI ranks, imaging and benchmark workers: 0. No active budget.csv. Latest crown.log t_ns (X/F): T095 mode A 331/284, T103 mode C 219/141. Monitor exit 0 (29 known events). Inbox unchanged and no ready T07 card.
 
 [2026-12-17 13:53:02 +08:00] PlasmaPlume heartbeat. Four active WSL crown workers average 31.6/64 core equivalents by process CPU. Live PLUTO/MPI, imaging and benchmark workers all 0. No active budget.csv. Latest crown.log t_ns (X/F) is 329/283 for T095 mode A and 214/138 for T103 mode C. Monitor exit 0 (29 known events). Inbox unchanged and no ready T07 card.
-
-[2026-12-17 13:22:59 +08:00] PlasmaPlume heartbeat. Four WSL crown workers at 31.6/64 core equivalents by process CPU. No live PLUTO/MPI, imaging or benchmark workers. No active budget.csv. Latest crown.log t_ns (X/F) is 327/281 for T095 mode A and 210/135 for T103 mode C. Monitor exit 0 (29 known events). Inbox unchanged and no ready T07 card.
