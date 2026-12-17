@@ -1,5 +1,5 @@
 [2026-12-18 07:55:58 +08:00] PlasmaPlume heartbeat. T109 reruns, budget t_ns: dryF_pc2 39.99925, dryX_mC2 41.99978, dryX_pc2 38.49962, ctrlW800 awaiting first budget row. T095 and T103 L13 crown.log X/F t_ns: 393/319 and 311/201.
-48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Host CPU 0/64 normalized core equivalents.
+48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Earlier host CPU sample 94% (60.2/64 normalized core equivalents).
 Monitor exit 10 flagged unchanged progress for the previously reported T107 dryX_mC abort. Fetched inbox unchanged and no ready T07 card. No alert queued.
 
 [2026-12-18 07:25:45 +08:00] PlasmaPlume heartbeat. T109 rplR2 exited 1 at budget t_ns 28.99933 and one alert was queued. T109 dryF_pc2 28.99889, dryX_mC2 28.99889 and dryX_pc2 18.43418 ns are live. ctrlW800 waits on the CPU cap.
