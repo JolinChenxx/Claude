@@ -45,3 +45,16 @@ All pass.
 - the cylindrical annulus test (radial piston and axis).
 
 Gates 1 and 2 on the production it15 PVTE/RKL configuration go to a workstation card.
+
+## Re-run after the astra 1217-D B1–B3 fixes (19:20)
+- **B1:** first order in gas cells next to a wall face; mirror source/destination bounded by np_tot−1.
+- **Signed zero:** w = 0 takes the exact −v branch.
+- **B2:** union-find donor groups, mixed once from the snapshot.
+- **B3:** staged conversion, round-trip residual, collective abort.
+
+Coarse runs after the fixes:
+- **Advance:** shock 0.44%, p 0.83%, v 0.73%, ρ 0.72%, impulse and work 0.0013%.
+- **Retreat:** p 0.44%, v 0.48%, ρ 0.44%, impulse and work 0.075%.
+- Counters 0 in both; maximum round-trip residual 1.7e-16.
+
+These are still preliminary runs. B4 (restart), B5 (diagnostics, R_V) and B6 (union preflight) are open.

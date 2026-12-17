@@ -267,71 +267,106 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
     NVAR_LOOP(nv) { Q[nv * NC + found] += Q[nv * NC + c0]; Q[nv * NC + c0] = 0.0; }
     chg[found] = 1; lip_wall_tx[0] += 1.0;
   }
-  /* 3. uncovered components mixed with their persistent-gas donors */
+  /* 3. uncovered components and their persistent-gas donors (astra 1217-D B2): components that share a donor are
+        merged (union-find), and each group is mixed ONCE from the post-cover snapshot, every donor counted once. */
+  static int *comp = NULL, *uf = NULL; static double *gq = NULL, *gv = NULL;
+  if (comp == NULL) { comp = malloc(NC * sizeof(int)); uf = malloc(NC * sizeof(int)); }
+  for (size_t c = 0; c < NC; c++) comp[c] = -1;
+  int ncomp = 0;
   for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {
     size_t c0 = (size_t)jg * NI + ig;
-    if (!(!OLDGAS(c0) && NEWGAS(c0)) || chg[c0] == 2) continue;
-    tag++;
+    if (!(!OLDGAS(c0) && NEWGAS(c0)) || comp[c0] >= 0) continue;
     int h = 0, n = 0;
-    queue[n++] = (int)c0; stamp[c0] = tag; chg[c0] = 2;
-    while (h < n) {                                                             /* component N */
+    queue[n++] = (int)c0; comp[c0] = ncomp;
+    while (h < n) {
       int c = queue[h++], cj = c / NI, ci = c % NI;
       int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {cj + 1 <= J1, ci + 1 <= I1, ci - 1 >= I0, cj - 1 >= J0};
       for (int q = 0; q < 4; q++) if (okb[q]) {
         int cc = nb[q];
-        if (stamp[cc] == tag || chg[cc] == 2) continue;
-        if (!OLDGAS(cc) && NEWGAS(cc)) { stamp[cc] = tag; chg[cc] = 2; queue[n++] = cc; }
+        if (comp[cc] < 0 && !OLDGAS(cc) && NEWGAS(cc)) { comp[cc] = ncomp; queue[n++] = cc; }
       }
     }
-    int nN = n;
-    double sq[NVAR], sV = 0.0; int nD = 0;
-    NVAR_LOOP(nv) sq[nv] = 0.0;
-    int tagD = ++tag;
-    for (int m = 0; m < nN; m++) {                                              /* donors D */
-      int c = queue[m], cj = c / NI, ci = c % NI;
-      int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {cj + 1 <= J1, ci + 1 <= I1, ci - 1 >= I0, cj - 1 >= J0};
-      for (int q = 0; q < 4; q++) if (okb[q]) {
-        int cc = nb[q];
-        if (stamp[cc] == tagD || !PERSIST(cc)) continue;
-        stamp[cc] = tagD; queue[nN + nD++] = cc;
-        NVAR_LOOP(nv) sq[nv] += Q[nv * NC + cc];
-        sV += V[cc];
-      }
-    }
-    lip_wall_tx[1] += nN;
-    if (nD == 0) { for (int m = 0; m < nN; m++) made[queue[m]] = 1; lip_wall_tx[2] += nN; continue; }
-    for (int m = 0; m < nN; m++) sV += V[queue[m]];
-    for (int m = 0; m < nN + nD; m++) {
-      int c = queue[m];
-      NVAR_LOOP(nv) Q[nv * NC + c] = sq[nv] / sV * V[c];
-      if (m >= nN) chg[c] = 1;
+    uf[ncomp] = ncomp; ncomp++;
+  }
+#define FIND(x) ({ int _r = (x); while (uf[_r] != _r) _r = uf[_r] = uf[uf[_r]]; _r; })
+  for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {      /* donors merge the components they touch */
+    int c = jg * NI + ig;
+    if (!PERSIST(c)) continue;
+    int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {jg + 1 <= J1, ig + 1 <= I1, ig - 1 >= I0, jg - 1 >= J0}, first = -1;
+    for (int q = 0; q < 4; q++) if (okb[q] && comp[nb[q]] >= 0) {
+      int r = FIND(comp[nb[q]]);
+      if (first < 0) first = r; else if (r != first) uf[r] = first;
     }
   }
-  /* conservation residual of the transaction (created cells excluded: they are ambient and booked) */
+  if (ncomp > 0) {
+    gq = realloc(gq, (size_t)ncomp * NVAR * sizeof(double)); gv = realloc(gv, (size_t)ncomp * sizeof(double));
+    int *gd = calloc(ncomp, sizeof(int));
+    for (int g = 0; g < ncomp; g++) { gv[g] = 0.0; NVAR_LOOP(nv) gq[(size_t)g * NVAR + nv] = 0.0; }
+    for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {    /* group sums from the snapshot */
+      int c = jg * NI + ig, g = -1;
+      if (comp[c] >= 0) g = FIND(comp[c]);
+      else if (PERSIST(c)) {
+        int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {jg + 1 <= J1, ig + 1 <= I1, ig - 1 >= I0, jg - 1 >= J0};
+        for (int q = 0; q < 4 && g < 0; q++) if (okb[q] && comp[nb[q]] >= 0) g = FIND(comp[nb[q]]);
+        if (g >= 0) { NVAR_LOOP(nv) gq[(size_t)g * NVAR + nv] += Q[nv * NC + c]; gd[g]++; }
+      }
+      if (g >= 0) gv[g] += V[c];
+    }
+    for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {    /* assign once */
+      int c = jg * NI + ig, g = -1;
+      if (comp[c] >= 0) { g = FIND(comp[c]); lip_wall_tx[1] += 1.0; }
+      else if (PERSIST(c)) {
+        int nb[4] = {c + NI, c + 1, c - 1, c - NI}, okb[4] = {jg + 1 <= J1, ig + 1 <= I1, ig - 1 >= I0, jg - 1 >= J0};
+        for (int q = 0; q < 4 && g < 0; q++) if (okb[q] && comp[nb[q]] >= 0) g = FIND(comp[nb[q]]);
+      }
+      if (g < 0) continue;
+      if (gd[g] == 0) { made[c] = 1; lip_wall_tx[2] += 1.0; continue; }
+      NVAR_LOOP(nv) Q[nv * NC + c] = gq[(size_t)g * NVAR + nv] / gv[g] * V[c];
+      chg[c] = 1;
+    }
+    free(gd);
+  }
+#undef FIND
+  /* 4. stage, validate and measure (astra 1217-D B3): every rank converts every changed cell identically; any failed
+        route, donorless group, invalid state or residual above 1e-12 aborts the run (fail closed, nothing committed). */
+  static double *stg = NULL;
+  stg = realloc(stg, NVAR * NC * sizeof(double));
+  int bad = (lip_wall_tx[3] > 0.0) || (lip_wall_tx[2] > 0.0), nbad = 0;
   for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {
     size_t c = (size_t)jg * NI + ig;
-    if (NEWGAS(c) && !made[c]) NVAR_LOOP(nv) after[nv] += Q[nv * NC + c];
-  }
-  NVAR_LOOP(nv) {
-    double r = fabs(after[nv] - before[nv]) / (scale[nv] > 0.0 ? scale[nv] : 1.0);
-    if (r > lip_wall_tx[5]) lip_wall_tx[5] = r;
-  }
-  lip_wall_tx[6] += 1.0;
-  /* 4. write back owned changed cells */
-  double v0[NVAR];
-  for (j = JBEG; j <= JEND; j++) for (i = IBEG; i <= IEND; i++) {
-    size_t c = (size_t)gJ(grid, j) * NI + gI(grid, i);
-    if (!NEWGAS(c) || !chg[c]) continue;
-    if (made[c]) {
-      Init(v0, grid->x[IDIR][i], grid->x[JDIR][j], 0.0);
-      NVAR_LOOP(nv) d->Vc[nv][0][j][i] = v0[nv];
-      continue;
-    }
+    if (!NEWGAS(c)) continue;
+    if (!chg[c]) { NVAR_LOOP(nv) after[nv] += Q[nv * NC + c]; continue; }
     NVAR_LOOP(nv) up[0][nv] = Q[nv * NC + c] / V[c];
     fl[0] = 0;
     int err = ConsToPrim(up, vp, 0, 0, fl);
-    if (err != 0 || fl[0] != 0 || !(vp[0][RHO] > 0.0) || !(vp[0][PRS] > 0.0)) lip_wall_tx[4] += 1.0;
-    NVAR_LOOP(nv) d->Vc[nv][0][j][i] = vp[0][nv];
+    int ok = (err == 0) && (fl[0] == 0) && vp[0][RHO] > 0.0 && vp[0][PRS] > 0.0;
+    NVAR_LOOP(nv) ok = ok && isfinite(vp[0][nv]);
+    #if NTRACER > 0
+    ok = ok && vp[0][TRC] >= -1.0e-12 && vp[0][TRC] <= 1.0 + 1.0e-12;
+    #endif
+    if (!ok) { nbad++; bad = 1; }
+    NVAR_LOOP(nv) stg[nv * NC + c] = vp[0][nv];
+    PrimToCons(vp, up, 0, 0);                                                   /* measured round trip */
+    NVAR_LOOP(nv) after[nv] += up[0][nv] * V[c];
+  }
+  lip_wall_tx[4] += nbad;
+  double res = 0.0;
+  NVAR_LOOP(nv) {
+    double r = fabs(after[nv] - before[nv]) / (scale[nv] > 0.0 ? scale[nv] : 1.0);
+    if (r > res) res = r;
+  }
+  if (res > lip_wall_tx[5]) lip_wall_tx[5] = res;
+  lip_wall_tx[6] += 1.0;
+  if (bad || res > 1.0e-12) {
+    printLog("! S-v1a transaction rejected at t = %.9g ns: failed routes %g, donorless cells %g, invalid states %d, "
+             "residual %.3e (limit 1e-12)\n", g_time, lip_wall_tx[3], lip_wall_tx[2], nbad, res);
+    QUIT_PLUTO(1);
+  }
+  /* 5. commit: owned changed cells */
+  for (j = JBEG; j <= JEND; j++) for (i = IBEG; i <= IEND; i++) {
+    size_t c = (size_t)gJ(grid, j) * NI + gI(grid, i);
+    if (!NEWGAS(c) || !chg[c]) continue;
+    NVAR_LOOP(nv) d->Vc[nv][0][j][i] = stg[nv * NC + c];
   }
 #undef OLDGAS
 #undef NEWGAS

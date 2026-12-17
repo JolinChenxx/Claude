@@ -336,14 +336,26 @@ void States (const Sweep *sweep, int beg, int end, Grid *grid)
 
 #if (INTERNAL_BOUNDARY == YES) && (INTERNAL_BOUNDARY_REFLECT == YES)
   extern double lip_wall_wn(int);
+  extern int lip_wall_table_on(void);
+  if (lip_wall_table_on()) {
+    /* S-v1a (astra 1217-D B1): first order in every gas cell that touches a wall face, so no gas-side slope uses
+       a ghost value filled from the other side of a thin wall or across a rank cut */
+    for (i = beg; i <= end; i++){
+      int bC = (sweep->flag[i] & FLAG_INTERNAL_BOUNDARY) != 0;
+      int bM = (sweep->flag[i-1] & FLAG_INTERNAL_BOUNDARY) != 0, bP = (sweep->flag[i+1] & FLAG_INTERNAL_BOUNDARY) != 0;
+      if (!bC && (bM || bP)) NVAR_LOOP(nv) vp[i][nv] = vm[i][nv] = stateC->v[i][nv];
+    }
+  }
   for (i = beg; i < end; i++){
     int bL = (sweep->flag[i] & FLAG_INTERNAL_BOUNDARY) != 0, bR = (sweep->flag[i+1] & FLAG_INTERNAL_BOUNDARY) != 0;
     if (!bL && bR){
+      double w = lip_wall_wn(i+1);
       NVAR_LOOP(nv) vm[i+1][nv] = vp[i][nv];
-      vm[i+1][VXn] = 2.0*lip_wall_wn(i+1) - vm[i+1][VXn];   /* S-v1a: wall-frame mirror; = -v for w = 0 */
+      if (w == 0.0) vm[i+1][VXn] *= -1.0; else vm[i+1][VXn] = 2.0*w - vm[i+1][VXn];   /* exact v1x4 for w = 0 */
     }else if (bL && !bR){
+      double w = lip_wall_wn(i);
       NVAR_LOOP(nv) vp[i][nv] = vm[i+1][nv];
-      vp[i][VXn] = 2.0*lip_wall_wn(i) - vp[i][VXn];
+      if (w == 0.0) vp[i][VXn] *= -1.0; else vp[i][VXn] = 2.0*w - vp[i][VXn];
     }
   }
 #endif

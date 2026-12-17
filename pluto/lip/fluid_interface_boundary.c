@@ -20,6 +20,9 @@
 
 #if INTERNAL_BOUNDARY_REFLECT == YES
 extern double lip_wall_wn(int);
+extern int lip_wall_table_on(void);
+/* S-v1a mirror of the normal velocity in the wall frame; exact v1x4 negation for w = 0 (signed zero, astra 1217-D) */
+static void mirror_vn(double *vv, int idx) { double w = lip_wall_wn(idx); if (w == 0.0) vv[VXn] *= -1.0; else vv[VXn] = 2.0*w - vv[VXn]; }
 /* ********************************************************************* */
 void FluidInterfaceBoundary(const Sweep *sweep, int beg, int end, Grid *grid)
 /*! 
@@ -31,6 +34,8 @@ void FluidInterfaceBoundary(const Sweep *sweep, int beg, int end, Grid *grid)
   int sbeg, send;
   int ngh = GetNghost();
   int npoints = grid->np_int[g_dir];
+  int tab = lip_wall_table_on();
+  if (tab) npoints = grid->np_tot[g_dir] - 1;   /* S-v1a (astra 1217-D B1): last valid sweep index; legacy bound kept otherwise */
   const State *stateC = &(sweep->stateC);
   static char *b;
   double **v;
@@ -55,8 +60,9 @@ void FluidInterfaceBoundary(const Sweep *sweep, int beg, int end, Grid *grid)
       send = MIN(send, npoints);
       for (i1 = sbeg; i1 <= send; i1++){
         if (!b[i1]) break;   /* lipsim v1x4: fill solid cells only (thin walls) */
+        if (tab && 2*sbeg-i1-1 < 0) break;
         NVAR_LOOP(nv) v[i1][nv] = v[2*sbeg-i1-1][nv];
-        v[i1][VXn] = 2.0*lip_wall_wn(i1) - v[i1][VXn];   /* S-v1a: wall-frame mirror; = -v for w = 0 */
+        mirror_vn(v[i1], i1);
       } 
     }
 
@@ -71,8 +77,9 @@ void FluidInterfaceBoundary(const Sweep *sweep, int beg, int end, Grid *grid)
       send = MAX(send, 0);   /* lipsim v1x4: upstream had MAX(sbeg, 0) */
       for (i1 = sbeg; i1 >= send; i1--){
         if (!b[i1]) break;   /* lipsim v1x4: fill solid cells only (thin walls) */
+        if (tab && 2*sbeg-i1+1 > npoints) break;   /* reflected source bounded too */
         NVAR_LOOP(nv) v[i1][nv] = v[2*sbeg-i1+1][nv];
-        v[i1][VXn] = 2.0*lip_wall_wn(i1) - v[i1][VXn];
+        mirror_vn(v[i1], i1);
       } 
     }
   }
