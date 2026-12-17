@@ -5,7 +5,9 @@
 One-way diagnostic: the it15 gas state (T100 snapshots) is sampled at the midpoint of each above-face VOF facet
 segment (z_V > 0.5 um), in the PLUTO frame z_P = z_V + D_P(t). Heat-flux brackets K_lo/K_up/S_lo/S_up, energy-limited
 evaporation, the leading set (z_V >= H_any - 10.72 um) and its evaporated depth versus V/A, and the decisions
-E-kill / Cu-branch / exchange omission, all exactly as registered.
+E-kill / Cu-branch / exchange omission, as registered, with W2 amendment 1 (astra 1217-A): instantaneous leading-set
+integral, screening scope, containing-cell sampling, analytic ring mask only (tr2 is not a wall), two Cu denominators,
+cumulative histories, pressure impulse, and the sensitivities S_lo_n (neutral-only kinetic) and S_up_norad.
 """
 from __future__ import annotations
 
@@ -25,7 +27,10 @@ SNAP_T = (108, 178, 188, 208, 228, 238, 278, 328, 358, 528, 788)
 UMPX = 10.72
 OFF = 28.0
 BR = {"K_lo": dict(a=0.65, g=0.0, b=0.0, rad=0.0, fvs=1.0), "K_up": dict(a=1.0, g=0.0, b=0.0, rad=0.0, fvs=1.0),
-      "S_lo": dict(a=0.65, g=6.5, b=0.85, rad=0.0, fvs=np.log(2.0)), "S_up": dict(a=1.0, g=8.5, b=1.0, rad=1.0, fvs=1.0)}
+      "S_lo": dict(a=0.65, g=6.5, b=0.85, rad=0.0, fvs=np.log(2.0)), "S_up": dict(a=1.0, g=8.5, b=1.0, rad=1.0, fvs=1.0),
+      "S_lo_n": dict(a=0.65, g=6.5, b=0.85, rad=0.0, fvs=np.log(2.0), neutral=True),
+      "S_up_norad": dict(a=1.0, g=8.5, b=1.0, rad=0.0, fvs=1.0)}
+NAMES = ("K_lo", "K_up", "S_lo", "S_up", "S_lo_n", "S_up_norad")
 
 
 def facets(path):
@@ -61,36 +66,47 @@ def nearest_snapshot(vof: Path, t_solver: float):
     return k
 
 
+def faces(c):
+    e = np.empty(len(c) + 1)
+    e[1:-1] = 0.5 * (c[1:] + c[:-1])
+    e[0], e[-1] = c[0] - (e[1] - c[0]), c[-1] + (c[-1] - e[-2])
+    return e
+
+
 def sample(snap, zP, r, D, R):
-    """Gas state at (zP, r); invalid cells (tr2 > 0.5 or inside the analytic ring) -> nearest valid within 2 um."""
+    """Gas state of the cell containing (zP, r) (cell faces); cells inside the analytic it15 ring (or below z = 0) are
+    invalid -> nearest valid cell centre within a Euclidean 2 um, else dropped. tr2 is not a wall flag (amendment 1)."""
     z_um, r_um = snap["z_um"], snap["r_um"]
-    iz = np.clip(np.searchsorted(z_um, zP), 0, len(z_um) - 1)
-    ir = np.clip(np.searchsorted(r_um, r), 0, len(r_um) - 1)
-    iz = np.where((iz > 0) & (np.abs(z_um[iz - 1] - zP) < np.abs(z_um[iz] - zP)), iz - 1, iz)
-    ir = np.where((ir > 0) & (np.abs(r_um[ir - 1] - r) < np.abs(r_um[ir] - r)), ir - 1, ir)
+    ez, er = faces(z_um), faces(r_um)
+    iz = np.clip(np.searchsorted(ez, zP) - 1, 0, len(z_um) - 1)
+    ir = np.clip(np.searchsorted(er, r) - 1, 0, len(r_um) - 1)
 
-    def bad(i, j):
-        zz, rr = z_um[i], r_um[j]
-        ring = (D > 0) & (R > 0) & (zz < D) & (rr >= R) & (rr < R + max(D, 0.5))
-        return (snap["tr2"][i, j] > 0.5) | ring | (zz < 0)
+    def bad(zz, rr):
+        return ((D > 0) & (R > 0) & (zz < D) & (rr >= R) & (rr < R + max(D, 0.5))) | (zz < 0)
 
-    b = bad(iz, ir)
+    b = bad(z_um[iz], r_um[ir])
     ok = ~b
-    for n in np.nonzero(b)[0]:                         # nearest valid within 2 um
+    for n in np.nonzero(b)[0]:
         zs = np.nonzero(np.abs(z_um - zP[n]) <= 2.0)[0]
         rs = np.nonzero(np.abs(r_um - r[n]) <= 2.0)[0]
-        best, bd = None, 1e9
-        for i in zs:
-            for j in rs:
-                if not bad(np.array(i), np.array(j)):
-                    d = np.hypot(z_um[i] - zP[n], r_um[j] - r[n])
-                    if d < bd:
-                        best, bd = (i, j), d
-        if best is not None:
-            iz[n], ir[n] = best
+        if len(zs) == 0 or len(rs) == 0:
+            continue
+        ZZ, RR = np.meshgrid(z_um[zs], r_um[rs], indexing="ij")
+        d = np.hypot(ZZ - zP[n], RR - r[n])
+        d[bad(ZZ, RR) | (d > 2.0)] = np.inf
+        if np.isfinite(d).any():
+            a, b2 = np.unravel_index(np.argmin(d), d.shape)
+            iz[n], ir[n] = zs[a], rs[b2]
             ok[n] = True
     g = {k: snap[k][iz, ir] for k in ("rho", "T", "ne", "tr1", "prs")}
     return g, ok
+
+
+def cu_inventory_ng(snap):
+    """Contemporaneous plume Cu inventory: integral of rho * tr1 over the full cylindrical grid (ng)."""
+    ez, er = faces(snap["z_um"]) * 1e-6, faces(snap["r_um"]) * 1e-6
+    dV = np.diff(ez)[:, None] * (np.pi * np.diff(er ** 2))[None, :]
+    return float((snap["rho"] * np.clip(snap["tr1"], 0, 1) * dV).sum() * 1e12)
 
 
 def q_brackets(g):
@@ -102,8 +118,9 @@ def q_brackets(g):
     cs = np.sqrt(2 * K_B * T / mbar)
     qkin = 0.25 * nh * vbar * 2 * K_B * T
     out = {}
+    qkin_n = 0.25 * np.maximum(nh - ni, 0) * vbar * 2 * K_B * T
     for name, b in BR.items():
-        q = b["a"] * qkin + b["g"] * ni * cs * K_B * T + b["b"] * ni * cs * E_I
+        q = b["a"] * (qkin_n if b.get("neutral") else qkin) + b["g"] * ni * cs * K_B * T + b["b"] * ni * cs * E_I
         out[name] = q * b["fvs"] + b["rad"] * SIG * T ** 4
     out["rad_only"] = SIG * T ** 4
     return out
@@ -156,61 +173,81 @@ def main(argv=None):
         g, ok = sample(snap, mid[:, 0] + D, mid[:, 1], D, R)
         q = q_brackets(g)
         A = dA.sum()
-        A_bad = dA[~ok].sum()
         row = log[np.argmin(abs(log["t_ns"] - k))]
         Hany = float(row["H_um"])
-        lead = mid[:, 0] >= Hany - UMPX
+        lead = (mid[:, 0] >= Hany - UMPX) & ok
+        lw = dA * lead
         pc = pieces(a.vof / f"pieces_{k:04d}.dat")
         lab = piece_of(mid, pc)
-        llab = lab[lead & ok]
-        if pc is not None and len(llab) and (llab >= 0).all():
-            va = min(v_over_a(pc, i) for i in set(llab.tolist()))
-            va_src = "detached"
-        elif pc is not None and len(llab) and (llab >= 0).any():
-            va = min([v_over_a(pc, i) for i in set(llab[llab >= 0].tolist())] + [0.125])
-            va_src = "mixed (attached edge 0.125)"
+        llab = sorted(set(lab[lead].tolist()))
+        det = [i for i in llab if i >= 0]
+        if pc is not None and det:
+            va_min = min(v_over_a(pc, i) for i in det) if all(i >= 0 for i in llab) else min([v_over_a(pc, i) for i in det] + [0.125])
+            itop = max(det, key=lambda i: pc[i, 2])
+            va_top, z_top = v_over_a(pc, itop), float(pc[itop, 2])
+            src = "detached" if all(i >= 0 for i in llab) else "mixed (attached edge 0.125)"
         else:
-            va, va_src = 0.125, "attached edge 0.125" if pc is not None else "no pieces file: cell size 0.125"
-        lw = dA * (lead & ok)
-        rec = dict(t_snap_ns=tn, vof_k=k, A_um2=A * 1e12, A_bad_frac=A_bad / A if A > 0 else 0.0, H_any=Hany,
-                   M_above_ng=float(row["M_ej_ng"]), lead_A_um2=lw.sum() * 1e12, lead_VA_um=va, lead_VA_src=va_src,
-                   lead_dp_MPa=float(np.average(g["prs"] - 0.101325, weights=lw)) if lw.sum() > 0 else np.nan)
-        for name in ("K_lo", "K_up", "S_lo", "S_up", "rad_only"):
+            va_min = va_top = 0.125
+            z_top = np.nan
+            src = "attached edge 0.125" if pc is not None else "no pieces file: cell size 0.125"
+        dp = (g["prs"] - 0.101325) * 1e6                             # Pa
+        rec = dict(t_snap_ns=tn, vof_k=k, A_um2=A * 1e12, A_bad_frac=float(dA[~ok].sum() / A) if A > 0 else 0.0,
+                   H_any=Hany, M_above_ng=float(row["M_ej_ng"]), cu_inventory_ng=cu_inventory_ng(snap),
+                   lead_A_um2=float(lw.sum() * 1e12), lead_VA_min_um=va_min, lead_VA_top_um=va_top, lead_top_piece_z=z_top,
+                   lead_VA_src=src, lead_dp_Pa=float(np.average(dp, weights=lw)) if lw.sum() > 0 else 0.0)
+        for name in NAMES + ("rad_only",):
             qq = np.where(ok, q[name], 0.0)
             rec[f"P_{name}_W"] = float((qq * dA).sum())
-            rec[f"qlead_{name}"] = float(np.average(q[name], weights=lw)) if lw.sum() > 0 else 0.0
+            rec[f"Plead_{name}_W"] = float((qq * lw).sum())
+            rec[f"qlead_{name}"] = float((qq * lw).sum() / lw.sum()) if lw.sum() > 0 else 0.0
         rows.append(rec)
-        print(f"t {tn:6.1f} k {k} A {A*1e12:9.1f} um2 bad {rec['A_bad_frac']:.3f} H {Hany:6.1f} lead V/A {va:.3f} ({va_src}) "
-              f"qlead K_up {rec['qlead_K_up']:.3g} S_lo {rec['qlead_S_lo']:.3g} S_up {rec['qlead_S_up']:.3g} rad {rec['qlead_rad_only']:.3g}")
+        print(f"t {tn:6.1f} k {k} A {A*1e12:8.0f} bad {rec['A_bad_frac']:.3f} H {Hany:6.1f} leadA {rec['lead_A_um2']:7.1f} "
+              f"V/A min {va_min:.3f} top {va_top:.3f} ({src}) Cu_inv {rec['cu_inventory_ng']:.3f} "
+              f"qlead S_lo {rec['qlead_S_lo']:.3g} S_up {rec['qlead_S_up']:.3g}")
     t = np.array([r["t_snap_ns"] for r in rows]) * 1e-9
-    res = {"label": a.label, "vof": str(a.vof), "rows": rows, "bounds": {}, "decisions": {}}
+
+    def cum(y):
+        y = np.asarray(y, float)
+        return np.concatenate([[0], np.cumsum(0.5 * (y[1:] + y[:-1]) * np.diff(t))])
+
     i528 = int(np.argmin(abs(t * 1e9 - 528)))
-    for name in ("K_lo", "K_up", "S_lo", "S_up"):
-        P = np.array([r[f"P_{name}_W"] for r in rows])
-        ql = np.array([r[f"qlead_{name}"] for r in rows])
-        E = np.concatenate([[0], np.cumsum(0.5 * (P[1:] + P[:-1]) * np.diff(t))])
-        Q = np.concatenate([[0], np.cumsum(0.5 * (ql[1:] + ql[:-1]) * np.diff(t))])
-        pre = P[0] * t[0]
+    res = {"label": a.label, "vof": str(a.vof), "amendment": "W2 amendment 1 (astra 1217-A)", "rows": rows,
+           "t_ns": (t * 1e9).tolist(), "histories": {}, "at_528": {}, "decisions": {}}
+    for name in NAMES:
+        E = cum([r[f"P_{name}_W"] for r in rows])
+        El = cum([r[f"Plead_{name}_W"] for r in rows])
+        Q = cum([r[f"qlead_{name}"] for r in rows])
         for h in ("gen", "nom"):
-            res["bounds"][f"{name}_{h}"] = dict(
-                M_ev_ng_528=float(E[i528] / H_EV[h] * 1e12), M_ev_ng_788=float(E[-1] / H_EV[h] * 1e12),
-                M_ev_ng_pre108_bound=float(pre / H_EV[h] * 1e12),
-                delta_lead_um_528=float(Q[i528] / (RHO_L * H_EV[h]) * 1e6), delta_lead_um_788=float(Q[-1] / (RHO_L * H_EV[h]) * 1e6))
-    va528 = rows[i528]["lead_VA_um"]
-    bad_max = max(r["A_bad_frac"] for r in rows)
-    dS_up = res["bounds"]["S_up_gen"]["delta_lead_um_528"]
-    dS_lo = res["bounds"]["S_lo_gen"]["delta_lead_um_528"]
-    res["decisions"]["void_dropped_area>20%"] = bad_max > 0.2
-    res["decisions"]["E_kill"] = ("rejected: S_up cannot remove the leading liquid by exp 500 ns" if dS_up < va528 else
-                                  "possible only at the most generous bound (S_up), not S_lo" if dS_lo < va528 else
-                                  "removal possible already under S_lo")
-    res["decisions"]["E_kill_numbers"] = dict(delta_S_up_um=dS_up, delta_S_lo_um=dS_lo, lead_VA_um=va528)
-    m_lead_Slo = dS_lo * 1e-6 * rows[i528]["lead_A_um2"] * 1e-12 * RHO_L * 1e12      # ng, generous
-    res["decisions"]["Cu_branch"] = dict(lead_mass_ev_S_lo_ng=m_lead_Slo, triggered=m_lead_Slo > 0.05)
-    Mlo = res["bounds"]["S_lo_gen"]["M_ev_ng_528"]
-    res["decisions"]["exchange_omission"] = dict(M_ev_S_lo_ng=Mlo, omit=Mlo < 0.01 * 0.3)
-    (a.out / "w2_budget.json").write_text(json.dumps(res, indent=1, default=str))
-    print(json.dumps({"bounds": res["bounds"], "decisions": res["decisions"]}, indent=1, default=str))
+            key = f"{name}_{h}"
+            res["histories"][key] = dict(capacity_ng=(E / H_EV[h] * 1e12).tolist(), lead_mass_ng=(El / H_EV[h] * 1e12).tolist(),
+                                         lead_depth_um=(Q / (RHO_L * H_EV[h]) * 1e6).tolist())
+            res["at_528"][key] = dict(capacity_ng=float(E[i528] / H_EV[h] * 1e12), lead_mass_ng=float(El[i528] / H_EV[h] * 1e12),
+                                      lead_depth_um=float(Q[i528] / (RHO_L * H_EV[h]) * 1e6),
+                                      pre108_constant_power_extrapolation_ng=float(rows[0][f"P_{name}_W"] * t[0] / H_EV[h] * 1e12))
+    imp = cum([r["lead_dp_Pa"] for r in rows])
+    va = rows[i528]
+    res["pressure_impulse"] = dict(lead_impulse_Pa_s_528=float(imp[i528]),
+                                   dv_mps_on_VA_top=float(imp[i528] / (RHO_L * va["lead_VA_top_um"] * 1e-6)),
+                                   note="informational; mode C already applies the gas pressure")
+    void = bool(max(r["A_bad_frac"] for r in rows) > 0.2)
+    d = lambda n: res["at_528"][f"{n}_gen"]["lead_depth_um"]
+    res["decisions"]["void"] = void
+    res["decisions"]["E_screen"] = dict(
+        scope="sampled interval solver 108-528 ns; screening, area-mean dose of the instantaneous leading set",
+        VA_min_um=va["lead_VA_min_um"], VA_top_um=va["lead_VA_top_um"],
+        depth_um={n: d(n) for n in NAMES},
+        removal_vs_min={n: bool(d(n) >= va["lead_VA_min_um"]) for n in NAMES},
+        removal_vs_top={n: bool(d(n) >= va["lead_VA_top_um"]) for n in NAMES})
+    ml = res["at_528"]["S_lo_gen"]["lead_mass_ng"]
+    res["decisions"]["Cu_branch"] = dict(lead_mass_S_lo_ng=ml, triggered=bool(ml > 0.05 and not void))
+    inv = min(0.3, rows[i528]["cu_inventory_ng"])
+    cap = res["at_528"]["S_lo_gen"]["capacity_ng"]
+    res["decisions"]["exchange_omission"] = dict(capacity_S_lo_ng=cap, denominators_ng=dict(source_estimate_low=0.3,
+                                                 full_grid_inventory_528=rows[i528]["cu_inventory_ng"]),
+                                                 threshold_ng=0.01 * inv, omit=bool(cap < 0.01 * inv and not void))
+    (a.out / "w2_budget.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps({"at_528": {k: v for k, v in res["at_528"].items() if k.endswith("_gen")},
+                      "pressure_impulse": res["pressure_impulse"], "decisions": res["decisions"]}, indent=1))
 
 
 if __name__ == "__main__":

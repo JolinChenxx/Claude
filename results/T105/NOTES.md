@@ -1,4 +1,4 @@
-# T105: W2 interaction budget (PREREG_v0 "W2", registered 08:30 before code). First pass 2026-12-17 ~08:50
+# T105: W2 interaction budget [SUPERSEDED in part by the amendment-1 section at the end] (PREREG_v0 "W2", registered 08:30 before code). First pass 2026-12-17 ~08:50
 
 - **Script:** scripts/w2_budget.py. Per-run JSON in `X_mC/`, `X_Sv0/` and `F_Sv0/`.
 - **Gas:** it15 (T100 snapshots, one-way). The liquid geometry is VOF at the nearest available snapshot (`vof_k` in the JSON). For T102 (S-v0) only 110/180/240/360/530/790 exist, so one VOF frame serves several gas times.
@@ -31,3 +31,27 @@ M_above is about 10 ng, so S_lo evaporates about 5–20% of the spatter above th
 - The sheath and recombination terms assume a floating surface in quasi-neutral plasma at T_e = T_i.
 - Before 108 ns only a crude bound is available (q at 108 ns × 108 ns).
 - The gas times are coarse (11 snapshots).
+
+
+## Amendment 1 (astra 1217-A, PREREG W2 amendment 1), 09:10. This section replaces the decisions above
+The review independently reproduced all three JSONs. Two blockers were fixed: B1, the Cu-branch integral, and B2, the E-kill scope. F1–F5, N2 and N3 were applied. Values below are at solver 528 ns (exp 500), with generous h_ev.
+
+**Cu inventory.** The contemporaneous full-grid plume Cu inventory (∫ρ·tr1 dV) is 1.53 ng at 528 ns. The earlier 0.3–0.7 ng was a source estimate.
+
+| run | capacity K_up | capacity S_lo (S_lo_n) | capacity S_up (no rad) | leading-set mass S_lo | depth S_lo / S_up / S_up no-rad | leading V/A min / top |
+|---|---|---|---|---|---|---|
+| X mode C | 0.09 ng | 0.50 (0.49) ng | 1.6 (0.91) ng | 0.12 ng | 0.013 / 0.042 / 0.024 µm | 0.031 / 0.071 µm |
+| X S-v0 | 0.11 ng | 0.61 (0.59) ng | 1.8 (1.1) ng | 0.44 ng | 0.017 / 0.046 / 0.031 µm | 0.058 / 0.263 µm |
+| F S-v0 | 0.25 ng | 2.0 (1.9) ng | 4.7 (3.7) ng | 1.6 ng | 0.073 / 0.139 / 0.135 µm | 0.143 / 0.143 µm |
+
+**Pre-108 ns constant-power extrapolation (not a bound), S_lo:** 0.37, 0.71 and 4.9 ng.
+
+**Leading-set pressure impulse at 528 ns** (informational; mode C already applies it): 0.055, 0.099 and 0.42 Pa·s. As Δv on the top piece's V/A that is about 97, 47 and 364 m/s.
+
+**Defensible wording (adopted for M1).**
+- Over the sampled interval (solver 108–528 ns), the registered one-way energy-budget screening finds insufficient mean leading-liquid removal under K and S_lo in all three runs.
+- Even S_up stays below the thickness proxy for both S-v0 runs, marginally for F.
+- X mode C crosses the thinnest-fragment proxy only under S_up with blackbody irradiation. It does not cross with radiation removed, and never crosses against the highest piece's V/A.
+- No categorical rejection of evaporation as the plateau mechanism is claimed. The pre-108 ns exposure is unresolved, and the test is an area mean, not per piece.
+- The S_lo conditional evaporation capacity is about 0.5–2.0 ng: 33–132% of the contemporaneous plume Cu. Conservative spatter → plume exchange is retained for M2. W7 replaces the legacy DROP source.
+- The Cu-branch is triggered formally for all three runs. For F the trigger comes almost entirely from the unresolved early interval (108–178 ns).
