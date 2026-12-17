@@ -1212,3 +1212,54 @@ Adopted from astra 1216-C (docs/astra_reviews.md). This is the first step of the
     - static equilibrium: with uniform 5 MPa on the face and in the gas, V_up at 40 ns is 0.0015 µm³, against 0 for zero pressure;
     - affine sampling: p = 1e6 + 2e4 z + 3e4 r, maximum relative error 1.6e-8;
     - the normal points into the gas.
+
+## W2: plasma → liquid interaction budget along the VOF surfaces (registered 2026-12-17 ~08:30 UTC+8, before any W2 code or number)
+Panel 1216 synthesis §2(a)–(d). A diagnostic post-processor. It changes no simulation.
+
+### Inputs
+- **Liquid geometry:** VOF facets and pieces of X_L12_mC (results/T104), X/F S-v0 (results/T102). F mode C is added when complete. The nearest available 10 ns snapshot is used, and its time is reported.
+- **Gas state:** the 11 it15 snapshots of T100 at solver 108, 178, 188, 208, 228, 238, 278, 328, 358, 528 and 788 ns.
+- **Frame:** z_P = z_V + D_P(t), as in mode C.
+- **Sampling:** each facet segment is sampled at its midpoint, at the gas state of the it15 cell containing it. The run is one-way: it15 has no liquid there.
+  - Cells with tr2 > 0.5, or inside the analytic it15 ring wall, are invalid. They are replaced by the nearest valid cell within 2 µm, else dropped.
+  - Dropped area is reported; the result is void if it exceeds 20% of the above-face area.
+- **Liquid counted:** facet segments with z_V > 0.5 µm. The face itself is the PLUTO ablation boundary and is already modelled there.
+- **Area element:** dA = 2π r̄ ds.
+
+### Heat-flux brackets (W/m², per unit liquid area)
+**Plasma state.**
+- T_e = T_i = T.
+- Heavy-particle mass m̄ = 1/(Y/m_Cu + (1−Y)/m_air), with Y = tr1.
+- n_h = ρ/m̄.
+- n_i = min(n_e, n_h).
+- c_s = sqrt(2kT/m̄).
+
+**Bracket K (kinetic only).** q_K = α · ¼ n_h v̄ · 2kT, with v̄ = sqrt(8kT/(π m̄)) and α ∈ {0.65, 1}.
+
+**Bracket S.** q_S = q_K + γ_s n_i c_s kT + β n_i c_s E_i + q_rad, with:
+- γ_s ∈ {6.5, 8.5};
+- β ∈ {0.85, 1};
+- E_i = 7.73 eV (Cu);
+- q_rad ≤ σT⁴, an optically thick blackbody upper bound, reported separately.
+
+**Two settings of S.**
+- **S_up** (the falsifier, most generous): α = 1, γ_s = 8.5, β = 1, q_rad = σT⁴, no vapour shielding.
+- **S_lo** (nominal): α = 0.65, γ_s = 6.5, β = 0.85, q_rad = 0, vapour shielding f_vs = ln(1+B)/B with B = 1. That is f_vs = 0.69, a declared stand-in because a surface-temperature model is not part of W2.
+
+### Energy-limited evaporation (upper bound)
+- All absorbed heat goes to evaporation: no conduction into the drop interior, no radiation loss, no condensation.
+- h_ev = L_v = 4.73 MJ/kg (Cu, 300.4 kJ/mol at T_b). This is generous: it assumes the liquid is already at T_b.
+- A nominal h_ev = 5.46 MJ/kg (L_v plus c_p (T_b − T_m), with c_p = 495 J/kg/K) is reported alongside.
+- ρ_l = 8000 kg/m³.
+- **Time integration:** trapezoidal over the 11 snapshot times, 108–788 ns solver. Before 108 ns is excluded; its contribution is bounded separately by q at 108 ns × 108 ns.
+
+### Outputs per run
+- Above-face liquid area A(t) and the power P(t) = Σ q dA, for K_lo, K_up, S_lo and S_up.
+- The cumulative energy-limited evaporated mass M_ev(t), against M_above(t) and the plume Cu inventory (0.3–0.7 ng).
+- **Leading set:** the facets with z_V ≥ H_any − 10.72 µm (one camera pixel). Reported: their area-mean q(t), and the evaporated depth δ(t) = ∫ q dt / (ρ_l h_ev) taken as if the leading position kept the same liquid (generous). This is compared with the leading set's V/A: a_t/2 for ring tubes, r_d/3 for drops, and the local cell size of 0.125 µm for attached sheet edges.
+- The mean excess pressure on the leading set, times the time interval (momentum per area), against ρ_l h Δv. This is informational only: mode C already includes it.
+
+### Decisions (frozen)
+- **(E-kill)** If under S_up the leading set's δ at exp 500 ns (solver 528) is below its V/A, plasma evaporation cannot remove the leading liquid. It is rejected as the plateau mechanism, and the negative result is reported. If δ ≥ V/A only under S_up and not under S_lo, the result is "possible only at the most generous bound", and W8 is not triggered on that alone.
+- **(Cu-branch)** The Cu I branch (synthesis §2(d)) is triggered only if, under S_lo, the leading set's evaporated mass exceeds 0.05 ng by solver 528 ns.
+- **(Exchange omission)** If M_ev under S_lo is below 1% of the plume Cu inventory, the spatter → plume mass source is omitted from W6/W7, and the omission is stated.
