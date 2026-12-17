@@ -1263,3 +1263,20 @@ Panel 1216 synthesis §2(a)–(d). A diagnostic post-processor. It changes no si
 - **(E-kill)** If under S_up the leading set's δ at exp 500 ns (solver 528) is below its V/A, plasma evaporation cannot remove the leading liquid. It is rejected as the plateau mechanism, and the negative result is reported. If δ ≥ V/A only under S_up and not under S_lo, the result is "possible only at the most generous bound", and W8 is not triggered on that alone.
 - **(Cu-branch)** The Cu I branch (synthesis §2(d)) is triggered only if, under S_lo, the leading set's evaporated mass exceeds 0.05 ng by solver 528 ns.
 - **(Exchange omission)** If M_ev under S_lo is below 1% of the plume Cu inventory, the spatter → plume mass source is omitted from W6/W7, and the omission is stated.
+
+### W2 amendment 1 (2026-12-17 ~09:00 UTC+8, after astra 1217-A; first results had been seen)
+These are corrections from the review. They are labelled post hoc. The registered quantities are kept, and the additions are sensitivities.
+- **B1 (Cu-branch integral).** The leading-set evaporated mass is M_lead = (1/h_ev) ∫ A_lead(t) q̄_lead(t) dt, integrated trapezoidally on the instantaneous leading set. The first implementation multiplied the integrated mean flux by the final area.
+- **B2 (E-kill scope).** E-kill is a *screening* diagnostic over the sampled interval, solver 108–528 ns. The pre-108 ns interval is not covered. The leading set's V/A is reported two ways: the minimum over its detached pieces (the registered proxy, generous to removal), and the V/A of the highest piece. A categorical "rejected as the plateau mechanism" is not claimed. The wording is "insufficient mean leading-liquid removal over the sampled interval". A trajectory-based per-piece test would need its own registration.
+- **F1.** tr2 is excess non-equilibrium electrons, not a wall flag, and it is identically 0 here. The wall mask is the analytic it15 ring alone. Results are unchanged.
+- **F2.** Sampling uses the cell that contains the point, found from the cell faces. Replacement requires a valid cell within a Euclidean distance of 2 µm. If the dropped area exceeds 20%, the decisions are void.
+- **F3.** The pre-108 ns figure is a constant-power extrapolation, not a bound.
+- **F4.** Two denominators are reported:
+  - the source-estimate Cu (0.3–0.7 ng);
+  - the contemporaneous full-grid plume Cu inventory ∫ρ·tr1 dV from each snapshot.
+  The exchange-omission threshold uses the smaller of the two.
+- **F5.** The output adds cumulative histories, the excess-pressure impulse on the leading set (Pa·s) and ρ_l·(V/A)·Δv, and native booleans.
+- **N2.** Sensitivity S_lo_n: as S_lo, but the kinetic term counts neutrals only (n_h − n_i), to avoid the overlap with the sheath ion flux.
+- **N3.** Sensitivity S_up_norad: as S_up, without σT⁴.
+- **N4.** E/h_ev is called the "conditional evaporation capacity".
+- **W7 note.** W7 replaces the legacy DROP source and never adds to it.
