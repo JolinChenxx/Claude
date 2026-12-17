@@ -1,3 +1,7 @@
+[2026-12-17 22:55:18 +08:00] PlasmaPlume heartbeat. T107 has two active moving-wall dry runs and dryF_pc aborted with exit 1. T108 replay is active. Sampled 64 live PLUTO ranks and four T095/T103 WSL crown workers, with zero imaging or benchmark workers. Host CPU 97.2% (62.2/64 normalized physical-core equivalents).
+Latest budget.csv t_ns. T107 dryX_mC 64.99949, dryX_pc 63.99926, dryF_pc 58.99947. T108 base 40.00000, ctrlW 40.00000, rplR 20.99560. Latest sampled crown.log X/F t_ns. T095 361/301, T103 273/177.
+Monitor exit 0. The nested T107 dryF_pc exit marker and stdout confirmed the abort at 22:53:32 +08:00. Sent one queue-mode alert. Inbox unchanged and no ready workstation card found.
+
 [2026-12-17 22:24:50 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs and T108 replay base/control running, with 80 live PLUTO ranks total. T095/T103 L13 have four WSL crown workers. Imaging and benchmark workers 0. Host CPU averaged 96.9% (62.0/64 normalized physical-core equivalents).
 Latest t_ns from budget.csv. T107 dryX_mC 59.49914, dryX_pc 60.99899, dryF_pc 57.49971. T108 base 30.49822, ctrlW 30.99836, rplR queued. Latest L13 crown.log t_ns (X/F). T095 359/301, T103 272/176.
 Monitor exit 10 for T108 piston completion, already published in 4502abdb. Inbox has no new unacknowledged handoff. No ready T07 card and no alert queued.
@@ -81,5 +85,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 [2026-12-17 11:23:05 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C: four live WSL crown workers using ~31.6/64 cores by process CPU (Windows host snapshot 51%). No live PLUTO/MPI, imaging or benchmark workers. No active budget.csv. Latest crown.log t_ns (X/F): T095 319/275, T103 194/121. Monitor exit 0 (29 known), inbox unchanged, no ready T07 card.
 
 [2026-12-17 11:22:20 +08:00] T094/T098 scheduled read-only snapshot pushed as 15b8886f. T094 range unchanged (eight exit 0, two exit 134). T095 X_L13 PID 1201 Rsl at 319 ns (942 u.x warnings) and F_L13 PID 1202 Rsl at 275 ns (299 warnings). Four L12 members reached 800 ns and their processes are absent (104, 0, 0, 2 warnings). This pass only sampled existing runs.
-
-[2026-12-17 10:52:45 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C: four live WSL crown workers using ~31.6/64 cores by process CPU. No live PLUTO/MPI, imaging or benchmark workers found. No active budget.csv. Latest log t_ns (X/F): T095 317/274, T103 187.9273/117.9583. Monitor exit 0 (29 known events). Inbox unchanged and no ready T07 card.
