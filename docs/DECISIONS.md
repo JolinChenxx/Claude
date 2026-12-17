@@ -1866,3 +1866,17 @@ The band-b Cu I lower-level upper bound (510.555 / 515.324 / 521.820 nm, n_l = g
   - The killed directories were renamed `*_killed1050`; nothing was deleted.
   - The four sensitivity/replica runs were relaunched at 11:06.
 - **New launch method.** All bvrop8c launches now go through a hidden-window VBS (`wscript run<N>.vbs` running wsl with window style 0), so no console window can be closed by accident.
+
+## 2026-12-17 12:50: bvrop8c oversubscription; five sensitivity runs paused (SIGSTOP, resumable)
+- **Problem.** 11 OMP-8 runs (88 threads on 48 physical cores) made progress collapse: X runs advanced only 1–2 ns in 40 min.
+- **Paused** with SIGSTOP; they resume with SIGCONT, and the list is in /root/T095/paused_1250.txt:
+  - F_L12_mC_nb and X_L12_mC_nb (amendment 2, superseded sensitivity);
+  - X/F_L12_mC_rg05 and X_L12_mC_rg2 (ρ_gas bracket).
+
+  No run was killed and no data was deleted.
+- **Kept running (48 threads):**
+  - the three amendment-3 F controls (nb2, ext, jet);
+  - X_L12_mC_r1 (replica noise for the frozen adoption test);
+  - F_L12_rg05 (744/800);
+  - Fpool_L13.
+- **Rule.** At most 6 OMP-8 runs on bvrop8c (48 physical cores). Paused runs resume as slots free up, in this order: X_L12_mC_rg2, then the rg05 pair, then the nb pair.
