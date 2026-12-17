@@ -1,3 +1,7 @@
+[2026-12-17 20:54:31 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs active with 48 PLUTO ranks. T095/T103 L13 active with four WSL crown workers. Imaging and benchmark workers 0. Host CPU averaged 66.9%, or 42.8/64 on a normalized physical-core scale.
+Latest t_ns. T107 budget.csv dryX_mC 44.49913, dryX_pc 43.99938, dryF_pc 42.99894. Crown logs X/F show T095 356/299 and T103 268/172.
+Monitor exit 0, no new events. Fetched inbox unchanged and no ready T07 card. No alert queued.
+
 [2026-12-17 20:24:30 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs: 48 live PLUTO ranks. T095/T103 L13: four WSL crown workers. Combined CPU use 63.7/64 core equivalents (33.5 PLUTO, 30.2 WSL). Imaging and benchmark workers: 0.
 Latest t_ns: T107 budget.csv dryX_mC 35.99935, dryX_pc 35.99968, dryF_pc 35.49982. Crown logs X/F: T095 354/298, T103 265/171.
 Monitor exit 10 for unchanged budgets of completed T106 runs. No new actionable event, unacknowledged handoff or ready T07 card. No alert queued.
@@ -77,5 +81,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 [2026-12-17 08:22:43 +08:00] PlasmaPlume T074/T075/T076+ heartbeat. monitor.py exit 0, EVENTS none (29 known); Windows worker query 0. WSL rank/core and active budget t_ns unavailable because shell query quoting failed. origin/ws has incoming handoffs (T077, T079, T081-T089, T093-T097, T101); one queued alert sent to main thread. No ws files or jobs changed.
 
 [2026-12-17 07:53:09 +08:00] PlasmaPlume T074/T075/T076+ read-only heartbeat. monitor.py exit 0, no fresh events (29 known). Windows/WSL PLUTO, imaging and benchmark workers: 0, measured 0/64 physical cores. No active budget.csv, latest active t_ns unavailable. Existing handoffs are pre-existing and T075/T076 are running, not ready; no alert sent.
-
-[2026-12-17 07:20:32 +08:00] T094/T098 progress cadence check. T094 range runs terminal with final rows and exit states recorded. WSL T095 X_L13 PID 1201 Rsl at 304 ns (814 u.x warnings), F_L13 PID 1202 Rsl at 264 ns (228 warnings); four L12 members finished at 800 ns, with warning counts 104, 0, 0, 2. No simulation or run directory changed.
