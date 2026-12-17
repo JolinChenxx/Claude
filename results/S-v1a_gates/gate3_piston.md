@@ -58,3 +58,12 @@ Coarse runs after the fixes:
 - Counters 0 in both; maximum round-trip residual 1.7e-16.
 
 These are still preliminary runs. B4 (restart), B5 (diagnostics, R_V) and B6 (union preflight) are open.
+
+## B4/B5 fixes (20:20): per-step epoch records, restart restore, R_V
+- **wall_epochs.log.** Rank 0 writes one line per epoch: step, time, frame, changed cells, SUM-reduced ledgers (impulse r/z, work, P_w floors, swept volume ∫ s_f w A dt), transaction counters, and V_gas.
+- **Restart.** A step jump is detected. The geometry is rebuilt from the last record strictly before the restart time, and the ledgers are restored from the record at the restart time. No transaction runs for the restore.
+- **Serial coarse advance, uninterrupted against a restart from t = 0.25 (dbl #1):**
+  - the t = 0.5 fields (ρ, v_z, p, Cu) are **bitwise identical**;
+  - the final ledgers are identical.
+- **R_V** = ΔV_gas + ∫ s_f w A dt. Maximum |R_V| = 0.62 Δz·A, against the frozen limit Δz.
+- **The 16-radial-cell serial advance passes**: shock 0.40%, p 0.84%, impulse 0.004%. The earlier 4 × 1 MPI difference is attributed to 1 radial cell per rank being fewer than NGHOST = 2; the MPI recheck uses 16 radial cells.

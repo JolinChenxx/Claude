@@ -19,7 +19,8 @@
 #include "pluto.h"
 
 static double **wall_wr = NULL, **wall_wz = NULL;     /* [NX2_TOT][NX1_TOT], code units */
-double lip_wall_ledger[4] = {0.0, 0.0, 0.0, 0.0};      /* impulse r, impulse z, work, P_w floor count */
+double lip_wall_ledger[5] = {0.0, 0.0, 0.0, 0.0, 0.0}; /* per-rank partials: impulse r, impulse z, work, P_w floor
+                                                          count, swept volume int s_f w A dt (for R_V); all SUM-reduced */
 long lip_wall_moving_faces = 0;
 
 static void wall_alloc(void)
@@ -68,7 +69,8 @@ void lip_wall_flux(const Sweep *sweep, int beg, int end, double dt, Grid *grid)
       double a2 = bL ? stR->a2[i] : stL->a2[i];
       double q = vg[VXn] - w, b = fabs(q) + sqrt(a2), S = bL ? b : -b;
       Pw = vg[PRS] + vg[RHO] * q * (q - S);
-      if (Pw <= 0.0) { Pw = 0.0; lip_wall_ledger[3] += 1.0; }
+      if (!isfinite(Pw)) { printLog("! S-v1a: non-finite wall traction\n"); QUIT_PLUTO(1); }
+      if (Pw <= 0.0) { Pw = 0.0; if (own) lip_wall_ledger[3] += 1.0; }
       double ps = sweep->press[i];
       int nv;
       NVAR_LOOP(nv) sweep->flux[i][nv] = 0.0;
@@ -76,6 +78,7 @@ void lip_wall_flux(const Sweep *sweep, int beg, int end, double dt, Grid *grid)
       sweep->flux[i][ENG] = Pw * w;
       if (own) lip_wall_moving_faces++;
       if (own) lip_wall_ledger[2] += sf * Pw * w * A * wk * dt;
+      if (own) lip_wall_ledger[4] += sf * w * A * wk * dt;
     }
     if (own) lip_wall_ledger[g_dir == IDIR ? 0 : 1] += sf * Pw * A * wk * dt;
   }
@@ -373,35 +376,96 @@ static void transaction(Data *d, Grid *grid, unsigned char **snew)
 #undef PERSIST
 }
 
+/* mask (and, if setvel, wall velocities) at time t for every local cell incl. ghosts; control solid takes precedence;
+   axis ghosts take the even reflection of both control and VOF (w_r odd) (astra 1217-D FIX) */
+static int frame_of(double t)
+{
+  int k = (int)floor((t - tab_t0) / tab_dt + 0.5);
+  if (k < 0) { printLog("! S-v1a: t = %g ns before the wall table\n", t); QUIT_PLUTO(1); }
+  if (k >= tab_nt) { printLog("! S-v1a: t = %g ns beyond the wall table\n", t); QUIT_PLUTO(1); }
+  return k;
+}
+static void build_mask(Grid *grid, double t, unsigned char **m, int setvel)
+{
+  int k = frame_of(t);
+  load_frame(k);
+  int i, j, I0 = grid->gbeg[IDIR];
+  for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) {
+    int ig = gI(grid, i), jg = gJ(grid, j), sgn = 1, il = i;
+    if (ig < I0) { ig = 2 * I0 - 1 - ig; sgn = -1; il = ig - grid->beg[IDIR] + IBEG; }
+    int ctrl = lip_control_solid(grid, il, j, t);
+    double wr = 0.0, wz = 0.0;
+    int v = vof_at(ig, jg, &wr, &wz);
+    m[j][i] = (unsigned char)(ctrl || v);
+    if (setvel) { if (ctrl || !v) wr = wz = 0.0; lip_wall_set_velocity(i, j, sgn * wr, wz); }
+  }
+}
+
+/* per-step record (astra 1217-D B5) and restart source (B4): rank 0 appends one line per epoch to wall_epochs.log */
+static void epoch_record(Grid *grid, int k, double nchg)
+{
+  double led[5], vg = 0.0;
+  for (int q = 0; q < 5; q++) led[q] = lip_wall_ledger[q];
+  for (int j = JBEG; j <= JEND; j++) for (int i = IBEG; i <= IEND; i++) if (!solid_c[j][i]) vg += grid->dV[0][j][i];
+  reduce_sum(led, 5); reduce_sum(&vg, 1);
+  if (prank != 0) return;
+  static FILE *fp = NULL;
+  if (fp == NULL) {
+    fp = fopen("wall_epochs.log", "a");
+    fprintf(fp, "# step t_epoch_ns frame nchg I_r I_z work Pw_floor swept_V covers uncovers created failed c2p max_res transactions V_gas"
+                " (per radian, code units; ledgers cumulative to the start of this step)\n");
+  }
+  fprintf(fp, "%ld %.17g %d %g %.17g %.17g %.17g %g %.17g %g %g %g %g %g %.3e %g %.17g\n", g_stepNumber, g_time, k, nchg,
+          led[0], led[1], led[2], led[3], led[4], lip_wall_tx[0], lip_wall_tx[1], lip_wall_tx[2], lip_wall_tx[3],
+          lip_wall_tx[4], lip_wall_tx[5], lip_wall_tx[6], vg);
+  fflush(fp);
+}
+
+/* B4: after a restart the committed geometry is that of the last epoch record strictly before the restart time; the
+   ledgers/counters are restored from the record AT the restart time if present (start of the next step), else from
+   the last earlier record. No transaction is run for the restore itself. */
+static void restart_restore(Grid *grid)
+{
+  FILE *fp = fopen("wall_epochs.log", "r");
+  if (fp == NULL) { printLog("! S-v1a restart: wall_epochs.log missing\n"); QUIT_PLUTO(1); }
+  char line[1024]; double best_t = -1e300, rec_at[17], rec_b[17]; int have_at = 0, have_b = 0;
+  while (fgets(line, sizeof line, fp)) {
+    if (line[0] == '#') continue;
+    double r[17];
+    if (sscanf(line, "%lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf", &r[0], &r[1], &r[2], &r[3], &r[4],
+               &r[5], &r[6], &r[7], &r[8], &r[9], &r[10], &r[11], &r[12], &r[13], &r[14], &r[15], &r[16]) != 17) continue;
+    if (fabs(r[1] - g_time) <= 1e-12 * (1.0 + fabs(g_time))) { memcpy(rec_at, r, sizeof r); have_at = 1; }
+    else if (r[1] < g_time && r[1] >= best_t) { best_t = r[1]; memcpy(rec_b, r, sizeof r); have_b = 1; }
+  }
+  fclose(fp);
+  if (!have_b) { printLog("! S-v1a restart: no epoch record before t = %g\n", g_time); QUIT_PLUTO(1); }
+  build_mask(grid, rec_b[1], solid_c, 0);
+  double *rr = have_at ? rec_at : rec_b;
+  for (int q = 0; q < 5; q++) lip_wall_ledger[q] = (prank == 0) ? rr[4 + q] : 0.0;
+  for (int q = 0; q < 7; q++) lip_wall_tx[q] = rr[9 + q];
+  print("> S-v1a restart: geometry from the epoch at t = %.12g ns, ledgers from %s\n", rec_b[1], have_at ? "the restart epoch" : "the last earlier epoch");
+}
+
 /* once per full step, before either operator: commit the geometry and run the transaction if the mask changed */
 void lip_wall_epoch(Data *d, Grid *grid)
 {
   if (!lip_wall_table_on()) return;
   if ((long)g_stepNumber == ep_step && solid_c != NULL) return;
+  int first = (solid_c == NULL);
+  int restarted = !first && ((long)g_stepNumber != ep_step + 1 || g_time < t_epoch);
   ep_step = g_stepNumber; t_epoch = g_time;
   wall_alloc(); wall_maps(grid);
-  int k = (int)floor((g_time - tab_t0) / tab_dt + 0.5);
-  if (k >= tab_nt) { printLog("! S-v1a: t = %g ns beyond the wall table\n", g_time); QUIT_PLUTO(1); }
-  if (k >= 0) load_frame(k);
-  int first = (solid_c == NULL);
   if (first) solid_c = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
+  if (restarted) restart_restore(grid);
   static unsigned char **snew = NULL;
   if (snew == NULL) snew = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
-  int i, j, I0 = grid->gbeg[IDIR];
+  build_mask(grid, g_time, snew, 1);
+  int i, j, k = frame_of(g_time);
   double nchg = 0.0;
-  for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) {
-    int ig = gI(grid, i), jg = gJ(grid, j), sgn = 1;
-    if (ig < I0) { ig = 2 * I0 - 1 - ig; sgn = -1; }                            /* axis: even mask, odd w_r */
-    int ctrl = lip_control_solid(grid, i, j, g_time);
-    double wr = 0.0, wz = 0.0;
-    int v = (k >= 0) ? vof_at(ig, jg, &wr, &wz) : 0;
-    snew[j][i] = (unsigned char)(ctrl || v);
-    if (ctrl || !v) wr = wz = 0.0;                                              /* control solid takes precedence */
-    lip_wall_set_velocity(i, j, sgn * wr, wz);
-    if (!first && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND && snew[j][i] != solid_c[j][i]) nchg += 1.0;
-  }
+  if (!first)
+    for (j = JBEG; j <= JEND; j++) for (i = IBEG; i <= IEND; i++) if (snew[j][i] != solid_c[j][i]) nchg += 1.0;
   reduce_sum(&nchg, 1);
   if (!first && nchg > 0.0) transaction(d, grid, snew);
   for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) solid_c[j][i] = snew[j][i];
-  lip_wall_tx[7] = lip_wall_ledger[3];
+  epoch_record(grid, k, nchg);
 }

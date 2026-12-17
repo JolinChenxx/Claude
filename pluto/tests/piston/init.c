@@ -6,7 +6,7 @@
 #include "pluto.h"
 extern void lip_wall_epoch(Data *d, Grid *grid);
 extern int lip_wall_solid_committed(int i, int j);
-extern double lip_wall_ledger[4], lip_wall_tx[8];
+extern double lip_wall_ledger[5], lip_wall_tx[8];
 extern long lip_wall_moving_faces;
 
 int lip_control_solid(Grid *grid, int i, int j, double t) { (void)grid; (void)i; (void)j; (void)t; return 0; }
