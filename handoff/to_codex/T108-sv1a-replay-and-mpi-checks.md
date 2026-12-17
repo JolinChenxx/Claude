@@ -1,4 +1,5 @@
-# T108: S-v1a source-replay verification, plus MPI static/restart checks (owner: codex) — status: ready
+# T108: S-v1a source-replay verification, plus MPI static/restart checks (owner: codex) — status: runninstarted: 2026-12-17 22:06:32 +08:00
+g
 Build from ws HEAD (the commit with "source replay"), using the T106/T107 recipe: Windows MPI PVTE+TC/RKL, wall_move.o in --extra-obj. **Do not touch** T103 or the T107 dry runs, and run alongside them. Engineering verification, not scored.
 
 1. **Replay verification on it15**, no wall.bin, 16 ranks, `-dec 16 1`, archived it15 setup, tstop 40 ns, dbl at 40 ns.
