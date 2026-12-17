@@ -1,3 +1,5 @@
+[2026-12-17 19:22:05 +08:00] T094/T098 scheduled snapshot pushed as a12249e9. All 18 T094 rows are unchanged. T095 X_L13 is at 350 ns (1173 u.x warnings, Rsl PID 1201) and F_L13 is at 297 ns (394 warnings, Rsl PID 1202). The four requested L12 runs are at 800 ns with processes absent (104, 0, 0, 2 warnings). This pass was limited to scheduled read-only monitoring.
+
 [2026-12-17 18:53:47 +08:00] PlasmaPlume heartbeat. T095 mode A and T103 mode C L13 X/F pairs are running on four WSL workers averaging 31.7/64 core equivalents. PLUTO/MPI ranks, imaging and benchmark workers each 0.
 No active budget.csv. Latest crown.log t_ns (X/F) is 349/296 for T095 and 256/166 for T103.
 Monitor exit 0 (29 known events). Inbox unchanged, no ready T07 card and no alert queued.
@@ -71,5 +73,3 @@ Monitor exit 0 (29 known events); inbox unchanged, no ready T07 card, no alert q
 [2026-12-17 06:15 +08:00] T103 progress: X_L13_mC PID 6980 running, latest modeC 83.9412 ns, 0 u.x warnings; F_L13_mC PID 6982 running, latest modeC 78.9505 ns, 0 warnings. Existing X_L13/F_L13 still running and untouched. Partial snapshot due 2026-12-18 08:00 +08:00. No T098 action.
 
 [2026-12-17 06:14:32 +08:00] T098 completed and reported all four additional L12 members. Final rows and warning counts (104, 0, 0, 2), existing render failures, and metrics are in results/T095/progress.md; progress, two metrics files, and Claude handoff pushed as 81dd384b. T098 runs are terminal; no L13 run inspected. No T098 job remains running.
-
-[2026-12-17 05:52:06 +08:00] PlasmaPlume T074/T075/T076+ read-only heartbeat. monitor.py exit 0, no fresh events (29 known). No Windows PLUTO/MPI/image/benchmark workers; sampled system CPU 0.75% (~0.5/64 cores). No active T07 budgets; latest active t_ns unavailable. origin/ws handoffs pre-existing, no ready T07 cards; no alert sent.
