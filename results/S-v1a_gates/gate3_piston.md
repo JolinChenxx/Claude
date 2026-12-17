@@ -1,0 +1,47 @@
+# S-v1a gate 3: analytic piston (partial). Cloud, serial, 2026-12-17 ~19:00
+
+**Code.** ws 31dc84c4 (wall_move.c steps 1 and 2) with the production path:
+- the v2 table reader;
+- the geometry epoch;
+- the conservative transaction;
+- the piston flux hook;
+- the wall-frame mirror.
+
+**Test problem.** pluto/tests/piston (planar axial piston on the cylindrical grid, r ∈ [0, 0.04] with 4 cells):
+- ideal gas, γ = 1.4, ρ0 = 1, c0 = 1;
+- HLLC, PLM, RK2, CFL 0.3;
+- T = 0.5;
+- passive Cu = 0.25.
+
+Analysis: pluto/tests/piston/analyse.py. The thresholds are the frozen ones (PREREG S-v1a amendment B).
+
+| run | Δz | frame interval | shock speed | plateau p / jump | plateau v | plateau ρ / jump | impulse | work | Cu err | counters | max transaction residual |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| advance w = +0.2 | 1/400 | Δz/4w | 0.45% | 0.84% | 0.74% | 0.73% | 0.006% | 0.006% | 0 | all 0 | 1.4e-16 |
+| retreat w = −0.2 | 1/400 | Δz/4w | (tail) | 0.41% | 0.44% | 0.40% | 0.085% | 0.085% | 0 | all 0 | 3.7e-16 |
+| advance | 1/800 | Δz/4w | 0.14% | 0.36% | 0.32% | 0.35% | 0.017% | 0.017% | 0 | all 0 | 1.8e-16 |
+| retreat | 1/800 | Δz/4w | (tail) | 0.38% | 0.44% | 0.40% | 0.028% | 0.028% | 0 | all 0 | 0 |
+| advance | 1/400 | Δz/2w | 0.71% | 1.47% | 1.27% | 1.27% | 0.096% | 0.096% | 0 | all 0 | 5.9e-17 |
+| retreat | 1/400 | Δz/2w | (tail) | 1.06% | 1.11% | 1.02% | 0.23% | 0.23% | 0 | all 0 | 3.5e-16 |
+
+**Limits:**
+
+| | shock | p | v | ρ | impulse / work |
+|---|---|---|---|---|---|
+| coarse | 3% | 6% | 5% | 8% | 5% |
+| fine | 2% | 4% | 3% | 5% | 3% |
+
+All pass.
+
+**Conservation** (piston.log):
+- Gas mass and Cu drift ≤ 1.6e-15, relative.
+- Energy change equals the booked wall work: advance 1.50375e-3 − 1.42857e-3 = 7.518e-5 = W. Retreat −4.298e-5.
+- Momentum: z momentum equals the impulse minus the far-boundary p0·T term (9.02e-5 per radian, advance).
+
+**Still to do for gate 3:**
+- profile L1 refinement ratio;
+- the geometric residual R_V;
+- advance–reverse runs with switches across an MPI cut, plus split restarts (needs an MPI build on a workstation);
+- the cylindrical annulus test (radial piston and axis).
+
+Gates 1 and 2 on the production it15 PVTE/RKL configuration go to a workstation card.
