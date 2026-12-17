@@ -1403,3 +1403,19 @@ If none qualifies, F mode C is reported as L11 (complete) plus L12 up to 260 ns.
   - fine-grid L1 ≤ 0.85 × coarse;
   - no failure counters;
   - advance–reverse runs across an MPI cut, with restarts before, after and between switches, agreeing to ≤ 1e-10.
+
+### S-v1a amendment C: liquid geometry for the paired runs (2026-12-17 ~18:35 UTC+8, before any paired run)
+**Primary geometry.** X_L12_mC: mode C, whole-interface it15 gas pressure, the coupled spatter model of panel 1216.
+- Table: /root/T095/wall_X_L12_mC_v2.bin on bvrop8c, sha256 99632065…, 801 frames.
+- Preflight:
+  - at most 18 covered and 16 uncovered cells per frame;
+  - largest changed component 12 cells (12 in z, 6 in r);
+  - 0 uncovered components without donors.
+
+**Registered geometry (amendment A), kept as the second scenario.** X_L12_pc: S-v0 mode A.
+- Table: wall_X_L12_pc_v2.bin, sha256 aac79a15…
+- Preflight: at most 19 / 15 cells; largest component 7 cells; 0 without donors.
+
+**Mandatory F bracket.** Stays as registered (F pressure on the X pool, F_L12_pc). F mode C has no complete L12 geometry (divergence at 262 ns, DECISIONS 16:10). This scenario is skipped unless compute allows, and the skip is reported.
+
+**Metrics.** The decision rule (G, E, signed G < 3 µm, and so on) is unchanged and is evaluated for each geometry separately. A split between the two X geometries is reported as model dependence.
