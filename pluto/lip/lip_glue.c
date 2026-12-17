@@ -331,6 +331,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           double zl = grid->x[JDIR][j] - 0.5 * grid->dx[JDIR][j], zh = zl + grid->dx[JDIR][j];
           in_row = (zd >= zl && zd < zh);
         }
+        if (lip_solid_ij(grid, i, j)) continue;   /* S-v1a (astra 1217-E): weights only over cells the update loop sources */
         if (Yc > 0.5 && in_row) drop_W += d->Vc[RHO][k][j][i] * LIP_RHO_SI * Yc * 2.0 * CONST_PI * rr * dr * grid->dx[JDIR][j] * LIP_LEN_SI;
       }
     }
@@ -396,9 +397,10 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       IDOM_LOOP(i) {
         double v[NVAR];
         int nv;
+        qfm_c[j][i] = K_c[j][i] = 0.0;
+        if (lip_solid_ij(grid, i, j)) continue;   /* S-v1a (astra 1217-E): covered cells hold stale primitives and get no source */
         NVAR_LOOP(nv) v[nv] = d->Vc[nv][k][j][i];
         double rho = v[RHO] * LIP_RHO_SI, Y = lip_Y(v), T = lip_T_from_prim(v);
-        qfm_c[j][i] = K_c[j][i] = 0.0;
         if (Y <= 0.5) continue;
         drop_gas_flux(rho, T, Y, &qfm_c[j][i], &K_c[j][i]);
         double w = rho * Y * 2.0 * CONST_PI * grid->x[IDIR][i] * grid->dx[IDIR][i] * grid->dx[JDIR][j] * pow(LIP_LEN_SI, 3);
