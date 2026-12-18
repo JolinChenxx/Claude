@@ -1,3 +1,7 @@
+[2026-12-18 20:56:48 +08:00] T112 four unscored diagnostics running, X/F restarts waiting on CPU cap. Latest t_ns (ns): ctrlG 37.9988, dryF_pc_G 36.9991, dryX_mC_G 37.9988, dryX_pc_G 37.4989. T113 G-5 stencil and MPI endpoint wrappers pending.
+64 live PLUTO ranks, 0 imaging/benchmark workers, 4 T095 WSL crown workers. Host CPU 92% (58.9/64 normalized core equivalents).
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card.
+
 [2026-12-18 20:31:20 +08:00] T113 G-5A through G-5E committed and both PVTE builds passed; serial high-K endpoint passed. Interim report b858908d. Saved moving stencil probe scheduled; 16-rank endpoint waits behind cap-gated T112 restarts.
 
 [2026-12-18 20:27:23 +08:00] T112 provisional diagnostics running. Latest budget t_ns (ns): ctrlG 30.9980, dryF_pc_G 30.4997, dryX_mC_G 30.4997, dryX_pc_G 30.4997. T113 G-5 implementation underway.
@@ -94,7 +98,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready card.
 [2026-12-18 13:56:07 +08:00] T109 diagnostics active. Latest budget t_ns ctrlW800 211.9836 and dryX_pc2 351.4769. WSL crown X/F 420/332 ns and mode C 337/213 ns.
 32 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU averaged 59.4% across three samples (38.0/64 normalized core equivalents).
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07+ card.
-
-[2026-12-18 13:25:47 +08:00] T109 diagnostics active. Latest budget t_ns ctrlW800 164.4876, dryX_pc2 256.9832. WSL crown X/F 418/331 ns and mode C 335/212 ns.
-32 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU averaged 32.1% across three samples (20.5/64 normalized core equivalents).
-Monitor exit 10 for unchanged rplR3 progress after the prior wrapper alert. No new actionable event, unacknowledged handoff or ready T07+ card.
