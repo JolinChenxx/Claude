@@ -1,3 +1,7 @@
+[2026-12-19 07:22:37 +08:00] T094/T098 read-only check pushed to ws efea177f. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
+T095 WSL X_L13 at 501 ns (Rsl / 1201, 1530 warnings); F_L13 at 387 ns (Rsl / 1202, 613 warnings). All four requested L12 runs are at 800 ns with no solver PID.
+Card execution was outside this scheduled read-only check.
+
 [2026-12-19 07:14:52 +08:00] T113 independent diagnosis 1219-A pushed to ws ce881d89. Recommend M2 tier 2. T112 dryX_mC_G crossed 84.066 ns at step 37015, latest wall epoch 84.448790630692756 ns. Diagnosis only, no new cards or job changes.
 
 [2026-12-19 07:12:58 +08:00] T114 partial delivery pushed at 7775b1d2: X L13 composite, F L11 fallback, height ladder, metrics and ledger. Render finished; no new solver launches.
@@ -104,7 +108,3 @@ The scheduled pass covered read-only T094 and T095 monitoring, so no task cards 
 [2026-12-18 18:56:48 +08:00] T111 corrected freeze199_optics build and verifier passed. T095 crown X/F 446/349 ns and mode C X/F 365.9091/222.9444 ns (logs). No active budget.csv runs; latest completed solver budget T110 t_ns 40.00000.
 0 live PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers. Host CPU averaged 44.0% across three samples (28.2/64 normalized core equivalents).
 Monitor exit 0. Sent one T111 completion notice in queue mode. No new unacknowledged handoff or ready T07* card.
-
-[2026-12-18 18:26:39 +08:00] T111 corrected freeze199 table build active with 24 workers and verifier waiting. T095 crown X/F 443/347 ns and mode C 362.9091/221.9500 ns (logs). Latest solver budget: T110 completed at t_ns 40.00000.
-0 PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers. Host CPU averaged 25.3% over three samples (16.2/64 normalized core equivalents).
-Monitor exit 10 for unchanged completed T110 gate. No new actionable event, unacknowledged handoff, or ready T07* card.
