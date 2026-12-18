@@ -1,0 +1,19 @@
+# T113 amendment G-5 interim report
+
+The production PVTE serial and MPI executables compiled successfully through Task Scheduler. The serial high-kinetic-energy endpoint fixture passed. Qualification is still open. The 16-rank fixture is queued behind the current host load. T112 remains unscored.
+
+| Item | State |
+|---|---|
+| 5A global thin-wall test | Implemented global indexing for the table/control union and used it on both owned and reconstructed halo cells. The mapped-face flux suite and the saved DBL 18 case remain unverified. |
+| 5B source and endpoint guard | Shared conserved-state validation checks both source inversions, with raw Cu and a cancellation-scaled energy tolerance. The serial conversion fixture passes at both endpoints, just inside and just outside with kinetic energy 10^6 times endpoint internal energy. All trial conserved inputs remain byte-identical. Direct source-path trials and 16-rank results remain pending. |
+| 5C RKL convention | Main cap uses CFL_par divided by the receiving-cell rate for PVTE RKL, with cap hits counted. The stage-1 RKL2 clock uses w1/3. Fixed-stage and adaptive cosine convergence, stiff slab refinement and forced rollback tests remain pending. |
+| 5D audit | Added per-rank reject/flatten and interval-restore records, unique owned PLM site counts per step/direction, pre-close summaries, per-output cold inventories by wall region, and full-precision replay overlaps. Audit coverage, cumulative cold residence, replay stream validation and complete ledger closure remain unverified. |
+| 5E normalized Van Leer | Normalized differences before products and recorded underflow-risk candidates. A legacy arithmetic build and comparison of actual subnormal-triggered activations remain pending. |
+| Additional requalification | Cold expansion, PVTE static B/E and piston/restart gates, and same-build disabled identity remain pending. |
+| Short production checks | Pending unit and regression qualification. |
+
+Build SHA-256 (MPI) c264fbb4336b72911608139fa2797a0d793f15297789233ceaea3e6e4b360edb.
+
+Build SHA-256 (serial) aa34e2ded4619ed4f78629ae40f7cf82f5050942a8d47ad0fba27ecfd6cfde7e.
+
+[Serial endpoint evidence](T113/endpoint_serial.log). The MPI fixture is under Task Scheduler and checks measured host load before requesting 16 logical CPUs. No 800 ns G-5 runs have been launched.
