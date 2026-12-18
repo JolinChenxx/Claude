@@ -1,3 +1,7 @@
+[2026-12-19 01:41:38 +08:00] T112 diagnostics: dryX_mC_G advancing at t_ns 79.49956, dryF_pc_G last at 62.49938. T113 native verification last at 19.99980 ns. T095 has four live WSL crown workers.
+16 Windows PLUTO ranks, zero imaging or benchmark workers identified. Sampled host CPU 78.4%, equivalent to 50.2/64 physical cores.
+Monitor exit 10 for unchanged T113 test budgets. No new actionable event, unacknowledged handoff, or ready T07* card after fetching origin/ws.
+
 [2026-12-19 01:25:07 +08:00] T094/T098 scheduled snapshot pushed in e3822c43. All 18 T094 final rows, log timestamps and job states are unchanged.
 T095 X_L13: 474 ns, 1463 warnings, Rsl PID 1201; F_L13: 368 ns, 604 warnings, Rsl PID 1202. All four L12 runs are at 800 ns with no matching process and 104, 0, 0 and 2 warnings in report order.
 Read-only monitoring; no cards or simulations started.
@@ -98,7 +102,3 @@ Monitor exit 10. Sent one queued T109 completion notice. No new unacknowledged h
 [2026-12-18 16:45:31 +08:00] T110 Part 0b report, map and handoff pushed in 97cf7af3. No new launches. Existing 40 ns reference latest budget t=2.899940e+001 ns; latest piston scheduler event: piston_adv_1000_slow exit 0. Pass assigned to archived it15 analysis.
 
 [2026-12-18 16:41:16 +08:00] T110 census pushed 78fe5084; code and interim handoff b3fb513e. PVTE units pass, slab order criterion failed, X/F restarts failed closed. Task Scheduler short tests running: wall_disabled_40 launcher 27340, ranks 7312,50488,43032,24160,42412,75144,6876,54292,40300,49836,49440,21548,59404,17636,25840,32376. Final gate collection D:sim_toolsT110collect.py. No new 800 ns runs; ctrlW800 and dryX_pc2 untouched.
-
-[2026-12-18 16:26:06 +08:00] T109 ctrlW800 running at t_ns 717.4800 (budget). T095 WSL crown X/F 430/340 ns, mode C 350.91/218.94 ns (logs). T110 amendment G census running.
-16 PLUTO ranks, 4 WSL crown workers, 0 imaging or benchmark workers observed. Host CPU 12% across three samples (7.7/64 normalized core equivalents).
-Monitor exit 10 for stale T109 scheduled X replay progress; its NaN was already reported. T110 handoff acknowledged by live census. No ready card or new alert.
