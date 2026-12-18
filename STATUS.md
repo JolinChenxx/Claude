@@ -1,3 +1,7 @@
+[2026-12-18 10:25:27 +08:00] PlasmaPlume heartbeat. T109 running, budget.csv t_ns ctrlW800 64.49900, dryX_mC2 72.99937, dryX_pc2 66.49917. WSL L13 crown.log X/F t_ns T095 403/324, T103 320/206.
+48 PLUTO ranks and four WSL crown workers. No identifiable imaging or benchmark workers. Host CPU averaged 60.2% over three samples (38.5/64 normalized core equivalents).
+Monitor exit 0. No new actionable events or unacknowledged handoffs. No ready T07 card.
+
 [2026-12-18 09:55:35 +08:00] PlasmaPlume heartbeat. T109 running, budget.csv t_ns ctrlW800 56.99909, dryX_mC2 63.99919, dryX_pc2 61.99953. WSL L13 crown.log X/F t_ns T095 401/323, T103 318/205.
 48 PLUTO ranks and four WSL crown workers. No identifiable imaging or benchmark workers. Host CPU averaged 74.0% over three samples (47.3/64 normalized core equivalents).
 Monitor exit 0. No new actionable events or unacknowledged handoffs. No ready T07 card.
@@ -110,6 +114,3 @@ Monitor exit 0, no new events. Inbox unchanged and no ready card found. No alert
 Latest budget.csv t_ns. T107 dryX_mC 79.49952, dryX_pc 75.99915. T108 replay awaits review after the previously reported rplR MPI abort (base and ctrlW 40.00000, rplR 28.99933). Crown.log t_ns (X/F). T095 364/302, T103 278/180.
 Monitor exit 10 for unchanged budgets of previously completed or aborted runs. Inbox unchanged and no ready workstation card. No alert queued.
 
-[2026-12-17 23:24:35 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs have 32 live PLUTO ranks. T095/T103 L13 have four WSL crown workers. Imaging and benchmark workers 0. Sampled host CPU 61% (39.0/64 normalized physical-core equivalents).
-Latest budget.csv t_ns. T107 dryX_mC 72.99877, dryX_pc 69.49960. T108 base and ctrlW 40.00000, rplR 28.99933. Crown.log X/F t_ns. T095 362/302, T103 275/179.
-Monitor exit 10. T108 replay wrapper exited 0, but rplR aborted in MPI on rank 1 with code 1. Sent one queue-mode alert. Inbox unchanged and no ready workstation card found.
