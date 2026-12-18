@@ -2039,3 +2039,16 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - Smooth eigenmode error ratios are ≈ 3.92 (fixed 2 stages), 4.01 (fixed 6) and 3.83 (adaptive), corresponding to observed orders 1.970, 2.002 and 1.939. Under PREREG G-5, the stiff-slab ratio of 1.554 is therefore recorded as a regime property, not a defect.
 - Rollback equivalence (single and nested) is exact, cold expansion agrees exactly between 1 and 16 ranks, the 5B endpoints pass, and the 5E trace case is fixed.
 - The 5A synthetic and thin-static failures had one cause: fluid_interface_boundary skipped the beg−1 interface mirror on the higher-coordinate rank (four-solid runs). Fixed in 1676d5a9, and the corrected probes match exactly. astra 1218-I: keep the fix; no broader reconstruction change is needed. Remaining before promotion: source-on radial static, the off-cut stencil, the regression gates, and the step-3 restarts.
+
+## 2026-12-19 07:30 T113 step 3 fails on G-5; tier-2 preparation starts in parallel
+- **What passed on 1676d5a9.** Both astra 1218-I confirmations (exact). Disabled identity, bitwise at 1 and 16 ranks. Piston, restart and ledgers: 6 fields exact; maximum epoch difference 1.36e-19. Native 200-step split restart: bitwise.
+- **Step 3 FAIL.**
+  - X restart, dump 33 to 90 ns: exit 1 at 84.066 ns. G-2 depth 8, after RKL Cu conserved-bound rejections.
+  - F restart, dump 17 to 50 ns: exit 1 at step 13420 at both 16 and 15 ranks. G-5B rejects the post-source internal energy at (9.75, 0.125).
+  - T110-build dryF_pc_G separately aborted in PrimToCons at 62.5 ns (T112/dryF_pc_G_abort.md).
+- **Actions.**
+  - No 800 ns S-v1a runs.
+  - astra 1219-A: diagnosis only (mechanism, whether the fix fits inside G-1…G-5, and whether acceptance is feasible before M2).
+  - dryX_mC_G (T110 build) keeps running as the control for 84.066 ns.
+- **M2.** The formal fallback decision stays at 12-20 12:00 as registered. Tier-2 assets start now (card T114): L13 mode C composites, the height ladder, metrics, and the ledger time means. Rendering only; nothing tuned.
+- **Ops.** The CJ provider on 109C failed from 00:50 to 07:00 (routing/TLS). No work was lost, but step 3 started about 6 h late.
