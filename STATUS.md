@@ -1,3 +1,5 @@
+[2026-12-18 16:45:31 +08:00] T110 Part 0b report, map and handoff pushed in 97cf7af3. No new launches. Existing 40 ns reference latest budget t=2.899940e+001 ns; latest piston scheduler event: piston_adv_1000_slow exit 0. Pass assigned to archived it15 analysis.
+
 [2026-12-18 16:41:16 +08:00] T110 census pushed 78fe5084; code and interim handoff b3fb513e. PVTE units pass, slab order criterion failed, X/F restarts failed closed. Task Scheduler short tests running: wall_disabled_40 launcher 27340, ranks 7312,50488,43032,24160,42412,75144,6876,54292,40300,49836,49440,21548,59404,17636,25840,32376. Final gate collection D:\sim_tools\T110\collect.py. No new 800 ns runs; ctrlW800 and dryX_pc2 untouched.
 
 [2026-12-18 16:26:06 +08:00] T109 ctrlW800 running at t_ns 717.4800 (budget). T095 WSL crown X/F 430/340 ns, mode C 350.91/218.94 ns (logs). T110 amendment G census running.
@@ -97,8 +99,4 @@ This pass covered scheduled read-only monitoring. No task cards were started.
 [2026-12-18 08:56:05 +08:00] PlasmaPlume heartbeat. T109 dryF_pc2 exited 1 at t_ns 44.99939. Live budget t_ns: ctrlW800 38.49920, dryX_mC2 52.99940, dryX_pc2 51.49901. T095 and T103 L13 crown.log X/F t_ns: 397/321 and 315/203.
 48 Windows PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Windows CPU counter averaged 18.7% over the last three samples (11.9/64 normalized core equivalents).
 Monitor exit 0. Queued one alert for the dryF_pc2 failure confirmed by queue stdout. Fetched inbox unchanged and no ready T07 card.
-
-[2026-12-18 08:25:15 +08:00] PlasmaPlume heartbeat. T109 budget t_ns: dryF_pc2 44.49940, dryX_mC2 47.49934, dryX_pc2 45.49956. ctrlW800 held by CPU cap. T095 and T103 L13 crown.log X/F t_ns: 395/320 and 313/202.
-48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Host CPU sample 91% (58.2/64 normalized core equivalents).
-Monitor exit 10 flagged unchanged progress for the previously reported T109 rplR2 abort. Fetched inbox unchanged and no ready T07 card. No alert queued.
 
