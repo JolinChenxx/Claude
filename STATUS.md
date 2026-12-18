@@ -1,3 +1,7 @@
+[2026-12-19 06:45:46 +08:00] T112 diagnostics: 16 Windows PLUTO ranks; dryX_mC_G budget t_ns 83.99967 (unchanged). T113 G5 verification: native uninterrupted 19.99980 ns, restart X 83.99988 ns.
+T095 four WSL crown workers at 497/384/418/244 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No live imaging or benchmark workers found. Sampled host CPU 59.2% (~37.9/64 physical-core equivalents).
+Fetched origin/ws at e3822c43; no new handoff or ready T07* card, and no new actionable event identified.
+
 [2026-12-19 04:58:11 +08:00] T112 dryX_mC_G diagnostics live with 16 Windows PLUTO ranks. Latest budget t_ns 83.99967. T113 G5 native uninterrupted 19.99980 ns.
 T095 four live WSL crown workers at 491/379/410/241 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No imaging or benchmark workers found. Host CPU 5.5% (~3.5/64 physical-core equivalents).
 Monitor exit 0. Fetched origin/ws at e3822c43. No new actionable event, handoff, or ready T07* card.
@@ -108,5 +112,3 @@ Monitor exit 0. Sent one T110 completion notice in queue mode. No new unacknowle
 [2026-12-18 17:22:23 +08:00] T094/T098 scheduled snapshot pushed in 1a42f96c. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 434 ns (1395 warnings, Rsl PID 1201) and F_L13 reached 343 ns (591 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This pass covered the scheduled read-only snapshot. No task cards were started.
-
-[2026-12-18 17:01:04 +08:00] T111 frozen-composition 4ce92fee applied exactly to the pinned snapshot. Scheduled builder PID 52964 under PID 30436 (Schedule parent 4660), 24 workers. Follow-on verification task waits for builder exit. Five cold probes finite; alpha1064 as high as 9.24e117 1/m in tested points, needs review before pack. No production launch. T110 wall-disabled latest t=3.599912e+001 ns (MPI 27340); other short gates terminal.
