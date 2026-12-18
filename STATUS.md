@@ -1,3 +1,7 @@
+[2026-12-18 09:22:38 +08:00] T094/T098 scheduled snapshot pushed in 60f96eb7. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
+T095 X_L13 reached 399 ns (1323 warnings, Rsl PID 1201) and F_L13 reached 322 ns (555 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
+This pass covered scheduled read-only monitoring. No task cards were started.
+
 [2026-12-18 09:08:30 +08:00] T109 addendum: rplR3-only build 58d23a71 SHA-256 c144c5802abd3aed2643979f33d9a39142792494060918413bab879d61d1aa5c. Wrapper T109-rplR3 waits for CPU headroom, then runs 16 ranks to 40 ns using T108 ctrlW replay. Existing T109 jobs continue. Finalize replay comparison and handoff once wrapper is terminal.
 
 [2026-12-18 09:05:18 +08:00] T109 replay interim pushed in d2a15579. rplR2 aborted at 29.0591 ns. Running latest budget t: ctrlW800 41.99910 ns, dryX_mC2 54.49990 ns, dryX_pc2 53.99938 ns. No jobs remain queued. Pass assigned to T109.
@@ -109,8 +113,3 @@ This scheduled pass was scoped to read-only simulation monitoring.
 [2026-12-17 22:55:18 +08:00] PlasmaPlume heartbeat. T107 has two active moving-wall dry runs and dryF_pc aborted with exit 1. T108 replay is active. Sampled 64 live PLUTO ranks and four T095/T103 WSL crown workers, with zero imaging or benchmark workers. Host CPU 97.2% (62.2/64 normalized physical-core equivalents).
 Latest budget.csv t_ns. T107 dryX_mC 64.99949, dryX_pc 63.99926, dryF_pc 58.99947. T108 base 40.00000, ctrlW 40.00000, rplR 20.99560. Latest sampled crown.log X/F t_ns. T095 361/301, T103 273/177.
 Monitor exit 0. The nested T107 dryF_pc exit marker and stdout confirmed the abort at 22:53:32 +08:00. Sent one queue-mode alert. Inbox unchanged and no ready workstation card found.
-
-[2026-12-17 22:24:50 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs and T108 replay base/control running, with 80 live PLUTO ranks total. T095/T103 L13 have four WSL crown workers. Imaging and benchmark workers 0. Host CPU averaged 96.9% (62.0/64 normalized physical-core equivalents).
-Latest t_ns from budget.csv. T107 dryX_mC 59.49914, dryX_pc 60.99899, dryF_pc 57.49971. T108 base 30.49822, ctrlW 30.99836, rplR queued. Latest L13 crown.log t_ns (X/F). T095 359/301, T103 272/176.
-Monitor exit 10 for T108 piston completion, already published in 4502abdb. Inbox has no new unacknowledged handoff. No ready T07 card and no alert queued.
-
