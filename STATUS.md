@@ -1,3 +1,7 @@
+[2026-12-18 18:56:48 +08:00] T111 corrected freeze199_optics build and verifier passed. T095 crown X/F 446/349 ns and mode C X/F 365.9091/222.9444 ns (logs). No active budget.csv runs; latest completed solver budget T110 t_ns 40.00000.
+0 live PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers. Host CPU averaged 44.0% across three samples (28.2/64 normalized core equivalents).
+Monitor exit 0. Sent one T111 completion notice in queue mode. No new unacknowledged handoff or ready T07* card.
+
 [2026-12-18 18:26:39 +08:00] T111 corrected freeze199 table build active with 24 workers and verifier waiting. T095 crown X/F 443/347 ns and mode C 362.9091/221.9500 ns (logs). Latest solver budget: T110 completed at t_ns 40.00000.
 0 PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers. Host CPU averaged 25.3% over three samples (16.2/64 normalized core equivalents).
 Monitor exit 10 for unchanged completed T110 gate. No new actionable event, unacknowledged handoff, or ready T07* card.
@@ -93,7 +97,3 @@ Monitor exit 10 flagged the known dryX_mC2 lack of progress. No new actionable a
 [2026-12-18 11:55:45 +08:00] T109 runs ctrlW800 and dryX_pc2 advancing at budget t_ns 84.99978 and 85.49835. dryX_mC2 aborted near 84.10 ns (exit 1, last budget 83.99891). WSL crown.log X/F t_ns T095 411/328 and T103 327/209.
 32 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU sample 67% (42.9/64 normalized core equivalents).
 Monitor exit 0. Sent one crash alert to the main thread. No new handoff or ready card.
-
-[2026-12-18 11:25:34 +08:00] PlasmaPlume heartbeat. T109 running. Latest budget.csv t_ns ctrlW800 78.99964, dryX_mC2 83.49841, dryX_pc2 76.99942. WSL L13 crown.log X/F t_ns T095 408/326, T103 325/208.
-48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Host CPU sample 78% (49.9/64 normalized core equivalents).
-Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card.
