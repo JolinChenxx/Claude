@@ -19,3 +19,10 @@ rplR2 exited 1 after 504.1 seconds. Rank 1 reported a covered active floor ring 
 | T108 ctrlW last | 40 | 5.9442112289e-14 | 3.8366454185e-09 | 5.9439408010e-14 |
 
 The [rank-log excerpts](T109/rplR2_diagnostics.log) include the replay messages, ConsToPrim lines, and final 30 lines of every rank log with a warning. dryX_pc2 was already launched at 07:24:59 +08:00 and ctrlW800 started in the following slot at 08:27:14 +08:00. Both were running at the queue check.
+
+## Abort diagnostics from the original runs
+
+- **dryF_pc2:** Ranks 4 and 5 independently logged PrimToCons energy NaNs at the abort. Neither printed a stage, cell index or coordinates, and there were no ConsToPrim warnings on any rank. The last committed epoch is step 15672 at 45.1327293516 ns. The NaN cell's geometry classification is unavailable.
+- **dryX_mC2:** Rank 2 first warned at step 46957, stage 25, at local cell (4,13), (r,z) = (12.75,2.625) um. At step 47045, stage 3 it reported negative energy and then an energy NaN at that cell. In the committed frame 84 the cell was fluid and face-adjacent to solid in both the raw VOF mask and reconstructed union. Its state did not change at the last epoch. The committed epoch time was 84.1007025080 ns.
+- **T107 comparison:** dryF_pc hit negative energy followed by an energy NaN at step 27866, stage 10, at (11.75,3.375) um, rank 1. The dryX_mC2 failure is 1.0 um farther out and 0.75 um lower. The dryF_pc2 failure lacks coordinates for a spatial comparison and originates in PrimToCons.
+- The case directories contain the final 80 lines per aborting rank, all original ConsToPrim messages, the last three phase-1 wall epochs (solid counts reconstructed from the run's wall table and control crater), and dt for the final 50 steps inferred from consecutive epoch start times. The aborting step has no following epoch, so its dt is unavailable from the original logs. No LIP_LIM kind was logged within those 50-step windows.
