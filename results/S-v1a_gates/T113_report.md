@@ -99,3 +99,7 @@ The insulated cosine fixture used the production RKL recurrence with a test-only
 A forced stage-2 rejection matched two prescribed half-steps exactly in owned U, V, flags, and restored time. Nested rejection matched the prescribed nested split exactly and reached depth 2. Forced rejection through depth 8 exited 1 with the G-2 interval rejection on both decompositions, as required. See [raw check excerpts](T113/targeted_checks.log).
 
 The smooth test supports second-order time integration. Under PREREG G-5, the stiff-slab ratio of 1.554 against the N=512 reference is classified as a regime property. The 3.5 stiff-slab criterion was missed and remains recorded. Steps 2 and 3 continue.
+
+## Operator hold on further step-3 launches
+
+The corrected F pair and native split were still queued. Their Task Scheduler launchers were disabled before any of those three solvers started, and their staged inputs were retained. Both X diagnostics had already launched and remain active. The corrected piston/restart, disabled identity, audit and ledger, and legacy activation checks remain scheduled under the existing cap. No additional 5A code change was made.
