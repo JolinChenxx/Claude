@@ -1536,3 +1536,28 @@ Adiabatic expansion of ambient gas below 200 K, and near-vacuum pockets, are res
   - Rule: for T < T_FREEZE, the optics fields (alpha1064, nec_thin, nec_trap, population fields) are evaluated on the T_FREEZE state. The neutral cold gas is optically inert at 1064 nm and does not emit. EOS and transport (κ, D, dh/dY) use the actual T with the frozen composition.
   - Local probe: α1064 ≤ 1.5e-95 m⁻¹ and nec_thin ≤ 1.1e-79 at 19–158 K. κ and D scale as ~√T.
   - Old nodes are unaffected.
+
+### S-v1a amendment G-5: fixes after astra 1218-H (2026-12-18 ~20:40 UTC+8, before any scored run; T112 demoted to unscored diagnostics)
+All items are common to both arms. Any qualification before these are in place is void.
+- **G-5A thin-wall predicate is global (blocks moving runs).** The amendment E thin-wall test (solid run ≤ NGHOST with gas behind) and the G-3 decision are evaluated from the global wall mask (the table frame and the control union by global index), not from the rank-local halo. Both owners of a face therefore make the same decision. Acceptance:
+  - runs of 1–4 solids, one cell behind each MPI cut, in both orientations;
+  - the astra 1218-H stencil (dryX_pc2 DBL 18, row j = 6, cut at r = 6 µm);
+  - moving and zero wall speeds;
+  - serial, shifted and 16-rank layouts;
+  - both copies of every gas-face flux (mass, Cu, momentum, energy) equal to 1e-14 relative.
+- **G-5B source-path guard.** The post-LipSource conserved state is validated with the G-1 checks before any energy inversion. True table endpoints are distinguished from out-of-range values with an energy tolerance scaled by |E| and K (not a fixed 32ε). Raw ρY is kept for accounting (no clipping in the ledger). An invalid state is rejected (fail closed), never overwritten. Acceptance: high-kinetic-energy endpoint cases just inside and just outside the range, in both directions.
+- **G-5C one parabolic rate convention.** The main.c timestep cap uses the same dt_exp = CFL_par / rate as rkl.c, and cap hits are counted. The stage-time offset follows RKL2 (w1/3 at stage 1).
+- **G-5D complete audit.**
+  - Every rejection, restoration and PLM activation is recorded with site, reason, operator and action, in compact per-rank files.
+  - Owner-only unique counts.
+  - The terminal summary is written before the log closes.
+  - Below-old-range residence (mass, energy and emission fractions) is reported by time and region.
+  - Replay straddles are recorded at full precision (ring, interval, destination, transfer) for the amendment F audit.
+- **G-5E scale-normalised Van Leer.** The limiter is evaluated on scale-normalised differences, so trace-Cu subnormal arithmetic cannot trigger G-3. The G-3 interval postcondition is unchanged. Subnormal-triggered activations are counted separately in the old build for comparison.
+- **Slab gate.** The registered second-order criterion (≥ 3.5) stays. It is decided by astra 1218-H §2 tests 1–3: a self-converged fixed-end-time sequence, a smooth discrete eigenmode with fixed and adaptive stage counts, and a forced-rejection rollback equivalence check.
+  - If the smooth test passes and only the stiff slab misses, the miss is recorded as a regime property, not a defect.
+  - If the smooth test fails, the implementation is defective and qualification stops.
+- **G-3 trigger unchanged** (the interval rule stays; no post hoc narrowing).
+- **G-4 tables accepted** as a conditional gas model, with the reporting and edge-derivative checks of astra 1218-H §4.
+- **Requalification:** all of the above, plus the B/E static and piston gates with measured spatial L1 and geometric residual, same-build wall-disabled identity, cold expansion, and complete ledgers (≤ 1e-12 remap, ≤ 1e-10 per step, ≤ 1e-6 cumulative, zero accepted invalid states). Then fresh ctrl (write) and the three 800 ns dry arms. The amendment F record audit comes before scoring.
+- **Deadline unchanged:** if this is incomplete by 12-20 12:00 UTC+8, M2 uses fallback tier 2.
