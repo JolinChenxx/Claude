@@ -1,3 +1,7 @@
+[2026-12-18 09:25:32 +08:00] PlasmaPlume heartbeat. T109 runs active; budget.csv t_ns: ctrlW800 48.49927, dryX_mC2 57.49929, dryX_pc2 56.99939. WSL crown.log X/F t_ns: T095 399/322, T103 316/204.
+48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers found. Host CPU 61% (39.0/64 normalized core equivalents).
+Monitor exit 10. Sent one alert for the rplR3 wrapper disappearing before launch. T109 handoff already in execution. No ready T07 card.
+
 [2026-12-18 09:22:38 +08:00] T094/T098 scheduled snapshot pushed in 60f96eb7. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 399 ns (1323 warnings, Rsl PID 1201) and F_L13 reached 322 ns (555 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This pass covered scheduled read-only monitoring. No task cards were started.
@@ -109,7 +113,3 @@ Monitor exit 10. T108 replay wrapper exited 0, but rplR aborted in MPI on rank 1
 [2026-12-17 23:22:16 +08:00] T094/T098 scheduled progress pushed in 1a966523. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 362 ns (1222 warnings, Rsl PID 1201) and F_L13 reached 302 ns (471 warnings, Rsl PID 1202). The four L12 runs remain at 800 ns, with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This scheduled pass was scoped to read-only simulation monitoring.
-
-[2026-12-17 22:55:18 +08:00] PlasmaPlume heartbeat. T107 has two active moving-wall dry runs and dryF_pc aborted with exit 1. T108 replay is active. Sampled 64 live PLUTO ranks and four T095/T103 WSL crown workers, with zero imaging or benchmark workers. Host CPU 97.2% (62.2/64 normalized physical-core equivalents).
-Latest budget.csv t_ns. T107 dryX_mC 64.99949, dryX_pc 63.99926, dryF_pc 58.99947. T108 base 40.00000, ctrlW 40.00000, rplR 20.99560. Latest sampled crown.log X/F t_ns. T095 361/301, T103 273/177.
-Monitor exit 0. The nested T107 dryF_pc exit marker and stdout confirmed the abort at 22:53:32 +08:00. Sent one queue-mode alert. Inbox unchanged and no ready workstation card found.
