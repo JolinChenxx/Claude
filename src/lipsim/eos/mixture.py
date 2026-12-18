@@ -150,6 +150,7 @@ class State:
     e: float         # specific internal energy J/kg
     dchi_eV: float
     Q: dict = None   # element -> array of stage partition functions (truncated, ground-referenced)
+    neutral_limit_charge_fraction: float | None = None
 
 
 def equilibrium(rho: float, T: float, Y_cu: float, max_outer: int = 30) -> State:  # num
@@ -159,6 +160,7 @@ def equilibrium(rho: float, T: float, Y_cu: float, max_outer: int = 30) -> State
     mols = [m for m in molecules() if nel.get(m.a, 0) > 0 and nel.get(m.b, 0) > 0]
     n_tot = sum(nel.values())
     dchi = 0.0
+    neutral_limit_charge_fraction = None
     for _ in range(max_outer):
 
         def solve_atoms(ne):
@@ -197,9 +199,14 @@ def equilibrium(rho: float, T: float, Y_cu: float, max_outer: int = 30) -> State
             ch = solve_atoms(np.exp(log_ne))[0]
             return np.log(ch + 1e-300) - log_ne  # num
         lo, hi = -600.0, np.log(n_tot * 10.0)  # num (ne from ~1e-261 m^-3 up to 10 n_tot)
-        log_ne = brentq(resid, lo, hi, xtol=1e-12)  # num
+        r_lo = resid(lo)
+        neutral_limit = r_lo < 0.0  # PREREG G-4 addendum
+        log_ne = lo if neutral_limit else brentq(resid, lo, hi, xtol=1e-12)  # num
         ne = np.exp(log_ne)
         charge, A, S, F, Q, LK = solve_atoms(ne)
+        if neutral_limit:
+            fraction = abs(charge) / n_tot
+            neutral_limit_charge_fraction = max(neutral_limit_charge_fraction or 0.0, fraction)
         nz2 = sum(A[e] * np.dot(np.arange(sps[e].stages) ** 2, F[e]) for e in els)
         lam = saha.debye_length(T, ne, nz2)
         # F-grade choice (PREREG_v0): screening length not below the ion-sphere radius, which bounds
@@ -241,4 +248,4 @@ def equilibrium(rho: float, T: float, Y_cu: float, max_outer: int = 30) -> State
     u_eV += ne * 1.5 * x  # math
     p = (n_heavy + ne) * K_B * T
     u = u_eV * EV
-    return State(T, rho, Y_cu, ne, n, p, u, u / rho, dchi, Q)
+    return State(T, rho, Y_cu, ne, n, p, u, u / rho, dchi, Q, neutral_limit_charge_fraction)
