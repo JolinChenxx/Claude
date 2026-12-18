@@ -1,3 +1,7 @@
+[2026-12-18 17:26:44 +08:00] T110 wall-disabled gate finished (exit 0, final budget t_ns 40.00000). T111 frozen-composition table build active with 24 workers and verifier waiting. T095 crown X/F at 435/343 ns and mode C at 356.9091/219.9444 ns (logs).
+0 PLUTO ranks, 4 crown workers, 0 imaging or benchmark workers. Host CPU averaged 23.7% (15.1/64 normalized core equivalents).
+Monitor exit 0. Sent one T110 completion notice in queue mode. No new unacknowledged handoff or ready T07* card.
+
 [2026-12-18 17:22:23 +08:00] T094/T098 scheduled snapshot pushed in 1a42f96c. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 434 ns (1395 warnings, Rsl PID 1201) and F_L13 reached 343 ns (591 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This pass covered the scheduled read-only snapshot. No task cards were started.
@@ -92,8 +96,4 @@ Monitor exit 0. No new actionable events or unacknowledged handoffs. No ready T0
 
 [2026-12-18 10:25:27 +08:00] PlasmaPlume heartbeat. T109 running, budget.csv t_ns ctrlW800 64.49900, dryX_mC2 72.99937, dryX_pc2 66.49917. WSL L13 crown.log X/F t_ns T095 403/324, T103 320/206.
 48 PLUTO ranks and four WSL crown workers. No identifiable imaging or benchmark workers. Host CPU averaged 60.2% over three samples (38.5/64 normalized core equivalents).
-Monitor exit 0. No new actionable events or unacknowledged handoffs. No ready T07 card.
-
-[2026-12-18 09:55:35 +08:00] PlasmaPlume heartbeat. T109 running, budget.csv t_ns ctrlW800 56.99909, dryX_mC2 63.99919, dryX_pc2 61.99953. WSL L13 crown.log X/F t_ns T095 401/323, T103 318/205.
-48 PLUTO ranks and four WSL crown workers. No identifiable imaging or benchmark workers. Host CPU averaged 74.0% over three samples (47.3/64 normalized core equivalents).
 Monitor exit 0. No new actionable events or unacknowledged handoffs. No ready T07 card.
