@@ -1,3 +1,5 @@
+[2026-12-18 16:05:49 +08:00] T109: scheduled X/F replays reproduced NaNs at 47045/84.100703 and 15672/45.132729, both exit 1. rplR3 finished at step 11459/40 ns, exit 0. Artifacts and handoff pushed in 86acbe9c. Status pass, no new jobs launched.
+
 [2026-12-18 15:56:20 +08:00] T109 ctrlW800 running at 548.9805 ns (budget). dryX_pc2 and scheduled rplR3 finished at 800 and 40 ns. Scheduled X/F aborted (exit 1, last rank-0 times 84.100/45.132 ns).
 16 PLUTO ranks, four T095 WSL crown workers, and zero imaging/benchmark workers observed. T095 X/F at 427/339 ns, mode C at 348/218 ns. Host CPU averaged 61.3% (39.2/64 normalized core equivalents).
 Monitor exit 0. Per-case outcomes queued to main thread. No new handoff or ready card on fetched ws.
@@ -104,4 +106,3 @@ Fetched origin/ws. T109 handoff is already in execution and no ready card was fo
 T095 X_L13 reached 391 ns (1303 warnings, Rsl PID 1201) and F_L13 reached 318 ns (545 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This pass was scoped to scheduled read-only monitoring, so no task cards were started.
 
-[2026-12-18 07:17:15 +08:00] T109 built from be0846f7, verified v2b hashes, and launched rplR2, dryF_pc2 and dryX_mC2. dryX_pc2 and ctrlW800 are queued behind the 90% CPU cap (fourth launch projected 116.8/128). Check job.ps1 status -Id T109-queue. Interim push after rplR2 and dryF_pc2 are terminal. Local report draft and collector are under D:\sim_tools\T109. T103 left alone.
