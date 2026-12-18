@@ -231,3 +231,12 @@ F_restart passed 45.13 ns: False. Last reported per-rank counters follow.
 - dryX_mC_G | t 8.399967e+001 ns | running, step 37000 | G rejected/edge/below/retries/depth [0, 0, 0, 0, 0], PLM [8657447, 1944606, 0] | ! lip vmax: step 37000 [i,j=3,108] |v|=1.149e-007 m/s vr=1.149e-007 vz=-6.372e-012 rho=1.204e+000 T=2.932e+002
 - dryF_pc_G | t 6.249938e+001 ns | exit 1, step 24000 | G rejected/edge/below/retries/depth [0, 0, 0, 0, 0], PLM [3531771, 1141187, 0] | ! lip vmax: step 24000 [i,j=3,3] |v|=1.215e-069 m/s vr=1.215e-069 vz=0.000e+000 rho=1.204e+000 T=2.932e+002
 - dryX_pc_G | t 3.949934e+001 ns | operator stop, step 9000 | G rejected/edge/below/retries/depth [0, 0, 0, 0, 0], PLM [764143, 359883, 0] | ! lip vmax: step 9000 [i,j=3,6] |v|=3.149e-112 m/s vr=-3.149e-112 vz=0.000e+000 rho=1.204e+000 T=2.932e+002
+
+### 2026-12-19T02:51:01+08:00
+
+- X_restart | t 82.499 ns | exit 1, step 46106 | ! Abort
+- F_restart | t 42.5 ns | exit 1, step 13410 | ! Abort
+- ctrlG | t 3.999989e+001 ns | operator stop, step 10000 | G rejected/edge/below/retries/depth [1, 0, 0, 1, 1], PLM [921419, 372627, 0] | ! lip vmax: step 10000 [i,j=3,7] |v|=2.236e-109 m/s vr=-2.236e-109 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+- dryX_mC_G | t 8.399967e+001 ns | running, step 37000 | G rejected/edge/below/retries/depth [0, 0, 0, 0, 0], PLM [8657447, 1944606, 0] | ! lip vmax: step 37000 [i,j=3,108] |v|=1.149e-007 m/s vr=1.149e-007 vz=-6.372e-012 rho=1.204e+000 T=2.932e+002
+- dryF_pc_G | t 6.249938e+001 ns | exit 1, step 24000 | G rejected/edge/below/retries/depth [0, 0, 0, 0, 0], PLM [3531771, 1141187, 0] | ! lip vmax: step 24000 [i,j=3,3] |v|=1.215e-069 m/s vr=1.215e-069 vz=0.000e+000 rho=1.204e+000 T=2.932e+002
+- dryX_pc_G | t 3.949934e+001 ns | operator stop, step 9000 | G rejected/edge/below/retries/depth [0, 0, 0, 0, 0], PLM [764143, 359883, 0] | ! lip vmax: step 9000 [i,j=3,6] |v|=3.149e-112 m/s vr=-3.149e-112 vz=0.000e+000 rho=1.204e+000 T=2.932e+002
