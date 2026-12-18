@@ -1,3 +1,5 @@
+[2026-12-18 09:05:18 +08:00] T109 replay interim pushed in d2a15579. rplR2 aborted at 29.0591 ns. Running latest budget t: ctrlW800 41.99910 ns, dryX_mC2 54.49990 ns, dryX_pc2 53.99938 ns. No jobs remain queued. Pass assigned to T109.
+
 [2026-12-18 08:56:05 +08:00] PlasmaPlume heartbeat. T109 dryF_pc2 exited 1 at t_ns 44.99939. Live budget t_ns: ctrlW800 38.49920, dryX_mC2 52.99940, dryX_pc2 51.49901. T095 and T103 L13 crown.log X/F t_ns: 397/321 and 315/203.
 48 Windows PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Windows CPU counter averaged 18.7% over the last three samples (11.9/64 normalized core equivalents).
 Monitor exit 0. Queued one alert for the dryF_pc2 failure confirmed by queue stdout. Fetched inbox unchanged and no ready T07 card.
@@ -112,6 +114,3 @@ Monitor exit 10 for T108 piston completion, already published in 4502abdb. Inbox
 
 [2026-12-17 22:15:36 +08:00] T108 piston checks and six restarts published in 4502abdb. Replay job continues: base 2.699928e+001 ns, ctrlW 2.699928e+001 ns, rplR queued. Check job.ps1 status -Id T108-replay on the next pass, then finish the report and handoff. Pass assigned to T108. Existing T103/T107 jobs left alone.
 
-[2026-12-17 21:54:40 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs have 48 live PLUTO ranks and T095/T103 L13 have four live WSL crown workers. Imaging and benchmark workers 0. Host CPU averaged 71.8%, or 45.9/64 normalized physical-core equivalents.
-Latest t_ns from T107 budget.csv: dryX_mC 55.99909, dryX_pc 56.49965, dryF_pc 54.49896. L13 crown.log X/F: T095 358/300, T103 271/175.
-No new actionable event identified. Inbox unchanged and no ready T07 card. No alert queued. Monitor ran, but its exit-code line was lost in output truncation.
