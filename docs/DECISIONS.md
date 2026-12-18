@@ -1998,3 +1998,14 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - X: a 1-cell corner pocket under an overhang drains to near vacuum.
   - F: negative reconstructed density at the 5:1 radial grid jump, far from the wall.
 - Sent to astra (109C CJ, gpt-6.3-astra, high) for a mechanism check and the minimal fix set. No code change before the review and the PREREG amendment G.
+
+## 2026-12-18 17:30 — astra 1218-G accepted; amendments F and G frozen; T110 issued
+- astra findings:
+  - X: a staircase switch at 83.50 ns roofed the pocket. Outflow through the two open faces then fully explains the drain (estimated loss 11.1 / 16.4 / 14.5 ns⁻¹ against observed 11.0 / 16.5 / 14.8). There is no leak.
+  - Both X failures are in RKL. A PVTE ConsToPrim defect (an uninitialised gmm1 read on E < 0) turns them into NaN.
+  - F: non-monotone Van Leer PLM at the 5:1 grid jump; the wall only changes the flow that triggers it.
+  - ctrlW800 logged 9.65e7 T_CUT_RHOE energy repairs, with cold cells below 200 K. These are unbooked energy changes, so it cannot serve as the scored control.
+- Decision: amendment F registers the straddle and parcel-weight rules, with a straddle validity audit. Amendment G covers the PVTE guard, a positive RKL step with bisection retry, and bounded PLM faces. A mass floor is rejected. Pocket flattening and regridding are deferred.
+- S-v1a scoring is on hold until the amendment G acceptance tests pass and a fresh control is run. T110 (Codex) implements and tests G; astra reviews the diff before any 800 ns run.
+- Census of the archived it15 run (T110 part 0) is ordered, because the user's reference may carry the same unbooked repairs.
+- M2: if G is not accepted by 12-20 12:00, deliver fallback tier 2 (mode C composites plus the heating and Cu ledgers) and report S-v1a as engineering status.
