@@ -2009,3 +2009,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - S-v1a scoring is on hold until the amendment G acceptance tests pass and a fresh control is run. T110 (Codex) implements and tests G; astra reviews the diff before any 800 ns run.
 - Census of the archived it15 run (T110 part 0) is ordered, because the user's reference may carry the same unbooked repairs.
 - M2: if G is not accepted by 12-20 12:00, deliver fallback tier 2 (mode C composites plus the heating and Cu ledgers) and report S-v1a as engineering status.
+
+## 2026-12-18 16:55 — it15 floor impact quantified (T110 part 0b): negligible for the reference
+- In six archived it15 DBLs (150–600 ns) there are 0 cells at the 1 K cutoff and 0 cells with rho < 1e-5.
+- At most 2196 cells sit at the 200 K table edge, at 200 ns. They form the cold expanded on-axis core (r < 28 µm, z 50–128 µm) and carry 2.4e-7 of the domain internal energy. Their overlap with qrad is ≤ 1.1e-16 of the total. The census is gone by 600 ns.
+- The 7.3e7 log lines are repeated repairs of these same few edge cells. They do not change the it15 imaging or energy at any reported precision. The it15 reference stands; M2 states this as a limitation: the cold core is clamped at 200 K, and Cu condensation is not modelled.
+- G-4 (table extension) is still required, because the fail-closed rule G-1 must not reject these physically cold states.
