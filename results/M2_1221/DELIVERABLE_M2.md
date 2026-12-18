@@ -1,25 +1,68 @@
-# Spatter–plasma coupling and the Fig. 4e2-style composite: 12-21 near-final result (M2) — draft
+# 飞溅—等离子体耦合与 Fig. 4e2 型叠加图：12-21 阶段成果（M2）草稿
 
-> **Draft (12-18 17:05).** Section structure is fixed; contents will be filled in as results arrive. Fallback rule: if the moving wall (S-v1a) has not passed amendment G acceptance by 12-20 12:00, it is reported as engineering status only, and the main figures use tier 2: mode C plus the heating and Cu-source ledgers.
+> **草稿（12-19 08:00）。** 按事先登记的规则（PREREG_v0 §M2 consequence），12-20 12:00 正式判定：运动壁（S-v1a）届时若仍未通过 amendment G 的验收，M2 主图采用保底方案 tier 2，即 mode C 叠加图加受热与铜源账本，运动壁作为未计分的工程进展报告。astra 1219-A 已判断运动壁在 12-21 前不可能通过全部验收，因此本稿按 tier 2 编写。
 
-## 0. What changed since M1
-- L13 convergence: X and F reach their final times; the formal 130–440 ns window. Pending.
-- F at L13 near 262 ns: does it diverge? Pending.
-- Moving wall S-v1a: T109 NaN diagnosis (pocket drain, grid-jump reconstruction) → amendments F/G/G-4 (PVTE guard, positive RKL, bounded PLM, extended EOS table) → status. Pending.
-- it15 reference check: the 7.3e7 T_CUT repairs are edge cells of the cold core; their energy share is 2.4e-7 and their radiation share ≤ 1e-16, so the reference stands (T110 part 0b).
+## 0. 自 M1 以来的变化
+- **L13 网格收敛**：X mode C 在实验时间 0–392 ns 内 L12 与 L13 的飞溅顶端高度重合；F 在 L13 下的结果见第 4 节。
+- **运动壁**：完成 amendment F / G / G-4 / G-5，修掉 NaN 的来源，并通过一系列一致性测试。但从断点接着往后算的测试（T113 第 3 步）暴露出三个新问题，astra 1219-A 已给出诊断，修正方案登记为 amendment G-6。详见第 5 节。
+- **it15 参考解成立**：7.3e7 次 T_CUT 修补都发生在冷核心的边缘格点上，能量占比 2.4e-7，辐射占比 ≤ 1e-16（T110 part 0b）。
 
-## 1. Main figures (tier 1 if the moving wall passes, else tier 2)
+## 1. 主要图件（tier 2）
+待定，12-20 12:00 后由 T114 刷新。
+- X：`results/T114/fig/X_L13_mC/composite_4e2.png`。L13 网格，目前只到实验时间 330 ns；500 和 760 ns 两帧用 L12（`results/T104/fig/X_mC/composite_4e2.png`）。
+- F：若 F_L13_mC 越过 262 ns，用 L13；否则沿用 M1 的 `results/T104/fig/F_L11_mC/composite_4e2.png`。
+- 高度阶梯图：`results/T114/fig/height_vs_4e1_L11L12L13.png`。
 
-## 2. Spatter metrics vs Fig. 4e1 (PREREG metrics)
+## 2. 飞溅指标与 Fig. 4e1 对比（PREREG 指标）
+来源 `results/T114/metrics.md`。每个指标只在算例完整覆盖其时间窗时给出，不外推。
 
-## 3. Heating and Cu-source ledger (W2) plus the Cu-source channel (W7)
+| 算例 | 上升速度 130–440 (m/s) | RMSE 90–640 (µm) | 平台斜率 480–640 (m/s) | 平台残差 (µm) |
+|---|---:|---:|---:|---:|
+| X_L12_mC | 170.7 | 34.0 | 99.7 | −70.0 |
+| F_L11_mC | 439.3 | 35.3 | 343.9 | +48.7 |
+| 实验（数字化 OLS / 文献值） | 293 / 344 | — | — | — |
 
-## 4. Convergence (L11/L12/L13)
+读法：实验结果落在 X 与 F 之间，与 M1 的结论一致。
 
-## 5. Moving wall: verification table and the paired effect (or engineering status)
+## 3. 受热与铜源账本（W2）及铜源通道（W7）
+mode C 账本在 50–800 ns 上的时间平均（`results/T114/ledger.md`）：
+- 无效面积 ≤ 0.31%，远场面积 ≤ 4.5%，均远低于 20% 的淘汰线；
+- 液面受力面积中，接触面所占比例为 X 33%、F 43%（L12/L11）。
 
-## 6. Numerical caveats
-- it15 cold core clamped at 200 K (old tables); Cu condensation not modelled.
-- F mode C at L12 diverges at 262 ns (M1 §4).
+待补：W2 受热账本更新（M1 §3）、W7 状态。
 
-## 7. Outlook
+## 4. 网格收敛（L11 / L12 / L13）
+- **X mode C**：L13 算到实验时间 392 ns，H_any 与 L12 在整段内重合。L11 是离群值：最前端只剩几格大的碎片，反复生成又消失。结论：在 L13 已覆盖的时间范围内，L12 已收敛；L12 的完整窗口指标（第 2 节）在这个意义上成立。
+- **F mode C**：L13 算到实验时间 217 ns，与 L12 一致。M1 留下的关键问题是 L12 在求解器时间 262 ns 发散：若 L13 越过 262 ns 而不发散，说明那是 L12 的分辨率问题；若在同一位置发散，就是夹断处的数值奇异。待 T114 刷新。
+- L13 在 12-21 前跑不到实验时间 640 ns，完整窗口指标无法用 L13 计算。
+
+## 5. 运动壁（S-v1a）：工程进展（未计分）
+**目的**：把 VOF 液面逐帧写成 PLUTO 的运动固壁，液面推开羽流气体、对羽流做功，这就合上了第一个双向耦合通道。
+
+**已通过（G-5 程序 1676d5a9）：**
+
+| 检验 | 结果 |
+|---|---|
+| 一致性测试：astra 指定的跨进程边界、不在边界上的四格固体，各种网格划分 | 两份通量完全一致 |
+| 关闭壁面与不带壁面的程序对比，1 和 16 进程 | 逐位相同 |
+| 活塞测试与断点续算，6 个场 | 逐位相同；最大时间差 1.4e-19 |
+| G-5 程序自身中途断点续算（200 步） | 最终数据文件逐位相同 |
+| 光滑问题的时间精度 | 二阶（3.92 / 4.01 / 3.83）；刚性扩散板 1.55，按 G-5 规则记为刚性区域性质 |
+
+**未通过（T113 第 3 步），原因由 astra 1219-A 诊断：**
+
+| 失败 | 原因 | 修正（amendment G-6，已登记） |
+|---|---|---|
+| X 在 84.066 ns 退出 | 近纯铜气体中，RKL 各级的组合存在舍入误差，铜含量超出上界 1–2 个浮点间隔；零右端项下也能复现 | G-6A：改用相对初值增量的等价写法，上界、深度限制不变 |
+| F 在第 13420 步退出 | 壁面冷却、辐射、再凝结三项各自独立地扣除初始热态的内能，合计扣过头，E − K = −46.5 J/m³ | G-6C：壁面与凝结联合求解，或分子步重算速率（新的数值修正） |
+| 旧程序 F 在 62.5 ns 退出 | 两侧都是固体的未使用面，重构出的状态不合法，触发状态转换保护 | G-6B：对这类面给出合法的相同状态，或一致地排除 |
+
+**时间判断（astra 1219-A §5）**：每个算例需要约 15 ns/h 的速度，才能在 12-21 前跑完 800 ns，而实测只有约 7.6 ns/h，越往后时间步越小、越慢。因此运动壁不进入 M2 的计分结果。
+
+## 6. 数值说明
+- it15 冷核心在旧物性表中被限定在 200 K；未模拟铜的凝结。
+- F mode C 在 L12 网格下于 262 ns 发散（M1 §4），L13 的结果待定。
+
+## 7. 后续
+- G-6A/B 正在实施（T115）；G-6C 在 M2 之后设计。
+- 之后重新验收，再跑运动壁成对算例，给出几何双向耦合的效应。
