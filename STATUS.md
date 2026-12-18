@@ -1,3 +1,7 @@
+[2026-12-18 19:21:54 +08:00] T094/T098 scheduled snapshot pushed in bdc11dc7. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
+T095 X_L13 reached 447 ns (1410 warnings, Rsl PID 1201) and F_L13 reached 350 ns (593 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching process. Warning counts are 104, 0, 0 and 2 in report order.
+The scheduled pass covered read-only T094 and T095 monitoring, so no task cards were started.
+
 [2026-12-18 18:56:48 +08:00] T111 corrected freeze199_optics build and verifier passed. T095 crown X/F 446/349 ns and mode C X/F 365.9091/222.9444 ns (logs). No active budget.csv runs; latest completed solver budget T110 t_ns 40.00000.
 0 live PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers. Host CPU averaged 44.0% across three samples (28.2/64 normalized core equivalents).
 Monitor exit 0. Sent one T111 completion notice in queue mode. No new unacknowledged handoff or ready T07* card.
@@ -93,7 +97,3 @@ Monitor exit 10 flagged the known dryX_mC2 lack of progress. No new actionable a
 [2026-12-18 12:19:02 +08:00] T109 original NaN diagnostics handed off in 9a62bc7c. Direct 16-rank launches: rplR3 PID 74684 at 24.999 ns budget, nan_dryX_mC2 PID 65084 at 82.784 ns solver log. nan_dryF_pc2 reproduced rank 4/5 NaNs at 45.132729 ns, MPI abort code 1; its three NPZs and excerpts are staged on disk for final publication after the other two jobs end. Collectors in D:\sim_tools\T109. Other simulations left alone.
 
 [2026-12-18 12:14:29 +08:00] T109: handed off two dry-run aborts. dryX_pc2 at 96.3532 ns (wall epoch), ctrlW800 at 90.99906 ns (budget). rplR3 queue wrapper died before launch; rplR3 has next launch priority and this was a status-only pass. T103 X/F 412/328 ns, mode C 328.9000/209.9474 ns. Host about 58.5/128 busy logical CPUs.
-
-[2026-12-18 11:55:45 +08:00] T109 runs ctrlW800 and dryX_pc2 advancing at budget t_ns 84.99978 and 85.49835. dryX_mC2 aborted near 84.10 ns (exit 1, last budget 83.99891). WSL crown.log X/F t_ns T095 411/328 and T103 327/209.
-32 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU sample 67% (42.9/64 normalized core equivalents).
-Monitor exit 0. Sent one crash alert to the main thread. No new handoff or ready card.
