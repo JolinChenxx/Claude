@@ -24,3 +24,7 @@ Part 0 was published separately in [the census](T110_it15_c2p_census.md), commit
 | Dedicated cold-expansion fixture | Not run in this pass. |
 
 Every test launch used an interactive, on-demand Windows Task Scheduler task. No existing ctrlW800 or dryX_pc2 process was stopped or restarted. Raw test data stay under D:\sim_runs\T110. The local collector D:\sim_tools\T110\collect.py gathers terminal DBL comparisons, solver statuses, and piston epoch diagnostics. Task logs are scheduler.log and gates_scheduler.log in that run root.
+
+### Completed static gates
+
+All nine static runs exited 0. Thick table-on versus legacy at 1, 2 and 16 ranks gave zero normalized difference for every gas-cell field. Thin table-on also gave zero normalized gas-cell difference in every pairwise comparison across these decompositions. See [gate comparisons](T110/gate_comparisons.csv).
