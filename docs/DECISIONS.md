@@ -2030,3 +2030,7 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - the C interpolator shows zero mismatches.
   - New table hashes: eos 9c1d07ff, opt 66f620dc.
 - 109C was at 17% load, so T112 provisional 800 ns runs were launched on the T110 build plus lip_tables_x: ctrlG (write), dryX_mC_G, dryF_pc_G, dryX_pc_G, plus the X and F restarts. They are provisional until astra 1218-H rules on G-3's breadth, the slab result and G-4.
+
+## 2026-12-18 21:10 — 109C priorities: T113 before T112 diagnostics
+- 109C was at 84%, so the T113 tests could not start. ctrlG and dryX_pc_G (T112, T110 build) are stopped; their outputs are kept as unscored diagnostics. The queued restarts on the T110 build are cancelled; T113 step 3 repeats them on the G-5 build.
+- dryX_mC_G (39.5 ns) and dryF_pc_G (38.5 ns) keep running, because they natively answer whether the moving runs pass the old abort times (84.10 and 45.13 ns) on the extended tables. At 40 ns there are no G-1 rejections and no RKL retries in the dry arms.
