@@ -1,3 +1,6 @@
+[2026-12-19 07:06:32 +08:00] T113: 1676d5a9 step 3 failed (X G-2; both F G-5B); native split passed bitwise. T112 abort captured; handoff pushed to ws at 9237ca85.
+No 800 ns launch: T113 awaits review. Only observed Windows solver: T112 16 ranks (MPI PID 69836), previously reported dryX_mC_G budget 83.99967 ns.
+
 [2026-12-19 07:03:25 +08:00] T112 diagnostics: 16 Windows PLUTO ranks; dryX_mC_G budget t_ns 83.99967 (unchanged). T113 G5 verification: native uninterrupted 19.99980 ns; restart X 83.99988 ns.
 T095 four live WSL crown workers at 499/386/420/245 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No live imaging or benchmark workers identified; sampled host CPU 59% (~37.8/64 physical-core equivalents).
 Fetched origin/ws at 3076f730; no new handoff or ready T07* card. No new actionable event confirmed.
@@ -108,7 +111,3 @@ Other jobs not modified in this directed pass.
 [2026-12-18 17:56:40 +08:00] T111 freeze199 build exited 0, follow-on verification failed. T095 crown X/F at 439/345 ns and mode C X/F at 360.9091/220.9550 ns (logs). Latest T110 gate budget t_ns 40.00000 (finished).
 0 PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers using 31.9/64 core equivalents (sampled CPU time).
 Monitor exit 10 for unchanged completed T109 ctrlW800 at 800 ns. Queued one T111 notice. No new handoff or executable ready card on fetched ws.
-
-[2026-12-18 17:26:44 +08:00] T110 wall-disabled gate finished (exit 0, final budget t_ns 40.00000). T111 frozen-composition table build active with 24 workers and verifier waiting. T095 crown X/F at 435/343 ns and mode C at 356.9091/219.9444 ns (logs).
-0 PLUTO ranks, 4 crown workers, 0 imaging or benchmark workers. Host CPU averaged 23.7% (15.1/64 normalized core equivalents).
-Monitor exit 0. Sent one T110 completion notice in queue mode. No new unacknowledged handoff or ready T07* card.
