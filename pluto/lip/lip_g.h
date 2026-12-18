@@ -5,7 +5,7 @@
 
 #if EOS == PVTE_LAW
 extern int lip_g_parabolic;
-extern unsigned long lip_g_cap_hits;
+extern unsigned long lip_g_cap_hits, lip_g_vl_underflow;
 extern unsigned long lip_g_retries, lip_g_depth, lip_g_plm[3];
 extern double *lip_g_kface, *lip_g_cuface;
 

@@ -72,6 +72,38 @@
 #include "pluto.h"
 #include "lip_g.h"
 
+#if EOS == PVTE_LAW && (LIMITER == DEFAULT || LIMITER == VANLEER_LIM)
+#include <float.h>
+static double lip_van_leer(double forward, double backward, double cp, double cm)
+{
+  if (forward == 0.0 || backward == 0.0 || (forward > 0.0) != (backward > 0.0)) return 0.0;
+  const double scale = MAX(fabs(forward), fabs(backward));
+#if UNIFORM_CARTESIAN_GRID == YES
+  const double risk = sqrt(DBL_MIN);
+#else
+  const double risk = cbrt(DBL_MIN);
+#endif
+  if (scale < risk) lip_g_vl_underflow++;
+#ifdef LIP_G5_LEGACY_VAN_LEER
+#if UNIFORM_CARTESIAN_GRID == YES
+  return forward*backward > 0.0 ? 2.0*forward*backward/(forward+backward) : 0.0;
+#else
+  return forward*backward > 0.0 ? forward*backward*(cp*backward+cm*forward)/
+         (forward*forward+backward*backward+(cp+cm-2.0)*forward*backward) : 0.0;
+#endif
+#else
+  const double a = forward/scale, b = backward/scale;
+#if UNIFORM_CARTESIAN_GRID == YES
+  return (2.0*a*b/(a+b))*scale;
+#else
+  return (a*b*(cp*b+cm*a)/(a*a+b*b+(cp+cm-2.0)*a*b))*scale;
+#endif
+#endif
+}
+#undef SET_VL_LIMITER
+#define SET_VL_LIMITER(dv, dvp, dvm, cp, cm) ((dv) = lip_van_leer((dvp), (dvm), (cp), (cm)))
+#endif
+
 static void MonotonicityTest(double **, double **, double **, int, int);
 
 #if CHAR_LIMITING == NO
