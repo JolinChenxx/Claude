@@ -1,3 +1,7 @@
+[2026-12-19 04:58:11 +08:00] T112 dryX_mC_G diagnostics live with 16 Windows PLUTO ranks. Latest budget t_ns 83.99967. T113 G5 native uninterrupted 19.99980 ns.
+T095 four live WSL crown workers at 491/379/410/241 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No imaging or benchmark workers found. Host CPU 5.5% (~3.5/64 physical-core equivalents).
+Monitor exit 0. Fetched origin/ws at e3822c43. No new actionable event, handoff, or ready T07* card.
+
 [2026-12-19 04:40:01 +08:00] T112 diagnostics: 16 Windows PLUTO ranks. Latest budget t_ns: dryX_mC_G 83.99967, dryF_pc_G 62.49938, dryX_pc_G 39.49934, ctrlG 39.99989. T113 G5 native uninterrupted 19.99980 ns.
 T095 four WSL crown workers at 490/378/408/240 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No imaging or benchmark workers identified. Host CPU 6% (~3.8/64 core equivalents).
 Monitor exit 0. Fetched origin/ws at e3822c43. No new actionable event, handoff, or ready card.
@@ -106,7 +110,3 @@ T095 X_L13 reached 434 ns (1395 warnings, Rsl PID 1201) and F_L13 reached 343 ns
 This pass covered the scheduled read-only snapshot. No task cards were started.
 
 [2026-12-18 17:01:04 +08:00] T111 frozen-composition 4ce92fee applied exactly to the pinned snapshot. Scheduled builder PID 52964 under PID 30436 (Schedule parent 4660), 24 workers. Follow-on verification task waits for builder exit. Five cold probes finite; alpha1064 as high as 9.24e117 1/m in tested points, needs review before pack. No production launch. T110 wall-disabled latest t=3.599912e+001 ns (MPI 27340); other short gates terminal.
-
-[2026-12-18 16:56:04 +08:00] T109 ctrlW800 finished at 800 ns (exit 0). T110 wall-disabled comparison running at t_ns 33.99931 (budget). T111 table build blocked, already handed off.
-T095 WSL crown X/F at 432/342 ns and mode C at 354/220 ns (logs). 16 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Host CPU averaged 11.6% across three samples (7.5/64 normalized core equivalents).
-Monitor exit 10. Sent one queued T109 completion notice. No new unacknowledged handoff or ready T07* card on fetched ws.
