@@ -81,3 +81,7 @@ The corrected native uninterrupted run reached 20.26187 ns at step 293 and exite
 ### 2026-12-18T23:43:24+08:00 scheduled results
 
 - piston_ledger_1: exit 0; final stored t=5.000000e-001 ns, step 1165.
+
+At 23:44 +08, corrected X (MPI PID 60780) reached 83.46305 ns, step 46535, with wall transaction failure and C2P counts at zero. The 16-rank and moved-cut F checkpoints have separate cap-gated slots, so they can launch before X finishes when the host has capacity. The queued pre-fix F inputs were archived before launch. The original X diagnostic remains running.
+
+The earlier one-rank advance piston ledger (before the bounded mirror correction) closed over 1,166 states to 7.66e-15 maximum normalized per-step residual and 1.36e-14 cumulative. The maximum volume residual divided by area was 0.00164905, within its 0.0025 cell width. This is baseline evidence. The corrected one- and 16-rank ledger runs remain queued, together with the corrected piston/restart, Astra confirmations, disabled comparison, legacy arithmetic and synthetic replay audit.
