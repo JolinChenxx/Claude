@@ -1,3 +1,7 @@
+[2026-12-18 23:22:21 +08:00] T094/T098 scheduled snapshot pushed in eb206a77. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
+T095 X_L13 reached 466 ns (1451 warnings, Rsl PID 1201) and F_L13 reached 363 ns (601 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
+This scheduled pass was limited to read-only monitoring. No task cards were started.
+
 [2026-12-18 22:56:55 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 56.99913, dryF_pc_G 56.49975. T113 saved moving stencil and MPI endpoint checks passed.
 T095 WSL crown X/F 465/362 ns and mode C X/F 386.9091/228.9444 ns (logs). 32 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled host CPU 10% (6.4/64 core equivalents).
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card.
@@ -98,7 +102,3 @@ Monitor exit 0. Per-case outcomes queued to main thread. No new handoff or ready
 [2026-12-18 15:26:34 +08:00] T109 wall runs and scheduled replays active. Latest budget t_ns: ctrlW800 448.9978, dryX_pc2 718.4992, scheduled X 83.4984, F 43.9990, rplR3 31.9995.
 80 PLUTO ranks and four T095 WSL crown workers. No imaging or benchmark workers observed. Host CPU sampled at 100% (64/64 normalized core equivalents).
 No new handoff or ready card on fetched ws. Monitor ran, but its event and exit lines were truncated in the captured output. No alert sent.
-
-[2026-12-18 15:22:09 +08:00] T094/T098 scheduled snapshot pushed in a3e839d2. All 18 T094 final rows, log times and exit states match the previous snapshot.
-T095 X_L13 reached 425 ns (1381 warnings, Rsl PID 1201) and F_L13 reached 337 ns (589 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
-This scheduled pass was limited to read-only T094 and T095 monitoring, so no task cards were started.
