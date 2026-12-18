@@ -1503,3 +1503,21 @@ The maximum fallback distance (cells) is recorded. A group still unresolved abor
 5. Fresh ctrl (write mode) and dry X_mC, X_pc and F_pc through 800 ns, with zero accepted invalid states.
 
 **M2 consequence.** If acceptance 1–5 is not complete by 12-20 12:00 UTC+8, the M2 package uses fallback tier 2 (the mode C composites plus the heating and Cu-source ledger). S-v1a is then reported as engineering status, unscored.
+
+### S-v1a amendment G-4: thermodynamic coverage (2026-12-18 ~17:00 UTC+8, after T110 interim, before any run on new tables)
+**Trigger.** With G-1 failing closed, both restarts stop on states below the table, not on a solver error:
+- X at step 46107: ρ 0.055 kg/m³, p 2.64 kPa, i.e. T ≈ 167 K as ideal air, at (11.25, 0.375) µm.
+- F at step 13428: (9.75, 0.125) µm.
+- The archived it15 has 7.3e7 such repairs, at 125–610 ns and r < 30 µm.
+Adiabatic expansion of ambient gas below 200 K, and near-vacuum pockets, are resolved states of the flow. The table (log10 ρ ∈ [−5, 3], T ∈ [200 K, 3e5 K]) must cover them. Rule G-2 deals with stiffness only; G-4 deals with range.
+
+**Rule.**
+- All solver tables used by the it15 setup (the EOS, transport and optics set, including derived fields) are rebuilt with the same builder and the same physics. The axes are a strict superset of the old ones: the same node spacing, extended down to T ≈ 19 K (51 extra log T nodes) and ρ = 1e-8 kg/m³ (30 extra log ρ nodes). The Y_cu axis is unchanged.
+- Every old node must be bitwise identical in every field. Lookups strictly inside the old range are then unchanged, which is checked.
+- New nodes must satisfy these physics checks:
+  - Below 500 K: ionization ≤ 1e-12, p = ρkT/μ̄ within 1e-6, and e consistent with the frozen-composition c_v (Cu as a monatomic vapour; supersaturation is not modelled and is noted).
+  - Low-ρ nodes: continuous Saha extension; derivatives are reported at the old boundary.
+- Optics at T < 200 K: the thin emission is ~0 by construction and is checked.
+- Nothing is tuned. Cu condensation in the cold expansion is out of scope and listed as a limitation.
+
+**Consequence.** These are new common tables, so the fresh control, the replay stream and all amendment E/G gates run on them. The archived it15 stays the user's reference. Its 7.3e7 repairs are quantified (T110 part 0b) and reported.
