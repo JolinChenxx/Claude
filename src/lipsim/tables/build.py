@@ -67,15 +67,19 @@ def _row(args):
     rows = []
     for lt in lts:
         s = mx.equilibrium(rho, 10.0 ** lt, float(Y))
+        # PREREG S-v1a G-4 addendum 3: below T_FREEZE the composition is frozen (addendum 2), so the LTE optics (Unsöld
+        # bf/ff with exp(hv/kT), Saha-coupled populations) is evaluated on the T_FREEZE state; the neutral cold gas is
+        # optically inert at 1064 nm and does not emit. EOS and transport use the actual T.
+        so = mx.equilibrium(rho, mx.T_FREEZE, float(Y)) if 10.0 ** lt < mx.T_FREEZE else s
         d = {"e": s.e, "p": s.p, "ne": s.ne, "dchi_eV": s.dchi_eV,
-             "alpha1064": op.alpha_at(s, wl)["total"], "nec_thin": op.nec(s, "thin"), "nec_trap": op.nec(s, "trap"), "kappa": kappa(s)["total"],
+             "alpha1064": op.alpha_at(so, wl)["total"], "nec_thin": op.nec(so, "thin"), "nec_trap": op.nec(so, "trap"), "kappa": kappa(s)["total"],
              "D_cuair": D_binary_v2(s) if DIFF_MODEL == "v2" else D_binary(s), "dh_dY": dh_dY(rho, 10.0 ** lt, float(Y))}
         if TRACE_D and float(Y) == 0.0:
             # P1 polish (PREREG 2026-12-06): the Cu tracer diffusion coefficient stays finite as Y -> 0 (Chapman–Enskog
             # trace limit); evaluate it on the state with a trace of Cu instead of returning 0 for "no Cu species".
             st = mx.equilibrium(rho, 10.0 ** lt, TRACE_Y)
             d["D_cuair"] = D_binary_v2(st) if DIFF_MODEL == "v2" else D_binary(st)
-        d.update(op.pop_fields(s))
+        d.update(op.pop_fields(so))
         rows.append(d)
     return rows
 

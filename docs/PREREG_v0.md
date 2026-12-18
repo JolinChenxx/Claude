@@ -1531,3 +1531,8 @@ Adiabatic expansion of ambient gas below 200 K, and near-vacuum pockets, are res
   - Every T ≥ 199 K takes the unchanged path, so old nodes are unaffected.
   - Local check on a 4 ρ × 3 Y sample from 1e-8 to 1e3 kg/m³: p = nkT holds to 1e-12. Mean c_v over 19–200 K is 715.07 J/kg/K for air (5/2 R/M = 717.6) and 196.26 for Cu (3/2 R/M = 196.2).
   - Cu condensation is not modelled (limitation).
+- **(G-4 addendum 3, 2026-12-18 ~18:15 UTC+8, after the T111 probe found α1064 ≈ 9e117 m⁻¹ at 19 K, before any extended table was produced.)** Optics below the old edge.
+  - The Unsöld ff+bf term K·ne·ni·(e^{hν/kT} − 1) assumes Saha-consistent ne·ni. With the frozen composition of addendum 2 that consistency is lost, and at 19 K e^{hν/kT} ≈ e^{705}.
+  - Rule: for T < T_FREEZE, the optics fields (alpha1064, nec_thin, nec_trap, population fields) are evaluated on the T_FREEZE state. The neutral cold gas is optically inert at 1064 nm and does not emit. EOS and transport (κ, D, dh/dY) use the actual T with the frozen composition.
+  - Local probe: α1064 ≤ 1.5e-95 m⁻¹ and nec_thin ≤ 1.1e-79 at 19–158 K. κ and D scale as ~√T.
+  - Old nodes are unaffected.
