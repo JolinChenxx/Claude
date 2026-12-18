@@ -1,3 +1,5 @@
+[2026-12-18 16:54:15 +08:00] T111 G-4 guard 191d3d3c, blocked handoff 141483d7. Stopped scheduled builder and 24 identified workers after cold population overflow/invalid transport; 2,764 logged neutral nodes. T110 wall-disabled comparison still running on old tables at 33.49926 ns (latest budget, MPI PID 27340). No new simulation launched.
+
 [2026-12-18 16:50:03 +08:00] T111 scheduled build PID 28240 exited 1 on cold EOS bracket; blocked report and handoff f0778c05. T110 piston and six restart jobs exited zero; pending metrics in D:\sim_tools\T110. T110 wall-disabled 40 ns job latest budget t=3.099804e+001 ns, MPI PID 27340. No production runs on new tables.
 
 [2026-12-18 16:45:31 +08:00] T110 Part 0b report, map and handoff pushed in 97cf7af3. No new launches. Existing 40 ns reference latest budget t=2.899940e+001 ns; latest piston scheduler event: piston_adv_1000_slow exit 0. Pass assigned to archived it15 analysis.
@@ -95,6 +97,4 @@ T095 X_L13 reached 399 ns (1323 warnings, Rsl PID 1201) and F_L13 reached 322 ns
 This pass covered scheduled read-only monitoring. No task cards were started.
 
 [2026-12-18 09:08:30 +08:00] T109 addendum: rplR3-only build 58d23a71 SHA-256 c144c5802abd3aed2643979f33d9a39142792494060918413bab879d61d1aa5c. Wrapper T109-rplR3 waits for CPU headroom, then runs 16 ranks to 40 ns using T108 ctrlW replay. Existing T109 jobs continue. Finalize replay comparison and handoff once wrapper is terminal.
-
-[2026-12-18 09:05:18 +08:00] T109 replay interim pushed in d2a15579. rplR2 aborted at 29.0591 ns. Running latest budget t: ctrlW800 41.99910 ns, dryX_mC2 54.49990 ns, dryX_pc2 53.99938 ns. No jobs remain queued. Pass assigned to T109.
 
