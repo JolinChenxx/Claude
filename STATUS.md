@@ -1,3 +1,6 @@
+[2026-12-19 07:55:38 +08:00] T115 qualification running on 109C. mirror_piston_ret_1000_slow MPI PID 59332, qualification runner PID 38608. X restart has yet to launch.
+Exact identity fixture confirms 9,409 records and one timestep bitwise identical. No ready card found. T112 exit and threshold reporting remain with its existing monitor.
+
 [2026-12-19 07:27:38 +08:00] T112 diagnostics: 16 Windows PLUTO ranks, dryX_mC_G budget t_ns 83.99967. T115 RKL gates completed and piston qualification is running (latest gate budgets t_ns 0.00001); X restart has yet to launch.
 T095/T114: four WSL crown workers at 501, 387, 421 and 245 ns (X_L13, F_L13, X_L13_mC and F_L13_mC, crown.log). No imaging or benchmark workers observed. Sampled host CPU averaged 8.3% (~5.3/64 physical-core equivalents).
 Fetched origin/ws at 3e35f178. No ready card or new unacknowledged handoff. Monitor exit 0, no new actionable event.
@@ -103,7 +106,3 @@ Monitor exit 0 on verification. No new actionable event or unacknowledged handof
 [2026-12-18 19:56:32 +08:00] T095 L13 crown X/F at 449/353 ns and mode C X/F at 370.9200/223.9444 ns (logs). No active budget.csv run. Latest completed solver budget T110 t_ns 40.00000. T111 corrected build and verification complete.
 0 live PLUTO ranks, 0 imaging or benchmark workers, 4 WSL crown workers. Mean host CPU 10.4% over three samples (6.7/64 normalized core equivalents).
 Monitor exit 0. No new actionable event or handoff, and no ready T07* card eligible for this read-only pass.
-
-[2026-12-18 19:26:24 +08:00] T095 L13 crown X/F at 447/351 ns and mode C X/F at 367.9091/223.9444 ns (logs). No active budget.csv run. Latest completed solver budget T110 t_ns 40.00000. T111 corrected build and verification complete.
-0 live PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers. Host CPU averaged 12.9% across three samples (8.2/64 normalized core equivalents).
-Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card. Scheduled read-only pass, no cards started.
