@@ -1,3 +1,7 @@
+[2026-12-18 23:33:28 +08:00] T112 diagnostics running. Latest budget t_ns dryX_mC_G 61.49994, dryF_pc_G 58.99927. T113 G5 checks in progress, native uninterrupted budget 19.99980 ns.
+T095 has four WSL crown workers. 81 Windows PLUTO ranks in the first snapshot, no imaging or benchmark workers identified. Sampled CPU 99.9% (64.0/64 core equivalents).
+Monitor exit 10 for historical T016r stall only. No new actionable event, unacknowledged handoff, or ready T07* card.
+
 [2026-12-18 23:23:39 +08:00] T113 independent review 1218-I pushed to ws e7c39634. Confirmed lower halo mirror fix from raw fluxes and fields. Latest saved DBLs (ns) T112/dryX_mC_G 59.99914, T112/dryF_pc_G 57.49932, T113/g5_mirror_restart_X 82.49864, T113/g5_mirror_restart_F 44.99939, T113/g5_mirror_restart_F_shift 44.99939. Review only, no new cards or job changes.
 
 [2026-12-18 23:22:21 +08:00] T094/T098 scheduled snapshot pushed in eb206a77. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
@@ -96,7 +100,3 @@ Monitor exit 10 for stale T109 scheduled X replay progress; its NaN was already 
 [2026-12-18 16:20:22 +08:00] T109 independent review 1218-G pushed to ws 7e8357f2. Hold scoring pending PVTE/RKL and PLM fixes, new paired control and replay qualification. ctrlW800 running at 688.4927 ns, dryX_pc2 finished at 800 ns. Review only, no cards or runs launched.
 
 [2026-12-18 16:05:49 +08:00] T109: scheduled X/F replays reproduced NaNs at 47045/84.100703 and 15672/45.132729, both exit 1. rplR3 finished at step 11459/40 ns, exit 0. Artifacts and handoff pushed in 86acbe9c. Status pass, no new jobs launched.
-
-[2026-12-18 15:56:20 +08:00] T109 ctrlW800 running at 548.9805 ns (budget). dryX_pc2 and scheduled rplR3 finished at 800 and 40 ns. Scheduled X/F aborted (exit 1, last rank-0 times 84.100/45.132 ns).
-16 PLUTO ranks, four T095 WSL crown workers, and zero imaging/benchmark workers observed. T095 X/F at 427/339 ns, mode C at 348/218 ns. Host CPU averaged 61.3% (39.2/64 normalized core equivalents).
-Monitor exit 0. Per-case outcomes queued to main thread. No new handoff or ready card on fetched ws.
