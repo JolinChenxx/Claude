@@ -2052,3 +2052,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - dryX_mC_G (T110 build) keeps running as the control for 84.066 ns.
 - **M2.** The formal fallback decision stays at 12-20 12:00 as registered. Tier-2 assets start now (card T114): L13 mode C composites, the height ladder, metrics, and the ledger time means. Rendering only; nothing tuned.
 - **Ops.** The CJ provider on 109C failed from 00:50 to 07:00 (routing/TLS). No work was lost, but step 3 started about 6 h late.
+
+## 2026-12-19 07:20 T114 first snapshot: X mode C converges L12 → L13
+- **X_L13_mC.** Reached 420 ns solver time (392 exp). Its H_any overlays X_L12_mC to within line width over 0–392 exp ns, so X mode C spatter-top height is grid-converged at L12 over this range. L11 is the outlier: its marginal leading fragment flickers.
+- **F_L13_mC.** Reached 245 ns solver time (217 exp). It tracks F_L12_mC and has not yet reached the 262 ns L12 divergence point.
+- **Ledger means.** The invalid fraction is ≤ 0.31% and the far-field fraction ≤ 4.5% in every run, far below the 20% kill rule.
+- **Next.** T114 stays open. Codex refreshes when F_L13_mC passes 262 ns or dies, and again at 12-20 12:00 with whatever range X_L13_mC covers. The full-window metrics need X_L13 to reach 668 ns solver time (640 exp). That is unlikely by M2, so M2 will cite L12 as converged over the range L13 covers.
