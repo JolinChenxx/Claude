@@ -1,3 +1,7 @@
+[2026-12-18 08:25:15 +08:00] PlasmaPlume heartbeat. T109 budget t_ns: dryF_pc2 44.49940, dryX_mC2 47.49934, dryX_pc2 45.49956. ctrlW800 held by CPU cap. T095 and T103 L13 crown.log X/F t_ns: 395/320 and 313/202.
+48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Host CPU sample 91% (58.2/64 normalized core equivalents).
+Monitor exit 10 flagged unchanged progress for the previously reported T109 rplR2 abort. Fetched inbox unchanged and no ready T07 card. No alert queued.
+
 [2026-12-18 07:55:58 +08:00] PlasmaPlume heartbeat. T109 reruns, budget t_ns: dryF_pc2 39.99925, dryX_mC2 41.99978, dryX_pc2 38.49962, ctrlW800 awaiting first budget row. T095 and T103 L13 crown.log X/F t_ns: 393/319 and 311/201.
 48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Earlier host CPU sample 94% (60.2/64 normalized core equivalents).
 Monitor exit 10 flagged unchanged progress for the previously reported T107 dryX_mC abort. Fetched inbox unchanged and no ready T07 card. No alert queued.
@@ -111,5 +115,3 @@ No new actionable event identified. Inbox unchanged and no ready T07 card. No al
 [2026-12-17 21:23:52 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs have 48 live PLUTO ranks. T095/T103 L13 have four live WSL crown workers. No imaging or benchmark workers observed. Host CPU averaged 60.4%, or 38.7/64 normalized physical-core equivalents.
 Latest t_ns from T107 budget.csv: dryX_mC 50.99888, dryX_pc 50.49988, dryF_pc 48.49975. Latest L13 crown.log t_ns (X/F): T095 357/300, T103 270/174.
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 card. No alert queued.
-
-[2026-12-17 21:22:11 +08:00] T094/T098 scheduled snapshot pushed as 3c6fc892. All 18 T094 rows and job states match the prior snapshot. T095 X_L13 reached 357 ns (1196 u.x warnings, Rsl PID 1201) and F_L13 reached 300 ns (437 warnings, Rsl PID 1202). The four requested L12 runs are at 800 ns with processes absent (104, 0, 0, 2 warnings). This scheduled pass was limited to read-only monitoring.
