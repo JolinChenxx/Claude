@@ -71,3 +71,9 @@ The corrected production builds exited 0. MPI SHA-256 7989cdfb469283d6e3c8675692
 ### 2026-12-18T23:36:11+08:00 scheduled results
 
 - piston_adv_1000_slow: exit 0; final stored t=5.000000e-001 ns, step 1639.
+
+## Astra 1218-I confirmation queue
+
+The confirmation fixtures and remaining verification use the 1676d5a9 solver sources. The radial fixture retains the production LipSource call and the original source settings. Its probe covers both 23|24 and 29|30. The 2-rank layout leaves 29|30 inside a rank, while the 16-rank layout supplies both copies at rows 17–18. The earlier source-free confirmation remains a separate result.
+
+The corrected native uninterrupted run reached 20.26187 ns at step 293 and exited 0. [Initial audit coverage](T113/audit_coverage.txt) reconciles 799 radial and 394 axial unique owned PLM events exactly to the rank summaries, from 2,121 raw activation rows. This short run had zero recorded sub-old-range mass, energy and emission in the sampled intervals. The split native run, corrected F checks, corrected piston and ledger cases, disabled identity, and legacy arithmetic retest are scheduled. They remain subject to the measured host cap.
