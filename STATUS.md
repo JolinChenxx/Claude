@@ -1,3 +1,7 @@
+[2026-12-18 17:22:23 +08:00] T094/T098 scheduled snapshot pushed in 1a42f96c. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
+T095 X_L13 reached 434 ns (1395 warnings, Rsl PID 1201) and F_L13 reached 343 ns (591 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
+This pass covered the scheduled read-only snapshot. No task cards were started.
+
 [2026-12-18 17:01:04 +08:00] T111 frozen-composition 4ce92fee applied exactly to the pinned snapshot. Scheduled builder PID 52964 under PID 30436 (Schedule parent 4660), 24 workers. Follow-on verification task waits for builder exit. Five cold probes finite; alpha1064 as high as 9.24e117 1/m in tested points, needs review before pack. No production launch. T110 wall-disabled latest t=3.599912e+001 ns (MPI 27340); other short gates terminal.
 
 [2026-12-18 16:56:04 +08:00] T109 ctrlW800 finished at 800 ns (exit 0). T110 wall-disabled comparison running at t_ns 33.99931 (budget). T111 table build blocked, already handed off.
@@ -93,8 +97,3 @@ Monitor exit 0. No new actionable events or unacknowledged handoffs. No ready T0
 [2026-12-18 09:55:35 +08:00] PlasmaPlume heartbeat. T109 running, budget.csv t_ns ctrlW800 56.99909, dryX_mC2 63.99919, dryX_pc2 61.99953. WSL L13 crown.log X/F t_ns T095 401/323, T103 318/205.
 48 PLUTO ranks and four WSL crown workers. No identifiable imaging or benchmark workers. Host CPU averaged 74.0% over three samples (47.3/64 normalized core equivalents).
 Monitor exit 0. No new actionable events or unacknowledged handoffs. No ready T07 card.
-
-[2026-12-18 09:25:32 +08:00] PlasmaPlume heartbeat. T109 runs active; budget.csv t_ns: ctrlW800 48.49927, dryX_mC2 57.49929, dryX_pc2 56.99939. WSL crown.log X/F t_ns: T095 399/322, T103 316/204.
-48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers found. Host CPU 61% (39.0/64 normalized core equivalents).
-Monitor exit 10. Sent one alert for the rplR3 wrapper disappearing before launch. T109 handoff already in execution. No ready T07 card.
-
