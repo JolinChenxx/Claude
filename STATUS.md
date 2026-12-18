@@ -1,3 +1,5 @@
+[2026-12-18 23:43:15 +08:00] T113 Astra 1218-I confirmations, corrected restarted F pair, piston/ledger, same-build identity, Van Leer and replay audit under Task Scheduler. Corrected X PID 60780 at 83.37116 ns, step 46500; native uninterrupted exit 0 at step 293. Remaining launchers held by the 90% host cap.
+
 [2026-12-18 23:33:28 +08:00] T112 diagnostics running. Latest budget t_ns dryX_mC_G 61.49994, dryF_pc_G 58.99927. T113 G5 checks in progress, native uninterrupted budget 19.99980 ns.
 T095 has four WSL crown workers. 81 Windows PLUTO ranks in the first snapshot, no imaging or benchmark workers identified. Sampled CPU 99.9% (64.0/64 core equivalents).
 Monitor exit 10 for historical T016r stall only. No new actionable event, unacknowledged handoff, or ready T07* card.
@@ -98,5 +100,3 @@ Monitor exit 10. Sent one queued T109 completion notice. No new unacknowledged h
 Monitor exit 10 for stale T109 scheduled X replay progress; its NaN was already reported. T110 handoff acknowledged by live census. No ready card or new alert.
 
 [2026-12-18 16:20:22 +08:00] T109 independent review 1218-G pushed to ws 7e8357f2. Hold scoring pending PVTE/RKL and PLM fixes, new paired control and replay qualification. ctrlW800 running at 688.4927 ns, dryX_pc2 finished at 800 ns. Review only, no cards or runs launched.
-
-[2026-12-18 16:05:49 +08:00] T109: scheduled X/F replays reproduced NaNs at 47045/84.100703 and 15672/45.132729, both exit 1. rplR3 finished at step 11459/40 ns, exit 0. Artifacts and handoff pushed in 86acbe9c. Status pass, no new jobs launched.
