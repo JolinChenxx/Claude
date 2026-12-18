@@ -1,3 +1,5 @@
+[2026-12-18 12:25:13 +08:00] T109 diagnostic-only build SHA 8fe20ae1978d7d69d574bb0df750998c81b9759bb7533ab672f5a0e42556569d. Probe restart wrappers T109-probe_dryX_mC2 (dump 33) and T109-probe_dryF_pc2 (dump 17) active. Earlier direct rplR3 and X restart disappeared without terminal records. T109-rplR3-retry queued under 90% cap and preserves earlier artifacts. Collectors in D:\sim_tools\T109; mask and existing-DBL comparisons prepared locally. Other simulations left alone.
+
 [2026-12-18 12:19:02 +08:00] T109 original NaN diagnostics handed off in 9a62bc7c. Direct 16-rank launches: rplR3 PID 74684 at 24.999 ns budget, nan_dryX_mC2 PID 65084 at 82.784 ns solver log. nan_dryF_pc2 reproduced rank 4/5 NaNs at 45.132729 ns, MPI abort code 1; its three NPZs and excerpts are staged on disk for final publication after the other two jobs end. Collectors in D:\sim_tools\T109. Other simulations left alone.
 
 [2026-12-18 12:14:29 +08:00] T109: handed off two dry-run aborts. dryX_pc2 at 96.3532 ns (wall epoch), ctrlW800 at 90.99906 ns (budget). rplR3 queue wrapper died before launch; rplR3 has next launch priority and this was a status-only pass. T103 X/F 412/328 ns, mode C 328.9000/209.9474 ns. Host about 58.5/128 busy logical CPUs.
@@ -105,8 +107,4 @@ This scheduled pass was scoped to read-only simulation monitoring.
 [2026-12-18 02:55:07 +08:00] PlasmaPlume heartbeat. T107 dry runs have 32 PLUTO ranks. T095/T103 L13 have four WSL crown workers. Imaging and benchmark workers 0. Two-second host CPU sample 89.3% (57.2/64 normalized physical-core equivalents).
 Latest budget.csv t_ns for T107 dryX_mC and dryX_pc were 86.99987 and 570.4977. Crown.log X/F t_ns were 373/308 for T095 and 289/187 for T103. T108 awaits review after the previously reported replay abort.
 Monitor exit 0. Inbox unchanged and no ready card on fetched ws. No alert queued.
-
-[2026-12-18 02:24:53 +08:00] PlasmaPlume heartbeat. T107 dry runs have 32 live PLUTO ranks. T095/T103 L13 have four WSL crown workers. No imaging or benchmark workers identified. Host CPU sample 31.3% (20.0/64 normalized physical-core equivalents).
-Latest budget.csv t_ns for T107 dryX_mC and dryX_pc were 86.49977 and 423.9864. Crown.log X/F t_ns were 371/306 for T095 and 288/186 for T103. T108 replay awaits review after the previously reported rplR abort.
-Monitor exit 0. Inbox unchanged and no ready card on origin/ws. No alert queued.
 
