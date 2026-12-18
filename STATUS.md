@@ -1,3 +1,7 @@
+[2026-12-18 21:22:25 +08:00] T094/T098 scheduled snapshot pushed in 25a87c64. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
+T095 X_L13 reached 456 ns (1432 warnings, Rsl PID 1201) and F_L13 reached 357 ns (598 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching process. Warning counts are 104, 0, 0 and 2 in report order.
+This scheduled pass covered read-only T094 and T095 monitoring. No task cards were started.
+
 [2026-12-18 20:56:48 +08:00] T112 four unscored diagnostics running, X/F restarts waiting on CPU cap. Latest t_ns (ns): ctrlG 37.9988, dryF_pc_G 36.9991, dryX_mC_G 37.9988, dryX_pc_G 37.4989. T113 G-5 stencil and MPI endpoint wrappers pending.
 64 live PLUTO ranks, 0 imaging/benchmark workers, 4 T095 WSL crown workers. Host CPU 92% (58.9/64 normalized core equivalents).
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card.
@@ -94,7 +98,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready card
 [2026-12-18 14:26:03 +08:00] T109 diagnostics active. Latest budget t_ns ctrlW800 273.4964, dryX_pc2 447.9927. WSL crown X/F 422/334 ns and mode C 340/215 ns.
 32 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU averaged 68.0% across three samples (43.5/64 normalized core equivalents).
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready card.
-
-[2026-12-18 13:56:07 +08:00] T109 diagnostics active. Latest budget t_ns ctrlW800 211.9836 and dryX_pc2 351.4769. WSL crown X/F 420/332 ns and mode C 337/213 ns.
-32 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU averaged 59.4% across three samples (38.0/64 normalized core equivalents).
-Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07+ card.
