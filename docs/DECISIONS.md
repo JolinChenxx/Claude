@@ -1991,3 +1991,10 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - Where the replays overlapped the original runs, they matched the original wall-epoch times exactly. An earlier uninstrumented F restart reproduced the NaN at 45.132729 ns, so the abort is deterministic.
 - Fix: every launch now goes through a one-shot Windows Task Scheduler task (svchost → python → mpiexec → smpd). Codex confirmed at 15:12 that all 48 ranks (X replay, F replay, rplR3) were alive and advancing three minutes after the last launch.
 - Rule from now on: every 109C launch goes through Task Scheduler, and Codex lists the solver PIDs before ending its turn.
+
+## 2026-12-18 16:45 — rplR3 passes; NaN causes located; astra 1218-G review launched
+- rplR3 (build 58d23a71) reached 40 ns with exit 0. It made 4 straddle redirects totalling 5.4e-23 kg. The largest normalised field difference from ctrlW at 40 ns is 1.56e-4 (tr1); M_src and M_Cu match to 2e-6 relative, E_src to 4e-4. The replay mechanism is accepted for the engineering check (not scored).
+- NaN causes are written up in results/S-v1a_gates/T109_NaN_analysis.md:
+  - X: a 1-cell corner pocket under an overhang drains to near vacuum.
+  - F: negative reconstructed density at the 5:1 radial grid jump, far from the wall.
+- Sent to astra (109C CJ, gpt-6.3-astra, high) for a mechanism check and the minimal fix set. No code change before the review and the PREREG amendment G.
