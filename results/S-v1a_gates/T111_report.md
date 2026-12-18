@@ -51,3 +51,23 @@ The [partial neutral-limit census](T111/guarded_neutral_limit_nodes_partial.csv)
 | (f) C interpolator lookup comparison | Unverified. No extended binary to load. |
 
 No extended binaries were emitted or packed, and no production run was launched.
+
+## Corrected G-4 addendum 3 build
+
+Task Scheduler builder PID 68328 exited 0 in 1,991.9 s using 24 workers. The 111 x 211 x 14 grid contains 327,894 nodes. The 51 temperature nodes below 199 K use frozen composition, optics and populations, for 79,254 frozen grid nodes. Zero grid nodes entered the direct neutral-limit guard. The prior cold optics build was superseded. EOS and transport use actual temperature.
+
+| Check | Result |
+|---|---|
+| (a) Archived grid | All 37 fields at all 181,440 original nodes were bitwise identical. Original axes were also bitwise identical. |
+| (b) Finite fields and positivity | No NaN or Inf. Every positive original value stayed positive, and pressure and internal energy are positive throughout. |
+| (c) T < 500 K | Max ionization fraction 3.7324e-37. Max relative pressure and frozen-cv energy deviations 1.1102e-15 and 5.3640e-3. Max alpha1064 1.9773e-37, nec_thin 1.8569e-23, nec_trap 1.5503e-25. |
+| (d) Derivatives | Maximum absolute neighboring secant changes 0.0084171 for d ln p / d ln rho at the old density edge and 5.1890e-5 for d ln e / d ln T across the old temperature edge below log10 rho = -5. |
+| (e) T < 200 K | Max alpha1064 1.7448e-95, nec_thin 1.1206e-79, nec_trap 8.4834e-82. |
+| (f) Solver C interpolator | Per table, 9,780 interior and 220 lower-edge samples. Zero bit mismatches in all fields in both groups. |
+
+The solver pack is alongside the archived it15 lip_tables directory as lip_tables_x. The target source, crater and crown files were byte-copied and hash-verified. The population binary was verified separately.
+
+- eos.bin SHA-256 9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd
+- opt.bin SHA-256 66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27
+
+See [verification details](T111/verification.json), [EOS lookup](T111/eos.bin_lookup.csv), [optics lookup](T111/opt.bin_lookup.csv), and [population lookup](T111/pop.bin_lookup.csv).
