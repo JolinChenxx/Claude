@@ -1,3 +1,5 @@
+[2026-12-18 15:04:53 +08:00] T109 status: instrumented X and F wrappers died without exit codes, last wall epochs 46424/83.110795 ns and 13897/43.048318 ns, identical to originals at shared steps. rplR3 retry wrapper died before launch. Host ~77/128 logical CPUs busy. Status-only pass.
+
 [2026-12-18 14:56:30 +08:00] T109 wall reruns active. Latest budget t_ns ctrlW800 350.4951, dryX_pc2 576.9853. WSL crown X/F 423/335 ns and mode C 344/216 ns.
 32 PLUTO ranks and four WSL crown workers. Zero imaging or benchmark workers observed. Host CPU averaged 90.3% (57.8/64 normalized core equivalents).
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready card on fetched ws.
@@ -104,6 +106,3 @@ Monitor exit 0. Fetched inbox unchanged and no ready card. No alert queued.
 Host CPU averaged 21.0% across three samples (13.4/64 normalized physical-core equivalents). No imaging or benchmark workers identified. T108 replay awaits review.
 Monitor exit 0. Fetched inbox unchanged, no ready card, and no alert queued.
 
-[2026-12-18 05:25:12 +08:00] PlasmaPlume heartbeat. T107 dryX_mC is running on 16 PLUTO ranks with budget.csv t_ns 168.9835. Four WSL L13 crown workers are live, with crown.log X/F t_ns 384/315 for T095 and 301/195 for T103.
-Imaging and benchmark workers 0. Two-second host CPU sample 54.8% (35.1/64 normalized physical-core equivalents). T108 replay awaits review.
-Monitor exit 0. Inbox unchanged and no ready card on fetched ws. No alert queued.
