@@ -49,3 +49,7 @@ Same-build disabled identity passed bitwise across both saved DBLs at one and 16
 
 - piston_adv_500_native: exit 0; final stored t=5.000000e-001 ns, step 1165.
 - piston_adv_500_slow: exit 0; final stored t=5.000000e-001 ns, step 1170.
+
+The corrected shifted 15-rank synthetic cases also agree exactly with the one-rank reference and with their duplicate cut copy. Corrected thick PVTE table-on and legacy fields agree exactly at 1, 2 and 16 ranks. The original failing logs remain in the report as regression evidence.
+
+The corrected production builds exited 0. MPI SHA-256 7989cdfb469283d6e3c8675692a6ca33a9dcd172d6ec45bfea0e4f6ba18b6469. Serial SHA-256 828471b06c6e1c194f7e9f3b3c7cf5c4cdf27b1ffeca79db0dd9f7cd2a19e560. The first short X check is running on the pre-mirror-correction G-5 build and remains a diagnostic. The corrected short suite and native restart pair have separate Task Scheduler queues and directories.
