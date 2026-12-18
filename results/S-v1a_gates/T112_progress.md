@@ -24,3 +24,12 @@ F_restart passed 45.13 ns: False. Last reported per-rank counters follow.
 - dryX_mC_G | t 3.999846e+001 ns | running, step 9000 | G rejected/edge/below/retries/depth [0, 0, 0, 0, 0], PLM [779169, 357722, 0] | ! lip vmax: step 9000 [i,j=3,6] |v|=2.998e-112 m/s vr=-2.998e-112 vz=0.000e+000 rho=1.204e+000 T=2.932e+002
 - dryF_pc_G | t 3.899922e+001 ns | running, step 9000 | G rejected/edge/below/retries/depth [0, 0, 0, 0, 0], PLM [758323, 358075, 0] | ! lip vmax: step 9000 [i,j=3,6] |v|=2.428e-112 m/s vr=-2.428e-112 vz=0.000e+000 rho=1.204e+000 T=2.932e+002
 - dryX_pc_G | t 3.949934e+001 ns | exit 1, step 9000 | G rejected/edge/below/retries/depth [0, 0, 0, 0, 0], PLM [764143, 359883, 0] | ! lip vmax: step 9000 [i,j=3,6] |v|=3.149e-112 m/s vr=-3.149e-112 vz=0.000e+000 rho=1.204e+000 T=2.932e+002
+
+### 2026-12-18 21:05 +08:00 operator reprioritisation
+
+- ctrlG (MPI PID 73256) stopped at 21:05:32.93. Last budget t = 39.99989 ns. The later rank-0 step 10000 log shows t = 40.310 ns.
+- dryX_pc_G (MPI PID 25520) stopped at 21:05:34.33. Last budget t = 39.49934 ns.
+- Both output trees were retained. Exit 1 in the launcher records follows the requested termination.
+- Neither restaged T110 restart launched. Both queued jobs were cancelled and will be repeated under T113 step 3.
+- dryX_mC_G and dryF_pc_G continue. The monitor will hand off at 84.10 ns and 45.13 ns respectively, or on solver failure.
+
