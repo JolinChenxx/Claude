@@ -1,3 +1,5 @@
+[2026-12-18 09:08:30 +08:00] T109 addendum: rplR3-only build 58d23a71 SHA-256 c144c5802abd3aed2643979f33d9a39142792494060918413bab879d61d1aa5c. Wrapper T109-rplR3 waits for CPU headroom, then runs 16 ranks to 40 ns using T108 ctrlW replay. Existing T109 jobs continue. Finalize replay comparison and handoff once wrapper is terminal.
+
 [2026-12-18 09:05:18 +08:00] T109 replay interim pushed in d2a15579. rplR2 aborted at 29.0591 ns. Running latest budget t: ctrlW800 41.99910 ns, dryX_mC2 54.49990 ns, dryX_pc2 53.99938 ns. No jobs remain queued. Pass assigned to T109.
 
 [2026-12-18 08:56:05 +08:00] PlasmaPlume heartbeat. T109 dryF_pc2 exited 1 at t_ns 44.99939. Live budget t_ns: ctrlW800 38.49920, dryX_mC2 52.99940, dryX_pc2 51.49901. T095 and T103 L13 crown.log X/F t_ns: 397/321 and 315/203.
@@ -111,6 +113,4 @@ Monitor exit 0. The nested T107 dryF_pc exit marker and stdout confirmed the abo
 [2026-12-17 22:24:50 +08:00] PlasmaPlume heartbeat. T107 moving-wall dry runs and T108 replay base/control running, with 80 live PLUTO ranks total. T095/T103 L13 have four WSL crown workers. Imaging and benchmark workers 0. Host CPU averaged 96.9% (62.0/64 normalized physical-core equivalents).
 Latest t_ns from budget.csv. T107 dryX_mC 59.49914, dryX_pc 60.99899, dryF_pc 57.49971. T108 base 30.49822, ctrlW 30.99836, rplR queued. Latest L13 crown.log t_ns (X/F). T095 359/301, T103 272/176.
 Monitor exit 10 for T108 piston completion, already published in 4502abdb. Inbox has no new unacknowledged handoff. No ready T07 card and no alert queued.
-
-[2026-12-17 22:15:36 +08:00] T108 piston checks and six restarts published in 4502abdb. Replay job continues: base 2.699928e+001 ns, ctrlW 2.699928e+001 ns, rplR queued. Check job.ps1 status -Id T108-replay on the next pass, then finish the report and handoff. Pass assigned to T108. Existing T103/T107 jobs left alone.
 
