@@ -1,0 +1,1 @@
+T109 review in results/S-v1a_gates/astra_1218G_review.md — hold scoring and replace ctrlW800 (96.54M conversion warnings observed), guard PVTE recovery, fix RKL and bound PLM before requalifying both arms.
