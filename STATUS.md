@@ -1,6 +1,10 @@
-[2026-12-18 12:55:57 +08:00] T109 diagnostics. Active budget t_ns ctrlW800 120.9884, dryX_pc2 160.4938. WSL crown X/F 416/330 ns and mode C 332/211 ns.
+﻿2026-12-18 12:55:57 +08:00] T109 diagnostics. Active budget t_ns ctrlW800 120.9884, dryX_pc2 160.4938. WSL crown X/F 416/330 ns and mode C 332/211 ns.
 32 PLUTO ranks, four WSL crown workers, zero imaging or benchmark workers observed. Host CPU averaged 43.5% over three samples (27.8/64 normalized core equivalents).
 Monitor exit 10. Both probe wrappers and the rplR3 retry wrapper disappeared without terminal records. Sent one alert. No new handoff or ready T07 card.
+
+[2026-12-18 13:24:01 +08:00] T094/T098 scheduled snapshot pushed in f9939fb8. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
+T095 X_L13 reached 417 ns (1352 warnings, Rsl PID 1201) and F_L13 reached 331 ns (581 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
+This scheduled pass covered read-only monitoring of T094 and T095, so no task cards were started.
 
 [2026-12-18 12:26:00 +08:00] T109 diagnostics active. Latest budget t_ns ctrlW800 9.449688e+001, dryX_pc2 1.079987e+002, rplR3 26.49969 (retry queued). The two NaN probes have no budget rows yet. WSL crown X/F t_ns 413/329 and mode C 330/210.
 64 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU averaged 31.5% across three samples (20.2/64 normalized core equivalents).
