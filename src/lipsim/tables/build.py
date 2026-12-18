@@ -32,8 +32,19 @@ MAGIC = b"LIPTAB01"
 
 def grid(cfg) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     n = cfg["numerics"]
-    lr = np.linspace(n["log10_rho"]["min"], n["log10_rho"]["max"], n["log10_rho"]["n"])
-    lt = np.linspace(n["log10_T"]["min"], n["log10_T"]["max"], n["log10_T"]["n"])
+    def axis(name: str) -> np.ndarray:
+        spec = n[name]
+        if "nodes" not in spec:
+            return np.linspace(spec["min"], spec["max"], spec["n"])
+        nodes = np.asarray(spec["nodes"], dtype=np.float64)
+        if (nodes.shape != (spec["n"],) or not np.isfinite(nodes).all()
+                or not np.all(np.diff(nodes) > 0)
+                or nodes[0] != spec["min"] or nodes[-1] != spec["max"]):
+            raise ValueError(f"invalid explicit {name} nodes")
+        return nodes
+
+    lr = axis("log10_rho")
+    lt = axis("log10_T")
     Y = np.asarray(n["Y_cu"], float)
     return lr, lt, Y
 
