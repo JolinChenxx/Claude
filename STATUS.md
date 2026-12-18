@@ -1,3 +1,7 @@
+[2026-12-18 10:55:39 +08:00] PlasmaPlume heartbeat. T109 running, budget.csv t_ns ctrlW800 72.99913, dryX_mC2 77.99968, dryX_pc2 71.99956. WSL L13 crown.log X/F t_ns T095 406/325, T103 322/207.
+48 PLUTO ranks and four WSL crown workers. No identifiable imaging or benchmark workers. Host CPU averaged 82.2% over three samples (52.6/64 normalized core equivalents).
+Monitor exit 0. No new actionable events or unacknowledged handoffs. No ready T07 card.
+
 [2026-12-18 10:25:27 +08:00] PlasmaPlume heartbeat. T109 running, budget.csv t_ns ctrlW800 64.49900, dryX_mC2 72.99937, dryX_pc2 66.49917. WSL L13 crown.log X/F t_ns T095 403/324, T103 320/206.
 48 PLUTO ranks and four WSL crown workers. No identifiable imaging or benchmark workers. Host CPU averaged 60.2% over three samples (38.5/64 normalized core equivalents).
 Monitor exit 0. No new actionable events or unacknowledged handoffs. No ready T07 card.
@@ -109,8 +113,3 @@ Monitor exit 0. Inbox unchanged and no ready card on origin/ws. No alert queued.
 [2026-12-18 00:24:32 +08:00] PlasmaPlume heartbeat. T107 dryX_mC and dryX_pc running with 32 PLUTO ranks. T095/T103 L13 have four WSL crown workers. No imaging or benchmark workers observed. Sampled host CPU 36.0% (23.0/64 normalized physical-core equivalents).
 Latest t_ns. T107 dryX_mC 83.99884, dryX_pc 85.49900. T095/T103 crown.log X/F 365/303 and 279/181. T108 replay awaits review after the previously reported rplR abort (base and ctrlW 40.00000, rplR 28.99933).
 Monitor exit 0, no new events. Inbox unchanged and no ready card found. No alert queued.
-
-[2026-12-17 23:54:46 +08:00] PlasmaPlume heartbeat. T107 dryX_mC and dryX_pc running with 32 PLUTO ranks. T095/T103 L13 have four WSL crown workers. No imaging or benchmark workers observed. Sampled host CPU 39% (25.0/64 normalized physical-core equivalents).
-Latest budget.csv t_ns. T107 dryX_mC 79.49952, dryX_pc 75.99915. T108 replay awaits review after the previously reported rplR MPI abort (base and ctrlW 40.00000, rplR 28.99933). Crown.log t_ns (X/F). T095 364/302, T103 278/180.
-Monitor exit 10 for unchanged budgets of previously completed or aborted runs. Inbox unchanged and no ready workstation card. No alert queued.
-
