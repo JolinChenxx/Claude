@@ -1,3 +1,7 @@
+[2026-12-18 22:26:36 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 53.49980, dryF_pc_G 52.49978. T113 saved moving stencil and MPI endpoint checks passed.
+T095 WSL crown X/F 462/360 ns and mode C X/F 384/229 ns (crown logs). 32 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled host CPU 26.7% (17.1/64 core equivalents).
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card.
+
 [2026-12-18 21:56:45 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 48.99940, dryF_pc_G 47.49913. T113 saved moving stencil and MPI endpoint checks passed.
 T095 WSL crown X/F 459/358 ns and mode C X/F 381.9091/227.9444 ns. 32 live PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled CPU 52.2% (33.4/64 core equivalents).
 Monitor exit 10 for unchanged budgets of two confirmed operator stops. No new actionable event, unacknowledged handoff, or ready T07* card.
@@ -69,11 +73,11 @@ Monitor exit 10. Sent one queued T109 completion notice. No new unacknowledged h
 
 [2026-12-18 16:54:15 +08:00] T111 G-4 guard 191d3d3c, blocked handoff 141483d7. Stopped scheduled builder and 24 identified workers after cold population overflow/invalid transport; 2,764 logged neutral nodes. T110 wall-disabled comparison still running on old tables at 33.49926 ns (latest budget, MPI PID 27340). No new simulation launched.
 
-[2026-12-18 16:50:03 +08:00] T111 scheduled build PID 28240 exited 1 on cold EOS bracket; blocked report and handoff f0778c05. T110 piston and six restart jobs exited zero; pending metrics in D:\sim_tools\T110. T110 wall-disabled 40 ns job latest budget t=3.099804e+001 ns, MPI PID 27340. No production runs on new tables.
+[2026-12-18 16:50:03 +08:00] T111 scheduled build PID 28240 exited 1 on cold EOS bracket; blocked report and handoff f0778c05. T110 piston and six restart jobs exited zero; pending metrics in D:sim_toolsT110. T110 wall-disabled 40 ns job latest budget t=3.099804e+001 ns, MPI PID 27340. No production runs on new tables.
 
 [2026-12-18 16:45:31 +08:00] T110 Part 0b report, map and handoff pushed in 97cf7af3. No new launches. Existing 40 ns reference latest budget t=2.899940e+001 ns; latest piston scheduler event: piston_adv_1000_slow exit 0. Pass assigned to archived it15 analysis.
 
-[2026-12-18 16:41:16 +08:00] T110 census pushed 78fe5084; code and interim handoff b3fb513e. PVTE units pass, slab order criterion failed, X/F restarts failed closed. Task Scheduler short tests running: wall_disabled_40 launcher 27340, ranks 7312,50488,43032,24160,42412,75144,6876,54292,40300,49836,49440,21548,59404,17636,25840,32376. Final gate collection D:\sim_tools\T110\collect.py. No new 800 ns runs; ctrlW800 and dryX_pc2 untouched.
+[2026-12-18 16:41:16 +08:00] T110 census pushed 78fe5084; code and interim handoff b3fb513e. PVTE units pass, slab order criterion failed, X/F restarts failed closed. Task Scheduler short tests running: wall_disabled_40 launcher 27340, ranks 7312,50488,43032,24160,42412,75144,6876,54292,40300,49836,49440,21548,59404,17636,25840,32376. Final gate collection D:sim_toolsT110collect.py. No new 800 ns runs; ctrlW800 and dryX_pc2 untouched.
 
 [2026-12-18 16:26:06 +08:00] T109 ctrlW800 running at t_ns 717.4800 (budget). T095 WSL crown X/F 430/340 ns, mode C 350.91/218.94 ns (logs). T110 amendment G census running.
 16 PLUTO ranks, 4 WSL crown workers, 0 imaging or benchmark workers observed. Host CPU 12% across three samples (7.7/64 normalized core equivalents).
@@ -95,6 +99,4 @@ No new handoff or ready card on fetched ws. Monitor ran, but its event and exit 
 T095 X_L13 reached 425 ns (1381 warnings, Rsl PID 1201) and F_L13 reached 337 ns (589 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This scheduled pass was limited to read-only T094 and T095 monitoring, so no task cards were started.
 
-[2026-12-18 15:12:08 +08:00] T109 replays relaunched under interactive one-shot Windows Task Scheduler task PlasmaPlume-T109-replays, parent svchost Schedule PID 4660. X/F/rplR3 MPI PIDs 7228/71592/68620; 16 ranks each advanced after three-minute check. Cases under D:\sim_runs\T109\scheduled_*; scheduler_launch.log, per-case outcome.json on exit, and scheduled process tree CSV in same root. Use scheduled collectors under D:\sim_tools\T109 for artifacts then handoff. Other simulations left alone.
-
-[2026-12-18 15:04:53 +08:00] T109 status: instrumented X and F wrappers died without exit codes, last wall epochs 46424/83.110795 ns and 13897/43.048318 ns, identical to originals at shared steps. rplR3 retry wrapper died before launch. Host ~77/128 logical CPUs busy. Status-only pass.
+[2026-12-18 15:12:08 +08:00] T109 replays relaunched under interactive one-shot Windows Task Scheduler task PlasmaPlume-T109-replays, parent svchost Schedule PID 4660. X/F/rplR3 MPI PIDs 7228/71592/68620; 16 ranks each advanced after three-minute check. Cases under D:sim_runsT109scheduled_*; scheduler_launch.log, per-case outcome.json on exit, and scheduled process tree CSV in same root. Use scheduled collectors under D:sim_toolsT109 for artifacts then handoff. Other simulations left alone.
