@@ -1521,3 +1521,7 @@ Adiabatic expansion of ambient gas below 200 K, and near-vacuum pockets, are res
 - Nothing is tuned. Cu condensation in the cold expansion is out of scope and listed as a limitation.
 
 **Consequence.** These are new common tables, so the fresh control, the replay stream and all amendment E/G gates run on them. The archived it15 stays the user's reference. Its 7.3e7 repairs are quantified (T110 part 0b) and reported.
+- **(G-4 addendum, 2026-12-18 ~17:00 UTC+8, after the T111 bracket failure, before any extended table was produced.)** Neutral cold limit in the charge solve (src/lipsim/eos/mixture.py equilibrium and saha.solve).
+  - If the charge-neutrality residual is already negative at the bracket's lower end, log n_e = −600 (n_e ≈ 1e-261 m⁻³), the equilibrium ionization is below what double precision can represent. In that case n_e is set to exp(−600) and the neutral (atomic and molecular) equilibrium is taken. For example at 19 K, ln n_e ≈ −χ/kT ≈ −4600.
+  - Every node where the old bracket succeeded takes the unchanged path, so old nodes stay bitwise identical (checked).
+  - The branch is counted, and every node that takes it is listed in the T111 report with its max |charge| / n_tot.
