@@ -1,3 +1,7 @@
+[2026-12-18 15:22:09 +08:00] T094/T098 scheduled snapshot pushed in a3e839d2. All 18 T094 final rows, log times and exit states match the previous snapshot.
+T095 X_L13 reached 425 ns (1381 warnings, Rsl PID 1201) and F_L13 reached 337 ns (589 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
+This scheduled pass was limited to read-only T094 and T095 monitoring, so no task cards were started.
+
 [2026-12-18 15:12:08 +08:00] T109 replays relaunched under interactive one-shot Windows Task Scheduler task PlasmaPlume-T109-replays, parent svchost Schedule PID 4660. X/F/rplR3 MPI PIDs 7228/71592/68620; 16 ranks each advanced after three-minute check. Cases under D:\sim_runs\T109\scheduled_*; scheduler_launch.log, per-case outcome.json on exit, and scheduled process tree CSV in same root. Use scheduled collectors under D:\sim_tools\T109 for artifacts then handoff. Other simulations left alone.
 
 [2026-12-18 15:04:53 +08:00] T109 status: instrumented X and F wrappers died without exit codes, last wall epochs 46424/83.110795 ns and 13897/43.048318 ns, identical to originals at shared steps. rplR3 retry wrapper died before launch. Host ~77/128 logical CPUs busy. Status-only pass.
@@ -99,8 +103,3 @@ This pass was scoped to scheduled read-only monitoring, so no task cards were st
 [2026-12-18 06:55:33 +08:00] PlasmaPlume heartbeat. T107 dryX_mC aborted (exit 1, last budget.csv t_ns 487.4965). T108 replay awaits review.
 Four WSL crown workers live. Latest crown.log X/F t_ns 390/317 for T095 and 307/199 for T103. PLUTO ranks, imaging and benchmark workers 0. Host CPU 90.3% (57.8/64 normalized physical-core equivalents).
 Monitor exited 0. Process and exit-file inspection confirmed the new abort and one alert was sent. Inbox unchanged and no ready card.
-
-[2026-12-18 06:24:53 +08:00] PlasmaPlume heartbeat. T107 dryX_mC is running on 16 PLUTO ranks at budget.csv t_ns 375.9962. Four WSL L13 crown workers are live. Crown log X/F t_ns is 388/317 for T095 and 305/198 for T103.
-Host CPU averaged 41.2% over three samples (26.4/64 normalized physical-core equivalents). No imaging or benchmark workers identified. T108 replay awaits review.
-Monitor exit 0. Fetched inbox unchanged and no ready card. No alert queued.
-
