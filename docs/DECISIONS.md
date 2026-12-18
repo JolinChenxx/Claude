@@ -2015,3 +2015,18 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - At most 2196 cells sit at the 200 K table edge, at 200 ns. They form the cold expanded on-axis core (r < 28 µm, z 50–128 µm) and carry 2.4e-7 of the domain internal energy. Their overlap with qrad is ≤ 1.1e-16 of the total. The census is gone by 600 ns.
 - The 7.3e7 log lines are repeated repairs of these same few edge cells. They do not change the it15 imaging or energy at any reported precision. The it15 reference stands; M2 states this as a limitation: the cold core is clamped at 200 K, and Cu condensation is not modelled.
 - G-4 (table extension) is still required, because the fail-closed rule G-1 must not reject these physically cold states.
+
+## 2026-12-18 20:30 — T110 gates done; T111 extended tables verified; T112 provisional runs; astra 1218-H
+- T110 passes:
+  - static thick/thin gates at 1, 2 and 16 ranks (zero gas-cell difference);
+  - six split restarts (fields bitwise identical, ledger ≤ 1.4e-19);
+  - eight piston variants within their analytic and Cu limits;
+  - the wall-disabled run reaches 40 ns.
+- T110 open items: spatial L1 and geometric residual unverified; the diffusion slab reaches ratio 1.578, short of second order; the X and F restarts fail closed on below-table states (expected before G-4); the wall-disabled run differs from the archived ctrlW (Δρ up to 5.1, with PLM activity on ranks 0–8).
+- T111 (G-4 addenda 1–3) verified:
+  - all 37 fields at all 181,440 old nodes are bitwise identical;
+  - no NaN or Inf;
+  - below 200 K: α1064 ≤ 1.7e-95, nec ≤ 1.1e-79, p = nkT to 1e-15;
+  - the C interpolator shows zero mismatches.
+  - New table hashes: eos 9c1d07ff, opt 66f620dc.
+- 109C was at 17% load, so T112 provisional 800 ns runs were launched on the T110 build plus lip_tables_x: ctrlG (write), dryX_mC_G, dryF_pc_G, dryX_pc_G, plus the X and F restarts. They are provisional until astra 1218-H rules on G-3's breadth, the slab result and G-4.
