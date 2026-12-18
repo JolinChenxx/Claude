@@ -1,3 +1,5 @@
+[2026-12-18 16:41:16 +08:00] T110 census pushed 78fe5084; code and interim handoff b3fb513e. PVTE units pass, slab order criterion failed, X/F restarts failed closed. Task Scheduler short tests running: wall_disabled_40 launcher 27340, ranks 7312,50488,43032,24160,42412,75144,6876,54292,40300,49836,49440,21548,59404,17636,25840,32376. Final gate collection D:\sim_tools\T110\collect.py. No new 800 ns runs; ctrlW800 and dryX_pc2 untouched.
+
 [2026-12-18 16:26:06 +08:00] T109 ctrlW800 running at t_ns 717.4800 (budget). T095 WSL crown X/F 430/340 ns, mode C 350.91/218.94 ns (logs). T110 amendment G census running.
 16 PLUTO ranks, 4 WSL crown workers, 0 imaging or benchmark workers observed. Host CPU 12% across three samples (7.7/64 normalized core equivalents).
 Monitor exit 10 for stale T109 scheduled X replay progress; its NaN was already reported. T110 handoff acknowledged by live census. No ready card or new alert.
@@ -100,6 +102,3 @@ Monitor exit 0. Queued one alert for the dryF_pc2 failure confirmed by queue std
 48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Host CPU sample 91% (58.2/64 normalized core equivalents).
 Monitor exit 10 flagged unchanged progress for the previously reported T109 rplR2 abort. Fetched inbox unchanged and no ready T07 card. No alert queued.
 
-[2026-12-18 07:55:58 +08:00] PlasmaPlume heartbeat. T109 reruns, budget t_ns: dryF_pc2 39.99925, dryX_mC2 41.99978, dryX_pc2 38.49962, ctrlW800 awaiting first budget row. T095 and T103 L13 crown.log X/F t_ns: 393/319 and 311/201.
-48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Earlier host CPU sample 94% (60.2/64 normalized core equivalents).
-Monitor exit 10 flagged unchanged progress for the previously reported T107 dryX_mC abort. Fetched inbox unchanged and no ready T07 card. No alert queued.
