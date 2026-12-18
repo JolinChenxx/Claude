@@ -1985,3 +1985,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - dryF_pc2: PrimToCons hit E = NaN with T = 1.000 (no cell printed). At step 15000 there is Mach 44 and rho 2e-3 near the wall.
 - Conduction fluxes on wall faces are already zero (tc_flux.c, lip_wall_face). So the leading hypothesis is not heat leaking into the solid. It is a fluid cell beside the moving wall being evacuated to near vacuum, where κ/ρ is huge and the nonlinear RKL stages lose positivity. Not confirmed; waiting for the per-step series from the replays.
 - No fix until the replays confirm. The candidate fixes (to be PREREG'd as amendment G and reviewed by astra) are not chosen yet.
+
+## 2026-12-18 15:15 — 109C: jobs started inside a Codex turn die when the turn ends
+- Lost runs: the first rplR3 attempts, the first instrumented replays (X reached step 46424 at 83.11 ns, F step 13897 at 43.05 ns) and the wrapper retries. None left an exit code.
+- Where the replays overlapped the original runs, they matched the original wall-epoch times exactly. An earlier uninstrumented F restart reproduced the NaN at 45.132729 ns, so the abort is deterministic.
+- Fix: every launch now goes through a one-shot Windows Task Scheduler task (svchost → python → mpiexec → smpd). Codex confirmed at 15:12 that all 48 ranks (X replay, F replay, rplR3) were alive and advancing three minutes after the last launch.
+- Rule from now on: every 109C launch goes through Task Scheduler, and Codex lists the solver PIDs before ending its turn.
