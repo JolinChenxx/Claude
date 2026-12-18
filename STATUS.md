@@ -1,3 +1,7 @@
+[2026-12-19 01:25:07 +08:00] T094/T098 scheduled snapshot pushed in e3822c43. All 18 T094 final rows, log timestamps and job states are unchanged.
+T095 X_L13: 474 ns, 1463 warnings, Rsl PID 1201; F_L13: 368 ns, 604 warnings, Rsl PID 1202. All four L12 runs are at 800 ns with no matching process and 104, 0, 0 and 2 warnings in report order.
+Read-only monitoring; no cards or simulations started.
+
 [2026-12-18 23:43:15 +08:00] T113 Astra 1218-I confirmations, corrected restarted F pair, piston/ledger, same-build identity, Van Leer and replay audit under Task Scheduler. Corrected X PID 60780 at 83.37116 ns, step 46500; native uninterrupted exit 0 at step 293. Remaining launchers held by the 90% host cap.
 
 [2026-12-18 23:33:28 +08:00] T112 diagnostics running. Latest budget t_ns dryX_mC_G 61.49994, dryF_pc_G 58.99927. T113 G5 checks in progress, native uninterrupted budget 19.99980 ns.
@@ -98,5 +102,3 @@ Monitor exit 10. Sent one queued T109 completion notice. No new unacknowledged h
 [2026-12-18 16:26:06 +08:00] T109 ctrlW800 running at t_ns 717.4800 (budget). T095 WSL crown X/F 430/340 ns, mode C 350.91/218.94 ns (logs). T110 amendment G census running.
 16 PLUTO ranks, 4 WSL crown workers, 0 imaging or benchmark workers observed. Host CPU 12% across three samples (7.7/64 normalized core equivalents).
 Monitor exit 10 for stale T109 scheduled X replay progress; its NaN was already reported. T110 handoff acknowledged by live census. No ready card or new alert.
-
-[2026-12-18 16:20:22 +08:00] T109 independent review 1218-G pushed to ws 7e8357f2. Hold scoring pending PVTE/RKL and PLM fixes, new paired control and replay qualification. ctrlW800 running at 688.4927 ns, dryX_pc2 finished at 800 ns. Review only, no cards or runs launched.
