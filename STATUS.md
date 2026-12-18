@@ -1,3 +1,7 @@
+[2026-12-19 03:51:39 +08:00] T112 diagnostics: dryX_mC_G 83.99967 ns (unchanged), dryF_pc_G 62.49938 ns; T113 G5 native uninterrupted 19.99980 ns (budget.csv).
+T095 WSL crown: X_L13/F_L13 live at 485/376 ns; mC workers absent at 405/238 ns, exit cause unconfirmed. 16 Windows PLUTO ranks, no imaging/benchmark workers found; sampled CPU 33.1% (~21.2/64 core equivalents).
+Monitor exit 10 (T112 NO PROGRESS only). origin/ws unchanged; no new handoff or ready T07* card.
+
 [2026-12-19 02:59:20 +08:00] T112 diagnostics: dryX_mC_G 83.99967 ns, dryF_pc_G 62.49938 ns. T113 G5: restart X 83.99988 ns, native uninterrupted 19.99980 ns (budget.csv).
 T095 four live WSL crown workers; crown.log X_L13/F_L13/X_L13_mC/F_L13_mC: 482/373/400/237 ns. 16 Windows PLUTO ranks, no imaging/benchmark workers found; CPU 75.1% (~48.0/64 core equivalents).
 Monitor exit 0, no new events. Fetched origin/ws unchanged; no new handoff or ready T07* card.
@@ -102,6 +106,3 @@ Monitor exit 10. Sent one queued T109 completion notice. No new unacknowledged h
 [2026-12-18 16:54:15 +08:00] T111 G-4 guard 191d3d3c, blocked handoff 141483d7. Stopped scheduled builder and 24 identified workers after cold population overflow/invalid transport; 2,764 logged neutral nodes. T110 wall-disabled comparison still running on old tables at 33.49926 ns (latest budget, MPI PID 27340). No new simulation launched.
 
 [2026-12-18 16:50:03 +08:00] T111 scheduled build PID 28240 exited 1 on cold EOS bracket; blocked report and handoff f0778c05. T110 piston and six restart jobs exited zero; pending metrics in D:sim_toolsT110. T110 wall-disabled 40 ns job latest budget t=3.099804e+001 ns, MPI PID 27340. No production runs on new tables.
-
-[2026-12-18 16:45:31 +08:00] T110 Part 0b report, map and handoff pushed in 97cf7af3. No new launches. Existing 40 ns reference latest budget t=2.899940e+001 ns; latest piston scheduler event: piston_adv_1000_slow exit 0. Pass assigned to archived it15 analysis.
-
