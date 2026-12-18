@@ -29,6 +29,19 @@ int lip_g_unit(void)
     v[TRC]=0.25;
     u[ENG]=InternalEnergy(v,temp);
     failed+=test_state(side?"upper endpoint":"lower endpoint",u,0);
+    const double internal = u[ENG];
+    const double kinetic = 1.e6 * internal;
+    u[MX1] = sqrt(2.0 * u[RHO] * kinetic);
+    const double actual_kinetic = 0.5 * u[MX1] * u[MX1] / u[RHO];
+    u[ENG] = actual_kinetic + internal;
+    failed += test_state(side ? "upper high-K endpoint" : "lower high-K endpoint", u, 0);
+    const double inward = side ? -1.0 : 1.0;
+    u[ENG] = actual_kinetic + internal * (1.0 + inward * 1.e-7);
+    failed += test_state(side ? "upper high-K inside" : "lower high-K inside", u, 0);
+    u[ENG] = actual_kinetic + internal * (1.0 - inward * 1.e-7);
+    failed += test_state(side ? "upper high-K outside" : "lower high-K outside", u, 1);
+    u[MX1] = 0.0;
+    u[ENG] = internal;
   }
   u[TRC]=u[RHO]*(1.+1.e-9);
   failed+=test_state("Cu above density",u,1);
