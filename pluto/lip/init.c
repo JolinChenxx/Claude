@@ -140,7 +140,15 @@ void lip_crater_depth(double t, double *D, double *R)   /* S-v1a: control crater
   if (crater_dyn()) crater_geom(t, &d, &r);
   *D = d; *R = r;
 }
-int lip_control_solid(Grid *grid, int i, int j, double t) { return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], t); }
+int lip_control_solid_global(Grid *grid, int ig, int jg, double t)
+{
+  return solid_w(grid->x_glob[IDIR][ig], grid->dx_glob[IDIR][ig], grid->x_glob[JDIR][jg], t);
+}
+
+double lip_control_wall_time(void)
+{
+  return t_wall < 0.0 ? g_time : t_wall;
+}
 
 static int solid_w(double r, double dr, double z, double t_ns)
 {

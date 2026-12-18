@@ -193,10 +193,55 @@ static int vof_at(int ig, int jg, double *wr, double *wz)
 int lip_wall_solid_committed(int i, int j) { return solid_c != NULL && solid_c[j][i]; }
 double lip_wall_epoch_time(void) { return t_epoch; }
 
-extern int lip_control_solid(Grid *grid, int i, int j, double t);   /* init.c: v1x3b/v1x4 control geometry at t */
+extern int lip_control_solid_global(Grid *grid, int ig, int jg, double t);
+extern double lip_control_wall_time(void);
+extern void lip_crater_depth(double t, double *D, double *R);
 
 static int gI(Grid *grid, int i) { return grid->beg[IDIR] + (i - IBEG); }
 static int gJ(Grid *grid, int j) { return grid->beg[JDIR] + (j - JBEG); }
+
+/* The same global union supplies the epoch mask and the thin-wall predicate. */
+static int wall_union_at(Grid *grid, int ig, int jg, double t, double depth,
+                         int table, double *wr, double *wz)
+{
+  int ctrl = lip_control_solid_global(grid, ig, jg, t);
+  *wr = *wz = 0.0;
+  if (ctrl || !table || grid->x_glob[JDIR][jg] < depth) return ctrl;
+  return vof_at(ig, jg, wr, wz);
+}
+
+static int stencil_solid(Grid *grid, int ig, int jg, double t, double depth, int table)
+{
+  int axis = grid->gbeg[IDIR];
+  if (table && ig < axis) ig = 2 * axis - 1 - ig;
+  double wr, wz;
+  return wall_union_at(grid, ig, jg, t, depth, table, &wr, &wz);
+}
+
+int lip_wall_thin_cell(Grid *grid, int dir, int i, int j)
+{
+  int table = lip_wall_table_on();
+  if (!table && g_inputParam[CROWN_ON] < 0.5) return 0;
+  double t = table ? t_epoch : lip_control_wall_time();
+  double depth = 0.0, radius;
+  if (table) lip_crater_depth(t, &depth, &radius);
+  const int ig = gI(grid, i), jg = gJ(grid, j);
+  if (stencil_solid(grid, ig, jg, t, depth, table)) return 0;
+  const int ngh = GetNghost();
+  for (int sign = -1; sign <= 1; sign += 2) {
+    for (int n = 1; n <= ngh + 1; n++) {
+      int a = ig + (dir == IDIR ? sign * n : 0);
+      int b = jg + (dir == JDIR ? sign * n : 0);
+      if (a < 0 || a >= grid->np_tot_glob[IDIR] ||
+          b < 0 || b >= grid->np_tot_glob[JDIR]) break;
+      if (!stencil_solid(grid, a, b, t, depth, table)) {
+        if (n > 1) return 1;
+        break;
+      }
+    }
+  }
+  return 0;
+}
 
 static void reduce_sum(double *a, size_t n)
 {
@@ -467,7 +512,6 @@ static int frame_of(double t)
   if (k >= tab_nt) { printLog("! S-v1a: t = %g ns beyond the wall table\n", t); QUIT_PLUTO(1); }
   return k;
 }
-extern void lip_crater_depth(double t, double *D, double *R);   /* init.c: control crater depth/radius at t */
 static void build_mask(Grid *grid, double t, unsigned char **m, int setvel)
 {
   int k = frame_of(t);
@@ -476,13 +520,11 @@ static void build_mask(Grid *grid, double t, unsigned char **m, int setvel)
   lip_crater_depth(t, &Dt, &Rt);                                /* same clock as the control (astra 1217-E B6) */
   int i, j, I0 = grid->gbeg[IDIR];
   for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) {
-    int ig = gI(grid, i), jg = gJ(grid, j), sgn = 1, il = i;
-    if (ig < I0) { ig = 2 * I0 - 1 - ig; sgn = -1; il = ig - grid->beg[IDIR] + IBEG; }
-    int ctrl = lip_control_solid(grid, il, j, t);
-    double wr = 0.0, wz = 0.0;
-    int v = vof_at(ig, jg, &wr, &wz) && grid->x[JDIR][j] >= Dt;   /* amendment A: never below the original face */
-    m[j][i] = (unsigned char)(ctrl || v);
-    if (setvel) { if (ctrl || !v) wr = wz = 0.0; lip_wall_set_velocity(i, j, sgn * wr, wz); }
+    int ig = gI(grid, i), jg = gJ(grid, j), sgn = 1;
+    if (ig < I0) { ig = 2 * I0 - 1 - ig; sgn = -1; }
+    double wr, wz;
+    m[j][i] = (unsigned char)wall_union_at(grid, ig, jg, t, Dt, 1, &wr, &wz);
+    if (setvel) lip_wall_set_velocity(i, j, sgn * wr, wz);
   }
 }
 

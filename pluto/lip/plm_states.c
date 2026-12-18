@@ -337,36 +337,20 @@ void States (const Sweep *sweep, int beg, int end, Grid *grid)
 
 #if (INTERNAL_BOUNDARY == YES) && (INTERNAL_BOUNDARY_REFLECT == YES)
   extern double lip_wall_wn(int);
-  extern int lip_wall_table_on(void);
-  if (lip_wall_table_on()) {
-    /* S-v1a (astra 1217-D B1): first order in every gas cell that touches a wall face, so no gas-side slope uses
-       a ghost value filled from the other side of a thin wall or across a rank cut */
-    /* astra 1217-E: only where the mirror stencil is ambiguous, i.e. the adjacent solid run is no thicker than NGHOST
-       and has gas behind it (FluidInterfaceBoundary fills it from both sides); thick walls keep the reference PLM */
-    int ngh_ = GetNghost(), np_ = grid->np_tot[g_dir];
-    for (i = beg; i <= end; i++){
-      int bC = (sweep->flag[i] & FLAG_INTERNAL_BOUNDARY) != 0;
-      if (bC) continue;
-      int thin = 0, n;
-      if (i + 1 < np_ && (sweep->flag[i+1] & FLAG_INTERNAL_BOUNDARY)) {
-        for (n = 0; i + 1 + n < np_ && (sweep->flag[i+1+n] & FLAG_INTERNAL_BOUNDARY); n++);
-        if (n <= ngh_ && i + 1 + n < np_) thin = 1;
-      }
-      if (i - 1 >= 0 && (sweep->flag[i-1] & FLAG_INTERNAL_BOUNDARY)) {
-        for (n = 0; i - 1 - n >= 0 && (sweep->flag[i-1-n] & FLAG_INTERNAL_BOUNDARY); n++);
-        if (n <= ngh_ && i - 1 - n >= 0) thin = 1;
-      }
-      if (thin) NVAR_LOOP(nv) vp[i][nv] = vm[i][nv] = stateC->v[i][nv];
-    }
-  }
+  extern int lip_wall_thin_cell(Grid *, int, int, int);
 #endif
 
-#if EOS == PVTE_LAW
-  /* beg..end includes any reconstructed halo cells used by the Riemann solver. */
-  for (i=beg;i<=end;i++) {
+  /* Reconstructed halos use the same global wall stencil as their owners. */
+  for (i = beg; i <= end; i++) {
 #if INTERNAL_BOUNDARY == YES
     if (sweep->flag[i] & FLAG_INTERNAL_BOUNDARY) continue;
 #endif
+    int thin = 0;
+#if (INTERNAL_BOUNDARY == YES) && (INTERNAL_BOUNDARY_REFLECT == YES)
+    thin = lip_wall_thin_cell(grid, g_dir, g_dir == IDIR ? i : g_i, g_dir == JDIR ? i : g_j);
+    if (thin) NVAR_LOOP(nv) vp[i][nv] = vm[i][nv] = stateC->v[i][nv];
+#endif
+#if EOS == PVTE_LAW
     const double *center=stateC->v[i];
     if (!lip_g_pressure_state(center)) {
       printLog("! Amendment G-3: inadmissible centre at step %ld stage %d dir=%d rho=%.17g p=%.17g",
@@ -375,6 +359,7 @@ void States (const Sweep *sweep, int beg, int end, Grid *grid)
       lip_g_summary();
       QUIT_PLUTO(1);
     }
+    if (thin) continue; /* both faces already equal the admissible centre */
     int bounded=1;
     const int vars[]={RHO,PRS
 #if NTRACER > 0
@@ -391,8 +376,8 @@ void States (const Sweep *sweep, int beg, int end, Grid *grid)
       NVAR_LOOP(nv) vm[i][nv]=vp[i][nv]=center[nv];
       lip_g_plm[g_dir]++;
     }
-  }
 #endif
+  }
 
 #if (INTERNAL_BOUNDARY == YES) && (INTERNAL_BOUNDARY_REFLECT == YES)
   for (i = beg; i < end; i++){
