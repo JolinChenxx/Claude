@@ -1,0 +1,288 @@
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: overflow encountered in exp
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py:243: RuntimeWarning: invalid value encountered in scalar multiply
+  nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\kappa.py:54: RuntimeWarning: invalid value encountered in scalar divide
+  k_h = kh / tot if tot > 0 else 0.0
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:131: RuntimeWarning: invalid value encountered in scalar divide
+  inv += (ni / ncu) * (nj / nair) / _pair_D_v2(spi, zi, spj, zj, n, state.T, lnL)
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  if abs(s.p / p - 1.0) < 1e-9:  # num
+D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho *= p / s.p

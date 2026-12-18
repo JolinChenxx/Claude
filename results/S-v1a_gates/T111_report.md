@@ -30,3 +30,24 @@ Task Scheduler launched PID 28240 using 24 one-thread workers after sampling 68.
 At rho = 1e-8 kg/m3, T = 19.1756974913 K and Y_Cu = 0, the historical EOS electron-density residual is -90.7755 and -733.643 at the lower and upper Brent bracket endpoints. The same-sign bracket also occurs at Y_Cu = 1 and at the old density edge with Y_Cu = 0. Read-only probes at 200.000002 K succeeded at both density points. The root bracket is [-600, log(10 n_tot)] in log electron density. The residual floor term gives log(1e-300) near the neutral cold corner, below that lower endpoint.
 
 The build produced no binaries, so old-field bitwise equality, finite/positive field checks, cold thermodynamics/optics, boundary derivatives, and the 10,000-point C interpolation comparison remain unverified. The builder was not modified to change the charge solve. See the [raw build error](T111/build.stderr.log) and [bracket probes](T111/bracket_probe.txt).
+
+## G-4 addendum rerun
+
+**Blocked after the neutral-limit branch.** Commit 191d3d3c added the registered guard to mixture.equilibrium. The v1d_kz builder and its opacity and transport paths call mixture.equilibrium. They do not use saha.solve, which remains unchanged. Five in-range old-grid spots reproduced all 37 original builder fields bitwise against the pre-guard code.
+
+The pinned historical build ran under Task Scheduler with 24 workers (builder PID 35812, scheduler runner PID 58084, service PID 4660). It passed the old bracket failure, then emitted molecular-population overflow and invalid transport warnings. A probe at rho=1e-8 kg/m3, T=19.1756974913 K, Y_Cu=0.001 yielded NaN N2/O2 populations, pressure, and energy. The first trapped floating-point error is exp overflow in the molecular population calculation at mixture.py:243. The enthalpy-difference traceback reaches the same calculation via diffusion.py:76. The live build also logged invalid divisions in conductivity and diffusion. See [tracebacks](T111/guarded_cold_traceback.txt) and [builder stderr](T111/guarded_build.stderr.log).
+
+The scheduled task was stopped as requested. Its verified builder PID and 24 worker PIDs were terminated after the scheduler left them running. There is no natural solver exit code for this stopped attempt. Nothing was changed in the optical, transport or molecular-population formulas.
+
+The [partial neutral-limit census](T111/guarded_neutral_limit_nodes_partial.csv) lists **2,764 distinct logged grid nodes** reached before the stop. The largest logged absolute ionic charge divided by total elemental number density was **3.7584864282408065e-280**, taking the maximum across neutral-limit Debye iterations per node. This is a partial census because the grid sweep did not finish.
+
+| T111 check | Rerun outcome |
+|---|---|
+| (a) Every old field/node bitwise identical | Five old-grid spot nodes passed for all 37 fields. Full table comparison unavailable. |
+| (b) Finite fields and positivity | Failed at the tested new cold node. Molecular populations, pressure and energy were nonfinite. |
+| (c) Cold ionization, pressure and energy | Logged ionization was negligible at reached neutral-limit nodes. The cold failure prevents the full pressure and energy checks. |
+| (d) Derivative continuity | Unverified. No completed table to compare. |
+| (e) Cold emission and absorption | Unverified on the extended grid. Transport diagnostics were nonfinite. |
+| (f) C interpolator lookup comparison | Unverified. No extended binary to load. |
+
+No extended binaries were emitted or packed, and no production run was launched.
