@@ -1,3 +1,7 @@
+[2026-12-18 21:56:45 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 48.99940, dryF_pc_G 47.49913. T113 saved moving stencil and MPI endpoint checks passed.
+T095 WSL crown X/F 459/358 ns and mode C X/F 381.9091/227.9444 ns. 32 live PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled CPU 52.2% (33.4/64 core equivalents).
+Monitor exit 10 for unchanged budgets of two confirmed operator stops. No new actionable event, unacknowledged handoff, or ready T07* card.
+
 [2026-12-18 21:26:58 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 43.49918, dryF_pc_G 42.99975. T113 saved moving stencil and MPI endpoint checks passed.
 T095 WSL crown X/F at 456/357 ns and mode C X/F at 378.9305/226.9444 ns. 32 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled host CPU 84.7% (54.2/64 core equivalents).
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card.
@@ -94,7 +98,3 @@ This scheduled pass was limited to read-only T094 and T095 monitoring, so no tas
 [2026-12-18 15:12:08 +08:00] T109 replays relaunched under interactive one-shot Windows Task Scheduler task PlasmaPlume-T109-replays, parent svchost Schedule PID 4660. X/F/rplR3 MPI PIDs 7228/71592/68620; 16 ranks each advanced after three-minute check. Cases under D:\sim_runs\T109\scheduled_*; scheduler_launch.log, per-case outcome.json on exit, and scheduled process tree CSV in same root. Use scheduled collectors under D:\sim_tools\T109 for artifacts then handoff. Other simulations left alone.
 
 [2026-12-18 15:04:53 +08:00] T109 status: instrumented X and F wrappers died without exit codes, last wall epochs 46424/83.110795 ns and 13897/43.048318 ns, identical to originals at shared steps. rplR3 retry wrapper died before launch. Host ~77/128 logical CPUs busy. Status-only pass.
-
-[2026-12-18 14:56:30 +08:00] T109 wall reruns active. Latest budget t_ns ctrlW800 350.4951, dryX_pc2 576.9853. WSL crown X/F 423/335 ns and mode C 344/216 ns.
-32 PLUTO ranks and four WSL crown workers. Zero imaging or benchmark workers observed. Host CPU averaged 90.3% (57.8/64 normalized core equivalents).
-Monitor exit 0. No new actionable event or unacknowledged handoff. No ready card on fetched ws.
