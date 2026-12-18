@@ -221,7 +221,9 @@ static int stencil_solid(Grid *grid, int ig, int jg, double t, double depth, int
 int lip_wall_thin_cell(Grid *grid, int dir, int i, int j)
 {
   int table = lip_wall_table_on();
+#ifdef CROWN_ON
   if (!table && g_inputParam[CROWN_ON] < 0.5) return 0;
+#endif
   double t = table ? t_epoch : lip_control_wall_time();
   double depth = 0.0, radius;
   if (table) lip_crater_depth(t, &depth, &radius);

@@ -25,3 +25,14 @@ The [saved-stencil flux evidence](T113/saved_stencil_flux.log) covers steps 1572
 There are no T113 launch or outcome records after 21:45. Both prior stiff-slab runs completed before 21:10. The serial run reproduced the original N=16 reference errors (Linf 0.3459469 and 0.2192507, ratio 1.578). With N=512 as the reference they are 0.3552995 and 0.2286032, ratio 1.554. The registered 3.5 criterion is missed. Successive L1 and Linf orders are both about 0.63 at the final refinement, so this sequence has not established stable second-order convergence. The fixture exited 0 on execution; that exit does not qualify the convergence gate. Smooth eigenmode and forced rollback evidence are needed before classifying the miss.
 
 [Serial stiff-slab log](T113/slab_refine_serial.log) and [MPI stiff-slab log](T113/slab_refine_mpi.log).
+
+## 23:05 continuation
+
+- **5A synthetic flux gate failed.** Both cut copies differ on the synthetic 1–4-solid suite. Maximum relative duplicate differences are 1.0884e-2 radial and 4.9607e-3 axial, above 1e-14. The axial fixture initially reached LipSource's full-column guard (exit 1); rerunning the source-free fixture with the source call omitted on all layouts allowed both axes to be evaluated. The saved production stencil passed separately.
+- **Static PVTE:** thick wall passed with zero normalized Linf and volume-weighted L1 across all compared layouts. Thin wall missed the 1e-10 gate (maximum normalized Linf 9.300e-7). The stationary gas-volume residual was zero in every table case.
+- **5B source helper:** high-kinetic-energy exact endpoint and inward trials passed on both boundaries and preserved U byte-for-byte. Both outward trials exited 1 with explicit source G-1 rejections. This fixture calls the production source validation helper on constructed inputs.
+- **Slab tests 2–3:** the stability-limited smooth runs passed in serial and MPI with final fixed-2, fixed-6 and adaptive ratios around 3.92, 4.01 and 3.83. The initial fixed-2 run was outside its stability interval. Serial/MPI forced stage-2 and nested rejection matched prescribed halves and nested halves exactly in owned U, V, flags and the restored clock. Depth exhaustion failed closed as intended. These are test-only RHS and forced-rejection hooks. The stiff-slab miss remains recorded above.
+- **Cold expansion:** both PVTE runs exited 0 at 0.01 ns. Minimum rho, pressure and saved temperature agreed exactly between one and 16 ranks (0.96282444, 0.02746047 and 99.34123 K).
+- **5E legacy trace value:** at the reviewed subnormal-risk triplet, the legacy limiter reconstructed -6.74336e-112 while normalized Van Leer gave +6.98846e-111. The fixture counted one risk candidate per evaluation.
+
+[Flux, static and cold checks](T113/synthetic_static_cold.txt) and [source, smooth, rollback and limiter logs](T113/targeted_checks.log).
