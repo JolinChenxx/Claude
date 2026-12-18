@@ -5,6 +5,7 @@
 #include "lip_glue.h"
 
 int lip_g_parabolic;
+unsigned long lip_g_cap_hits;
 unsigned long lip_g_retries, lip_g_depth, lip_g_plm[3];
 double *lip_g_kface, *lip_g_cuface;
 static unsigned long rejected, edge, below;
@@ -40,7 +41,7 @@ void lip_g_summary(void)
   for (int op=0;op<2;op++)
     for (size_t j=0;j<stage_slots[op];j++)
       if (rejected_stage[op][j]) printLog(" %s[%lu]=%lu",op?"RKL":"hydro/remap",(unsigned long)j,rejected_stage[op][j]);
-  printLog("\n");
+  printLog(" cap_hits=%lu\n", lip_g_cap_hits);
 }
 
 int lip_g_hydro_c2p(Data_Arr u, Data_Arr v, uint16_t ***flag, RBox *box, Grid *grid)

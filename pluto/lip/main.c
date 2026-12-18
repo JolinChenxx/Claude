@@ -588,8 +588,17 @@ double NextTimeStep (timeStep *Dts, Runtime *runtime, Grid *grid)
 
 #if (PARABOLIC_FLUX & SUPER_TIME_STEPPING) || \
     (PARABOLIC_FLUX & RK_LEGENDRE)
+#if (PARABOLIC_FLUX & RK_LEGENDRE) && EOS == PVTE_LAW
+   dt_par = runtime->cfl_par/Dts->invDt_par;
+   const double cap = runtime->rmax_par*dt_par;
+   if (dtnext > cap) {
+     dtnext = cap;
+     lip_g_cap_hits++;
+   }
+#else
    dt_par  = runtime->cfl_par/(2.0*Dts->invDt_par);
    dtnext *= MIN(1.0, runtime->rmax_par/(dt_hyp/dt_par));
+#endif
 #endif
 
 /* --------------------------------------------------------

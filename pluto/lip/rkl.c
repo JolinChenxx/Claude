@@ -249,7 +249,7 @@ static int rkl_trial (const Data *d, double dt, timeStep *Dts, Grid *grid)
 #if RKL_ORDER == 1  
   g_time = t0 + 0.5*tau*(s*s+s)*w1;
 #elif RKL_ORDER == 2
-  g_time = t0 + 0.25*tau*(s*s+s-2)*w1;
+  g_time = t0 + tau*w1/3.0;
 #endif
 
 /* --------------------------------------------------------
