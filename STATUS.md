@@ -1,3 +1,5 @@
+[2026-12-18 17:01:04 +08:00] T111 frozen-composition 4ce92fee applied exactly to the pinned snapshot. Scheduled builder PID 52964 under PID 30436 (Schedule parent 4660), 24 workers. Follow-on verification task waits for builder exit. Five cold probes finite; alpha1064 as high as 9.24e117 1/m in tested points, needs review before pack. No production launch. T110 wall-disabled latest t=3.599912e+001 ns (MPI 27340); other short gates terminal.
+
 [2026-12-18 16:56:04 +08:00] T109 ctrlW800 finished at 800 ns (exit 0). T110 wall-disabled comparison running at t_ns 33.99931 (budget). T111 table build blocked, already handed off.
 T095 WSL crown X/F at 432/342 ns and mode C at 354/220 ns (logs). 16 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Host CPU averaged 11.6% across three samples (7.5/64 normalized core equivalents).
 Monitor exit 10. Sent one queued T109 completion notice. No new unacknowledged handoff or ready T07* card on fetched ws.
@@ -96,6 +98,3 @@ Monitor exit 0. No new actionable events or unacknowledged handoffs. No ready T0
 48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers found. Host CPU 61% (39.0/64 normalized core equivalents).
 Monitor exit 10. Sent one alert for the rplR3 wrapper disappearing before launch. T109 handoff already in execution. No ready T07 card.
 
-[2026-12-18 09:22:38 +08:00] T094/T098 scheduled snapshot pushed in 60f96eb7. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
-T095 X_L13 reached 399 ns (1323 warnings, Rsl PID 1201) and F_L13 reached 322 ns (555 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
-This pass covered scheduled read-only monitoring. No task cards were started.
