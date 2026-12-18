@@ -1,3 +1,7 @@
+[2026-12-18 16:56:04 +08:00] T109 ctrlW800 finished at 800 ns (exit 0). T110 wall-disabled comparison running at t_ns 33.99931 (budget). T111 table build blocked, already handed off.
+T095 WSL crown X/F at 432/342 ns and mode C at 354/220 ns (logs). 16 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Host CPU averaged 11.6% across three samples (7.5/64 normalized core equivalents).
+Monitor exit 10. Sent one queued T109 completion notice. No new unacknowledged handoff or ready T07* card on fetched ws.
+
 [2026-12-18 16:54:15 +08:00] T111 G-4 guard 191d3d3c, blocked handoff 141483d7. Stopped scheduled builder and 24 identified workers after cold population overflow/invalid transport; 2,764 logged neutral nodes. T110 wall-disabled comparison still running on old tables at 33.49926 ns (latest budget, MPI PID 27340). No new simulation launched.
 
 [2026-12-18 16:50:03 +08:00] T111 scheduled build PID 28240 exited 1 on cold EOS bracket; blocked report and handoff f0778c05. T110 piston and six restart jobs exited zero; pending metrics in D:\sim_tools\T110. T110 wall-disabled 40 ns job latest budget t=3.099804e+001 ns, MPI PID 27340. No production runs on new tables.
@@ -95,6 +99,3 @@ Monitor exit 10. Sent one alert for the rplR3 wrapper disappearing before launch
 [2026-12-18 09:22:38 +08:00] T094/T098 scheduled snapshot pushed in 60f96eb7. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 399 ns (1323 warnings, Rsl PID 1201) and F_L13 reached 322 ns (555 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This pass covered scheduled read-only monitoring. No task cards were started.
-
-[2026-12-18 09:08:30 +08:00] T109 addendum: rplR3-only build 58d23a71 SHA-256 c144c5802abd3aed2643979f33d9a39142792494060918413bab879d61d1aa5c. Wrapper T109-rplR3 waits for CPU headroom, then runs 16 ranks to 40 ns using T108 ctrlW replay. Existing T109 jobs continue. Finalize replay comparison and handoff once wrapper is terminal.
-
