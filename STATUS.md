@@ -1,3 +1,5 @@
+[2026-12-18 20:31:20 +08:00] T113 G-5A through G-5E committed and both PVTE builds passed; serial high-K endpoint passed. Interim report b858908d. Saved moving stencil probe scheduled; 16-rank endpoint waits behind cap-gated T112 restarts.
+
 [2026-12-18 20:27:23 +08:00] T112 provisional diagnostics running. Latest budget t_ns (ns): ctrlG 30.9980, dryF_pc_G 30.4997, dryX_mC_G 30.4997, dryX_pc_G 30.4997. T113 G-5 implementation underway.
 64 live PLUTO ranks, 0 Windows imaging/benchmark workers, host CPU 55% (35.2/64 normalized core equivalents).
 Monitor exit 0 on verification. No new actionable event or unacknowledged handoff found, and no ready T07* card.
@@ -96,8 +98,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07+ ca
 [2026-12-18 13:25:47 +08:00] T109 diagnostics active. Latest budget t_ns ctrlW800 164.4876, dryX_pc2 256.9832. WSL crown X/F 418/331 ns and mode C 335/212 ns.
 32 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU averaged 32.1% across three samples (20.5/64 normalized core equivalents).
 Monitor exit 10 for unchanged rplR3 progress after the prior wrapper alert. No new actionable event, unacknowledged handoff or ready T07+ card.
-
-[2026-12-18 13:24:01 +08:00] T094/T098 scheduled snapshot pushed in f9939fb8. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
-T095 X_L13 reached 417 ns (1352 warnings, Rsl PID 1201) and F_L13 reached 331 ns (581 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
-This scheduled pass covered read-only monitoring of T094 and T095, so no task cards were started.
-
