@@ -1,3 +1,7 @@
+[2026-12-19 07:27:38 +08:00] T112 diagnostics: 16 Windows PLUTO ranks, dryX_mC_G budget t_ns 83.99967. T115 RKL gates completed and piston qualification is running (latest gate budgets t_ns 0.00001); X restart has yet to launch.
+T095/T114: four WSL crown workers at 501, 387, 421 and 245 ns (X_L13, F_L13, X_L13_mC and F_L13_mC, crown.log). No imaging or benchmark workers observed. Sampled host CPU averaged 8.3% (~5.3/64 physical-core equivalents).
+Fetched origin/ws at 3e35f178. No ready card or new unacknowledged handoff. Monitor exit 0, no new actionable event.
+
 [2026-12-19 07:25 +08:00] T115 G-6AB/D pushed at 3e35f178. G-6A serial/16 rank gates passed, as did 9,409 active flux/timestep records. Task Scheduler qualification PID 38608 is running; X 90 ns restart is conditional on the remaining gates.
 T114 refreshes remain scheduled; F L13 last observed 245 ns. T112 dryX_mC_G MPI PID 69836 remains at 83.99967 ns; existing monitor checks 84.10 ns or exit. No 800 ns launches.
 
@@ -103,7 +107,3 @@ Monitor exit 0. No new actionable event or handoff, and no ready T07* card eligi
 [2026-12-18 19:26:24 +08:00] T095 L13 crown X/F at 447/351 ns and mode C X/F at 367.9091/223.9444 ns (logs). No active budget.csv run. Latest completed solver budget T110 t_ns 40.00000. T111 corrected build and verification complete.
 0 live PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers. Host CPU averaged 12.9% across three samples (8.2/64 normalized core equivalents).
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card. Scheduled read-only pass, no cards started.
-
-[2026-12-18 19:21:54 +08:00] T094/T098 scheduled snapshot pushed in bdc11dc7. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
-T095 X_L13 reached 447 ns (1410 warnings, Rsl PID 1201) and F_L13 reached 350 ns (593 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching process. Warning counts are 104, 0, 0 and 2 in report order.
-The scheduled pass covered read-only T094 and T095 monitoring, so no task cards were started.
