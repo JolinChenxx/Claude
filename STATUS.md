@@ -1,3 +1,6 @@
+[2026-12-19 07:12:58 +08:00] T114 partial delivery pushed at 7775b1d2: X L13 composite, F L11 fallback, height ladder, metrics and ledger. Render finished; no new solver launches.
+WSL X_L13_mC PID 6980 at 420 ns, F_L13_mC PID 6982 at 245 ns. T112 dryX_mC_G MPI PID 69836 at 83.99967 ns; existing monitor checks 84.10 ns and exit. Further S-v1a work held for astra.
+
 [2026-12-19 07:06:32 +08:00] T113: 1676d5a9 step 3 failed (X G-2; both F G-5B); native split passed bitwise. T112 abort captured; handoff pushed to ws at 9237ca85.
 No 800 ns launch: T113 awaits review. Only observed Windows solver: T112 16 ranks (MPI PID 69836), previously reported dryX_mC_G budget 83.99967 ns.
 
@@ -107,7 +110,3 @@ Monitor exit 10 for unchanged completed T110 gate. No new actionable event, unac
 [2026-12-18 18:08:11 +08:00] T111 G-4 addendum 3 (4dcfa6a1) applied to historical builder. PID 52964 had already exited 0; its output is superseded.
 Corrected builder PID 68328 under Task Scheduler, 24 workers, prelaunch 32.4/128 busy logical CPU equivalents. Verifier waits on build and reports cold alpha1064, nec_thin and nec_trap maxima.
 Other jobs not modified in this directed pass.
-
-[2026-12-18 17:56:40 +08:00] T111 freeze199 build exited 0, follow-on verification failed. T095 crown X/F at 439/345 ns and mode C X/F at 360.9091/220.9550 ns (logs). Latest T110 gate budget t_ns 40.00000 (finished).
-0 PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers using 31.9/64 core equivalents (sampled CPU time).
-Monitor exit 10 for unchanged completed T109 ctrlW800 at 800 ns. Queued one T111 notice. No new handoff or executable ready card on fetched ws.
