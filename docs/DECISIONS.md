@@ -1979,3 +1979,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - The rplR3 queue wrapper died before the solver started. 109C load is 46%.
 - Ordered: launch rplR3 now; extract NaN diagnostics from the logs (cell, stage, dt limiter, distance to the wall); run deterministic restart replays with dense DBL output until each abort. No parameter changes.
 - No moving-wall fix will be written until the NaN cell is located.
+
+## 2026-12-18 12:50 — T109 NaN diagnostics reviewed (first pass)
+- dryX_mC2: 5024 ConsToPrim warnings, all at one cell, rank 2 (4,13), (r,z) = (12.75, 2.625) µm. It is a fluid cell face-adjacent to the wall and did not change at the last epoch. Warnings run from step 46957 to the abort at step 47045, nearly all in RKL stages (up to stage 44), so the heat-conduction super-step drives rhoe below zero. The final dump shows rho ≈ 3e-7 (code units), i.e. near vacuum.
+- dryF_pc2: PrimToCons hit E = NaN with T = 1.000 (no cell printed). At step 15000 there is Mach 44 and rho 2e-3 near the wall.
+- Conduction fluxes on wall faces are already zero (tc_flux.c, lip_wall_face). So the leading hypothesis is not heat leaking into the solid. It is a fluid cell beside the moving wall being evacuated to near vacuum, where κ/ρ is huge and the nonlinear RKL stages lose positivity. Not confirmed; waiting for the per-step series from the replays.
+- No fix until the replays confirm. The candidate fixes (to be PREREG'd as amendment G and reviewed by astra) are not chosen yet.
