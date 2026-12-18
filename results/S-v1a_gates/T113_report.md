@@ -36,3 +36,11 @@ There are no T113 launch or outcome records after 21:45. Both prior stiff-slab r
 - **5E legacy trace value:** at the reviewed subnormal-risk triplet, the legacy limiter reconstructed -6.74336e-112 while normalized Van Leer gave +6.98846e-111. The fixture counted one risk candidate per evaluation.
 
 [Flux, static and cold checks](T113/synthetic_static_cold.txt) and [source, smooth, rollback and limiter logs](T113/targeted_checks.log).
+
+## Mirror-loop correction and retest
+
+The original synthetic failure is confined to the four-solid run on the low side of the cut at transverse indices 36–37, for both RK stages. On the receiving rank, the solid-to-gas interface falls immediately before the first reconstructed halo. The mirror loop started at that halo and skipped the interface, leaving the adjacent solid primitive unmirrored. The fix starts the loop one index earlier and applies allocation bounds to both reflected-source directions.
+
+With the correction in the isolated fixture, every recorded synthetic 16-rank cut copy agreed exactly with the one-rank reference in both directions, for zero and moving walls, across 72 duplicated face/stage records per case. PVTE thin-wall pairs at 1, 2 and 16 ranks now have zero L1 and Linf. The [retest log](T113/mirror_retest.txt) records the comparisons. The corrected shifted-layout and thick-wall confirmation are still pending.
+
+Same-build disabled identity passed bitwise across both saved DBLs at one and 16 ranks. This fixture compares the inactive wall flux call with a runtime bypass of that call while keeping the other common solver code identical.
