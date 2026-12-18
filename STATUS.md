@@ -1,3 +1,7 @@
+[2026-12-18 19:26:24 +08:00] T095 L13 crown X/F at 447/351 ns and mode C X/F at 367.9091/223.9444 ns (logs). No active budget.csv run. Latest completed solver budget T110 t_ns 40.00000. T111 corrected build and verification complete.
+0 live PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers. Host CPU averaged 12.9% across three samples (8.2/64 normalized core equivalents).
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card. Scheduled read-only pass, no cards started.
+
 [2026-12-18 19:21:54 +08:00] T094/T098 scheduled snapshot pushed in bdc11dc7. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 447 ns (1410 warnings, Rsl PID 1201) and F_L13 reached 350 ns (593 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching process. Warning counts are 104, 0, 0 and 2 in report order.
 The scheduled pass covered read-only T094 and T095 monitoring, so no task cards were started.
@@ -95,5 +99,3 @@ Monitor exit 10 flagged the known dryX_mC2 lack of progress. No new actionable a
 [2026-12-18 12:25:13 +08:00] T109 diagnostic-only build SHA 8fe20ae1978d7d69d574bb0df750998c81b9759bb7533ab672f5a0e42556569d. Probe restart wrappers T109-probe_dryX_mC2 (dump 33) and T109-probe_dryF_pc2 (dump 17) active. Earlier direct rplR3 and X restart disappeared without terminal records. T109-rplR3-retry queued under 90% cap and preserves earlier artifacts. Collectors in D:\sim_tools\T109; mask and existing-DBL comparisons prepared locally. Other simulations left alone.
 
 [2026-12-18 12:19:02 +08:00] T109 original NaN diagnostics handed off in 9a62bc7c. Direct 16-rank launches: rplR3 PID 74684 at 24.999 ns budget, nan_dryX_mC2 PID 65084 at 82.784 ns solver log. nan_dryF_pc2 reproduced rank 4/5 NaNs at 45.132729 ns, MPI abort code 1; its three NPZs and excerpts are staged on disk for final publication after the other two jobs end. Collectors in D:\sim_tools\T109. Other simulations left alone.
-
-[2026-12-18 12:14:29 +08:00] T109: handed off two dry-run aborts. dryX_pc2 at 96.3532 ns (wall epoch), ctrlW800 at 90.99906 ns (budget). rplR3 queue wrapper died before launch; rplR3 has next launch priority and this was a status-only pass. T103 X/F 412/328 ns, mode C 328.9000/209.9474 ns. Host about 58.5/128 busy logical CPUs.
