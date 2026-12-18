@@ -1,3 +1,7 @@
+[2026-12-18 18:26:39 +08:00] T111 corrected freeze199 table build active with 24 workers and verifier waiting. T095 crown X/F 443/347 ns and mode C 362.9091/221.9500 ns (logs). Latest solver budget: T110 completed at t_ns 40.00000.
+0 PLUTO ranks, 0 imaging/benchmark workers, 4 WSL crown workers. Host CPU averaged 25.3% over three samples (16.2/64 normalized core equivalents).
+Monitor exit 10 for unchanged completed T110 gate. No new actionable event, unacknowledged handoff, or ready T07* card.
+
 [2026-12-18 18:08:11 +08:00] T111 G-4 addendum 3 (4dcfa6a1) applied to historical builder. PID 52964 had already exited 0; its output is superseded.
 Corrected builder PID 68328 under Task Scheduler, 24 workers, prelaunch 32.4/128 busy logical CPU equivalents. Verifier waits on build and reports cold alpha1064, nec_thin and nec_trap maxima.
 Other jobs not modified in this directed pass.
@@ -93,7 +97,3 @@ Monitor exit 0. Sent one crash alert to the main thread. No new handoff or ready
 [2026-12-18 11:25:34 +08:00] PlasmaPlume heartbeat. T109 running. Latest budget.csv t_ns ctrlW800 78.99964, dryX_mC2 83.49841, dryX_pc2 76.99942. WSL L13 crown.log X/F t_ns T095 408/326, T103 325/208.
 48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers identified. Host CPU sample 78% (49.9/64 normalized core equivalents).
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card.
-
-[2026-12-18 11:22:38 +08:00] T094/T098 scheduled snapshot pushed in 43be8b0c. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
-T095 X_L13 reached 408 ns (1338 warnings, Rsl PID 1201) and F_L13 reached 326 ns (567 warnings, Rsl PID 1202). The four L12 runs were at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
-This scheduled pass covered read-only monitoring of T094 and T095, so no task cards were started.
