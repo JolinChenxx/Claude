@@ -12,6 +12,7 @@
  * Budgets (J, kg) are accumulated per rank and written by lip_analysis() to budget.csv; the surface
  * transmission I_surf/I_top(t, r) is appended to surftrans_<rank>.txt for the Picard iteration. */
 #include "lip_glue.h"
+#include "lip_g.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -556,7 +557,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       }
       B[4] += dE_rad * dV;
       q_las[j][i] = ql; q_rad[j][i] = dE_rad / dt_SI;
-      double m = rho, mY = rho * Y, pz = rho * vz, pr = rho * vr;   /* P1 polish: radial momentum tracked too */
+      double m = rho, mY = rho * v[TRC], pz = rho * vz, pr = rho * vr;   /* P1 polish: radial momentum tracked too */
       double E = rhoe + 0.5 * rho * (vr * vr + vz * vz) + (ql * dt_SI - dE_rad);
 #if THERMAL_CONDUCTION != NO
       /* v1: conductive exchange between the first gas cell and the target surface at T_s(t,r) (one-way):
@@ -758,7 +759,16 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       (void)m_pre_drop;
       double rhoe_new = E - 0.5 * m * (vr_new * vr_new + vz_new * vz_new);
       double Y_new = mY / m, T_new;
-      lip_eos_T_from_e(&lip_eos, m, rhoe_new / m, Y_new, &T_new);
+      double source_u[NVAR] = {0.};
+      source_u[RHO] = m / LIP_RHO_SI;
+      source_u[MX1] = pr / (LIP_RHO_SI * LIP_VEL_SI);
+      source_u[MX2] = pz / (LIP_RHO_SI * LIP_VEL_SI);
+      source_u[MX3] = source_u[RHO] * v[VX3];
+      source_u[ENG] = E / LIP_PRS_SI + 0.5 * source_u[MX3] * v[VX3];
+      int scalar;
+      NSCL_LOOP(scalar) source_u[scalar] = rho * v[scalar] / LIP_RHO_SI;
+      source_u[TRC] = mY / LIP_RHO_SI;
+      lip_g_source_temperature(source_u, &T_new, i, j, grid);
 #if NTRACER > 1
       if (g_inputParam[BD_ON] > 0.5) {
         /* v1m: tracer 2 is the EXCESS electron number per Cu-atom mass above LTE, x = (n_e - n_e,LTE) m_Cu / rho, and it
@@ -783,7 +793,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         }
         if (dEx != 0.0) {
           rhoe_new -= dEx;
-          lip_eos_T_from_e(&lip_eos, m, rhoe_new / m, Y_new, &T_new);
+          source_u[ENG] -= dEx / LIP_PRS_SI;
+          lip_g_source_temperature(source_u, &T_new, i, j, grid);
         }
         B_bd[0] += dEx * dV;
         d->Vc[TRC + 1][k][j][i] = (Ex_old + dEx) / chiJ_bd * mCu_bd / m;   /* exact: store / (chi rho / m_Cu) */

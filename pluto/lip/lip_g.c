@@ -57,7 +57,7 @@ int lip_g_hydro_c2p(Data_Arr u, Data_Arr v, uint16_t ***flag, RBox *box, Grid *g
 /* EOS inversion flags the lower endpoint. Distinguish it from a state
  * outside the table by checking the same interpolated endpoint values. */
 static int table_temperature(const double *v, double value, int pressure,
-                             double *T, int *at_edge, int *out_below)
+                             double energy_tol, double *T, int *at_edge, int *out_below)
 {
   lip_init();
   const LipTable *tab=&lip_eos.tab;
@@ -73,7 +73,7 @@ static int table_temperature(const double *v, double value, int pressure,
   if (status==1 || status==2) {
     const double limit=status==1 ? lo : hi;
     const double endpoint=pressure ? lip_eos_p(&lip_eos,rho,limit,y) : lip_eos_e(&lip_eos,rho,limit,y);
-    if (fabs(value-endpoint)>eps*endpoint) {
+    if (fabs(value-endpoint)>MAX(eps*endpoint, energy_tol)) {
       *out_below=status==1;
       return 0;
     }
@@ -92,7 +92,7 @@ int lip_g_pressure_temperature(const double *v, double *temperature)
 #if NTRACER > 0
   if (v[TRC]<-1.e-12 || v[TRC]>1.+1.e-12) return 0;
 #endif
-  return table_temperature(v,v[PRS]*LIP_PRS_SI,1,temperature,&endpoint,&low);
+  return table_temperature(v,v[PRS]*LIP_PRS_SI,1,0.,temperature,&endpoint,&low);
 }
 
 int lip_g_pressure_state(const double *v)
@@ -101,7 +101,7 @@ int lip_g_pressure_state(const double *v)
   return lip_g_pressure_temperature(v,&temperature);
 }
 
-static const char *convert(const double *u, double *v)
+static const char *convert(const double *u, double *v, double *temperature)
 {
   for (int n=0;n<NVAR;n++) if (!isfinite(u[n])) return "nonfinite U";
   const double rho=u[RHO];
@@ -122,14 +122,31 @@ static const char *convert(const double *u, double *v)
 #endif
   double T;
   int endpoint, low;
-  if (!table_temperature(v,rhoe*LIP_PRS_SI/(rho*LIP_RHO_SI),0,&T,&endpoint,&low)) {
+  const double to_si = LIP_PRS_SI/(rho*LIP_RHO_SI);
+  const double uncertainty = 32*DBL_EPSILON*(fabs(u[ENG])+kin)*to_si;
+  if (!table_temperature(v,rhoe*to_si,0,uncertainty,&T,&endpoint,&low)) {
     below += low;
     return low ? "below EOS range" : "EOS inversion or upper range";
   }
   v[PRS]=Pressure(v,T);
   if (!(v[PRS]>0.) || !isfinite(v[PRS])) return "invalid EOS pressure";
   edge += endpoint;
+  *temperature = T;
   return NULL;
+}
+
+void lip_g_source_temperature(const double *u, double *temperature, int i, int j, Grid *grid)
+{
+  double candidate[NVAR];
+  const char *reason = convert(u, candidate, temperature);
+  if (!reason) return;
+  rejected++;
+  printLog("! Amendment G-1 reject operator=source rank=%d step=%ld stage=%d cell=(%d,%d) r=%.17g z=%.17g reason=%s raw U:",
+           prank, g_stepNumber, g_intStage, i, j, grid->x[IDIR][i], grid->x[JDIR][j], reason);
+  for (int n = 0; n < NVAR; n++) printLog(" %.17g", u[n]);
+  printLog("\n");
+  lip_g_summary();
+  QUIT_PLUTO(1);
 }
 
 int lip_g_convert_array(double **u, double **v, int beg, int end, uint16_t *flag)
@@ -138,7 +155,8 @@ int lip_g_convert_array(double **u, double **v, int beg, int end, uint16_t *flag
   for (int i=beg;i<=end;i++) {
     /* Convert into scratch space so a rejected cell leaves both U and V intact. */
     double candidate[NVAR];
-    const char *reason=convert(u[i],candidate);
+    double temperature;
+    const char *reason=convert(u[i],candidate,&temperature);
     if (reason) {
       flag[i] |= FLAG_CONS2PRIM_FAIL;
       ifail=1;
