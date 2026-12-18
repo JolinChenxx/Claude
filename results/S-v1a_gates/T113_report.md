@@ -62,3 +62,8 @@ The corrected production builds exited 0. MPI SHA-256 7989cdfb469283d6e3c8675692
 ### 2026-12-18T23:24:56+08:00 scheduled results
 
 - piston_adv_1000_native: exit 0; final stored t=5.000000e-001 ns, step 1627.
+
+### 2026-12-18T23:30:38+08:00 scheduled results
+
+- g5_mirror_native_uninterrupted: exit 0; final stored t=2.027369e+001 ns, step 294.
+  [Per-rank counters and warnings](T113/g5_mirror_native_uninterrupted.log).
