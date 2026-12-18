@@ -1,0 +1,12 @@
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_1.bin
+! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 3649 (stage = 3); [i,j = 3, 5], [x1,x2 =  6.250000, 0.625000]
+> S-v1a replay: straddle at ring i=4, t=29.0591: 3.399e-024 kg moved to j=6
+! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 3767 (stage = 2); [i,j = 4, 5], [x1,x2 =  6.750000, 0.625000]
+! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 3767 (stage = 3); [i,j = 4, 5], [x1,x2 =  6.750000, 0.625000]
+> S-v1a replay: straddle at ring i=5, t=35.6264: 2.718e-023 kg moved to j=7
+! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 8187 (stage = 4); [i,j = 5, 6], [x1,x2 =  7.250000, 0.875000]
+> S-v1a replay: straddle at ring i=6, t=35.7928: 2.143e-023 kg moved to j=7
+! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 8323 (stage = 3); [i,j = 6, 6], [x1,x2 =  7.750000, 0.875000]
+! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 8323 (stage = 4); [i,j = 6, 6], [x1,x2 =  7.750000, 0.875000]
+> S-v1a replay: straddle at ring i=7, t=35.9606: 2.247e-024 kg moved to j=7
+> Elapsed time              0d:0h:44m:59s

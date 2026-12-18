@@ -26,3 +26,24 @@ The [rank-log excerpts](T109/rplR2_diagnostics.log) include the replay messages,
 - **dryX_mC2:** Rank 2 first warned at step 46957, stage 25, at local cell (4,13), (r,z) = (12.75,2.625) um. At step 47045, stage 3 it reported negative energy and then an energy NaN at that cell. In the committed frame 84 the cell was fluid and face-adjacent to solid in both the raw VOF mask and reconstructed union. Its state did not change at the last epoch. The committed epoch time was 84.1007025080 ns.
 - **T107 comparison:** dryF_pc hit negative energy followed by an energy NaN at step 27866, stage 10, at (11.75,3.375) um, rank 1. The dryX_mC2 failure is 1.0 um farther out and 0.75 um lower. The dryF_pc2 failure lacks coordinates for a spatial comparison and originates in PrimToCons.
 - The case directories contain the final 80 lines per aborting rank, all original ConsToPrim messages, the last three phase-1 wall epochs (solid counts reconstructed from the run's wall table and control crater), and dt for the final 50 steps inferred from consecutive epoch start times. The aborting step has no following epoch, so its dt is unavailable from the original logs. No LIP_LIM kind was logged within those 50-step windows.
+
+## Scheduled diagnostic replays and rplR3
+
+All three scheduler-managed MPI jobs recorded exit codes. The instrumented X and F restarts reproduced their original aborts at the same steps and times. Every shared wall-epoch timestamp matched exactly.
+
+| Replay | MPI PID | Exit | Final step | Final solver t (ns) |
+|---|---:|---:|---:|---:|
+| X, dump 33 | 7228 | 1 | 47045 | 84.10070250802428 |
+| F, dump 17 | 71592 | 1 | 15672 | 45.13272935163317 |
+| rplR3, build 58d23a71 | 68620 | 0 | 11459 | 40 |
+
+- X: rank 2 reported negative energy at stage 3, local cell (4,13), (12.75,2.625) um, followed by the original NaN abort. The [3x3 series](T109/nan_dryX_mC2/probe_cell_series.csv) spans all 239 steps from 46807 through 47045. The frame-84 mask and last three DBLs converted to NPZ are in the same directory.
+- F: rank 5 local (3,5) and rank 4 local (15,5) reported the same (31.25,0.625) um location in the X1 sweep at stage 2, with rho = -1.7889587997851897e-5, prs = NaN and T = 1. The reconstructed cell is fluid. The [3x3 series](T109/nan_dryF_pc2/probe_cell_series.csv) spans steps 15522 through 15672. The rank-local NaN print, frame-45 mask (including a validity array for out-of-domain locations), last three snapshots and logs are in the same directory.
+- The probe series records cell primitives and the committed solid flag at step entry. Nrkl is recorded where RKL reached the stage-count calculation, so it may be blank if an abort preceded that calculation. The 100-step probe minima use fluid cells at Manhattan distance at most two from solid. Existing dryX_pc2 and ctrlW800 DBLs provide snapshot comparisons at their original cadence in [near_wall_existing_dbl.csv](T109/nan_dryX_mC2/near_wall_existing_dbl.csv).
+
+rplR3 took 44m 59s of PLUTO elapsed time. Four straddle redirects totalled 5.4256e-23 kg from the rounded log values. The [40 ns per-field comparison](T109/rplR3_comparison.csv) uses max absolute delta divided by max absolute ctrlW value. The largest normalised field delta was 1.55728e-4 (tr1).
+
+| 40 ns budget | M_src (kg) | E_src (J) | M_Cu (kg) |
+|---|---:|---:|---:|
+| T108 ctrlW | 5.9442112289e-14 | 3.8366454185e-9 | 5.9439408010e-14 |
+| rplR3 | 5.9442206524e-14 | 3.8382486299e-9 | 5.9439495244e-14 |
