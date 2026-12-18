@@ -47,15 +47,17 @@ static double B[9];   /* budget: inc, gas_abs, targ_abs, esc, rad, rad_limited, 
    read:  the same files (LIP_REPLAY_DIR, same -dec) are replayed: each call injects, per ring, the recorded amounts
           integrated over the overlap of [tau, tau + dt] with the recorded intervals (totals preserved). Back-pressure
           gating, PE normalisation and admission caps are NOT re-evaluated. evap_now keeps its meaning (replayed mass > 0).
-          A replayed amount > 0 on a floor cell that is solid (covered) aborts the run (pair invalid), except a straddle
-          (T108 rplR, 12-18): every contributing record began before this call's tau (the control saw the ring open at its
-          step start, the replay step starts after the cover time; dt sequences differ at roundoff). A straddle amount is
-          injected into the first open cell above in the same column (totals preserved) and booked in lip_replay_redir. */
+          A replayed amount on a covered floor ring is a cover straddle (T108/T109 rplR, 12-18: the replay and control step
+          boundaries differ, so the control's last open-ring record overlaps a replay step that starts after the cover
+          time). It is injected into the first open cell above in the same column (totals preserved) and booked in
+          lip_replay_redir. A real geometry conflict is persistent: the run aborts (pair invalid) if one ring is redirected
+          in more than RP_REDIR_MAX consecutive calls, or if its column has no open cell. */
+#define RP_REDIR_MAX 4
 static int    rp_mode = -1;                     /* 0 off, 1 write, 2 read */
 static FILE  *rp_fp = NULL;
 static double rp_tau = 0.0;
 static double *rp_m = NULL, *rp_E = NULL, *rp_pz = NULL;   /* per local column i: this call's amounts */
-static int    *rp_late = NULL;                  /* read: 1 if a contributing record starts at or after this call's tau */
+static int    *rp_redir_n = NULL;               /* read: consecutive calls in which ring i was redirected */
 double lip_replay_redir[2] = {0.0, 0.0};        /* read: straddle mass (kg) and energy (J) moved up past a covered floor cell */
 typedef struct { double t0, dt; int n; int *ig; double *m, *E, *pz; } RpRec;
 static RpRec *rp_rec = NULL; static long rp_nrec = 0, rp_cur = 0;
@@ -68,8 +70,8 @@ static void replay_init(Grid *grid)
   if (rp_mode == -2) { printLog("! LIP_REPLAY must be write or read\n"); QUIT_PLUTO(1); }
   if (rp_mode == 0) return;
   rp_m = ARRAY_1D(NX1_TOT, double); rp_E = ARRAY_1D(NX1_TOT, double); rp_pz = ARRAY_1D(NX1_TOT, double);
-  rp_late = ARRAY_1D(NX1_TOT, int);
-  for (int i = 0; i < NX1_TOT; i++) rp_late[i] = 0;
+  rp_redir_n = ARRAY_1D(NX1_TOT, int);
+  for (int i = 0; i < NX1_TOT; i++) rp_redir_n[i] = 0;
   char fn[1024]; const char *dir = getenv("LIP_REPLAY_DIR");
   snprintf(fn, sizeof fn, "%s/replay_%d.bin", (rp_mode == 2 && dir) ? dir : ".", prank);
   int hdr[4] = {0x52504C31, grid->nproc[IDIR], grid->beg[IDIR], grid->np_int[IDIR]};
@@ -104,7 +106,7 @@ static void replay_init(Grid *grid)
 /* read mode: fill rp_m/E/pz for [rp_tau, rp_tau + dtau] by overlap integration */
 static void replay_fetch(Grid *grid, double dtau)
 {
-  for (int i = 0; i < NX1_TOT; i++) { rp_m[i] = rp_E[i] = rp_pz[i] = 0.0; rp_late[i] = 0; }
+  for (int i = 0; i < NX1_TOT; i++) rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
   double a = rp_tau, b = rp_tau + dtau;
   while (rp_cur < rp_nrec && rp_rec[rp_cur].t0 + rp_rec[rp_cur].dt <= a) rp_cur++;
   for (long q = rp_cur; q < rp_nrec && rp_rec[q].t0 < b; q++) {
@@ -116,7 +118,6 @@ static void replay_fetch(Grid *grid, double dtau)
       int i = r->ig[n] - grid->beg[IDIR] + IBEG;
       if (i < IBEG || i > IEND) continue;
       rp_m[i] += f * r->m[n]; rp_E[i] += f * r->E[n]; rp_pz[i] += f * r->pz[n];
-      if (r->m[n] > 0.0 && r->t0 >= a) rp_late[i] = 1;
     }
   }
 }
@@ -526,13 +527,14 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       int nv;
       if (lip_solid_ij(grid, i, j)) {
         if (rp_mode == 2 && j == JBEG && (rp_m[i] > 0.0 || rp_E[i] != 0.0 || rp_pz[i] != 0.0)) {   /* S-v1a: replayed source on a covered cell */
-          if (rp_late[i] || rp_m[i] <= 0.0) {
+          if (++rp_redir_n[i] > RP_REDIR_MAX || rp_m[i] <= 0.0) {
             lip_replay_covered++;
-            printLog("! S-v1a replay: active floor ring i=%d covered at t=%g (pair invalid)\n", i, g_time); QUIT_PLUTO(1);
+            printLog("! S-v1a replay: active floor ring i=%d covered at t=%g for %d calls, m=%.3e (pair invalid)\n",
+                     i, g_time, rp_redir_n[i], rp_m[i]); QUIT_PLUTO(1);
           }
           rp_cm = rp_m[i]; rp_cE = rp_E[i]; rp_cpz = rp_pz[i];          /* straddle: carry up the column */
           rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
-        }
+        } else if (rp_mode == 2 && j == JBEG) rp_redir_n[i] = 0;
         q_las[j][i] = q_rad[j][i] = 0.0; continue;                     /* v1x4: no sources in walls */
       }
       NVAR_LOOP(nv) v[nv] = d->Vc[nv][k][j][i];
@@ -589,6 +591,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       int evap_now = 0;
       if (rp_mode == 2 && j == JBEG && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
         pw_cell[i] = v[PRS] * LIP_PRS_SI;
+        rp_redir_n[i] = 0;
         if (rp_m[i] > 0.0) evap_now = 1;
         m += rp_m[i] / dV; mY += rp_m[i] / dV; E += rp_E[i] / dV; pz += rp_pz[i] / dV;
         B[6] += rp_m[i]; B[7] += rp_E[i]; if (rp_pz[i] != 0.0) B_mom[0] += rp_pz[i];
