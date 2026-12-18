@@ -1,3 +1,5 @@
+[2026-12-18 12:14:29 +08:00] T109: handed off two dry-run aborts. dryX_pc2 at 96.3532 ns (wall epoch), ctrlW800 at 90.99906 ns (budget). rplR3 queue wrapper died before launch; rplR3 has next launch priority and this was a status-only pass. T103 X/F 412/328 ns, mode C 328.9000/209.9474 ns. Host about 58.5/128 busy logical CPUs.
+
 [2026-12-18 11:55:45 +08:00] T109 runs ctrlW800 and dryX_pc2 advancing at budget t_ns 84.99978 and 85.49835. dryX_mC2 aborted near 84.10 ns (exit 1, last budget 83.99891). WSL crown.log X/F t_ns T095 411/328 and T103 327/209.
 32 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU sample 67% (42.9/64 normalized core equivalents).
 Monitor exit 0. Sent one crash alert to the main thread. No new handoff or ready card.
@@ -110,6 +112,3 @@ Monitor exit 0. Inbox unchanged and no ready card on origin/ws. No alert queued.
 Latest budget.csv t_ns for T107 dryX_mC and dryX_pc were 85.99969 and 286.99760. Latest crown.log X/F t_ns were 370/305 for T095 and 286/185 for T103. T108 replay awaits review after the previously reported rplR abort.
 Monitor exit 0. Inbox unchanged and no ready card on origin/ws. No alert queued.
 
-[2026-12-18 01:24:24 +08:00] PlasmaPlume heartbeat. T107 dry runs have 32 live PLUTO ranks. T095/T103 L13 have four WSL crown workers. Imaging and benchmark workers 0. Sampled host CPU 53% (33.9/64 physical-core equivalents).
-Latest t_ns from budget.csv for T107 dryX_mC and dryX_pc were 85.49912 and 186.49520. Crown.log X/F t_ns for T095 and T103 were 368/305 and 284/184. T108 replay awaits review after the previously reported rplR abort.
-Monitor exit 0. Inbox unchanged and no ready card on origin/ws. No alert queued.
