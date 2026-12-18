@@ -1,3 +1,7 @@
+[2026-12-18 12:26:00 +08:00] T109 diagnostics active. Latest budget t_ns ctrlW800 9.449688e+001, dryX_pc2 1.079987e+002, rplR3 26.49969 (retry queued). The two NaN probes have no budget rows yet. WSL crown X/F t_ns 413/329 and mode C 330/210.
+64 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU averaged 31.5% across three samples (20.2/64 normalized core equivalents).
+Monitor exit 10 flagged the known dryX_mC2 lack of progress. No new actionable alert, unacknowledged handoff or ready T07 card.
+
 [2026-12-18 12:25:13 +08:00] T109 diagnostic-only build SHA 8fe20ae1978d7d69d574bb0df750998c81b9759bb7533ab672f5a0e42556569d. Probe restart wrappers T109-probe_dryX_mC2 (dump 33) and T109-probe_dryF_pc2 (dump 17) active. Earlier direct rplR3 and X restart disappeared without terminal records. T109-rplR3-retry queued under 90% cap and preserves earlier artifacts. Collectors in D:\sim_tools\T109; mask and existing-DBL comparisons prepared locally. Other simulations left alone.
 
 [2026-12-18 12:19:02 +08:00] T109 original NaN diagnostics handed off in 9a62bc7c. Direct 16-rank launches: rplR3 PID 74684 at 24.999 ns budget, nan_dryX_mC2 PID 65084 at 82.784 ns solver log. nan_dryF_pc2 reproduced rank 4/5 NaNs at 45.132729 ns, MPI abort code 1; its three NPZs and excerpts are staged on disk for final publication after the other two jobs end. Collectors in D:\sim_tools\T109. Other simulations left alone.
@@ -103,8 +107,3 @@ Monitor exit 0. Inbox unchanged and no ready card on fetched ws. No alert queued
 [2026-12-18 03:21:34 +08:00] T094/T098 scheduled snapshot pushed in 09ca70b3. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 375 ns (1265 warnings, Rsl PID 1201) and F_L13 reached 309 ns (516 warnings, Rsl PID 1202). All four L12 runs are at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This scheduled pass was scoped to read-only simulation monitoring.
-
-[2026-12-18 02:55:07 +08:00] PlasmaPlume heartbeat. T107 dry runs have 32 PLUTO ranks. T095/T103 L13 have four WSL crown workers. Imaging and benchmark workers 0. Two-second host CPU sample 89.3% (57.2/64 normalized physical-core equivalents).
-Latest budget.csv t_ns for T107 dryX_mC and dryX_pc were 86.99987 and 570.4977. Crown.log X/F t_ns were 373/308 for T095 and 289/187 for T103. T108 awaits review after the previously reported replay abort.
-Monitor exit 0. Inbox unchanged and no ready card on fetched ws. No alert queued.
-
