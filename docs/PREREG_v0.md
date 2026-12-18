@@ -1457,3 +1457,49 @@ The maximum fallback distance (cells) is recorded. A group still unresolved abor
   - **(b) Thin stationary walls.** Table-on is compared against itself across decompositions (≤ 1e-10). Its difference from legacy is reported, not gated.
 
 **3. Decomposition rule.** A rank must own at least NGHOST cells in each decomposed direction (astra 1217-E). MPI gate runs use at least 32 radial cells.
+
+### S-v1a amendment F (2026-12-18 ~17:20 UTC+8, after astra 1218-G; registers two engineering rules already in code, before any scored run)
+**1. Replay straddle (lip_glue.c, 58d23a71).** In read mode a replay record can fall on a floor ring that the legacy ring wall covers at the replay step, because the replay and control step sequences differ by roundoff-driven dt.
+- The amount is moved to the first open cell above, in the same column, and booked.
+- The run aborts if a ring stays covered for more than 4 consecutive calls, or if its column has no open cell.
+- **Validity rule for scoring.** Each straddle event must also be verified against the control's own open intervals. The event is a clock shift only if the control had that ring open during the record's [t0, t0+dt] for at least part of the interval, and the cover started less than one control step before the replay step. Any other event is a genuine source conflict and invalidates the pair (PREREG S-v1a item 4).
+- Required audit: per-ring and per-time mass, energy and axial impulse of all straddles, and a check that every replay stream covers its interval completely and contiguously, with identical grid, decomposition and input hashes.
+
+**2. Droplet parcel weights (ed049fa6).** The v1j drop_W and v1r par_W weights sum only over cells that the update loop sources, i.e. solid cells are skipped.
+
+### S-v1a amendment G: common numerical safeguards (2026-12-18 ~17:20 UTC+8, after T109 NaN aborts and astra 1218-G; frozen before implementation)
+**Status.** Scoring of S-v1a is on hold. ctrlW800 does not qualify as the paired control: it logged 9.65e7 ConsToPrim T_CUT_RHOE messages, it has cold cells below 200 K, and its energy repairs are unbooked. It stays as engineering evidence. All rules below apply identically to both arms. Any rule that changes the control requires a fresh write-mode control, a new replay stream and re-run gates.
+
+**G-1 PVTE guard (common).**
+- Before any repair, every hydro and parabolic stage checks: finite U; ρ > 0; internal energy after kinetic subtraction; the EOS inversion status; and 0 ≤ ρY ≤ ρ (roundoff tolerance 1e-12 relative).
+- The undefined gmm1 read for non-IDEAL EOS on E < 0 (Src/HD/mappers.c) is removed. An invalid state is rejected, never silently rewritten.
+- A valid state at an exact table endpoint is distinguished from a below-range state; both are counted.
+- Every event logs the operator, cell, stage, raw state and attempted correction.
+- No accepted repair may change mass, Cu, momentum or energy. Rejected trials are reported separately.
+
+**G-2 Positive parabolic (RKL) update (common).**
+- The stage count uses the receiving-cell explicit rate Σ A_f κ_f / (V ρ c_v Δx_cc) over open faces, plus the matching Cu diffusion bound, with the global maximum.
+- On an inadmissible stage, the whole pre-RKL state is restored on all ranks, the parabolic interval is bisected, the coefficients are recomputed, and both halves are retried.
+- LipSource is applied once and the geometry stays fixed. The run fails closed after 8 bisections (≥ 1/256 of the interval) or on no representable progress.
+- Fluxes: one matched (ρY, E) flux per internal face, including dh·F_Y; zero flux on wall faces. There is no local freeze, clipping or energy credit.
+
+**G-3 Bounded PLM faces (common).**
+- After limiting and thin-wall handling, and before the final mirrors and PrimToCons, each gas cell's two faces are tested against the centre-to-neighbour intervals for ρ, p and Cu fraction, and for PVTE admissibility.
+- On a violation, both faces of that cell are set to the centre value for all primitives.
+- The rule applies identically to reconstructed halo cells in both directions. An invalid centre is rejected.
+- Only shared Riemann fluxes change, so internal conservation is pairwise. Activations are counted by direction and site.
+
+**Thermodynamic coverage (report, not repaired).**
+- Count states below the EOS table (ρ < 1e-5 kg/m³ or T < 200 K) separately from inversion failures, by time and region.
+- If the resolved flow needs these states, a wider validated EOS and transport range must be registered before scoring. Table clamping is not presented as physics.
+
+**Rejected:** G1 (production mass floor). **Deferred:** pocket flattening (G2) and mesh smoothing (G4). Each is revisited only if G-1 to G-3 fail.
+
+**Acceptance (engineering, before any new pair).**
+1. Unit tests: negative-E PVTE rejection, both table edges, nonfinite input, Cu bounds.
+2. RKL: insulated high-contrast diffusion and cold-expansion tests, timestep halving, and the 46957 / 47045 restart.
+3. PLM: the F triplet with the rank cut moved off the grid jump, and the 45.13 ns restart.
+4. Re-run: the static, thin-wall MPI, piston and restart gates (amendment E), and the same-build wall-disabled bitwise check.
+5. Fresh ctrl (write mode) and dry X_mC, X_pc and F_pc through 800 ns, with zero accepted invalid states.
+
+**M2 consequence.** If acceptance 1–5 is not complete by 12-20 12:00 UTC+8, the M2 package uses fallback tier 2 (the mode C composites plus the heating and Cu-source ledger). S-v1a is then reported as engineering status, unscored.
