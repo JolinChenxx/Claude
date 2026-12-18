@@ -11,6 +11,41 @@ double *lip_g_kface, *lip_g_cuface;
 static unsigned long rejected, edge, below;
 static unsigned long *rejected_stage[2];
 static size_t stage_slots[2];
+static FILE *audit;
+static long *plm_last[3];
+
+void lip_g_audit(const char *action, const char *op, const char *reason,
+                 int i, int j, int k, const double *state)
+{
+  if (!audit) {
+    char name[64];
+    snprintf(name, sizeof name, "g_audit_%d.csv", prank);
+    audit = fopen(name, "a");
+    if (!audit) QUIT_PLUTO(1);
+    setvbuf(audit, NULL, _IOLBF, 0);
+  }
+  fprintf(audit, "%ld,%.17g,%d,%d,%d,%d,%d,%s,%s,%s",
+          g_stepNumber, g_time, g_intStage, g_dir, i, j, k, op, action, reason);
+  if (state) for (int n = 0; n < NVAR; n++) fprintf(audit, ",%.17g", state[n]);
+  fputc('\n', audit);
+}
+
+void lip_g_plm_event(int i, int j, int k, const char *reason)
+{
+  lip_g_audit("flatten", "PLM", reason, i, j, k, NULL);
+  if (i < IBEG || i > IEND || j < JBEG || j > JEND || k < KBEG || k > KEND) return;
+  if (!plm_last[g_dir]) {
+    size_t size = (size_t)NX1_TOT * NX2_TOT * NX3_TOT;
+    plm_last[g_dir] = malloc(size * sizeof(long));
+    if (!plm_last[g_dir]) QUIT_PLUTO(1);
+    for (size_t q = 0; q < size; q++) plm_last[g_dir][q] = -1;
+  }
+  long *last = &plm_last[g_dir][((size_t)k * NX2_TOT + j) * NX1_TOT + i];
+  if (*last != g_stepNumber) {
+    *last = g_stepNumber;
+    lip_g_plm[g_dir]++;
+  }
+}
 
 static void reject(int i, const double *u, const char *reason)
 {
@@ -25,6 +60,9 @@ static void reject(int i, const double *u, const char *reason)
     stage_slots[op] = size;
   }
   rejected_stage[op][stage]++;
+  lip_g_audit("reject", op ? "RKL" : "hydro/remap", reason,
+              g_dir == IDIR ? i : g_i, g_dir == JDIR ? i : g_j,
+              g_dir == KDIR ? i : g_k, u);
   if (++rejected <= 20) {
     printLog("! Amendment G-1 reject operator=%s rank=%d step=%ld stage=%d reason=%s raw U:",
              op ? "RKL" : "hydro/remap", prank, g_stepNumber, g_intStage, reason);
@@ -142,6 +180,7 @@ void lip_g_source_temperature(const double *u, double *temperature, int i, int j
   const char *reason = convert(u, candidate, temperature);
   if (!reason) return;
   rejected++;
+  lip_g_audit("reject", "source", reason, i, j, KBEG, u);
   printLog("! Amendment G-1 reject operator=source rank=%d step=%ld stage=%d cell=(%d,%d) r=%.17g z=%.17g reason=%s raw U:",
            prank, g_stepNumber, g_intStage, i, j, grid->x[IDIR][i], grid->x[JDIR][j], reason);
   for (int n = 0; n < NVAR; n++) printLog(" %.17g", u[n]);

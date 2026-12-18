@@ -348,6 +348,7 @@ static void rkl_interval(const Data *d, double dt, timeStep *Dts, Grid *grid,
       q++;
     }
     g_time=time;
+    lip_g_audit("restore", "RKL", "collective interval rollback", -1, -1, -1, NULL);
     const double half=0.5*dt;
     if (rkl_stage_invalid(d->Uc,d,box,grid) || depth>=8 ||
         time+half<=time || time+dt<=time+half) {

@@ -57,6 +57,8 @@ void PrimToCons (double **uprim, double **ucons, int ibeg, int iend)
     u[ENG] = 0.5*rho*u[ENG] + v[PRS]/gmm1;
     #elif EOS == PVTE_LAW
     if (!lip_g_pressure_temperature(v,&T)) {
+      lip_g_audit("reject", "PrimToCons", "inadmissible primitive", g_dir == IDIR ? i : g_i,
+                  g_dir == JDIR ? i : g_j, g_dir == KDIR ? i : g_k, v);
       printLog("! Amendment G-1: rejecting PrimToCons input step=%ld stage=%d rho=%.17g p=%.17g",
                g_stepNumber,g_intStage,v[RHO],v[PRS]);
       Where(i,NULL);

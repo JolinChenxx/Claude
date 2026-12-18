@@ -122,6 +122,29 @@ static void replay_fetch(Grid *grid, double dtau)
     }
   }
 }
+static void replay_straddle(Grid *grid, int i, int j, double dtau)
+{
+  static FILE *fp;
+  if (!fp) {
+    char name[64];
+    snprintf(name, sizeof name, "replay_straddle_%d.csv", prank);
+    fp = fopen(name, "a");
+    if (!fp) QUIT_PLUTO(1);
+    setvbuf(fp, NULL, _IOLBF, 0);
+  }
+  const int ig = grid->beg[IDIR] + i - IBEG, jg = grid->beg[JDIR] + j - JBEG;
+  for (long q = rp_cur; q < rp_nrec && rp_rec[q].t0 < rp_tau + dtau; q++) {
+    const RpRec *r = &rp_rec[q];
+    double lo = fmax(rp_tau, r->t0), hi = fmin(rp_tau + dtau, r->t0 + r->dt);
+    if (hi <= lo || r->dt <= 0.0) continue;
+    double f = (hi - lo) / r->dt;
+    for (int n = 0; n < r->n; n++) if (r->ig[n] == ig)
+      fprintf(fp, "%ld,%d,%d,%.17g,%.17g,%ld,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
+              g_stepNumber, ig, jg, g_time, rp_tau, q, r->t0, r->dt, lo, hi,
+              f*r->m[n], f*r->E[n], f*r->pz[n]);
+  }
+}
+
 static void replay_write(Grid *grid, double dtau)
 {
   int n = 0;
@@ -601,6 +624,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         m += rp_cm / dV; mY += rp_cm / dV; E += rp_cE / dV; pz += rp_cpz / dV;
         B[6] += rp_cm; B[7] += rp_cE; if (rp_cpz != 0.0) B_mom[0] += rp_cpz;
         lip_replay_redir[0] += rp_cm; lip_replay_redir[1] += rp_cE;
+        replay_straddle(grid, i, j, dt_SI);
         printLog("> S-v1a replay: straddle at ring i=%d, t=%g: %.3e kg moved to j=%d\n", i, g_time, rp_cm, j);
         rp_cm = rp_cE = rp_cpz = 0.0;
       }
@@ -848,6 +872,7 @@ void lip_analysis(const Data *d, Grid *grid)
 {
   int i, j, k = 0;
   double tot[5] = {0, 0, 0, 0, 0}, glob[5], Bg[9], Bbpg[1], Bbdg[1], Bdrg[1], Bmomg[1], Bcdg[1], Bpeg[2];
+  double inventory[3][2][3] = {{{0.}}};
   lip_init();
   DOM_LOOP(k, j, i) {
     double v[NVAR];
@@ -859,14 +884,32 @@ void lip_analysis(const Data *d, Grid *grid)
     double vr = v[VX1] * LIP_VEL_SI, vz = v[VX2] * LIP_VEL_SI;
     tot[0] += rho * lip_eos_e(&lip_eos, rho, T, Y) * dV;
     tot[1] += 0.5 * rho * (vr * vr + vz * vz) * dV;
-    tot[2] += rho * Y * dV;
+    tot[2] += rho * v[TRC] * dV;
     tot[3] += rho * dV;
+    int region = j == JBEG ? 0 : (lip_solid_ij(grid,i-1,j) || lip_solid_ij(grid,i+1,j) ||
+                                 lip_solid_ij(grid,i,j-1) || lip_solid_ij(grid,i,j+1) ? 1 : 2);
+    double sample[] = {rho*dV,
+                       (rho*lip_eos_e(&lip_eos,rho,T,Y)+0.5*rho*(vr*vr+vz*vz))*dV,
+                       4.0*CONST_PI*lip_interp(&lip_opt,i_nec,log10(rho),log10(T),Y,1)*dV};
+    for (int q = 0; q < 3; q++) {
+      inventory[region][0][q] += sample[q];
+      if (rho < 1.e-5 || T < 200.) inventory[region][1][q] += sample[q];
+    }
 #if NTRACER > 1
     {   /* v1m: current energy held in ionisation above LTE (the difference to E_bd_transfer is the hydro-step change) */
       tot[4] += 7.72638 * 1.602176634e-19 * fmax(v[TRC + 1], 0.0) * rho / (63.546 * 1.66053906660e-27) * dV;
     }
 #endif
   }
+  char residence[64];
+  snprintf(residence, sizeof residence, "g_residence_%d.csv", prank);
+  FILE *cold_file = fopen(residence, "a");
+  if (!cold_file) QUIT_PLUTO(1);
+  for (int region = 0; region < 3; region++)
+    fprintf(cold_file, "%ld,%.17g,%d,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
+            g_stepNumber,g_time,region,inventory[region][0][0],inventory[region][0][1],inventory[region][0][2],
+            inventory[region][1][0],inventory[region][1][1],inventory[region][1][2]);
+  fclose(cold_file);
 #ifdef PARALLEL
   MPI_Allreduce(tot, glob, 5, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
   MPI_Allreduce(B, Bg, 9, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);

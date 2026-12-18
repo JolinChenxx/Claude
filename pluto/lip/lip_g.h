@@ -13,6 +13,8 @@ int lip_g_convert_array(double **, double **, int, int, uint16_t *);
 int lip_g_pressure_temperature(const double *, double *);
 int lip_g_pressure_state(const double *v);
 void lip_g_summary(void);
+void lip_g_audit(const char *, const char *, const char *, int, int, int, const double *);
+void lip_g_plm_event(int, int, int, const char *);
 void lip_g_source_temperature(const double *, double *, int, int, Grid *);
 int lip_g_hydro_c2p(Data_Arr u, Data_Arr v, uint16_t ***flag, RBox *box, Grid *grid);
 #endif

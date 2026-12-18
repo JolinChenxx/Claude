@@ -322,6 +322,9 @@ int main (int argc, char *argv[])
   print ("> Local time                %s",asctime(localtime(&tend)));
   print ("> Done\n");
 
+#if EOS == PVTE_LAW
+  lip_g_summary();
+#endif
   FreeArray4D ((void *) data.Vc);
   #ifdef PARALLEL
   LogFileClose();
@@ -329,9 +332,6 @@ int main (int argc, char *argv[])
   AL_Finalize ();
   #endif
 
-#if EOS == PVTE_LAW
-  lip_g_summary();
-#endif
   return 0;
 }
 

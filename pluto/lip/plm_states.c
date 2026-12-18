@@ -352,14 +352,20 @@ void States (const Sweep *sweep, int beg, int end, Grid *grid)
 #endif
 #if EOS == PVTE_LAW
     const double *center=stateC->v[i];
+    int ai = g_dir == IDIR ? i : g_i, aj = g_dir == JDIR ? i : g_j;
+    int ak = g_dir == KDIR ? i : g_k;
     if (!lip_g_pressure_state(center)) {
+      lip_g_audit("reject", "PLM", "inadmissible centre", ai, aj, ak, center);
       printLog("! Amendment G-3: inadmissible centre at step %ld stage %d dir=%d rho=%.17g p=%.17g",
                g_stepNumber,g_intStage,g_dir,center[RHO],center[PRS]);
       Where(i,NULL);
       lip_g_summary();
       QUIT_PLUTO(1);
     }
-    if (thin) continue; /* both faces already equal the admissible centre */
+    if (thin) {
+      lip_g_plm_event(ai, aj, ak, "thin wall");
+      continue;
+    }
     int bounded=1;
     const int vars[]={RHO,PRS
 #if NTRACER > 0
@@ -374,7 +380,7 @@ void States (const Sweep *sweep, int beg, int end, Grid *grid)
     }
     if (!bounded || !lip_g_pressure_state(vm[i]) || !lip_g_pressure_state(vp[i])) {
       NVAR_LOOP(nv) vm[i][nv]=vp[i][nv]=center[nv];
-      lip_g_plm[g_dir]++;
+      lip_g_plm_event(ai, aj, ak, bounded ? "EOS face" : "interval");
     }
 #endif
   }
