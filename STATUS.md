@@ -1,3 +1,7 @@
+[2026-12-19 07:58:06 +08:00] T115 piston qualification running (16 PLUTO ranks, no budget.csv yet). T112 dryX_mC_G (16 PLUTO ranks) latest budget t_ns 83.99967. Host CPU sampled at 11% (~7.0/64 physical-core equivalents). No imaging or benchmark workers observed.
+T095/T114 WSL crown workers: X_L13 503 ns, F_L13 389 ns, X_L13_mC 424 ns, F_L13_mC 246 ns (crown.log).
+Fetched origin/ws 3e35f178. No ready card or new handoff. Monitor exit 10 for T113 native split unchanged, with no new actionable event.
+
 [2026-12-19 07:55:38 +08:00] T115 qualification running on 109C. mirror_piston_ret_1000_slow MPI PID 59332, qualification runner PID 38608. X restart has yet to launch.
 Exact identity fixture confirms 9,409 records and one timestep bitwise identical. No ready card found. T112 exit and threshold reporting remain with its existing monitor.
 
@@ -102,7 +106,3 @@ Monitor exit 0 on verification. No new actionable event or unacknowledged handof
 
 [2026-12-18 20:14:29 +08:00] T112 X and F restarts restaged with original T109 wall history, wall table, indexed restart inputs and verified extended tables. Scheduled launcher checks the 90% cap and publishes crossing or exit evidence per restart.
 2026-12-18 20:14:19.460507 X projected 123.4/128
-
-[2026-12-18 19:56:32 +08:00] T095 L13 crown X/F at 449/353 ns and mode C X/F at 370.9200/223.9444 ns (logs). No active budget.csv run. Latest completed solver budget T110 t_ns 40.00000. T111 corrected build and verification complete.
-0 live PLUTO ranks, 0 imaging or benchmark workers, 4 WSL crown workers. Mean host CPU 10.4% over three samples (6.7/64 normalized core equivalents).
-Monitor exit 0. No new actionable event or handoff, and no ready T07* card eligible for this read-only pass.
