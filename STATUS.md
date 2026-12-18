@@ -1,3 +1,5 @@
+[2026-12-18 16:20:22 +08:00] T109 independent review 1218-G pushed to ws 7e8357f2. Hold scoring pending PVTE/RKL and PLM fixes, new paired control and replay qualification. ctrlW800 running at 688.4927 ns, dryX_pc2 finished at 800 ns. Review only, no cards or runs launched.
+
 [2026-12-18 16:05:49 +08:00] T109: scheduled X/F replays reproduced NaNs at 47045/84.100703 and 15672/45.132729, both exit 1. rplR3 finished at step 11459/40 ns, exit 0. Artifacts and handoff pushed in 86acbe9c. Status pass, no new jobs launched.
 
 [2026-12-18 15:56:20 +08:00] T109 ctrlW800 running at 548.9805 ns (budget). dryX_pc2 and scheduled rplR3 finished at 800 and 40 ns. Scheduled X/F aborted (exit 1, last rank-0 times 84.100/45.132 ns).
@@ -101,8 +103,3 @@ Monitor exit 10 flagged unchanged progress for the previously reported T107 dryX
 [2026-12-18 07:25:45 +08:00] PlasmaPlume heartbeat. T109 rplR2 exited 1 at budget t_ns 28.99933 and one alert was queued. T109 dryF_pc2 28.99889, dryX_mC2 28.99889 and dryX_pc2 18.43418 ns are live. ctrlW800 waits on the CPU cap.
 48 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers found. Host load was 49.6/64 normalized core equivalents (99.2/128 from queue telemetry). Latest crown.log X/F t_ns for T095 392/318 and T103 309/200.
 Fetched origin/ws. T109 handoff is already in execution and no ready card was found.
-
-[2026-12-18 07:22:04 +08:00] T094/T098 scheduled snapshot pushed in 60f106d8. All 18 T094 final rows, timestamps and exit states matched the previous snapshot.
-T095 X_L13 reached 391 ns (1303 warnings, Rsl PID 1201) and F_L13 reached 318 ns (545 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
-This pass was scoped to scheduled read-only monitoring, so no task cards were started.
-
