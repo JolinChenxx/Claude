@@ -2058,3 +2058,16 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **F_L13_mC.** Reached 245 ns solver time (217 exp). It tracks F_L12_mC and has not yet reached the 262 ns L12 divergence point.
 - **Ledger means.** The invalid fraction is ≤ 0.31% and the far-field fraction ≤ 4.5% in every run, far below the 20% kill rule.
 - **Next.** T114 stays open. Codex refreshes when F_L13_mC passes 262 ns or dies, and again at 12-20 12:00 with whatever range X_L13_mC covers. The full-window metrics need X_L13 to reach 668 ns solver time (640 exp). That is unlikely by M2, so M2 will cite L12 as converged over the range L13 covers.
+
+## 2026-12-19 07:45 astra 1219-A accepted: S-v1a unscored in M2; amendment G-6 registered
+- **Findings.**
+  - X: RKL stage-recurrence roundoff near pure Cu (bound exceeded by 1–2 ulp). A zero-RHS counterexample reproduces it.
+  - F: wall cooling, radiation and condensation each spend the initial hot-state internal energy, giving E − K = −46.5 J/m³.
+  - Old F: PrimToCons on an unused solid–solid PLM face. A reconstruction matches the abort pressure to 0.17%.
+  - The old X crossing 84.066 ns does not establish a G-5 regression, because the trajectories differ.
+- **Schedule.** Full acceptance needs about 15 ns/h per arm. That is not feasible before 12-21.
+- **Decision.**
+  - M2 is built as tier 2 now. The formal registered check at 12-20 12:00 will confirm it.
+  - S-v1a goes in M2 §5 as engineering status: what passed (G-5 static, restart, piston, mirror, disabled identity), what failed, and why.
+  - Amendment G-6 (A: RKL increment form; B: inactive solid–solid faces; C: joint wall/condensation source integration; D: audit flush) is registered in PREREG before any implementation.
+  - Card T115 implements G-6A and G-6B with their unit gates, using spare 109C capacity. G-6C is designed after M2.

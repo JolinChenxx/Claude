@@ -1,1 +1,0 @@
-1219-A in results/S-v1a_gates/astra_1219A_review.md — tier 2. Old X crossed 84.066 ns on a different trajectory. G-5 X shows Cu roundoff, F needs a registered joint wall/condensation update, and old F likely converted a solid–solid face.

@@ -1561,3 +1561,34 @@ All items are common to both arms. Any qualification before these are in place i
 - **G-4 tables accepted** as a conditional gas model, with the reporting and edge-derivative checks of astra 1218-H §4.
 - **Requalification:** all of the above, plus the B/E static and piston gates with measured spatial L1 and geometric residual, same-build wall-disabled identity, cold expansion, and complete ledgers (≤ 1e-12 remap, ≤ 1e-10 per step, ≤ 1e-6 cumulative, zero accepted invalid states). Then fresh ctrl (write) and the three 800 ns dry arms. The amendment F record audit comes before scoring.
 - **Deadline unchanged:** if this is incomplete by 12-20 12:00 UTC+8, M2 uses fallback tier 2.
+
+### S-v1a amendment G-6: fixes after astra 1219-A (2026-12-19 ~07:40 UTC+8, registered before any implementation or run; S-v1a is unscored in M2)
+T113 step 3 failed on 1676d5a9: X G-2 depth 8 at 84.066 ns, and F G-5B at step 13420. astra 1219-A diagnoses three separate defects. All fixes are common to both arms. None changes material physics, the v1s flux and energy laws, the tolerances or the depth limit.
+- **G-6A RKL increment form (arithmetic only).** The existing RKL2 stage combination is evaluated as U₀ + μ(Uⱼ₋₁ − U₀) + ν(Uⱼ₋₂ − U₀) + the same RHS terms. Stage increments are stored relative to U₀. The common Cu and enthalpy flux, the 1e-12 Cu bound, raw Cu accounting, depth 8 and collective rollback are unchanged. Forbidden: widening the tolerance, clipping, or raising the depth.
+  - Acceptance:
+    - bitwise zero-RHS invariance at both Cu bounds for all stage counts;
+    - a nearly pure nonuniform Cu transport test;
+    - stage-by-stage conservation;
+    - smooth-eigenmode orders unchanged (G-5 slab test 2);
+    - X restart to 90 ns.
+  - If X still fails, the accepted drift is traced before any algorithm change.
+- **G-6B inactive solid–solid faces.** After the final mirrors and before conversion, a face pair with both cells solid gets valid, identical scratch states. Alternatively, it is excluded consistently from conversion, Riemann and timestep evaluation. Gas–gas and gas–wall states, traction, work, flags and all owned conserved data are unchanged, and no ledger credit is taken. The G-1 guard stays global.
+  - Acceptance:
+    - frame 63 of dryF_pc_G, both on and off a cut;
+    - active fluxes and timestep bounds identical to the G-5 build where no solid–solid face exists;
+    - the static and piston gates repeated.
+- **G-6C joint wall/condensation source integration (numerical amendment).** Wall cooling, radiation and Hertz–Knudsen recondensation no longer each spend the initial internal energy independently. The LipSource interval is integrated either with a joint wall/condensation solve, or with conservative local substeps that recompute the rates on the evolving gas state.
+  - Rules:
+    - gas admissibility is enforced at every substep;
+    - the specified rates are integrated over the full interval;
+    - there is one committed LipSource call per step, with the same geometry and replay interval;
+    - mass, Cu, both momentum components and energy are each charged once to their matching ledgers, with equal and opposite target transfers;
+    - no laser, parcel or replay credit is duplicated on retry.
+  - Forbidden: a new energy floor, or an arbitrary mass cap.
+  - Acceptance:
+    - convergence against refined source integration;
+    - no accepted repair;
+    - both T113 F restarts (16 and 15 ranks) to 50 ns;
+    - an extended F run through frame 63.
+- **G-6D audit flush.** Rejection records and source audits are flushed before MPI abort. The source audit records actual dt, pre-source U, T, Ts, the intermediate wall and radiative debits, Δm, effusive energy, momentum and final U.
+- **Requalification:** the full G-5 list on the G-6 build, then a fresh ctrl (write) and the three 800 ns dry arms. **Schedule:** this is post-M2 engineering work. M2 reports S-v1a as engineering status with the T113 and 1219-A record. The registered 12-20 12:00 fallback decision is unchanged.
