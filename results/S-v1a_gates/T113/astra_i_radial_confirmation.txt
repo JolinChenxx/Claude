@@ -1,0 +1,8 @@
+speed_mps=0 open_face=23 transverse=None face_stage_keys=72 2_rank_copies=144 16_rank_copies=144 maxrelative=0
+speed_mps=0 open_face=29 transverse=(17, 18) face_stage_keys=4 2_rank_copies=4 16_rank_copies=8 maxrelative=0
+source_call_retained speed_mps=0 ranks=2 field_Linf=0
+source_call_retained speed_mps=0 ranks=16 field_Linf=0
+speed_mps=20 open_face=23 transverse=None face_stage_keys=72 2_rank_copies=144 16_rank_copies=144 maxrelative=0
+speed_mps=20 open_face=29 transverse=(17, 18) face_stage_keys=4 2_rank_copies=4 16_rank_copies=8 maxrelative=0
+source_call_retained speed_mps=20 ranks=2 field_Linf=0
+source_call_retained speed_mps=20 ranks=16 field_Linf=0

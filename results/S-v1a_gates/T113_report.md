@@ -103,3 +103,20 @@ The smooth test supports second-order time integration. Under PREREG G-5, the st
 ## Operator hold on further step-3 launches
 
 The corrected F pair and native split were still queued. Their Task Scheduler launchers were disabled before any of those three solvers started, and their staged inputs were retained. Both X diagnostics had already launched and remain active. The corrected piston/restart, disabled identity, audit and ledger, and legacy activation checks remain scheduled under the existing cap. No additional 5A code change was made.
+
+## Hold lifted: 1676d5a9 disposition (2026-12-19)
+
+**Step 3 fails. Do not launch the 800 ns runs.** Existing successful step-2 fixtures were collected rather than rerun.
+
+| Check | Result |
+|---|---|
+| Astra production-source radial and thick legacy/table confirmations | Exact agreement on compared flux copies and fields, including the 29\|30 off-cut comparison; static geometric change and sweep are zero. [Radial](T113/astra_i_radial_confirmation.txt), [static](T113/astra_i_static_confirmation.txt). |
+| Corrected disabled identity / replay audit / Van Leer fixtures | Disabled identity bitwise for both frames at 1 and 16 ranks; replay audit and serial/legacy Van Leer fixtures exited 0. |
+| Corrected piston, restart, and ledgers | Scheduled fixtures exited 0. Six piston restart fields agree exactly; maximum epoch difference 1.36e-19. [Piston](T113/mirror_piston_qualification.csv), [restart](T113/mirror_piston_restart_comparison.txt), [ledger](T113/mirror_piston_ledger_closure.txt). |
+| X from dump 33 to 90 ns | Exit 1 at 84.066073266151236 ns, step 47216: G-2 parabolic interval rejected at depth 8, with prior RKL Cu conserved-bound rejections. |
+| F from dump 17 to 50 ns (16 ranks and moved cut at 15) | Both exit 1 at step 13420, stage 2: G-5B rejects identical post-source U for invalid internal energy at (r,z)=(9.75,0.125). Rank 1 local cell (10,3) at 16 ranks and (9,3) at 15 ranks. |
+| Native 200-step split versus uninterrupted | Exit 0; checkpoint 25 at step 94, both finish step 294 at 20.27369 ns, final DBL bitwise identical. |
+
+The three resumed runs used the existing cap-gated Task Scheduler launchers. The native launcher reused its successful pilot and reference and checked the staged restart DBL against the reference checkpoint; no solver inputs or parameters were tuned. MPI launch PIDs: F 16 = 72320, F 15 = 19952, native split = 45704. Projected loads were 58.70, 57.88, and 59.45 of 128 logical processors, respectively.
+
+Raw outcomes and rank logs: `D:\sim_runs\T113\g5_mirror_restart_X`, `g5_mirror_F_parallel`, `g5_mirror_F_shift_parallel`, and `g5_mirror_native_split` under the same root.
