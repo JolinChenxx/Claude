@@ -430,6 +430,19 @@ void States (const Sweep *sweep, int beg, int end, Grid *grid)
       if (w == 0.0) vp[i][VXn] *= -1.0; else vp[i][VXn] = 2.0*w - vp[i][VXn];
     }
   }
+  double inactive[NVAR] = {0.0};
+  int inactive_ready = 0;
+  for (i = MAX(beg-1, 0); i <= MIN(end, grid->np_tot[g_dir]-2); i++) {
+    if (!(sweep->flag[i] & sweep->flag[i+1] & FLAG_INTERNAL_BOUNDARY)) continue;
+    if (!inactive_ready) {
+      Init(inactive, 0.0, 0.0, 0.0);
+      inactive_ready = 1;
+    }
+    NVAR_LOOP(nv) {
+      if (i >= beg) vp[i][nv] = inactive[nv];
+      if (i < end) vm[i+1][nv] = inactive[nv];
+    }
+  }
 #endif
 
 /* ----------------------------------------------

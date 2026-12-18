@@ -113,6 +113,9 @@ static int rkl_trial (const Data *d, double dt, timeStep *Dts, Grid *grid)
   double tau = dt, t0 = g_time;          /* Set time variables */
   double dt_par, scrh;
   static Data_Arr Y_jm1, Y_jm2, MY_jm1, MY_0;
+#if RKL_ORDER == 2
+  static Data_Arr increment;
+#endif
   static double **v;
   double s_str;                          /* The "s" parameter */
   RBox box;
@@ -126,6 +129,9 @@ static int rkl_trial (const Data *d, double dt, timeStep *Dts, Grid *grid)
   if (Y_jm1 == NULL) { 
     Y_jm1  = ARRAY_4D(NX3_TOT, NX2_TOT, NX1_TOT, NVAR, double); 
     Y_jm2  = ARRAY_4D(NX3_TOT, NX2_TOT, NX1_TOT, NVAR, double);
+#if RKL_ORDER == 2
+    increment = ARRAY_4D(NX3_TOT, NX2_TOT, NX1_TOT, NVAR, double);
+#endif
     MY_0   = ARRAY_4D(NX3_TOT, NX2_TOT, NX1_TOT, NVAR, double);
     MY_jm1 = ARRAY_4D(NX3_TOT, NX2_TOT, NX1_TOT, NVAR, double);
     v      = ARRAY_2D(NMAX_POINT, NVAR, double);
@@ -239,7 +245,13 @@ static int rkl_trial (const Data *d, double dt, timeStep *Dts, Grid *grid)
     NVAR_LOOP(nv) Y_jm1[k][j][i][nv] = Y_jm2[k][j][i][nv] = d->Uc[k][j][i][nv];
     for (nv_indx = 0; nv_indx < nvar_rkl; nv_indx++) {
       nv = var_list[nv_indx];
+#if RKL_ORDER == 2
+      Y_jm2[k][j][i][nv] = 0.0;
+      increment[k][j][i][nv] = mu_tilde_j*tau*MY_0[k][j][i][nv];
+      Y_jm1[k][j][i][nv] = d->Uc[k][j][i][nv] + increment[k][j][i][nv];
+#else
       Y_jm1[k][j][i][nv] = Y_jm2[k][j][i][nv] + mu_tilde_j*tau*MY_0[k][j][i][nv];
+#endif
     } 
   }
  
@@ -283,14 +295,16 @@ static int rkl_trial (const Data *d, double dt, timeStep *Dts, Grid *grid)
 
      /* Eq. [15] */
 
-        Y                  = mu_j*Y_jm1[k][j][i][nv] + nu_j*Y_jm2[k][j][i][nv];
-        Y_jm2[k][j][i][nv] = Y_jm1[k][j][i][nv];
         #if RKL_ORDER == 1 
+        Y = mu_j*Y_jm1[k][j][i][nv] + nu_j*Y_jm2[k][j][i][nv];
+        Y_jm2[k][j][i][nv] = Y_jm1[k][j][i][nv];
         Y_jm1[k][j][i][nv] = Y + tau*mu_tilde_j*MY_jm1[k][j][i][nv];
         #elif RKL_ORDER == 2
-        Y_jm1[k][j][i][nv] = Y + (1.0 - mu_j - nu_j)*d->Uc[k][j][i][nv]
-                               + tau*mu_tilde_j*MY_jm1[k][j][i][nv] 
-                               + gamma_j*tau*MY_0[k][j][i][nv];
+        Y = mu_j*increment[k][j][i][nv] + nu_j*Y_jm2[k][j][i][nv]
+            + tau*mu_tilde_j*MY_jm1[k][j][i][nv] + gamma_j*tau*MY_0[k][j][i][nv];
+        Y_jm2[k][j][i][nv] = increment[k][j][i][nv];
+        increment[k][j][i][nv] = Y;
+        Y_jm1[k][j][i][nv] = d->Uc[k][j][i][nv] + Y;
         #endif                  
       }                                              
     } /* END DOM_LOOP  */

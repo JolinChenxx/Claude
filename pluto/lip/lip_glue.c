@@ -56,6 +56,32 @@ static double B[9];   /* budget: inc, gas_abs, targ_abs, esc, rad, rad_limited, 
 #define RP_REDIR_MAX 4
 static int    rp_mode = -1;                     /* 0 off, 1 write, 2 read */
 static FILE  *rp_fp = NULL;
+static FILE *source_audit;
+
+static void lip_source_audit_row(int stage, int i, int j, double dt,
+                                const double *before, const double *after,
+                                double T, double Ts, double wall, double rad,
+                                double laser, double dm, double effusive,
+                                double dpr, double dpz)
+{
+  if (!source_audit) {
+    char name[64];
+    snprintf(name, sizeof name, "source_audit_%d.csv", prank);
+    source_audit = fopen(name, "a");
+    if (!source_audit) QUIT_PLUTO(1);
+    fprintf(source_audit, "step,t_ns,rk_stage,check,i,j,dt_s,T_K,Ts_K,wall_debit_J_m3,rad_debit_J_m3,laser_credit_J_m3,cond_dm_kg_m3,cond_energy_J_m3,cond_pr_kg_m2_s,cond_pz_kg_m2_s");
+    for (int n = 0; n < NVAR; n++) fprintf(source_audit, ",pre_U_%d", n);
+    for (int n = 0; n < NVAR; n++) fprintf(source_audit, ",trial_U_%d", n);
+    fputc('\n', source_audit);
+  }
+  fprintf(source_audit, "%ld,%.17g,%d,%d,%d,%d,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g",
+          g_stepNumber, g_time, g_intStage, stage, i, j, dt, T, Ts, wall, rad,
+          laser, dm, effusive, dpr, dpz);
+  for (int n = 0; n < NVAR; n++) fprintf(source_audit, ",%.17g", before[n]);
+  for (int n = 0; n < NVAR; n++) fprintf(source_audit, ",%.17g", after[n]);
+  fputc('\n', source_audit);
+  fflush(source_audit);
+}
 static double rp_tau = 0.0;
 static double *rp_m = NULL, *rp_E = NULL, *rp_pz = NULL;   /* per local column i: this call's amounts */
 static int    *rp_redir_n = NULL;               /* read: consecutive calls in which ring i was redirected */
@@ -546,6 +572,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     }
     /* 3./4. update cells */
     double rp_cm = 0.0, rp_cE = 0.0, rp_cpz = 0.0;   /* S-v1a read: straddle carry of this column */
+    const char *audit_option = getenv("LIP_SOURCE_AUDIT");
+    const int audit_source = audit_option && strcmp(audit_option, "1") == 0;
     for (j = JBEG; j <= JEND; j++) {
       double v[NVAR];
       int nv;
@@ -565,6 +593,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       double rho = v[RHO] * LIP_RHO_SI, Y = lip_Y(v), T = T_cell[j][i];
       double vr = v[VX1] * LIP_VEL_SI, vz = v[VX2] * LIP_VEL_SI;
       double rhoe = rho * lip_eos_e(&lip_eos, rho, T, Y);
+      double audit_Ts = NAN, audit_wall = 0., audit_cond = 0.;
+      double audit_effusive = 0., audit_pr = 0., audit_pz = 0.;
       { double sp = sqrt(vr * vr + vz * vz);
         if (sp > vmax) { vmax = sp; vmax_i = i; vmax_j = j; vmax_rho = rho; vmax_T = T; vmax_vr = vr; vmax_vz = vz; } }
       double dV = ring * dz[j - JBEG];
@@ -610,6 +640,10 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         if (rhoe + dEw < rhoe_floor) dEw = rhoe_floor - rhoe; /* cannot cool below T_floor */
         E += dEw;
         B[8] -= dEw * dV;
+        if (audit_source) {
+          audit_Ts = Ts;
+          audit_wall = -dEw;
+        }
       }
 #endif
       int evap_now = 0;
@@ -706,6 +740,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;   /* registry k_B, A_Cu, amu */
         double Ts = lip_src_get(&lip_src, s_Ts, t_SI, r);
         if (Ts < g_inputParam[T_AMB]) Ts = g_inputParam[T_AMB];
+        if (audit_source) audit_Ts = Ts;
         double psat = g_inputParam[P_AMB] * exp(mCu * g_inputParam[DROP_LV] / kB * (1.0 / g_inputParam[COND_TB] - 1.0 / Ts));
         double rc = rho * Y;
         double jc = g_inputParam[COND_SIG] * (rc * sqrt(kB * T / (2.0 * CONST_PI * mCu)) - psat * sqrt(mCu / (2.0 * CONST_PI * kB * Ts)));
@@ -719,6 +754,12 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           double vzc = pz / m, vrc = pr / m, ek = eps + 0.5 * (vrc * vrc + vzc * vzc);
           m -= dmc; mY -= dmc; pz -= dmc * vzc; pr -= dmc * vrc; E -= dmc * ek;
           B[6] -= dmc * dV; B[7] -= dmc * ek * dV; B_cd[0] += dmc * dV;
+          if (audit_source) {
+            audit_cond = dmc;
+            audit_effusive = dmc * ek;
+            audit_pr = dmc * vrc;
+            audit_pz = dmc * vzc;
+          }
           LIP_LIM(3, jc / (dz[0] * rc * F_M), -jc / dz[0]);
         }
       }
@@ -792,6 +833,21 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       int scalar;
       NSCL_LOOP(scalar) source_u[scalar] = rho * v[scalar] / LIP_RHO_SI;
       source_u[TRC] = mY / LIP_RHO_SI;
+      double before_source[NVAR];
+      if (audit_source) {
+        const double density = v[RHO];
+        before_source[RHO] = density;
+        before_source[MX1] = density*v[VX1];
+        before_source[MX2] = density*v[VX2];
+        before_source[MX3] = density*v[VX3];
+        before_source[ENG] = rhoe/LIP_PRS_SI
+                           + 0.5*density*(v[VX1]*v[VX1]+v[VX2]*v[VX2]+v[VX3]*v[VX3]);
+        NSCL_LOOP(scalar) before_source[scalar] = density*v[scalar];
+      }
+      if (audit_source)
+        lip_source_audit_row(1, i, j, dt_SI, before_source, source_u,
+                             T, audit_Ts, audit_wall, dE_rad, ql*dt_SI,
+                             audit_cond, audit_effusive, audit_pr, audit_pz);
       lip_g_source_temperature(source_u, &T_new, i, j, grid);
 #if NTRACER > 1
       if (g_inputParam[BD_ON] > 0.5) {
@@ -818,6 +874,10 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         if (dEx != 0.0) {
           rhoe_new -= dEx;
           source_u[ENG] -= dEx / LIP_PRS_SI;
+          if (audit_source)
+            lip_source_audit_row(2, i, j, dt_SI, before_source, source_u,
+                                 T, audit_Ts, audit_wall, dE_rad, ql*dt_SI,
+                                 audit_cond, audit_effusive, audit_pr, audit_pz);
           lip_g_source_temperature(source_u, &T_new, i, j, grid);
         }
         B_bd[0] += dEx * dV;

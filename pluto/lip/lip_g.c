@@ -28,6 +28,7 @@ void lip_g_audit(const char *action, const char *op, const char *reason,
           g_stepNumber, g_time, g_intStage, g_dir, i, j, k, op, action, reason);
   if (state) for (int n = 0; n < NVAR; n++) fprintf(audit, ",%.17g", state[n]);
   fputc('\n', audit);
+  fflush(audit);
 }
 
 void lip_g_plm_event(int i, int j, int k, const char *reason)
