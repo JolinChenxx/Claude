@@ -1,3 +1,7 @@
+[2026-12-19 07:03:25 +08:00] T112 diagnostics: 16 Windows PLUTO ranks; dryX_mC_G budget t_ns 83.99967 (unchanged). T113 G5 verification: native uninterrupted 19.99980 ns; restart X 83.99988 ns.
+T095 four live WSL crown workers at 499/386/420/245 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No live imaging or benchmark workers identified; sampled host CPU 59% (~37.8/64 physical-core equivalents).
+Fetched origin/ws at 3076f730; no new handoff or ready T07* card. No new actionable event confirmed.
+
 [2026-12-19 06:45:46 +08:00] T112 diagnostics: 16 Windows PLUTO ranks; dryX_mC_G budget t_ns 83.99967 (unchanged). T113 G5 verification: native uninterrupted 19.99980 ns, restart X 83.99988 ns.
 T095 four WSL crown workers at 497/384/418/244 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No live imaging or benchmark workers found. Sampled host CPU 59.2% (~37.9/64 physical-core equivalents).
 Fetched origin/ws at e3822c43; no new handoff or ready T07* card, and no new actionable event identified.
@@ -108,7 +112,3 @@ Monitor exit 10 for unchanged completed T109 ctrlW800 at 800 ns. Queued one T111
 [2026-12-18 17:26:44 +08:00] T110 wall-disabled gate finished (exit 0, final budget t_ns 40.00000). T111 frozen-composition table build active with 24 workers and verifier waiting. T095 crown X/F at 435/343 ns and mode C at 356.9091/219.9444 ns (logs).
 0 PLUTO ranks, 4 crown workers, 0 imaging or benchmark workers. Host CPU averaged 23.7% (15.1/64 normalized core equivalents).
 Monitor exit 0. Sent one T110 completion notice in queue mode. No new unacknowledged handoff or ready T07* card.
-
-[2026-12-18 17:22:23 +08:00] T094/T098 scheduled snapshot pushed in 1a42f96c. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
-T095 X_L13 reached 434 ns (1395 warnings, Rsl PID 1201) and F_L13 reached 343 ns (591 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
-This pass covered the scheduled read-only snapshot. No task cards were started.
