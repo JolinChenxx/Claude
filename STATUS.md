@@ -1,3 +1,7 @@
+[2026-12-18 13:25:47 +08:00] T109 diagnostics active. Latest budget t_ns ctrlW800 164.4876, dryX_pc2 256.9832. WSL crown X/F 418/331 ns and mode C 335/212 ns.
+32 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU averaged 32.1% across three samples (20.5/64 normalized core equivalents).
+Monitor exit 10 for unchanged rplR3 progress after the prior wrapper alert. No new actionable event, unacknowledged handoff or ready T07+ card.
+
 [2026-12-18 13:24:01 +08:00] T094/T098 scheduled snapshot pushed in f9939fb8. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 417 ns (1352 warnings, Rsl PID 1201) and F_L13 reached 331 ns (581 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This scheduled pass covered read-only monitoring of T094 and T095, so no task cards were started.
@@ -103,7 +107,3 @@ Monitor exit 0. Inbox unchanged and no ready card on fetched ws. No alert queued
 [2026-12-18 04:25:02 +08:00] PlasmaPlume heartbeat. T107 dryX_mC is running on 16 PLUTO ranks at budget.csv t_ns 91.49802. T095/T103 have four live L13 crown workers, with crown.log X/F t_ns of 380/312 and 297/192 respectively.
 Imaging and benchmark workers 0. Three host CPU samples averaged 55.3% (35.4/64 normalized physical-core equivalents). T108 replay awaits review.
 Monitor exit 10 for unchanged t_ns on the previously reported T107 dryX_pc completion at 800 ns. Inbox unchanged, no ready card on fetched ws, and no alert queued.
-
-[2026-12-18 03:55:15 +08:00] PlasmaPlume heartbeat. T107 dryX_pc finished at 03:34:30 +08:00 at 800 ns. T107 dryX_mC is running with 16 PLUTO ranks (budget.csv t_ns 87.49889). Four T095/T103 L13 crown workers are live (crown.log X/F t_ns 377/310 and 294/190).
-Imaging and benchmark workers 0. Host CPU sample 58% (37.1/64 normalized physical-core equivalents). T108 replay remains pending review.
-Monitor exit 0. Queued one alert after confirming T107 completion in stdout. Inbox unchanged and no ready card on fetched ws.
