@@ -85,3 +85,17 @@ The corrected native uninterrupted run reached 20.26187 ns at step 293 and exite
 At 23:44 +08, corrected X (MPI PID 60780) reached 83.46305 ns, step 46535, with wall transaction failure and C2P counts at zero. The 16-rank and moved-cut F checkpoints have separate cap-gated slots, so they can launch before X finishes when the host has capacity. The queued pre-fix F inputs were archived before launch. The original X diagnostic remains running.
 
 The earlier one-rank advance piston ledger (before the bounded mirror correction) closed over 1,166 states to 7.66e-15 maximum normalized per-step residual and 1.36e-14 cumulative. The maximum volume residual divided by area was 0.00164905, within its 0.0025 cell width. This is baseline evidence. The corrected one- and 16-rank ledger runs remain queued, together with the corrected piston/restart, Astra confirmations, disabled comparison, legacy arithmetic and synthetic replay audit.
+
+## G-5 slab decision
+
+The insulated cosine fixture used the production RKL recurrence with a test-only constant-coefficient discrete Laplacian. The comparison was against exact discrete decay exp(-lambda_h t) at a fixed end time for each halving sequence. Serial and 16-rank results agreed.
+
+| Stage selection | N=4 to N=8 Linf error ratio | Observed order log2(ratio) |
+|---|---:|---:|
+| Fixed 2, within its stability interval | 3.916416 | 1.969534 |
+| Fixed 6 | 4.005073 | 2.001829 |
+| Adaptive | 3.834237 | 1.938940 |
+
+A forced stage-2 rejection matched two prescribed half-steps exactly in owned U, V, flags, and restored time. Nested rejection matched the prescribed nested split exactly and reached depth 2. Forced rejection through depth 8 exited 1 with the G-2 interval rejection on both decompositions, as required. See [raw check excerpts](T113/targeted_checks.log).
+
+The smooth test supports second-order time integration. Under PREREG G-5, the stiff-slab ratio of 1.554 against the N=512 reference is classified as a regime property. The 3.5 stiff-slab criterion was missed and remains recorded. Steps 2 and 3 continue.
