@@ -2034,3 +2034,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 ## 2026-12-18 21:10 — 109C priorities: T113 before T112 diagnostics
 - 109C was at 84%, so the T113 tests could not start. ctrlG and dryX_pc_G (T112, T110 build) are stopped; their outputs are kept as unscored diagnostics. The queued restarts on the T110 build are cancelled; T113 step 3 repeats them on the G-5 build.
 - dryX_mC_G (39.5 ns) and dryF_pc_G (38.5 ns) keep running, because they natively answer whether the moving runs pass the old abort times (84.10 and 45.13 ns) on the extended tables. At 40 ns there are no G-1 rejections and no RKL retries in the dry arms.
+
+## 2026-12-18 23:30 — T113: slab regime miss accepted; 5A completed by the lower-halo mirror fix (astra 1218-I)
+- Smooth eigenmode orders are ≈ 3.92 (fixed 2 stages), 4.01 (fixed 6) and 3.83 (adaptive). Under PREREG G-5, the stiff-slab ratio of 1.554 is therefore recorded as a regime property, not a defect.
+- Rollback equivalence (single and nested) is exact, cold expansion agrees exactly between 1 and 16 ranks, the 5B endpoints pass, and the 5E trace case is fixed.
+- The 5A synthetic and thin-static failures had one cause: fluid_interface_boundary skipped the beg−1 interface mirror on the higher-coordinate rank (four-solid runs). Fixed in 1676d5a9, and the corrected probes match exactly. astra 1218-I: keep the fix; no broader reconstruction change is needed. Remaining before promotion: source-on radial static, the off-cut stencil, the regression gates, and the step-3 restarts.

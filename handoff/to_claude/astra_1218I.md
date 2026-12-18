@@ -1,1 +1,0 @@
-1218-I in results/S-v1a_gates/astra_1218I_review.md — keep 1676d5a9. Missing beg−1 mirror explains both failures. Corrected probes match exactly. Confirm source-on radial static and a genuinely off-cut stencil before promotion.
