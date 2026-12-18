@@ -1972,3 +1972,10 @@ lip_glue.c: the v1j release weight drop_W and the v1r parcel weights par_W now s
 
 ## 2026-12-18 09:40 — rplR2 aborted again; straddle criterion corrected
 rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero straddles logged. The ConsToPrim warning at step 3649 is identical in ctrlW and rplR2, so the two runs share the step sequence to that point; the replay injects about 1e-5 relative more source (single (Σ dm dV)/dV addition), which moves dt slightly, so a replay step can overlap the **next** control record. The be0846f7 "late record" test (record t0 ≥ replay tau) therefore flagged ordinary dt jitter as a conflict. Corrected rule: a covered ring's amount is always carried to the first open cell above (totals preserved, logged); the pair is invalid only if one ring stays redirected for more than 4 consecutive calls (a persistent conflict), or its column has no open cell. Write mode and the running dry runs and ctrlW800 are unaffected. rplR3 requested on the new build.
+
+## 2026-12-18 12:25 — T109: two dry runs NaN on HEAD; rplR3 never launched
+- dryF_pc2 aborted with an energy NaN at 45.13 ns (ranks 4–5) and dryX_mC2 at 84.10 ns (rank 2). Both used the be0846f7 build with v2b tables. All wall epochs show created = failed = 0. dryX_pc2 (96 ns) and ctrlW800 (91 ns) are still running.
+- The T107 dryF_pc NaN (59 ns, obsolete build) looks like the same failure, so the cause is not the v2 tables. It stays open until the cell location is known.
+- The rplR3 queue wrapper died before the solver started. 109C load is 46%.
+- Ordered: launch rplR3 now; extract NaN diagnostics from the logs (cell, stage, dt limiter, distance to the wall); run deterministic restart replays with dense DBL output until each abort. No parameter changes.
+- No moving-wall fix will be written until the NaN cell is located.
