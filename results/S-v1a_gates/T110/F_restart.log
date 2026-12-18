@@ -1,0 +1,34 @@
+{"exit_code": 1, "wall_s": 16.0}
+pluto.0.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.0.log: > Amendment G rank=0 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=4/36/0
+pluto.1.log: ! Amendment G-1 reject operator=RKL rank=1 step=13428 stage=2 reason=below EOS range raw U: 0.0021391038442087305 0.0093769968058142923 -0.011021611556851421 0 0.049030628679804351 0.0021390997181938896 0  @step = 13428 (stage = 2); [i,j = 10, 3], [x1,x2 =  9.750000, 0.125000]
+pluto.1.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.1.log: > Amendment G rank=1 step=13428 rejected=1 table_edge=0 below=1 retries=0 depth=0 plm=2/94/0 RKL[2]=1
+pluto.10.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.10.log: > Amendment G rank=10 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=0/0/0
+pluto.11.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.11.log: > Amendment G rank=11 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=0/0/0
+pluto.12.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.12.log: > Amendment G rank=12 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=0/0/0
+pluto.13.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.13.log: > Amendment G rank=13 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=0/0/0
+pluto.14.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.14.log: > Amendment G rank=14 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=0/0/0
+pluto.15.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.15.log: > Amendment G rank=15 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=0/0/0
+pluto.2.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.2.log: > Amendment G rank=2 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=0/89/0
+pluto.3.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.3.log: > Amendment G rank=3 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=8/69/0
+pluto.4.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.4.log: > Amendment G rank=4 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=1387/295/0
+pluto.5.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.5.log: > Amendment G rank=5 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=1363/38/0
+pluto.6.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.6.log: > Amendment G rank=6 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=92/72/0
+pluto.7.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.7.log: > Amendment G rank=7 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=166/30/0
+pluto.8.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.8.log: > Amendment G rank=8 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=652/130/0
+pluto.9.log: ! Amendment G-1: inadmissible pre-RKL state at step 13428
+pluto.9.log: > Amendment G rank=9 step=13428 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=0/0/0

@@ -70,6 +70,7 @@
 */
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
+#include "lip_g.h"
 
 static void MonotonicityTest(double **, double **, double **, int, int);
 
@@ -358,6 +359,42 @@ void States (const Sweep *sweep, int beg, int end, Grid *grid)
       if (thin) NVAR_LOOP(nv) vp[i][nv] = vm[i][nv] = stateC->v[i][nv];
     }
   }
+#endif
+
+#if EOS == PVTE_LAW
+  /* beg..end includes any reconstructed halo cells used by the Riemann solver. */
+  for (i=beg;i<=end;i++) {
+#if INTERNAL_BOUNDARY == YES
+    if (sweep->flag[i] & FLAG_INTERNAL_BOUNDARY) continue;
+#endif
+    const double *center=stateC->v[i];
+    if (!lip_g_pressure_state(center)) {
+      printLog("! Amendment G-3: inadmissible centre at step %ld stage %d dir=%d rho=%.17g p=%.17g",
+               g_stepNumber,g_intStage,g_dir,center[RHO],center[PRS]);
+      Where(i,NULL);
+      lip_g_summary();
+      QUIT_PLUTO(1);
+    }
+    int bounded=1;
+    const int vars[]={RHO,PRS
+#if NTRACER > 0
+                      ,TRC
+#endif
+    };
+    for (size_t q=0;q<sizeof vars/sizeof *vars;q++) {
+      const int n=vars[q];
+      const double a=center[n], l=stateC->v[i-1][n], r=stateC->v[i+1][n];
+      bounded &= vm[i][n]>=MIN(a,l) && vm[i][n]<=MAX(a,l)
+              && vp[i][n]>=MIN(a,r) && vp[i][n]<=MAX(a,r);
+    }
+    if (!bounded || !lip_g_pressure_state(vm[i]) || !lip_g_pressure_state(vp[i])) {
+      NVAR_LOOP(nv) vm[i][nv]=vp[i][nv]=center[nv];
+      lip_g_plm[g_dir]++;
+    }
+  }
+#endif
+
+#if (INTERNAL_BOUNDARY == YES) && (INTERNAL_BOUNDARY_REFLECT == YES)
   for (i = beg; i < end; i++){
     int bL = (sweep->flag[i] & FLAG_INTERNAL_BOUNDARY) != 0, bR = (sweep->flag[i+1] & FLAG_INTERNAL_BOUNDARY) != 0;
     if (!bL && bR){

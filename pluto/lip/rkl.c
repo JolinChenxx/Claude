@@ -72,13 +72,29 @@
 */
 /* /////////////////////////////////////////////////////////////// */
 #include "pluto.h"
+#include "lip_g.h"
+#include <limits.h>
 
 #ifndef RKL_ORDER
  #define RKL_ORDER 2
 #endif
 
 /* ********************************************************************* */
-void RKL (const Data *d, double dt, timeStep *Dts, Grid *grid)
+static int rkl_stage_invalid(Data_Arr u, const Data *d, RBox *box, Grid *grid)
+{
+  int invalid=ConsToPrim3D(u,d->Vc,d->flag,box,grid);
+#if EOS == PVTE_LAW
+#ifdef PARALLEL
+  MPI_Allreduce(MPI_IN_PLACE,&invalid,1,MPI_INT,MPI_MAX,MPI_COMM_WORLD);
+#endif
+  return invalid;
+#else
+  (void)invalid;
+  return 0;
+#endif
+}
+
+static int rkl_trial (const Data *d, double dt, timeStep *Dts, Grid *grid)
 /*!
  *Solve diffusion equation using Runge-Kutta-Legendre (RKL) method
  *
@@ -148,7 +164,9 @@ void RKL (const Data *d, double dt, timeStep *Dts, Grid *grid)
    2. Obtain conservative vector Uc
    -------------------------------------------------------- */
 
+#if EOS != PVTE_LAW
   PrimToCons3D(d->Vc, d->Uc, &box, grid);
+#endif
 
 /* --------------------------------------------------------
    3. Compute the parabolic time step by calling 
@@ -159,13 +177,21 @@ void RKL (const Data *d, double dt, timeStep *Dts, Grid *grid)
   Boundary(d, 0, grid);
 
   Dts->invDt_par  = ParabolicRHS(d, MY_0, &box, NULL, RK_LEGENDRE, 1.0, grid);
-  Dts->invDt_par /= (double) dimensions;  
+#if EOS != PVTE_LAW
+  Dts->invDt_par /= (double) dimensions;
+#endif  
 #ifdef PARALLEL
   MPI_Allreduce (&Dts->invDt_par, &scrh, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
   Dts->invDt_par = scrh;
 #endif
 
-  dt_par = Dts->cfl_par/(2.0*Dts->invDt_par); /* -- explicit parabolic time step -- */
+#if EOS == PVTE_LAW
+  if (!isfinite(Dts->invDt_par)) return 1;
+  if (Dts->invDt_par<=0.) return 0;
+  dt_par = Dts->cfl_par/Dts->invDt_par;
+#else
+  dt_par = Dts->cfl_par/(2.0*Dts->invDt_par);
+#endif
 
 /* --------------------------------------------------------
    4. Compute number of RKL steps from Dts->inv_dta
@@ -181,7 +207,8 @@ void RKL (const Data *d, double dt, timeStep *Dts, Grid *grid)
 #else
   #error Invalid RKL_ORDER
 #endif
-  s_RKL = 1 + INT_FLOOR(s_str);
+  if (!isfinite(s_str) || s_str>=INT_MAX-1.) return 1;
+  s_RKL = MAX(2,1 + INT_FLOOR(s_str));
   Dts->Nrkl = s_RKL;
 
 /* --------------------------------------------------------
@@ -216,7 +243,7 @@ void RKL (const Data *d, double dt, timeStep *Dts, Grid *grid)
     } 
   }
  
-  ConsToPrim3D(Y_jm1, d->Vc, d->flag, &box, grid);
+  if (rkl_stage_invalid(Y_jm1,d,&box,grid)) { g_time=t0; return 1; }
   /* s loop */
   s = 1;
 #if RKL_ORDER == 1  
@@ -285,10 +312,82 @@ void RKL (const Data *d, double dt, timeStep *Dts, Grid *grid)
          the next stage  (or timestep if s == s_RKL)
      ---------------------------------------------------------- */
         
-    ConsToPrim3D(Y_jm1, d->Vc, d->flag, &box, grid);
+    if (rkl_stage_invalid(Y_jm1,d,&box,grid)) { g_time=t0; return 1; }
   }/* s loop */
 
   DOM_LOOP (k,j,i) NVAR_LOOP(nv) d->Uc[k][j][i][nv] = Y_jm1[k][j][i][nv];
    
   g_time = t0;
+  return 0;
+}
+
+#if EOS == PVTE_LAW
+static void rkl_interval(const Data *d, double dt, timeStep *Dts, Grid *grid,
+                         RBox *box, unsigned depth)
+{
+  int i,j,k,n;
+  const double time=g_time;
+  const size_t count=(size_t)(IEND-IBEG+1)*(JEND-JBEG+1)*(KEND-KBEG+1);
+  double *backup=malloc(count*NVAR*sizeof *backup);
+  uint16_t *flags=malloc(count*sizeof *flags);
+  if (!backup || !flags) QUIT_PLUTO(1);
+  size_t q=0;
+  DOM_LOOP(k,j,i) {
+    flags[q]=d->flag[k][j][i];
+    for (n=0;n<NVAR;n++) backup[q*NVAR+n]=d->Uc[k][j][i][n];
+    q++;
+  }
+  lip_g_depth=MAX(lip_g_depth,depth);
+  const int invalid=rkl_trial(d,dt,Dts,grid);
+  if (invalid) {
+    lip_g_retries++;
+    q=0;
+    DOM_LOOP(k,j,i) {
+      d->flag[k][j][i]=flags[q];
+      for (n=0;n<NVAR;n++) d->Uc[k][j][i][n]=backup[q*NVAR+n];
+      q++;
+    }
+    g_time=time;
+    const double half=0.5*dt;
+    if (rkl_stage_invalid(d->Uc,d,box,grid) || depth>=8 ||
+        time+half<=time || time+dt<=time+half) {
+      printLog("! Amendment G-2: rejecting parabolic interval step=%ld t=%.17g dt=%.17g depth=%u\n",
+               g_stepNumber,time,dt,depth);
+      lip_g_summary();
+      QUIT_PLUTO(1);
+    }
+    free(backup);
+    free(flags);
+    rkl_interval(d,half,Dts,grid,box,depth+1);
+    const double first_rate=Dts->invDt_par;
+    const int first_stages=Dts->Nrkl;
+    g_time=time+half;
+    rkl_interval(d,half,Dts,grid,box,depth+1);
+    Dts->invDt_par=MAX(Dts->invDt_par,first_rate);
+    Dts->Nrkl=MAX(Dts->Nrkl,first_stages);
+  } else {
+    free(backup);
+    free(flags);
+  }
+  g_time=time;
+}
+#endif
+
+void RKL(const Data *d, double dt, timeStep *Dts, Grid *grid)
+{
+#if EOS == PVTE_LAW
+  RBox box;
+  RBoxDefine(IBEG,IEND,JBEG,JEND,KBEG,KEND,CENTER,&box);
+  lip_g_parabolic=1;
+  PrimToCons3D(d->Vc,d->Uc,&box,grid);
+  if (rkl_stage_invalid(d->Uc,d,&box,grid)) {
+    printLog("! Amendment G-1: inadmissible pre-RKL state at step %ld\n",g_stepNumber);
+    lip_g_summary();
+    QUIT_PLUTO(1);
+  }
+  rkl_interval(d,dt,Dts,grid,&box,0);
+  lip_g_parabolic=0;
+#else
+  (void)rkl_trial(d,dt,Dts,grid);
+#endif
 }

@@ -91,7 +91,11 @@
            Z. Ahmane
 */
 /* ///////////////////////////////////////////////////////////////////// */
-#include"pluto.h"
+#include "pluto.h"
+#include "lip_g.h"
+#if EOS == PVTE_LAW
+#include "lip_glue.h"
+#endif
 #if PARABOLIC_FLUX != NO
 
 #define MAX_OP   8   /* Maximum number of diffusion operators */
@@ -222,6 +226,35 @@ void ParabolicUpdate(const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
 }
 
 /* ********************************************************************* */
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+static void receiving_rate(const Data *d, Grid *grid, int k, int j, int i,
+                           double *thermal, double *copper)
+{
+#if INTERNAL_BOUNDARY == YES
+  if (d->flag[k][j][i] & FLAG_INTERNAL_BOUNDARY) return;
+#endif
+  int q=g_dir==IDIR ? i : g_dir==JDIR ? j : k;
+  double *x=grid->x[g_dir], v[NVAR];
+  for (int n=0;n<NVAR;n++) v[n]=d->Vc[n][k][j][i];
+  const double rho=v[RHO], cv=lip_cv_code(v), vol=grid->dV[k][j][i];
+  double area[2];
+#if GEOMETRY == CARTESIAN
+  area[0]=area[1]=vol/grid->dx[g_dir][q];
+#else
+  area[0]=g_dir==IDIR ? grid->A[IDIR][k][j][i-1] :
+          g_dir==JDIR ? grid->A[JDIR][k][j-1][i] : grid->A[KDIR][k-1][j][i];
+  area[1]=grid->A[g_dir][k][j][i];
+#endif
+  if (!(cv>0.) || !isfinite(cv)) { *thermal=INFINITY; return; }
+  for (int side=0;side<2;side++) {
+    const int face=q-1+side;
+    const double factor=area[side]/(vol*rho*(x[face+1]-x[face]));
+    *thermal += factor*lip_g_kface[face]/cv;
+    *copper += factor*lip_g_cuface[face];
+  }
+}
+#endif
+
 double ParabolicRHS (const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
                      int timeStepping, double dt, Grid *grid)
 /*!  
@@ -245,6 +278,11 @@ double ParabolicRHS (const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
   double  scrh;
   double  max_invDt_par = 0.0, invDt_par;
   static  double ***C_dtp[MAX_OP], *dcoeff, **dcoeff_res;
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+  static double ***cu_rate;
+  if (cu_rate==NULL) cu_rate=ARRAY_3D(NX3_TOT,NX2_TOT,NX1_TOT,double);
+  BOX_LOOP(domBox,k,j,i) cu_rate[k][j][i]=0.;
+#endif
   
 /* --------------------------------------------------------
    0. Allocate storage memory for sweep structure,
@@ -386,7 +424,11 @@ double ParabolicRHS (const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
           double *inv_dl = GetInverse_dl(grid);
           IBOX_LOOP (domBox, i){  
             double inv_dl2 = inv_dl[i]*inv_dl[i];
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+            receiving_rate(d,grid,k,j,i,&C_dtp[TC_OP][k][j][i],&cu_rate[k][j][i]);
+#else
             C_dtp[TC_OP][k][j][i] += 0.5*(dcoeff[i-1] + dcoeff[i])*inv_dl2;
+#endif
             invDt_par     = dcoeff[i]*inv_dl2;
             max_invDt_par = MAX(max_invDt_par, invDt_par);
           }  
@@ -464,7 +506,11 @@ double ParabolicRHS (const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
           double *inv_dl = GetInverse_dl(grid);
           JBOX_LOOP (domBox, j){  
             double inv_dl2 = inv_dl[j]*inv_dl[j];
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+            receiving_rate(d,grid,k,j,i,&C_dtp[TC_OP][k][j][i],&cu_rate[k][j][i]);
+#else
             C_dtp[TC_OP][k][j][i] += 0.5*(dcoeff[j-1] + dcoeff[j])*inv_dl2;
+#endif
             invDt_par     = dcoeff[j]*inv_dl2;
             max_invDt_par = MAX(max_invDt_par, invDt_par);
           }  
@@ -541,7 +587,11 @@ double ParabolicRHS (const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
           double *inv_dl = GetInverse_dl(grid);
           KBOX_LOOP (domBox, k){  
             double inv_dl2 = inv_dl[k]*inv_dl[k];
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+            receiving_rate(d,grid,k,j,i,&C_dtp[TC_OP][k][j][i],&cu_rate[k][j][i]);
+#else
             C_dtp[TC_OP][k][j][i] += 0.5*(dcoeff[k-1] + dcoeff[k])*inv_dl2;
+#endif
             invDt_par     = dcoeff[k]*inv_dl2;
             max_invDt_par = MAX(max_invDt_par, invDt_par);
           }  
@@ -597,7 +647,12 @@ double ParabolicRHS (const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
     #endif
 
     #if THERMAL_CONDUCTION
-    if (include[TC_OP]) scrh = MAX(scrh, C_dtp[TC_OP][k][j][i]);
+    if (include[TC_OP]) {
+      scrh = MAX(scrh, C_dtp[TC_OP][k][j][i]);
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+      scrh = MAX(scrh, cu_rate[k][j][i]);
+#endif
+    }
     #endif
 
     #if VISCOSITY

@@ -216,7 +216,11 @@ static void wall_update(const Data *d, Grid *grid)
         lip_wall_pushed[0] += up[0][RHO] * V0; lip_wall_pushed[1] += up[0][TRC] * V0; lip_wall_pushed[2] += up[0][ENG] * V0;
         NVAR_LOOP(nv) up[1][nv] = (up[1][nv] * V1 + up[0][nv] * V0) / V1;
         fl[1] = 0;
-        ConsToPrim(up, vp, 1, 1, fl);
+        if (ConsToPrim(up, vp, 1, 1, fl)) {
+          printLog("! Amendment G-1: rejecting legacy wall remap at r=%.17g z=%.17g\n",
+                   grid->x[IDIR][i],grid->x[JDIR][jj]);
+          QUIT_PLUTO(1);
+        }
         NVAR_LOOP(nv) d->Vc[nv][k][jj][i] = vp[1][nv];
       }
     }

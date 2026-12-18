@@ -40,6 +40,7 @@
 */
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
+#include "lip_g.h"
 #include "lip_glue.h"
 
 #ifndef TC_SATURATED_FLUX
@@ -154,6 +155,14 @@ void TC_Flux (double ***T, const Sweep *sweep,
     /* lipsim v1: diffusion coefficient kappa/(rho c_v) with the table heat capacity (T in K); upstream
        uses (gamma-1) kappa/rho, valid only for an ideal gas with T = p/rho. Only change to the file. */
     dcoeff[i] = fabs(kpar/(vi[RHO]*lip_cv_code(vi)));
+#if EOS == PVTE_LAW
+    if (lip_g_kface==NULL) {
+      lip_g_kface=ARRAY_1D(NMAX_POINT,double);
+      lip_g_cuface=ARRAY_1D(NMAX_POINT,double);
+    }
+    lip_g_kface[i]=kpar;
+    lip_g_cuface[i]=0.;
+#endif
     (void)g1;
 #if NTRACER > 0
     /* lipsim v1 step 2: Cu–air binary interdiffusion carried by the same parabolic (RKL) update.
@@ -186,6 +195,9 @@ void TC_Flux (double ***T, const Sweep *sweep,
       sweep->tc_flux[i][TRC] = FY;
       Fc += dh*FY;
       dcoeff[i] = MAX(dcoeff[i], Dm);
+#if EOS == PVTE_LAW
+      lip_g_cuface[i]=vi[RHO]*Dm;
+#endif
     }
 #endif
 
@@ -221,11 +233,17 @@ void TC_Flux (double ***T, const Sweep *sweep,
     alpha      = Fsat/(Fsat + Fc_mag);
     Fc        *= alpha;
     dcoeff[i] *= alpha;
+#if EOS == PVTE_LAW && PHYSICS == HD
+    lip_g_kface[i]*=alpha;
+#endif
 #endif
 
 #if INTERNAL_BOUNDARY == YES
     if (lip_wall_face(g_dir, i, grid)) {   /* lipsim v1x4: adiabatic, Cu-tight walls */
       Fc = 0.0;
+#if EOS == PVTE_LAW && PHYSICS == HD
+      lip_g_kface[i]=lip_g_cuface[i]=0.;
+#endif
   #if NTRACER > 0
       sweep->tc_flux[i][TRC] = 0.0;
   #endif
