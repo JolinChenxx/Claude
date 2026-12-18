@@ -1,3 +1,7 @@
+[2026-12-18 20:27:23 +08:00] T112 provisional diagnostics running. Latest budget t_ns (ns): ctrlG 30.9980, dryF_pc_G 30.4997, dryX_mC_G 30.4997, dryX_pc_G 30.4997. T113 G-5 implementation underway.
+64 live PLUTO ranks, 0 Windows imaging/benchmark workers, host CPU 55% (35.2/64 normalized core equivalents).
+Monitor exit 0 on verification. No new actionable event or unacknowledged handoff found, and no ready T07* card.
+
 [2026-12-18 20:20:46 +08:00] T112 independent review 1218-H pushed to ws 12f755e1. Recommend stop and relaunch after MPI face and source guard fixes. Last budgets (ns) ctrlG 28.9994, dryX_mC_G 28.9997, dryF_pc_G 28.49857, dryX_pc_G 28.49857. Review only, no new cards or job changes.
 
 [2026-12-18 20:14:29 +08:00] T112 X and F restarts restaged with original T109 wall history, wall table, indexed restart inputs and verified extended tables. Scheduled launcher checks the 90% cap and publishes crossing or exit evidence per restart.
@@ -97,6 +101,3 @@ Monitor exit 10 for unchanged rplR3 progress after the prior wrapper alert. No n
 T095 X_L13 reached 417 ns (1352 warnings, Rsl PID 1201) and F_L13 reached 331 ns (581 warnings, Rsl PID 1202). All four L12 runs reached 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This scheduled pass covered read-only monitoring of T094 and T095, so no task cards were started.
 
-[2026-12-18 12:55:57 +08:00] T109 diagnostics. Active budget t_ns ctrlW800 120.9884, dryX_pc2 160.4938. WSL crown X/F 416/330 ns and mode C 332/211 ns.
-32 PLUTO ranks, four WSL crown workers, zero imaging or benchmark workers observed. Host CPU averaged 43.5% over three samples (27.8/64 normalized core equivalents).
-Monitor exit 10. Both probe wrappers and the rplR3 retry wrapper disappeared without terminal records. Sent one alert. No new handoff or ready T07 card.
