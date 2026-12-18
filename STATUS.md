@@ -1,3 +1,5 @@
+[2026-12-18 20:20:46 +08:00] T112 independent review 1218-H pushed to ws 12f755e1. Recommend stop and relaunch after MPI face and source guard fixes. Last budgets (ns) ctrlG 28.9994, dryX_mC_G 28.9997, dryF_pc_G 28.49857, dryX_pc_G 28.49857. Review only, no new cards or job changes.
+
 [2026-12-18 20:14:29 +08:00] T112 X and F restarts restaged with original T109 wall history, wall table, indexed restart inputs and verified extended tables. Scheduled launcher checks the 90% cap and publishes crossing or exit evidence per restart.
 2026-12-18 20:14:19.460507 X projected 123.4/128
 
@@ -98,7 +100,3 @@ This scheduled pass covered read-only monitoring of T094 and T095, so no task ca
 [2026-12-18 12:55:57 +08:00] T109 diagnostics. Active budget t_ns ctrlW800 120.9884, dryX_pc2 160.4938. WSL crown X/F 416/330 ns and mode C 332/211 ns.
 32 PLUTO ranks, four WSL crown workers, zero imaging or benchmark workers observed. Host CPU averaged 43.5% over three samples (27.8/64 normalized core equivalents).
 Monitor exit 10. Both probe wrappers and the rplR3 retry wrapper disappeared without terminal records. Sent one alert. No new handoff or ready T07 card.
-
-[2026-12-18 12:26:00 +08:00] T109 diagnostics active. Latest budget t_ns ctrlW800 9.449688e+001, dryX_pc2 1.079987e+002, rplR3 26.49969 (retry queued). The two NaN probes have no budget rows yet. WSL crown X/F t_ns 413/329 and mode C 330/210.
-64 PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU averaged 31.5% across three samples (20.2/64 normalized core equivalents).
-Monitor exit 10 flagged the known dryX_mC2 lack of progress. No new actionable alert, unacknowledged handoff or ready T07 card.
