@@ -153,7 +153,51 @@ class State:
     neutral_limit_charge_fraction: float | None = None
 
 
+# PREREG S-v1a amendment G-4 addendum 2 (2026-12-18): below the archived table edge (200 K) the composition is frozen at
+# its T_FREEZE equilibrium (fully associated N2/O2, neutral; the equilibrium shift between 200 K and 19 K is below double
+# precision for ionisation and negligible for association), and p, u are recomputed at T with the same species energy
+# formulas. Every T >= T_FREEZE takes the unchanged equilibrium path (old table nodes bitwise identical).
+T_FREEZE = 199.0  # num (strictly below the archived lower node 10**2.30103 K, above the first new node ~190.9 K)
+
+
+def _frozen_cold(rho: float, T: float, Y_cu: float, max_outer: int) -> State:
+    from lipsim.eos.thermo import mean_excitation_eV
+    s0 = equilibrium(rho, T_FREEZE, Y_cu, max_outer)
+    nel = element_densities(rho, Y_cu)
+    els = [e for e in ("Cu", "N", "O", "Ar") if nel[e] > 0]
+    ref_shift = {"N": params.get("mol_N2")["D0_eV"] / 2, "O": params.get("mol_O2")["D0_eV"] / 2, "Cu": 0.0, "Ar": 0.0}  # math
+    x = K_B * T / EV
+    dchi = s0.dchi_eV
+    u_eV = 0.0
+    n_heavy = 0.0
+    with np.errstate(under="ignore"):  # num: excited-state Boltzmann factors underflow to 0 at ~20 K (benign)
+        for e in els:
+            sp = species(e)
+            cum = 0.0
+            for z in range(sp.stages):
+                nz = s0.n[f"{e}+{z}"]
+                if z > 0:
+                    cum += sp.chi_eV[z - 1] - z * dchi
+                exc = 0.0
+                if z < sp.stages - 1:
+                    exc = mean_excitation_eV(sp.levels[z], T, sp.chi_eV[z] - (z + 1) * dchi)
+                u_eV += nz * (1.5 * x + cum + exc + ref_shift[e])  # math
+                n_heavy += nz
+        for m in molecules():
+            if m.name not in s0.n:
+                continue
+            nm = s0.n[m.name]
+            u_eV += nm * (1.5 * x + m.mean_energy_eV(T) - m.D0_eV + ref_shift[m.a] + ref_shift[m.b])  # math
+            n_heavy += nm
+    u_eV += s0.ne * 1.5 * x  # math
+    p = (n_heavy + s0.ne) * K_B * T
+    u = u_eV * EV
+    return State(T, rho, Y_cu, s0.ne, dict(s0.n), p, u, u / rho, dchi, s0.Q, s0.neutral_limit_charge_fraction)
+
+
 def equilibrium(rho: float, T: float, Y_cu: float, max_outer: int = 30) -> State:  # num
+    if T < T_FREEZE:
+        return _frozen_cold(rho, T, Y_cu, max_outer)
     nel = element_densities(rho, Y_cu)
     els = [e for e in ("Cu", "N", "O", "Ar") if nel[e] > 0]
     sps = {e: species(e) for e in els}

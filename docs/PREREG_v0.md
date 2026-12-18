@@ -1525,3 +1525,9 @@ Adiabatic expansion of ambient gas below 200 K, and near-vacuum pockets, are res
   - If the charge-neutrality residual is already negative at the bracket's lower end, log n_e = −600 (n_e ≈ 1e-261 m⁻³), the equilibrium ionization is below what double precision can represent. In that case n_e is set to exp(−600) and the neutral (atomic and molecular) equilibrium is taken. For example at 19 K, ln n_e ≈ −χ/kT ≈ −4600.
   - Every node where the old bracket succeeded takes the unchanged path, so old nodes stay bitwise identical (checked).
   - The branch is counted, and every node that takes it is listed in the T111 report with its max |charge| / n_tot.
+- **(G-4 addendum 2, 2026-12-18 ~17:20 UTC+8, after the T111 cold molecular overflow, before any extended table was produced.)** Frozen composition below the old edge.
+  - Rule: for T < T_FREEZE = 199 K, `equilibrium()` takes the species densities of the T_FREEZE equilibrium at the same ρ and Y. This is fully associated N2/O2, with ionization ≤ 1e-72 m⁻³. It then recomputes p and u at T with the unchanged species-energy formulas (translation, RRHO rotation and vibration, electronic levels).
+  - Rationale: association and neutralisation are already complete at 200 K, so the composition shift between 200 K and 19 K has no effect on p or e at double precision.
+  - Every T ≥ 199 K takes the unchanged path, so old nodes are unaffected.
+  - Local check on a 4 ρ × 3 Y sample from 1e-8 to 1e3 kg/m³: p = nkT holds to 1e-12. Mean c_v over 19–200 K is 715.07 J/kg/K for air (5/2 R/M = 717.6) and 196.26 for Cu (3/2 R/M = 196.2).
+  - Cu condensation is not modelled (limitation).
