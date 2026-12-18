@@ -44,3 +44,8 @@ The original synthetic failure is confined to the four-solid run on the low side
 With the correction in the isolated fixture, every recorded synthetic 16-rank cut copy agreed exactly with the one-rank reference in both directions, for zero and moving walls, across 72 duplicated face/stage records per case. PVTE thin-wall pairs at 1, 2 and 16 ranks now have zero L1 and Linf. The [retest log](T113/mirror_retest.txt) records the comparisons. The corrected shifted-layout and thick-wall confirmation are still pending.
 
 Same-build disabled identity passed bitwise across both saved DBLs at one and 16 ranks. This fixture compares the inactive wall flux call with a runtime bypass of that call while keeping the other common solver code identical.
+
+### 2026-12-18T23:19:07+08:00 scheduled results
+
+- piston_adv_500_native: exit 0; final stored t=5.000000e-001 ns, step 1165.
+- piston_adv_500_slow: exit 0; final stored t=5.000000e-001 ns, step 1170.
