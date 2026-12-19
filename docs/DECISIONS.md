@@ -2188,3 +2188,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - The provisional, superseded-build diagnostic aborted after step 67000 (98.499 ns). G counters: rejected 1, table_edge 19, below 1.
 - It had already served its purpose as the control for the 84.066 ns X failure, which it passed at 84.998 ns.
 - No diagnosis or rerun: the T110 build is superseded by G-5/G-6. Recorded as engineering evidence only. With it gone, T112 has no live runs.
+
+## 2026-12-19 16:50 G-6C F trajectories complete (exit 0); frame-63 evidence gap sent to astra 1219-I
+- **Completion.** 16×1 reached 64 ns (frame 64) and 15×1 reached 50 ns; both exited 0. Zero rejected source attempts over 41.6M and 19.8M accepted substeps.
+- **Old failure epochs.** Both (42.51152 and 42.84279 ns) are committed at the floor sites, and 45.13 ns is bracketed.
+- **Ledgers and fields.** Aggregate ledger closure ≤ 9.8e-14. The common dump 18 (44.9988 ns) is bitwise identical across the 16- and 15-rank layouts.
+- **Gap.** No frame-63 site rows at (12.75, 4.625); frame 64 is fully covered. It may be expected (a solid cell in frame 63) or an audit gap. astra 1219-I is asked to rule, give the trajectory disposition, and list what remains for G-6 requalification.
