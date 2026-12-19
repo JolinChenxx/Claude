@@ -1,3 +1,7 @@
+[2026-12-19 17:28:45 +08:00] T115 diagnostic X and T117 requalification X/F are live. Latest budget t_ns: T115 X 83.99988, T117 X 83.99985, T117 inherited F 43.49965. T095 has four live WSL crown processes without budget.csv.
+48 Windows PLUTO ranks across three MPI runs. No imaging or benchmark workers observed. Host CPU sampled at 79% (50.6/64 physical-core equivalents).
+Monitor exit 0. No new actionable event or unacknowledged handoff found. No ready T07x cards on origin/ws.
+
 [2026-12-19 17:27:02 +08:00] T115 X MPI PID 58132 live at post-phase 84.458460051488615 ns, step 60172, frame 84. F dump-17 comparison already handed off.
 T114 Dec 20 noon refresh retains priority. No new jobs or unrelated ready cards started during this scoped pass.
 
@@ -91,7 +95,3 @@ T114 X/F mode C live at 460/262 ns. F has yet to pass the refresh trigger. No ca
 
 [2026-12-19 14:59:26 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 56.074802700657891 ns (wall epoch step 22349, frame 56). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (wall epoch step 18004, frame 50).
 Both launches already handed off. Final audit awaits the 16-rank endpoint. No cards started in this T116-only pass. T114 retains priority.
-
-[2026-12-19 14:58:59 +08:00] PlasmaPlume heartbeat. Five-sample host CPU average 83.3% (53.3/64 core-equivalents). 48 live Windows PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed.
-Latest budget t_ns: T112 dryX_mC_G 90.49928, T115 X restart 83.99988, T116 F 16-rank 55.49580 and shifted 15-rank exited 0 at 50. WSL crown logs: T095 X/F 531/412 ns and T114 mode C X/F 460/262 ns.
-Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07* card.
