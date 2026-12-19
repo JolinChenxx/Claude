@@ -2161,3 +2161,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Rule.** R = fl(H − s); require h ≤ R with no slack; last ⇔ h == R. Non-final steps keep the strict S < T < H guard. The final step accepts |T − H| ≤ 8εH (the existing symmetric band).
 - This is a clarification within G-6C; no amendment is needed. Lengths, tolerances and limits are unchanged.
 - **Tests.** Both tie signs, true-violation rejections, the 536-term regression (exact −153/512 ulp), both archives, and the native and two-rank checks. Then the F relaunch.
+
+## 2026-12-19 13:00 T116: 1219-H checks pass; F relaunched on the corrected clock
+- The corrected arithmetic, local and native replay checks all pass. The two-rank reader commits the third (29,3) substep and both ledgers.
+- **F relaunch.** 16×1 to ≥ 64 ns, PID 32116 (99.75/128 projected). Shifted 15×1 to ≥ 50 ns is staged and waits for CPU admission under the 90% cap.
+- Both runs are unqualified and unscored until completion evidence arrives.
