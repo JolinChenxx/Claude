@@ -1,3 +1,7 @@
+[2026-12-19 20:59:01 +08:00] T115 diagnostic X and T117 qualification X live, 16 Windows PLUTO ranks each. Latest budget t_ns 83.99988 and 83.99985, respectively.
+Host CPU averaged 83.8% over three samples (53.7/64 physical-core equivalents). No imaging or benchmark workers observed on Windows or WSL.
+Monitor exit 10 for historical T065 stall only. No new actionable event, unacknowledged handoff, or ready T07x card.
+
 [2026-12-19 20:57:13 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.49868194530417 ns, step 65177, frame 84. T117 X PID 70180 live.
 T115 F comparison already handed off in bcff9dfb. No new jobs or cards started during the live-X check. T114 threshold refresh is published and Dec 20 noon refresh retains priority.
 
@@ -78,5 +82,3 @@ Monitor exit 10 reflects inactive T117 fixtures. The F 16x1 completion was queue
 Items 3–5 deferred during the live X check. T114 noon refresh retains priority. No new jobs or ready cards started in this scoped pass.
 
 [2026-12-19 17:56:16 +08:00] T117 X PID 70180 live at 84.160145 ns, step 47794, frame 84. Complete RKL audit row at 47791 selects cap 0.0001161098902 ns. Frames 85/86 pending; diagnostic X PID 58132 live. No launches or handoff.
-
-[2026-12-19 17:45:23 +08:00] T117 F 16x1 PID 58932 live at 44.941114 ns, step 15221. Shifted 15x1 still queued behind it. Next gates await both replay outcomes. Both X jobs remain live; no launch or handoff in this pass.
