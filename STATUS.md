@@ -1,4 +1,7 @@
-﻿[2026-12-20 05:57:34 +08:00] T117 X PID 70180 at 84.494657355 ns, step 63829, frame 84. Complete RKL row step 63805 selected 7.600856952e-6 ns. Frames 85/86 and exit pending.
+[2026-12-20 06:00:09 +08:00] T115: verified both handoffs on ws. F confirmed -46.50272035 J/m3 on both layouts. X PID 58132 exited 0 at 90 ns, step 70777.
+Monitor exit 0. No new T115 jobs or ready cards started. Items 3-5 deferred for the T114 noon refresh.
+
+[2026-12-20 05:57:34 +08:00] T117 X PID 70180 at 84.494657355 ns, step 63829, frame 84. Complete RKL row step 63805 selected 7.600856952e-6 ns. Frames 85/86 and exit pending.
 
 [2026-12-20 05:57:00 +08:00] T117 H matched reader 67308 exited 0 at 46 ns; terminal packet audit passed without straddles. ws 6549f529. Switch restart 44356 and control observer 20108 live; control prefix through 27.10558 ns passed balance limits. X 70180 untouched.
 
@@ -85,7 +88,3 @@ Monitor exit 0. No new actionable event or incoming handoff. No ready T07x card.
 
 [2026-12-20 02:28:10 +08:00] T115 F and X handoffs verified on ws (bcff9dfb, f2674de5). F trial internal energy -46.50272035 J/m3 on both layouts. X MPI PID 58132 exited 0 at 90 ns.
 T117 X PID 70180 last reported at 84.45685 ns. No ready card started or T115 job launched. T114 threshold refresh delivered and noon refresh pending, so items 3-5 remain open.
-
-[2026-12-20 02:26:57 +08:00] T117 X PID 70180 at 84.456851765 ns, step 59381, frame 84. RKL step 59368 selected 9.628758847e-6 ns. Frames 85/86 and exit pending.
-
-
