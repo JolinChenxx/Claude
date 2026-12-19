@@ -1,3 +1,5 @@
+﻿[2026-12-19 23:12:29 +08:00] T117 B-2.1 annulus passed all 12 ratios, scalar and ledger tests; report and handoff pushed in cf40920f. Full-domain production balance remains open. X MPI PIDs 70180 and 58132 live. Ordered fixture continuation finished.
+
 [2026-12-19 22:59:23 +08:00] T115 diagnostic X post-phase and T117 qualification X active, 16 PLUTO ranks each. Latest budget.csv t_ns: T115 85.99869 ns, T117 83.99985 ns.
 Host CPU averaged 41.1% (26.3/64 physical-core equivalents). Four WSL crown processes. No imaging or benchmark workers.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
@@ -76,5 +78,4 @@ T115 F comparison already handed off in bcff9dfb. No new jobs or cards started d
 
 [2026-12-19 20:26:21 +08:00] T117 X PID 70180 live at 84.340196 ns, step 51312, frame 84. Complete RKL audit at step 51299 selects cap 0.00002464061888 ns. Frames 85/86 pending; T115 PID 58132 live. No exit or handoff.
 
-[2026-12-19 20:00:45 +08:00] T115 X PID 58132 live at 84.489046358840554 ns, post-phase wall epoch step 63867, frame 84. T117 X PID 70180 live.
-T115 F comparison previously handed off in bcff9dfb. No card started on this pass. T114 threshold refresh is published and the Dec 20 noon refresh remains pending.
+
