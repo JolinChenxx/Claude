@@ -1,3 +1,6 @@
+[2026-12-19 11:46 +08:00] T116 writer fixed, 1219-F local/pair checks passed. Clean F 16×1 PID 51076 at 42.579669 ns and 15×1 PID 72140 at 42.512766 ns; both past previous abort. Launch handoff fafa66be; outcome monitor scheduled.
+T115 X PID 58132 still running in frame 84. T114 retains priority; no 800 ns runs.
+
 [2026-12-19 11:28:34 +08:00] T112 dryX_mC_G and T115 X_restart_90 live, 16 PLUTO ranks each. Latest budget t_ns 85.49994 and 83.9988 ns. T095 X/F at 518/401 ns and T114 mode C X/F at 442/254 ns (crown.log). T116 replay writer failure already handed off.
 32 PLUTO ranks plus four 8-thread crown workers occupy 64/64 nominal physical-core slots. Host CPU sampled 42% of 128 logical CPUs. No imaging or benchmark workers observed.
 Monitor exit 0, no fresh events. No ready T07 cards or new handoffs since the previous heartbeat. origin/ws aa51c681.
@@ -98,6 +101,3 @@ Exact identity fixture confirms 9,409 records and one timestep bitwise identical
 [2026-12-19 07:27:38 +08:00] T112 diagnostics: 16 Windows PLUTO ranks, dryX_mC_G budget t_ns 83.99967. T115 RKL gates completed and piston qualification is running (latest gate budgets t_ns 0.00001); X restart has yet to launch.
 T095/T114: four WSL crown workers at 501, 387, 421 and 245 ns (X_L13, F_L13, X_L13_mC and F_L13_mC, crown.log). No imaging or benchmark workers observed. Sampled host CPU averaged 8.3% (~5.3/64 physical-core equivalents).
 Fetched origin/ws at 3e35f178. No ready card or new unacknowledged handoff. Monitor exit 0, no new actionable event.
-
-[2026-12-19 07:25 +08:00] T115 G-6AB/D pushed at 3e35f178. G-6A serial/16 rank gates passed, as did 9,409 active flux/timestep records. Task Scheduler qualification PID 38608 is running; X 90 ns restart is conditional on the remaining gates.
-T114 refreshes remain scheduled; F L13 last observed 245 ns. T112 dryX_mC_G MPI PID 69836 remains at 83.99967 ns; existing monitor checks 84.10 ns or exit. No 800 ns launches.
