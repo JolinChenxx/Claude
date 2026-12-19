@@ -34,3 +34,15 @@ Both shared cases covered the two target cells at the frame-1 epoch change (step
 Fixture build PIDs were 15668 (fill, SHA-256 `8f5b42110f3d5d48b2301ebe421669fcfde32026b99748afd764089d372f4d03`) and 5716 (control, SHA-256 `9c61542efac2cef7775b90475ed01c426ac1e74112fca76a10527aa1a65d39d7`). Raw outputs are in `D:/sim_runs/T117/shared_v2`. The [fixture harness](T117_shared_fixture.py) and [binary64 comparison](T117_shared_comparison.json) are retained here.
 
 Both X runs continued. T115 PID 58132 reached 84.452238331184162 ns (step 59505, frame 84). T117 PID 70180 reached 82.945920458356042 ns (step 46323, frame 83). The ordered RKL regression was submitted next through Task Scheduler. T114's December 20 noon refresh retains priority.
+
+## RKL recurrence, rollback and fatal audit
+
+- Serial and 16-rank fixtures passed all zero-RHS counts from 2 through 65 for both Cu bounds and the point one ULP below the upper bound. The sampled T115 X logs maxed at 63 stages. T117 X had no sampled `Nrkl` line when the tests launched, so maximum-count coverage remains open for that live history. Both fixtures transported trace Cu and printed zero volume-weighted Cu and energy residuals in each of six stages.
+- Serial and MPI smooth N=4:N=8 ratios were 3.91622741, 4.00503673 and 3.83423744 for fixed 2, fixed 6 and adaptive stages. All are within the registered order tolerance.
+- One forced rank-1 RKL stage rejection restored once and exited 0 (MPI PID 44292). Repeated rank-1 rejection restored nine times, reached depth 8 and exited 1 (PID 21300). The final rank-1 row was the complete 10-column collective rollback record.
+- A separate rank-1 source candidate with negative energy exited 1 (PID 71584). Its final source check-1 row and 17-column terminal G-6C guard row were complete after abort.
+- Isolated-solid fill and control outputs also matched byte-for-byte for final DBL fields, budget and wall-epoch ledgers in both orientations. The DBL time index matched, including the terminal timestep.
+
+RKL fixture build PIDs were 35624 (serial) and 39112 (MPI). Run PIDs were 74892 and 71312 (serial increment and smooth), then 52772 and 26140 (MPI increment and smooth). The fatal fixture build PID was 68520, SHA-256 `c3be95313434da7f92716b5dcb383c056ed63813eba66210a96b1041a953d69e`. The first fatal fixture setup hit Windows' default code-page decode error before compilation. The UTF-8 retry passed.
+
+Archived [serial hooks](T117_rkl_serial.diff), [MPI hooks](T117_rkl_mpi.diff), [fatal hooks](T117_fatal.diff) and [parsed final rows](T117_fatal_audit.json). These are instrumented fixtures derived from the frozen tree. The inherited row started with G-1 guards, cold expansion and diffusion slab, in that order, under Task Scheduler. Further inherited and B/E checks remain open.
