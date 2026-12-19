@@ -112,3 +112,18 @@ The slow advance density L1 is 0.006706843949 on the 500-cell grid and 0.0066618
 Under [1219-J §4](astra_1219J_review.md#4-disposition-and-deciding-check), the original slow-advance density L1 ratio of 0.993289 remains a miss. Before rerunning, all eight regenerated tables passed a read-back check against the scalar integer predicate on every row and frame, including equality as gas and radial planarity. Interior switches are uniformly spaced every m frames. Initial gas volume is 0.0008 per radian. At t=0.5 it is 0.00072 for advance and 0.00088 for retreat. Grid coordinates, frame count, frame clock, and velocities are preserved. The first preflight attempt stopped on a NumPy unsigned velocity conversion for retreat, before any solver launch. The signed conversion was fixed and the entire preflight repeated.
 
 The old and new SHA-256 values and the explicit changed frame/row list (with old and new bits) are retained in D:/sim_runs/T117/be_piston_b1_v2/preflight.json. Before launch the runner matched the original ideal fixture executable SHA-256 04401f8279f16b1d4a6cc2f8c6b569ea0adc92ac5bdc32493ffa227bf352b863. The eight cases are queued under Task Scheduler PlasmaPlume-T117-be-piston-b1, with parallel admission under the 90% cap. First MPI PID 69860. The collector will compare the original and corrected field norms and fail on any ratio above 0.85. Hydro evidence is pending.
+
+### B-1 piston results
+
+All eight corrected cases exited 0 on the unchanged binary. Fine/coarse volume-weighted L1 ratios below use the registered full gas domain and analytic references, in density / axial velocity / pressure order.
+
+| Motion / cadence | Original | B-1 corrected |
+|---|---|---|
+| Advance / slow | 0.993289 / 0.797639 / 0.805750 | **0.638440 / 0.582512 / 0.582928** |
+| Advance / native | 0.771475 / 0.647452 / 0.660282 | 0.636795 / 0.575476 / 0.574807 |
+| Retreat / slow | 0.580705 / 0.482314 / 0.472005 | 0.643297 / 0.610057 / 0.587370 |
+| Retreat / native | 0.606549 / 0.495224 / 0.493087 | 0.602996 / 0.686418 / 0.640144 |
+
+The slow advance corrected density norms are 0.002304860279 coarse and 0.001471516118 fine. All 12 corrected ratios meet 0.85. The collector explicitly fails on any per-field miss. The corrected cases also passed the actual phase-1 frame and switch sequence, endpoint volumes, full-history geometry residual, plateau and advance shock diagnostics, impulse/work, Cu, endpoint balance, remap and failure-counter checks. Full results are in D:/sim_runs/T117/be_piston_b1_v2/comparison.json.
+
+The scheduled solver batch finished all cases before its child analyzer exited with Windows status 0xC06D007F. With the existing DBLs, a single-threaded collector rerun replaced the plateau dot product with an explicit weighted sum. The convergence norm calculation and thresholds were unchanged. The analyzer exited 0. No solver rerun or solver change was made. The native advance PIDs were 22064/69860, slow advance 38404/73572, native retreat 54268/74948, and slow retreat 39216/48524 (coarse/fine). Remaining B/E gates stay open.
