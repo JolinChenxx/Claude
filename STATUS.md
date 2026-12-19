@@ -1,3 +1,6 @@
+[2026-12-19 13:49:24 +08:00] T116 1219-H F live. F_16_64ns MPI PID 32116 (mpiexec) at 46.942643125933742 ns, step 16112 | F_15_50ns MPI PID 44104 (mpiexec) at 44.377365927274731 ns, step 14907
+Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
+
 [2026-12-19 13:39:15 +08:00] T116 1219-H F live. F_15_50ns MPI PID 44104 (mpiexec) at 43.85658094932316 ns, step 14487 | F_16_64ns MPI PID 32116 (mpiexec) at 45.534489447256966 ns, step 15488
 Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
 
@@ -92,5 +95,3 @@ T114 mode C X/F at 440/253 ns. F threshold 262 ns and Dec 20 noon refresh pendin
 
 [2026-12-19 10:42 +08:00] T116 G-6C.2: both dump-17 inputs and ten registered rate cases pass h/8, bf570cbf. Prior wall-cooling h/4 FAIL retained. Next gates wait on the requested eleventh rate fixture identification.
 T115 X PID 58132 running at 84.307283 ns, frame 84. No 85/86 milestone and no trajectory launches.
-
-[2026-12-19 10:38:57 +08:00] T116 independent ruling 1219-E pushed to ws 50d93ea6. Frozen h/4 failure stands pending a dated and reviewed amendment. Latest epochs T115 X 84.304937515275242 ns and T112 X 85.267419787390267 ns. Review only, no job changes.
