@@ -1,3 +1,6 @@
+[2026-12-19 13:56:41 +08:00] T115 X MPI PID 58132 live at wall epoch 84.399794284488721 ns (step 54900). Audited F comparison already handed off in bcff9dfb.
+T114 X/F L13 WSL PIDs 6980/6982 live at 454/259 ns. F below 262 ns. Dec 20 noon refresh pending. No new T115 jobs. T112 MPI PID 69836 live.
+
 [2026-12-19 13:49:24 +08:00] T116 1219-H F live. F_16_64ns MPI PID 32116 (mpiexec) at 46.942643125933742 ns, step 16112 | F_15_50ns MPI PID 44104 (mpiexec) at 44.377365927274731 ns, step 14907
 Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
 
@@ -92,6 +95,3 @@ T116 G-6C.2 awaits the eleventh rate fixture. origin/ws bf570cbf. Monitor exit 0
 
 [2026-12-19 10:56:57 +08:00] T115 X PID 58132 live at wall epoch 84.318429122359177 ns, step 50689, frame 84. F comparison already pushed in bcff9dfb. T112 PID 69836 live at 85.450774126461141 ns.
 T114 mode C X/F at 440/253 ns. F threshold 262 ns and Dec 20 noon refresh pending. No new T115 jobs started.
-
-[2026-12-19 10:42 +08:00] T116 G-6C.2: both dump-17 inputs and ten registered rate cases pass h/8, bf570cbf. Prior wall-cooling h/4 FAIL retained. Next gates wait on the requested eleventh rate fixture identification.
-T115 X PID 58132 running at 84.307283 ns, frame 84. No 85/86 milestone and no trajectory launches.
