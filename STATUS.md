@@ -1,3 +1,7 @@
+[2026-12-19 17:23:31 +08:00] T094/T098 scheduled read-only snapshot pushed to ws 2f1e5918. T094 final rows and exit states unchanged across all 18 inspected runs.
+T095 WSL X_L13 at 542 ns (Rsl / 1201, 1626 warning lines); F_L13 at 418 ns (Rsl / 1202, 635). All four L12 logs end at 800 ns with no matching process.
+Ready cards were outside the scope of this scheduled observation.
+
 [2026-12-19 17:15:29 +08:00] T117 slab classified as regime property. Rollback, stage clocks and X cap audit passed; reported at ws 2139b71f. F 16x1 PID 58932 launched, 42.53615 ns; shifted queued behind it. Both X jobs remain live. T114 noon refresh retains priority.
 
 [2026-12-19 17:10:31 +08:00] T117 waits on the already handed-off common-table slab miss (1.55422 vs 3.5, confirmed at 16 ranks). Later gates paused per card. Final X 70180 live at 83.78150 ns, step 46671, frame 84; diagnostic X 58132 live. No launch or duplicate handoff.
@@ -92,7 +96,4 @@ T114 L13 X/F at 459/262 ns (WSL PIDs 6980/6982). F has reached the threshold; re
 
 [2026-12-19 14:49:22 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live. Last wall epoch: 21342 54.865036064817097 55 0 -104804.20935298562 -135361.95017572457 -14083.147967244618 17980 4.8097430961642509 124 91 0 0 0 2.703e-016 55 1079999958.84375 0 0 0 123.1875 82.03125 0 0 1
 Shifted F_15_50ns MPI PID 44104 exited 0. Last wall epoch: 18004 50 50 0 -73413.25300510235 -99925.573679840454 -10115.083744518224 8254 2.1389605839561385 103 68 0 0 0 2.537e-016 50 1079999959.46875 0 0 0 97.71875 57.1875 0 0 2
-Both launches already handed off. Final audit awaits the 16-rank endpoint. No cards started in this T116-only pass. T114 retains priority.
-
-[2026-12-19 14:39:40 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 53.784208719711373 ns (step 20505, frame 54). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (step 18004, frame 50).
 Both launches already handed off. Final audit awaits the 16-rank endpoint. No cards started in this T116-only pass. T114 retains priority.
