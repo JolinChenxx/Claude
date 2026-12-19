@@ -383,6 +383,20 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
     QUIT_PLUTO(1);
   }
 }
+static void replay_overlap_packet(const RpRec *record, int packet, double lo, double hi,
+                                  double *amount)
+{
+  const double start = record->t0, end = start+record->dt;
+  const double before = lo == start ? 0.0 : (lo-start)/(end-start);
+  const double after = hi == end ? 1.0 : (hi-start)/(end-start);
+  const double full[] = {record->m[packet],record->E[packet],record->pz[packet]};
+  for (size_t component=0;component<sizeof full/sizeof *full;component++) {
+    const double lower = lo == start ? 0.0 : before*full[component];
+    const double upper = hi == end ? full[component] : after*full[component];
+    amount[component] = lo == start && hi == end ? full[component] : upper-lower;
+  }
+}
+
 /* read mode: fill rp_m/E/pz for [rp_tau, rp_tau + dtau] by overlap integration */
 static const char *replay_fetch(Grid *grid, double dtau, long *cursor)
 {
@@ -396,11 +410,12 @@ static const char *replay_fetch(Grid *grid, double dtau, long *cursor)
     double lo = fmax(a, r->t0), hi = fmin(b, r->t0 + r->dt);
     if (hi <= lo || lo != covered) return "incomplete or overlapping replay coverage";
     covered = hi;
-    double f = (hi - lo) / r->dt;
     for (int n = 0; n < r->n; n++) {
       int i = r->ig[n] - grid->beg[IDIR] + IBEG;
       if (i < IBEG || i > IEND) return "replay ring outside owned grid";
-      rp_m[i] += f * r->m[n]; rp_E[i] += f * r->E[n]; rp_pz[i] += f * r->pz[n];
+      double amount[3];
+      replay_overlap_packet(r,n,lo,hi,amount);
+      rp_m[i] += amount[0]; rp_E[i] += amount[1]; rp_pz[i] += amount[2];
     }
   }
   return covered == b ? NULL : "incomplete replay interval";
@@ -420,11 +435,13 @@ static int replay_straddle(Grid *grid, int i, int j, double dtau, long cursor)
     const RpRec *r = &rp_rec[q];
     double lo = fmax(rp_tau, r->t0), hi = fmin(rp_tau + dtau, r->t0 + r->dt);
     if (hi <= lo || r->dt <= 0.0) continue;
-    double f = (hi - lo) / r->dt;
-    for (int n = 0; n < r->n; n++) if (r->ig[n] == ig)
+    for (int n = 0; n < r->n; n++) if (r->ig[n] == ig) {
+      double amount[3];
+      replay_overlap_packet(r,n,lo,hi,amount);
       fprintf(fp, "%ld,%d,%d,%.17g,%.17g,%ld,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
               g_stepNumber, ig, jg, g_time, rp_tau, q, r->t0, r->dt, lo, hi,
-              f*r->m[n], f*r->E[n], f*r->pz[n]);
+              amount[0],amount[1],amount[2]);
+    }
   }
   const int flushed = fflush(fp);
   return flushed || ferror(fp);

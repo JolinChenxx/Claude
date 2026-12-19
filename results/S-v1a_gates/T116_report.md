@@ -128,4 +128,12 @@ All four fatal cases left parseable terminal rows after exit, no committed sourc
 
 Task Scheduler build PID 4092. Clean/retry PIDs 74320/47684 exited 0. Fatal fixture PIDs 12720/74104/69184/51296 exited 1 as expected. Raw runs: `D:\sim_runs\T116\g6c2_transaction`; staging and verification: `D:\sim_tools\T116\transaction.py`. Item 5 held for astra; no trajectory launched.
 
+## 1219-F follow-up — first writer miss
+
+**Stopped at step 1.** The booking patch shares one represented-endpoint overlap calculation between fetch and straddle logging. Full overlap returns the stored vector directly; partial contributions subtract rounded cumulative amounts, with the last contribution computed from the stored total minus the prior cumulative amount. This is not yet qualified.
+
+The fixture linked successfully (Task Scheduler build PID 34400). Its first real writer case (PID 34596) exited 1 before creating either `replay_0.inputs` or `replay_0.bin`. Stdout reached solver initialization and printed the local processor dimensions, but did not print the replay writer announcement or an error reason. The case directory was new; the exact failing call is not established. Inspect the early `replay_init` path, in particular the exclusive-create mode on this Windows build, before retrying.
+
+Raw case: `D:\sim_runs\T116\g6c2_overlap_first_write`; runner: `D:\sim_tools\T116\replay_overlap.py`. Neither clock's independent fetch comparison nor the shifted partition completed. Audit and cold-wall changes, item 5, and F trajectories were not started. X was left running in frame 84 (84.333500 ns, step 51256).
+
 Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS and step selection. It records the global winning receiving cell, the face terms and fluxes, wall and limiter states, neighbours, and the proposed and selected steps. MPI/PVTE syntax check passed (compiler PID 32096). Runtime MPI checking and independent stencil reconstruction remain open pending an authorized run. The existing T115 X executable and run were left intact.
