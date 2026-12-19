@@ -1,3 +1,7 @@
+[2026-12-19 12:58:33 +08:00] T116 1219-H F 16-rank run live toward 64 ns, wall epoch 42.57157 ns, first budget row pending. F 15-rank run awaiting launch. T112/T115 X latest budget t_ns 85.99924/83.99988 ns, wall epochs 86.41504/84.38145 ns. T095 L13 X/F 524/405 ns and T114 mode C X/F 449/258 ns from crown logs.
+48 PLUTO ranks plus four 8-thread crown workers occupy 80 nominal slots for 64 physical cores. Host CPU sampled 66% of 128 logical CPUs. No imaging or benchmark workers observed.
+Monitor exit 10 for inactive T116 retry fixtures. No new actionable event, unacknowledged handoff, or ready T07 card at origin/ws 1a9e3664.
+
 [2026-12-19 12:44:12 +08:00] T116 ruling 1219-H pushed to ws 11ed1ff6. Symmetric final coverage within G-6C, MPI straddle verification pending. Latest epochs T115 X 84.375697791140311 ns and T112 X 86.38971964560524 ns. Review only, no cards started or jobs changed.
 
 [2026-12-19 12:39:34 +08:00] T116 blocked at corrected MPI straddle PID 7288, exit 1 before commit. Tentative final coverage +1 ulp. F withheld. Report and handoff pushed to ws 0ce96004.
@@ -94,7 +98,3 @@ Card execution was outside the scope of this scheduled read-only check.
 
 [2026-12-19 09:01 +08:00] T116 G-6C local Heun/PVTE checkpoint pushed at 307df331; syntax check passed, outer transaction and §5 still pending. No T116 solver launched.
 T115 X PID 58132 running at last checked 84.149713 ns. T114 refreshes retain priority; F L13 last checked at 249 ns (<262). No new production runs.
-
-[2026-12-19 08:58:10 +08:00] T112 dryX_mC_G and T115 X restart active, 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.99988.
-T095/T114 four WSL crown workers (X_L13 507 ns, F_L13 392 ns, X_L13_mC 429 ns, F_L13_mC 249 ns). No separate imaging or benchmark workers observed. Host CPU 12% (~7.7/64 physical-core equivalents).
-origin/ws 8ea83cde. Monitor exit 0. New T116 G-6C handoff sent to main thread. No ready T07 cards.
