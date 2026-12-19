@@ -1,4 +1,6 @@
-﻿[2026-12-20 05:26:46 +08:00] T117 H matched reader PID 67308 at 42.487711316 ns; prefix overlap through step 11495, max relative 5.173e-14, no covered contributions. ws 2680435a. Control observer and restarts gated. Legacy 34348 exited 0 with conservation failure retained; X 70180 untouched.
+﻿[2026-12-20 05:27:17 +08:00] T117 X PID 70180 at 84.489047666 ns, step 63102, frame 84. Complete RKL row step 63091 selected 7.845271341e-6 ns. Frames 85/86 and exit pending.
+
+[2026-12-20 05:26:46 +08:00] T117 H matched reader PID 67308 at 42.487711316 ns; prefix overlap through step 11495, max relative 5.173e-14, no covered contributions. ws 2680435a. Control observer and restarts gated. Legacy 34348 exited 0 with conservation failure retained; X 70180 untouched.
 
 [2026-12-20 05:23:00 +08:00] T094/T095 read-only progress snapshot. T094 range and direct-run crown logs unchanged. All ten range jobs have exit markers.
 T095 X_L13 589 ns (Rsl / 1201, 1773 u.x warning lines) and F_L13 455 ns (Rsl / 1202, 670 warnings). Four L12 logs end at 800 ns with no matched process.
@@ -85,7 +87,5 @@ T117 MPI PIDs 70180 and 53408 are live. T112 was left alone.
 T114 threshold refresh delivered. Noon refresh pending, so no T115 items 3-5 or new card launched.
 
 [2026-12-20 01:58:53 +08:00] T117 X PID 70180 at 84.451346266 ns, step 58819, frame 84. RKL step 58805 selected 9.983214655e-6 ns. Frames 85/86 and exit pending.
-
-[2026-12-20 01:58:12 +08:00] T117 H writer PID 53408 verified through 37.61264 ns, step 8073. Cu-bearing released cell confirmed at source entry; short dump-8 remap observer queued (build PID 38704). ws cfd78120. Matched read and control balances pending. X 70180 and failed legacy diagnostic 34348 untouched.
 
 
