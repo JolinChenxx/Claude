@@ -1,3 +1,5 @@
+[2026-12-19 19:26:10 +08:00] T117 X PID 70180 live at 84.301774 ns, step 50003, frame 84. Step 50000 sampled dt 3.5647e-5 ns and 63 RKL stages. Frames 85/86 pending; diagnostic PID 58132 live. No exit or handoff.
+
 [2026-12-19 19:22:28 +08:00] T094/T098 read-only snapshot. All 18 T094 run rows and exit states are unchanged. WSL X_L13 550 ns (Rsl / 1201, 1645 u.x warning lines), F_L13 424 ns (Rsl / 1202, 639 warnings). Four L12 logs end at 800 ns with no matching process.
 No ready cards started during this scheduled snapshot.
 
@@ -85,6 +87,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x
 
 [2026-12-19 16:26:46 +08:00] T115 X MPI PID 58132 live at 84.442904477384502 ns, post-phase wall epoch step 58554, frame 84. F comparison already handed off at bcff9dfb.
 T114 threshold refresh published at 8a7f87ea. Dec 20 noon refresh remains pending. No new T115 jobs or ready cards started during this continuation.
-
-[2026-12-19 16:19:33 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 62.502831768546635 ns (post-phase wall epoch step 26670, frame 63). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (terminal wall epoch step 18004, frame 50).
-Both launches and shifted completion already handed off. Final qualification awaits the 64 ns endpoint. No ready cards started during this T116-only pass. T114 retains priority.
