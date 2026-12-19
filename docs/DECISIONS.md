@@ -2155,3 +2155,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Fix.** Use the compensated prefix for the remainder; limits and tolerance unchanged. This is an arithmetic repair within G-6C, so no amendment is needed. Terminal rows will carry the full coverage evidence, and 10.25 µm is added to the audit sites.
 - **Dump 18.** Not a failure: it was an inherited dbl.out line for 45.0 ns, which neither run reached.
 - **Codex.** Fix, add the 536-term, archived-partition, near-end-retry and zero-RHS-tail tests, rerun the affected checks, then relaunch the F trajectories if everything passes.
+
+## 2026-12-19 12:50 astra 1219-H: final-step clock rule
+- **Cause.** The exact sum of the accepted lengths is H + u/2 when H has an odd low bit. Round-to-nearest-even then rounds the head to H + u, so a strict T ≤ H check fails on a correct partition.
+- **Rule.** R = fl(H − s); require h ≤ R with no slack; last ⇔ h == R. Non-final steps keep the strict S < T < H guard. The final step accepts |T − H| ≤ 8εH (the existing symmetric band).
+- This is a clarification within G-6C; no amendment is needed. Lengths, tolerances and limits are unchanged.
+- **Tests.** Both tie signs, true-violation rejections, the 536-term regression (exact −153/512 ulp), both archives, and the native and two-rank checks. Then the F relaunch.
