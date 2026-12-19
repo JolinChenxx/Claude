@@ -1,3 +1,6 @@
+[2026-12-19 09:01 +08:00] T116 G-6C local Heun/PVTE checkpoint pushed at 307df331; syntax check passed, outer transaction and §5 still pending. No T116 solver launched.
+T115 X PID 58132 running at last checked 84.149713 ns. T114 refreshes retain priority; F L13 last checked at 249 ns (<262). No new production runs.
+
 [2026-12-19 08:58:10 +08:00] T112 dryX_mC_G and T115 X restart active, 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.99988.
 T095/T114 four WSL crown workers (X_L13 507 ns, F_L13 392 ns, X_L13_mC 429 ns, F_L13_mC 249 ns). No separate imaging or benchmark workers observed. Host CPU 12% (~7.7/64 physical-core equivalents).
 origin/ws 8ea83cde. Monitor exit 0. New T116 G-6C handoff sent to main thread. No ready T07 cards.
@@ -101,7 +104,3 @@ This scheduled pass was limited to read-only monitoring. No task cards were star
 [2026-12-18 22:56:55 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 56.99913, dryF_pc_G 56.49975. T113 saved moving stencil and MPI endpoint checks passed.
 T095 WSL crown X/F 465/362 ns and mode C X/F 386.9091/228.9444 ns (logs). 32 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled host CPU 10% (6.4/64 core equivalents).
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card.
-
-[2026-12-18 22:26:36 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 53.49980, dryF_pc_G 52.49978. T113 saved moving stencil and MPI endpoint checks passed.
-T095 WSL crown X/F 462/360 ns and mode C X/F 384/229 ns (crown logs). 32 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled host CPU 26.7% (17.1/64 core equivalents).
-Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card.
