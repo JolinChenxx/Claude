@@ -1,3 +1,7 @@
+[2026-12-19 12:28:14 +08:00] T112 dryX_mC_G and T115 X_restart_90 live at budget t_ns 85.99924 and 83.99988 ns. T095 L13 X/F at 522/404 ns and T114 mode C X/F at 447/257 ns (crown.log).
+32 live PLUTO ranks and four 8-thread crown workers occupy 64/64 nominal physical-core slots. No imaging or benchmark workers observed.
+Monitor exit 10 for unchanged T116 fixture budgets (no live fixture workers). No new actionable event, unacknowledged handoff, or ready T07 card. Fetched ws cd0b8e4b.
+
 [2026-12-19 12:26:27 +08:00] T115 X MPI PID 58132 live at wall epoch 84.367998691041961 ns, step 52893. Audited F comparison already handed off.
 T114 threshold and Dec 20 noon refresh retain priority. No ready cards started on this T115 outcome check. T112 PID 69836 remains live.
 
@@ -95,7 +99,3 @@ T112 MPI PID 69836 running at wall epoch 84.478616619713904 ns. Existing monitor
 
 [2026-12-19 08:46 +08:00] T115 item 2 handed off at bcff9dfb: both audited F dump-17 replays reproduced the −46.50 J/m³ source failure. X PID 58132 still running, last checked at 84.091704 ns.
 T114 refresh priority retained. T112 dryX_mC_G PID 69836 remains monitored. No new production runs.
-
-[2026-12-19 08:27:58 +08:00] T112 dryX_mC_G and T115 X restart running with 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.49753 respectively.
-T095/T114 four WSL crown workers at 505/390 ns (mode A X/F) and 427/248 ns (mode C X/F) from crown.log. No separate imaging or benchmark workers observed. Host CPU 69% (~44.2/64 physical-core equivalents).
-origin/ws 11cf2bf5. Monitor exit 0, no new actionable event, unacknowledged handoff or ready card.
