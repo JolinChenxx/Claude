@@ -1,3 +1,7 @@
+[2026-12-19 15:58:52 +08:00] T112 diagnostic X at 98.49913 ns and T116 F qualification at 60.99831 ns (budget.csv). T115 X qualification at 84.43537 ns (wall log). T095 WSL X/F at 535/414 ns (A) and 465/265 ns (C), from crown logs.
+48 PLUTO ranks across three MPI jobs and four WSL crown workers. No imaging or benchmark workers seen. Host CPU 84% (about 53.8/64 physical-core equivalents).
+Monitor exit 0. No new actionable event or unacknowledged handoff. No ready cards on origin/ws.
+
 [2026-12-19 15:56:36 +08:00] T115 X MPI PID 58132 live at 84.434920535462197 ns, wall epoch step 57787, frame 84. F comparison already handed off at bcff9dfb.
 T114 threshold refresh published at 8a7f87ea. Dec 20 noon refresh remains pending. No new T115 jobs or ready cards started during this continuation.
 
@@ -94,7 +98,3 @@ Monitor exit 0; no new actionable handoff or ready T07* card. No card started.
 
 [2026-12-19 13:27:23 +08:00] T115 X MPI PID 58132 live at wall epoch 84.391256977299165 ns (step 54309). Audited F already handed off in bcff9dfb.
 T114 F L13 PID 6982 live at 259 ns, below 262 ns. Dec 20 noon refresh pending. No new T115 jobs. T112 PID 69836 left running.
-
-[2026-12-19 13:23:49 +08:00] Scheduled T094/T095 read-only snapshot pushed on ws at eeafaae9. T094 all 18 final rows unchanged.
-T095 X_L13 at 525 ns (Rsl, PID 1201, 1590 warnings) and F_L13 at 406 ns (Rsl, PID 1202, 624 warnings). The four L12 runs logged 800 ns and had no active crown process.
-No cards started during the scheduled inspection.
