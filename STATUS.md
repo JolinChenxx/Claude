@@ -1,4 +1,6 @@
-﻿[2026-12-20 03:56:43 +08:00] T117 H matched reader PID 67308 verified through about 30.5 ns / 3765 intervals per rank, overlap residual 4.580e-16, zero covered contributions. ws 785e4bcd. Reader, restarts and control ledger pending. X 70180 and legacy 34348 untouched.
+﻿[2026-12-20 03:57:23 +08:00] T117 X PID 70180 at 84.473303483 ns, step 61186, frame 84. Complete RKL row step 61183 selected 8.643661209e-6 ns. Frames 85/86 and exit pending.
+
+[2026-12-20 03:56:43 +08:00] T117 H matched reader PID 67308 verified through about 30.5 ns / 3765 intervals per rank, overlap residual 4.580e-16, zero covered contributions. ws 785e4bcd. Reader, restarts and control ledger pending. X 70180 and legacy 34348 untouched.
 
 [2026-12-20 03:29:53 +08:00] T117 X restart, legacy control and H matched reader live on 48 PLUTO ranks. Latest budget.csv t_ns was 83.99985, 39.49921 and 25.99933, respectively.
 Host CPU averaged 13.77% (8.81/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
@@ -86,7 +88,5 @@ T115 X finished at 90 ns and was already handed off in f2674de5. No new incoming
 T114 threshold refresh complete. Dec 20 noon refresh pending, so no new T115 jobs or cards started. Items 3–5 remain open.
 
 [2026-12-20 00:26:38 +08:00] T117 X PID 70180 running at 84.431635126 ns, step 56974, frame 84. RKL step 56966 selected cap 1.149489033e-5 ns. Frames 85/86 and exit pending. No new milestone or handoff.
-
-[2026-12-20 00:24:58 +08:00] T117 H table preflight and frozen activation passed; writer MPI PID 53408 at 23.136664150754484 ns step 508; matched read, restarts and observer queued behind gates. Old diagnostics 34348/75312/74616 and X PID 70180 left running. ws 9f3b2bc1. 800 ns remains held.
 
 
