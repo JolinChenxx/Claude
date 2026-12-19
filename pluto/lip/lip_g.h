@@ -8,6 +8,15 @@ extern int lip_g_parabolic;
 extern unsigned long lip_g_cap_hits, lip_g_vl_underflow;
 extern unsigned long lip_g_retries, lip_g_depth, lip_g_plm[3];
 extern double *lip_g_kface, *lip_g_cuface;
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+extern double *lip_rate_face_limiter, *lip_rate_face_heat_limiter;
+extern double *lip_rate_face_energy, *lip_rate_face_copper;
+extern int *lip_rate_face_wall;
+int lip_rate_audit_enabled(void);
+void lip_rate_audit_hydro(double inverse_hydro);
+void lip_rate_audit_source(double inverse_source);
+void lip_rate_audit_timestep(double cfl, double combined, double cap, double selected);
+#endif
 
 int lip_g_convert_array(double **, double **, int, int, uint16_t *);
 int lip_g_pressure_temperature(const double *, double *);

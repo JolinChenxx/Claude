@@ -96,7 +96,11 @@ static inline const char *lip_floor_pvte_rates(void *context, const LipFloorStat
     const double outgoing = copper_density*sqrt(gas_constant*temperature/(2.0*CONST_PI));
     const double incoming = psat/sqrt(2.0*CONST_PI*gas_constant*surface);
     if (!isfinite(outgoing) || !isfinite(incoming)) return "invalid Hertz-Knudsen rate";
-    rates->removal = g_inputParam[COND_SIG]*fmax(0.0,outgoing-incoming)/cell->dz;
+    const double driver = outgoing-incoming;
+    rates->removal_eligible = 1;
+    rates->signed_removal = g_inputParam[COND_SIG]*driver/cell->dz;
+    if (!isfinite(rates->signed_removal)) return "invalid Hertz-Knudsen rate";
+    rates->removal = fmax(0.0,rates->signed_removal);
     if (rates->removal > 0.0) {
       const double lookup = fmax(copper_density,pow(10.0,lip_eos.tab.ax[0][0]));
       rates->specific_thermal = lip_eos_e(&lip_eos,lookup,temperature,1.0) +

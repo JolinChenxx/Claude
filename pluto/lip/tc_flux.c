@@ -162,6 +162,15 @@ void TC_Flux (double ***T, const Sweep *sweep,
     }
     lip_g_kface[i]=kpar;
     lip_g_cuface[i]=0.;
+#if THERMAL_CONDUCTION == RK_LEGENDRE
+    const int rate_audit = g_intStage == 1 && lip_rate_audit_enabled();
+    if (rate_audit) {
+      lip_rate_face_limiter[i] = 1.0;
+      lip_rate_face_heat_limiter[i] = 1.0;
+      lip_rate_face_copper[i] = 0.0;
+      lip_rate_face_wall[i] = 0;
+    }
+#endif
 #endif
     (void)g1;
 #if NTRACER > 0
@@ -186,6 +195,12 @@ void TC_Flux (double ***T, const Sweep *sweep,
         double lim = (Jmax > 0.0) ? 1.0/(1.0 + fabs(FY)/Jmax) : 0.0;
         FY *= lim;
         Dm *= lim;                        /* effective coefficient for the RKL stage count */
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+        if (rate_audit) {
+          lip_rate_face_limiter[i] = lim;
+          lip_rate_face_copper[i] = FY;
+        }
+#endif
       }
       if (!isfinite(FY) || !isfinite(dh*FY) || !isfinite(Fc)) {
         printLog("! lip tc_flux: non-finite flux dir=%d i=%d [g_i,g_j=%d,%d] rho=%g prs=%g Y=%g/%g D=%g dh=%g FY=%g Fc=%g kpar=%g\n",
@@ -235,6 +250,9 @@ void TC_Flux (double ***T, const Sweep *sweep,
     dcoeff[i] *= alpha;
 #if EOS == PVTE_LAW && PHYSICS == HD
     lip_g_kface[i]*=alpha;
+#if THERMAL_CONDUCTION == RK_LEGENDRE
+    if (rate_audit) lip_rate_face_heat_limiter[i] = alpha;
+#endif
 #endif
 #endif
 
@@ -243,6 +261,12 @@ void TC_Flux (double ***T, const Sweep *sweep,
       Fc = 0.0;
 #if EOS == PVTE_LAW && PHYSICS == HD
       lip_g_kface[i]=lip_g_cuface[i]=0.;
+#if THERMAL_CONDUCTION == RK_LEGENDRE
+      if (rate_audit) {
+        lip_rate_face_copper[i] = 0.0;
+        lip_rate_face_wall[i] = 1;
+      }
+#endif
 #endif
   #if NTRACER > 0
       sweep->tc_flux[i][TRC] = 0.0;
@@ -250,5 +274,8 @@ void TC_Flux (double ***T, const Sweep *sweep,
     }
 #endif
     sweep->tc_flux[i][ENG] = Fc;
+#if EOS == PVTE_LAW && PHYSICS == HD && THERMAL_CONDUCTION == RK_LEGENDRE
+    if (rate_audit) lip_rate_face_energy[i] = Fc;
+#endif
   }
 }

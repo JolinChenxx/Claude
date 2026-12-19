@@ -93,6 +93,7 @@
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
 #include "lip_g.h"
+#include <limits.h>
 #if EOS == PVTE_LAW
 #include "lip_glue.h"
 #endif
@@ -227,6 +228,115 @@ void ParabolicUpdate(const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
 
 /* ********************************************************************* */
 #if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+double *lip_rate_face_limiter, *lip_rate_face_heat_limiter;
+double *lip_rate_face_energy, *lip_rate_face_copper;
+int *lip_rate_face_wall;
+
+typedef struct {
+  double area, distance, thermal, copper, conductivity, rho_diffusion;
+  double energy_flux, copper_flux, limiter, heat_limiter;
+  int wall;
+} LipRateFace;
+
+static LipRateFace *rate_faces;
+static int rate_capture;
+static long rate_source_step = -1;
+static double rate_source_inverse, rate_hydro_inverse;
+
+int lip_rate_audit_enabled(void)
+{
+  static int enabled = -1;
+  if (enabled < 0) {
+    const char *value = getenv("LIP_RKL_RATE_AUDIT");
+    enabled = value && strcmp(value,"1") == 0;
+    if (enabled) {
+      lip_rate_face_limiter = ARRAY_1D(NMAX_POINT,double);
+      lip_rate_face_heat_limiter = ARRAY_1D(NMAX_POINT,double);
+      lip_rate_face_energy = ARRAY_1D(NMAX_POINT,double);
+      lip_rate_face_copper = ARRAY_1D(NMAX_POINT,double);
+      lip_rate_face_wall = ARRAY_1D(NMAX_POINT,int);
+    }
+  }
+  return enabled;
+}
+
+void lip_rate_audit_hydro(double inverse_hydro)
+{
+  if (lip_rate_audit_enabled()) rate_hydro_inverse = inverse_hydro;
+}
+
+void lip_rate_audit_source(double inverse_source)
+{
+  if (!lip_rate_audit_enabled()) return;
+  if (rate_source_step != g_stepNumber) {
+    rate_source_step = g_stepNumber;
+    rate_source_inverse = 0.0;
+  }
+  rate_source_inverse = fmax(rate_source_inverse,inverse_source);
+}
+
+void lip_rate_audit_timestep(double cfl, double combined, double cap, double selected)
+{
+  if (!lip_rate_audit_enabled()) return;
+  double inverse[] = {rate_hydro_inverse,rate_source_inverse};
+#ifdef PARALLEL
+  double global[2];
+  MPI_Allreduce(inverse,global,2,MPI_DOUBLE,MPI_MAX,MPI_COMM_WORLD);
+  memcpy(inverse,global,sizeof inverse);
+#endif
+  print("RKL rate audit dt step=%ld hydro=%.17g source=%.17g combined=%.17g cap=%.17g selected=%.17g\n",
+        g_stepNumber,inverse[0] > 0.0 ? cfl/inverse[0] : INFINITY,
+        inverse[1] > 0.0 ? 1.0/inverse[1] : INFINITY,combined,cap,selected);
+}
+
+static LipRateFace *rate_cell_faces(int k, int j, int i)
+{
+  return rate_faces+(((size_t)k*NX2_TOT+j)*NX1_TOT+i)*(2*DIMENSIONS);
+}
+
+static long rate_cell_key(const Grid *grid, int k, int j, int i)
+{
+  const long ig = grid->beg[IDIR]+i-IBEG-grid->gbeg[IDIR];
+  const long jg = grid->beg[JDIR]+j-JBEG-grid->gbeg[JDIR];
+  const long kg = grid->beg[KDIR]+k-KBEG-grid->gbeg[KDIR];
+  const long nx = grid->gend[IDIR]-grid->gbeg[IDIR]+1;
+  const long ny = grid->gend[JDIR]-grid->gbeg[JDIR]+1;
+  return (kg*ny+jg)*nx+ig;
+}
+
+static void rate_report(const Data *d, Grid *grid, double thermal, double copper,
+                        int k, int j, int i)
+{
+  int nv;
+  double primitive[NVAR];
+  NVAR_LOOP(nv) primitive[nv] = d->Vc[nv][k][j][i];
+  printLog("RKL rate audit step=%ld t=%.17g owner=%d global=%ld ijk=%ld,%ld,%ld xyz=%.17g,%.17g,%.17g "
+           "channel=%s thermal=%.17g copper=%.17g rho=%.17g T=%.17g Y=%.17g cv=%.17g vol=%.17g flag=%u\n",
+           g_stepNumber,g_time,prank,rate_cell_key(grid,k,j,i),
+           grid->beg[IDIR]+i-IBEG,grid->beg[JDIR]+j-JBEG,grid->beg[KDIR]+k-KBEG,
+           grid->x[IDIR][i],DIMENSIONS >= 2 ? grid->x[JDIR][j] : 0.0,
+           DIMENSIONS >= 3 ? grid->x[KDIR][k] : 0.0,thermal >= copper ? "thermal" : "Cu",
+           thermal,copper,primitive[RHO],d->Tc[k][j][i],primitive[TRC],lip_cv_code(primitive),
+           grid->dV[k][j][i],(unsigned)d->flag[k][j][i]);
+  const LipRateFace *faces = rate_cell_faces(k,j,i);
+  for (int dir=0;dir<DIMENSIONS;dir++) for (int side=0;side<2;side++) {
+    const LipRateFace *face = &faces[2*dir+side];
+    const int offset = side ? 1 : -1;
+    const int ni = i+(dir == IDIR ? offset : 0);
+    const int nj = j+(dir == JDIR ? offset : 0);
+    const int nk = k+(dir == KDIR ? offset : 0);
+    NVAR_LOOP(nv) primitive[nv] = d->Vc[nv][nk][nj][ni];
+    printLog("RKL rate audit face step=%ld dir=%d side=%d area=%.17g distance=%.17g thermal=%.17g "
+             "copper=%.17g kappa=%.17g rhoD=%.17g Fenergy=%.17g Fcu=%.17g limiter=%.17g "
+             "heat_limiter=%.17g wall=%d neighbour_rho=%.17g neighbour_T=%.17g neighbour_Y=%.17g "
+             "neighbour_cv=%.17g neighbour_flag=%u\n",
+             g_stepNumber,dir,offset,face->area,face->distance,face->thermal,face->copper,
+             face->conductivity,face->rho_diffusion,face->energy_flux,face->copper_flux,
+             face->limiter,face->heat_limiter,face->wall,primitive[RHO],d->Tc[nk][nj][ni],
+             primitive[TRC],lip_cv_code(primitive),(unsigned)d->flag[nk][nj][ni]);
+  }
+}
+
 static void receiving_rate(const Data *d, Grid *grid, int k, int j, int i,
                            double *thermal, double *copper)
 {
@@ -251,6 +361,13 @@ static void receiving_rate(const Data *d, Grid *grid, int k, int j, int i,
     const double factor=area[side]/(vol*rho*(x[face+1]-x[face]));
     *thermal += factor*lip_g_kface[face]/cv;
     *copper += factor*lip_g_cuface[face];
+    if (rate_capture) {
+      LipRateFace *saved = &rate_cell_faces(k,j,i)[2*g_dir+side];
+      *saved = (LipRateFace){area[side],x[face+1]-x[face],factor*lip_g_kface[face]/cv,
+        factor*lip_g_cuface[face],lip_g_kface[face],lip_g_cuface[face],
+        lip_rate_face_energy[face],lip_rate_face_copper[face],lip_rate_face_limiter[face],
+        lip_rate_face_heat_limiter[face],lip_rate_face_wall[face]};
+    }
   }
 }
 #endif
@@ -282,6 +399,13 @@ double ParabolicRHS (const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
   static double ***cu_rate;
   if (cu_rate==NULL) cu_rate=ARRAY_3D(NX3_TOT,NX2_TOT,NX1_TOT,double);
   BOX_LOOP(domBox,k,j,i) cu_rate[k][j][i]=0.;
+  rate_capture = timeStepping == RK_LEGENDRE && g_intStage == 1 && lip_rate_audit_enabled();
+  if (rate_capture) {
+    const size_t count = (size_t)NX3_TOT*NX2_TOT*NX1_TOT*(2*DIMENSIONS);
+    if (!rate_faces) rate_faces = malloc(count*sizeof *rate_faces);
+    if (!rate_faces) QUIT_PLUTO(1);
+    memset(rate_faces,0,count*sizeof *rate_faces);
+  }
 #endif
   
 /* --------------------------------------------------------
@@ -665,6 +789,32 @@ double ParabolicRHS (const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
     }
     #endif
   }
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+  if (rate_capture) {
+    double global_rate = scrh;
+#ifdef PARALLEL
+    MPI_Allreduce(&scrh,&global_rate,1,MPI_DOUBLE,MPI_MAX,MPI_COMM_WORLD);
+#endif
+    long key = LONG_MAX;
+    int owner_i = IBEG, owner_j = JBEG, owner_k = KBEG;
+    if (global_rate > 0.0 && scrh == global_rate) {
+      BOX_LOOP(domBox,k,j,i) {
+        const double rate = fmax(C_dtp[TC_OP][k][j][i],cu_rate[k][j][i]);
+        if (rate == global_rate && rate_cell_key(grid,k,j,i) < key) {
+          key = rate_cell_key(grid,k,j,i);
+          owner_i = i; owner_j = j; owner_k = k;
+        }
+      }
+    }
+    long global_key = key;
+#ifdef PARALLEL
+    MPI_Allreduce(&key,&global_key,1,MPI_LONG,MPI_MIN,MPI_COMM_WORLD);
+#endif
+    if (global_key != LONG_MAX && key == global_key)
+      rate_report(d,grid,C_dtp[TC_OP][owner_k][owner_j][owner_i],
+                  cu_rate[owner_k][owner_j][owner_i],owner_k,owner_j,owner_i);
+  }
+#endif
   return scrh;
 }
 

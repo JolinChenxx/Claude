@@ -666,6 +666,9 @@ double NextTimeStep (timeStep *Dts, Runtime *runtime, Grid *grid)
       Beware !!
    -------------------------------------------------------- */
 
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+  lip_rate_audit_timestep(runtime->cfl,dt_hyp,cap,runtime->cfl_max_var == 1.0 ? g_dt : dtnext);
+#endif
   if (runtime->cfl_max_var == 1.0) return g_dt;
   return(dtnext);
 }

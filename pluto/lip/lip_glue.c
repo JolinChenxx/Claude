@@ -137,6 +137,46 @@ static int lip_floor_record(void *context, const char *status, const char *reaso
   return 0;
 }
 
+static int lip_floor_record_pair(void *context, const char *disposition, double elapsed, double h,
+                                 const LipFloorRates *start, const LipFloorRates *predictor,
+                                 const LipFloorRates *endpoint, const LipFloorEuler *first,
+                                 const LipFloorEuler *second, const LipFloorPair *pair)
+{
+  static FILE *file;
+  const LipFloorTrace *trace = context;
+  if (!file) {
+    char path[64];
+    snprintf(path,sizeof path,"floor_pair_audit_%d.csv",prank);
+    file = fopen(path,"a");
+    if (!file || fseek(file,0,SEEK_END)) return 1;
+    if (ftell(file) == 0) {
+      fprintf(file,"step,t_ns,rk_stage,ig,jg,disposition,elapsed_s,h_s,g0,gA,eligible0,eligibleA,"
+                   "T0,TA,positive_stage,active_fraction,g_end,eligible_end");
+      const char *accounts[] = {"laser","wall","rad","withheld","mass","pr","pz","total","kinetic"};
+      const char *vectors[] = {"raw0","rawA","integrated"};
+      for (int k=0;k<3;k++) {
+        for (int n=0;n<LIP_FLOOR_ACCOUNTS;n++) fprintf(file,",%s_%s",vectors[k],accounts[n]);
+        fprintf(file,",%s_cu,%s_thermal",vectors[k],vectors[k]);
+      }
+      fputc('\n',file);
+    }
+  }
+  fprintf(file,"%ld,%.17g,%d,%d,%d,%s,%.17g,%.17g,%.17g,%.17g,%d,%d,%.17g,%.17g,%d,%.17g,%.17g,%d",
+          g_stepNumber,g_time,g_intStage,trace->ig,trace->jg,disposition,elapsed,h,
+          start->signed_removal,predictor->signed_removal,start->removal_eligible,predictor->removal_eligible,
+          start->temperature,predictor->temperature,pair->positive_stage,pair->active_fraction,
+          endpoint ? endpoint->signed_removal : NAN,endpoint ? endpoint->removal_eligible : 0);
+  const double *vectors[] = {first->transfer,second->transfer,pair->transfer};
+  for (int k=0;k<3;k++) {
+    const double *transfer = vectors[k];
+    for (int n=0;n<LIP_FLOOR_ACCOUNTS;n++) fprintf(file,",%.17g",transfer[n]);
+    fprintf(file,",%.17g,%.17g",transfer[LIP_FLOOR_MASS],
+            transfer[LIP_FLOOR_EFFUSION]-transfer[LIP_FLOOR_KINETIC]);
+  }
+  fputc('\n',file);
+  return fflush(file) || ferror(file);
+}
+
 static int lip_source_audit_row(int stage, int i, int j, double dt,
                                 const double *before, const double *after,
                                 double T, double Ts, double wall, double rad,
@@ -1050,7 +1090,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         }
         const double surface = lip_src_get(&lip_src,s_Ts,t_SI,r);
         floor->surface_temperature = isfinite(surface) ? fmax(g_inputParam[T_AMB],surface) : surface;
-        LipFloorProblem problem = {&trace,dt_SI,ql,lip_floor_pvte_validate,lip_floor_pvte_rates,lip_floor_record};
+        LipFloorProblem problem = {&trace,dt_SI,ql,lip_floor_pvte_validate,lip_floor_pvte_rates,
+                                   lip_floor_record,trace.detailed ? lip_floor_record_pair : NULL,NULL};
         LipFloorResult result;
         source_failure = lip_floor_integrate(&problem,&state,&result);
         if (source_failure) goto source_checked;
@@ -1302,6 +1343,9 @@ source_checked:
   if (g_stepNumber % 1000 == 0 && inv_src * LIP_TIME_SI / RuntimeGet()->cfl > Dts->invDt_hyp)
     printLog("! lip dt-limit: step %ld kind %d (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=%d,%d] rho=%.3e T=%.3e rhoe=%.3e q=%.3e dt_src=%.3e s\n",
              g_stepNumber, lim_kind, lim_i, lim_j, lim_rho, lim_T, lim_rhoe, lim_q, 1.0 / inv_src);
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+  lip_rate_audit_source(inv_src * LIP_TIME_SI);
+#endif
   Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl);
   if (rp_mode >= 1) rp_tau += dt_SI;
   lip_apply_walls(d, grid);   /* v1x crater/crown (no-op unless CROWN_ON) */

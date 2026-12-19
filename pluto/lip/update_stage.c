@@ -30,6 +30,7 @@
 */
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
+#include "lip_g.h"
 
 /* ********************************************************************* */
 void UpdateStage(Data *d, Data_Arr Uc, Data_Arr Us, double **aflux,
@@ -398,6 +399,13 @@ void UpdateStage(Data *d, Data_Arr Uc, Data_Arr Us, double **aflux,
   if (g_intStage == 1){
     DOM_LOOP(k,j,i) Dts->invDt_hyp = MAX(Dts->invDt_hyp, C_dt[k][j][i]);
     Dts->invDt_hyp /= (double)(INCLUDE_IDIR + INCLUDE_JDIR + INCLUDE_KDIR);
+#if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+    if (lip_rate_audit_enabled()) {
+      double inverse = 0.0;
+      DOM_LOOP(k,j,i) inverse = MAX(inverse,C_dt[k][j][i]);
+      lip_rate_audit_hydro(inverse/(INCLUDE_IDIR + INCLUDE_JDIR + INCLUDE_KDIR));
+    }
+#endif
   }
 #endif
 

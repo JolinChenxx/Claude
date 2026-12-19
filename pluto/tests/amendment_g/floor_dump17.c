@@ -2,6 +2,71 @@
 
 enum { FLOOR_COMPARE_COUNT = 15 };
 
+typedef struct {
+  double start, h;
+} FloorLeaf;
+
+typedef struct {
+  LipFloorPVTE floor;
+  FloorLeaf leaves[65536], crossings[65536];
+  unsigned leaf_count, crossing_count, refine;
+  double interval;
+  long double crossing_mass, crossing_total;
+} FloorFixture;
+
+static FloorFixture fixture;
+
+static void reset_fixture(const LipFloorPVTE *floor, double interval)
+{
+  fixture.floor = *floor;
+  fixture.interval = interval;
+  fixture.leaf_count = fixture.crossing_count = fixture.refine = 0;
+  fixture.crossing_mass = fixture.crossing_total = 0.0;
+}
+
+static double fixed_step(void *context, unsigned accepted, double elapsed)
+{
+  const FloorFixture *fixture = context;
+  const unsigned leaf_index = accepted/fixture->refine;
+  if (leaf_index >= fixture->leaf_count) return 0.0;
+  const FloorLeaf *leaf = &fixture->leaves[leaf_index];
+  const unsigned end = 1+accepted%fixture->refine;
+  const double boundary = end < fixture->refine ? leaf->start + leaf->h*end/fixture->refine :
+    leaf_index+1 < fixture->leaf_count ? fixture->leaves[leaf_index+1].start : fixture->interval;
+  return boundary-elapsed;
+}
+
+static int record_local_pair(void *context, const char *status, double elapsed, double h,
+                             const LipFloorRates *start, const LipFloorRates *predictor,
+                             const LipFloorRates *endpoint, const LipFloorEuler *first,
+                             const LipFloorEuler *second, const LipFloorPair *pair)
+{
+  FloorFixture *fixture = context;
+  if (strcmp(status,"accepted") == 0 && !fixture->refine) {
+    if (fixture->leaf_count == 65536) return 1;
+    const FloorLeaf leaf = {elapsed,h};
+    fixture->leaves[fixture->leaf_count++] = leaf;
+    if (pair->positive_stage >= 0) {
+      fixture->crossings[fixture->crossing_count++] = leaf;
+      fixture->crossing_mass += pair->transfer[LIP_FLOOR_MASS];
+      fixture->crossing_total += pair->transfer[LIP_FLOOR_EFFUSION];
+    }
+  }
+  const double root = pair->positive_stage == 0 ? pair->active_fraction : 1.0-pair->active_fraction;
+  print("G6C1 pair %s elapsed=%.17g h=%.17g g0=%.17g gA=%.17g g_end=%.17g "
+        "T0=%.17g TA=%.17g eligible=%d/%d/%d active=%d lambda=%.17g switch_s=%.17g "
+        "raw_mass=%.17g integrated_mass=%.17g raw_total=%.17g integrated_total=%.17g\n",
+        status,elapsed,h,start->signed_removal,predictor->signed_removal,
+        endpoint ? endpoint->signed_removal : NAN,start->temperature,predictor->temperature,
+        start->removal_eligible,predictor->removal_eligible,endpoint ? endpoint->removal_eligible : 0,
+        pair->positive_stage,pair->active_fraction,pair->positive_stage < 0 ? NAN : elapsed+h*root,
+        0.5*(first->transfer[LIP_FLOOR_MASS]+second->transfer[LIP_FLOOR_MASS]),
+        pair->transfer[LIP_FLOOR_MASS],
+        0.5*(first->transfer[LIP_FLOOR_EFFUSION]+second->transfer[LIP_FLOOR_EFFUSION]),
+        pair->transfer[LIP_FLOOR_EFFUSION]);
+  return 0;
+}
+
 static int midpoint_delta(LipFloorPVTE *floor, const LipFloorState *state,
                           double laser, double h, LipFloorState *delta, double *transfer)
 {
@@ -25,12 +90,15 @@ static int midpoint_delta(LipFloorPVTE *floor, const LipFloorState *state,
 
 static int midpoint_solution(LipFloorPVTE *floor, const LipFloorState *entry,
                              double laser, double interval, unsigned count,
-                             double *values, double *absolute)
+                             double *values, double *absolute, FloorFixture *fixture,
+                             double *crossing_mass, double *crossing_total)
 {
   LipFloorState state = *entry;
   long double sum[8] = {0}, gross[8] = {0};
   const double h = interval/count;
   double temperature, internal;
+  long double cross_mass = 0.0, cross_total = 0.0;
+  unsigned crossing = 0;
   for (unsigned step=0;step<count;step++) {
     LipFloorState half, advance, midpoint;
     double transfer[8];
@@ -40,21 +108,52 @@ static int midpoint_solution(LipFloorPVTE *floor, const LipFloorState *entry,
     for (int n=0;n<LIP_FLOOR_COMPONENTS;n++) state.u[n] += advance.u[n];
     if (lip_floor_pvte_validate(floor,&state,&temperature,&internal)) return 1;
     for (int n=0;n<8;n++) { sum[n] += transfer[n]; gross[n] += fabs(transfer[n]); }
+    const double left = step*h, right = (step+1)*h;
+    while (crossing < fixture->crossing_count) {
+      const FloorLeaf *leaf = &fixture->crossings[crossing];
+      if (leaf->start >= right) break;
+      const double end = leaf->start+leaf->h;
+      const double fraction = fmax(0.0,fmin(end,right)-fmax(leaf->start,left))/h;
+      cross_mass += fraction*transfer[0];
+      cross_total += fraction*transfer[3];
+      if (end > right) break;
+      crossing++;
+    }
   }
   memcpy(values,state.u,sizeof state.u);
   values[5] = internal; values[6] = temperature;
   for (int n=0;n<7;n++) absolute[n] = fabs(values[n]);
   for (int n=0;n<8;n++) { values[7+n] = sum[n]; absolute[7+n] = gross[n]; }
+  *crossing_mass = (double)cross_mass;
+  *crossing_total = (double)cross_total;
   return 0;
 }
 
-static int dump17_reference(LipFloorPVTE *floor, const LipFloorState *entry, double laser,
+static double compare_solution(const LipFloorResult *result, double temperature, double internal,
+                               const double *reference, const double *scales)
+{
+  const double *t = result->transfer;
+  const double values[] = {result->state.u[0],result->state.u[1],result->state.u[2],result->state.u[3],
+    result->state.u[4],internal,temperature,t[LIP_FLOOR_MASS],t[LIP_FLOOR_IMPULSE_R],t[LIP_FLOOR_IMPULSE_Z],
+    t[LIP_FLOOR_EFFUSION],t[LIP_FLOOR_KINETIC],t[LIP_FLOOR_EFFUSION]-t[LIP_FLOOR_KINETIC],
+    t[LIP_FLOOR_WALL],t[LIP_FLOOR_RAD]};
+  double max_error = 0.0;
+  for (int n=0;n<FLOOR_COMPARE_COUNT;n++) {
+    const double error = fabs(values[n]-reference[n])/scales[n];
+    print("T116 compare[%d] heun=%.17g reference=%.17g scaled=%.17g\n",n,values[n],reference[n],error);
+    max_error = fmax(max_error,error);
+  }
+  return max_error;
+}
+
+static int dump17_reference(FloorFixture *fixture, const LipFloorState *entry, double laser,
                             double interval, const LipFloorResult *result,
                             double temperature, double internal, double entry_temperature,
                             double entry_internal)
 {
   double scales[FLOOR_COMPARE_COUNT], reference[FLOOR_COMPARE_COUNT], absolute[FLOOR_COMPARE_COUNT];
   double previous[FLOOR_COMPARE_COUNT] = {0}, previous_changes[FLOOR_COMPARE_COUNT] = {0};
+  double crossing_mass = 0.0, crossing_total = 0.0;
   const double density = entry->u[LIP_FLOOR_RHO], energy = entry->u[LIP_FLOOR_ENERGY];
   const double fraction = fmin(1.0,fmax(0.0,entry->u[LIP_FLOOR_CU]/density));
   const double speed = hypot(entry->u[LIP_FLOOR_PR],entry->u[LIP_FLOOR_PZ])/density;
@@ -64,7 +163,8 @@ static int dump17_reference(LipFloorPVTE *floor, const LipFloorState *entry, dou
                          density,momentum,momentum,energy_scale,energy_scale,energy_scale,energy_scale,energy_scale};
   int have_previous = 0, have_change = 0, converged = 0;
   for (unsigned count=64;count<=1048576;count*=2) {
-    if (midpoint_solution(floor,entry,laser,interval,count,reference,absolute)) {
+    if (midpoint_solution(&fixture->floor,entry,laser,interval,count,reference,absolute,fixture,
+                          &crossing_mass,&crossing_total)) {
       have_previous = have_change = 0;
       continue;
     }
@@ -85,19 +185,33 @@ static int dump17_reference(LipFloorPVTE *floor, const LipFloorState *entry, dou
     have_previous = 1;
   }
   if (!converged) { print("T116 midpoint reference inconclusive\n"); return 1; }
-  const double *t = result->transfer;
-  const double values[] = {result->state.u[0],result->state.u[1],result->state.u[2],result->state.u[3],
-    result->state.u[4],internal,temperature,t[LIP_FLOOR_MASS],t[LIP_FLOOR_IMPULSE_R],t[LIP_FLOOR_IMPULSE_Z],
-    t[LIP_FLOOR_EFFUSION],t[LIP_FLOOR_KINETIC],t[LIP_FLOOR_EFFUSION]-t[LIP_FLOOR_KINETIC],
-    t[LIP_FLOOR_WALL],t[LIP_FLOOR_RAD]};
-  double max_error = 0.0;
-  for (int n=0;n<FLOOR_COMPARE_COUNT;n++) {
-    const double error = fabs(values[n]-reference[n])/scales[n];
-    print("T116 compare[%d] heun=%.17g reference=%.17g scaled=%.17g\n",n,values[n],reference[n],error);
-    max_error = fmax(max_error,error);
-  }
+  double max_error = compare_solution(result,temperature,internal,reference,scales);
   print("T116 dump17 maximum_scaled_error=%.17g\n",max_error);
-  return max_error > 1e-3;
+  if (fixture->crossing_count) {
+    const double mass = (double)fixture->crossing_mass-crossing_mass;
+    const double total = (double)fixture->crossing_total-crossing_total;
+    print("G6C1 attribution brackets=%u mass_cross=%.17g mass_other=%.17g total_cross=%.17g total_other=%.17g\n",
+          fixture->crossing_count,mass,result->transfer[LIP_FLOOR_MASS]-reference[7]-mass,
+          total,result->transfer[LIP_FLOOR_EFFUSION]-reference[10]-total);
+  }
+  if (max_error > 1e-3) return 1;
+  if (!getenv("T116_REFINE")) return 0;
+  for (unsigned split=2;split<=4;split*=2) {
+    fixture->refine = split;
+    const LipFloorProblem problem = {fixture,interval,laser,lip_floor_pvte_validate,lip_floor_pvte_rates,
+                                     NULL,record_local_pair,fixed_step};
+    LipFloorResult refined;
+    const char *reason = lip_floor_integrate(&problem,entry,&refined);
+    if (reason) { print("G6C1 refinement split=%u failed: %s\n",split,reason); return 1; }
+    if (refined.rejected || refined.accepted != fixture->leaf_count*split ||
+        lip_floor_pvte_validate(&fixture->floor,&refined.state,&temperature,&internal)) return 1;
+    const double error = compare_solution(&refined,temperature,internal,reference,scales);
+    print("G6C1 refinement split=%u error=%.17g previous=%.17g\n",split,error,max_error);
+    if (max_error > 5e-5 && error >= max_error) return 1;
+    if (split == 4 && error > 5e-5) return 1;
+    max_error = error;
+  }
+  return 0;
 }
 
 static int run_local_rate_cases(const LipFloorPVTE *prototype)
@@ -114,7 +228,9 @@ static int run_local_rate_cases(const LipFloorPVTE *prototype)
     {"cold_radiation_limit",1.0,0.10,200.0,900.0,0.0,1e-9,0,0,0,0},
     {"warm_radiation_unlimited",1.0,0.50,4000.0,900.0,0.0,1e-9,0,0,0,0},
     {"evaporation_veto",1.0,0.99,3500.0,900.0,0.0,1e-12,0,1,1,0},
-    {"condensation_crossing",0.0,0.50,900.0,1800.0,0.0,1.0,1,1,0,1}
+    {"condensation_crossing",0.0,0.50,900.0,1800.0,0.0,1.0,1,1,0,1},
+    {"more_than_half_cu",1.0,0.25,4000.0,900.0,0.0,2e-9,0,1,0,0},
+    {"reverse_crossing",0.0,0.50,2700.0,1800.0,0.0,2.0,1,1,0,1}
   };
   for (size_t idx=0;idx<sizeof cases/sizeof *cases;idx++) {
     LipFloorPVTE floor = *prototype;
@@ -143,7 +259,9 @@ static int run_local_rate_cases(const LipFloorPVTE *prototype)
     if (lip_floor_pvte_validate(&floor,&entry,&entry_temperature,&entry_internal) ||
         lip_floor_pvte_rates(&floor,&entry,entry_temperature,entry_internal,&rates)) return 1;
     const double interval = cases[idx].duration*(cases[idx].wall_time ? rates.wall_time : 1.0);
-    const LipFloorProblem problem = {&floor,interval,0.0,lip_floor_pvte_validate,lip_floor_pvte_rates,NULL};
+    reset_fixture(&floor,interval);
+    const LipFloorProblem problem = {&fixture,interval,0.0,lip_floor_pvte_validate,lip_floor_pvte_rates,
+                                     NULL,record_local_pair,NULL};
     LipFloorResult result;
     const char *why = lip_floor_integrate(&problem,&entry,&result);
     if (why) { print("T116 case %s failed: %s\n",cases[idx].name,why); return 1; }
@@ -154,10 +272,18 @@ static int run_local_rate_cases(const LipFloorPVTE *prototype)
     if ((!floor.condensation_enabled || floor.evaporation_veto) &&
         result.transfer[LIP_FLOOR_MASS] != 0.0) return 1;
     if (strcmp(cases[idx].name,"condensation_crossing") == 0 &&
-        (rates.removal != 0.0 || final_rates.removal <= 0.0)) return 1;
+        (rates.removal != 0.0 || final_rates.removal <= 0.0 || !fixture.crossing_count)) return 1;
+    if (strcmp(cases[idx].name,"more_than_half_cu") == 0 &&
+        !(result.transfer[LIP_FLOOR_MASS] > 0.5*entry.u[LIP_FLOOR_CU])) {
+      print("G6C1 half-Cu coverage miss: removed %.17g of entry %.17g\n",
+            result.transfer[LIP_FLOOR_MASS],entry.u[LIP_FLOOR_CU]);
+      return 1;
+    }
+    if (strcmp(cases[idx].name,"reverse_crossing") == 0 &&
+        (rates.removal <= 0.0 || final_rates.removal != 0.0 || !fixture.crossing_count)) return 1;
     if (strcmp(cases[idx].name,"cold_radiation_limit") == 0 &&
         (result.transfer[LIP_FLOOR_RAD] != 0.0 || result.limited_stages == 0)) return 1;
-    if (dump17_reference(&floor,&entry,0.0,interval,&result,temperature,internal,
+    if (dump17_reference(&fixture,&entry,0.0,interval,&result,temperature,internal,
                          entry_temperature,entry_internal)) return 1;
   }
   return 0;
@@ -218,7 +344,9 @@ int lip_floor_dump17_fixture(void)
       fabs(radiation/0.23869792435673709-1.0) > 1e-6) return 1;
   const double entry_temperature = temperature, entry_internal = internal;
 
-  LipFloorProblem problem = {&floor,interval,laser,lip_floor_pvte_validate,lip_floor_pvte_rates,NULL};
+  reset_fixture(&floor,interval);
+  LipFloorProblem problem = {&fixture,interval,laser,lip_floor_pvte_validate,lip_floor_pvte_rates,
+                             NULL,record_local_pair,NULL};
   LipFloorResult result;
   why = lip_floor_integrate(&problem,&entry,&result);
   if (why) { print("T116 local integration: %s\n",why); return 1; }
@@ -242,6 +370,6 @@ int lip_floor_dump17_fixture(void)
     if (fabs(residual)>1e-12*(fabs(result.state.u[n])+fabs(entry.u[n])+fabs(changes[n]))) return 1;
   }
   if (!(internal > 0.0 && transfer[LIP_FLOOR_MASS] > 0.0 && result.elapsed == interval)) return 1;
-  return dump17_reference(&floor,&entry,laser,interval,&result,temperature,internal,
+  return dump17_reference(&fixture,&entry,laser,interval,&result,temperature,internal,
                           entry_temperature,entry_internal);
 }

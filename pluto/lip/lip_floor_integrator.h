@@ -25,6 +25,8 @@ typedef struct {
   double internal_energy, temperature, floor_energy;
   double wall, radiation, removal, specific_thermal;
   double wall_time, wall_gap;
+  double signed_removal;
+  int removal_eligible;
 } LipFloorRates;
 
 typedef struct {
@@ -46,11 +48,25 @@ typedef int (*LipFloorRecord)(void *, const char *, const char *, double, double
                               const LipFloorState *, const LipFloorRates *, const LipFloorEuler *);
 
 typedef struct {
+  double active_fraction;
+  int positive_stage;
+  double transfer[LIP_FLOOR_ACCOUNTS];
+} LipFloorPair;
+
+typedef int (*LipFloorRecordPair)(void *, const char *, double, double,
+                                  const LipFloorRates *, const LipFloorRates *,
+                                  const LipFloorRates *, const LipFloorEuler *,
+                                  const LipFloorEuler *, const LipFloorPair *);
+typedef double (*LipFloorFixedStep)(void *, unsigned, double);
+
+typedef struct {
   void *context;
   double interval, laser;
   LipFloorValidate validate;
   LipFloorEvaluate evaluate;
   LipFloorRecord record;
+  LipFloorRecordPair record_pair;
+  LipFloorFixedStep fixed_step;
 } LipFloorProblem;
 
 static inline void lip_floor_sum(double value, double *sum, double *error)
@@ -77,7 +93,7 @@ static inline const char *lip_floor_evaluate(const LipFloorProblem *problem,
       !(rates->temperature > 0.0) || !isfinite(rates->temperature) ||
       !isfinite(rates->floor_energy) || !isfinite(rates->wall) ||
       !isfinite(rates->radiation) || !isfinite(rates->removal) || rates->removal < 0.0 ||
-      !isfinite(rates->specific_thermal) || !isfinite(lip_floor_gross(rates,problem->laser)))
+      !isfinite(rates->signed_removal) || !isfinite(rates->specific_thermal) || !isfinite(lip_floor_gross(rates,problem->laser)))
     return "invalid material rates";
   if (rates->wall != 0.0 && (!(rates->wall_time > 0.0) || !isfinite(rates->wall_time) ||
       !(rates->wall_gap >= 0.0) || !isfinite(rates->wall_gap)))
@@ -127,6 +143,55 @@ static inline const char *lip_floor_euler(const LipFloorProblem *problem,
   return NULL;
 }
 
+/* The Euler stages remain scratch states. Only the final quadrature changes. */
+static inline void lip_floor_combine(const LipFloorState *entry, const LipFloorState *predictor,
+                                    const LipFloorRates *start, const LipFloorRates *next,
+                                    const LipFloorEuler *first, const LipFloorEuler *second,
+                                    double h, LipFloorState *candidate, LipFloorPair *pair)
+{
+  pair->positive_stage = -1;
+  pair->active_fraction = 0.0;
+  for (size_t n=0;n<LIP_FLOOR_ACCOUNTS;n++)
+    pair->transfer[n] = 0.5*(first->transfer[n]+second->transfer[n]);
+
+  const double g0 = start->signed_removal, ga = next->signed_removal;
+  if (!(start->removal_eligible && next->removal_eligible &&
+        ((g0 < 0.0 && ga > 0.0) || (g0 > 0.0 && ga < 0.0)))) {
+    for (size_t n=0;n<LIP_FLOOR_COMPONENTS;n++)
+      candidate->u[n] = entry->u[n] + 0.5*(first->delta.u[n]+second->delta.u[n]);
+    return;
+  }
+
+  const int positive = g0 > 0.0 ? 0 : 1;
+  const LipFloorState *carrier = positive == 0 ? entry : predictor;
+  const LipFloorRates *rates = positive == 0 ? start : next;
+  const double a = fabs(positive == 0 ? ga : g0), b = rates->signed_removal;
+  const double scale = fmax(a,b), scaled_b = b/scale;
+  const double fraction = scaled_b/(a/scale+scaled_b);
+  const double mass = (h*fraction)*b*0.5;
+  const double vr = carrier->u[LIP_FLOOR_PR]/carrier->u[LIP_FLOOR_RHO];
+  const double vz = carrier->u[LIP_FLOOR_PZ]/carrier->u[LIP_FLOOR_RHO];
+  const double kinetic = 0.5*mass*(vr*vr+vz*vz);
+  pair->positive_stage = positive;
+  pair->active_fraction = fraction;
+  pair->transfer[LIP_FLOOR_MASS] = mass;
+  pair->transfer[LIP_FLOOR_IMPULSE_R] = mass*vr;
+  pair->transfer[LIP_FLOOR_IMPULSE_Z] = mass*vz;
+  pair->transfer[LIP_FLOOR_KINETIC] = kinetic;
+  pair->transfer[LIP_FLOOR_EFFUSION] = mass*rates->specific_thermal+kinetic;
+
+  const double heat0 = first->transfer[LIP_FLOOR_LASER]-first->transfer[LIP_FLOOR_RAD]+
+                       first->transfer[LIP_FLOOR_WALL];
+  const double heat_a = second->transfer[LIP_FLOOR_LASER]-second->transfer[LIP_FLOOR_RAD]+
+                        second->transfer[LIP_FLOOR_WALL];
+  candidate->u[LIP_FLOOR_RHO] = entry->u[LIP_FLOOR_RHO]-mass;
+  candidate->u[LIP_FLOOR_CU] = entry->u[LIP_FLOOR_CU]-mass;
+  candidate->u[LIP_FLOOR_PR] = entry->u[LIP_FLOOR_PR]-pair->transfer[LIP_FLOOR_IMPULSE_R];
+  candidate->u[LIP_FLOOR_PZ] = entry->u[LIP_FLOOR_PZ]-pair->transfer[LIP_FLOOR_IMPULSE_Z];
+  candidate->u[LIP_FLOOR_ENERGY] = entry->u[LIP_FLOOR_ENERGY]+0.5*(heat0+heat_a)-
+                                 pair->transfer[LIP_FLOOR_EFFUSION];
+}
+
 static inline const char *lip_floor_terminal(const LipFloorProblem *problem, const char *reason,
                                              double elapsed, double h, const LipFloorState *state,
                                              const LipFloorRates *rates, const LipFloorEuler *update)
@@ -160,7 +225,7 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
     if (result.accepted == 65536)
       return lip_floor_terminal(problem,"source substep limit",result.elapsed,0.0,&result.state,&start,NULL);
     const double gross = lip_floor_gross(&start,problem->laser);
-    if (gross == 0.0 && start.removal == 0.0) {
+    if (gross == 0.0 && start.removal == 0.0 && !problem->fixed_step) {
       lip_floor_sum(remaining,&result.covered,&time_error);
       result.elapsed = interval;
       result.accepted++;
@@ -173,6 +238,7 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
       h = fmin(h,0.01*result.state.u[LIP_FLOOR_RHO]/start.removal);
     }
     if (start.wall != 0.0) h = fmin(h,0.4*start.wall_time);
+    if (problem->fixed_step) h = problem->fixed_step(problem->context,result.accepted,result.elapsed);
     for (unsigned halvings=0; ; halvings++) {
       const int last = h == remaining;
       if (!(h > 0.0) || !isfinite(h) || !(result.elapsed+h > result.elapsed) ||
@@ -182,6 +248,8 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
       LipFloorEuler first = {0}, second = {0};
       LipFloorState predictor, second_euler, candidate;
       LipFloorRates next = {0};
+      LipFloorPair pair = {0};
+      int combined = 0;
       const LipFloorState *failed_state = &result.state;
       const LipFloorRates *failed_rates = &start;
       const LipFloorEuler *failed_update = &first;
@@ -206,10 +274,19 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
         reason = problem->validate(problem->context,&second_euler,&temperature_b,&internal_b);
       }
       if (!reason) {
-        for (size_t n=0;n<LIP_FLOOR_COMPONENTS;n++)
-          candidate.u[n] = result.state.u[n] + 0.5*(first.delta.u[n] + second.delta.u[n]);
+        lip_floor_combine(&result.state,&predictor,&start,&next,&first,&second,h,&candidate,&pair);
+        combined = 1;
         failed_state = &candidate;
         reason = problem->validate(problem->context,&candidate,&temperature,&internal);
+      }
+      if (combined && problem->record_pair) {
+        LipFloorRates endpoint = {0};
+        const LipFloorRates *accepted_endpoint = NULL;
+        if (!reason && !problem->evaluate(problem->context,&candidate,temperature,internal,&endpoint))
+          accepted_endpoint = &endpoint;
+        if (problem->record_pair(problem->context,reason ? "rejected" : "accepted",
+                                 result.elapsed,h,&start,&next,accepted_endpoint,&first,&second,&pair))
+          return "source audit write failed";
       }
       if (reason) {
         result.rejected++;
@@ -223,7 +300,7 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
         continue;
       }
       for (size_t n=0;n<LIP_FLOOR_ACCOUNTS;n++)
-        lip_floor_sum(0.5*(first.transfer[n]+second.transfer[n]),&result.transfer[n],&errors[n]);
+        lip_floor_sum(pair.transfer[n],&result.transfer[n],&errors[n]);
       if (last) result.transfer[LIP_FLOOR_LASER] = outer_laser;
       result.limited_stages += (first.transfer[LIP_FLOOR_WITHHELD] > 0.0) +
                                (second.transfer[LIP_FLOOR_WITHHELD] > 0.0);

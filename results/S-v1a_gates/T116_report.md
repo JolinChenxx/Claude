@@ -43,3 +43,36 @@ The paired thin/local NEC floor path is wired into `LipSource`. The changes stag
 At the failing point (ρ = 0.00064997309404 kg/m³, Y = 0.5, T₀ = 900 K, Ts = 1800 K, H = 2.960427142e−13 s), the raw removal rate switches from zero to positive. The last two midpoint max changes were 5.704147e−6 and 4.989631e−7 (N=512/1024). Heun thermal/total condensation energy is 0.0003649621431 J/m³ versus 0.0003645456864 J/m³; kinetic removal is exactly zero. Mass removal is within the limit (9.880246e−4 scaled); energy is not. No stage was rejected.
 
 [Rate-case transcript](T116_rate_cases.txt). Task Scheduler build PID 72460, fixture PID 72720 (exit 1). The supported >half-Cu case, refinement/order, closure/failure injection, pair exercise and all trajectories were not run. T115 X was left running. No scoring, threshold changes or G-6C trajectory launch.
+
+## G-6C.1 signed-rate crossing quadrature
+
+The 42 analytic switch configurations met the 1e-12 transfer tolerance. Ordinary-pair bitwise invariance and bracketed candidate-rejection rollback passed for both axial velocity signs. Rollback exercised the local source result. The outer packet, replay and parcel closure suite remains open.
+
+Both dump-17 layout inputs produced identical fixture output with maximum scaled error 7.319573e-5. All eight original rate cases and both additional cases passed the initial 1e-3 gate. The mixed >half-Cu fixture removed 0.22498563 of the initial 0.25 kg/m^3 (89.994%). The rate suite used a 2 ns interval for this added fixture, with rho=1 kg/m^3, Y=0.25, T=4000 K, Ts=900 K, and wall disabled.
+
+| Local PVTE fixture | Initial maximum scaled error | h/2 | h/4 |
+|---|---:|---:|---:|
+| Dump 17, both layouts | 7.319573e-5 | 1.859962e-5 | 4.564392e-6 |
+| Mixed wall heating | 2.521053e-5 | 6.118678e-6 | 1.373466e-6 |
+| Mixed wall cooling | 9.529163e-4 | 2.297966e-4 | **5.591441e-5 (FAIL)** |
+| Nearly pure Cu, positive removal | 8.016267e-7 | | |
+| Hot/high kinetic | 3.005618e-5 | | |
+| Cold radiation limited | 0 | | |
+| Warm radiation unlimited | 1.005048e-10 | | |
+| Evaporation veto | 5.645902e-16 | | |
+| Forward crossing | 5.680229e-4 | | |
+| More than half of initial Cu | 3.815694e-5 | | |
+| Reverse crossing | 1.024261e-4 | | |
+
+| Crossing | Signed bracket g0 to gA [kg/(m^3 s)] | Stage temperatures [K] | Active fraction | Estimated elapsed switch [s] | Accepted endpoint g |
+|---|---|---|---:|---:|---:|
+| Forward | -251.4400 to +714.9270 | 1346.8870 to 1358.8708 | 0.739809 | 1.7444244443e-13 | +704.2653 |
+| Reverse | +144.8960 to -292.6860 | 2253.0610 to 2244.0295 | 0.331129 | 3.7600504824e-13 | -287.6144 |
+
+The forward bracket straddles the fixed-C 1350 K onset. The reverse bracket uses the evolving Cu. On the saved stage pairs, replacing the old triangle reduced crossing-step mass and thermal/total transfer by 5.8880528e-13 kg/m^3 and 2.0940485e-7 J/m^3 forward, and by 3.7050731e-13 kg/m^3 and 2.2068549e-7 J/m^3 reverse. On the same stages, the quadrature change on every other step is zero. Whole-interval new-minus-midpoint mass and energy residuals were +3.4345680e-13 kg/m^3 and +2.0707030e-7 J/m^3 forward, and -3.8312816e-13 kg/m^3 and -2.1878335e-7 J/m^3 reverse. Independent midpoint attribution by crossing-step window was added to the refinement harness. The run stopped before reaching either crossing case, so the windowed reference attribution is unavailable.
+
+**First miss:** wall-cooling radiation integrated to 0.002421528224844231 J/m^3 at h/4 versus midpoint 0.002421392834098087 J/m^3. The error decreased at both refinements and exceeded the frozen 5e-5 limit at h/4. The case has condensation disabled. Later refinements, smooth order, closure/failure injection, pair tests and trajectories were held.
+
+Task Scheduler initial build PID 53560. Dump fixture PIDs 62076 and 59800 and rate fixture PID 29356 exited 0. Refinement build PID 44400. Dump PIDs 14972 and 23404 exited 0. Rate PID 54228 exited 1 at mixed wall cooling. Maximum projected use for these launches was 54.24/128 logical CPUs. [Initial rate and stage trace](T116_G6C1_rates.txt). [Refinement and failure trace](T116_G6C1_refine_rates.txt).
+
+Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS and step selection. It records the global winning receiving cell, the face terms and fluxes, wall and limiter states, neighbours, and the proposed and selected steps. MPI/PVTE syntax check passed (compiler PID 32096). Runtime MPI checking and independent stencil reconstruction remain open pending an authorized run. The existing T115 X executable and run were left intact.
