@@ -49,3 +49,10 @@ T115 X (MPI PID 58132) is live. Latest post-phase wall epoch is 84.4020071245629
 ### 2026-12-19 15:04 +08:00 status
 
 T115 X (MPI PID 58132) is live at 84.420257619155294 ns, step 56490, frame 84. Frame 85 at 84.5 ns remains pending.
+
+## X restart to 90 ns (item 1) — 2026-12-20
+
+The 16-rank G-6A/B/D diagnostic restart (MPI PID 58132, Task Scheduler wrapper PID 38608) exited 0 at 00:11:13 UTC+8. The terminal wall epoch is 90 ns, frame 90, step 70777 (phase 2). The final budget row is at 90 ns and dump 36 was written. Rank 0 reported zero rejected conversions, retries and depth at termination. Raw evidence is in D:/sim_runs/T115/X_restart_90 (outcome.json, wall_epochs.log, budget.csv, pluto.0.log and data.0036.dbl) and D:/sim_tools/T115/qualify.log.
+
+This closes the T115 diagnostic X milestone. The F comparison was handed off in bcff9dfb. Items 3–5 remain open. The sampled X progress log shows up to 63 RKL stages, so that log alone cannot establish the full-run maximum required for item 3.
+
