@@ -1,3 +1,6 @@
+[2026-12-19 12:39:34 +08:00] T116 blocked at corrected MPI straddle PID 7288, exit 1 before commit. Tentative final coverage +1 ulp. F withheld. Report and handoff pushed to ws 0ce96004.
+T114 F L13 PID 6982 live at 257 ns, trigger pending. T115 X 58132 live at 84.37333 ns. T112 dry X PID 69836 live and past 84.10 ns. No other cards started during T116 handoff.
+
 [2026-12-19 12:37:06 +08:00] T116 1219-G compensated clock and corrected local gates passed. Corrected native replay checks running through Task Scheduler. F launcher waits for gates and the 90% cap.
 T114 F L13 at 257 ns, below refresh trigger. T115 X MPI 58132 live at 84.37246 ns, frame 84. T112 dryX MPI 69836 live at 85.99924 ns. No other ready card started during T116 verification.
 
@@ -97,5 +100,3 @@ origin/ws 8ea83cde. Monitor exit 0. New T116 G-6C handoff sent to main thread. N
 [2026-12-19 08:56:13 +08:00] T115 X MPI PID 58132 running at wall epoch 84.134868468063516 ns (step 47623). Audited F comparison already handed off in bcff9dfb.
 T114 mode C X/F at 429/249 ns. F threshold 262 ns and Dec 20 noon refresh are pending. No new T115 jobs.
 T112 MPI PID 69836 running at wall epoch 84.478616619713904 ns. Existing monitor remains in place.
-
-[2026-12-19 08:54:02 +08:00] T115 independent G-6C design 1219-C pushed to ws 5c035c6d. Latest wall epochs T115 X 84.127172795469377 ns and T112 X 84.478056717968897 ns. Design only, no new cards or job changes.
