@@ -1,3 +1,5 @@
+[2026-12-19 18:26:04 +08:00] T117 X PID 70180 live at 84.227590 ns, step 48536, frame 84. Complete RKL audit at step 48529 selects cap 0.00007287729327 ns. Frames 85/86 pending; T115 diagnostic PID 58132 live. No exit or handoff.
+
 [2026-12-19 18:17:44 +08:00] T117 F triplet and G-4 sampled endpoints passed, report pushed b575e85d. F15 MPI 70376 live at 44.229977496899643 ns, step 14791. Thin-static and piston batches staged behind prior gates. T117 X 70180 at 84.212117161726425 ns, frame 84; no handoff trigger.
 
 [2026-12-19 18:11:24 +08:00] T117 F16 58932 exited 0 at 46 ns; F15 70376 live at 43.78613 ns. Parallel triplet probes 37688/39804 started. Synthetic/saved/owner/trace and first B/E stages queued; ws 6d861ccf.
@@ -89,6 +91,3 @@ Both launches and shifted completion already handed off. Paired qualification aw
 [2026-12-19 15:28:54 +08:00] T112 diagnostics dryX_mC_G budget 93.4975 ns, T115 X qualification wall log 84.42717 ns, T116 F qualification budget 58.49955 ns (wall log 58.87898 ns). T095 WSL X/F mode C at 462/263 ns (crown logs).
 48 live PLUTO ranks (16 each), two WSL crown workers, no imaging or benchmark workers seen. Host CPU 83% (~53.1/64 physical-core equivalents).
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready cards on origin/ws.
-
-[2026-12-19 15:26:51 +08:00] T115 X MPI PID 58132 live at 84.426748879010319 ns, wall epoch step 57047, frame 84. F comparison already handed off at bcff9dfb.
-T114 threshold refresh published at 8a7f87ea. T112 left under its existing monitor. No ready cards or new jobs started during this T115 monitoring pass.
