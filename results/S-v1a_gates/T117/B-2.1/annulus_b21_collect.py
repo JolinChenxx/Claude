@@ -1,4 +1,4 @@
-﻿p0=1./1.4
+p0=1./1.4
 fails=[]
 summary={}
 def check(ok,label):
@@ -83,7 +83,7 @@ def diagnostic(name,x,gas,ep,sig,N,M):
     verdict=(errs<=np.array([.08,.05,.06] if N==500 else [.05,.03,.04])).tolist()
     I,W=ep[-1,[4,6]]-ep[0,[4,6]]
     integ=[abs(I-ref["I"])/abs(ref["I"]),abs(W-ref["W"])/abs(ref["W"])]
-    verdict.extend(v<=(.05 if N==500 else .03) for v in integ)
+    verdict.extend(bool(v<=(.05 if N==500 else .03)) for v in integ)
     speed=None
     if sig>0:
         press=f[2].mean(axis=0); threshold=ref["threshold"]

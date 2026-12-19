@@ -175,3 +175,18 @@ Preflight passed 120 analytic checks across both signs, both grids and all six r
 Advance certified at M=64000 using the six hash-verified archived profile/history pairs. M=32000 and M=64000 were the first two consecutive qualifying refinements. For the last refinement, the shell-mean changes in density, radial velocity and pressure were 2.280e-7 / 6.004e-8 / 8.292e-8 on N=500 and 2.175e-6 / 2.010e-6 / 2.153e-6 on N=1000. Window indices agreed. The retreat sequence started under Task Scheduler using the original moving-grid reference executable. The frozen hydro cases are gated on certification of both signs. The checker and advance/preflight evidence are archived in T117/B-2.1. The restart evidence and existing production full-balance gap are recorded above.
 
 Retreat certified at M=64000. M=32000 and M=64000 supplied the two consecutive passes. The final shell-mean changes (density, radial velocity, pressure) were 2.3544e-6 / 2.3373e-6 / 2.2197e-6 at N=500 and 2.3554e-6 / 2.3374e-6 / 2.2208e-6 at N=1000. Windows agreed, and relative impulse and work changes were both 1.046e-6. The M=64000 reference PID 25572 exited 0 after 102401 steps, with maximum normalized step residual 9.192e-12, cumulative residual 3.411e-12 and far-field residual 2.037e-12. The guarded hydro batch released after both certifications, and its observation executable SHA256 is aa1a28b840828c4a7640d9163bc7c9c5fa41f3556cf17ab92774b574b663178c. Scored results and cylindrical-ledger checks are pending.
+
+### B-2.1 annulus hydro result
+
+All eight frozen B-1 ideal cases and all eight observation companions exited 0 at T=0.5. The observation checks verified the committed mask and axis reflection. The collector verified bitwise identity of DBLs and wall epochs, phase-1 and terminal switch records, staircase and swept geometry, positivity, Cu, counters, isolation, scalar limits, and all 12 profile inequalities. All scalar and profile decisions matched between M=64000 and its M=32000 predecessor.
+
+| Motion / cadence | M=64000 fine/coarse: density / radial velocity / pressure | M=32000 fine/coarse |
+|---|---|---|
+| Advance / native | 0.740852 / 0.723522 / 0.745677 | 0.738721 / 0.721046 / 0.743213 |
+| Advance / slow | 0.737223 / 0.707089 / 0.727987 | 0.735323 / 0.704726 / 0.725931 |
+| Retreat / native | 0.676380 / 0.672621 / 0.665485 | 0.675447 / 0.670989 / 0.663990 |
+| Retreat / slow | 0.614738 / 0.607078 / 0.591155 | 0.613890 / 0.605533 / 0.589837 |
+
+Across all five conserved components the maximum normalized cylindrical step and cumulative residuals were 4.799e-12 and 1.905e-11 against limits of 1e-10 and 1e-9. Maximum remap residual was 3.406e-15 against 1e-12. Absolute residuals, all coarse and fine errors, sensitivity, geometry and scalar metrics are archived in T117/B-2.1/comparison.json along with the observation diff. The production hydro task's nonzero result was a NumPy boolean JSON serialization error after all 16 successful exits. A Task Scheduler collector-only pass converted those booleans to Python bool and exited 0 on the existing artifacts. No solver reruns or changes to scoring were made.
+
+The B-2.1 annulus portion passes. The archived restart and ideal balance results stand. The production budget and source ledgers do not establish an independent full-domain balance with measured boundary and transport contributions. The production cumulative 1e-6 full-balance criterion therefore remains an evidence gap. The X trajectory remains under its separate monitor.

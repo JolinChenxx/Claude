@@ -1,0 +1,128 @@
+--- a/wall_move.c
++++ b/wall_move.c
+@@ -629,3 +629,25 @@
+   for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) solid_c[j][i] = snew[j][i];
+   epoch_record(grid, k, nchg, 1, first);                        /* phase 1 (held for the very first epoch) */
+ }
++
++void t117_annulus_verify_mask(Grid *grid)
++{
++  if (!lip_wall_table_on() || !solid_c || !fr_wr) QUIT_PLUTO(1);
++  const int frame=frame_of(t_epoch);
++  const int sigma=fr_wr[0]>0?1:-1;
++  const int m=(int)llround(grid->dx[IDIR][IBEG]/(.2*tab_dt));
++  const int n0=tab_nr/5;
++  if (m!=2 && m!=4) QUIT_PLUTO(1);
++  for (int j=JBEG;j<=JEND;j++) for(int i=IBEG;i<=IEND;i++) {
++    const int radial=gI(grid,i)-grid->gbeg[IDIR];
++    const int want=m*(2*(radial-n0)+1)<2*sigma*frame;
++    if (solid_c[j][i]!=want || wall_wz[j][i]!=0 || wall_wr[j][i]!=(want?.2*sigma:0.))
++      QUIT_PLUTO(1);
++  }
++  if (grid->beg[IDIR]==grid->gbeg[IDIR])
++    for(int j=JBEG;j<=JEND;j++) for(int i=0;i<IBEG;i++) {
++      const int reflected=2*IBEG-1-i;
++      if(solid_c[j][i]!=solid_c[j][reflected] || wall_wr[j][i]!=-wall_wr[j][reflected] ||
++         wall_wz[j][i]!=wall_wz[j][reflected]) QUIT_PLUTO(1);
++    }
++}
+--- a/main.c
++++ b/main.c
+@@ -30,6 +30,45 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++double t117_annulus_boundary[3][5], t117_annulus_pressure;
++static void t117_annulus_ledger(const Data *d, Grid *grid, long step, double dt)
++{
++  extern int lip_wall_solid_committed(int,int);
++  extern void t117_annulus_verify_mask(Grid *);
++  t117_annulus_verify_mask(grid);
++  extern double lip_wall_ledger[5];
++  static FILE *fp;
++  double sums[24]={0}, far=0;
++  int i,j,k;
++  if (grid->beg[IDIR]==grid->gbeg[IDIR]) {
++    if (grid->xr[IDIR][IBEG-1]!=0) QUIT_PLUTO(1);
++    for(j=JBEG;j<=JEND;j++) for(i=0;i<IBEG;i++)
++      if (!lip_wall_solid_committed(i,j) || !lip_wall_solid_committed(2*IBEG-1-i,j)) QUIT_PLUTO(1);
++  }
++  DOM_LOOP(k,j,i) {
++    if(lip_wall_solid_committed(i,j)) continue;
++    const double v=grid->dV[k][j][i], rho=d->Vc[RHO][k][j][i];
++    const double u=d->Vc[VX1][k][j][i], z=d->Vc[VX2][k][j][i], phi=d->Vc[VX3][k][j][i];
++    const double p=d->Vc[PRS][k][j][i];
++    sums[0]+=v*rho; sums[1]+=v*rho*d->Vc[TRC][k][j][i];
++    sums[2]+=v*rho*u; sums[3]+=v*rho*z; sums[4]+=v*(p/(g_gamma-1)+.5*rho*(u*u+z*z+phi*phi));
++    if (i==IEND && grid->end[IDIR]==grid->gend[IDIR])
++      far=fmax(far,fmax(fabs(rho-1),fmax(fabs(u),fabs(p-1/1.4))));
++  }
++  for(int side=0;side<3;side++) for(int q=0;q<5;q++) sums[5+5*side+q]=t117_annulus_boundary[side][q];
++  sums[20]=t117_annulus_pressure;
++  for(int q=0;q<3;q++) sums[21+q]=lip_wall_ledger[q];
++  MPI_Allreduce(MPI_IN_PLACE,sums,24,MPI_DOUBLE,MPI_SUM,MPI_COMM_WORLD);
++  MPI_Allreduce(MPI_IN_PLACE,&far,1,MPI_DOUBLE,MPI_MAX,MPI_COMM_WORLD);
++  if (prank!=0) return;
++  if (!fp) fp=fopen("annulus_ledger.csv","w");
++  if (!fp) QUIT_PLUTO(1);
++  fprintf(fp,"%ld,%.17g,%.17g,%.17g",step,g_time,dt,far);
++  for(int q=0;q<24;q++) fprintf(fp,",%.17g",sums[q]);
++  fputc('\n',fp);
++  fflush(fp);
++}
++
+ #include "lip_g.h"
+ #if EOS == PVTE_LAW
+ #include "lip_glue.h"
+@@ -213,6 +252,7 @@
+          g_dt = dt(n). After this step U^n -> U^{n+1}
+      ---------------------------------------------------- */
+ 
++    if (first_step) t117_annulus_ledger(&data, grd, g_stepNumber, 0.0);
+     if (cmd_line.jet != -1) SetJetDomain (&data, cmd_line.jet, runtime.log_freq, grd);
+     {
+        int i,j,k;
+@@ -266,6 +306,7 @@
+      ---------------------------------------------------- */
+ 
+     g_time += g_dt;
++    t117_annulus_ledger(&data, grd, g_stepNumber+1, g_dt);
+ 
+     #if SHOW_TIMING
+     clock_end = clock();
+--- a/update_stage.c
++++ b/update_stage.c
+@@ -255,6 +255,33 @@
+       { /* lipsim S-v1a step 1 (astra 1217-B F1): moving-wall piston flux at fluid|solid faces; identity for w = 0 */
+         extern void lip_wall_flux(const Sweep *, int, int, double, Grid *);
+         lip_wall_flux (&sweep, nbeg-1, nend, dt, grid);
++extern double t117_annulus_boundary[3][5], t117_annulus_pressure;
++const int ids[5]={RHO,TRC,MX1,MX2,ENG};
++const double halfdt=0.5*dt;
++if (g_dir==IDIR) {
++  for (int c=nbeg;c<=nend;c++) {
++    if (sweep.flag[c]&FLAG_INTERNAL_BOUNDARY) continue;
++    t117_annulus_pressure+=halfdt*grid->dx[IDIR][c]*grid->dx[JDIR][g_j]*
++      (sweep.press[c-1]+sweep.press[c])*0.5;
++  }
++  if (grid->end[IDIR]==grid->gend[IDIR]) {
++    const double area=grid->xr[IDIR][nend]*grid->dx[JDIR][g_j];
++    for(int q=0;q<5;q++)
++      t117_annulus_boundary[0][q]-=halfdt*area*(sweep.flux[nend][ids[q]]+(q==2?sweep.press[nend]:0.));
++  }
++} else if (g_dir==JDIR) {
++  const double area=grid->x[IDIR][g_i]*grid->dx[IDIR][g_i];
++  for(int side=0;side<2;side++) {
++    int cell=side?nend:nbeg;
++    if (sweep.flag[cell]&FLAG_INTERNAL_BOUNDARY) continue;
++    if (side ? grid->end[JDIR]!=grid->gend[JDIR] : grid->beg[JDIR]!=grid->gbeg[JDIR]) continue;
++    int f=side?nend:nbeg-1;
++    for(int q=0;q<5;q++)
++      t117_annulus_boundary[side+1][q]+=(side?-1.:1.)*halfdt*area*
++        (sweep.flux[f][ids[q]]+(q==3?sweep.press[f]:0.));
++  }
++}
++
+       }
+       #endif
+ 
