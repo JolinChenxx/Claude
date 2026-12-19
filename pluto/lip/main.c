@@ -31,6 +31,9 @@
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
 #include "lip_g.h"
+#if EOS == PVTE_LAW
+#include "lip_glue.h"
+#endif
 #include "globals.h"
 
 #ifndef SHOW_TIME_STEPS
@@ -142,6 +145,9 @@ int main (int argc, char *argv[])
 
   if (cmd_line.restart == YES) {
     RestartFromFile (&data, &runtime, cmd_line.nrestart, DBL_OUTPUT, grd);
+#if EOS == PVTE_LAW
+    lip_source_checkpoint(grd,cmd_line.nrestart,1);
+#endif
     #if PARTICLES
     if (cmd_line.prestart == YES){
       Particles_Restart(&runtime, &data, cmd_line.nrestart, grd);
@@ -149,6 +155,9 @@ int main (int argc, char *argv[])
     #endif
   }else if (cmd_line.h5restart == YES){
     RestartFromFile (&data, &runtime, cmd_line.nrestart, DBL_H5_OUTPUT, grd);
+#if EOS == PVTE_LAW
+    lip_source_checkpoint(grd,cmd_line.nrestart,1);
+#endif
   }else if (cmd_line.write){
     CheckForOutput   (&data, &runtime, tbeg, grd);
     CheckForAnalysis (&data, &runtime, grd);
@@ -752,7 +761,13 @@ void CheckForOutput (Data *d, Runtime *runtime, time_t t0, Grid *grid)
        ---------------------------------------------------------- */
 
       if ((output->type == DBL_OUTPUT) ||
-          (output->type == DBL_H5_OUTPUT)) restart_update = 1;
+          (output->type == DBL_H5_OUTPUT)) {
+#if EOS == PVTE_LAW
+        if (output->type == DBL_OUTPUT || !restart_update)
+          lip_source_checkpoint(grid,output->nfile,0);
+#endif
+        restart_update = 1;
+      }
     }
   }
 

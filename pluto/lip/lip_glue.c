@@ -13,6 +13,7 @@
  * transmission I_surf/I_top(t, r) is appended to surftrans_<rank>.txt for the Picard iteration. */
 #include "lip_glue.h"
 #include "lip_g.h"
+#include "lip_floor_pvte.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -39,6 +40,7 @@ static double par_a[LIP_NPAR], par_C[LIP_NPAR], **qfm_c = NULL, **K_c = NULL;
 static double B_par[2];  /* v1r: launched, evaporated droplet mass (kg, global) */
 static double preion_K_in = 0.0;  /* v1y bracket (PREREG 2026-12-03): K from lip_tables/preion.txt; absent = off */
 static double B[9];   /* budget: inc, gas_abs, targ_abs, esc, rad, rad_limited, mass_src, energy_src, wall (gas->target) */
+static double drop_done;
 
 /* S-v1a source replay (PREREG S-v1a item 4, astra 1217-B B6 / 1217-E (b)): env LIP_REPLAY=write|read.
    write: per LipSource call, the admitted Knight + PE extensive contributions of every owned floor ring (j = JBEG):
@@ -57,8 +59,85 @@ static double B[9];   /* budget: inc, gas_abs, targ_abs, esc, rad, rad_limited, 
 static int    rp_mode = -1;                     /* 0 off, 1 write, 2 read */
 static FILE  *rp_fp = NULL;
 static FILE *source_audit;
+static FILE *floor_audit;
+static FILE *floor_ledger;
 
-static void lip_source_audit_row(int stage, int i, int j, double dt,
+enum LipSourceProcess {
+  LIP_SOURCE_WALL, LIP_SOURCE_LASER, LIP_SOURCE_RADIATION, LIP_SOURCE_CONDENSATION,
+  LIP_SOURCE_PACKET, LIP_SOURCE_DROP, LIP_SOURCE_ELECTRON, LIP_SOURCE_PROCESSES
+};
+
+static int lip_floor_ledger(double interval, double transfers[][LIP_FLOOR_COMPONENTS],
+                            const double *observed)
+{
+  if (!floor_ledger) {
+    char path[64];
+    snprintf(path,sizeof path,"source_ledger_%d.csv",prank);
+    floor_ledger = fopen(path,"a");
+    if (!floor_ledger) return 1;
+    if (fseek(floor_ledger,0,SEEK_END)) return 1;
+    if (ftell(floor_ledger) == 0) {
+      const char *processes[] = {"wall","laser","radiation","condensation","packet","drop","electron"};
+      const char *components[] = {"mass","cu","pr","pz","energy"};
+      fprintf(floor_ledger,"step,t_ns,dt_s");
+      for (int n=0;n<LIP_FLOOR_COMPONENTS;n++) fprintf(floor_ledger,",observed_%s",components[n]);
+      for (int proc=0;proc<LIP_SOURCE_PROCESSES;proc++)
+        for (int n=0;n<LIP_FLOOR_COMPONENTS;n++)
+          fprintf(floor_ledger,",gas_%s_%s,opposite_%s_%s",
+                  processes[proc],components[n],processes[proc],components[n]);
+      fputc('\n',floor_ledger);
+    }
+  }
+  fprintf(floor_ledger,"%ld,%.17g,%.17g",g_stepNumber,g_time,interval);
+  for (int n=0;n<LIP_FLOOR_COMPONENTS;n++) fprintf(floor_ledger,",%.17g",observed[n]);
+  for (int proc=0;proc<LIP_SOURCE_PROCESSES;proc++)
+    for (int n=0;n<LIP_FLOOR_COMPONENTS;n++)
+      fprintf(floor_ledger,",%.17g,%.17g",transfers[proc][n],
+              transfers[proc][n] == 0.0 ? 0.0 : -transfers[proc][n]);
+  fputc('\n',floor_ledger);
+  const int flush = fflush(floor_ledger);
+  return flush || ferror(floor_ledger);
+}
+
+typedef struct {
+  LipFloorPVTE floor;
+  int ig, jg, detailed;
+} LipFloorTrace;
+
+static int lip_floor_record(void *context, const char *status, const char *reason,
+                            double elapsed, double h, const LipFloorState *state,
+                            const LipFloorRates *rates, const LipFloorEuler *update)
+{
+  const LipFloorTrace *trace = context;
+  const int terminal = strcmp(status,"terminal") == 0;
+  if (!trace->detailed && !terminal) return 0;
+  if (!floor_audit) {
+    char path[64];
+    snprintf(path,sizeof path,"floor_audit_%d.csv",prank);
+    floor_audit = fopen(path,"a");
+    if (!floor_audit) return 1;
+  }
+  const double weight = strncmp(status,"accepted-stage-",15) == 0 ? 0.5 : 0.0;
+  fprintf(floor_audit,"%ld,%.17g,%d,%d,%d,%s,%s,%.17g,%.17g,%.17g",
+          g_stepNumber,g_time,g_intStage,trace->ig,trace->jg,status,reason ? reason : "",
+          elapsed,h,weight);
+  for (int n=0;n<LIP_FLOOR_COMPONENTS;n++) fprintf(floor_audit,",%.17g",state->u[n]);
+  if (rates)
+    fprintf(floor_audit,",%.17g,%.17g,%.17g,%.17g,%.17g,%.17g",
+            rates->temperature,rates->internal_energy,rates->wall,rates->radiation,
+            rates->removal,rates->specific_thermal);
+  if (update)
+    for (int n=0;n<LIP_FLOOR_ACCOUNTS;n++) fprintf(floor_audit,",%.17g",update->transfer[n]);
+  fputc('\n',floor_audit);
+  const int flush = fflush(floor_audit);
+  if (flush || ferror(floor_audit)) {
+    fprintf(stderr,"G-6C floor audit write failure rank %d step %ld\n",prank,g_stepNumber);
+    return 1;
+  }
+  return 0;
+}
+
+static int lip_source_audit_row(int stage, int i, int j, double dt,
                                 const double *before, const double *after,
                                 double T, double Ts, double wall, double rad,
                                 double laser, double dm, double effusive,
@@ -68,7 +147,7 @@ static void lip_source_audit_row(int stage, int i, int j, double dt,
     char name[64];
     snprintf(name, sizeof name, "source_audit_%d.csv", prank);
     source_audit = fopen(name, "a");
-    if (!source_audit) QUIT_PLUTO(1);
+    if (!source_audit) return 1;
     fprintf(source_audit, "step,t_ns,rk_stage,check,i,j,dt_s,T_K,Ts_K,wall_debit_J_m3,rad_debit_J_m3,laser_credit_J_m3,cond_dm_kg_m3,cond_energy_J_m3,cond_pr_kg_m2_s,cond_pz_kg_m2_s");
     for (int n = 0; n < NVAR; n++) fprintf(source_audit, ",pre_U_%d", n);
     for (int n = 0; n < NVAR; n++) fprintf(source_audit, ",trial_U_%d", n);
@@ -80,7 +159,8 @@ static void lip_source_audit_row(int stage, int i, int j, double dt,
   for (int n = 0; n < NVAR; n++) fprintf(source_audit, ",%.17g", before[n]);
   for (int n = 0; n < NVAR; n++) fprintf(source_audit, ",%.17g", after[n]);
   fputc('\n', source_audit);
-  fflush(source_audit);
+  const int flush = fflush(source_audit);
+  return flush || ferror(source_audit);
 }
 static double rp_tau = 0.0;
 static double *rp_m = NULL, *rp_E = NULL, *rp_pz = NULL;   /* per local column i: this call's amounts */
@@ -89,7 +169,46 @@ double lip_replay_redir[2] = {0.0, 0.0};        /* read: straddle mass (kg) and 
 typedef struct { double t0, dt; int n; int *ig; double *m, *E, *pz; } RpRec;
 static RpRec *rp_rec = NULL; static long rp_nrec = 0, rp_cur = 0;
 long lip_replay_covered = 0;
-static void replay_init(Grid *grid)
+
+static uint64_t replay_fingerprint_bytes(uint64_t digest, const void *buffer, size_t length)
+{
+  const unsigned char *bytes = buffer;
+  for (size_t n=0;n<length;n++) digest = (digest ^ bytes[n])*UINT64_C(1099511628211);
+  return digest;
+}
+
+static uint64_t replay_fingerprint(Grid *grid)
+{
+  uint64_t digest = UINT64_C(14695981039346656037);
+  const char *inputs[] = {"eos.bin","opt.bin","target_source.bin","pulse.txt","preion.txt"};
+  for (size_t n=0;n<sizeof inputs/sizeof *inputs;n++) {
+    char path[128];
+    snprintf(path,sizeof path,"lip_tables/%s",inputs[n]);
+    FILE *file = fopen(path,"rb");
+    const unsigned char present = file != NULL;
+    digest = replay_fingerprint_bytes(digest,&present,sizeof present);
+    if (!file) {
+      if (n < 3) QUIT_PLUTO(1);
+      continue;
+    }
+    unsigned char block[8192];
+    size_t length;
+    while ((length=fread(block,1,sizeof block,file)) != 0)
+      digest = replay_fingerprint_bytes(digest,block,length);
+    const int bad = ferror(file);
+    if (fclose(file) != 0 || bad) QUIT_PLUTO(1);
+  }
+  for (int dir=0;dir<DIMENSIONS;dir++) {
+    digest = replay_fingerprint_bytes(digest,&grid->np_int[dir],sizeof grid->np_int[dir]);
+    for (int idx=grid->lbeg[dir];idx<=grid->lend[dir];idx++) {
+      digest = replay_fingerprint_bytes(digest,&grid->x[dir][idx],sizeof(double));
+      digest = replay_fingerprint_bytes(digest,&grid->dx[dir][idx],sizeof(double));
+    }
+  }
+  return digest;
+}
+
+static void replay_init(Grid *grid, int resumed)
 {
   if (rp_mode >= 0) return;
   const char *e = getenv("LIP_REPLAY");
@@ -100,10 +219,32 @@ static void replay_init(Grid *grid)
   rp_redir_n = ARRAY_1D(NX1_TOT, int);
   for (int i = 0; i < NX1_TOT; i++) rp_redir_n[i] = 0;
   char fn[1024]; const char *dir = getenv("LIP_REPLAY_DIR");
-  snprintf(fn, sizeof fn, "%s/replay_%d.bin", (rp_mode == 2 && dir) ? dir : ".", prank);
+  const char *folder = (rp_mode == 2 && dir) ? dir : ".";
+  snprintf(fn, sizeof fn, "%s/replay_%d.bin",folder,prank);
+  char meta[1024];
+  snprintf(meta,sizeof meta,"%s/replay_%d.inputs",folder,prank);
+  const uint64_t fingerprint = replay_fingerprint(grid);
+  const int new_stream = rp_mode == 1 && !resumed;
+  FILE *metadata = fopen(meta,new_stream ? "wbx" : "rb");
+  if (!metadata) QUIT_PLUTO(1);
+  uint64_t stored_fingerprint = 0;
+  int bad_meta = new_stream ? fwrite(&fingerprint,sizeof fingerprint,1,metadata) != 1 :
+                 fread(&stored_fingerprint,sizeof stored_fingerprint,1,metadata) != 1 ||
+                 stored_fingerprint != fingerprint;
+  bad_meta |= fclose(metadata) != 0;
+  if (bad_meta) {
+    printLog("! G-6C replay common input/grid fingerprint mismatch: %s\n",meta);
+    QUIT_PLUTO(1);
+  }
   int hdr[4] = {0x52504C31, grid->nproc[IDIR], grid->beg[IDIR], grid->np_int[IDIR]};
   if (rp_mode == 1) {
-    rp_fp = fopen(fn, "wb"); fwrite(hdr, sizeof(int), 4, rp_fp);
+    rp_fp = fopen(fn, resumed ? "rb+" : "wbx");
+    if (!rp_fp) QUIT_PLUTO(1);
+    if (resumed) {
+      int stored[4];
+      if (fread(stored,sizeof(int),4,rp_fp) != 4 || memcmp(stored,hdr,sizeof hdr) ||
+          fseek(rp_fp,0,SEEK_END)) QUIT_PLUTO(1);
+    } else if (fwrite(hdr,sizeof(int),4,rp_fp) != 4 || fflush(rp_fp)) QUIT_PLUTO(1);
     print("> S-v1a replay: recording admitted Knight/PE sources to %s\n", fn);
     return;
   }
@@ -113,53 +254,129 @@ static void replay_init(Grid *grid)
   }
   long cap = 1024;
   rp_rec = malloc(cap * sizeof(RpRec));
+  if (!rp_rec) QUIT_PLUTO(1);
+  double prior_end = 0.0;
   for (;;) {
     double td[2]; int n;
-    if (fread(td, sizeof(double), 2, fp) != 2 || fread(&n, sizeof(int), 1, fp) != 1) break;
-    if (rp_nrec == cap) { cap *= 2; rp_rec = realloc(rp_rec, cap * sizeof(RpRec)); }
+    const size_t bytes = fread(td,1,sizeof td,fp);
+    if (!bytes && feof(fp)) break;
+    if (bytes != sizeof td || fread(&n,sizeof(int),1,fp) != 1 ||
+        !isfinite(td[0]) || !isfinite(td[1]) || td[0] != prior_end || td[1] <= 0.0 ||
+        !isfinite(td[0]+td[1]) || td[0]+td[1] <= td[0] || n < 0 || n > grid->np_int[IDIR])
+      QUIT_PLUTO(1);
+    prior_end = td[0]+td[1];
+    if (rp_nrec == cap) {
+      cap *= 2;
+      RpRec *larger = realloc(rp_rec,cap*sizeof(RpRec));
+      if (!larger) QUIT_PLUTO(1);
+      rp_rec = larger;
+    }
     RpRec *r = &rp_rec[rp_nrec++];
     r->t0 = td[0]; r->dt = td[1]; r->n = n;
     r->ig = malloc((n ? n : 1) * sizeof(int)); r->m = malloc((n ? n : 1) * sizeof(double));
     r->E = malloc((n ? n : 1) * sizeof(double)); r->pz = malloc((n ? n : 1) * sizeof(double));
+    if (!r->ig || !r->m || !r->E || !r->pz) QUIT_PLUTO(1);
     for (int q = 0; q < n; q++) {
       double v3[3];
       if (fread(&r->ig[q], sizeof(int), 1, fp) != 1 || fread(v3, sizeof(double), 3, fp) != 3) { printLog("! replay truncated\n"); QUIT_PLUTO(1); }
+      if (r->ig[q] < grid->beg[IDIR] || r->ig[q] >= grid->beg[IDIR]+grid->np_int[IDIR] ||
+          (q && r->ig[q] <= r->ig[q-1]) || !isfinite(v3[0]) || !isfinite(v3[1]) ||
+          !isfinite(v3[2]) || v3[0] <= 0.0 || v3[1] < 0.0) QUIT_PLUTO(1);
       r->m[q] = v3[0]; r->E[q] = v3[1]; r->pz[q] = v3[2];
     }
   }
   fclose(fp);
   print("> S-v1a replay: %ld recorded source intervals read from %s\n", rp_nrec, fn);
 }
+
+void lip_source_checkpoint(Grid *grid, int index, int restore)
+{
+  const char *mode = getenv("LIP_REPLAY");
+  if (!mode) return;
+  replay_init(grid,restore);
+  char name[96];
+  snprintf(name,sizeof name,"source_restart_%04d_%d.bin",index,prank);
+  FILE *file = fopen(name,restore ? "rb" : "wbx");
+  if (!file) {
+    printLog("! G-6C source checkpoint unavailable: %s\n",name);
+    QUIT_PLUTO(1);
+  }
+  const int expected[] = {0x47364331,rp_mode,NX1_TOT,grid->beg[IDIR],grid->np_int[IDIR]};
+  int header[sizeof expected/sizeof *expected];
+  memcpy(header,expected,sizeof header);
+  long stream_end = rp_mode == 1 ? ftell(rp_fp) : 0;
+  const long actual_end = stream_end;
+  double checkpoint_time = g_time;
+  int bad = stream_end < 0;
+#define LIP_CHECKPOINT(block, count) do { \
+    const size_t size = sizeof *(block); \
+    bad |= (restore ? fread((block),size,(count),file) : fwrite((block),size,(count),file)) != (size_t)(count); \
+  } while (0)
+  LIP_CHECKPOINT(header,sizeof header/sizeof *header);
+  LIP_CHECKPOINT(&checkpoint_time,1);
+  LIP_CHECKPOINT(&stream_end,1);
+  LIP_CHECKPOINT(&rp_tau,1);
+  LIP_CHECKPOINT(&rp_cur,1);
+  LIP_CHECKPOINT(rp_redir_n,NX1_TOT);
+  LIP_CHECKPOINT(&drop_done,1);
+  LIP_CHECKPOINT(&np_par,1);
+  LIP_CHECKPOINT(par_tL,LIP_NPAR);
+  LIP_CHECKPOINT(par_m0,LIP_NPAR);
+  LIP_CHECKPOINT(par_m,LIP_NPAR);
+  LIP_CHECKPOINT(B_par,2);
+  LIP_CHECKPOINT(B,9);
+  LIP_CHECKPOINT(B_bp,1);
+  LIP_CHECKPOINT(B_mom,1);
+  LIP_CHECKPOINT(B_cd,1);
+  LIP_CHECKPOINT(B_pe,2);
+  LIP_CHECKPOINT(B_dr,1);
+  LIP_CHECKPOINT(B_bd,1);
+  LIP_CHECKPOINT(lip_replay_redir,2);
+#undef LIP_CHECKPOINT
+  bad |= fclose(file) != 0;
+  if (restore)
+    bad |= memcmp(header,expected,sizeof header) != 0 || checkpoint_time != g_time ||
+           stream_end != actual_end || !isfinite(rp_tau) || rp_tau < 0.0 ||
+           rp_cur < 0 || rp_cur > rp_nrec || np_par < 0 || np_par > LIP_NPAR;
+  if (bad) {
+    printLog("! G-6C source checkpoint or replay position mismatch: %s\n",name);
+    QUIT_PLUTO(1);
+  }
+}
 /* read mode: fill rp_m/E/pz for [rp_tau, rp_tau + dtau] by overlap integration */
-static void replay_fetch(Grid *grid, double dtau)
+static const char *replay_fetch(Grid *grid, double dtau, long *cursor)
 {
   for (int i = 0; i < NX1_TOT; i++) rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
   double a = rp_tau, b = rp_tau + dtau;
-  while (rp_cur < rp_nrec && rp_rec[rp_cur].t0 + rp_rec[rp_cur].dt <= a) rp_cur++;
-  for (long q = rp_cur; q < rp_nrec && rp_rec[q].t0 < b; q++) {
+  if (!isfinite(a) || !isfinite(b) || b <= a) return "invalid replay interval";
+  while (*cursor < rp_nrec && rp_rec[*cursor].t0 + rp_rec[*cursor].dt <= a) (*cursor)++;
+  double covered = a;
+  for (long q = *cursor; q < rp_nrec && rp_rec[q].t0 < b; q++) {
     RpRec *r = &rp_rec[q];
     double lo = fmax(a, r->t0), hi = fmin(b, r->t0 + r->dt);
-    if (hi <= lo || r->dt <= 0.0) continue;
+    if (hi <= lo || lo != covered) return "incomplete or overlapping replay coverage";
+    covered = hi;
     double f = (hi - lo) / r->dt;
     for (int n = 0; n < r->n; n++) {
       int i = r->ig[n] - grid->beg[IDIR] + IBEG;
-      if (i < IBEG || i > IEND) continue;
+      if (i < IBEG || i > IEND) return "replay ring outside owned grid";
       rp_m[i] += f * r->m[n]; rp_E[i] += f * r->E[n]; rp_pz[i] += f * r->pz[n];
     }
   }
+  return covered == b ? NULL : "incomplete replay interval";
 }
-static void replay_straddle(Grid *grid, int i, int j, double dtau)
+static int replay_straddle(Grid *grid, int i, int j, double dtau, long cursor)
 {
   static FILE *fp;
   if (!fp) {
     char name[64];
     snprintf(name, sizeof name, "replay_straddle_%d.csv", prank);
     fp = fopen(name, "a");
-    if (!fp) QUIT_PLUTO(1);
+    if (!fp) return 1;
     setvbuf(fp, NULL, _IOLBF, 0);
   }
   const int ig = grid->beg[IDIR] + i - IBEG, jg = grid->beg[JDIR] + j - JBEG;
-  for (long q = rp_cur; q < rp_nrec && rp_rec[q].t0 < rp_tau + dtau; q++) {
+  for (long q = cursor; q < rp_nrec && rp_rec[q].t0 < rp_tau + dtau; q++) {
     const RpRec *r = &rp_rec[q];
     double lo = fmax(rp_tau, r->t0), hi = fmin(rp_tau + dtau, r->t0 + r->dt);
     if (hi <= lo || r->dt <= 0.0) continue;
@@ -169,19 +386,24 @@ static void replay_straddle(Grid *grid, int i, int j, double dtau)
               g_stepNumber, ig, jg, g_time, rp_tau, q, r->t0, r->dt, lo, hi,
               f*r->m[n], f*r->E[n], f*r->pz[n]);
   }
+  const int flushed = fflush(fp);
+  return flushed || ferror(fp);
 }
 
-static void replay_write(Grid *grid, double dtau)
+static int replay_write(Grid *grid, double dtau)
 {
   int n = 0;
   for (int i = IBEG; i <= IEND; i++) if (rp_m[i] != 0.0 || rp_E[i] != 0.0 || rp_pz[i] != 0.0) n++;
   double td[2] = {rp_tau, dtau};
-  fwrite(td, sizeof(double), 2, rp_fp); fwrite(&n, sizeof(int), 1, rp_fp);
+  int bad = fwrite(td,sizeof(double),2,rp_fp) != 2;
+  bad |= fwrite(&n,sizeof(int),1,rp_fp) != 1;
   for (int i = IBEG; i <= IEND; i++) if (rp_m[i] != 0.0 || rp_E[i] != 0.0 || rp_pz[i] != 0.0) {
     int ig = grid->beg[IDIR] + (i - IBEG); double v3[3] = {rp_m[i], rp_E[i], rp_pz[i]};
-    fwrite(&ig, sizeof(int), 1, rp_fp); fwrite(v3, sizeof(double), 3, rp_fp);
+    bad |= fwrite(&ig,sizeof(int),1,rp_fp) != 1;
+    bad |= fwrite(v3,sizeof(double),3,rp_fp) != 3;
   }
-  fflush(rp_fp);
+  bad |= fflush(rp_fp) != 0;
+  return bad || ferror(rp_fp);
 }
 
 void lip_init(void)
@@ -334,8 +556,48 @@ static double drop_einj(void)
   return lip_eos_e(&lip_eos, rs, Tc, 1.0) - g_inputParam[DROP_LV];
 }
 
+static const char *lip_source_candidate(const double *entry, double density, double copper,
+                                        double pr, double pz, double energy,
+                                        double *conservative, double *primitive, double *temperature)
+{
+  LipFloorPVTE cell = {0};
+  memcpy(cell.preserved,entry,sizeof cell.preserved);
+  const LipFloorState state = {{density,copper,pr,pz,energy}};
+  lip_floor_code_state(&cell,&state,conservative);
+  return lip_g_source_status(conservative,primitive,temperature);
+}
+
 void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
 {
+  double transfers[LIP_SOURCE_PROCESSES][LIP_FLOOR_COMPONENTS] = {{0}};
+  double observed[LIP_FLOOR_COMPONENTS] = {0};
+  double budget_next[sizeof B/sizeof *B];
+  memcpy(budget_next,B,sizeof B);
+  double backpressure_next[sizeof B_bp/sizeof *B_bp];
+  memcpy(backpressure_next,B_bp,sizeof B_bp);
+  double injected_momentum_next[sizeof B_mom/sizeof *B_mom];
+  memcpy(injected_momentum_next,B_mom,sizeof B_mom);
+  double condensation_next[sizeof B_cd/sizeof *B_cd];
+  memcpy(condensation_next,B_cd,sizeof B_cd);
+  double pe_next[sizeof B_pe/sizeof *B_pe];
+  memcpy(pe_next,B_pe,sizeof B_pe);
+  double drop_limited_next[sizeof B_dr/sizeof *B_dr];
+  memcpy(drop_limited_next,B_dr,sizeof B_dr);
+  double electron_next[sizeof B_bd/sizeof *B_bd];
+  memcpy(electron_next,B_bd,sizeof B_bd);
+  double parcel_budget_next[sizeof B_par/sizeof *B_par];
+  memcpy(parcel_budget_next,B_par,sizeof B_par);
+  double drop_done_next = drop_done;
+  int parcel_count_next = np_par;
+  double parcel_launch_next[sizeof par_tL/sizeof *par_tL];
+  memcpy(parcel_launch_next,par_tL,sizeof par_tL);
+  double parcel_original_next[sizeof par_m0/sizeof *par_m0];
+  memcpy(parcel_original_next,par_m0,sizeof par_m0);
+  double parcel_mass_next[sizeof par_m/sizeof *par_m];
+  memcpy(parcel_mass_next,par_m,sizeof par_m);
+  double redirect_budget_next[sizeof lip_replay_redir/sizeof *lip_replay_redir];
+  memcpy(redirect_budget_next,lip_replay_redir,sizeof lip_replay_redir);
+  long covered_next = lip_replay_covered;
   int i, j, k = 0;
   double ***V = (double ***)d->Vc[0];
   double t_SI = g_time * LIP_TIME_SI, dt_SI = dt * LIP_TIME_SI;
@@ -350,9 +612,39 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
   lip_init();
   if (grid->nproc[JDIR] != 1) { printLog("! LipSource: run with -dec N 1 (full z columns per rank)\n"); QUIT_PLUTO(1); }
   { extern void lip_wall_epoch(Data *, Grid *); if (g_inputParam[CROWN_ON] > 0.5) lip_wall_epoch(d, grid); }   /* S-v1a */
-  replay_init(grid);
+  replay_init(grid,0);
+  long staged_cursor = rp_cur;
+  const char *source_failure = NULL;
+  double failure_u[NVAR] = {0.0};
+  int failure_i = IBEG, failure_j = JBEG;
   if (rp_mode == 1) for (i = 0; i < NX1_TOT; i++) rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
-  if (rp_mode == 2) replay_fetch(grid, dt_SI);
+  if (rp_mode == 2) source_failure = replay_fetch(grid,dt_SI,&staged_cursor);
+  if (!source_failure) IDOM_LOOP(i) {
+    JDOM_LOOP(j) {
+      if (lip_solid_ij(grid,i,j)) continue;
+      double primitive[NVAR], temperature;
+      for (int nv=0;nv<NVAR;nv++) primitive[nv] = d->Vc[nv][k][j][i];
+      if (!lip_g_pressure_temperature(primitive,&temperature)) {
+        source_failure = "inadmissible source entry primitive";
+        failure_i = i; failure_j = j;
+        memcpy(failure_u,primitive,sizeof failure_u);
+        break;
+      }
+    }
+    if (source_failure) break;
+  }
+  {
+    int bad_entry = source_failure != NULL;
+#ifdef PARALLEL
+    MPI_Allreduce(MPI_IN_PLACE,&bad_entry,1,MPI_INT,MPI_MAX,MPI_COMM_WORLD);
+#endif
+    if (bad_entry) {
+      if (source_failure)
+        lip_g_audit("terminal","G-6C-entry",source_failure,failure_i,failure_j,KBEG,failure_u);
+      lip_g_summary();
+      QUIT_PLUTO(1);
+    }
+  }
   int nz = grid->np_int[JDIR];
   if (q_las == NULL) {
     q_las = ARRAY_2D(NX2_TOT, NX1_TOT, double);
@@ -365,6 +657,26 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     Te_cell = ARRAY_2D(NX2_TOT, NX1_TOT, double);
     for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) { I_cell[j][i] = 0.0; Te_cell[j][i] = 0.0; }
   }
+  static double **laser_next, **radiation_next, **temperature_next, **intensity_next, **electron_temperature_next;
+  static double *transmission_next, *wall_pressure_next;
+  static int *redirect_count_next;
+  if (!laser_next) {
+    laser_next = ARRAY_2D(NX2_TOT,NX1_TOT,double);
+    radiation_next = ARRAY_2D(NX2_TOT,NX1_TOT,double);
+    temperature_next = ARRAY_2D(NX2_TOT,NX1_TOT,double);
+    intensity_next = ARRAY_2D(NX2_TOT,NX1_TOT,double);
+    electron_temperature_next = ARRAY_2D(NX2_TOT,NX1_TOT,double);
+    transmission_next = ARRAY_1D(NX1_TOT,double);
+    wall_pressure_next = ARRAY_1D(NX1_TOT,double);
+    redirect_count_next = ARRAY_1D(NX1_TOT,int);
+  }
+  memcpy(wall_pressure_next,pw_cell,NX1_TOT*sizeof *pw_cell);
+  if (rp_mode == 2) memcpy(redirect_count_next,rp_redir_n,NX1_TOT*sizeof *rp_redir_n);
+  for (j=0;j<NX2_TOT;j++) {
+    memcpy(temperature_next[j],T_cell[j],NX1_TOT*sizeof **T_cell);
+    memcpy(intensity_next[j],I_cell[j],NX1_TOT*sizeof **I_cell);
+    memcpy(electron_temperature_next[j],Te_cell[j],NX1_TOT*sizeof **Te_cell);
+  }
   /* v1m (PREREG 2026-11-24): two-temperature avalanche breakdown of Cu vapour while the pulse is on */
   const double mCu_bd = 63.546 * 1.66053906660e-27, mAir_bd = 28.96 * 1.66053906660e-27;   /* registry A_Cu, amu; air */
   const double chiJ_bd = 7.72638 * 1.602176634e-19;                                          /* registry IP_Cu_I */
@@ -376,10 +688,9 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
   const double preion_K = (t_SI < g_inputParam[T_PEAK] + 1.5 * g_inputParam[FWHM]) ? preion_K_in : 0.0;
   double *dz = ARRAY_1D(nz, double), *al = ARRAY_1D(nz, double), *q = ARRAY_1D(nz, double);
   /* v1j droplet release: mass for this step (global, identical on all ranks) and the global weight sum */
-  static double drop_done = 0.0;
   double drop_dm = 0.0, drop_W = 0.0;
   const int v1r = g_inputParam[DROP_A0] > 0.0;
-  if (g_inputParam[DROP_M] > 0.0 && t_SI + dt_SI > g_inputParam[DROP_T0] && drop_done < g_inputParam[DROP_M]) {
+  if (g_inputParam[DROP_M] > 0.0 && t_SI + dt_SI > g_inputParam[DROP_T0] && drop_done_next < g_inputParam[DROP_M]) {
     if (!v1r) IDOM_LOOP(i) {
       double rr = grid->x[IDIR][i] * LIP_LEN_SI, dr = grid->dx[IDIR][i] * LIP_LEN_SI;
       JDOM_LOOP(j) {
@@ -400,9 +711,9 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     if (drop_W > 0.0 || v1r) {
       double frac = (t_SI + dt_SI - g_inputParam[DROP_T0]) / (g_inputParam[DROP_T1] - g_inputParam[DROP_T0]);
       double target = g_inputParam[DROP_M] * (frac < 1.0 ? frac : 1.0);
-      drop_dm = target - drop_done;
+      drop_dm = target - drop_done_next;
       if (drop_dm < 0.0) drop_dm = 0.0;
-      drop_done += drop_dm;
+      drop_done_next += drop_dm;
     }
   }
   /* v1r (PREREG 2026-11-25): the step's launched mass joins the parcel of its launch bin. Every droplet of a parcel
@@ -412,8 +723,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     int b = (int)floor((t_SI + dt_SI - g_inputParam[DROP_T0]) / LIP_PAR_BIN);
     if (b < 0) b = 0;
     if (b >= LIP_NPAR) b = LIP_NPAR - 1;
-    while (np_par <= b) { par_tL[np_par] = g_inputParam[DROP_T0] + (np_par + 0.5) * LIP_PAR_BIN; par_m0[np_par] = par_m[np_par] = 0.0; np_par++; }
-    par_m0[b] += drop_dm; par_m[b] += drop_dm; B_par[0] += drop_dm;
+    while (parcel_count_next <= b) { parcel_launch_next[parcel_count_next] = g_inputParam[DROP_T0] + (parcel_count_next + 0.5) * LIP_PAR_BIN; parcel_original_next[parcel_count_next] = parcel_mass_next[parcel_count_next] = 0.0; parcel_count_next++; }
+    parcel_original_next[b] += drop_dm; parcel_mass_next[b] += drop_dm; parcel_budget_next[0] += drop_dm;
   }
   /* P2-PE v2 (astra 1209-B2): the target debits sum_k mdot_pe(t, r_k) A_k over its rings; point sampling at the gas
      cell centres need not integrate to the same mass. Rescale the gas-side PE flux each step so that the integrated
@@ -437,15 +748,15 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     if (m_gas > 0.0 && m_tgt > 0.0) pe_norm = m_tgt / m_gas;
   }
   int par_any = 0;
-  if (v1r && np_par > 0) {
+  if (v1r && parcel_count_next > 0) {
     if (qfm_c == NULL) { qfm_c = ARRAY_2D(NX2_TOT, NX1_TOT, double); K_c = ARRAY_2D(NX2_TOT, NX1_TOT, double); row_head = ARRAY_1D(NX2_TOT, int); }
     for (j = 0; j < NX2_TOT; j++) row_head[j] = -1;
-    for (int p = 0; p < np_par; p++) {
+    for (int p = 0; p < parcel_count_next; p++) {
       par_j[p] = -1; par_ev[p] = 0.0; par_W[2 * p] = par_W[2 * p + 1] = 0.0; par_C[p] = 0.0;
-      if (par_m[p] <= 0.0) continue;
-      double zp = g_inputParam[DROP_VD] * (t_SI - par_tL[p]) / LIP_LEN_SI;
+      if (parcel_mass_next[p] <= 0.0) continue;
+      double zp = g_inputParam[DROP_VD] * (t_SI - parcel_launch_next[p]) / LIP_LEN_SI;
       if (zp < 0.0) zp = 0.0;
-      par_a[p] = g_inputParam[DROP_A0] * cbrt(par_m[p] / par_m0[p]);
+      par_a[p] = g_inputParam[DROP_A0] * cbrt(parcel_mass_next[p] / parcel_original_next[p]);
       JDOM_LOOP(j) {
         double zl = grid->x[JDIR][j] - 0.5 * grid->dx[JDIR][j], zh = zl + grid->dx[JDIR][j];
         if (zp >= zl && zp < zh) { par_j[p] = j; par_next[p] = row_head[j]; row_head[j] = p; par_any = 1; break; }
@@ -470,17 +781,25 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       }
     }
 #ifdef PARALLEL
-    { static double tmp[2 * LIP_NPAR]; memcpy(tmp, par_W, 2 * np_par * sizeof(double));
-      MPI_Allreduce(tmp, par_W, 2 * np_par, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD); }
+    { static double tmp[2 * LIP_NPAR]; memcpy(tmp, par_W, 2 * parcel_count_next * sizeof(double));
+      MPI_Allreduce(tmp, par_W, 2 * parcel_count_next, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD); }
 #endif
-    for (int p = 0; p < np_par; p++) {
+    for (int p = 0; p < parcel_count_next; p++) {
       if (par_j[p] < 0 || par_W[2 * p] <= 0.0) continue;
-      double N = par_m0[p] / (4.0 / 3.0 * CONST_PI * pow(g_inputParam[DROP_A0], 3) * g_inputParam[DROP_RL]);
+      double N = parcel_original_next[p] / (4.0 / 3.0 * CONST_PI * pow(g_inputParam[DROP_A0], 3) * g_inputParam[DROP_RL]);
       double c = dt_SI * N * 4.0 * CONST_PI * par_a[p] * par_a[p] / (par_W[2 * p] * g_inputParam[DROP_LV]);
       double D = c * par_W[2 * p + 1];                               /* parcel demand this step (kg) */
-      par_C[p] = (D > par_m[p] && D > 0.0) ? c * par_m[p] / D : c;  /* never more than the parcel holds */
+      par_C[p] = (D > parcel_mass_next[p] && D > 0.0) ? c * parcel_mass_next[p] / D : c;  /* never more than the parcel holds */
     }
   }
+  static double (*pending)[NVAR];
+  static int *straddle_destination;
+  if (!pending) pending = malloc((size_t)NX1_TOT*NX2_TOT*sizeof *pending);
+  if (!straddle_destination) straddle_destination = malloc((size_t)NX1_TOT*sizeof *straddle_destination);
+  if (!pending || !straddle_destination) QUIT_PLUTO(1);
+  if (source_failure) goto source_checked;
+  const int radiation_mode = (int)(g_inputParam[NEC_LIMIT]+0.5);
+  for (i=IBEG;i<=IEND;i++) straddle_destination[i] = -1;
   IDOM_LOOP(i) {
     double r = grid->x[IDIR][i] * LIP_LEN_SI;
     double dr = grid->dx[IDIR][i] * LIP_LEN_SI;
@@ -491,24 +810,24 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       int nv;
       NVAR_LOOP(nv) v[nv] = d->Vc[nv][k][j][i];
       double T = lip_T_from_prim(v);
-      T_cell[j][i] = T;
+      temperature_next[j][i] = T;
       double rho = v[RHO] * LIP_RHO_SI, Y = lip_Y(v);
       dz[j - JBEG] = grid->dx[JDIR][j] * LIP_LEN_SI;
       al[j - JBEG] = lip_interp(&lip_opt, i_alpha, log10(rho), log10(T), Y, 1);
       if (lip_solid_ij(grid, i, j)) al[j - JBEG] = 0.0;  /* v1x: the beam crosses the solid to the target surface model */
       if (preion_K > 1.0 && Y < 0.5 && v[PRS] * LIP_PRS_SI > 1.2 * g_inputParam[P_AMB])
         al[j - JBEG] *= preion_K * preion_K;  /* v1y bracket: n_e x K in shocked air, inverse bremsstrahlung alpha ~ n_e^2 */
-      Te_cell[j][i] = T;
+      electron_temperature_next[j][i] = T;
 #if NTRACER > 1
       if (bd_active) {
         double neL = lip_interp(&lip_eos.tab, lip_eos.ine, log10(rho), log10(T), Y, 1);
         double neN = neL + fmax(v[TRC + 1], 0.0) * rho / mCu_bd;     /* LTE electrons + stored excess (seed = LTE) */
         if (Y > 1e-3) {
           double n0 = fmax(rho * Y / mCu_bd - neN, 0.0) + rho * (1.0 - Y) / mAir_bd;
-          double Te = lip_te_qs(I_cell[j][i], neN, n0, T, g_inputParam[SIG_EN], g_inputParam[LOTZ_A]);
+          double Te = lip_te_qs(intensity_next[j][i], neN, n0, T, g_inputParam[SIG_EN], g_inputParam[LOTZ_A]);
           double a2 = lip_alpha_2t(neN, Te, n0, g_inputParam[SIG_EN]);
           if (a2 > al[j - JBEG]) al[j - JBEG] = a2;
-          Te_cell[j][i] = Te;
+          electron_temperature_next[j][i] = Te;
         }
       }
 #endif
@@ -518,11 +837,11 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     double A_s = lip_src_get(&lip_src, s_A, t_SI, r);
     double I_s, I_e;
     double absd = lip_laser_column(nz, dz, al, I_top, A_s, q, &I_s, &I_e);
-    trans[i] = I_top > 0.0 ? I_s / I_top : 1.0;
+    transmission_next[i] = I_top > 0.0 ? I_s / I_top : 1.0;
     for (j = JBEG; j <= JEND; j++)   /* local intensity for the next step's quasi-steady Te (v1m), I ~ q / alpha */
-      I_cell[j][i] = al[j - JBEG] > 0.0 ? q[j - JBEG] / al[j - JBEG] : I_top;
-    B[0] += I_top * ring * dt_SI; B[1] += absd * ring * dt_SI;
-    B[2] += A_s * I_s * ring * dt_SI; B[3] += I_e * ring * dt_SI;
+      intensity_next[j][i] = al[j - JBEG] > 0.0 ? q[j - JBEG] / al[j - JBEG] : I_top;
+    budget_next[0] += I_top * ring * dt_SI; budget_next[1] += absd * ring * dt_SI;
+    budget_next[2] += A_s * I_s * ring * dt_SI; budget_next[3] += I_e * ring * dt_SI;
     /* v2u (PREREG 2026-12-02 'B2 upper-bound bracket', NEC_LIMIT 2/3): per column, Cu-rich cells (Y > 0.5) radiate the
        blackbody bound L_bb = 2 sigma (T_col^4 - T_amb^4) when it exceeds their thin loss, distributed like the thin
        emissivity; mode 3 deposits the downward half of the extra loss in the column's dense cold layer (Cu cells below the
@@ -535,7 +854,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       for (j = JBEG; j <= JEND; j++) {
         double vv[NVAR]; int nv2;
         NVAR_LOOP(nv2) vv[nv2] = d->Vc[nv2][k][j][i];
-        double rho = vv[RHO] * LIP_RHO_SI, Y = lip_Y(vv), T = T_cell[j][i];
+        double rho = vv[RHO] * LIP_RHO_SI, Y = lip_Y(vv), T = temperature_next[j][i];
         Qc[j] = 4.0 * CONST_PI * lip_interp(&lip_opt, i_nec, log10(rho), log10(T), Y, 1);
         Qdep[j] = 0.0;
         if (mode >= 2 && Y > 0.5) {
@@ -579,18 +898,21 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       int nv;
       if (lip_solid_ij(grid, i, j)) {
         if (rp_mode == 2 && j == JBEG && (rp_m[i] > 0.0 || rp_E[i] != 0.0 || rp_pz[i] != 0.0)) {   /* S-v1a: replayed source on a covered cell */
-          if (++rp_redir_n[i] > RP_REDIR_MAX || rp_m[i] <= 0.0) {
-            lip_replay_covered++;
+          if (++redirect_count_next[i] > RP_REDIR_MAX || rp_m[i] <= 0.0) {
+            covered_next++;
             printLog("! S-v1a replay: active floor ring i=%d covered at t=%g for %d calls, m=%.3e (pair invalid)\n",
-                     i, g_time, rp_redir_n[i], rp_m[i]); QUIT_PLUTO(1);
+                     i, g_time, redirect_count_next[i], rp_m[i]);
+            source_failure = "replay cover limit or invalid covered packet";
+            failure_i = i; failure_j = j;
+            goto source_checked;
           }
           rp_cm = rp_m[i]; rp_cE = rp_E[i]; rp_cpz = rp_pz[i];          /* straddle: carry up the column */
           rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
-        } else if (rp_mode == 2 && j == JBEG) rp_redir_n[i] = 0;
-        q_las[j][i] = q_rad[j][i] = 0.0; continue;                     /* v1x4: no sources in walls */
+        } else if (rp_mode == 2 && j == JBEG) redirect_count_next[i] = 0;
+        laser_next[j][i] = radiation_next[j][i] = 0.0; continue;                     /* v1x4: no sources in walls */
       }
       NVAR_LOOP(nv) v[nv] = d->Vc[nv][k][j][i];
-      double rho = v[RHO] * LIP_RHO_SI, Y = lip_Y(v), T = T_cell[j][i];
+      double rho = v[RHO] * LIP_RHO_SI, Y = lip_Y(v), T = temperature_next[j][i];
       double vr = v[VX1] * LIP_VEL_SI, vz = v[VX2] * LIP_VEL_SI;
       double rhoe = rho * lip_eos_e(&lip_eos, rho, T, Y);
       double audit_Ts = NAN, audit_wall = 0., audit_cond = 0.;
@@ -601,70 +923,39 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       double ql = q[j - JBEG];
       double Q = Qc[j] - Qdep[j];   /* net radiative loss (v2u: scaled thin loss minus downward deposition) */
       double rhoe_floor = rho * lip_eos_e(&lip_eos, rho, g_inputParam[T_FLOOR], Y);
-      double dE_rad = Q * dt_SI;
-      if (rhoe + ql * dt_SI - dE_rad < rhoe_floor) {
-        double lim = rhoe + ql * dt_SI - rhoe_floor;
-        if (lim < 0.0) lim = 0.0;
-        B[5] += (dE_rad - lim) * dV;
-        dE_rad = lim;
-      }
-      B[4] += dE_rad * dV;
-      q_las[j][i] = ql; q_rad[j][i] = dE_rad / dt_SI;
-      double m = rho, mY = rho * v[TRC], pz = rho * vz, pr = rho * vr;   /* P1 polish: radial momentum tracked too */
-      double E = rhoe + 0.5 * rho * (vr * vr + vz * vz) + (ql * dt_SI - dE_rad);
-#if THERMAL_CONDUCTION != NO
-      /* v1: conductive exchange between the first gas cell and the target surface at T_s(t,r) (one-way):
-         q = kappa (T_s - T_1) / (dz/2); energy enters/leaves the gas, booked as B[8] (positive = gas -> target).
-         v1i: backward Euler in T with kappa frozen. Solve rho [e(T_n) - e(T)] = a (T_s - T_n), with
-         a = kappa dt / (dz/2 · dz), by bisection on [min(T,T_s), max(T,T_s)]. The left side rises with T_n and the
-         right side falls, so the root is unique and T_n stays between T and T_s: no overshoot, no explicit
-         stability limit. As a·dt → 0 it reduces to the explicit flux. Same physics as v1h, but the rarefied cold
-         cell next to the wall (rho ~ 1e-3 kg/m^3 after the plume leaves) no longer caps dt at ~1e-12 s. */
-      if (j == JBEG && grid->lbound[JDIR] != 0 && s_Ts >= 0) {
-        double Ts = lip_src_get(&lip_src, s_Ts, t_SI, r);
-        if (Ts < g_inputParam[T_AMB]) Ts = g_inputParam[T_AMB];
-        double kap = lip_interp(&lip_opt, i_kappa, log10(rho), log10(T), Y, 1);
-        double a = kap * dt_SI / (0.5 * dz[0] * dz[0]);       /* J/m^3/K */
-        double lo = T < Ts ? T : Ts, hi = T < Ts ? Ts : T, Tn = T;
-        double e0 = lip_eos_e(&lip_eos, rho, T, Y);
-        if (a > 0.0 && hi > lo) {
-          int it;
-          for (it = 0; it < 60 && hi - lo > 1e-9 * hi; it++) {
-            Tn = 0.5 * (lo + hi);
-            double f = rho * (lip_eos_e(&lip_eos, rho, Tn, Y) - e0) - a * (Ts - Tn);
-            if (f > 0.0) hi = Tn; else lo = Tn;
-          }
-          Tn = 0.5 * (lo + hi);
-        }
-        double dEw = a * (Ts - Tn);                           /* J/m^3 (= flux at T_n times dt / dz) */
-        if (rhoe + dEw < rhoe_floor) dEw = rhoe_floor - rhoe; /* cannot cool below T_floor */
-        E += dEw;
-        B[8] -= dEw * dV;
-        if (audit_source) {
-          audit_Ts = Ts;
-          audit_wall = -dEw;
-        }
-      }
-#endif
+      double m = 0.0, mY = 0.0, pz = 0.0, pr = 0.0, E = 0.0;
+      double dE_rad = 0.0, before_source[NVAR] = {0.0}, source_u[NVAR] = {0.0};
+      double primitive[NVAR], T_new;
+      int scalar;
+      before_source[RHO] = v[RHO];
+      before_source[MX1] = v[RHO]*v[VX1];
+      before_source[MX2] = v[RHO]*v[VX2];
+      before_source[MX3] = v[RHO]*v[VX3];
+      before_source[ENG] = rhoe/LIP_PRS_SI +
+          0.5*v[RHO]*(v[VX1]*v[VX1]+v[VX2]*v[VX2]+v[VX3]*v[VX3]);
+      NSCL_LOOP(scalar) before_source[scalar] = v[RHO]*v[scalar];
+      failure_i = i; failure_j = j;
+      memcpy(failure_u,before_source,sizeof failure_u);
+      source_failure = lip_g_source_status(before_source,primitive,&T_new);
+      if (source_failure) goto source_checked;
       int evap_now = 0;
       if (rp_mode == 2 && j == JBEG && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
-        pw_cell[i] = v[PRS] * LIP_PRS_SI;
-        rp_redir_n[i] = 0;
+        wall_pressure_next[i] = v[PRS] * LIP_PRS_SI;
+        redirect_count_next[i] = 0;
         if (rp_m[i] > 0.0) evap_now = 1;
         m += rp_m[i] / dV; mY += rp_m[i] / dV; E += rp_E[i] / dV; pz += rp_pz[i] / dV;
-        B[6] += rp_m[i]; B[7] += rp_E[i]; if (rp_pz[i] != 0.0) B_mom[0] += rp_pz[i];
+        budget_next[6] += rp_m[i]; budget_next[7] += rp_E[i]; if (rp_pz[i] != 0.0) injected_momentum_next[0] += rp_pz[i];
       }
       if (rp_cm > 0.0) {                              /* S-v1a read: straddle amount into the first open cell above */
         m += rp_cm / dV; mY += rp_cm / dV; E += rp_cE / dV; pz += rp_cpz / dV;
-        B[6] += rp_cm; B[7] += rp_cE; if (rp_cpz != 0.0) B_mom[0] += rp_cpz;
-        lip_replay_redir[0] += rp_cm; lip_replay_redir[1] += rp_cE;
-        replay_straddle(grid, i, j, dt_SI);
-        printLog("> S-v1a replay: straddle at ring i=%d, t=%g: %.3e kg moved to j=%d\n", i, g_time, rp_cm, j);
+        budget_next[6] += rp_cm; budget_next[7] += rp_cE; if (rp_cpz != 0.0) injected_momentum_next[0] += rp_cpz;
+        redirect_budget_next[0] += rp_cm; redirect_budget_next[1] += rp_cE;
+        straddle_destination[i] = j;
         rp_cm = rp_cE = rp_cpz = 0.0;
       }
       if (rp_mode != 2 && j == JBEG && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
         double mdot = lip_src_get(&lip_src, s_mdot, t_SI, r);
-        pw_cell[i] = v[PRS] * LIP_PRS_SI;          /* wall-cell gas pressure, Picard input of the target model */
+        wall_pressure_next[i] = v[PRS] * LIP_PRS_SI;          /* wall-cell gas pressure, Picard input of the target model */
         if (mdot > 0.0) {
           double Tv = lip_src_get(&lip_src, s_Tv, t_SI, r), rv = lip_src_get(&lip_src, s_rhov, t_SI, r);
           double uv = lip_src_get(&lip_src, s_uv, t_SI, r);
@@ -680,7 +971,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
             Tv = tr * Ts_k; rv = rr * rhos; uv = M * sqrt(5.0 / 3.0 * kB * Tv / mCu);
             mdot = rv * uv;
             (void)f;
-            B_bp[0] += (lip_src_get(&lip_src, s_mdot, t_SI, r) - mdot) * ring * dt_SI;   /* suppressed mass */
+            backpressure_next[0] += (lip_src_get(&lip_src, s_mdot, t_SI, r) - mdot) * ring * dt_SI;   /* suppressed mass */
           }
           double dm = mdot / dz[0] * dt_SI;
           double hv = lip_vapour_enthalpy(&lip_eos, rv, uv, Tv);
@@ -693,8 +984,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           /* v1p (PREREG 2026-11-24): the vapour leaves the Knudsen layer with the Knight exit velocity u_v (normal to
              the face, +z), so it carries momentum dm*u_v. hv already contains u_v^2/2, so the energy is consistent; the
              mixing with the cell gas is inelastic and cannot make the internal energy negative. */
-          if (g_inputParam[VMOM] > 0.5) { pz += dm * uv; B_mom[0] += dm * uv * dV; if (rp_mode == 1) rp_pz[i] += dm * uv * dV; }
-          B[6] += dm * dV; B[7] += dm * hv * dV;
+          if (g_inputParam[VMOM] > 0.5) { pz += dm * uv; injected_momentum_next[0] += dm * uv * dV; if (rp_mode == 1) rp_pz[i] += dm * uv * dV; }
+          budget_next[6] += dm * dV; budget_next[7] += dm * hv * dV;
         }
       }
       /* P2-PE (PREREG_v0 'P2-PE', registry phase_explosion_v2_model): near-critical ejecta at (T_cap, rho_sat(T_cap)) with
@@ -719,51 +1010,97 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
             double dm = mpe / dz[0] * dt_SI;
             m += dm; mY += dm; E += dm * hpe; evap_now = 1;
             if (rp_mode == 1) { rp_m[i] += dm * dV; rp_E[i] += dm * hpe * dV; }
-            B[6] += dm * dV; B[7] += dm * hpe * dV; B_pe[0] += dm * dV;
+            budget_next[6] += dm * dV; budget_next[7] += dm * hpe * dV; pe_next[0] += dm * dV;
             /* v2 diagnostic only (astra 1209-C): M_pe_suppressed records the mass a live veto would have suppressed */
-            if (s_tpe >= 0 && v[PRS] * LIP_PRS_SI >= psat) B_pe[1] += dm * dV;
+            if (s_tpe >= 0 && v[PRS] * LIP_PRS_SI >= psat) pe_next[1] += dm * dV;
           } else {
-            B_pe[1] += mpe / dz[0] * dt_SI * dV;
+            pe_next[1] += mpe / dz[0] * dt_SI * dV;
           }
         }
       }
-      /* v1j droplet bound (PREREG 2026-11-24): condensed ejecta evaporate inside the Cu core (Y > 0.5) during
-         [DROP_T0, DROP_T1] (end of pulse to t_ref). Each cell receives the step's droplet mass in proportion to its rho·Y. The droplets arrive
-         at rest (momentum conserved) with the Cu-vapour internal energy at DROP_TCAP minus the latent heat, so the gas
-         pays L_v. Booked as source mass/energy (B[6], B[7]). Off when DROP_M = 0 (bit-identical to v1i). */
-      /* v1s (PREREG 2026-11-25): recondensation of Cu vapour on the target. Net Hertz-Knudsen mass flux into the face,
-         j = sigma [rho_Cu sqrt(kT/(2 pi m)) - p_sat(T_s) sqrt(m/(2 pi k T_s))], applied only when the Knight source is not
-         evaporating this step (no double counting). The condensing Cu carries its effusive energy e_Cu + p_Cu/(2 rho_Cu)
-         plus its kinetic energy out of the gas (booked as a negative source). The latent heat released in the target is
-         not fed back to T_s (estimated surface rise < 10 K). */
-      if (j == JBEG && g_inputParam[COND_SIG] > 0.0 && grid->lbound[JDIR] != 0 && s_Ts >= 0 && !evap_now && Y > 1e-6) {
-        const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;   /* registry k_B, A_Cu, amu */
-        double Ts = lip_src_get(&lip_src, s_Ts, t_SI, r);
-        if (Ts < g_inputParam[T_AMB]) Ts = g_inputParam[T_AMB];
-        if (audit_source) audit_Ts = Ts;
-        double psat = g_inputParam[P_AMB] * exp(mCu * g_inputParam[DROP_LV] / kB * (1.0 / g_inputParam[COND_TB] - 1.0 / Ts));
-        double rc = rho * Y;
-        double jc = g_inputParam[COND_SIG] * (rc * sqrt(kB * T / (2.0 * CONST_PI * mCu)) - psat * sqrt(mCu / (2.0 * CONST_PI * kB * Ts)));
-        if (jc > 0.0) {
-          double dmc = jc * dt_SI / dz[0];
-          if (dmc > 0.5 * mY) dmc = 0.5 * mY;
-          /* P1 polish: p/rho of the Cu partial gas at a density inside the table (p is clamped at the table's lowest
-             density while rc can be far below it, which inflated p/rc by up to 1e3-1e4 in trace-Cu cells) */
-          double rcc = fmax(rc, pow(10.0, lip_eos.tab.ax[0][0]));
-          double eps = lip_eos_e(&lip_eos, rcc, T, 1.0) + 0.5 * lip_eos_p(&lip_eos, rcc, T, 1.0) / rcc;
-          double vzc = pz / m, vrc = pr / m, ek = eps + 0.5 * (vrc * vrc + vzc * vzc);
-          m -= dmc; mY -= dmc; pz -= dmc * vzc; pr -= dmc * vrc; E -= dmc * ek;
-          B[6] -= dmc * dV; B[7] -= dmc * ek * dV; B_cd[0] += dmc * dV;
-          if (audit_source) {
-            audit_cond = dmc;
-            audit_effusive = dmc * ek;
-            audit_pr = dmc * vrc;
-            audit_pz = dmc * vzc;
-          }
-          LIP_LIM(3, jc / (dz[0] * rc * F_M), -jc / dz[0]);
-        }
+      const double packet_m = m, packet_E = E, packet_pz = pz;
+      if (!isfinite(packet_m) || !isfinite(packet_E) || !isfinite(packet_pz) ||
+          packet_m < 0.0 || packet_E < 0.0 ||
+          (packet_m == 0.0 && (packet_E != 0.0 || packet_pz != 0.0))) {
+        source_failure = "invalid admitted source packet";
+        goto source_checked;
       }
-      double m_pre_drop = m;
+      LipFloorTrace trace = {0};
+      LipFloorPVTE *floor = &trace.floor;
+      trace.ig = grid->beg[IDIR]+i-IBEG;
+      trace.jg = grid->beg[JDIR]+j-JBEG;
+      trace.detailed = audit_source;
+      memcpy(floor->preserved,before_source,sizeof before_source);
+      floor->dz = dz[j-JBEG];
+      floor->radiation_field = i_nec;
+      floor->conductivity_field = i_kappa;
+      floor->evaporation_veto = evap_now;
+      if (j == JBEG && grid->lbound[JDIR] != 0 && s_Ts >= 0) {
+#if THERMAL_CONDUCTION != NO
+        floor->wall_enabled = 1;
+#endif
+        floor->condensation_enabled = g_inputParam[COND_SIG] > 0.0;
+      }
+      LipFloorState state = {{rho,rho*v[TRC],rho*vr,rho*vz,before_source[ENG]*LIP_PRS_SI}};
+      double withheld = 0.0;
+      if (floor->wall_enabled || floor->condensation_enabled) {
+        if (radiation_mode >= 2) {
+          source_failure = "G-6C column NEC integration is not implemented";
+          goto source_checked;
+        }
+        const double surface = lip_src_get(&lip_src,s_Ts,t_SI,r);
+        floor->surface_temperature = isfinite(surface) ? fmax(g_inputParam[T_AMB],surface) : surface;
+        LipFloorProblem problem = {&trace,dt_SI,ql,lip_floor_pvte_validate,lip_floor_pvte_rates,lip_floor_record};
+        LipFloorResult result;
+        source_failure = lip_floor_integrate(&problem,&state,&result);
+        if (source_failure) goto source_checked;
+        state = result.state;
+        audit_Ts = floor->surface_temperature;
+        audit_wall = -result.transfer[LIP_FLOOR_WALL];
+        dE_rad = result.transfer[LIP_FLOOR_RAD];
+        withheld = result.transfer[LIP_FLOOR_WITHHELD];
+        audit_cond = result.transfer[LIP_FLOOR_MASS];
+        audit_effusive = result.transfer[LIP_FLOOR_EFFUSION];
+        audit_pr = result.transfer[LIP_FLOOR_IMPULSE_R];
+        audit_pz = result.transfer[LIP_FLOOR_IMPULSE_Z];
+        budget_next[6] -= audit_cond*dV; budget_next[7] -= audit_effusive*dV;
+        condensation_next[0] += audit_cond*dV; budget_next[8] += audit_wall*dV;
+        LIP_LIM(3,result.max_relative_removal/F_M,-audit_cond/dt_SI);
+      } else {
+        const double requested_rad = Q*dt_SI;
+        dE_rad = requested_rad;
+        if (rhoe + ql*dt_SI - dE_rad < rhoe_floor)
+          dE_rad = fmax(0.0,rhoe + ql*dt_SI-rhoe_floor);
+        withheld = requested_rad-dE_rad;
+        state.u[LIP_FLOOR_ENERGY] += ql*dt_SI-dE_rad;
+      }
+      budget_next[4] += dE_rad*dV; budget_next[5] += withheld*dV;
+      laser_next[j][i] = ql; radiation_next[j][i] = dE_rad/dt_SI;
+      transfers[LIP_SOURCE_WALL][LIP_FLOOR_ENERGY] -= audit_wall*dV;
+      transfers[LIP_SOURCE_LASER][LIP_FLOOR_ENERGY] += ql*dt_SI*dV;
+      transfers[LIP_SOURCE_RADIATION][LIP_FLOOR_ENERGY] -= dE_rad*dV;
+      transfers[LIP_SOURCE_CONDENSATION][LIP_FLOOR_RHO] -= audit_cond*dV;
+      transfers[LIP_SOURCE_CONDENSATION][LIP_FLOOR_CU] -= audit_cond*dV;
+      transfers[LIP_SOURCE_CONDENSATION][LIP_FLOOR_PR] -= audit_pr*dV;
+      transfers[LIP_SOURCE_CONDENSATION][LIP_FLOOR_PZ] -= audit_pz*dV;
+      transfers[LIP_SOURCE_CONDENSATION][LIP_FLOOR_ENERGY] -= audit_effusive*dV;
+      m = state.u[LIP_FLOOR_RHO];
+      mY = state.u[LIP_FLOOR_CU];
+      pr = state.u[LIP_FLOOR_PR];
+      pz = state.u[LIP_FLOOR_PZ];
+      E = state.u[LIP_FLOOR_ENERGY];
+      source_failure = lip_source_candidate(before_source,m,mY,pr,pz,E,failure_u,primitive,&T_new);
+      if (source_failure) goto source_checked;
+      if (packet_m != 0.0) {
+        m += packet_m; mY += packet_m; pz += packet_pz; E += packet_E;
+        transfers[LIP_SOURCE_PACKET][LIP_FLOOR_RHO] += packet_m*dV;
+        transfers[LIP_SOURCE_PACKET][LIP_FLOOR_CU] += packet_m*dV;
+        transfers[LIP_SOURCE_PACKET][LIP_FLOOR_PZ] += packet_pz*dV;
+        transfers[LIP_SOURCE_PACKET][LIP_FLOOR_ENERGY] += packet_E*dV;
+        source_failure = lip_source_candidate(before_source,m,mY,pr,pz,E,failure_u,primitive,&T_new);
+        if (source_failure) goto source_checked;
+      }
+      const double transverse_momentum = before_source[MX3]*LIP_RHO_SI*LIP_VEL_SI;
       int drop_row = 1;
       if (g_inputParam[DROP_VD] > 0.0) {
         double tz = t_SI + dt_SI; if (g_inputParam[DROP_TPL] > 0.0 && tz > g_inputParam[DROP_TPL]) tz = g_inputParam[DROP_TPL]; double zd = g_inputParam[DROP_VD] * (tz - g_inputParam[DROP_T0]) / LIP_LEN_SI;
@@ -776,7 +1113,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         if (g_inputParam[DROP_TB] > 0.0) {
           /* v1n (PREREG 2026-11-24): energy-limited release. Droplets evaporate only as far as the mixture stays at or
              above T_boil (it cannot pay L_v below that); the rest stays condensed (booked, removed from the bound). */
-          double KE = 0.5 * m * (vr * vr + vz * vz);
+          double KE = (pr*pr+pz*pz+transverse_momentum*transverse_momentum)/(2.0*m);
           double ei = E - KE;                                             /* internal energy per volume now */
           double lo = 0.0, hi = dmd;
           double Yd = (mY + hi) / (m + hi);
@@ -785,12 +1122,15 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
               double mid = 0.5 * (lo + hi), Ym = (mY + mid) / (m + mid);
               if (ei + mid * einj >= (m + mid) * lip_eos_e(&lip_eos, m + mid, g_inputParam[DROP_TB], Ym)) lo = mid; else hi = mid;
             }
-            B_dr[0] += (dmd - lo) * dV;
+            drop_limited_next[0] += (dmd - lo) * dV;
             dmd = lo;
           }
         }
         m += dmd; mY += dmd; E += dmd * einj;
-        B[6] += dmd * dV; B[7] += dmd * einj * dV;
+        budget_next[6] += dmd * dV; budget_next[7] += dmd * einj * dV;
+        transfers[LIP_SOURCE_DROP][LIP_FLOOR_RHO] += dmd*dV;
+        transfers[LIP_SOURCE_DROP][LIP_FLOOR_CU] += dmd*dV;
+        transfers[LIP_SOURCE_DROP][LIP_FLOOR_ENERGY] += dmd*einj*dV;
       }
       if (par_any && row_head[j] >= 0 && Y > 0.5 && qfm_c[j][i] > 0.0) {
         /* v1r: each parcel in this row evaporates C_p * rho*Y * q(a_p) kg/m^3; the sum is energy-limited (T_boil) and the
@@ -799,12 +1139,15 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         for (int p = row_head[j]; p >= 0; p = par_next[p]) dmd += par_C[p] * rho * Y * lip_drop_q(qfm_c[j][i], K_c[j][i], par_a[p]);
         if (dmd > 0.0) {
           double einj = drop_einj();
-          double ok = drop_energy_limit(m, mY, E - 0.5 * m * (vr * vr + vz * vz), dmd, einj);
+          double ok = drop_energy_limit(m, mY, E - (pr*pr+pz*pz+transverse_momentum*transverse_momentum)/(2.0*m), dmd, einj);
           double sc = ok / dmd;
           for (int p = row_head[j]; p >= 0; p = par_next[p])
             par_ev[p] += sc * par_C[p] * rho * Y * lip_drop_q(qfm_c[j][i], K_c[j][i], par_a[p]) * dV;
           m += ok; mY += ok; E += ok * einj;
-          B[6] += ok * dV; B[7] += ok * einj * dV;
+          budget_next[6] += ok * dV; budget_next[7] += ok * einj * dV;
+          transfers[LIP_SOURCE_DROP][LIP_FLOOR_RHO] += ok*dV;
+          transfers[LIP_SOURCE_DROP][LIP_FLOOR_CU] += ok*dV;
+          transfers[LIP_SOURCE_DROP][LIP_FLOOR_ENERGY] += ok*einj*dV;
         }
       }
       /* stability limits for the next step: |Δ(rhoe)| ≤ F_E·rhoe, injected mass ≤ F_M·ρ, vapour signal speed */
@@ -817,38 +1160,15 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           LIP_LIM(4, (fabs(vz) + cv) / dz[0], cv);
         }
       }
-      double vz_new = pz / m;
-      /* P1 polish (PREREG 2026-12-06, review_1206): vapour and droplet mass arrive with zero radial momentum, so
-         (rho u_r)' = rho u_r and u_r' = pr / m (before: u_r was kept for the vapour source, creating radial momentum) */
-      double vr_new = pr / m;
-      (void)m_pre_drop;
-      double rhoe_new = E - 0.5 * m * (vr_new * vr_new + vz_new * vz_new);
-      double Y_new = mY / m, T_new;
-      double source_u[NVAR] = {0.};
-      source_u[RHO] = m / LIP_RHO_SI;
-      source_u[MX1] = pr / (LIP_RHO_SI * LIP_VEL_SI);
-      source_u[MX2] = pz / (LIP_RHO_SI * LIP_VEL_SI);
-      source_u[MX3] = source_u[RHO] * v[VX3];
-      source_u[ENG] = E / LIP_PRS_SI + 0.5 * source_u[MX3] * v[VX3];
-      int scalar;
-      NSCL_LOOP(scalar) source_u[scalar] = rho * v[scalar] / LIP_RHO_SI;
-      source_u[TRC] = mY / LIP_RHO_SI;
-      double before_source[NVAR];
-      if (audit_source) {
-        const double density = v[RHO];
-        before_source[RHO] = density;
-        before_source[MX1] = density*v[VX1];
-        before_source[MX2] = density*v[VX2];
-        before_source[MX3] = density*v[VX3];
-        before_source[ENG] = rhoe/LIP_PRS_SI
-                           + 0.5*density*(v[VX1]*v[VX1]+v[VX2]*v[VX2]+v[VX3]*v[VX3]);
-        NSCL_LOOP(scalar) before_source[scalar] = density*v[scalar];
-      }
-      if (audit_source)
-        lip_source_audit_row(1, i, j, dt_SI, before_source, source_u,
-                             T, audit_Ts, audit_wall, dE_rad, ql*dt_SI,
-                             audit_cond, audit_effusive, audit_pr, audit_pz);
-      lip_g_source_temperature(source_u, &T_new, i, j, grid);
+      double rhoe_new = E - (pr*pr+pz*pz+transverse_momentum*transverse_momentum)/(2.0*m);
+      double Y_new = mY/m;
+      source_failure = lip_source_candidate(before_source,m,mY,pr,pz,E,source_u,primitive,&T_new);
+      memcpy(failure_u,source_u,sizeof failure_u);
+      if (audit_source &&
+          lip_source_audit_row(1,i,j,dt_SI,before_source,source_u,T,audit_Ts,
+                               audit_wall,dE_rad,ql*dt_SI,audit_cond,audit_effusive,audit_pr,audit_pz))
+        source_failure = "source audit write failed";
+      if (source_failure) goto source_checked;
 #if NTRACER > 1
       if (g_inputParam[BD_ON] > 0.5) {
         /* v1m: tracer 2 is the EXCESS electron number per Cu-atom mass above LTE, x = (n_e - n_e,LTE) m_Cu / rho, and it
@@ -862,7 +1182,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         if (bd_active && Y_new > 1e-3) {
           double neL_old = lip_interp(&lip_eos.tab, lip_eos.ine, log10(rho), log10(T), Y, 1);
           double ne_s = neL_old * m / rho + x_old * rho / mCu_bd;    /* LTE electrons scale with the added mass; excess does not */
-          neN_new = lip_ne_step(ne_s, m * Y_new / mCu_bd, Te_cell[j][i], dt_SI, g_inputParam[LOTZ_A]);
+          neN_new = lip_ne_step(ne_s, m * Y_new / mCu_bd, electron_temperature_next[j][i], dt_SI, g_inputParam[LOTZ_A]);
         }
         if (neN_new < neL_new) neN_new = neL_new;
         double dEx = chiJ_bd * (neN_new - neL_new) - Ex_old;
@@ -874,37 +1194,107 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         if (dEx != 0.0) {
           rhoe_new -= dEx;
           source_u[ENG] -= dEx / LIP_PRS_SI;
-          if (audit_source)
-            lip_source_audit_row(2, i, j, dt_SI, before_source, source_u,
-                                 T, audit_Ts, audit_wall, dE_rad, ql*dt_SI,
-                                 audit_cond, audit_effusive, audit_pr, audit_pz);
-          lip_g_source_temperature(source_u, &T_new, i, j, grid);
         }
-        B_bd[0] += dEx * dV;
-        d->Vc[TRC + 1][k][j][i] = (Ex_old + dEx) / chiJ_bd * mCu_bd / m;   /* exact: store / (chi rho / m_Cu) */
+        source_u[TRC+1] = (Ex_old+dEx)*mCu_bd/(chiJ_bd*LIP_RHO_SI);
+        memcpy(failure_u,source_u,sizeof failure_u);
+        source_failure = lip_g_source_status(source_u,primitive,&T_new);
+        if (audit_source &&
+            lip_source_audit_row(2,i,j,dt_SI,before_source,source_u,T,audit_Ts,
+                                 audit_wall,dE_rad,ql*dt_SI,audit_cond,audit_effusive,audit_pr,audit_pz))
+          source_failure = "source audit write failed";
+        if (source_failure) goto source_checked;
+        electron_next[0] += dEx*dV;
+        transfers[LIP_SOURCE_ELECTRON][LIP_FLOOR_ENERGY] -= dEx*dV;
       }
 #endif
-      double p_new = lip_eos_p(&lip_eos, m, T_new, Y_new);
-      d->Vc[RHO][k][j][i] = m / LIP_RHO_SI;
-      d->Vc[VX2][k][j][i] = vz_new / LIP_VEL_SI;
-      d->Vc[VX1][k][j][i] = vr_new / LIP_VEL_SI;
-      d->Vc[PRS][k][j][i] = p_new / LIP_PRS_SI;
-      d->Vc[TRC][k][j][i] = Y_new;
-      T_cell[j][i] = T_new;
+      memcpy(pending[(size_t)j*NX1_TOT+i],primitive,sizeof primitive);
+      observed[LIP_FLOOR_RHO] += (source_u[RHO]-before_source[RHO])*LIP_RHO_SI*dV;
+      observed[LIP_FLOOR_CU] += (source_u[TRC]-before_source[TRC])*LIP_RHO_SI*dV;
+      observed[LIP_FLOOR_PR] += (source_u[MX1]-before_source[MX1])*LIP_RHO_SI*LIP_VEL_SI*dV;
+      observed[LIP_FLOOR_PZ] += (source_u[MX2]-before_source[MX2])*LIP_RHO_SI*LIP_VEL_SI*dV;
+      observed[LIP_FLOOR_ENERGY] += (source_u[ENG]-before_source[ENG])*LIP_PRS_SI*dV;
+      temperature_next[j][i] = T_new;
     }
-    if (rp_cm > 0.0) { printLog("! S-v1a replay: straddle at ring i=%d found no open cell in its column (pair invalid)\n", i); QUIT_PLUTO(1); }
+    if (rp_cm > 0.0) {
+      source_failure = "replay straddle has no open receiver";
+      failure_i = i; failure_j = JBEG;
+      goto source_checked;
+    }
+  }
+source_checked:
+  {
+    int failed = source_failure != NULL;
+#ifdef PARALLEL
+    MPI_Allreduce(MPI_IN_PLACE,&failed,1,MPI_INT,MPI_MAX,MPI_COMM_WORLD);
+#endif
+    if (failed) {
+      if (source_failure) {
+        lip_g_audit("terminal","G-6C",source_failure,failure_i,failure_j,KBEG,failure_u);
+        printLog("! G-6C source transaction rejected: rank=%d cell=(%d,%d) %s\n",
+                 prank,failure_i,failure_j,source_failure);
+      }
+      lip_g_summary();
+      QUIT_PLUTO(1);
+    }
   }
   FreeArray1D(dz); FreeArray1D(al); FreeArray1D(q);
   if (par_any) {
 #ifdef PARALLEL
-    { static double tmp[LIP_NPAR]; memcpy(tmp, par_ev, np_par * sizeof(double));
-      MPI_Allreduce(tmp, par_ev, np_par, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD); }
+    { static double tmp[LIP_NPAR]; memcpy(tmp, par_ev, parcel_count_next * sizeof(double));
+      MPI_Allreduce(tmp, par_ev, parcel_count_next, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD); }
 #endif
-    for (int p = 0; p < np_par; p++) {
-      double e = par_ev[p] < par_m[p] ? par_ev[p] : par_m[p];
-      par_m[p] -= e; B_par[1] += e;
+    for (int p = 0; p < parcel_count_next; p++) {
+      double e = par_ev[p] < parcel_mass_next[p] ? par_ev[p] : parcel_mass_next[p];
+      parcel_mass_next[p] -= e; parcel_budget_next[1] += e;
     }
   }
+  {
+    int io_failed = lip_floor_ledger(dt_SI,transfers,observed);
+    if (rp_mode == 1) io_failed |= replay_write(grid,dt_SI);
+    IDOM_LOOP(i) {
+      if (straddle_destination[i] >= 0)
+        io_failed |= replay_straddle(grid,i,straddle_destination[i],dt_SI,staged_cursor);
+    }
+#ifdef PARALLEL
+    MPI_Allreduce(MPI_IN_PLACE,&io_failed,1,MPI_INT,MPI_MAX,MPI_COMM_WORLD);
+#endif
+    if (io_failed) {
+      fprintf(stderr,"G-6C source ledger/replay output failed at step %ld rank %d\n",g_stepNumber,prank);
+      QUIT_PLUTO(1);
+    }
+  }
+  rp_cur = staged_cursor;
+  memcpy(B,budget_next,sizeof B);
+  memcpy(B_bp,backpressure_next,sizeof B_bp);
+  memcpy(B_mom,injected_momentum_next,sizeof B_mom);
+  memcpy(B_cd,condensation_next,sizeof B_cd);
+  memcpy(B_pe,pe_next,sizeof B_pe);
+  memcpy(B_dr,drop_limited_next,sizeof B_dr);
+  memcpy(B_bd,electron_next,sizeof B_bd);
+  memcpy(B_par,parcel_budget_next,sizeof B_par);
+  drop_done = drop_done_next;
+  np_par = parcel_count_next;
+  memcpy(par_tL,parcel_launch_next,sizeof par_tL);
+  memcpy(par_m0,parcel_original_next,sizeof par_m0);
+  memcpy(par_m,parcel_mass_next,sizeof par_m);
+  memcpy(lip_replay_redir,redirect_budget_next,sizeof lip_replay_redir);
+  lip_replay_covered = covered_next;
+  IDOM_LOOP(i) {
+    JDOM_LOOP(j) {
+      if (lip_solid_ij(grid,i,j)) continue;
+      for (int nv=0;nv<NVAR;nv++) d->Vc[nv][k][j][i] = pending[(size_t)j*NX1_TOT+i][nv];
+    }
+  }
+  if (rp_mode == 2) memcpy(rp_redir_n,redirect_count_next,NX1_TOT*sizeof *rp_redir_n);
+#define LIP_SWAP(type, live, pending) do { type prior = live; live = pending; pending = prior; } while (0)
+  LIP_SWAP(double **,q_las,laser_next);
+  LIP_SWAP(double **,q_rad,radiation_next);
+  LIP_SWAP(double **,T_cell,temperature_next);
+  LIP_SWAP(double **,I_cell,intensity_next);
+  LIP_SWAP(double **,Te_cell,electron_temperature_next);
+  LIP_SWAP(double *,trans,transmission_next);
+  LIP_SWAP(double *,pw_cell,wall_pressure_next);
+#undef LIP_SWAP
   /* PLUTO computes dt_next = cfl / invDt_hyp (code time units); fold the source constraint in */
   if (g_stepNumber % 1000 == 0)
     printLog("! lip vmax: step %ld [i,j=%d,%d] |v|=%.3e m/s vr=%.3e vz=%.3e rho=%.3e T=%.3e\n",
@@ -913,7 +1303,6 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     printLog("! lip dt-limit: step %ld kind %d (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=%d,%d] rho=%.3e T=%.3e rhoe=%.3e q=%.3e dt_src=%.3e s\n",
              g_stepNumber, lim_kind, lim_i, lim_j, lim_rho, lim_T, lim_rhoe, lim_q, 1.0 / inv_src);
   Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl);
-  if (rp_mode == 1) replay_write(grid, dt_SI);
   if (rp_mode >= 1) rp_tau += dt_SI;
   lip_apply_walls(d, grid);   /* v1x crater/crown (no-op unless CROWN_ON) */
 }

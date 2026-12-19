@@ -1,0 +1,183 @@
+#include "lip_floor_pvte.h"
+
+enum { FLOOR_COMPARE_COUNT = 15 };
+
+static int midpoint_delta(LipFloorPVTE *floor, const LipFloorState *state,
+                          double laser, double h, LipFloorState *delta, double *transfer)
+{
+  double temperature, internal;
+  if (lip_floor_pvte_validate(floor,state,&temperature,&internal)) return 1;
+  LipFloorRates rates = {0};
+  if (lip_floor_pvte_rates(floor,state,temperature,internal,&rates)) return 1;
+  const double wall = h*rates.wall, removal = h*rates.removal;
+  const double velocity_r = state->u[LIP_FLOOR_PR]/state->u[LIP_FLOOR_RHO];
+  const double velocity_z = state->u[LIP_FLOOR_PZ]/state->u[LIP_FLOOR_RHO];
+  const double impulse_r = removal*velocity_r, impulse_z = removal*velocity_z;
+  const double kinetic = (impulse_r*velocity_r+impulse_z*velocity_z)*0.5;
+  const double thermal = removal*rates.specific_thermal;
+  const double radiation = fmin(h*rates.radiation,fmax(0.0,internal+h*laser+
+                                                fmin(0.0,wall)-rates.floor_energy));
+  *delta = (LipFloorState){{-removal,-removal,-impulse_r,-impulse_z,h*laser+wall-radiation-thermal-kinetic}};
+  const double values[] = {removal,impulse_r,impulse_z,thermal+kinetic,kinetic,thermal,wall,radiation};
+  memcpy(transfer,values,sizeof values);
+  return 0;
+}
+
+static int midpoint_solution(LipFloorPVTE *floor, const LipFloorState *entry,
+                             double laser, double interval, unsigned count,
+                             double *values, double *absolute)
+{
+  LipFloorState state = *entry;
+  long double sum[8] = {0}, gross[8] = {0};
+  const double h = interval/count;
+  double temperature, internal;
+  for (unsigned step=0;step<count;step++) {
+    LipFloorState half, advance, midpoint;
+    double transfer[8];
+    if (midpoint_delta(floor,&state,laser,0.5*h,&half,transfer)) return 1;
+    for (int n=0;n<LIP_FLOOR_COMPONENTS;n++) midpoint.u[n] = state.u[n]+half.u[n];
+    if (midpoint_delta(floor,&midpoint,laser,h,&advance,transfer)) return 1;
+    for (int n=0;n<LIP_FLOOR_COMPONENTS;n++) state.u[n] += advance.u[n];
+    if (lip_floor_pvte_validate(floor,&state,&temperature,&internal)) return 1;
+    for (int n=0;n<8;n++) { sum[n] += transfer[n]; gross[n] += fabs(transfer[n]); }
+  }
+  memcpy(values,state.u,sizeof state.u);
+  values[5] = internal; values[6] = temperature;
+  for (int n=0;n<7;n++) absolute[n] = fabs(values[n]);
+  for (int n=0;n<8;n++) { values[7+n] = sum[n]; absolute[7+n] = gross[n]; }
+  return 0;
+}
+
+static int dump17_reference(LipFloorPVTE *floor, const LipFloorState *entry, double laser,
+                            double interval, const LipFloorResult *result,
+                            double temperature, double internal, double entry_temperature,
+                            double entry_internal)
+{
+  double scales[FLOOR_COMPARE_COUNT], reference[FLOOR_COMPARE_COUNT], absolute[FLOOR_COMPARE_COUNT];
+  double previous[FLOOR_COMPARE_COUNT] = {0}, previous_changes[FLOOR_COMPARE_COUNT] = {0};
+  const double density = entry->u[LIP_FLOOR_RHO], energy = entry->u[LIP_FLOOR_ENERGY];
+  const double fraction = fmin(1.0,fmax(0.0,entry->u[LIP_FLOOR_CU]/density));
+  const double speed = hypot(entry->u[LIP_FLOOR_PR],entry->u[LIP_FLOOR_PZ])/density;
+  const double sound = sqrt(lip_eos_cs2(&lip_eos,density,entry_temperature,fraction));
+  const double momentum = density*fmax(speed,sound), energy_scale = fabs(energy)+energy-entry_internal;
+  const double unit[] = {density,density,momentum,momentum,energy_scale,energy_scale,entry_temperature,
+                         density,momentum,momentum,energy_scale,energy_scale,energy_scale,energy_scale,energy_scale};
+  int have_previous = 0, have_change = 0, converged = 0;
+  for (unsigned count=64;count<=1048576;count*=2) {
+    if (midpoint_solution(floor,entry,laser,interval,count,reference,absolute)) {
+      have_previous = have_change = 0;
+      continue;
+    }
+    int settled = have_change;
+    double max_change = 0.0;
+    for (int n=0;n<FLOOR_COMPARE_COUNT;n++) {
+      scales[n] = fmax(absolute[n],1e-12*unit[n]);
+      const double change = fabs(reference[n]-previous[n])/scales[n];
+      if (have_change) settled &= change <= 1e-5 && previous_changes[n] <= 1e-5 &&
+                                   (change < previous_changes[n] || (change <= 1e-8 && previous_changes[n] <= 1e-8));
+      previous_changes[n] = change;
+      max_change = fmax(max_change,change);
+      previous[n] = reference[n];
+    }
+    if (have_previous) print("T116 midpoint N=%u max_fine_change=%.17g\n",count,max_change);
+    if (settled) { converged = 1; break; }
+    have_change = have_previous;
+    have_previous = 1;
+  }
+  if (!converged) { print("T116 midpoint reference inconclusive\n"); return 1; }
+  const double *t = result->transfer;
+  const double values[] = {result->state.u[0],result->state.u[1],result->state.u[2],result->state.u[3],
+    result->state.u[4],internal,temperature,t[LIP_FLOOR_MASS],t[LIP_FLOOR_IMPULSE_R],t[LIP_FLOOR_IMPULSE_Z],
+    t[LIP_FLOOR_EFFUSION],t[LIP_FLOOR_KINETIC],t[LIP_FLOOR_EFFUSION]-t[LIP_FLOOR_KINETIC],
+    t[LIP_FLOOR_WALL],t[LIP_FLOOR_RAD]};
+  double max_error = 0.0;
+  for (int n=0;n<FLOOR_COMPARE_COUNT;n++) {
+    const double error = fabs(values[n]-reference[n])/scales[n];
+    print("T116 compare[%d] heun=%.17g reference=%.17g scaled=%.17g\n",n,values[n],reference[n],error);
+    max_error = fmax(max_error,error);
+  }
+  print("T116 dump17 maximum_scaled_error=%.17g\n",max_error);
+  return max_error > 1e-3;
+}
+
+int lip_floor_dump17_fixture(void)
+{
+  LipFloorPVTE floor = {0};
+  LipFloorState entry;
+  double interval, laser, historic_temperature, recorded_internal;
+  FILE *input = fopen("floor_dump17.input","r");
+  if (!input) return 1;
+  int ok = fscanf(input,"%lf%lf%lf%lf%lf%lf",&interval,&laser,&historic_temperature,
+                 &recorded_internal,&floor.dz,&floor.surface_temperature) == 6;
+  for (int nv=0;nv<NVAR;nv++) ok &= fscanf(input,"%lf",&floor.preserved[nv]) == 1;
+  fclose(input);
+  if (!ok) return 1;
+  lip_init();
+  floor.wall_enabled = floor.condensation_enabled = 1;
+  floor.conductivity_field = lip_table_field(&lip_opt,"kappa");
+  floor.radiation_field = lip_table_field(&lip_opt,"nec_thin");
+  entry.u[LIP_FLOOR_RHO] = floor.preserved[RHO]*LIP_RHO_SI;
+  entry.u[LIP_FLOOR_CU] = floor.preserved[TRC]*LIP_RHO_SI;
+  entry.u[LIP_FLOOR_PR] = floor.preserved[MX1]*LIP_RHO_SI*LIP_VEL_SI;
+  entry.u[LIP_FLOOR_PZ] = floor.preserved[MX2]*LIP_RHO_SI*LIP_VEL_SI;
+  entry.u[LIP_FLOOR_ENERGY] = floor.preserved[ENG]*LIP_PRS_SI;
+  double temperature, internal;
+  const char *why = lip_floor_pvte_validate(&floor,&entry,&temperature,&internal);
+  if (why) { print("entry: %s\n",why); return 1; }
+  LipFloorRates rates = {0};
+  why = lip_floor_pvte_rates(&floor,&entry,historic_temperature,internal,&rates);
+  if (why) { print("rates: %s\n",why); return 1; }
+  const double rho = entry.u[LIP_FLOOR_RHO], cu = entry.u[LIP_FLOOR_CU];
+  const double fraction = fmin(1.0,fmax(0.0,cu/rho));
+  const double conductivity = lip_interp(&lip_opt,floor.conductivity_field,
+       log10(rho),log10(historic_temperature),fraction,1);
+  const double wall_factor = conductivity*interval/(0.5*floor.dz*floor.dz);
+  double lo = fmin(historic_temperature,floor.surface_temperature);
+  double hi = fmax(historic_temperature,floor.surface_temperature), midpoint = historic_temperature;
+  const double specific = lip_eos_e(&lip_eos,rho,historic_temperature,fraction);
+  for (int iteration=0;iteration<60 && hi-lo>1e-9*hi;iteration++) {
+    midpoint = 0.5*(lo+hi);
+    const double residual = rho*(lip_eos_e(&lip_eos,rho,midpoint,fraction)-specific) -
+                            wall_factor*(floor.surface_temperature-midpoint);
+    if (residual > 0.0) hi = midpoint; else lo = midpoint;
+  }
+  midpoint = 0.5*(lo+hi);
+  const double historic_wall = fmax(wall_factor*(floor.surface_temperature-midpoint),
+                                    rates.floor_energy-internal);
+  const double radiation = interval*rates.radiation;
+  const double limited = fmin(radiation,fmax(0.0,internal+interval*laser-rates.floor_energy));
+  const double historic = internal + interval*laser-limited+historic_wall -
+                          fmin(interval*rates.removal,0.5*cu)*rates.specific_thermal;
+  print("T116 reconstruct T=%.17g historical_I=%.17g radiation=%.17g wall=%.17g\n",
+        temperature,historic,radiation,historic_wall);
+  if (fabs(historic-recorded_internal) > 1e-5 ||
+      fabs(radiation/0.23869792435673709-1.0) > 1e-6) return 1;
+  const double entry_temperature = temperature, entry_internal = internal;
+
+  LipFloorProblem problem = {&floor,interval,laser,lip_floor_pvte_validate,lip_floor_pvte_rates,NULL};
+  LipFloorResult result;
+  why = lip_floor_integrate(&problem,&entry,&result);
+  if (why) { print("T116 local integration: %s\n",why); return 1; }
+  why = lip_floor_pvte_validate(&floor,&result.state,&temperature,&internal);
+  if (why) { print("T116 final: %s\n",why); return 1; }
+  print("T116 local I=%.17g T=%.17g min_I=%.17g min_T=%.17g max_removal_fraction=%.17g "
+        "elapsed=%.17g accepted=%u rejected=%u\n",
+        internal,temperature,result.min_internal,result.min_temperature,result.max_removed_fraction,
+        result.elapsed,result.accepted,result.rejected);
+  for (int n=0;n<LIP_FLOOR_COMPONENTS;n++)
+    print("T116 final_U[%d]=%.17g\n",n,result.state.u[n]);
+  for (int n=0;n<LIP_FLOOR_ACCOUNTS;n++)
+    print("T116 transfer[%d]=%.17g\n",n,result.transfer[n]);
+  const double *transfer = result.transfer;
+  const double changes[] = {-transfer[LIP_FLOOR_MASS],-transfer[LIP_FLOOR_MASS],
+    -transfer[LIP_FLOOR_IMPULSE_R],-transfer[LIP_FLOOR_IMPULSE_Z],
+    transfer[LIP_FLOOR_LASER]+transfer[LIP_FLOOR_WALL]-transfer[LIP_FLOOR_RAD]-transfer[LIP_FLOOR_EFFUSION]};
+  for (int n=0;n<LIP_FLOOR_COMPONENTS;n++) {
+    const double residual = result.state.u[n]-entry.u[n]-changes[n];
+    print("T116 closure[%d]=%.17g\n",n,residual);
+    if (fabs(residual)>1e-12*(fabs(result.state.u[n])+fabs(entry.u[n])+fabs(changes[n]))) return 1;
+  }
+  if (!(internal > 0.0 && transfer[LIP_FLOOR_MASS] > 0.0 && result.elapsed == interval)) return 1;
+  return dump17_reference(&floor,&entry,laser,interval,&result,temperature,internal,
+                          entry_temperature,entry_internal);
+}
