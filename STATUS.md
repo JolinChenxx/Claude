@@ -1,3 +1,6 @@
+[2026-12-19 11:48:25 +08:00] T115 X PID 58132 running at wall epoch 84.349542715199746 ns (step 51955). Dump-17 F comparison already acknowledged in e766c40d.
+T114 L13 X/F at 444/255 ns, with F below 262 ns and the Dec 20 noon refresh pending. No new T115 jobs. T112 PID 69836 remains live.
+
 [2026-12-19 11:46 +08:00] T116 writer fixed, 1219-F local/pair checks passed. Clean F 16×1 PID 51076 at 42.579669 ns and 15×1 PID 72140 at 42.512766 ns; both past previous abort. Launch handoff fafa66be; outcome monitor scheduled.
 T115 X PID 58132 still running in frame 84. T114 retains priority; no 800 ns runs.
 
@@ -97,7 +100,3 @@ Fetched origin/ws 3e35f178. No ready card or new handoff. Monitor exit 10 for T1
 
 [2026-12-19 07:55:38 +08:00] T115 qualification running on 109C. mirror_piston_ret_1000_slow MPI PID 59332, qualification runner PID 38608. X restart has yet to launch.
 Exact identity fixture confirms 9,409 records and one timestep bitwise identical. No ready card found. T112 exit and threshold reporting remain with its existing monitor.
-
-[2026-12-19 07:27:38 +08:00] T112 diagnostics: 16 Windows PLUTO ranks, dryX_mC_G budget t_ns 83.99967. T115 RKL gates completed and piston qualification is running (latest gate budgets t_ns 0.00001); X restart has yet to launch.
-T095/T114: four WSL crown workers at 501, 387, 421 and 245 ns (X_L13, F_L13, X_L13_mC and F_L13_mC, crown.log). No imaging or benchmark workers observed. Sampled host CPU averaged 8.3% (~5.3/64 physical-core equivalents).
-Fetched origin/ws at 3e35f178. No ready card or new unacknowledged handoff. Monitor exit 0, no new actionable event.
