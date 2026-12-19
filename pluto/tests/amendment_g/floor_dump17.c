@@ -196,7 +196,7 @@ static int dump17_reference(FloorFixture *fixture, const LipFloorState *entry, d
   }
   if (max_error > 1e-3) return 1;
   if (!getenv("T116_REFINE")) return 0;
-  for (unsigned split=2;split<=4;split*=2) {
+  for (unsigned split=2;split<=8;split*=2) {
     fixture->refine = split;
     const LipFloorProblem problem = {fixture,interval,laser,lip_floor_pvte_validate,lip_floor_pvte_rates,
                                      NULL,record_local_pair,fixed_step};
@@ -206,9 +206,9 @@ static int dump17_reference(FloorFixture *fixture, const LipFloorState *entry, d
     if (refined.rejected || refined.accepted != fixture->leaf_count*split ||
         lip_floor_pvte_validate(&fixture->floor,&refined.state,&temperature,&internal)) return 1;
     const double error = compare_solution(&refined,temperature,internal,reference,scales);
-    print("G6C1 refinement split=%u error=%.17g previous=%.17g\n",split,error,max_error);
-    if (max_error > 5e-5 && error >= max_error) return 1;
-    if (split == 4 && error > 5e-5) return 1;
+    print("G6C2 refinement split=%u error=%.17g previous=%.17g\n",split,error,max_error);
+    if (max_error > 5e-5 ? !(error < max_error) : !(error <= 5e-5)) return 1;
+    if (split == 8 && !(error <= 5e-5)) return 1;
     max_error = error;
   }
   return 0;

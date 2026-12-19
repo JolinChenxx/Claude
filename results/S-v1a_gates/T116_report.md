@@ -75,4 +75,27 @@ The forward bracket straddles the fixed-C 1350 K onset. The reverse bracket uses
 
 Task Scheduler initial build PID 53560. Dump fixture PIDs 62076 and 59800 and rate fixture PID 29356 exited 0. Refinement build PID 44400. Dump PIDs 14972 and 23404 exited 0. Rate PID 54228 exited 1 at mixed wall cooling. Maximum projected use for these launches was 54.24/128 logical CPUs. [Initial rate and stage trace](T116_G6C1_rates.txt). [Refinement and failure trace](T116_G6C1_refine_rates.txt).
 
+## G-6C.2 — registered refinement rerun
+
+Both dump-17 inputs and all ten rate cases in the registered G-6C.1 inventory (eight original plus over-half-Cu and reverse crossing) passed the new four-level rule. The earlier mixed wall-cooling h/4 **FAIL under G-6C.1 stands**; only the registered G-6C.2 endpoint is judged at h/8.
+
+| Fixture | E₁ | E₂ | E₄ | E₈ |
+|---|---:|---:|---:|---:|
+| Dump 17 (16-rank input) | 7.31957338e-5 | 1.85996199e-5 | 4.56439168e-6 | 1.04350056e-6 |
+| Dump 17 (15-rank input) | 7.31957338e-5 | 1.85996199e-5 | 4.56439168e-6 | 1.04350056e-6 |
+| mixed_wall_heating | 2.52105262e-5 | 6.11867826e-6 | 1.37346561e-6 | 1.76856887e-7 |
+| mixed_wall_cooling | 9.52916300e-4 | 2.29796614e-4 | 5.59144077e-5 | 1.37953232e-5 |
+| nearly_pure_positive_removal | 8.01626691e-7 | 2.00425384e-7 | 5.00916776e-8 | 1.25041151e-8 |
+| hot_high_kinetic | 3.00561838e-5 | 7.47669922e-6 | 1.86197438e-6 | 4.62060688e-7 |
+| cold_radiation_limit | 0 | 0 | 0 | 0 |
+| warm_radiation_unlimited | 1.00504801e-10 | 2.51211299e-11 | 6.27603304e-12 | 1.56726985e-12 |
+| evaporation_veto | 5.64590151e-16 | 3.27462288e-15 | 1.58085242e-15 | 1.24209833e-15 |
+| condensation_crossing | 5.68022918e-4 | 1.39851110e-4 | 3.49775800e-5 | 9.00690758e-6 |
+| more_than_half_cu | 3.81569379e-5 | 9.13258813e-6 | 1.91547769e-6 | 1.13010177e-7 |
+| reverse_crossing | 1.02426090e-4 | 2.51687295e-5 | 6.07466941e-6 | 1.97100092e-6 |
+
+The requested count was eleven rate fixtures; the repository harness and archived G-6C.1 rate transcript each contain ten distinct rate cases. No additional fixture was invented. The smooth order, closure/failure injection, and pair exercise remain on hold pending clarification of the inventory. No h/16, solver changes or trajectories.
+
+Task Scheduler first build PID 17228 failed to link because the staged upstream object lacked the newer rate-audit symbol; staging the current `parabolic_update.c` resolved it without changing the solver or test settings. Retry build PID 39488; dump-17 fixture PIDs 28192/54228 and rate fixture PID 54460 exited 0. Raw logs: `D:\sim_runs\T116\floor_g6c2_refine_{16,15,rates}\stdout.log`. T115 X remained live (PID 58132), frame 84 at 84.307283 ns; neither milestone fired.
+
 Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS and step selection. It records the global winning receiving cell, the face terms and fluxes, wall and limiter states, neighbours, and the proposed and selected steps. MPI/PVTE syntax check passed (compiler PID 32096). Runtime MPI checking and independent stencil reconstruction remain open pending an authorized run. The existing T115 X executable and run were left intact.
