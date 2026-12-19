@@ -2209,3 +2209,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Frozen build.** The final common build is frozen; source and binary hashes are in T117_report.md.
 - **X runs.** Final-build X (PID 70180, with the RKL rate audit) is running. T115 X (PID 58132) continues as a diagnostic only.
 - **Axial-cut fixture.** The inactive-face fixture's axial 1×2 layout exited at LipSource's full-z-column guard. That is by design: production uses radial cuts only (-dec N 1). This is a setup issue, not a miss. Following the T113 5A precedent, the axial-cut fixture runs source-free on all compared layouts. The radial (production-relevant) shared pair is compared in full.
+
+## 2026-12-19 17:12 T117 stiff slab 1.554: regime property per G-5 (no miss)
+- On the final build the common-table stiff slab gives an L∞ ratio of 1.5542 in serial and at 16 ranks, identical to T113. The smooth eigenmode test passed on the same build.
+- Under the registered G-5 slab rule this is recorded as a regime property, not a defect. The 3.5 miss stays in the record.
+- T117 resumes the remaining gates. Already passed on the final build: G-1 guards, cold expansion, shared inactive faces, RKL counts 2–65, transport, smooth order, and the fatal audits.
