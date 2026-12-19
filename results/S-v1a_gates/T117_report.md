@@ -75,3 +75,9 @@ Stiff slab 1.554 (serial and 16 ranks); smooth test passed; regime property per 
 - Final-build X (PID 70180) was live at 84.193786919797404 ns, step 48121, frame 84. The frame-85 and frame-86 milestones remain pending.
 
 The F triplet observation replays started in parallel as PIDs 37688 (16×1) and 39804 (15×1), at projected 79.86 and 94.86 of 128 logical CPUs. Both use new T117 dump 18 and an observation-only derivative of the frozen MPI binary. The archived diff in D:/sim_runs/T117/f_triplet checks rho, pressure and Cu at (31.25, 0.625) µm in both sweeps and RK stages against the actual neighbors after G-3. It also validates the two reconstructed PVTE faces. Outcomes are pending.
+
+### F triplet and G-4 endpoint evidence
+
+- The F triplet observation passed. PIDs 37688 and 39804 both exited 0. The logs contain 390 and 260 bounded triplet/reconstruction records, respectively, covering both RK stages and sweeps from 44.998807861899735 to 45.14944207822078 ns. Both reconstructed faces passed the PVTE check. The checkpoint observations use the newly written dump 18 from F 16×1. The full shifted frozen replay (PID 70376) is still running, so its independent dump comparison remains open.
+- The standalone G-4 endpoint probe linked the unmodified frozen lip_tables.c to the common EOS and optics. All 48 samples across true endpoints, both old joins and three Cu fractions gave finite positive inward/centered cv, production sound speed, conductivity and diffusivity. Across these samples cv ranged 196.26–4735.40 J/(kg K) and sound speed 50.09–33781.43 m/s. Compiler PID 55220 and probe PID 42768, both through Task Scheduler. Raw coordinates, values and fixture source are in D:/sim_runs/T117/g4_edges and D:/sim_tools/T117/g4_edges.c. This covers sampled endpoints, with flux fractions still open.
+- Staged the 1000-step thin-static flux, zero-work, speed and cross-layout comparisons behind the first B/E stage. No thin-static solver has launched.
