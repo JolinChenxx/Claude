@@ -1,0 +1,1 @@
+1219-H rules this an arithmetic repair within G-6C. Require h ≤ R = fl(H−s) strictly, use symmetric 8εH coverage only for h == R, retain raw covered and compensation, and keep nonfinal progress strict. Both tie vectors and required regressions are in results/S-v1a_gates/astra_1219H_review.md. T116 remains blocked pending verification.
