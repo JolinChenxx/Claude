@@ -46,3 +46,15 @@ Both X runs continued. T115 PID 58132 reached 84.452238331184162 ns (step 59505,
 RKL fixture build PIDs were 35624 (serial) and 39112 (MPI). Run PIDs were 74892 and 71312 (serial increment and smooth), then 52772 and 26140 (MPI increment and smooth). The fatal fixture build PID was 68520, SHA-256 `c3be95313434da7f92716b5dcb383c056ed63813eba66210a96b1041a953d69e`. The first fatal fixture setup hit Windows' default code-page decode error before compilation. The UTF-8 retry passed.
 
 Archived [serial hooks](T117_rkl_serial.diff), [MPI hooks](T117_rkl_mpi.diff), [fatal hooks](T117_fatal.diff) and [parsed final rows](T117_fatal_audit.json). These are instrumented fixtures derived from the frozen tree. The inherited row started with G-1 guards, cold expansion and diffusion slab, in that order, under Task Scheduler. Further inherited and B/E checks remain open.
+
+## Inherited G first miss
+
+| Check | Result |
+|---|---|
+| G-1 common-table guard | All 11 cases passed on serial (PID 68328) and 16 ranks (PID 44924), including high-kinetic endpoints, inward/outward probes and unchanged U. |
+| Cold expansion | Both layouts reached 0.01 ns at step 49 with byte-identical final DBL fields (PIDs 45212 and 53872). Minima were 0.96282444 kg/m³, 27,460.465 Pa and 99.341234 K. The final below-old-limit fractions were 0.978583 by mass, 0.959335 by energy and 0.885865 by emission. Rank 0 reported no true table-edge or below-table events. The fixture supplies endpoint inventories. Transport fractions and edge derivatives remain open. |
+| Stiff diffusion slab | Serial exited 0 (PID 13800). Against N=512, the L∞ errors were 0.3552994511 and 0.2286032296, giving **1.554218861 versus the required 3.5**. Final successive L1 and L∞ orders were 0.626356 and 0.628274. MPI PID 43940 is the paired repeat of this same gate. |
+
+The original guard and slab staging inherited the older T110 table pack. The corrected repeats use the extended EOS and optics from final-build X (SHA-256 `9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd` and `66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27`). The earlier outputs remain under `D:/sim_runs/T117/inherited_v1`. The cold fixture used the common pack on its first run. Common-table evidence is in [the gate results](T117_common_table_gates.json).
+
+The stiff ratio reproduces the earlier regime-property result with passing smooth and rollback diagnostics. The T117 card requires handoff at the first miss. Later inherited and B/E gates are paused. Both X runs remain live. No 800 ns run was launched.
