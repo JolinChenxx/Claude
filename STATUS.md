@@ -1,3 +1,6 @@
+[2026-12-19 11:09 +08:00] T116 local smooth order and item 4 passed; handoff pushed at 5d1fdfdc. Item 5/trajectories held for astra review.
+T115 X PID 58132 last observed in frame 84 at 84.326249 ns. No milestone or production launch.
+
 [2026-12-19 10:58:35 +08:00] T112 dryX_mC_G and T115 X_restart_90 live, 16 PLUTO ranks each. Latest budget t_ns 84.99810 and 83.99988 ns (T115 CSV is headerless). Wall epochs 85.45714 and 84.31931 ns.
 T095 X/F at 516/399 ns and T114 mode C X/F at 440/253 ns. Four 8-thread crown workers plus 32 PLUTO ranks occupy 64/64 nominal core slots. Host CPU sampled 63-91%. No imaging or benchmark workers observed.
 T116 G-6C.2 awaits the eleventh rate fixture. origin/ws bf570cbf. Monitor exit 0. No ready T07 cards or new handoffs.
@@ -97,7 +100,3 @@ WSL X_L13_mC PID 6980 at 420 ns, F_L13_mC PID 6982 at 245 ns. T112 dryX_mC_G MPI
 
 [2026-12-19 07:06:32 +08:00] T113: 1676d5a9 step 3 failed (X G-2; both F G-5B); native split passed bitwise. T112 abort captured; handoff pushed to ws at 9237ca85.
 No 800 ns launch: T113 awaits review. Only observed Windows solver: T112 16 ranks (MPI PID 69836), previously reported dryX_mC_G budget 83.99967 ns.
-
-[2026-12-19 07:03:25 +08:00] T112 diagnostics: 16 Windows PLUTO ranks; dryX_mC_G budget t_ns 83.99967 (unchanged). T113 G5 verification: native uninterrupted 19.99980 ns; restart X 83.99988 ns.
-T095 four live WSL crown workers at 499/386/420/245 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No live imaging or benchmark workers identified; sampled host CPU 59% (~37.8/64 physical-core equivalents).
-Fetched origin/ws at 3076f730; no new handoff or ready T07* card. No new actionable event confirmed.
