@@ -1,1 +1,0 @@
-1219-B in results/S-v1a_gates/astra_1219B_review.md — keep G-6A/B. Solid–solid cmax still enters CFL. G-6D flushes completed local rows and the frame-63 balance closes. The 42.51 ns F source diagnosis still needs its own audit.

@@ -2071,3 +2071,15 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - S-v1a goes in M2 §5 as engineering status: what passed (G-5 static, restart, piston, mirror, disabled identity), what failed, and why.
   - Amendment G-6 (A: RKL increment form; B: inactive solid–solid faces; C: joint wall/condensation source integration; D: audit flush) is registered in PREREG before any implementation.
   - Card T115 implements G-6A and G-6B with their unit gates, using spare 109C capacity. G-6C is designed after M2.
+
+## 2026-12-19 08:15 astra 1219-B: keep G-6A/G-6B; T115 follow-ups
+- **G-6A.** Exactly equivalent algebraically. Clocks, bounds, raw Cu, depth and rollback are unchanged.
+- **G-6B.** The face isolation is correct. Frame 63 passes at 15 and 16 ranks (final DBL SHA identical). The registered no-solid-pair identity holds. **Caveat:** solid–solid cmax still enters the CFL reduction (INTERNAL_BOUNDARY_CFL = YES). The inactive fill can therefore change dt when solid pairs exist. We claim no unconditional dt independence. If strict independence is ever required, exclude only the solid–solid cmax (preserving gas–wall speeds) as a separately documented rule.
+- **G-6D.** Completed rows are flushed. Write errors, interrupted peer rows and some direct exits (mappers.c nonfinite energy, tc_flux.c) are not covered. In the frame-63 replay the source-audit balances close: mass 7e-15, momentum 9e-12, energy 3.6e-7.
+- **Follow-ups (Codex T115, in order).**
+  1. X to 90 ns (running; it was at 82.9 ns at review).
+  2. Short audited dump-17 F replay to confirm or refute the −46.5 J/m³ joint-sink mechanism. This is the input for the G-6C design.
+  3. Extend the RKL regression to stage counts 47, about 64 and the X maximum; archive the hook diff.
+  4. A shared inactive pair straddling an MPI cut.
+  5. Forced fatal-path audit checks.
+- No material physics changed. S-v1a remains unscored in M2.
