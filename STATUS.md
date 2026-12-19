@@ -1,3 +1,5 @@
+[2026-12-19 21:29:07 +08:00] T117 annulus advance reference M=64000 PID 61612 live, zero consecutive settled comparisons through M=32000. Hydro remains gated; no handoff until cap outcome. T115/T117 X untouched.
+
 [2026-12-19 21:28:03 +08:00] T115 X MPI PID 58132 live at 85.470418624 ns, step 65955, frame 85 (post-phase). T117 X PID 70180 live at 84.370364813 ns, step 52724.
 Dump-17 F already handed off in bcff9dfb. Monitor reported no new events. No new T115 work started while X runs and T114 noon refresh retains priority.
 
@@ -75,7 +77,3 @@ No new jobs or ready cards started during this live-X pass. T114 threshold refre
 [2026-12-19 18:56:05 +08:00] T117 X PID 70180 live at 84.272338 ns, step 49287, frame 84. Complete RKL audit at step 49276 selects cap 0.00004814871268 ns. Frames 85/86 pending; T115 diagnostic PID 58132 live. No exit or handoff.
 
 [2026-12-19 18:46:13 +08:00] T117 both F replays exited 0 at 46 ns. Stencil, owner/trace, disabled and thick-static checks passed, ws c3b6ea41. Thin-static rerun writes missing final DBL; piston waits. X jobs untouched. No handoff trigger.
-
-[2026-12-19 18:28:58 +08:00] T115 diagnostic X and T117 qualification X live. T117 inherited F15 live. Latest budget t_ns: T115 X 83.99988, T117 X 83.99985, F15 45.49984.
-47 Windows PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU 15% (9.6/64 physical-core equivalents).
-Monitor exit 10 flagged unchanged T117 X monitor data while MPI was live. No new unacknowledged handoff or ready T07x card. Scheduled pass is read-only on ws.
