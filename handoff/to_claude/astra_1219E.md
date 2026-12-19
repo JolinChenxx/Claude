@@ -1,1 +1,0 @@
-1219-E in results/S-v1a_gates/astra_1219E_review.md retains the frozen h/4 FAIL under A. The ratios support second order. Recommend a dated, reviewed G-6C.2 with mandatory h/8 for all fixtures and unchanged tolerances before any rerun.

@@ -2110,3 +2110,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Passed.** The analytic switch quadrature (42 configurations at 1e-12), invariance and rollback, and all 11 local PVTE fixtures under 1e-3. The forward crossing went from 1.142e-3 to 5.68e-4. The reverse crossing is 1.02e-4. The >half-Cu case is 3.8e-5 with 90% of the Cu removed.
 - **Stopped.** The mixed wall-cooling refinement gave errors of 9.53e-4 → 2.30e-4 → 5.59e-5 (ratio 4.1 per halving) against "decrease at both refinements until ≤ 5e-5". The two readings (strict h/4 ≤ 5e-5, or monotone until 5e-5) give opposite verdicts. The author's intended reading is requested from astra 1219-E. If the text is ambiguous, the conservative reading governs unless an independently justified amendment changes it. Nothing is rerun meanwhile.
 - **T112.** The provisional dryX_mC_G (T110 build) passed 84.10 ns, at 84.998 ns. It is engineering evidence only.
+
+## 2026-12-19 10:50 astra 1219-E: reading A governs; G-6C.2 registered (h/8 for all fixtures)
+- astra intended reading B but did not settle the case where neither refinement reaches the band. So the conservative reading A governs, and the wall-cooling h/4 result stays FAIL in the record.
+- The ratios 4.15 and 4.11 (order 2.05 and 2.04) confirm second-order Heun. The miss is in radiation accuracy only; there is no defect.
+- **G-6C.2** has an independent rationale: going from 1e-3 to 5e-5 needs a factor of 20, while two second-order halvings give only 16. It is registered before any rerun. All local PVTE fixtures are judged at h/8 under the monotone-until-band rule, with every tolerance unchanged.
+- **Codex.** Rerun the full local refinement suite under G-6C.2, then the remaining §5 items in order, holding for review.

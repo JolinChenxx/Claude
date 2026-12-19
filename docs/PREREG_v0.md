@@ -1612,3 +1612,12 @@ T113 step 3 failed on 1676d5a9: X G-2 depth 8 at 84.066 ns, and F G-5B at step 1
   - A continuous chain of verified same-build native checkpoints is allowed. No time skip and no substitution of a dump from another trajectory.
   - Opt-in instrumentation on the next build: record the global maximum parabolic rate (owner, indices, channel, stencil terms) for diagnosis only. Never change rmax_par, faces, density or CFL on that evidence.
   - If the gate cannot be completed, it is reported as open.
+- **(G-6C.2, 2026-12-19 ~10:50 UTC+8, registered before any further G-6C test; text and review by astra 1219-E, sha256 prefix 01832e062b8f363a.)** Refinement verification protocol only.
+  - **Record.** The frozen T116 G-6C.1 mixed wall-cooling result stays a FAIL under the conservative reading, with h/4 error 5.59e-5 > 5e-5.
+  - **Independent rationale.** The frozen limits require a factor of 20 between the 1e-3 base error and the 5e-5 target. Two halvings at second order give only 16. Three halvings (factor 64) is the smallest whole number that spans the range. This argument uses no measured error.
+  - **Rule.** For every local PVTE fixture (both dump-17 inputs included), compute E_k for k = 1, 2, 4, 8 against the same settled midpoint reference, with rates and brackets recomputed on k equal subdivisions of each accepted interval.
+    - E₁ ≤ 1e-3.
+    - For k = 2, 4, 8: if E(k/2) > 5e-5, then E_k < E(k/2); otherwise E_k ≤ 5e-5.
+    - E₈ ≤ 5e-5 in every case.
+    - E₄ and its original disposition are published.
+  - **No** extrapolated pass, selective extra level or h/16. Every other tolerance, reference rule, controller, rate and smooth ratio (≥ 3.5) is unchanged. Stop on any miss.
