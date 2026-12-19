@@ -1,3 +1,7 @@
+[2026-12-19 11:58:29 +08:00] T112 dryX_mC_G and T115 X_restart_90 live at budget t_ns 85.99924 and 83.99988 ns. T095 L13 X/F at 520/402 ns and T114 mode C X/F at 444/256 ns (crown.log).
+32 PLUTO ranks plus four 8-thread crown workers occupy 64/64 nominal physical-core slots. Host CPU sampled 88% of 128 logical CPUs. No imaging or benchmark workers observed.
+T116 1219-F both exited 1 at wall epoch 42.842794 ns (step 13682), source interval coverage. Alert sent to main thread. Monitor exit 0. No ready T07 cards or new handoffs. Fetched ws 61b7f99d.
+
 [2026-12-19 11:56:07 +08:00] T115 X PID 58132 live at completed wall epoch 84.353326654841851 ns (step 52135). Dump-17 F comparison already handed off.
 T114 retains priority with its F threshold and Dec 20 noon refresh pending. T112 PID 69836 live. No new T115 jobs or ready-card starts.
 
@@ -96,8 +100,3 @@ T112 MPI PID 69836 running at wall epoch 84.47065 ns. Existing monitor remains a
 T114 F L13 WSL PID 6982 at 247 ns (<262 ns). T112 dryX_mC_G MPI PID 69836 at 83.99967 ns; threshold/exit monitor remains active. No new launches this pass.
 
 [2026-12-19 08:08:51 +08:00] T115 independent review 1219-B pushed to ws 3205e0ba. Solid-pair cmax still enters CFL. Latest wall epochs T115 X 82.975635924616 ns and T112 X 84.465876805818851 ns. Review only, no new cards or job changes.
-
-[2026-12-19 07:58:06 +08:00] T115 piston qualification running (16 PLUTO ranks, no budget.csv yet). T112 dryX_mC_G (16 PLUTO ranks) latest budget t_ns 83.99967. Host CPU sampled at 11% (~7.0/64 physical-core equivalents). No imaging or benchmark workers observed.
-T095/T114 WSL crown workers: X_L13 503 ns, F_L13 389 ns, X_L13_mC 424 ns, F_L13_mC 246 ns (crown.log).
-Fetched origin/ws 3e35f178. No ready card or new handoff. Monitor exit 10 for T113 native split unchanged, with no new actionable event.
-
