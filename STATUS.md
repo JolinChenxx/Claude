@@ -1,4 +1,6 @@
-﻿[2026-12-20 03:27:00 +08:00] T117 H writer PID 53408 exited 0 at 46 ns, sealed all 32 files; matched reader PID 67308 live at 23.527807413 ns. Early overlap checks pass. ws b8629bc9. Restarts/control ledger await reader; X 70180 and legacy 34348 untouched.
+﻿[2026-12-20 03:27:35 +08:00] T117 X PID 70180 at 84.467893987 ns, step 60571, frame 84. RKL step 60552 selected 8.961776984e-6 ns. Frames 85/86 and exit pending.
+
+[2026-12-20 03:27:00 +08:00] T117 H writer PID 53408 exited 0 at 46 ns, sealed all 32 files; matched reader PID 67308 live at 23.527807413 ns. Early overlap checks pass. ws b8629bc9. Restarts/control ledger await reader; X 70180 and legacy 34348 untouched.
 
 [2026-12-20 03:24:15 +08:00] T094/T095 read-only snapshot at 03:23:05 +08:00 pushed to ws (d43cd84c). T094 final rows and exit codes unchanged.
 T095 X_L13 579 ns (PID 1201, 1757 u.x warnings) and F_L13 449 ns (PID 1202, 662 warnings) live. All four listed L12 runs end at 800 ns and have no active PID.
@@ -83,9 +85,5 @@ T114 threshold refresh complete. Dec 20 noon refresh pending, so no new T115 job
 [2026-12-20 00:07:52 +08:00] T117 Gate 1 miss: real unfunded legacy ambient release at 17.257624114 ns, step 183. Handoff ws ee9addaf. Qualification continuation paused. Existing diagnostics 34348/75312/74616 and X PIDs 70180/58132 left running. 800 ns remains held.
 
 [2026-12-20 00:06:28 +08:00] T117 1219-M Gate 1 observer started: legacy write diagnostic 34348, F16 75312, F15 74616. ws f03d2ce7. Legacy latest sampled at 12.74 ns. Closure and identity pending. X MPI PIDs 70180 and 58132 live.
-
-[2026-12-19 23:59:31 +08:00] T115 diagnostic X post-phase and T117 qualification X each live at 16 PLUTO ranks. Latest budget.csv t_ns is 88.99825 ns for T115 and 83.99985 ns for T117.
-Host CPU averaged 13.3% (8.5/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
 
 
