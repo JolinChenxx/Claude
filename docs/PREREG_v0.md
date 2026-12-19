@@ -1592,3 +1592,10 @@ T113 step 3 failed on 1676d5a9: X G-2 depth 8 at 84.066 ns, and F G-5B at step 1
     - an extended F run through frame 63.
 - **G-6D audit flush.** Rejection records and source audits are flushed before MPI abort. The source audit records actual dt, pre-source U, T, Ts, the intermediate wall and radiative debits, Δm, effusive energy, momentum and final U.
 - **Requalification:** the full G-5 list on the G-6 build, then a fresh ctrl (write) and the three 800 ns dry arms. **Schedule:** this is post-M2 engineering work. M2 reports S-v1a as engineering status with the T113 and 1219-A record. The registered 12-20 12:00 fallback decision is unchanged.
+- **(G-6C addendum, 2026-12-19 ~09:00 UTC+8, frozen before any G-6C implementation or test.)** The G-6C algorithm and its numerical checks are adopted verbatim from results/S-v1a_gates/astra_1219C_G6C_spec.md, file sha256 prefix 2a3e7acf1d3df42c. Its "proposed" values become binding:
+  - Heun local substeps at the open physical floor; one outer LipSource transaction (replay, parcels, optics and clock once);
+  - controller θ = 0.01, β = 0.4; at most 8 successive halvings per proposal; at most 65,536 accepted substeps per cell or column, as a fatal diagnostic;
+  - accuracy: maximum scaled error ≤ 1e-3 against the independent midpoint reference; refinement (h/2, h/4) must decrease the error until it is ≤ 5e-5; smooth wall-relaxation order ratio ≥ 3.5;
+  - local closure ≤ 1e-12 of the gross magnitudes; |Σh − H| ≤ 8ε·H; the dump-17 reconstruction reproduces −46.50272035 to within 1e-5 J/m³ before the new integrator is applied;
+  - trajectories and repeated gates exactly as the spec's §5 tables.
+  - Any later change to these values needs a new dated amendment and review **before** the affected test is rerun.

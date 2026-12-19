@@ -2089,3 +2089,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Energy path, in J/m³.** The pre-source internal energy is 299,510.6. Laser adds 0.59 and radiation removes 0.24. The wall debit of 298,082.0 then leaves 1,429.0. Condensation's thermal debit of 1,475.5, computed at the original 40,258 K state, overspends that remainder. astra 1219-A's inferred balance is confirmed, so G-6C (the joint wall/condensation integration) is the right fix.
 - **X on G-6A.** It passed the old failure time: 84.0917 ns at step 47345, still running to 90 ns.
 - **Next.** astra 1219-C specifies G-6C (design only) now, in parallel. Implementation stays engineering and unscored in M2. M2 remains tier 2.
+
+## 2026-12-19 09:00 astra 1219-C G-6C specification frozen; card T116
+- Design: Heun local substeps at the open floor, with rates re-evaluated at each stage (wall, radiation, Hertz–Knudsen) and identical transfer weights. Replay, parcels and optics stay at the outer call. Fails closed. No floor and no mass cap.
+- The proposed thresholds are frozen into PREREG G-6C (sha256 prefix 2a3e7acf1d3df42c) before any implementation.
+- Card T116 (Codex): implement G-6C with the §5 local verification first (items 1–4), then the F dump-17 restarts and the extended F run. Engineering only, unscored in M2, below T114 in priority. M2 remains tier 2.
