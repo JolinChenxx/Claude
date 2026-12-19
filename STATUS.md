@@ -1,3 +1,6 @@
+[2026-12-19 13:39:15 +08:00] T116 1219-H F live. F_15_50ns MPI PID 44104 (mpiexec) at 43.85658094932316 ns, step 14487 | F_16_64ns MPI PID 32116 (mpiexec) at 45.534489447256966 ns, step 15488
+Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
+
 [2026-12-19 13:29:08 +08:00] T116 1219-H both F runs live. F_16_64ns MPI PID 32116: 14950 44.433952170871052 44 0 -33916.38354160091 -50338.218196921254 -5277.7220954820632 7585 0.79368083380926213 65 41 0 0 0 2.537e-016 38 1079999976.5625 0 0 0 54.09375 30.65625 0 0 1 | F_15_50ns MPI PID 44104: 14092 43.349915232962367 43 0 -30180.204009559671 -45280.668829507063 -4531.2160838365935 7357 0.47832893960512168 59 39 0 0 0 2.537e-016 37 1079999980.375 0 0 0 48.78125 29.15625 0 0 1
 No cards started in this T116-only pass. T114 retains priority. Both launches already handed off.
 
@@ -91,7 +94,3 @@ T114 mode C X/F at 440/253 ns. F threshold 262 ns and Dec 20 noon refresh pendin
 T115 X PID 58132 running at 84.307283 ns, frame 84. No 85/86 milestone and no trajectory launches.
 
 [2026-12-19 10:38:57 +08:00] T116 independent ruling 1219-E pushed to ws 50d93ea6. Frozen h/4 failure stands pending a dated and reviewed amendment. Latest epochs T115 X 84.304937515275242 ns and T112 X 85.267419787390267 ns. Review only, no job changes.
-
-[2026-12-19 10:35:27 +0800] T116 G-6C.1 handoff pushed at 305e6274. Frozen tests and initial PVTE accuracy passed. Stopped at mixed cooling h/4 radiation error 5.59144e-5 above 5e-5.
-T115 X PID 58132 at 84.301966904281358 ns, step 50156, frame 84. F comparison already handed off. T112 PID 69836 at 85.145930847422107 ns.
-T114 X/F at 438/252 ns. F threshold 262 ns and Dec 20 noon refresh pending. No ready card started.
