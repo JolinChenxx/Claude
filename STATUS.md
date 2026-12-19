@@ -1,3 +1,5 @@
+﻿[2026-12-20 05:26:46 +08:00] T117 H matched reader PID 67308 at 42.487711316 ns; prefix overlap through step 11495, max relative 5.173e-14, no covered contributions. ws 2680435a. Control observer and restarts gated. Legacy 34348 exited 0 with conservation failure retained; X 70180 untouched.
+
 [2026-12-20 05:23:00 +08:00] T094/T095 read-only progress snapshot. T094 range and direct-run crown logs unchanged. All ten range jobs have exit markers.
 T095 X_L13 589 ns (Rsl / 1201, 1773 u.x warning lines) and F_L13 455 ns (Rsl / 1202, 670 warnings). Four L12 logs end at 800 ns with no matched process.
 Scheduled snapshot only. Card execution was outside this pass.
@@ -86,6 +88,4 @@ T114 threshold refresh delivered. Noon refresh pending, so no T115 items 3-5 or 
 
 [2026-12-20 01:58:12 +08:00] T117 H writer PID 53408 verified through 37.61264 ns, step 8073. Cu-bearing released cell confirmed at source entry; short dump-8 remap observer queued (build PID 38704). ws cfd78120. Matched read and control balances pending. X 70180 and failed legacy diagnostic 34348 untouched.
 
-[2026-12-20 01:29:47 +08:00] T117 X restart, legacy control and Amendment H writer live across 48 PLUTO ranks. Latest budget.csv t_ns: X 83.99985 (wall epochs 84.44518), legacy 30.49909, H writer 33.99898. H reader and restarts pending.
-Host CPU averaged 8.69% (5.56/64 physical-core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor state refreshed. Exit code unavailable from the shell session. No recent job exit marker, new incoming handoff or ready T07x card found.
+
