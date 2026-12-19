@@ -1,4 +1,8 @@
-﻿[2026-12-20 01:58:53 +08:00] T117 X PID 70180 at 84.451346266 ns, step 58819, frame 84. RKL step 58805 selected 9.983214655e-6 ns. Frames 85/86 and exit pending.
+[2026-12-20 02:00:22 +08:00] T115 F and X handoffs verified on ws (bcff9dfb, f2674de5). F trial internal energy -46.50272035 J/m3. X exited 0 at 90 ns.
+T117 MPI PIDs 70180 and 53408 are live. T112 was left alone.
+T114 threshold refresh delivered. Noon refresh pending, so no T115 items 3-5 or new card launched.
+
+[2026-12-20 01:58:53 +08:00] T117 X PID 70180 at 84.451346266 ns, step 58819, frame 84. RKL step 58805 selected 9.983214655e-6 ns. Frames 85/86 and exit pending.
 
 [2026-12-20 01:58:12 +08:00] T117 H writer PID 53408 verified through 37.61264 ns, step 8073. Cu-bearing released cell confirmed at source entry; short dump-8 remap observer queued (build PID 38704). ws cfd78120. Matched read and control balances pending. X 70180 and failed legacy diagnostic 34348 untouched.
 
@@ -79,7 +83,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x c
 
 [2026-12-19 22:57:22 +08:00] T115 X MPI PID 58132 live at 86.421034590406279 ns, step 68156, frame 86 (post-phase). Audited F already handed off in bcff9dfb.
 T114 threshold refresh is complete and the Dec 20 noon refresh retains priority. No new T115 jobs started while X is running.
-
-[2026-12-19 22:56:33 +08:00] T117 X PID 70180 running at 84.405111684 ns, step 54878, frame 84. RKL step 54874 selected cap 1.404974287e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live. No new milestone or handoff.
-
-
