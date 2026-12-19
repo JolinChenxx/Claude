@@ -1,3 +1,6 @@
+[2026-12-19 11:20 +08:00] T116 1219-F step 1 stopped: first real replay writer PID 34596 exited 1 before creating replay files. Handoff pushed at 3a048457; no later gates or F trajectories.
+T115 X PID 58132 remains in frame 84, 84.333500 ns. T114 retains priority.
+
 [2026-12-19 11:15:20 +08:00] T116 review 1219-F pushed to ws 8ba77d7e. Item 5 cleared. F launches await replay, audit, cold-wall and pair checks. Latest epochs T115 X 84.330665127976971 ns and T112 X 85.649243912733738 ns. Independent review only, no job changes.
 
 [2026-12-19 11:09 +08:00] T116 local smooth order and item 4 passed; handoff pushed at 5d1fdfdc. Item 5/trajectories held for astra review.
@@ -96,6 +99,3 @@ T095 WSL X_L13 at 501 ns (Rsl / 1201, 1530 warnings); F_L13 at 387 ns (Rsl / 120
 Card execution was outside this scheduled read-only check.
 
 [2026-12-19 07:14:52 +08:00] T113 independent diagnosis 1219-A pushed to ws ce881d89. Recommend M2 tier 2. T112 dryX_mC_G crossed 84.066 ns at step 37015, latest wall epoch 84.448790630692756 ns. Diagnosis only, no new cards or job changes.
-
-[2026-12-19 07:12:58 +08:00] T114 partial delivery pushed at 7775b1d2: X L13 composite, F L11 fallback, height ladder, metrics and ledger. Render finished; no new solver launches.
-WSL X_L13_mC PID 6980 at 420 ns, F_L13_mC PID 6982 at 245 ns. T112 dryX_mC_G MPI PID 69836 at 83.99967 ns; existing monitor checks 84.10 ns and exit. Further S-v1a work held for astra.
