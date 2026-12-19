@@ -1,3 +1,7 @@
+[2026-12-19 21:59:14 +08:00] T115 diagnostic X (post-phase) and T117 qualification X live with 16 PLUTO ranks each. Latest budget t_ns 85.99869 and 83.99985 respectively.
+Host CPU averaged 41% across three total-counter samples (26.2/64 physical-core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
+
 [2026-12-19 21:58:04 +08:00] T115 X MPI PID 58132 live at 86.136322710793763 ns, step 66653, frame 86 (post-phase). Audited F handed off in bcff9dfb.
 No new T115 jobs started while X runs and the T114 Dec 20 noon refresh retains priority.
 
@@ -75,7 +79,3 @@ No new jobs or ready cards started during the live-X check. T114 threshold refre
 No ready cards started during this scheduled snapshot.
 
 [2026-12-19 19:16:34 +08:00] T117 thin-static retry makes step 1000 an interior output; 1/2-rank MPI PIDs 49716/63180. 16-rank admission pending at CPU cap. Piston wrapper awaits thin verdict. Report ws 043f6035. No real miss or handoff trigger.
-
-[2026-12-19 18:58:39 +08:00] T115 diagnostic X and T117 qualification X remain live. Latest budget t_ns: T115 83.99988, T117 83.99985. Four T095 WSL crown workers remain live.
-32 Windows PLUTO ranks. No imaging or benchmark workers observed. Host averaged 69.7% CPU (44.6/64 physical-core equivalents when scaled to the workstation's physical core count).
-Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
