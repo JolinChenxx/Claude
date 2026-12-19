@@ -2176,3 +2176,10 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - Shifted 15×1 (PID 44104) reached exactly 50 ns at step 18004 and exited 0, writing new DBLs 18–20. This is the first S-v1a dump-17 F history to complete its gate time.
 - 16×1 is at 56.60 ns (frame 57), continuing to 64 ns across frame 63.
 - Paired qualification (common-time fields, site audits, ledgers) runs once 16×1 passes 50 ns and 64 ns. F_L13_mC is at exactly 262 ns, so the T114 trigger (a) is still pending.
+
+## 2026-12-19 15:25 T114 trigger (a): F_L13_mC passes the 262 ns L12 divergence point
+- F_L13_mC reached 263 ns on the solver clock (235 exp) and is still running, with no divergence at the time where F_L12_mC crashed deterministically.
+- **Provisional reading.** The L12 crash at 262 ns behaves like an L12 resolution artefact, not a pinch-off singularity that persists under refinement. It is confirmed only once L13 runs well past 262 ns. F_L13 H_any tracks F_L12 up to 235 exp ns.
+- **Snapshot.** X_L13_mC at 461 ns (433 exp) still overlays X_L12.
+- **M2 figures.** The F panel switches to F_L13_mC (exp 150/210 frames). Later F frames still come from L11, and are labelled as such.
+- The 12-20 12:00 refresh, trigger (b), is still scheduled.
