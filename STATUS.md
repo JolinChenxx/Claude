@@ -1,3 +1,7 @@
+[2026-12-20 00:30:04 +08:00] T117 X restart, Gate 1 diagnostics and Amendment H writer live across 79 PLUTO ranks. Latest budget.csv t_ns: X 83.99985, legacy 25.99927, F15/F16 42.99982 each, H writer 25.99933.
+Host CPU averaged 57.7% (36.9/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
+T115 X finished at 90 ns and was already handed off in f2674de5. No new incoming handoff or ready T07x card.
+
 [2026-12-20 00:28:38 +08:00] T115 diagnostic X PID 58132 exited 0 at 90 ns, frame 90, step 70777. X handoff f2674de5; F already handed off in bcff9dfb.
 T114 threshold refresh complete. Dec 20 noon refresh pending, so no new T115 jobs or cards started. Items 3–5 remain open.
 
@@ -74,5 +78,3 @@ No new T115 jobs started while X runs and the T114 Dec 20 noon refresh retains p
 [2026-12-19 21:29:23 +08:00] T115 diagnostic X (post-phase) and T117 qualification X live, 16 PLUTO ranks each. Latest budget t_ns 84.99842 and 83.99985 respectively. T117 B-2 annulus workers and four T095 WSL crown processes active.
 Host CPU averaged 91.6% over three samples (58.6/64 physical-core equivalents). No imaging workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
-
-[2026-12-19 21:29:07 +08:00] T117 annulus advance reference M=64000 PID 61612 live, zero consecutive settled comparisons through M=32000. Hydro remains gated; no handoff until cap outcome. T115/T117 X untouched.
