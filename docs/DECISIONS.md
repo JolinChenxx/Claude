@@ -2194,3 +2194,13 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Old failure epochs.** Both (42.51152 and 42.84279 ns) are committed at the floor sites, and 45.13 ns is bracketed.
 - **Ledgers and fields.** Aggregate ledger closure ≤ 9.8e-14. The common dump 18 (44.9988 ns) is bitwise identical across the 16- and 15-rank layouts.
 - **Gap.** No frame-63 site rows at (12.75, 4.625); frame 64 is fully covered. It may be expected (a solid cell in frame 63) or an audit gap. astra 1219-I is asked to rule, give the trajectory disposition, and list what remains for G-6 requalification.
+
+## 2026-12-19 17:00 astra 1219-I: G-6C F trajectories PASS; card T117 (final-build requalification)
+- **PASS, no supplemental replay.** The old site (12.75, 4.625) µm is solid throughout frame 63. All 2,208 site RK records (552 steps × 2 stages × 2 sweeps) carry the internal-boundary bit. The absent source and thin-wall rows are correct for a solid cell: G-6B fills it silently. The wall-mask row-presence test has zero mismatches over 14,071 steps.
+- **Status for M2 §5.** Both corrected F restarts reached 50 ns. The 16-rank run continued to 64 ns and passed both RK stages across the former frame-63 failure. X and full common-build qualification remain open. S-v1a is unscored.
+- **Remaining:**
+  - X dump 33 → 90 ns on the final build;
+  - a genuinely shared inactive-face test;
+  - G-6A/B/D, G-5 and inherited G, and B/E, restart and balance requalification;
+  - then the fresh 800 ns ctrl and three dry arms, and the amendment F audit before scoring.
+- **Card T117.** Freeze the final build and launch X on it now (with rate audit). The T115 X stays as a diagnostic only. Run the shared-face test and the full requalification list. 800 ns waits for astra clearance.
