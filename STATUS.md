@@ -1,3 +1,5 @@
+[2026-12-19 19:16:34 +08:00] T117 thin-static retry makes step 1000 an interior output; 1/2-rank MPI PIDs 49716/63180. 16-rank admission pending at CPU cap. Piston wrapper awaits thin verdict. Report ws 043f6035. No real miss or handoff trigger.
+
 [2026-12-19 18:58:39 +08:00] T115 diagnostic X and T117 qualification X remain live. Latest budget t_ns: T115 83.99988, T117 83.99985. Four T095 WSL crown workers remain live.
 32 Windows PLUTO ranks. No imaging or benchmark workers observed. Host averaged 69.7% CPU (44.6/64 physical-core equivalents when scaled to the workstation's physical core count).
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
@@ -86,6 +88,3 @@ Both launches and shifted completion already handed off. Final qualification awa
 
 [2026-12-19 16:09:31 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 62.011562981985335 ns (post-phase wall epoch step 26363, frame 62). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (terminal wall epoch step 18004, frame 50).
 Both launches and shifted completion already handed off. Final qualification awaits the 64 ns endpoint. No ready cards started during this T116-only pass. T114 retains priority.
-
-[2026-12-19 15:59:33 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 61.311719123944471 ns (wall epoch step 25954, frame 61). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (terminal wall epoch step 18004, frame 50).
-Both launches and shifted completion already handed off. Paired qualification awaits the 64 ns endpoint. No ready cards started during this T116-only pass. T114 retains priority.
