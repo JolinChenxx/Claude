@@ -1,3 +1,7 @@
+[2026-12-19 08:56:13 +08:00] T115 X MPI PID 58132 running at wall epoch 84.134868468063516 ns (step 47623). Audited F comparison already handed off in bcff9dfb.
+T114 mode C X/F at 429/249 ns. F threshold 262 ns and Dec 20 noon refresh are pending. No new T115 jobs.
+T112 MPI PID 69836 running at wall epoch 84.478616619713904 ns. Existing monitor remains in place.
+
 [2026-12-19 08:54:02 +08:00] T115 independent G-6C design 1219-C pushed to ws 5c035c6d. Latest wall epochs T115 X 84.127172795469377 ns and T112 X 84.478056717968897 ns. Design only, no new cards or job changes.
 
 [2026-12-19 08:46 +08:00] T115 item 2 handed off at bcff9dfb: both audited F dump-17 replays reproduced the −46.50 J/m³ source failure. X PID 58132 still running, last checked at 84.091704 ns.
@@ -101,7 +105,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* c
 [2026-12-18 21:56:45 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 48.99940, dryF_pc_G 47.49913. T113 saved moving stencil and MPI endpoint checks passed.
 T095 WSL crown X/F 459/358 ns and mode C X/F 381.9091/227.9444 ns. 32 live PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled CPU 52.2% (33.4/64 core equivalents).
 Monitor exit 10 for unchanged budgets of two confirmed operator stops. No new actionable event, unacknowledged handoff, or ready T07* card.
-
-[2026-12-18 21:26:58 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 43.49918, dryF_pc_G 42.99975. T113 saved moving stencil and MPI endpoint checks passed.
-T095 WSL crown X/F at 456/357 ns and mode C X/F at 378.9305/226.9444 ns. 32 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled host CPU 84.7% (54.2/64 core equivalents).
-Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card.
