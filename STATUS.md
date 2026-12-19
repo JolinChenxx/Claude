@@ -1,3 +1,5 @@
+[2026-12-19 08:54:02 +08:00] T115 independent G-6C design 1219-C pushed to ws 5c035c6d. Latest wall epochs T115 X 84.127172795469377 ns and T112 X 84.478056717968897 ns. Design only, no new cards or job changes.
+
 [2026-12-19 08:46 +08:00] T115 item 2 handed off at bcff9dfb: both audited F dump-17 replays reproduced the −46.50 J/m³ source failure. X PID 58132 still running, last checked at 84.091704 ns.
 T114 refresh priority retained. T112 dryX_mC_G PID 69836 remains monitored. No new production runs.
 
@@ -103,7 +105,3 @@ Monitor exit 10 for unchanged budgets of two confirmed operator stops. No new ac
 [2026-12-18 21:26:58 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 43.49918, dryF_pc_G 42.99975. T113 saved moving stencil and MPI endpoint checks passed.
 T095 WSL crown X/F at 456/357 ns and mode C X/F at 378.9305/226.9444 ns. 32 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled host CPU 84.7% (54.2/64 core equivalents).
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card.
-
-[2026-12-18 21:22:25 +08:00] T094/T098 scheduled snapshot pushed in 25a87c64. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
-T095 X_L13 reached 456 ns (1432 warnings, Rsl PID 1201) and F_L13 reached 357 ns (598 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching process. Warning counts are 104, 0, 0 and 2 in report order.
-This scheduled pass covered read-only T094 and T095 monitoring. No task cards were started.
