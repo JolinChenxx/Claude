@@ -1,3 +1,7 @@
+[2026-12-19 19:59:10 +08:00] T115 diagnostic X and T117 qualification X live. Latest budget t_ns 83.99988 and 83.99985, respectively. T117 B-1 piston fixture live with no budget.csv found. Four T095 WSL crown workers live.
+48 Windows PLUTO ranks. No imaging or benchmark workers observed. Host CPU averaged 65.2% across three samples (41.7/64 physical-core equivalents).
+Monitor exit 10 flagged inactive T117 thin-v2 fixtures. No new actionable event, unacknowledged handoff, or ready card.
+
 [2026-12-19 19:58:41 +08:00] T117 B-1 preflight passed all eight regenerated masks. Frozen ideal binary reused; first MPI PID 69860 live, remaining cases cap-gated. Report ws f8323ac2. Both current X runs untouched; no handoff trigger.
 
 [2026-12-19 19:54:22 +08:00] T117 ruling 1219-J pushed to ws 8dd843da. Gate 3 open, analytic mask ties confirmed. Latest X epochs T115 84.487885365578393 ns and T117 84.320613592875063 ns. Review only, no cards started or jobs changed. Restored prior status entries from 55f16ebd after a truncated history.
@@ -82,6 +86,3 @@ T114 threshold refresh previously published. December 20 noon refresh retains pr
 [2026-12-19 16:59:05 +08:00] T117 final-build X requalification live (wall epoch 82.76035 ns, no budget.csv yet). T115 diagnostic X live (budget t_ns 83.99988 ns, wall epoch 84.45169 ns). T117 axial fixture requires a source-free rerun per origin/ws 138ad02b. T095 four WSL crown processes live without budget.csv.
 32 Windows PLUTO ranks, four WSL crown processes, zero imaging or benchmark workers. Host CPU sampled at 71.25% (~45.6/64 physical-core equivalents).
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x cards on origin/ws.
-
-[2026-12-19 16:56:29 +08:00] T117 final build frozen and X 70180 live with RKL audit. Diagnostic X 58132 remains live. Radial fixture 10248 exited 0; axial 45756 exited 1 at full-z-column guard. Handed off at ws 806cd67b.
-T117 later gates stopped at first miss. T114 Dec 20 noon retains priority.
