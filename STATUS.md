@@ -1,3 +1,6 @@
+[2026-12-19 13:27:23 +08:00] T115 X MPI PID 58132 live at wall epoch 84.391256977299165 ns (step 54309). Audited F already handed off in bcff9dfb.
+T114 F L13 PID 6982 live at 259 ns, below 262 ns. Dec 20 noon refresh pending. No new T115 jobs. T112 PID 69836 left running.
+
 [2026-12-19 13:23:49 +08:00] Scheduled T094/T095 read-only snapshot pushed on ws at eeafaae9. T094 all 18 final rows unchanged.
 T095 X_L13 at 525 ns (Rsl, PID 1201, 1590 warnings) and F_L13 at 406 ns (Rsl, PID 1202, 624 warnings). The four L12 runs logged 800 ns and had no active crown process.
 No cards started during the scheduled inspection.
@@ -91,6 +94,3 @@ T095 X/F at 514/397 ns and T114 mode C X/F at 438/252 ns. Four 8-thread crown wo
 T116 awaits reviewed G-6C.1 implementation before rerun. origin/ws 41c12162. Monitor exit 0. No ready T07 cards or new unacknowledged handoffs.
 
 [2026-12-19 10:23:55 +08:00] T116 independent ruling 1219-D pushed to ws c245277e. Keep 1e-3 and X to 90 ns. T116 awaits a dated, reviewed amendment before rerun. Latest epochs T115 X 84.291511742169916 ns and T112 X 84.499238167770983 ns. Review only, no job changes.
-
-[2026-12-19 10:17 +08:00] T116 dump-17 gate passed; stopped at sign-crossing accuracy failure (1.1424e-3 > 1e-3). Handoff b0884adb; no trajectories.
-T115 X PID 58132 at last sampled 84.284249 ns. Rate/dt report pushed f40939d2. T114 trigger duties retain priority.
