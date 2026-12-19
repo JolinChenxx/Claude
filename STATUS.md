@@ -1,3 +1,7 @@
+[2026-12-20 02:29:56 +08:00] T117 X restart, legacy control and Amendment H writer live (48 PLUTO ranks). Latest budget.csv t_ns: X 83.99985, legacy 35.49899, writer 40.49867.
+Host CPU sample: 47% (30.08/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event or incoming handoff. No ready T07x card.
+
 [2026-12-20 02:28:10 +08:00] T115 F and X handoffs verified on ws (bcff9dfb, f2674de5). F trial internal energy -46.50272035 J/m3 on both layouts. X MPI PID 58132 exited 0 at 90 ns.
 T117 X PID 70180 last reported at 84.45685 ns. No ready card started or T115 job launched. T114 threshold refresh delivered and noon refresh pending, so items 3-5 remain open.
 
@@ -79,5 +83,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x
 [2026-12-19 23:29:46 +08:00] T115 diagnostic X post-phase and T117 qualification X active at 16 PLUTO ranks each. Latest budget.csv t_ns is 85.99869 ns for T115 and 83.99985 ns for T117.
 Host CPU averaged 70.9% (45.4/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
-
-[2026-12-19 23:23:53 +08:00] T117 audit 1219-M pushed d203e205. Hold 800 ns pending X, balance and fixture closure. Latest X epochs T117 84.414520202619684 ns and T115 86.46990283945965 ns. Review only, no other cards or jobs started.
