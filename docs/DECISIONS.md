@@ -2250,3 +2250,10 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Advance reference.** Certified at M=64000 (32000/64000 consecutive passes). The last shell-mean changes are of order 1e-7.
 - **Retreat reference.** Certified at M=64000; changes of order 2.4e-6.
 - **Next.** The eight scored annulus cases on the frozen B-1 ideal executable.
+
+## 2026-12-19 23:15 B-2.1 annulus PASS; T117 fixture campaign complete; astra 1219-M launch audit
+- **Annulus.** All eight frozen annulus runs and their eight observation companions exited 0. All 12 fine/coarse ratios are ≤ 0.746, and the cylindrical ledgers pass. Amendment B Gate 3 is now complete: planar under B-1, annulus under B-2.1.
+- **Open items.**
+  - Full-domain production balance evidence.
+  - X dump 33 → 90 ns on the final build.
+- **astra 1219-M.** Audit the list against 1219-I §4, define how to close the balance gap, and decide whether the fresh 800 ns ctrl and the three dry arms may launch now in parallel, unscored until all items close.
