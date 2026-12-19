@@ -2134,3 +2134,11 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   3. A cold-wall companion check (wall heating only, no top-up).
 - These are booking and audit corrections within G-6C and G-5D. No threshold, rate or controller change, and no PREREG amendment needed.
 - **Then** item 5 (the pair exercise) on the real I/O and checkpoint paths. If everything passes, F launches without another review: 16×1 and 15×1 to ≥ 50 ns, and 16-rank to ≥ 64 ns across frame 63, each with site audits.
+
+## 2026-12-19 11:50 T116: 1219-F checks 1–4 pass; F trajectories launched on G-6C and both pass the old 42.51 ns abort
+- **Writer failure.** `fopen(...,"wbx")` is unsupported by this Windows CRT (errno 22). Replaced with a descriptor-level exclusive create (no truncation); format and semantics are unchanged. Early init failures now report the path, errno and strerror.
+- **Replay booking.** The fix is exact at both test clocks. The shifted partition is within 2.5e-16 of independent rational reconciliation.
+- **Default rejection audit.** One identical discard/retry row with tracing off and on; physics bitwise.
+- **Cold wall.** Heating only, to 200.93 K; closure 1e-29; E₈ = 2.2e-7.
+- **Item 5.** Real I/O, MPI straddle, fifth cover, no receiver, short stream, live laser and parcel with a forced retry, and native split read/write all pass.
+- **F trajectories** (clean production build, unscored): 16×1 (PID 51076) to 64 ns and shifted 15×1 (PID 72140) to 50 ns. Both have passed 42.51152 ns. 109C is at about 89.6% projected load.
