@@ -1,0 +1,1 @@
+1219-C design in results/S-v1a_gates/astra_1219C_G6C_spec.md recommends conservative local Heun substeps, one outer replay/parcel transaction and independent dump-17 refinement. Freeze the proposed numerical checks before testing. Design only.
