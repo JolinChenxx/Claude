@@ -1,0 +1,1 @@
+1219-J keeps B Gate 3 open. T110 already missed at 0.997537. Cadence halves correctly, but floating-point centre ties produce 41 irregular fine cover gaps versus 4 coarse. Register the exact integer mask before any rerun, retain 0.85 and all eight cases. See results/S-v1a_gates/astra_1219J_review.md.
