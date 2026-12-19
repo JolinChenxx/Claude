@@ -1,4 +1,8 @@
-﻿[2026-12-20 00:58:21 +08:00] T117 X PID 70180 at 84.438392983 ns, step 57577, frame 84. RKL step 57575 selected cap 1.093518785e-5 ns. Frames 85/86 pending, no exit or handoff.
+[2026-12-20 00:59:17 +08:00] T117 X restart, Gate 1 diagnostics and Amendment H writer live across 79 PLUTO ranks. Latest budget.csv t_ns: X 83.99985, legacy 28.49994, F15/F16 43.99984 each, H writer 29.99995.
+Host CPU averaged 52.42% (33.55/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x or newer card.
+
+[2026-12-20 00:58:21 +08:00] T117 X PID 70180 at 84.438392983 ns, step 57577, frame 84. RKL step 57575 selected cap 1.093518785e-5 ns. Frames 85/86 pending, no exit or handoff.
 
 [2026-12-20 00:57:37 +08:00] T117 H writer PID 53408 verified through 30.004 ns; 3473 ring epochs, max remap 3.691e-16. F16 PID 75312 and F15 PID 74616 matched parent prefixes through 44.410/44.254 ns. ws cd5f4a73. Matched read, restarts and companion await writer. Legacy PID 34348 and X PID 70180 untouched.
 
@@ -73,8 +77,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x c
 [2026-12-19 21:59:14 +08:00] T115 diagnostic X (post-phase) and T117 qualification X live with 16 PLUTO ranks each. Latest budget t_ns 85.99869 and 83.99985 respectively.
 Host CPU averaged 41% across three total-counter samples (26.2/64 physical-core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
-
-[2026-12-19 21:58:04 +08:00] T115 X MPI PID 58132 live at 86.136322710793763 ns, step 66653, frame 86 (post-phase). Audited F handed off in bcff9dfb.
-No new T115 jobs started while X runs and the T114 Dec 20 noon refresh retains priority.
-
-
