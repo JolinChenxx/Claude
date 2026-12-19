@@ -1,3 +1,7 @@
+[2026-12-20 01:22:45 +08:00] T094/T095 scheduled read-only snapshot. T094 range and direct-run final rows and exit codes unchanged.
+T095 Ubuntu-24.04: X_L13 573 ns, 1730 u.x warning lines, Rsl PID 1201. F_L13 442 ns, 656 warning lines, Rsl PID 1202. Four L12 runs at 800 ns with no matching process.
+This scheduled pass was limited to read-only monitoring, so no ready card was started.
+
 [2026-12-20 00:59:36 +08:00] T115 F and X already handed off in bcff9dfb and f2674de5. X exited 0 at 90 ns, step 70777.
 T117 X last observed at 84.438611498 ns, step 57597, frame 84.
 No new T115 jobs started while the T114 noon refresh is pending. Items 3–5 remain open.
@@ -75,5 +79,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x c
 [2026-12-19 22:10:38 +08:00] T117 B-2.1 advance certified at M=64000, retreat latest: ref_-1_16000 PID=28680 projected=54.19. Hydro waits for both certifications. Report pushed in 50899bca. T117 X PID 70180 and T115 X PID 58132 remain live.
 
 [2026-12-19 22:05:31 +08:00] T117 annulus ruling 1219-L at ws e361076e. Reference inconclusive, centre sampling identified. X latest wall epochs T115 86.218490226716668 ns and T117 84.385743906788548 ns. Review only, no other cards started or jobs changed.
-
-[2026-12-19 21:59:26 +08:00] T117 B-2 reference inconclusive at M=64000. Hydro guard prevented solver launches. Report and handoff pushed in 83cc9188. T117 X PID 70180 live at 84.382901 ns, step 53431, frame 84. T115 X PID 58132 live. Gate 3 awaits review.
