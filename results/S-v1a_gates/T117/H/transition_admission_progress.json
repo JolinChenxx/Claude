@@ -1,0 +1,28 @@
+{
+  "epochs": 8074,
+  "last": [
+    8073,
+    37.61264041152973,
+    3.691e-16
+  ],
+  "covers": 36,
+  "releases": 28,
+  "nonzero_Cu_admission": [
+    {
+      "step": 356,
+      "time": 21.022979022466938,
+      "r": 4.25,
+      "z": 0.125,
+      "order": "hydro-first",
+      "covers": 1,
+      "releases": 1,
+      "file": "source_cell_audit_0.csv",
+      "rho_Cu_code": 0.012048431187061882,
+      "volume_m3": 3.3379421944391536e-18,
+      "owner_cell": [
+        11,
+        3
+      ]
+    }
+  ]
+}
