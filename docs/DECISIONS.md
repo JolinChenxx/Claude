@@ -2094,3 +2094,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - Design: Heun local substeps at the open floor, with rates re-evaluated at each stage (wall, radiation, Hertz–Knudsen) and identical transfer weights. Replay, parcels and optics stay at the outer call. Fails closed. No floor and no mass cap.
 - The proposed thresholds are frozen into PREREG G-6C (sha256 prefix 2a3e7acf1d3df42c) before any implementation.
 - Card T116 (Codex): implement G-6C with the §5 local verification first (items 1–4), then the F dump-17 restarts and the extended F run. Engineering only, unscored in M2, below T114 in priority. M2 remains tier 2.
+
+## 2026-12-19 10:25 T116: dump-17 fixed locally; sign-crossing accuracy miss sent to astra 1219-D
+- **Dump-17 local gate passes.** The old path reproduces −46.50272035 J/m³. With the new Heun integration the final internal energy is +650.1 J/m³ (T 1521 K), with 615 accepted and 0 rejected substeps. It agrees with the midpoint reference to 7.3e-5.
+- **Rate cases.** 7 of 8 pass. The **condensation sign crossing fails** with a scaled effusion-energy error of 1.142e-3 against the frozen 1e-3; the mass error is within the limit. It stops there under the frozen rules, and no threshold is changed.
+- Sent to astra 1219-D to choose between an algorithmic amendment for switch handling (G-6C.1, threshold kept) and an independently justified respecification. Nothing is rerun before that ruling.
+- **T115 X.** It is past 84.066 ns, but runs at 0.068 ns/h (dt about 5.5e-5 ns), roughly 84 h to 90 ns. astra 1219-D is also asked whether the dt collapse is physical and whether the 90 ns gate is feasible.
