@@ -1,3 +1,5 @@
+[2026-12-19 17:10:31 +08:00] T117 waits on the already handed-off common-table slab miss (1.55422 vs 3.5, confirmed at 16 ranks). Later gates paused per card. Final X 70180 live at 83.78150 ns, step 46671, frame 84; diagnostic X 58132 live. No launch or duplicate handoff.
+
 [2026-12-19 17:09:46 +08:00] T117 shared-face, RKL/fatal, G-1 and cold expansion passed. Common-table stiff slab missed 3.5 (1.554218861 at 1/16 ranks); later gates paused and evidence pushed through 8d532105.
 T115 X PID 58132 at 84.454431264700034 ns (step 59737, frame 84); T117 X PID 70180 at 83.756202062526071 ns (step 46657, frame 84).
 T114 threshold refresh previously published. December 20 noon refresh retains priority. No new T115 jobs or unrelated ready cards started in this scoped pass.
@@ -95,7 +97,3 @@ Both launches already handed off. Final audit awaits the 16-rank endpoint. No ca
 
 [2026-12-19 14:29:17 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 52.301574139461941 ns (step 19526, frame 52) | F_15_50ns MPI PID 44104 live at 49.518133111773118 ns (step 17695, frame 50).
 Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
-
-[2026-12-19 14:29:02 +08:00] PlasmaPlume heartbeat. Host CPU averaged 57.6% over five samples (36.8/64 core-equivalents). 63 Windows PLUTO ranks and four WSL crown workers live. No imaging or benchmark workers observed.
-Budget t_ns: T112 dryX_mC_G 87.99847, T115 X restart 83.99988, T116 F 16/15 ranks 51.99867/48.99879. WSL crown logs: T095 X/F 530/410 ns, T114 mode C X/F 457/260 ns.
-Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07* card.
