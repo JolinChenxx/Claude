@@ -1,0 +1,66 @@
+{
+  "epochs": 258,
+  "max_relative_ring_volume_error": 0.0,
+  "max_remap": 2.471e-16,
+  "changes": [
+    {
+      "step": 181,
+      "time": 16.998081924899292,
+      "covers": 1,
+      "releases": 0,
+      "order": "source-first",
+      "frame": 17
+    },
+    {
+      "step": 183,
+      "time": 17.257624114430207,
+      "covers": 1,
+      "releases": 1,
+      "order": "source-first",
+      "frame": 17
+    },
+    {
+      "step": 194,
+      "time": 18.542424068634446,
+      "covers": 1,
+      "releases": 1,
+      "order": "hydro-first",
+      "frame": 19
+    },
+    {
+      "step": 196,
+      "time": 18.757169745829614,
+      "covers": 1,
+      "releases": 1,
+      "order": "hydro-first",
+      "frame": 19
+    }
+  ],
+  "terminal": [
+    257.0,
+    19.78072529857744,
+    20.0,
+    0.0,
+    -0.006482417539253725,
+    0.7734271130697828,
+    0.0,
+    0.0,
+    0.0,
+    4.0,
+    3.0,
+    0.0,
+    0.0,
+    0.0,
+    2.471e-16,
+    4.0,
+    1079999999.53125,
+    0.0,
+    0.0,
+    0.0,
+    1.5,
+    1.03125,
+    0.0,
+    0.0,
+    1.0
+  ]
+}
