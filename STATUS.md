@@ -1,4 +1,6 @@
-﻿[2026-12-19 22:10:38 +08:00] T117 B-2.1 advance certified at M=64000, retreat latest: ref_-1_16000 PID=28680 projected=54.19. Hydro waits for both certifications. Report pushed in 50899bca. T117 X PID 70180 and T115 X PID 58132 remain live.
+﻿[2026-12-19 22:26:37 +08:00] T117 X MPI PID 70180 live at 84.394099479 ns, step 54128, frame 84. RKL audit step 54114 selected cap 1.538201564e-5 ns. Frames 85/86 pending. T115 MPI PID 58132 live. No qualification batch action in this X monitoring pass.
+
+[2026-12-19 22:10:38 +08:00] T117 B-2.1 advance certified at M=64000, retreat latest: ref_-1_16000 PID=28680 projected=54.19. Hydro waits for both certifications. Report pushed in 50899bca. T117 X PID 70180 and T115 X PID 58132 remain live.
 
 [2026-12-19 22:05:31 +08:00] T117 annulus ruling 1219-L at ws e361076e. Reference inconclusive, centre sampling identified. X latest wall epochs T115 86.218490226716668 ns and T117 84.385743906788548 ns. Review only, no other cards started or jobs changed.
 
@@ -75,8 +77,5 @@ Monitor exit 10 flagged inactive T117 thin-v2 fixtures. No new actionable event,
 [2026-12-19 19:29:46 +08:00] T115 X restart t_ns=8.399988e+001. T117 frozen X restart t_ns=8.399985e+001, with B/E ideal-piston fixtures running and no budget.csv for those fixtures.
 64 PLUTO ranks / 64 physical cores. Host CPU 89% across 128 logical processors. No imaging or benchmark workers observed.
 Monitor exit 0. No ready T07x card or new unacknowledged handoff.
-
-[2026-12-19 19:27:51 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.48364663813156 ns, step 63164, frame 84. F comparison already handed off in bcff9dfb.
-No new jobs or ready cards started during the live-X check. T114 threshold refresh is published and the Dec 20 noon refresh retains priority.
 
 
