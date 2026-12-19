@@ -35,6 +35,8 @@ typedef struct {
   const double *prefix;
   unsigned prefix_count;
   LipFloorProblem *tail_problem;
+  const double *invalid_h;
+  unsigned terminal_seen;
 } Fixture;
 
 static const char *validate(void *context, const LipFloorState *state, double *temperature, double *internal)
@@ -62,7 +64,7 @@ static double fixed(void *context, unsigned accepted, double elapsed)
   Fixture *fixture = context;
   if (fixture->prefix)
     return accepted < fixture->prefix_count ? fixture->prefix[accepted] :
-      fixture->tail_problem->interval-elapsed;
+      fixture->invalid_h ? *fixture->invalid_h : fixture->tail_problem->interval-elapsed;
   return accepted == 0 ? 0.9375 : accepted == 1 && fixture->retry ? 0.0625 : 0.03125;
 }
 
@@ -72,7 +74,13 @@ static int record(void *context, const char *status, const char *reason, int sta
 {
   Fixture *fixture = context;
   (void)reason; (void)stage; (void)s; (void)state; (void)out;
-  (void)update; (void)summary; (void)H; (void)laser;
+  (void)update; (void)H; (void)laser;
+  if (strcmp(status,"terminal") == 0) {
+    if (!summary || summary->attempted != 2 || summary->accepted != 2 || summary->rejected) return 1;
+    fixture->terminal_seen++;
+    puts("invalid clock proposal: terminal before third Euler attempt");
+    return fflush(stdout);
+  }
   if (strcmp(status,"accepted-stage-0") == 0) {
     if (fixture->count == 536) return 1;
     fixture->times[fixture->count++] = h;
@@ -135,6 +143,21 @@ static int tie_retry(double H, const double *prefix)
   return 0;
 }
 
+static int invalid_trial(double H, const double *prefix, double h)
+{
+  const LipFloorState entry = {{1.0,0.25,0.0,0.0,1000.0}};
+  Fixture fixture = {.prefix=prefix,.prefix_count=2,.invalid_h=&h};
+  LipFloorProblem problem = {&fixture,H,1.0,validate,rates,record,NULL,fixed};
+  fixture.tail_problem = &problem;
+  LipFloorResult result;
+  memset(&result,0x5a,sizeof result);
+  unsigned char before[sizeof result];
+  memcpy(before,&result,sizeof before);
+  const char *reason = lip_floor_integrate(&problem,&entry,&result);
+  return !reason || strcmp(reason,"source time cannot advance") != 0 ||
+         fixture.terminal_seen != 1 || memcmp(&result,before,sizeof before);
+}
+
 static int ties(void)
 {
   const double H = 0x1.6849b86a12b9dp-46;
@@ -154,6 +177,9 @@ static int ties(void)
     double next,error;
     if (!lip_floor_advance_clock(H,S,-u/2,R,invalid[n],flags[n],&next,&error)) return 1;
   }
+  if (invalid_trial(H,above,invalid[0]) || invalid_trial(H,above,invalid[1]) ||
+      invalid_trial(H,above,NAN) || invalid_trial(H,above,0.0) ||
+      invalid_trial(H,above,DBL_TRUE_MIN)) return 1;
   for (int sign=-1;sign<=1;sign+=2)
     if (!lip_floor_coverage_ok(H,H+sign*11*u) || lip_floor_coverage_ok(H,H+sign*12*u)) return 1;
   puts("ties, true violations and symmetric predicate passed");

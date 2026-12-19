@@ -258,3 +258,14 @@ The integrator computes the binary64 remainder once per accepted prefix and recl
 | Near-end retry and zero-RHS regression | Accepted partition, clock and committed physics matched the clean retry control. Zero-RHS identity and closure passed. |
 
 Exact sums used Python Fraction on raw binary64 words from the scheduler fixture (PID 47692). The first test build hit MinGW's legacy printf format support, and the ANSI hex formatter also printed tiny nonzero values as zero. Raw binary64 output resolved the fixture reporting issue. Production arithmetic was the same in the passing rerun. Logs: D:/sim_tools/T116/clock_h.log and D:/sim_runs/T116/clock_1219h/lengths.log.
+
+The expanded arithmetic rerun flushed five invalid full-integrator trials before a third Euler attempt and preserved the caller's result buffer. The injected rejection of the positive tie remainder matched the clean half-step partition, both raw clock words and physical outputs.
+
+| 1219-H native gate | Evidence |
+|---|---|
+| Serial matching and split checkpoints | Writer/read fields and clocks matched bitwise. Split write and split read matched their continuous controls. |
+| Two-rank control and valid straddle | MPI PIDs 48724 and 48716 exited 0. Global (29,3) accepted the third length, 5.1849171604136135e-15 s, with exact residual +½ ulp. Both rank ledgers committed. The three (9,4) ring contributions independently matched writer payloads within 1e-12, including exactly zero impulse. |
+| Expected failures | Fifth cover PID 61964, no receiver PID 70596 and short stream PID 21960 each exited 1 with the intended reason. The fifth-cover ledgers ended at step 4 before failure at step 5. The other two failures committed no source rows. |
+| Affected refinement and smooth order | Both dump-17 layouts and all ten registered rates passed G-6C.2. Smooth wall relaxation ratios were 4.09606 and 4.04745. |
+
+Raw native results: D:/sim_runs/T116/h_pair_native and h_pair_geometry. Scheduler logs: D:/sim_tools/T116/h_chain.log.
