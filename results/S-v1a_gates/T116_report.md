@@ -24,3 +24,22 @@ The paired thin/local NEC floor path is wired into `LipSource`. The changes stag
 | Closure and layout | Raw vectors and transfer records identical; maximum energy residual 1.75e−10 J/m³, other residuals in the linked log |
 
 [Fixture transcript](T116_dump17_local.txt). Task Scheduler build PID 34464, fixture PIDs 49260 and 60300, all exited 0. Earlier reconstruction-only fixture PIDs 28776 and 71768 also exited 0. Items 2–4 and the astra handoff are pending.
+
+## §5 case list — stopped at first accuracy failure
+
+**Blocked:** the condensation sign-crossing case exceeds the frozen maximum scaled error of 1e−3. The independent midpoint reference itself converged. No retry with altered parameters or thresholds.
+
+| Case | Accepted/rejected | Maximum scaled error | Result |
+|---|---:|---:|---|
+| Mixed wall heating | 42/0 | 2.521053e−5 | Within limit |
+| Mixed wall cooling | 22/0 | 9.529163e−4 | Within limit |
+| Nearly pure Cu, positive removal | 1/0 | 8.016267e−7 | Within limit |
+| Hot/high kinetic | 3/0 | 3.005619e−5 | Within limit |
+| Cold gas, radiation limiting | 1/0 | 0 | Within limit; zero debit, two stage limits |
+| Warm unbounded radiation | 1/0 | 1.005048e−10 | Within limit |
+| Evaporation veto | 1/0 | 5.645902e−16 | Within limit; exact zero removal |
+| Condensation sign crossing | 60/0 | **1.142399349e−3** | **FAIL** |
+
+At the failing point (ρ = 0.00064997309404 kg/m³, Y = 0.5, T₀ = 900 K, Ts = 1800 K, H = 2.960427142e−13 s), the raw removal rate switches from zero to positive. The last two midpoint max changes were 5.704147e−6 and 4.989631e−7 (N=512/1024). Heun thermal/total condensation energy is 0.0003649621431 J/m³ versus 0.0003645456864 J/m³; kinetic removal is exactly zero. Mass removal is within the limit (9.880246e−4 scaled); energy is not. No stage was rejected.
+
+[Rate-case transcript](T116_rate_cases.txt). Task Scheduler build PID 72460, fixture PID 72720 (exit 1). The supported >half-Cu case, refinement/order, closure/failure injection, pair exercise and all trajectories were not run. T115 X was left running. No scoring, threshold changes or G-6C trajectory launch.

@@ -100,6 +100,69 @@ static int dump17_reference(LipFloorPVTE *floor, const LipFloorState *entry, dou
   return max_error > 1e-3;
 }
 
+static int run_local_rate_cases(const LipFloorPVTE *prototype)
+{
+  const struct {
+    const char *name;
+    double density, fraction, temp, surface, speed, duration;
+    int wall, condense, veto, wall_time;
+  } cases[] = {
+    {"mixed_wall_heating",1.0,0.25,900.0,1800.0,0.0,0.5,1,0,0,1},
+    {"mixed_wall_cooling",1.0,0.50,2600.0,1500.0,0.0,0.5,1,0,0,1},
+    {"nearly_pure_positive_removal",1.0,1.0-1e-10,3500.0,900.0,0.0,1e-12,0,1,0,0},
+    {"hot_high_kinetic",1.0,0.90,8000.0,1100.0,4e4,1e-12,1,1,0,0},
+    {"cold_radiation_limit",1.0,0.10,200.0,900.0,0.0,1e-9,0,0,0,0},
+    {"warm_radiation_unlimited",1.0,0.50,4000.0,900.0,0.0,1e-9,0,0,0,0},
+    {"evaporation_veto",1.0,0.99,3500.0,900.0,0.0,1e-12,0,1,1,0},
+    {"condensation_crossing",0.0,0.50,900.0,1800.0,0.0,1.0,1,1,0,1}
+  };
+  for (size_t idx=0;idx<sizeof cases/sizeof *cases;idx++) {
+    LipFloorPVTE floor = *prototype;
+    memset(floor.preserved,0,sizeof floor.preserved);
+    floor.wall_enabled = cases[idx].wall;
+    floor.condensation_enabled = cases[idx].condense;
+    floor.evaporation_veto = cases[idx].veto;
+    floor.surface_temperature = cases[idx].surface;
+    const double fraction = cases[idx].fraction;
+    double density = cases[idx].density;
+    if (density == 0.0) {
+      const double gas_constant = 1.380649e-23/(63.546*1.66053906660e-27);
+      const double midpoint = 0.5*(cases[idx].temp+cases[idx].surface);
+      const double psat = g_inputParam[P_AMB]*exp((g_inputParam[DROP_LV]/gas_constant)*
+                           (1.0/g_inputParam[COND_TB]-1.0/cases[idx].surface));
+      density = psat/(gas_constant*fraction*sqrt(midpoint*cases[idx].surface));
+    }
+    const double speed = cases[idx].speed;
+    const double internal0 = density*lip_eos_e(&lip_eos,density,cases[idx].temp,fraction);
+    const LipFloorState entry = {{density,density*fraction,density*speed,-0.5*density*speed,
+                                internal0+0.625*density*speed*speed}};
+    LipFloorRates rates = {0}, final_rates = {0};
+    double temperature, internal, entry_temperature, entry_internal;
+    print("T116 case %s rho=%.17g Y=%.17g T=%.17g Ts=%.17g\n",
+          cases[idx].name,density,fraction,cases[idx].temp,cases[idx].surface);
+    if (lip_floor_pvte_validate(&floor,&entry,&entry_temperature,&entry_internal) ||
+        lip_floor_pvte_rates(&floor,&entry,entry_temperature,entry_internal,&rates)) return 1;
+    const double interval = cases[idx].duration*(cases[idx].wall_time ? rates.wall_time : 1.0);
+    const LipFloorProblem problem = {&floor,interval,0.0,lip_floor_pvte_validate,lip_floor_pvte_rates,NULL};
+    LipFloorResult result;
+    const char *why = lip_floor_integrate(&problem,&entry,&result);
+    if (why) { print("T116 case %s failed: %s\n",cases[idx].name,why); return 1; }
+    if (lip_floor_pvte_validate(&floor,&result.state,&temperature,&internal) ||
+        lip_floor_pvte_rates(&floor,&result.state,temperature,internal,&final_rates)) return 1;
+    print("T116 case %s interval=%.17g accepted=%u rejected=%u initial_D=%.17g final_D=%.17g limited=%u\n",
+          cases[idx].name,interval,result.accepted,result.rejected,rates.removal,final_rates.removal,result.limited_stages);
+    if ((!floor.condensation_enabled || floor.evaporation_veto) &&
+        result.transfer[LIP_FLOOR_MASS] != 0.0) return 1;
+    if (strcmp(cases[idx].name,"condensation_crossing") == 0 &&
+        (rates.removal != 0.0 || final_rates.removal <= 0.0)) return 1;
+    if (strcmp(cases[idx].name,"cold_radiation_limit") == 0 &&
+        (result.transfer[LIP_FLOOR_RAD] != 0.0 || result.limited_stages == 0)) return 1;
+    if (dump17_reference(&floor,&entry,0.0,interval,&result,temperature,internal,
+                         entry_temperature,entry_internal)) return 1;
+  }
+  return 0;
+}
+
 int lip_floor_dump17_fixture(void)
 {
   LipFloorPVTE floor = {0};
@@ -116,6 +179,7 @@ int lip_floor_dump17_fixture(void)
   floor.wall_enabled = floor.condensation_enabled = 1;
   floor.conductivity_field = lip_table_field(&lip_opt,"kappa");
   floor.radiation_field = lip_table_field(&lip_opt,"nec_thin");
+  if (getenv("T116_RATE_CASES")) return run_local_rate_cases(&floor);
   entry.u[LIP_FLOOR_RHO] = floor.preserved[RHO]*LIP_RHO_SI;
   entry.u[LIP_FLOOR_CU] = floor.preserved[TRC]*LIP_RHO_SI;
   entry.u[LIP_FLOOR_PR] = floor.preserved[MX1]*LIP_RHO_SI*LIP_VEL_SI;
