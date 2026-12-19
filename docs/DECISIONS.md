@@ -2214,3 +2214,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - On the final build the common-table stiff slab gives an L∞ ratio of 1.5542 in serial and at 16 ranks, identical to T113. The smooth eigenmode test passed on the same build.
 - Under the registered G-5 slab rule this is recorded as a regime property, not a defect. The 3.5 miss stays in the record.
 - T117 resumes the remaining gates. Already passed on the final build: G-1 guards, cold expansion, shared inactive faces, RKL counts 2–65, transport, smooth order, and the fatal audits.
+
+## 2026-12-19 19:50 T117 slow-advance piston L1 ratio 0.993 > 0.85; pre-existing; astra 1219-J
+- **Final G-6 build.** Thin static passed. Of the eight piston cases, three motion/cadence pairs pass the B convergence limit (0.771, 0.607, 0.581). The slow-cadence advance gives a fine/coarse density L1 of 0.9933 against 0.85.
+- **Not a G-6 regression.** The T113 G-5 CSV has the same case at 0.9975; the ratio was never evaluated at the time. The gap is in qualification bookkeeping, not new behaviour.
+- **Next.** astra 1219-J rules on whether 0.85 was ever met, the mechanism (a cadence or staircase error that does not converge with Δx?), and the disposition under the no-post-hoc rule. T117 later gates are held until the ruling.
