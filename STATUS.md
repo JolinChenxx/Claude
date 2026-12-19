@@ -1,3 +1,7 @@
+[2026-12-20 03:24:15 +08:00] T094/T095 read-only snapshot at 03:23:05 +08:00 pushed to ws (d43cd84c). T094 final rows and exit codes unchanged.
+T095 X_L13 579 ns (PID 1201, 1757 u.x warnings) and F_L13 449 ns (PID 1202, 662 warnings) live. All four listed L12 runs end at 800 ns and have no active PID.
+Scheduled inspection only. No card started.
+
 [2026-12-20 02:59:57 +08:00] T117 X restart, legacy control and Amendment H writer live (48 PLUTO ranks). Latest budget.csv t_ns values were 83.99985, 37.49923 and 43.49909, respectively.
 Host CPU averaged 50.04% (32.03/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0 on verification. No new actionable event, unacknowledged handoff or ready T07x card.
@@ -83,5 +87,3 @@ Host CPU averaged 13.3% (8.5/64 physical-core equivalents). Four T095 WSL crown 
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
 
 [2026-12-19 23:57:24 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 89.065814443270853 ns, step 70402, frame 89. F comparison handed off in bcff9dfb. T114 threshold handled and noon refresh not due. This pass ends with X live, so no new T115 jobs started.
-
-[2026-12-19 23:56:39 +08:00] T117 X PID 70180 live at 84.424827525 ns, step 56396, frame 84. RKL step 56391 selected cap 1.208080429e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live.
