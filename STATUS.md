@@ -1,3 +1,5 @@
+﻿[2026-12-19 22:10:38 +08:00] T117 B-2.1 advance certified at M=64000, retreat latest: ref_-1_16000 PID=28680 projected=54.19. Hydro waits for both certifications. Report pushed in 50899bca. T117 X PID 70180 and T115 X PID 58132 remain live.
+
 [2026-12-19 22:05:31 +08:00] T117 annulus ruling 1219-L at ws e361076e. Reference inconclusive, centre sampling identified. X latest wall epochs T115 86.218490226716668 ns and T117 84.385743906788548 ns. Review only, no other cards started or jobs changed.
 
 [2026-12-19 21:59:26 +08:00] T117 B-2 reference inconclusive at M=64000. Hydro guard prevented solver launches. Report and handoff pushed in 83cc9188. T117 X PID 70180 live at 84.382901 ns, step 53431, frame 84. T115 X PID 58132 live. Gate 3 awaits review.
@@ -77,4 +79,4 @@ Monitor exit 0. No ready T07x card or new unacknowledged handoff.
 [2026-12-19 19:27:51 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.48364663813156 ns, step 63164, frame 84. F comparison already handed off in bcff9dfb.
 No new jobs or ready cards started during the live-X check. T114 threshold refresh is published and the Dec 20 noon refresh retains priority.
 
-[2026-12-19 19:26:10 +08:00] T117 X PID 70180 live at 84.301774 ns, step 50003, frame 84. Step 50000 sampled dt 3.5647e-5 ns and 63 RKL stages. Frames 85/86 pending; diagnostic PID 58132 live. No exit or handoff.
+
