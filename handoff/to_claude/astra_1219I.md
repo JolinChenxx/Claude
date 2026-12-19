@@ -1,0 +1,1 @@
+1219-I PASS for both F trajectories, no supplemental replay. F_16_64ns/pluto.2.log:53406–55622 contains all 2,208 frame-63 site RK rows with bit 32 set. Gas rows resume at 27221. G-6B shared-face testing, X, full requalification and 800 ns pairs remain open. See results/S-v1a_gates/astra_1219I_review.md.
