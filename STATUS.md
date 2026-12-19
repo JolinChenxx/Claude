@@ -1,4 +1,7 @@
-﻿[2026-12-20 03:27:35 +08:00] T117 X PID 70180 at 84.467893987 ns, step 60571, frame 84. RKL step 60552 selected 8.961776984e-6 ns. Frames 85/86 and exit pending.
+[2026-12-20 03:28:43 +08:00] T115 F and X already handed off. Verified F trial internal energy -46.50272035 J/m3 on both layouts and X PID 58132 exit 0 at 90 ns, wall step 70777.
+T114 threshold refresh delivered and noon refresh pending. No T115 jobs or ready card started. T112 latest budget sample 98.49913 ns.
+
+[2026-12-20 03:27:35 +08:00] T117 X PID 70180 at 84.467893987 ns, step 60571, frame 84. RKL step 60552 selected 8.961776984e-6 ns. Frames 85/86 and exit pending.
 
 [2026-12-20 03:27:00 +08:00] T117 H writer PID 53408 exited 0 at 46 ns, sealed all 32 files; matched reader PID 67308 live at 23.527807413 ns. Early overlap checks pass. ws b8629bc9. Restarts/control ledger await reader; X 70180 and legacy 34348 untouched.
 
@@ -83,7 +86,3 @@ T114 threshold refresh complete. Dec 20 noon refresh pending, so no new T115 job
 [2026-12-20 00:15:04 +08:00] T117 1219-N review d046aa58. Gate 1 held for ambient release and same-clock cover loss. T117 X 84.42939 ns, T115 diagnostic X reached 90 ns. Legacy/F16/F15 diagnostics at 23.962/42.838/42.800 ns. Diagnosis only, no new jobs or cards.
 
 [2026-12-20 00:07:52 +08:00] T117 Gate 1 miss: real unfunded legacy ambient release at 17.257624114 ns, step 183. Handoff ws ee9addaf. Qualification continuation paused. Existing diagnostics 34348/75312/74616 and X PIDs 70180/58132 left running. 800 ns remains held.
-
-[2026-12-20 00:06:28 +08:00] T117 1219-M Gate 1 observer started: legacy write diagnostic 34348, F16 75312, F15 74616. ws f03d2ce7. Legacy latest sampled at 12.74 ns. Closure and identity pending. X MPI PIDs 70180 and 58132 live.
-
-
