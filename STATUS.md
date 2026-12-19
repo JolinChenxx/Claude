@@ -1,4 +1,7 @@
-﻿[2026-12-19 22:56:33 +08:00] T117 X PID 70180 running at 84.405111684 ns, step 54878, frame 84. RKL step 54874 selected cap 1.404974287e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live. No new milestone or handoff.
+[2026-12-19 22:57:22 +08:00] T115 X MPI PID 58132 live at 86.421034590406279 ns, step 68156, frame 86 (post-phase). Audited F already handed off in bcff9dfb.
+T114 threshold refresh is complete and the Dec 20 noon refresh retains priority. No new T115 jobs started while X is running.
+
+[2026-12-19 22:56:33 +08:00] T117 X PID 70180 running at 84.405111684 ns, step 54878, frame 84. RKL step 54874 selected cap 1.404974287e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live. No new milestone or handoff.
 
 [2026-12-19 22:41:18 +08:00] T117 B-2.1 both references certified at M=64000; retreat evidence pushed in 87db8ec3. Hydro batch running; MPI PIDs 31796, 47644, 58132, 59352, 70180 (including X PIDs 70180 and 58132). Observation runs and scoring pending.
 
@@ -73,9 +76,3 @@ T115 F comparison already handed off in bcff9dfb. No new jobs or cards started d
 T115 F comparison previously handed off in bcff9dfb. No card started on this pass. T114 threshold refresh is published and the Dec 20 noon refresh remains pending.
 
 [2026-12-19 19:59:17 +08:00] T117 X PID 70180 live at 84.323936 ns, step 50699, frame 84. Complete RKL audit at step 50690 selects cap 0.00002874220575 ns. Frames 85/86 pending; T115 PID 58132 live. No exit or handoff.
-
-[2026-12-19 19:59:10 +08:00] T115 diagnostic X and T117 qualification X live. Latest budget t_ns 83.99988 and 83.99985, respectively. T117 B-1 piston fixture live with no budget.csv found. Four T095 WSL crown workers live.
-48 Windows PLUTO ranks. No imaging or benchmark workers observed. Host CPU averaged 65.2% across three samples (41.7/64 physical-core equivalents).
-Monitor exit 10 flagged inactive T117 thin-v2 fixtures. No new actionable event, unacknowledged handoff, or ready card.
-
-
