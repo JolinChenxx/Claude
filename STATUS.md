@@ -1,3 +1,5 @@
+[2026-12-19 20:56:21 +08:00] T117 X PID 70180 live at 84.356075 ns, step 52008, frame 84. RKL audit at step 51999 selects cap 0.00002130563754 ns. Frames 85/86 pending; diagnostic PID 58132 live. No exit or handoff.
+
 [2026-12-19 20:45:53 +08:00] T117 B-1 all eight solver runs exited 0. All 12 L1 ratios pass; slow-advance density 0.638440 vs 0.85. Analyzer recovered offline, report ws 270f133c. Remaining B/E gates open; no handoff trigger. Both X runs untouched.
 
 [2026-12-19 20:29:14 +08:00] T115 diagnostic X and T117 qualification X live. Latest budget t_ns 83.99988 and 83.99985, respectively. Two T117 B-1 MPI fixtures live without budget.csv.
@@ -79,6 +81,3 @@ Items 3–5 deferred during the live X check. T114 noon refresh retains priority
 [2026-12-19 17:28:45 +08:00] T115 diagnostic X and T117 requalification X/F are live. Latest budget t_ns: T115 X 83.99988, T117 X 83.99985, T117 inherited F 43.49965. T095 has four live WSL crown processes without budget.csv.
 48 Windows PLUTO ranks across three MPI runs. No imaging or benchmark workers observed. Host CPU sampled at 79% (50.6/64 physical-core equivalents).
 Monitor exit 0. No new actionable event or unacknowledged handoff found. No ready T07x cards on origin/ws.
-
-[2026-12-19 17:27:02 +08:00] T115 X MPI PID 58132 live at post-phase 84.458460051488615 ns, step 60172, frame 84. F dump-17 comparison already handed off.
-T114 Dec 20 noon refresh retains priority. No new jobs or unrelated ready cards started during this scoped pass.
