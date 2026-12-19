@@ -1,3 +1,5 @@
+﻿[2026-12-20 06:56:56 +08:00] T117 H observer PID 20108 passed mask/identity to 35.15268 ns and balances to 35.16682 ns. First switch 44356 matched phase-1 rows/DBLs to 30.43326 ns. ws 75c77aca. Terminal checks and later restarts pending; X 70180 untouched.
+
 [2026-12-20 06:39:30 +08:00] T115: verified published F and X handoffs. F trial internal energy -46.50272035 J/m3 on both layouts. X PID 58132 exited 0 at 90 ns, step 70777.
 T117 X PID 70180 wall epoch 84.812147195 ns. H control PID 20108 and switch restart PID 44356 live.
 Monitor exit 0. No new T115 jobs started. Items 3-5 await the T114 noon refresh.
@@ -86,6 +88,4 @@ T114 threshold refresh delivered and noon refresh pending. No T115 jobs or ready
 T095 X_L13 579 ns (PID 1201, 1757 u.x warnings) and F_L13 449 ns (PID 1202, 662 warnings) live. All four listed L12 runs end at 800 ns and have no active PID.
 Scheduled inspection only. No card started.
 
-[2026-12-20 02:59:57 +08:00] T117 X restart, legacy control and Amendment H writer live (48 PLUTO ranks). Latest budget.csv t_ns values were 83.99985, 37.49923 and 43.49909, respectively.
-Host CPU averaged 50.04% (32.03/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor exit 0 on verification. No new actionable event, unacknowledged handoff or ready T07x card.
+
