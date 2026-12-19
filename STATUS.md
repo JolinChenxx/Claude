@@ -1,4 +1,8 @@
-﻿[2026-12-20 04:57:18 +08:00] T117 X PID 70180 at 84.483809742 ns, step 62444, frame 84. Complete RKL row step 62437 selected 8.083520374e-6 ns. Frames 85/86 and exit pending.
+[2026-12-20 04:58:41 +08:00] T115 F and X handoffs verified on origin/ws. F reproduced -46.50272035 J/m3 on both layouts. X PID 58132 exited 0 at 90 ns, step 70777.
+T117 X PID 70180 latest wall epoch 84 ns, step 62470; legacy and matched-reader MPI PIDs 34348 and 67308 live at check.
+T114 threshold refresh delivered; Dec 20 noon refresh pending. No new T115 jobs or cards started. Items 3-5 remain open.
+
+[2026-12-20 04:57:18 +08:00] T117 X PID 70180 at 84.483809742 ns, step 62444, frame 84. Complete RKL row step 62437 selected 8.083520374e-6 ns. Frames 85/86 and exit pending.
 
 [2026-12-20 04:56:39 +08:00] T117 H reader PID 67308 overlap checked through step 8581, about 38.29 ns. 137312 receipts, max relative 5.570e-16, no covered contributions. ws 116593f0. Restarts/control ledger await reader. X 70180 and legacy 34348 untouched.
 
@@ -83,7 +87,3 @@ T117 X PID 70180 at 84.445051363 ns, H writer PID 53408 at 34.346583416 ns, lega
 No T115 jobs or new cards started in this follow-up. T114 noon refresh pending, T115 items 3-5 open.
 
 [2026-12-20 01:27:35 +08:00] T117 X PID 70180 at 84.444842904 ns, step 58181, frame 84. RKL step 58160 selected 1.044616270e-5 ns. Frames 85/86 and exit pending.
-
-[2026-12-20 01:26:53 +08:00] T117 H moving PVTE F16/F15 exited 0 and passed frozen identity and balances through 46 ns, ws 0b2be5ec. Frozen replacement writer PID 53408 passed 34.06 ns; reader, restarts and control balances pending. X PID 70180 and legacy diagnostic PID 34348 untouched. 800 ns held.
-
-
