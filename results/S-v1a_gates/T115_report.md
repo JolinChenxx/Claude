@@ -19,3 +19,21 @@ Task Scheduler run PIDs: serial increment 71388, serial smooth 59220, MPI increm
 - PVTE static/radial comparisons at 1/2/16 ranks had zero field differences; thick static swept volume and gas-volume changes were zero. Eight piston cases and six piston restarts exited 0; all restart field maxima were zero and the maximum epoch difference was 6.78e−20.
 - Item 1: X dump-33 restart is running under Task Scheduler (16-rank MPI PID 58132); last completed geometry epoch observed was step 46434 at 83.207019 ns. If X fails, trace accepted Cu drift before any numerical change.
 - Items 2–5 are not started: T114 refreshes take priority and X must finish first. The 62.51 ns F replay validates the audit fields, not the dump-17 −46.5 J/m³ hypothesis. Hand off after the dump-17 comparison or on an earlier failure.
+
+## Dump-17 audited replay (item 2) — 2026-12-19
+
+**Confirmed:** both layouts hit the expected G-1 source rejection at step 13420, RK stage 2, t = 42.511521421777651 ns. Rank 1 local (10,3) and (9,3) yielded identical pre/trial U and debit columns. Actual dt was 1.2484685305492883e−12 s; T = 40258.4741002 K and Ts = 1137.00991253 K. The final local source check-1 row survived abort in both layouts; see [extracted rows](T115_dump17_audit.json).
+
+| §C check (both layouts) | Value |
+|---|---:|
+| Mass / Cu residual (kg/m³) | +8.64e−20 / +8.64e−20 |
+| Radial / axial momentum residual (kg/(m² s)) | +6.11e−16 / −9.23e−16 |
+| Total-energy balance residual (J/m³) | +1.75e−11 |
+| Pre-source internal energy (J/m³) | 299510.598821 |
+| After laser (+0.589090) and radiation (−0.238698), then wall debit (−298081.978322) (J/m³) | 299510.949212 → 1428.970890 |
+| Condensation mass (kg/m³); total / kinetic / thermal debit (J/m³) | 9.97016442e−6; 1729.239056 / 253.765446 / 1475.473610 |
+| Trial internal energy (J/m³), directly from U | **−46.50272035** |
+
+The thermal debit exceeds post-wall internal energy by 46.50272035 J/m³; negligible mass/Cu balance residuals show no additional injection is needed to explain the trial. The T113 raw candidate gives −46.50263719 J/m³. New-minus-old candidate U (code units) is [1.023e−14, 6.704e−13, −2.291e−12, 0, −6.786e−11, 1.023e−14, 0]: close but not bitwise identical.
+
+Task Scheduler MPI PIDs: 16 ranks 67520 (projected 68.69/128), 15 ranks 39188 (79.06/128), both exit 1 as expected. X PID 58132 remained live at 84.091704 ns (step 47345) at the comparison. G-6C and CFL unchanged; no 800 ns runs. Items 3–5 remain open.
