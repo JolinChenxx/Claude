@@ -1,3 +1,7 @@
+[2026-12-19 18:28:58 +08:00] T115 diagnostic X and T117 qualification X live. T117 inherited F15 live. Latest budget t_ns: T115 X 83.99988, T117 X 83.99985, F15 45.49984.
+47 Windows PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU 15% (9.6/64 physical-core equivalents).
+Monitor exit 10 flagged unchanged T117 X monitor data while MPI was live. No new unacknowledged handoff or ready T07x card. Scheduled pass is read-only on ws.
+
 [2026-12-19 18:26:53 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.4715157849582 ns, step 61663, frame 84. F dump-17 comparison already handed off (bcff9dfb).
 No new jobs or ready cards started in this live-X pass. T114 threshold refresh is published and the Dec 20 noon refresh retains priority.
 
@@ -87,6 +91,3 @@ Both launches and shifted completion already handed off. Paired qualification aw
 
 [2026-12-19 15:39:25 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 59.767709671005029 ns (wall epoch step 25045, frame 60). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (terminal wall epoch step 18004, frame 50).
 Both launches and shifted completion already handed off. Qualification awaits the 64 ns endpoint. No ready cards started during this T116-only pass. T114 retains priority.
-
-[2026-12-19 15:29:32 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 58.948315836499525 ns (wall epoch step 24547, frame 59). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (terminal wall epoch step 18004, frame 50).
-Both launches and shifted completion already handed off. Paired qualification awaits the 64 ns endpoint. No ready cards started during this T116-only pass. T114 retains priority.
