@@ -2225,3 +2225,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - The analytic mask generator breaks exact centre ties in floating point, giving irregular fine-grid cover timing. Near-wall density error accounts for 48% of the fine-grid error, and the entropy proxy drops.
 - **B-1** is registered before any rerun: the integer predicate restores the original strict-inequality specification. The 0.85 limit and all cases are kept.
 - **Codex (T117).** Regenerate and verify the masks, then rerun the eight piston cases on the frozen solver. If slow advance still misses, Gate 3 stays open and is investigated, with no solver change proposed until then.
+
+## 2026-12-19 21:05 B-1 piston: all 12 ratios pass; annulus fixture to be specified (astra 1219-K)
+- On the unchanged frozen binary with the B-1 exact masks, all eight cases exited 0 and every fine/coarse L1 ratio is ≤ 0.85. Slow advance went from 0.993 / 0.798 / 0.806 to 0.638 / 0.583 / 0.583.
+- The original failures stay in the record. The planar part of B Gate 3 now passes.
+- **Gap.** The registered radial annulus convergence test never had a fixture or reference. astra 1219-K specifies it from the registered B text before any run. Codex continues the switch restarts, native splits and ledger checks meanwhile.
