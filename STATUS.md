@@ -1,3 +1,7 @@
+[2026-12-19 20:29:14 +08:00] T115 diagnostic X and T117 qualification X live. Latest budget t_ns 83.99988 and 83.99985, respectively. Two T117 B-1 MPI fixtures live without budget.csv.
+64 Windows PLUTO ranks across 64 physical cores. Host CPU averaged 90.0% across three samples (57.6/64 core equivalents by utilization). No Windows imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
+
 [2026-12-19 20:28:44 +08:00] T117 B-1: six corrected piston cases exited 0. Coarse retreat MPI PIDs 54268/39216 live at 0.35966/0.16368 ns; comparison pending. Frozen executable hash confirmed. No handoff trigger.
 
 [2026-12-19 20:27:54 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.493651180786898 ns, step 64484, frame 84. T117 X PID 70180 live.
@@ -78,7 +82,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff found. No read
 T114 Dec 20 noon refresh retains priority. No new jobs or unrelated ready cards started during this scoped pass.
 
 [2026-12-19 17:25:55 +08:00] T117 X PID 70180 live at post-phase 84.027286 ns, step 47051, frame 84. Latest complete RKL audit selects the cap. Frames 85/86 pending; no exit or handoff. Diagnostic X PID 58132 remains live. Observation only; no jobs started.
-
-[2026-12-19 17:23:31 +08:00] T094/T098 scheduled read-only snapshot pushed to ws 2f1e5918. T094 final rows and exit states unchanged across all 18 inspected runs.
-T095 WSL X_L13 at 542 ns (Rsl / 1201, 1626 warning lines); F_L13 at 418 ns (Rsl / 1202, 635). All four L12 logs end at 800 ns with no matching process.
-Ready cards were outside the scope of this scheduled observation.
