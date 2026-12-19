@@ -1,3 +1,5 @@
+﻿[2026-12-20 02:25:58 +08:00] T117 H Cu probe PID 24684 exited 0; nonzero conservative Cu transfer on covers/releases in both parities, ws 59f2598e. Frozen writer PID 53408 at 40.407745433 ns, 26 transactions and no forbidden counters. Matched read, restarts and control ledger pending. X 70180 and legacy 34348 untouched.
+
 [2026-12-20 02:00:52 +08:00] T117 X restart, legacy control, H writer and dump-8 Cu observer live (64 PLUTO ranks). Latest budget.csv t_ns: X 83.99985, legacy 33.49948, writer 37.49988, observer 20.49123.
 Host process CPU sample: 8.79/64 core equivalents. Four T095 WSL crown workers (X, F, X_mC, F_mC at 574, 444, 511, 290 ns in crown.log). No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, incoming handoff or ready T07x card. Scheduled pass is read-only on ws.
@@ -81,6 +83,4 @@ This scheduled pass was limited to read-only monitoring.
 
 [2026-12-19 23:12:29 +08:00] T117 B-2.1 annulus passed all 12 ratios, scalar and ledger tests; report and handoff pushed in cf40920f. Full-domain production balance remains open. X MPI PIDs 70180 and 58132 live. Ordered fixture continuation finished.
 
-[2026-12-19 22:59:23 +08:00] T115 diagnostic X post-phase and T117 qualification X active, 16 PLUTO ranks each. Latest budget.csv t_ns: T115 85.99869 ns, T117 83.99985 ns.
-Host CPU averaged 41.1% (26.3/64 physical-core equivalents). Four WSL crown processes. No imaging or benchmark workers.
-Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
+
