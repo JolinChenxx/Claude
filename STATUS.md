@@ -1,4 +1,6 @@
-﻿[2026-12-20 05:57:00 +08:00] T117 H matched reader 67308 exited 0 at 46 ns; terminal packet audit passed without straddles. ws 6549f529. Switch restart 44356 and control observer 20108 live; control prefix through 27.10558 ns passed balance limits. X 70180 untouched.
+﻿[2026-12-20 05:57:34 +08:00] T117 X PID 70180 at 84.494657355 ns, step 63829, frame 84. Complete RKL row step 63805 selected 7.600856952e-6 ns. Frames 85/86 and exit pending.
+
+[2026-12-20 05:57:00 +08:00] T117 H matched reader 67308 exited 0 at 46 ns; terminal packet audit passed without straddles. ws 6549f529. Switch restart 44356 and control observer 20108 live; control prefix through 27.10558 ns passed balance limits. X 70180 untouched.
 
 [2026-12-20 05:29:55 +08:00] T117 X restart and H matched reader live on 32 PLUTO ranks. Latest budget.csv t_ns 83.99985 and 42.99908, respectively.
 Host CPU averaged 40.95% (26.21/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
@@ -85,7 +87,5 @@ Monitor exit 0. No new actionable event or incoming handoff. No ready T07x card.
 T117 X PID 70180 last reported at 84.45685 ns. No ready card started or T115 job launched. T114 threshold refresh delivered and noon refresh pending, so items 3-5 remain open.
 
 [2026-12-20 02:26:57 +08:00] T117 X PID 70180 at 84.456851765 ns, step 59381, frame 84. RKL step 59368 selected 9.628758847e-6 ns. Frames 85/86 and exit pending.
-
-[2026-12-20 02:25:58 +08:00] T117 H Cu probe PID 24684 exited 0; nonzero conservative Cu transfer on covers/releases in both parities, ws 59f2598e. Frozen writer PID 53408 at 40.407745433 ns, 26 transactions and no forbidden counters. Matched read, restarts and control ledger pending. X 70180 and legacy 34348 untouched.
 
 
