@@ -1,3 +1,7 @@
+[2026-12-19 16:59:05 +08:00] T117 final-build X requalification live (wall epoch 82.76035 ns, no budget.csv yet). T115 diagnostic X live (budget t_ns 83.99988 ns, wall epoch 84.45169 ns). T117 axial fixture requires a source-free rerun per origin/ws 138ad02b. T095 four WSL crown processes live without budget.csv.
+32 Windows PLUTO ranks, four WSL crown processes, zero imaging or benchmark workers. Host CPU sampled at 71.25% (~45.6/64 physical-core equivalents).
+Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x cards on origin/ws.
+
 [2026-12-19 16:56:29 +08:00] T117 final build frozen and X 70180 live with RKL audit. Diagnostic X 58132 remains live. Radial fixture 10248 exited 0; axial 45756 exited 1 at full-z-column guard. Handed off at ws 806cd67b.
 T117 later gates stopped at first miss. T114 Dec 20 noon retains priority.
 
@@ -92,7 +96,4 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07*
 T114 L13 X/F live at 456/260 ns (WSL PIDs 6980/6982). F threshold and Dec 20 noon refresh pending. No new cards or jobs started. T112 PID 69836 live.
 
 [2026-12-19 14:19:23 +08:00] T116 1219-H live. F_16_64ns MPI PID 32116 at 50.625377381344805 ns (step 18416, frame 51) | F_15_50ns MPI PID 44104 at 47.951984848592588 ns (step 16661, frame 48).
-Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
-
-[2026-12-19 14:09:23 +08:00] T116 1219-H live. F_16_64ns MPI PID 32116 at 49.434790671047985 ns (step 17641, frame 49) | F_15_50ns MPI PID 44104 at 46.499337005421147 ns (step 15916, frame 46).
 Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
