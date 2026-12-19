@@ -1,3 +1,6 @@
+[2026-12-19 21:28:03 +08:00] T115 X MPI PID 58132 live at 85.470418624 ns, step 65955, frame 85 (post-phase). T117 X PID 70180 live at 84.370364813 ns, step 52724.
+Dump-17 F already handed off in bcff9dfb. Monitor reported no new events. No new T115 work started while X runs and T114 noon refresh retains priority.
+
 [2026-12-19 21:26:30 +08:00] T117 X PID 70180 live at 84.369876 ns, step 52698, frame 84. RKL audit at step 52690 selects cap 0.00001884822905 ns. Frames 85/86 pending; diagnostic PID 58132 live. No exit or handoff.
 
 [2026-12-19 21:23:32 +08:00] T094/T098 scheduled snapshot (ws 0379d293). T094 all 18 records unchanged. T095 X_L13 at 558 ns (1664 warnings, Rsl PID 1201), F_L13 at 430 ns (642 warnings, Rsl PID 1202). Four requested L12 runs have no matching process.
@@ -76,6 +79,3 @@ No new jobs or ready cards started during this live-X pass. T114 threshold refre
 [2026-12-19 18:28:58 +08:00] T115 diagnostic X and T117 qualification X live. T117 inherited F15 live. Latest budget t_ns: T115 X 83.99988, T117 X 83.99985, F15 45.49984.
 47 Windows PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed. Host CPU 15% (9.6/64 physical-core equivalents).
 Monitor exit 10 flagged unchanged T117 X monitor data while MPI was live. No new unacknowledged handoff or ready T07x card. Scheduled pass is read-only on ws.
-
-[2026-12-19 18:26:53 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.4715157849582 ns, step 61663, frame 84. F dump-17 comparison already handed off (bcff9dfb).
-No new jobs or ready cards started in this live-X pass. T114 threshold refresh is published and the Dec 20 noon refresh retains priority.
