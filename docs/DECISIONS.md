@@ -2257,3 +2257,18 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - Full-domain production balance evidence.
   - X dump 33 → 90 ns on the final build.
 - **astra 1219-M.** Audit the list against 1219-I §4, define how to close the balance gap, and decide whether the fresh 800 ns ctrl and the three dry arms may launch now in parallel, unscored until all items close.
+
+## 2026-12-19 23:30 astra 1219-M: HOLD 800 ns until qualification closes
+- The registration orders qualification before the fresh writer. Deferring the scoring does not satisfy that order.
+- **Open items:**
+  1. X to ≥ 90 ns on the final build (PID 70180 is at 84.41 ns; the T115 diagnostic is already in frame 86 at 86.46 ns).
+  2. Literal frame-63 G-6B evidence on a shared cut (r = 10.5 µm layout).
+  3. The 16-rank G-5A synthetic matrix.
+  4. Production Gate 1 full-domain PVTE balances, including the legacy ambient release.
+  5. Reporting.
+- **Accepted:** B/E, B-1, B-2.1, the restarts, the ideal ledgers and the other fixtures.
+- **Release preconditions** (§3) are fixed:
+  - a frozen manifest, with all audits live from step 0;
+  - the writer first, with a sealed stream before any read;
+  - the amendment F reconstruction to 1e-12.
+- Codex closes items 2–5 while X runs.
