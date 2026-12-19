@@ -1,4 +1,6 @@
-﻿[2026-12-19 23:30:00 +08:00] T117 1219-M literal frame-63 shared cut passed (48880/51884); ws 62a07e94. Four 16-rank synthetics dispatched after pass. Gate 1 observer pending. T117 X PID 70180 at 84.416357465 ns frame 84; T115 X PID 58132 live. 800 ns writer and reads held.
+﻿[2026-12-19 23:31:07 +08:00] T117 X PID 70180 live at 84.416755280 ns, step 55747, frame 84. RKL step 55736 selected cap 1.282508720e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live.
+
+[2026-12-19 23:30:00 +08:00] T117 1219-M literal frame-63 shared cut passed (48880/51884); ws 62a07e94. Four 16-rank synthetics dispatched after pass. Gate 1 observer pending. T117 X PID 70180 at 84.416357465 ns frame 84; T115 X PID 58132 live. 800 ns writer and reads held.
 
 [2026-12-19 23:29:46 +08:00] T115 diagnostic X post-phase and T117 qualification X active at 16 PLUTO ranks each. Latest budget.csv t_ns is 85.99869 ns for T115 and 83.99985 ns for T117.
 Host CPU averaged 70.9% (45.4/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
@@ -76,7 +78,5 @@ Monitor exit 10 for historical T065 stall only. No new actionable event, unackno
 T115 F comparison already handed off in bcff9dfb. No new jobs or cards started during the live-X check. T114 threshold refresh is published and Dec 20 noon refresh retains priority.
 
 [2026-12-19 20:56:21 +08:00] T117 X PID 70180 live at 84.356075 ns, step 52008, frame 84. RKL audit at step 51999 selects cap 0.00002130563754 ns. Frames 85/86 pending; diagnostic PID 58132 live. No exit or handoff.
-
-[2026-12-19 20:45:53 +08:00] T117 B-1 all eight solver runs exited 0. All 12 L1 ratios pass; slow-advance density 0.638440 vs 0.85. Analyzer recovered offline, report ws 270f133c. Remaining B/E gates open; no handoff trigger. Both X runs untouched.
 
 
