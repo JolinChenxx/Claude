@@ -1646,3 +1646,25 @@ T113 step 3 failed on 1676d5a9: X G-2 depth 8 at 84.066 ns, and F G-5B at step 1
   - **Change.** Use the conservative shell-average projection specified in results/S-v1a_gates/astra_1219L_review.md §3, applied identically to reference certification and to scoring.
   - **Unchanged.** All limits, both grids, the terminal time, the cap, and the 12 per-field 0.85 tests.
   - **Not allowed.** No fitted allowance, no moved terminal time, no dropped samples, no separate operators for certification and scoring.
+
+### S-v1a amendment H: paired control on the conservative table path (2026-12-20 ~00:20 UTC+8; registered before any replacement test; astra 1219-N, sha256 prefix 5943fc4b53203546)
+- **Record.** Production Gate 1 failed on the table-absent control:
+  - the legacy ambient release at step 183 creates unfunded gas (0.339 mass and 0.071 energy per radian);
+  - hydro-first covers lose gas, including Cu (step 340).
+  The moving arms do not share either error. The failed control and its measured terms are preserved.
+- **Independent rationale.** The registered geometry-only comparison (PREREG ~L1158) requires that removing the added VOF geometry leaves the same numerical experiment: the same transition timing, routing and conservation laws. A table-absent control uses a different operator and violates that requirement whatever this result shows.
+- **Rule.** The paired control uses a verified SV1AWAL2 table with the same coordinates and 801-frame clock as the moving tables. All VOF bits and velocities are zero; CROWN_ON and the continuous crater/crown inputs are kept. So the union equals the control ring with w = 0.
+  - One step-start transaction runs before either operator, using the existing conservative cover routing and the shared-donor merge.
+  - There is no ambient source and no new material law.
+  - The table-absent path stays only as a diagnostic and a disabled regression.
+- **Repeat scope** (astra 1219-N §4, pre-registered):
+  - both operator orders, with simultaneous covers and releases;
+  - nonzero Cu;
+  - repeated boundary calls;
+  - cut and switch restarts;
+  - identical geometry with zero added VOF on both sides;
+  - a diagnostic writer with a matched read;
+  - stage clocks, source admission, amendment F open intervals and complete ledgers.
+  - The 1219-M production balances are repeated from 0 to 46 ns for the replacement control and both moving F layouts. Limits: ≤ 1e-12 per transaction, ≤ 1e-10 per step, ≤ 1e-6 cumulative PVTE, ≤ 1e-9 ideal, and zero forbidden events.
+  - X finishes on the final build.
+- **Unchanged.** The executable, the it15 ring inputs and every numerical limit. Under G (L1471) a fresh writer and new reads follow requalification.

@@ -2277,3 +2277,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Passed.** The literal frame-63 shared face and the 16-rank G-5A synthetic matrix.
 - **Miss.** The production Gate 1 observation shows that the legacy ambient release at step 183 (17.26 ns, (2.25, 0.125) µm) adds 0.339 mass and 0.071 energy per radian with no donor debit, far above the 1e-12 remap limit.
 - Qualification is stopped and the 800 ns runs stay on hold. astra 1219-N is asked for the mechanism, whether this term was ever registered, and the remedy (a ledger term, a donor-based refill under an amendment, or something else), plus its effect on the pairing and on earlier gates.
+
+## 2026-12-20 00:20 astra 1219-N: Gate 1 fails on the legacy control; amendment H registered
+- The table-absent control creates unfunded ambient gas on release and loses covered gas, including Cu, on hydro-first steps. Neither error is shared with the moving arms.
+- **Amendment H** is registered before any test: the paired control becomes the conservative table path with zero added VOF. Its independent rationale is the registered geometry-only comparison.
+- Previous fixture passes stand. Gate 1 never passed for the full pair, so no score is revoked.
+- **Codex T117.** Build and preflight the zero-VOF control table, then run the pre-registered repeat scope and the 0–46 ns production balances. The 800 ns runs stay on hold.
