@@ -2283,3 +2283,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Amendment H** is registered before any test: the paired control becomes the conservative table path with zero added VOF. Its independent rationale is the registered geometry-only comparison.
 - Previous fixture passes stand. Gate 1 never passed for the full pair, so no score is revoked.
 - **Codex T117.** Build and preflight the zero-VOF control table, then run the pre-registered repeat scope and the 0–46 ns production balances. The 800 ns runs stay on hold.
+
+## 2026-12-20 00:30 T115 diagnostic X reaches 90 ns
+- The G-6A-build X restart from dump 33 reached 90 ns at step 70777 (frame 90), wrote dump 36 and exited 0. It ran about 85 h less than the 12-19 10:05 projection: throughput recovered after the frame 85/86 wall changes.
+- It is diagnostic only. The qualifying run is the final-build X (PID 70180), which continues.
+- Amendment H preflight passed, and the frozen diagnostic pair has started (T117).
