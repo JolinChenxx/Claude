@@ -1,3 +1,7 @@
+[2026-12-19 10:28:14 +08:00] T112 dryX_mC_G and T115 X_restart_90 running with 16 PLUTO ranks each. Latest budget t_ns 84.50000 and 83.99988 ns, wall epochs 84.50271 and 84.29513 ns.
+T095 X/F at 514/397 ns and T114 mode C X/F at 438/252 ns. Four 8-thread crown workers and 32 PLUTO ranks occupy 64/64 nominal core slots. Host CPU counter sampled 8-12%. No imaging or benchmark workers observed.
+T116 awaits reviewed G-6C.1 implementation before rerun. origin/ws 41c12162. Monitor exit 0. No ready T07 cards or new unacknowledged handoffs.
+
 [2026-12-19 10:23:55 +08:00] T116 independent ruling 1219-D pushed to ws c245277e. Keep 1e-3 and X to 90 ns. T116 awaits a dated, reviewed amendment before rerun. Latest epochs T115 X 84.291511742169916 ns and T112 X 84.499238167770983 ns. Review only, no job changes.
 
 [2026-12-19 10:17 +08:00] T116 dump-17 gate passed; stopped at sign-crossing accuracy failure (1.1424e-3 > 1e-3). Handoff b0884adb; no trajectories.
@@ -101,7 +105,3 @@ Monitor exit 0. No new actionable event. No new handoff or ready T07* card found
 [2026-12-19 03:51:39 +08:00] T112 diagnostics: dryX_mC_G 83.99967 ns (unchanged), dryF_pc_G 62.49938 ns; T113 G5 native uninterrupted 19.99980 ns (budget.csv).
 T095 WSL crown: X_L13/F_L13 live at 485/376 ns; mC workers absent at 405/238 ns, exit cause unconfirmed. 16 Windows PLUTO ranks, no imaging/benchmark workers found; sampled CPU 33.1% (~21.2/64 core equivalents).
 Monitor exit 10 (T112 NO PROGRESS only). origin/ws unchanged; no new handoff or ready T07* card.
-
-[2026-12-19 02:59:20 +08:00] T112 diagnostics: dryX_mC_G 83.99967 ns, dryF_pc_G 62.49938 ns. T113 G5: restart X 83.99988 ns, native uninterrupted 19.99980 ns (budget.csv).
-T095 four live WSL crown workers; crown.log X_L13/F_L13/X_L13_mC/F_L13_mC: 482/373/400/237 ns. 16 Windows PLUTO ranks, no imaging/benchmark workers found; CPU 75.1% (~48.0/64 core equivalents).
-Monitor exit 0, no new events. Fetched origin/ws unchanged; no new handoff or ready T07* card.
