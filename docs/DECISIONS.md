@@ -2183,3 +2183,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Snapshot.** X_L13_mC at 461 ns (433 exp) still overlays X_L12.
 - **M2 figures.** The F panel switches to F_L13_mC (exp 150/210 frames). Later F frames still come from L11, and are labelled as such.
 - The 12-20 12:00 refresh, trigger (b), is still scheduled.
+
+## 2026-12-19 16:05 T112 dryX_mC_G (T110 build) exits 1 at ~98.5 ns
+- The provisional, superseded-build diagnostic aborted after step 67000 (98.499 ns). G counters: rejected 1, table_edge 19, below 1.
+- It had already served its purpose as the control for the 84.066 ns X failure, which it passed at 84.998 ns.
+- No diagnosis or rerun: the T110 build is superseded by G-5/G-6. Recorded as engineering evidence only. With it gone, T112 has no live runs.
