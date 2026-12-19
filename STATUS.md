@@ -1,3 +1,6 @@
+[2026-12-19 20:00:45 +08:00] T115 X PID 58132 live at 84.489046358840554 ns, post-phase wall epoch step 63867, frame 84. T117 X PID 70180 live.
+T115 F comparison previously handed off in bcff9dfb. No card started on this pass. T114 threshold refresh is published and the Dec 20 noon refresh remains pending.
+
 [2026-12-19 19:59:17 +08:00] T117 X PID 70180 live at 84.323936 ns, step 50699, frame 84. Complete RKL audit at step 50690 selects cap 0.00002874220575 ns. Frames 85/86 pending; T115 PID 58132 live. No exit or handoff.
 
 [2026-12-19 19:59:10 +08:00] T115 diagnostic X and T117 qualification X live. Latest budget t_ns 83.99988 and 83.99985, respectively. T117 B-1 piston fixture live with no budget.csv found. Four T095 WSL crown workers live.
@@ -79,8 +82,4 @@ Ready cards were outside the scope of this scheduled observation.
 
 [2026-12-19 17:09:46 +08:00] T117 shared-face, RKL/fatal, G-1 and cold expansion passed. Common-table stiff slab missed 3.5 (1.554218861 at 1/16 ranks); later gates paused and evidence pushed through 8d532105.
 T115 X PID 58132 at 84.454431264700034 ns (step 59737, frame 84); T117 X PID 70180 at 83.756202062526071 ns (step 46657, frame 84).
-T114 threshold refresh previously published. December 20 noon refresh retains priority. No new T115 jobs or unrelated ready cards started in this scoped pass.
-
-[2026-12-19 17:05:41 +08:00] T117 radial and axial shared inactive faces pass. RKL counts 2–65, smooth, rollback and fatal audit pass. Inherited guards, cold and slab fixtures submitted; results through 39e62da0 on ws.
-T115 X PID 58132 at 84.453442672454557 ns (step 59632, frame 84); T117 X PID 70180 at 83.420715957529794 ns (step 46521, frame 83).
 T114 threshold refresh previously published. December 20 noon refresh retains priority. No new T115 jobs or unrelated ready cards started in this scoped pass.
