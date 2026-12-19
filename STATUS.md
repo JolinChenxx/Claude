@@ -1,4 +1,7 @@
-﻿[2026-12-20 03:57:23 +08:00] T117 X PID 70180 at 84.473303483 ns, step 61186, frame 84. Complete RKL row step 61183 selected 8.643661209e-6 ns. Frames 85/86 and exit pending.
+[2026-12-20 03:58:36 +08:00] T115 F and X handoffs verified on ws. F trial internal energy -46.50272035 J/m3 on both layouts. X PID 58132 exited 0 at 90 ns, wall step 70777.
+T114 noon refresh pending. No new T115 jobs or ready card started. T117 X latest wall epoch 84.47348 ns. T112 latest budget 98.49913 ns.
+
+[2026-12-20 03:57:23 +08:00] T117 X PID 70180 at 84.473303483 ns, step 61186, frame 84. Complete RKL row step 61183 selected 8.643661209e-6 ns. Frames 85/86 and exit pending.
 
 [2026-12-20 03:56:43 +08:00] T117 H matched reader PID 67308 verified through about 30.5 ns / 3765 intervals per rank, overlap residual 4.580e-16, zero covered contributions. ws 785e4bcd. Reader, restarts and control ledger pending. X 70180 and legacy 34348 untouched.
 
@@ -86,7 +89,3 @@ T115 X finished at 90 ns and was already handed off in f2674de5. No new incoming
 
 [2026-12-20 00:28:38 +08:00] T115 diagnostic X PID 58132 exited 0 at 90 ns, frame 90, step 70777. X handoff f2674de5; F already handed off in bcff9dfb.
 T114 threshold refresh complete. Dec 20 noon refresh pending, so no new T115 jobs or cards started. Items 3–5 remain open.
-
-[2026-12-20 00:26:38 +08:00] T117 X PID 70180 running at 84.431635126 ns, step 56974, frame 84. RKL step 56966 selected cap 1.149489033e-5 ns. Frames 85/86 and exit pending. No new milestone or handoff.
-
-
