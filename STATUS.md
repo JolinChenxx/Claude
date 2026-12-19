@@ -1,3 +1,6 @@
+[2026-12-19 21:23:32 +08:00] T094/T098 scheduled snapshot (ws 0379d293). T094 all 18 records unchanged. T095 X_L13 at 558 ns (1664 warnings, Rsl PID 1201), F_L13 at 430 ns (642 warnings, Rsl PID 1202). Four requested L12 runs have no matching process.
+Scheduled read-only check of existing runs. Card execution was outside this pass.
+
 [2026-12-19 21:19:10 +08:00] T117 B-2 all eight masks verified. Reference advance M=16000 PID 75376 live; scored cases gated on both references. Switch/native and observed ledger checks passed, report ws 486e439f. Full-domain production balance remains open. Both X jobs untouched.
 
 [2026-12-19 21:11:00 +08:00] T117 annulus design 1219-K at ws a0dd2e34. B-2 registration proposed before runs. X latest wall epochs T115 85.057384427184189 ns and T117 84.363365618252274 ns. Design only, no other cards started or jobs changed.
@@ -76,5 +79,3 @@ Monitor exit 10 flagged unchanged T117 X monitor data while MPI was live. No new
 No new jobs or ready cards started in this live-X pass. T114 threshold refresh is published and the Dec 20 noon refresh retains priority.
 
 [2026-12-19 18:26:04 +08:00] T117 X PID 70180 live at 84.227590 ns, step 48536, frame 84. Complete RKL audit at step 48529 selects cap 0.00007287729327 ns. Frames 85/86 pending; T115 diagnostic PID 58132 live. No exit or handoff.
-
-[2026-12-19 18:17:44 +08:00] T117 F triplet and G-4 sampled endpoints passed, report pushed b575e85d. F15 MPI 70376 live at 44.229977496899643 ns, step 14791. Thin-static and piston batches staged behind prior gates. T117 X 70180 at 84.212117161726425 ns, frame 84; no handoff trigger.
