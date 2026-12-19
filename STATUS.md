@@ -1,3 +1,6 @@
+[2026-12-19 14:05:18 +08:00] Status snapshot pushed to ws 0ce19dbd. Live T116 F 16/15 at 48.94566/45.89914 ns; T115 X at 84.40201 ns, frame 84; T114 mode C X/F at 454/260 ns.
+User requested a status-only pass. No jobs or cards started.
+
 [2026-12-19 13:59:56 +08:00] T116 1219-H F_16_64ns MPI PID 32116 live at 48.321493901627036 ns (step 16902) | F_15_50ns MPI PID 44104 live at 45.399531743561717 ns (step 15425)
 Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
 
@@ -92,6 +95,3 @@ Card launches were outside the scope of this scheduled check.
 T115 X PID 58132 remains in frame 84, 84.333500 ns. T114 retains priority.
 
 [2026-12-19 11:15:20 +08:00] T116 review 1219-F pushed to ws 8ba77d7e. Item 5 cleared. F launches await replay, audit, cold-wall and pair checks. Latest epochs T115 X 84.330665127976971 ns and T112 X 85.649243912733738 ns. Independent review only, no job changes.
-
-[2026-12-19 11:09 +08:00] T116 local smooth order and item 4 passed; handoff pushed at 5d1fdfdc. Item 5/trajectories held for astra review.
-T115 X PID 58132 last observed in frame 84 at 84.326249 ns. No milestone or production launch.
