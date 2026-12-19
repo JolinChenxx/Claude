@@ -269,3 +269,16 @@ The expanded arithmetic rerun flushed five invalid full-integrator trials before
 | Affected refinement and smooth order | Both dump-17 layouts and all ten registered rates passed G-6C.2. Smooth wall relaxation ratios were 4.09606 and 4.04745. |
 
 Raw native results: D:/sim_runs/T116/h_pair_native and h_pair_geometry. Scheduler logs: D:/sim_tools/T116/h_chain.log.
+
+The affected transaction rerun preserved bitwise physical state and ledger fields across the injected second-stage rejection. The diagnostic count was 0 versus 1 and maximum gross closure residual was 8.297e-28. All four fault cases flushed the expected reason and met all five zero-effect checks. Cold wall heating reached 200.92864527037941 K in the isolated and actual outer calls, below 293.15 K, with signed closure residual 1.0625e-29 J.
+
+Active two-rank clean and forced-retry runs (49188 and 68176) booked one retry in the forced run, with the same clock, replay packet total, parcel launch and beam totals. Gross gas and beam closure passed, with evaporation balanced against the replicated reservoir counted once. The maximum field difference relative to the field peak was 3.0843e-13 (qrad). Active native split write (15632/24864) and read (67096/41660) matched continuous fields and owner sidecars bitwise, including the write stream.
+
+### 1219-H F relaunch
+
+All corrected checks passed. Windows Task Scheduler `PlasmaPlume-T116-verify-H` built clean production MPI (build PID 35172). New outputs are in `D:/sim_runs/T116/f_1219h`. Both layouts use the T113 dump-17 dry inputs with NEC_LIMIT=0, BD_ON=0 and replay off. Source audit sites are (9.75,0.125), (10.25,0.125), (31.25,0.625) and (12.75,4.625) µm.
+
+- 16×1 to ≥64 ns: MPI PID 32116, admitted at 99.75/128 logical CPUs.
+- Shifted 15×1 to ≥50 ns is staged and waiting for CPU admission.
+
+Trajectory qualification is pending. Compare fields only using DBL binaries written by the new histories. No 800 ns run launched.
