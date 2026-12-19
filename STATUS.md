@@ -1,3 +1,7 @@
+[2026-12-19 13:28:54 +08:00] PlasmaPlume heartbeat. Host CPU 91% (58.2/64 core-equivalent); 63 Windows PLUTO ranks and four WSL crown workers live; no imaging or benchmark workers observed.
+T112 dryX_mC_G, T115 X restart and T116 1219-H F pair live. Latest budget t_ns respectively: 85.99924, 83.99988, 43.99984 (16 ranks), 42.99982 (15 ranks). T095/T114 L13 crown runs live.
+Monitor exit 0; no new actionable handoff or ready T07* card. No card started.
+
 [2026-12-19 13:27:23 +08:00] T115 X MPI PID 58132 live at wall epoch 84.391256977299165 ns (step 54309). Audited F already handed off in bcff9dfb.
 T114 F L13 PID 6982 live at 259 ns, below 262 ns. Dec 20 noon refresh pending. No new T115 jobs. T112 PID 69836 left running.
 
@@ -92,5 +96,3 @@ T114 X/F at 438/252 ns. F threshold 262 ns and Dec 20 noon refresh pending. No r
 [2026-12-19 10:28:14 +08:00] T112 dryX_mC_G and T115 X_restart_90 running with 16 PLUTO ranks each. Latest budget t_ns 84.50000 and 83.99988 ns, wall epochs 84.50271 and 84.29513 ns.
 T095 X/F at 514/397 ns and T114 mode C X/F at 438/252 ns. Four 8-thread crown workers and 32 PLUTO ranks occupy 64/64 nominal core slots. Host CPU counter sampled 8-12%. No imaging or benchmark workers observed.
 T116 awaits reviewed G-6C.1 implementation before rerun. origin/ws 41c12162. Monitor exit 0. No ready T07 cards or new unacknowledged handoffs.
-
-[2026-12-19 10:23:55 +08:00] T116 independent ruling 1219-D pushed to ws c245277e. Keep 1e-3 and X to 90 ns. T116 awaits a dated, reviewed amendment before rerun. Latest epochs T115 X 84.291511742169916 ns and T112 X 84.499238167770983 ns. Review only, no job changes.
