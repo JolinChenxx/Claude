@@ -1,3 +1,6 @@
+[2026-12-19 15:18:40 +08:00] T114 trigger (a) published on ws at 8a7f87ea. F passed 262 ns. Refreshed items 2-4 and disabled the recurring schedule.
+X/F L13 workers 6980/6982 were live at frozen 461/263 ns. Task Scheduler analysis completed. No ready cards started during this T114-only pass.
+
 [2026-12-19 15:09:26 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 57.197707763868252 ns (wall epoch step 23269, frame 57). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (wall epoch step 18004, frame 50).
 Both launches and shifted completion already handed off. Paired qualification awaits 64 ns. No cards started in this T116-only pass. T114 retains priority.
 
@@ -94,5 +97,3 @@ Monitor exit 10 for inactive T116 retry fixtures. No new actionable event, unack
 [2026-12-19 12:39:34 +08:00] T116 blocked at corrected MPI straddle PID 7288, exit 1 before commit. Tentative final coverage +1 ulp. F withheld. Report and handoff pushed to ws 0ce96004.
 T114 F L13 PID 6982 live at 257 ns, trigger pending. T115 X 58132 live at 84.37333 ns. T112 dry X PID 69836 live and past 84.10 ns. No other cards started during T116 handoff.
 
-[2026-12-19 12:37:06 +08:00] T116 1219-G compensated clock and corrected local gates passed. Corrected native replay checks running through Task Scheduler. F launcher waits for gates and the 90% cap.
-T114 F L13 at 257 ns, below refresh trigger. T115 X MPI 58132 live at 84.37246 ns, frame 84. T112 dryX MPI 69836 live at 85.99924 ns. No other ready card started during T116 verification.
