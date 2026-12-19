@@ -1,3 +1,5 @@
+﻿[2026-12-20 04:56:39 +08:00] T117 H reader PID 67308 overlap checked through step 8581, about 38.29 ns. 137312 receipts, max relative 5.570e-16, no covered contributions. ws 116593f0. Restarts/control ledger await reader. X 70180 and legacy 34348 untouched.
+
 [2026-12-20 04:29:46 +08:00] T117 X restart, legacy control and H matched reader live on 48 PLUTO ranks. Latest budget.csv t_ns: 83.99985, 42.49874 and 34.99974, respectively.
 Host CPU averaged 42.20% (27.01/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
@@ -86,6 +88,4 @@ No T115 jobs or new cards started in this follow-up. T114 noon refresh pending, 
 T095 Ubuntu-24.04: X_L13 573 ns, 1730 u.x warning lines, Rsl PID 1201. F_L13 442 ns, 656 warning lines, Rsl PID 1202. Four L12 runs at 800 ns with no matching process.
 This scheduled pass was limited to read-only monitoring, so no ready card was started.
 
-[2026-12-20 00:59:36 +08:00] T115 F and X already handed off in bcff9dfb and f2674de5. X exited 0 at 90 ns, step 70777.
-T117 X last observed at 84.438611498 ns, step 57597, frame 84.
-No new T115 jobs started while the T114 noon refresh is pending. Items 3–5 remain open.
+
