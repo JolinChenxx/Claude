@@ -2142,3 +2142,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Cold wall.** Heating only, to 200.93 K; closure 1e-29; E₈ = 2.2e-7.
 - **Item 5.** Real I/O, MPI straddle, fifth cover, no receiver, short stream, live laser and parcel with a forced retry, and native split read/write all pass.
 - **F trajectories** (clean production build, unscored): 16×1 (PID 51076) to 64 ns and shifted 15×1 (PID 72140) to 50 ns. Both have passed 42.51152 ns. 109C is at about 89.6% projected load.
+
+## 2026-12-19 12:20 T116 F trajectories stop at 42.843 ns (G-6C coverage rejection); astra 1219-G diagnosis
+- **What happened.** Both 16×1 and 15×1 exited 1 at step 13682 (42.84279 ns, frame 43): "G-6C source transaction rejected: source interval coverage", on rank 1 next to the original site. The site rows through 42.8416 ns are committed and consistent with the owner ledgers.
+- **Missing output.** Dump 18 was not written, although dbl.out lists it, so there is no evolved field pair.
+- The failure is deterministic across layouts and closed safely (fail-closed).
+- **Next.** astra 1219-G diagnoses which coverage condition failed, whether it is a defect or stiffness, the minimal registered fix, and the missing DBL. No reruns until then.
