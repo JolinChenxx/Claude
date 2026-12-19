@@ -1,3 +1,5 @@
+﻿[2026-12-20 00:24:58 +08:00] T117 H table preflight and frozen activation passed; writer MPI PID 53408 at 23.136664150754484 ns step 508; matched read, restarts and observer queued behind gates. Old diagnostics 34348/75312/74616 and X PID 70180 left running. ws 9f3b2bc1. 800 ns remains held.
+
 [2026-12-20 00:15:04 +08:00] T117 1219-N review d046aa58. Gate 1 held for ambient release and same-clock cover loss. T117 X 84.42939 ns, T115 diagnostic X reached 90 ns. Legacy/F16/F15 diagnostics at 23.962/42.838/42.800 ns. Diagnosis only, no new jobs or cards.
 
 [2026-12-20 00:07:52 +08:00] T117 Gate 1 miss: real unfunded legacy ambient release at 17.257624114 ns, step 183. Handoff ws ee9addaf. Qualification continuation paused. Existing diagnostics 34348/75312/74616 and X PIDs 70180/58132 left running. 800 ns remains held.
@@ -75,5 +77,4 @@ Dump-17 F already handed off in bcff9dfb. Monitor reported no new events. No new
 
 [2026-12-19 21:26:30 +08:00] T117 X PID 70180 live at 84.369876 ns, step 52698, frame 84. RKL audit at step 52690 selects cap 0.00001884822905 ns. Frames 85/86 pending; diagnostic PID 58132 live. No exit or handoff.
 
-[2026-12-19 21:23:32 +08:00] T094/T098 scheduled snapshot (ws 0379d293). T094 all 18 records unchanged. T095 X_L13 at 558 ns (1664 warnings, Rsl PID 1201), F_L13 at 430 ns (642 warnings, Rsl PID 1202). Four requested L12 runs have no matching process.
-Scheduled read-only check of existing runs. Card execution was outside this pass.
+
