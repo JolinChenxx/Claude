@@ -1,0 +1,27 @@
+{
+ "case": "v1rs_high",
+ "picard_iteration": 2,
+ "shielding_from": "C:\\sim_work\\runs\\T047\\high_u_G0w\\it1",
+ "budget_J": {
+  "inc": 0.00039437976941255487,
+  "abs": 3.6877291030341054e-05,
+  "vap_latent": 4.411709232186686e-06,
+  "overcap": 1.0637123271685807e-05,
+  "mass": 9.327080829147324e-13,
+  "pe_mass": 0.0,
+  "stored": 2.182845852645692e-05
+ },
+ "absorbed_fraction": 0.09350705561107082,
+ "overcap_fraction_of_absorbed": 0.2884464388377671,
+ "U4_triggered": true,
+ "vaporised_mass_kg": 9.327080829147324e-13,
+ "phase_explosion": false,
+ "back_pressure": true,
+ "wall_pressure_from_previous_run": true,
+ "pe_mass_kg": 0.0,
+ "melt_depth_axis_m": 6.8769132035338306e-06,
+ "melt_depth_mean_m": 4.866027867927636e-06,
+ "melt_radius_m": 9.565217391304347e-06,
+ "registry_sha256": "0150f85b8cbeac2fb2dba332468f6efb307350893223e651875747b3abd71db1",
+ "bin_sha256": "ef391e3c541234b6c619a33a8eb5e2f4b9306c0f1eb8af6bacf659ca3b17ec24"
+}

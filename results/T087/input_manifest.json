@@ -1,0 +1,22 @@
+﻿{
+    "source":  "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+    "source_tree_commit":  "91561f303b63a2399aac9665ebacfe71a0d03278",
+    "binary":  "D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe",
+    "binary_sha256":  "363D443AFC654950FF396BAC837D12F25531C019C454A60F9F31181CB3FFEC0A",
+    "ranks":  16,
+    "tstop_ns":  60,
+    "input_files":  [
+                        "pluto.ini",
+                        "grid.out",
+                        "dbl.out",
+                        "restart.out",
+                        "data.0000.dbl",
+                        "source/**",
+                        "lip_tables/**"
+                    ],
+    "input_hashes":  {
+                         "pluto_ini":  "957A2486744818CC82030B362768D13D5049E094FCBED8D0C57085BAF138420D",
+                         "grid_out":  "81618AAE1A1D4A2D42A12E69CCDDA4009BD356FB2841AEEC976F0AAB5BBE4992",
+                         "initial_dbl":  "6F87FC0A5A940C6CCB233E61C4C8E67ED0062EDB9F2E5A51C2F868D5052378E9"
+                     }
+}

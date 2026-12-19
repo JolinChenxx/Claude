@@ -1,0 +1,162 @@
+{
+  "original": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+  "observer_on": "D:\\sim_runs\\T083\\it15_obs",
+  "files": [
+    {
+      "name": "budget.csv",
+      "original_bytes": 1064289,
+      "observer_bytes": 1064289,
+      "original_sha256": "5b4712ab211893bb2497bbf11829723e529be1d9b5cc0c153745f111c74a51c2",
+      "observer_sha256": "5b4712ab211893bb2497bbf11829723e529be1d9b5cc0c153745f111c74a51c2",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_000.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "b054e9000dfd4b550e2d4763d907f7c8d8f62132fd7bd77ad64601e83c77a7ef",
+      "observer_sha256": "b054e9000dfd4b550e2d4763d907f7c8d8f62132fd7bd77ad64601e83c77a7ef",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_001.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "2fda7a0fb7e9e1646b9d39f920a285f1b50361df94544579c927edb657c0e2a4",
+      "observer_sha256": "2fda7a0fb7e9e1646b9d39f920a285f1b50361df94544579c927edb657c0e2a4",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_002.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "c6ba6683d575c3b6eee57371e8d3066e0fdde7f1bb4c666136f71f156c8c592f",
+      "observer_sha256": "c6ba6683d575c3b6eee57371e8d3066e0fdde7f1bb4c666136f71f156c8c592f",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_003.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "3a84cc87a7ba3750a3e7ee7980646dc628381c0a5e621398fa94218322198ec7",
+      "observer_sha256": "3a84cc87a7ba3750a3e7ee7980646dc628381c0a5e621398fa94218322198ec7",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_004.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "d8dea6c87988e0702e9c46edc02924863494ef492388d5221e7b75317d7ad68b",
+      "observer_sha256": "d8dea6c87988e0702e9c46edc02924863494ef492388d5221e7b75317d7ad68b",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_005.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "05efd827e76d53357d13c7258f847b5b86d9aa0df09f1c5c4c947b6bf1240b14",
+      "observer_sha256": "05efd827e76d53357d13c7258f847b5b86d9aa0df09f1c5c4c947b6bf1240b14",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_006.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "f338d4bf5ad086460287e07f31cf2bc9da6d2136bc0d293abbb1431272edabba",
+      "observer_sha256": "f338d4bf5ad086460287e07f31cf2bc9da6d2136bc0d293abbb1431272edabba",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_007.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "bc154bf81221e3a8300d87472fa120801fd8982956738a4dc3e2c7f13bb23bae",
+      "observer_sha256": "bc154bf81221e3a8300d87472fa120801fd8982956738a4dc3e2c7f13bb23bae",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_008.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "9069b4de39f05f7dfa73507895f9ef8ab27a3379d9ee072d86d93f7fbb519fd0",
+      "observer_sha256": "9069b4de39f05f7dfa73507895f9ef8ab27a3379d9ee072d86d93f7fbb519fd0",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_009.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "0e4f391b7f072d0f41f9e421f1889d80393a8597d266378e5c7fc0d2f7897444",
+      "observer_sha256": "0e4f391b7f072d0f41f9e421f1889d80393a8597d266378e5c7fc0d2f7897444",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_010.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "5ee0daa6945b6e8c9139b5acd9f40312c32ef0fcffe757139d5de70c9acefb18",
+      "observer_sha256": "5ee0daa6945b6e8c9139b5acd9f40312c32ef0fcffe757139d5de70c9acefb18",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_011.txt",
+      "original_bytes": 1095084,
+      "observer_bytes": 1095084,
+      "original_sha256": "29714ac702097bdb1cf509f8e35fe3041fdb5e3168a1622abde021731a26d550",
+      "observer_sha256": "29714ac702097bdb1cf509f8e35fe3041fdb5e3168a1622abde021731a26d550",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_012.txt",
+      "original_bytes": 1003827,
+      "observer_bytes": 1003827,
+      "original_sha256": "137653dbfa69f8308565df1cd1c1536106663ad95d2177e4a425dfeb5b3d2318",
+      "observer_sha256": "137653dbfa69f8308565df1cd1c1536106663ad95d2177e4a425dfeb5b3d2318",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_013.txt",
+      "original_bytes": 1003827,
+      "observer_bytes": 1003827,
+      "original_sha256": "7129993141502df51fe5ccd9aab428f8c628871061dc28d096c725d036da82c7",
+      "observer_sha256": "7129993141502df51fe5ccd9aab428f8c628871061dc28d096c725d036da82c7",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_014.txt",
+      "original_bytes": 1003827,
+      "observer_bytes": 1003827,
+      "original_sha256": "5831d4004bbefa9b7539b166a097f6955188ddff89b15937dc230461329f8502",
+      "observer_sha256": "5831d4004bbefa9b7539b166a097f6955188ddff89b15937dc230461329f8502",
+      "byte_identical": true,
+      "first_differing_row": null
+    },
+    {
+      "name": "surftrans_015.txt",
+      "original_bytes": 1003827,
+      "observer_bytes": 1003827,
+      "original_sha256": "5f1d1103126b4f7a009f2907e40b0bf3fb222e493d802291e8c55a1cff64f948",
+      "observer_sha256": "5f1d1103126b4f7a009f2907e40b0bf3fb222e493d802291e8c55a1cff64f948",
+      "byte_identical": true,
+      "first_differing_row": null
+    }
+  ],
+  "all_byte_identical": true,
+  "missing_original": [],
+  "missing_observer": []
+}

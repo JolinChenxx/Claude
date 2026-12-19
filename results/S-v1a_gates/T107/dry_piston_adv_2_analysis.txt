@@ -1,0 +1,11 @@
+Unscored engineering dry run
+shock_speed_rel 0.0043847126759335485
+p_rel_jump 0.008288017331104415
+v_rel 0.007319569892472871
+rho_rel_jump 0.007191497440117155
+impulse_rel 1.2971834116421939e-05
+work_rel 1.2971621289703817e-05
+cu_max_abs_err 0.0
+counters {'Pw_floor': np.float64(0.0), 'created': np.float64(0.0), 'failed': np.float64(0.0), 'c2p': np.float64(0.0), 'max_tx_res': np.float64(1.69745e-16)}
+mass_drift_rel 6.776263578034452e-16
+cu_drift_rel 0.0

@@ -1,0 +1,114 @@
+# T117 final common-build requalification
+
+Frozen from commit `cce6d7c054ab8034f2e50d12b2abb42c888aadb7`, pluto/lip tree `f773e50349bbc69cda0268d81175d20db6ec8fdf`.
+
+| Build | Compiler task PID | Binary SHA-256 |
+|---|---:|---|
+| mpi | 45620 | `54e173b5a31ddf0f7eba5899d6a8acacf9bca79205df13f453471027999925d6` |
+| serial | 42696 | `e04892027601d3dc0444b09266cd0496e6319872ee59a9914e9bc7456586d941` |
+
+The two builds use the clean Windows MPI and serial makefiles and compatibility sources staged from T116. Source files were extracted directly from the frozen Git tree. Both builds completed before the first solver launch.
+
+## X launch and initial fixture attempt
+
+Task Scheduler `PlasmaPlume-T117-X` launched dump 33 to 90 ns as MPI PID 70180, decomposition 16×1, projected host load 60.13/128 logical CPUs. The launch used the frozen MPI SHA above with `LIP_RKL_RATE_AUDIT=1`. The rate and face audit rows are present from step 46106. At the check the latest completed wall epoch was 82.546136652050748 ns, step 46133, frame 83. Frames 85 and 86 remain pending. T115 X MPI PID 58132 remained live. Raw files are under `D:/sim_runs/T117/X_restart_90`.
+
+| Source-free fixture | MPI PID | Result |
+|---|---:|---|
+| Radial 2×1 | 10248 | Exit 0. Opposite ranks own the flagged solids at (0.484375, 0.328125) and (0.515625, 0.328125) µm, with records in both RK stages and both sweeps. |
+| Axial 1×2 | 45756 | Exit 1. Opposite ranks reached both RK stages and sweeps at the flagged solids (0.328125, 0.484375) and (0.328125, 0.515625) µm. Both then aborted through the full-z-column guard in LipSource. |
+
+The guard runs before the source-off path even with SRC_ON=0. Both axial owners flushed “LipSource: run with -dec N 1 (full z columns per rank).” The production site audit records center primitives and flags. The shared topology is established, but the post-mirror scratch vectors and active flux/timestep identity remain unverified. Raw fixture logs and outcomes are in `D:/sim_runs/T117/shared_{radial,axial}`. The ordered 1219-I §4 checks paused while the fixture setup was corrected. Both X runs continue, and no 800 ns run was launched.
+
+## Shared inactive-face fixture rerun
+
+LipSource requires full z columns. The prior axial exit was a fixture setup issue. As in the T113 G-5A axial suite, the rerun omitted the LipSource call for **every layout and control** in this source-free fixture. The fixture binaries derive from the frozen MPI build with full-bit logging added and, for the isolated-face control, the scratch fill disabled. The frozen production binaries used for X were preserved.
+
+Both shared cases covered the two target cells at the frame-1 epoch change (step 1, 0.00001 ns). The post-mirror left and right scratch vectors matched bitwise between both MPI owners and the one-rank local reference in both RK stages. Density and pressure were positive and all scratch components finite. The shared-face flux, pressure and wave-speed records also matched. In the isolated-solid cases with no solid–solid pair, all 8,576 active face records and four rank-local inverse hydro timestep records per orientation matched bitwise with and without the scratch fill. This identity check applies to the no-pair fixture.
+
+| Orientation | Shared MPI PID | Local MPI PID | Isolated fill / control MPI PIDs | Result |
+|---|---:|---:|---:|---|
+| Radial 2×1 | 73148 | 36372 | 66180 / 50112 | Pass |
+| Axial 1×2 | 12692 | 69188 | 4824 / 71024 | Pass |
+
+Fixture build PIDs were 15668 (fill, SHA-256 `8f5b42110f3d5d48b2301ebe421669fcfde32026b99748afd764089d372f4d03`) and 5716 (control, SHA-256 `9c61542efac2cef7775b90475ed01c426ac1e74112fca76a10527aa1a65d39d7`). Raw outputs are in `D:/sim_runs/T117/shared_v2`. The [fixture harness](T117_shared_fixture.py) and [binary64 comparison](T117_shared_comparison.json) are retained here.
+
+Both X runs continued. T115 PID 58132 reached 84.452238331184162 ns (step 59505, frame 84). T117 PID 70180 reached 82.945920458356042 ns (step 46323, frame 83). The ordered RKL regression was submitted next through Task Scheduler. T114's December 20 noon refresh retains priority.
+
+## RKL recurrence, rollback and fatal audit
+
+- Serial and 16-rank fixtures passed all zero-RHS counts from 2 through 65 for both Cu bounds and the point one ULP below the upper bound. The sampled T115 X logs maxed at 63 stages. T117 X had no sampled `Nrkl` line when the tests launched, so maximum-count coverage remains open for that live history. Both fixtures transported trace Cu and printed zero volume-weighted Cu and energy residuals in each of six stages.
+- Serial and MPI smooth N=4:N=8 ratios were 3.91622741, 4.00503673 and 3.83423744 for fixed 2, fixed 6 and adaptive stages. All are within the registered order tolerance.
+- One forced rank-1 RKL stage rejection restored once and exited 0 (MPI PID 44292). Repeated rank-1 rejection restored nine times, reached depth 8 and exited 1 (PID 21300). The final rank-1 row was the complete 10-column collective rollback record.
+- A separate rank-1 source candidate with negative energy exited 1 (PID 71584). Its final source check-1 row and 17-column terminal G-6C guard row were complete after abort.
+- Isolated-solid fill and control outputs also matched byte-for-byte for final DBL fields, budget and wall-epoch ledgers in both orientations. The DBL time index matched, including the terminal timestep.
+
+RKL fixture build PIDs were 35624 (serial) and 39112 (MPI). Run PIDs were 74892 and 71312 (serial increment and smooth), then 52772 and 26140 (MPI increment and smooth). The fatal fixture build PID was 68520, SHA-256 `c3be95313434da7f92716b5dcb383c056ed63813eba66210a96b1041a953d69e`. The first fatal fixture setup hit Windows' default code-page decode error before compilation. The UTF-8 retry passed.
+
+Archived [serial hooks](T117_rkl_serial.diff), [MPI hooks](T117_rkl_mpi.diff), [fatal hooks](T117_fatal.diff) and [parsed final rows](T117_fatal_audit.json). These are instrumented fixtures derived from the frozen tree. The inherited row started with G-1 guards, cold expansion and diffusion slab, in that order, under Task Scheduler. Further inherited and B/E checks remain open.
+
+## Inherited G and stiff-slab disposition
+
+| Check | Result |
+|---|---|
+| G-1 common-table guard | All 11 cases passed on serial (PID 68328) and 16 ranks (PID 44924), including high-kinetic endpoints, inward/outward probes and unchanged U. |
+| Cold expansion | Both layouts reached 0.01 ns at step 49 with byte-identical final DBL fields (PIDs 45212 and 53872). Minima were 0.96282444 kg/m³, 27,460.465 Pa and 99.341234 K. The final below-old-limit fractions were 0.978583 by mass, 0.959335 by energy and 0.885865 by emission. Rank 0 reported no true table-edge or below-table events. The fixture supplies endpoint inventories. Transport fractions and edge derivatives remain open. |
+| Stiff diffusion slab | Serial exited 0 (PID 13800). Against N=512, the L∞ errors were 0.3552994511 and 0.2286032296, giving **1.554218861 versus the required 3.5**. Final successive L1 and L∞ orders were 0.626356 and 0.628274. The paired 16-rank repeat (PID 43940) also exited 0 and reproduced the same L∞ ratio to all printed digits. |
+
+The original guard and slab staging inherited the older T110 table pack. The corrected repeats use the extended EOS and optics from final-build X (SHA-256 `9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd` and `66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27`). The earlier outputs remain under `D:/sim_runs/T117/inherited_v1`. The cold fixture used the common pack on its first run. Common-table evidence is in [the gate results](T117_common_table_gates.json).
+
+Stiff slab 1.554 (serial and 16 ranks); smooth test passed; regime property per PREREG G-5; 3.5 criterion missed and recorded. The prior stop was lifted under the registered slab rule. Forced-rejection equivalence and stage-time checks were submitted as the first follow-up before the later inherited gates.
+
+### Slab follow-up and resumed inherited gates
+
+- Forced stage-2 rejection matched its prescribed split with zero owned U, V, flag and restored-clock differences in serial (70888) and at 16 ranks (73700, injection on rank 1). The nested cases (48788 and 52764) also matched, with two restores and depth 2. Exhaustion (9300 and 27080) exited 1 at depth 8. The rank-1 terminal log records nine retries and the final G-2 rejection.
+- For each decomposition the observed RHS stage clocks matched the RKL2 offsets, including w1/3, for all 13 simple-rollback, 20 nested and 15 exhaustion records. Completed intervals also checked their final stage endpoint. The fixture hooks and raw logs are in D:/sim_runs/T117/slab_followup_v2. Fixture build PIDs 47988 and 74644. An earlier fixture compile needed the standard float.h include, with no solver launched on that attempt.
+- On the frozen X MPI binary, 636 paired rate and timestep audit rows reproduced the cap as 1000 × (0.4 / winning rate) to at most 2.26e-16 relative difference. The selected timestep stayed within the cap and exactly equaled it on 129 rows.
+- The ordered F replay resumed with the frozen MPI binary through Task Scheduler. F 16×1 PID 58932 was admitted at 68.32/128 logical CPUs. Shifted 15×1 is queued after its result. Both use dump 17, the common EOS and optics, and a 46 ns stop to cover the 45.13 ns check. This is launch evidence. The triplet and later gate results remain pending.
+
+### Inherited gate continuation and X status
+
+- F 16×1 (PID 58932) exited 0 at 46 ns, step 15696. Its new dump 18 index is step 15244 at 44.99881 ns. Shifted F 15×1 (PID 70376) is live. The two-layout dump comparison and 45.13 ns owner audit remain pending.
+- Cold expansion regional residence agrees between serial and 16 ranks. At 0 ns the below-old-range mass, energy and thin emission fractions are each 1 in the floor and bulk. At 0.01 ns they are each 0 on the floor and 1 in bulk. The adjacent-wall region is empty. These are the two sampled inventories. Flux fractions and continuum sensitivity remain open.
+- On the common tables, an offline secant check at the 191.013, 200.000 and 209.409 K nodes across sampled density endpoints and old density join found finite positive cv (196.262–715.211 J/kg/K), derived sound speeds (204.094–290.267 m/s), thermal conductivity and Cu diffusivity. Secants taken inward at the true temperature endpoints were also positive in the sampled states. This is a table-level check, with production endpoint interpolation and detailed flux sensitivity still open.
+- Task Scheduler now has dependent stages for the 1–4-solid stencil cases (both orientations, 0/20 m/s, 1/2/15 ranks), saved X flux copies, owner ledger linkage and trace Cu, then disabled identity and first static/radial B/E cases. Stencil fixture build PID 34276 completed. Instrumented sources and logs are under D:/sim_runs/T117 and D:/sim_tools/T117. Independent cases within a stage are admitted in parallel under the 90% cap. A prior-stage failure withholds downstream launches.
+- Final-build X (PID 70180) was live at 84.193786919797404 ns, step 48121, frame 84. The frame-85 and frame-86 milestones remain pending.
+
+The F triplet observation replays started in parallel as PIDs 37688 (16×1) and 39804 (15×1), at projected 79.86 and 94.86 of 128 logical CPUs. Both use new T117 dump 18 and an observation-only derivative of the frozen MPI binary. The archived diff in D:/sim_runs/T117/f_triplet checks rho, pressure and Cu at (31.25, 0.625) µm in both sweeps and RK stages against the actual neighbors after G-3. It also validates the two reconstructed PVTE faces. Outcomes are pending.
+
+### F triplet and G-4 endpoint evidence
+
+- The F triplet observation passed. PIDs 37688 and 39804 both exited 0. The logs contain 390 and 260 bounded triplet/reconstruction records, respectively, covering both RK stages and sweeps from 44.998807861899735 to 45.14944207822078 ns. Both reconstructed faces passed the PVTE check. The checkpoint observations use the newly written dump 18 from F 16×1. The full shifted frozen replay (PID 70376) is still running, so its independent dump comparison remains open.
+- The standalone G-4 endpoint probe linked the unmodified frozen lip_tables.c to the common EOS and optics. All 48 samples across true endpoints, both old joins and three Cu fractions gave finite positive inward/centered cv, production sound speed, conductivity and diffusivity. Across these samples cv ranged 196.26–4735.40 J/(kg K) and sound speed 50.09–33781.43 m/s. Compiler PID 55220 and probe PID 42768, both through Task Scheduler. Raw coordinates, values and fixture source are in D:/sim_runs/T117/g4_edges and D:/sim_tools/T117/g4_edges.c. This covers sampled endpoints, with flux fractions still open.
+- Staged the 1000-step thin-static flux, zero-work, speed and cross-layout comparisons behind the first B/E stage. No thin-static solver has launched.
+
+### Frozen F results, stencils and first B/E checks
+
+- Both frozen F replays exited 0 at 46 ns, step 15696 (PIDs 58932 and 70376). New dump 18 at step 15244 is bitwise identical, SHA-256 402d1ff5ba00ad5f3076aaf6a2b501eeb35b4efa47308cd7091160fc63eb2c. Both layouts had 6067 unique site-owner records linked to the corresponding commit and source ledger. The (22,3) records bracket 42.51152 ns and (63,5) records bracket 45.13 ns.
+- Every 1–4-solid synthetic case at 0 and 20 m/s in both directions passed across 1, 2 and 15 ranks. Relative flux-copy and one-rank comparison errors were zero. MPI PIDs: radial 68248/32396/35288 and 50720/38476/31700; axial 42844/48732/13168 and 28020/70412/67948. The saved X radial moving stencil also passed, including six identical shared copies at 16 ranks (PIDs 53872, 73132, 40860).
+- Trace-Cu fixture PIDs 71168 and 71836 returned 6.9884588563373666e-111 for the positive bounded face, with antisymmetric reverse slope, zero turning slope and two risk counts. No owner duplicates were found in the sampled F records.
+- Both same-build disabled controls matched fields, clocks and budget bitwise (PIDs 47428/74664 and 74756/24860). Thick-static legacy/table fields and radial 0/20 m/s layout comparisons also matched bitwise at 1, 2 and 16 ranks. Raw PIDs and outputs are in D:/sim_runs/T117/be_first.
+- Thin-static PIDs 68204, 8372 and 74472 exited 0 after 1000 steps without a flux assertion or nonzero work. The fixture had only retained the initial DBL because the output cadence exceeded its capped run length. This is an output setup issue. A rerun uses the same observation executable and writes a step-1000 DBL; the piston batch waits for that result.
+
+The second thin-static attempt (42652, 41580, 51604) again exited 0. The step-1000 DBL was skipped because the driver sets its last-step flag at the maxsteps limit before evaluating in-loop output, then advances to 1001, which is not on the 1000-step output cadence. The third attempt uses the same binary and cadence with maxsteps=1001, making step 1000 an interior output. The postprocessor selects that exact step. The piston wrapper initially held on the missing evidence, then hit a pre-existing empty staging directory on retry. It now uses a fresh directory and remains gated on the thin-static result. No piston solver launched.
+
+### Thin-static pass and piston convergence miss
+
+Thin-static PIDs 49716, 63180 and 71132 exited 0 and retained the step-1000 fields. Static flux checks stayed within 1e-13, work was zero, v/c0 was zero, and cross-layout L∞ was zero.
+
+All eight cylindrical-grid axial piston cases reached 0.5 ns and exited 0. Ideal fixture build PID 48764, SHA-256 04401f8279f16b1d4a6cc2f8c6b569ea0adc92ac5bdc32493ffa227bf352b863. The frozen-tree fixture diff and raw outputs are in D:/sim_runs/T117/be_piston_v2. Advance PIDs were 47936, 31204, 37340 and 75684; retreat PIDs were 25860, 34384, 65388 and 41660, ordered coarse native, coarse slow, fine native, fine slow.
+
+| Motion / cadence | Fine/coarse density L1 | Axial velocity L1 | Pressure L1 |
+|---|---:|---:|---:|
+| Advance / native | 0.771475 | 0.647452 | 0.660282 |
+| Advance / slow | **0.993289** | 0.797639 | 0.805750 |
+| Retreat / native | 0.606549 | 0.495224 | 0.493087 |
+| Retreat / slow | 0.580705 | 0.482314 | 0.472005 |
+
+The slow advance density L1 is 0.006706843949 on the 500-cell grid and 0.006661835990 on the 1000-cell grid. Both use the same analytic reference and cylindrical-volume weighting over gas, following the T113 collector. The registered fine/coarse limit is 0.85. The independent calculation reproduced the miss from the final DBLs. Across all eight cases the maximum gas Cu error was 1.37e-15, geometry length residual 6.44e-15, and remap residual 3.55e-16, with zero created/failed/C2P counters. Those checks pass. Complete analytic plateau, impulse and work qualification and later annulus, switch/native split and balance gates remain open. No later batch launched. Both existing X runs were left alone.
+
+### B-1 exact mask verification and rerun
+
+Under [1219-J §4](astra_1219J_review.md#4-disposition-and-deciding-check), the original slow-advance density L1 ratio of 0.993289 remains a miss. Before rerunning, all eight regenerated tables passed a read-back check against the scalar integer predicate on every row and frame, including equality as gas and radial planarity. Interior switches are uniformly spaced every m frames. Initial gas volume is 0.0008 per radian. At t=0.5 it is 0.00072 for advance and 0.00088 for retreat. Grid coordinates, frame count, frame clock, and velocities are preserved. The first preflight attempt stopped on a NumPy unsigned velocity conversion for retreat, before any solver launch. The signed conversion was fixed and the entire preflight repeated.
+
+The old and new SHA-256 values and the explicit changed frame/row list (with old and new bits) are retained in D:/sim_runs/T117/be_piston_b1_v2/preflight.json. Before launch the runner matched the original ideal fixture executable SHA-256 04401f8279f16b1d4a6cc2f8c6b569ea0adc92ac5bdc32493ffa227bf352b863. The eight cases are queued under Task Scheduler PlasmaPlume-T117-be-piston-b1, with parallel admission under the 90% cap. First MPI PID 69860. The collector will compare the original and corrected field norms and fail on any ratio above 0.85. Hydro evidence is pending.

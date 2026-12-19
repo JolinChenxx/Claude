@@ -1,0 +1,774 @@
+
+   ___  __   __  ____________   
+  / _ \/ /  / / / /_  __/ __ \ 
+ / ___/ /__/ /_/ / / / / /_/ /  
+/_/  /____/\____/ /_/  \____/   
+=============================    v. 4.4-patch4 (Jun 2026)  
+
+> System:
+
+  sysconf.out file not found... 
+
+  - Basic data type size (Bytes):
+    o sizeof (char)     = 1
+    o sizeof (uchar)    = 1
+    o sizeof (uint16_t) = 2
+    o sizeof (short)    = 2
+    o sizeof (ushort)   = 2
+    o sizeof (int)      = 4
+    o sizeof (long)     = 4
+    o sizeof (*int)     = 8
+    o sizeof (float)    = 4
+    o sizeof (double)   = 8
+    o sizeof (*double)  = 8
+
+  - Structure data type (Bytes):
+    o sizeof (cmdLine)    = 64
+    o sizeof (Data)       = 272
+    o sizeof (Grid)       = 1024
+    o sizeof (Float_Vect) = 12
+    o sizeof (Image)      = 856
+    o sizeof (Output)     = 1768
+    o sizeof (RGB)        = 3
+    o sizeof (Runtime)    = 47008
+    o sizeof (Restart)    = 128
+    o sizeof (timeStep)   = 144
+    o sizeof (RBox)       = 112
+    o sizeof (State)      = 128
+    o sizeof (Sweep)      = 568
+
+> Local time:       Thu Dec 17 19:22:06 2026
+
+> Cmd line args:    -dec 16 1 
+
+> Header configuration:
+
+  PHYSICS:          HD
+  DIMENSIONS:       2
+  GEOMETRY:         Cylindrical
+  BODY_FORCE:       NO
+  RECONSTRUCTION:   Linear  (Primitive lim)
+  TIME STEPPING:    Runge-Kutta II
+  TRACERS:          2
+  VARIABLES:        7
+  ENTROPY_SWITCH:   NO
+  LOADED MODULES:
+
+  ROTATION:         NO
+  EOS:              PVTE_LAW
+  DIFFUSION TERMS:  Thermal Conduction [RKL]
+
+> Runtime configuration (pluto.ini):
+
+  +----------------------------------------------------------
+  | [Grid]
+  | 
+  | X1-grid    3  0.0  60  u  30.0  48  u  150.0  80  s  1200.0
+  | X2-grid    3  0.0  80  u  20.0  80  u  100.0  110  s  1500.0
+  | X3-grid    1  0.0  1  u  1.0
+  | 
+  | [Chombo Refinement]
+  | 
+  | Levels 4
+  | Ref_ratio 2 2 2 2 2
+  | Regrid_interval 2 2 2 2
+  | Refine_thresh 0.3
+  | Tag_buffer_size 3
+  | Block_factor 8
+  | Max_grid_size 64
+  | Fill_ratio 0.75
+  | 
+  | [Time]
+  | 
+  | CFL 0.3
+  | CFL_max_var 1.1
+  | tstop 20
+  | rmax_par 1000
+  | first_dt 1.e-5
+  | 
+  | [Solver]
+  | 
+  | Solver hllc
+  | 
+  | [Boundary]
+  | 
+  | X1-beg axisymmetric
+  | X1-end outflow
+  | X2-beg reflective
+  | X2-end outflow
+  | X3-beg outflow
+  | X3-end outflow
+  | 
+  | [Static Grid Output]
+  | 
+  | uservar 3 T qlas qrad
+  | dbl 20 -1 single_file
+  | flt -1.0 -1 single_file
+  | vtk -1.0 -1 single_file
+  | tab -1.0 -1
+  | ppm -1.0 -1
+  | png -1.0 -1
+  | log 1
+  | analysis 0.5 -1
+  | 
+  | [Particles]
+  | 
+  | Nparticles 0 -1
+  | particles_dbl 1.0 -1
+  | particles_flt -1.0 -1
+  | particles_vtk -1.0 -1
+  | particles_tab -1.0 -1
+  | 
+  | [Parameters]
+  | 
+  | E_PULSE      0.0004
+  | D_BEAM       2.2e-05
+  | FWHM         6e-08
+  | T_PEAK       5.467847186e-08
+  | NEC_LIMIT    0
+  | P_AMB        101325
+  | T_AMB        293.15
+  | SRC_ON       1
+  | T_FLOOR      293.15
+  | DROP_M       5.434793325e-12
+  | DROP_TCAP    7020
+  | DROP_LV      4730000
+  | DROP_T0      8.467847186e-08
+  | DROP_T1      3e-07
+  | BACKP        1
+  | BD_ON        0
+  | SIG_EN       1e-19
+  | LOTZ_A       4.5e-18
+  | DROP_TB      2835
+  | VMOM         0
+  | DROP_VD      344
+  | DROP_TPL     0
+  | DROP_A0      5.501596089e-06
+  | DROP_RL      8000
+  | COND_SIG     1
+  | COND_TB      2835
+  | PULSE_TAB    0
+  | CROWN_ON     1
+  | CRATER_D     5.821794803
+  | CRATER_R     9.565217391
+  | CROWN_W      5.821794803
+  | CROWN_TB     0
+  +---------------------------------------------------------
+
+> Generating grid...
+
+     - Stretched grid on dim 0 (ratio: 1.034403)
+     - Stretched grid on dim 1 (ratio: 1.036182)
+  Global grid:
+  X1: [   0.0000, 1200.0000],    188 point(s), 3 ghosts
+  X2: [   0.0000, 1500.0000],    270 point(s), 3 ghosts
+
+  Local grid:
+  X1: [   0.0000,   6.0000],     12 point(s); 3 ghosts; Active zones = [3, 14]
+  X2: [   0.0000, 1500.0000],    270 point(s); 3 ghosts; Active zones = [3, 272]
+
+> Memory allocation
+> lip: P2-PE near-critical ablation source present in target_source.bin
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+  [ 0.00 sec ]
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1; t = 1.0000e-005; dt = 1.1000e-005; 0.0 %
+        [Mach = 0.000000, Nrkl = 2]
+step:2; t = 2.1000e-005; dt = 1.2100e-005; 0.0 %
+        [Mach = 0.000000, Nrkl = 2]
+step:3; t = 3.3100e-005; dt = 1.3310e-005; 0.0 %
+        [Mach = 0.000000, Nrkl = 2]
+step:4; t = 4.6410e-005; dt = 1.4641e-005; 0.0 %
+        [Mach = 0.000000, Nrkl = 2]
+step:5; t = 6.1051e-005; dt = 1.6105e-005; 0.0 %
+        [Mach = 0.000000, Nrkl = 2]
+step:6; t = 7.7156e-005; dt = 1.7716e-005; 0.0 %
+        [Mach = 0.000000, Nrkl = 2]
+step:7; t = 9.4872e-005; dt = 1.9487e-005; 0.0 %
+        [Mach = 0.000000, Nrkl = 2]
+step:8; t = 1.1436e-004; dt = 2.1436e-005; 0.0 %
+        [Mach = 0.000000, Nrkl = 2]
+step:9; t = 1.3579e-004; dt = 2.3579e-005; 0.0 %
+        [Mach = 0.000000, Nrkl = 2]
+step:10; t = 1.5937e-004; dt = 2.5937e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:11; t = 1.8531e-004; dt = 2.8531e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:12; t = 2.1384e-004; dt = 3.1384e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:13; t = 2.4523e-004; dt = 3.4523e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:14; t = 2.7975e-004; dt = 3.7975e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:15; t = 3.1772e-004; dt = 4.1772e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:16; t = 3.5950e-004; dt = 4.5950e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:17; t = 4.0545e-004; dt = 5.0545e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:18; t = 4.5599e-004; dt = 5.5599e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:19; t = 5.1159e-004; dt = 6.1159e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:20; t = 5.7275e-004; dt = 6.7275e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:21; t = 6.4002e-004; dt = 7.4002e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:22; t = 7.1403e-004; dt = 8.1403e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:23; t = 7.9543e-004; dt = 8.9543e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:24; t = 8.8497e-004; dt = 9.8497e-005; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:25; t = 9.8347e-004; dt = 1.0835e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:26; t = 1.0918e-003; dt = 1.1918e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:27; t = 1.2110e-003; dt = 1.3110e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:28; t = 1.3421e-003; dt = 1.4421e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:29; t = 1.4863e-003; dt = 1.5863e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:30; t = 1.6449e-003; dt = 1.7449e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:31; t = 1.8194e-003; dt = 1.9194e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:32; t = 2.0114e-003; dt = 2.1114e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:33; t = 2.2225e-003; dt = 2.3225e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:34; t = 2.4548e-003; dt = 2.5548e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:35; t = 2.7102e-003; dt = 2.8102e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:36; t = 2.9913e-003; dt = 3.0913e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:37; t = 3.3004e-003; dt = 3.4004e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:38; t = 3.6404e-003; dt = 3.7404e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:39; t = 4.0145e-003; dt = 4.1145e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:40; t = 4.4259e-003; dt = 4.5259e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:41; t = 4.8785e-003; dt = 4.9785e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:42; t = 5.3764e-003; dt = 5.4764e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:43; t = 5.9240e-003; dt = 6.0240e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:44; t = 6.5264e-003; dt = 6.6264e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:45; t = 7.1890e-003; dt = 7.2890e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:46; t = 7.9180e-003; dt = 8.0180e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:47; t = 8.7197e-003; dt = 8.8197e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:48; t = 9.6017e-003; dt = 9.7017e-004; 0.0 %
+         [Mach = 0.000000, Nrkl = 2]
+step:49; t = 1.0572e-002; dt = 1.0672e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:50; t = 1.1639e-002; dt = 1.1739e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:51; t = 1.2813e-002; dt = 1.2913e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:52; t = 1.4104e-002; dt = 1.4204e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:53; t = 1.5525e-002; dt = 1.5625e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:54; t = 1.7087e-002; dt = 1.7187e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:55; t = 1.8806e-002; dt = 1.8906e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:56; t = 2.0697e-002; dt = 2.0797e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:57; t = 2.2776e-002; dt = 2.2876e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:58; t = 2.5064e-002; dt = 2.5164e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:59; t = 2.7580e-002; dt = 2.7680e-003; 0.1 %
+         [Mach = 0.000000, Nrkl = 2]
+step:60; t = 3.0348e-002; dt = 3.0448e-003; 0.2 %
+         [Mach = 0.000000, Nrkl = 2]
+step:61; t = 3.3393e-002; dt = 3.3493e-003; 0.2 %
+         [Mach = 0.000000, Nrkl = 2]
+step:62; t = 3.6742e-002; dt = 3.6842e-003; 0.2 %
+         [Mach = 0.000000, Nrkl = 2]
+step:63; t = 4.0427e-002; dt = 4.0527e-003; 0.2 %
+         [Mach = 0.000000, Nrkl = 2]
+step:64; t = 4.4479e-002; dt = 4.4579e-003; 0.2 %
+         [Mach = 0.000000, Nrkl = 2]
+step:65; t = 4.8937e-002; dt = 4.9037e-003; 0.2 %
+         [Mach = 0.000000, Nrkl = 2]
+step:66; t = 5.3841e-002; dt = 5.3941e-003; 0.3 %
+         [Mach = 0.000000, Nrkl = 2]
+step:67; t = 5.9235e-002; dt = 5.9335e-003; 0.3 %
+         [Mach = 0.000002, Nrkl = 2]
+step:68; t = 6.5168e-002; dt = 6.5268e-003; 0.3 %
+         [Mach = 0.000003, Nrkl = 2]
+step:69; t = 7.1695e-002; dt = 7.1795e-003; 0.4 %
+         [Mach = 0.000007, Nrkl = 2]
+step:70; t = 7.8875e-002; dt = 7.8975e-003; 0.4 %
+         [Mach = 0.000010, Nrkl = 2]
+step:71; t = 8.6772e-002; dt = 8.6872e-003; 0.4 %
+         [Mach = 0.000017, Nrkl = 2]
+step:72; t = 9.5459e-002; dt = 9.5559e-003; 0.5 %
+         [Mach = 0.000025, Nrkl = 2]
+step:73; t = 1.0502e-001; dt = 1.0512e-002; 0.5 %
+         [Mach = 0.000038, Nrkl = 2]
+step:74; t = 1.1553e-001; dt = 1.1563e-002; 0.6 %
+         [Mach = 0.000053, Nrkl = 2]
+step:75; t = 1.2709e-001; dt = 1.2719e-002; 0.6 %
+         [Mach = 0.000077, Nrkl = 2]
+step:76; t = 1.3981e-001; dt = 1.3991e-002; 0.7 %
+         [Mach = 0.000103, Nrkl = 2]
+step:77; t = 1.5380e-001; dt = 1.5390e-002; 0.8 %
+         [Mach = 0.000144, Nrkl = 2]
+step:78; t = 1.6919e-001; dt = 1.6929e-002; 0.8 %
+         [Mach = 0.000189, Nrkl = 2]
+step:79; t = 1.8612e-001; dt = 1.8622e-002; 0.9 %
+         [Mach = 0.000259, Nrkl = 2]
+step:80; t = 2.0474e-001; dt = 2.0484e-002; 1.0 %
+         [Mach = 0.000335, Nrkl = 2]
+step:81; t = 2.2522e-001; dt = 2.2532e-002; 1.1 %
+         [Mach = 0.000450, Nrkl = 2]
+step:82; t = 2.4776e-001; dt = 2.4786e-002; 1.2 %
+         [Mach = 0.000576, Nrkl = 2]
+step:83; t = 2.7254e-001; dt = 2.7264e-002; 1.4 %
+         [Mach = 0.000763, Nrkl = 2]
+step:84; t = 2.9981e-001; dt = 2.9991e-002; 1.5 %
+         [Mach = 0.000966, Nrkl = 2]
+step:85; t = 3.2980e-001; dt = 3.2990e-002; 1.6 %
+         [Mach = 0.001266, Nrkl = 2]
+step:86; t = 3.6279e-001; dt = 3.6289e-002; 1.8 %
+         [Mach = 0.001588, Nrkl = 2]
+step:87; t = 3.9908e-001; dt = 3.9918e-002; 2.0 %
+         [Mach = 0.002062, Nrkl = 2]
+step:88; t = 4.3899e-001; dt = 4.3909e-002; 2.2 %
+         [Mach = 0.002563, Nrkl = 2]
+step:89; t = 4.8290e-001; dt = 4.8300e-002; 2.4 %
+         [Mach = 0.003296, Nrkl = 2]
+step:90; t = 5.3120e-001; dt = 5.3130e-002; 2.7 %
+         [Mach = 0.004059, Nrkl = 2]
+step:91; t = 5.8433e-001; dt = 5.8443e-002; 2.9 %
+         [Mach = 0.005169, Nrkl = 2]
+step:92; t = 6.4278e-001; dt = 6.4288e-002; 3.2 %
+         [Mach = 0.006301, Nrkl = 2]
+step:93; t = 7.0706e-001; dt = 7.0716e-002; 3.5 %
+         [Mach = 0.007939, Nrkl = 2]
+step:94; t = 7.7778e-001; dt = 7.7788e-002; 3.9 %
+         [Mach = 0.009560, Nrkl = 2]
+step:95; t = 8.5557e-001; dt = 8.5567e-002; 4.3 %
+         [Mach = 0.011903, Nrkl = 2]
+step:96; t = 9.4113e-001; dt = 9.4123e-002; 4.7 %
+         [Mach = 0.014125, Nrkl = 2]
+step:97; t = 1.0353e+000; dt = 1.0354e-001; 5.2 %
+         [Mach = 0.017345, Nrkl = 2]
+step:98; t = 1.1388e+000; dt = 1.1389e-001; 5.7 %
+         [Mach = 0.020216, Nrkl = 2]
+step:99; t = 1.2527e+000; dt = 1.2528e-001; 6.3 %
+         [Mach = 0.024423, Nrkl = 2]
+step:100; t = 1.3780e+000; dt = 1.3781e-001; 6.9 %
+          [Mach = 0.027828, Nrkl = 2]
+step:101; t = 1.5158e+000; dt = 1.5159e-001; 7.6 %
+          [Mach = 0.032984, Nrkl = 2]
+step:102; t = 1.6674e+000; dt = 1.6675e-001; 8.3 %
+          [Mach = 0.036516, Nrkl = 2]
+step:103; t = 1.8341e+000; dt = 1.8342e-001; 9.2 %
+          [Mach = 0.042335, Nrkl = 2]
+step:104; t = 2.0175e+000; dt = 2.0176e-001; 10.1 %
+          [Mach = 0.046363, Nrkl = 2]
+step:105; t = 2.2193e+000; dt = 2.2194e-001; 11.1 %
+          [Mach = 0.052411, Nrkl = 2]
+step:106; t = 2.4412e+000; dt = 2.4413e-001; 12.2 %
+          [Mach = 0.055862, Nrkl = 2]
+step:107; t = 2.6854e+000; dt = 2.5793e-001; 13.4 %
+          [Mach = 0.060078, Nrkl = 2]
+step:108; t = 2.9433e+000; dt = 2.5115e-001; 14.7 %
+          [Mach = 0.060909, Nrkl = 2]
+step:109; t = 3.1944e+000; dt = 2.5190e-001; 16.0 %
+          [Mach = 0.062796, Nrkl = 2]
+step:110; t = 3.4463e+000; dt = 2.4526e-001; 17.2 %
+          [Mach = 0.062540, Nrkl = 2]
+step:111; t = 3.6916e+000; dt = 2.4606e-001; 18.5 %
+          [Mach = 0.063869, Nrkl = 2]
+step:112; t = 3.9377e+000; dt = 2.3971e-001; 19.7 %
+          [Mach = 0.063471, Nrkl = 2]
+step:113; t = 4.1774e+000; dt = 2.4051e-001; 20.9 %
+          [Mach = 0.064652, Nrkl = 2]
+step:114; t = 4.4179e+000; dt = 2.3447e-001; 22.1 %
+          [Mach = 0.064525, Nrkl = 2]
+step:115; t = 4.6523e+000; dt = 2.3523e-001; 23.3 %
+          [Mach = 0.065743, Nrkl = 2]
+step:116; t = 4.8876e+000; dt = 2.2952e-001; 24.4 %
+          [Mach = 0.065672, Nrkl = 2]
+step:117; t = 5.1171e+000; dt = 2.3023e-001; 25.6 %
+          [Mach = 0.067001, Nrkl = 2]
+step:118; t = 5.3473e+000; dt = 2.2484e-001; 26.7 %
+          [Mach = 0.066506, Nrkl = 2]
+step:119; t = 5.5722e+000; dt = 2.2550e-001; 27.9 %
+          [Mach = 0.067712, Nrkl = 2]
+step:120; t = 5.7977e+000; dt = 2.2028e-001; 29.0 %
+          [Mach = 0.066795, Nrkl = 2]
+step:121; t = 6.0179e+000; dt = 2.2105e-001; 30.1 %
+          [Mach = 0.067696, Nrkl = 2]
+step:122; t = 6.2390e+000; dt = 2.1609e-001; 31.2 %
+          [Mach = 0.066739, Nrkl = 2]
+step:123; t = 6.4551e+000; dt = 2.1684e-001; 32.3 %
+          [Mach = 0.067196, Nrkl = 2]
+step:124; t = 6.6719e+000; dt = 2.1213e-001; 33.4 %
+          [Mach = 0.066184, Nrkl = 2]
+step:125; t = 6.8840e+000; dt = 2.1285e-001; 34.4 %
+          [Mach = 0.066378, Nrkl = 2]
+step:126; t = 7.0969e+000; dt = 2.0837e-001; 35.5 %
+          [Mach = 0.065965, Nrkl = 2]
+step:127; t = 7.3053e+000; dt = 2.0905e-001; 36.5 %
+          [Mach = 0.065825, Nrkl = 2]
+step:128; t = 7.5143e+000; dt = 2.0478e-001; 37.6 %
+          [Mach = 0.065638, Nrkl = 2]
+step:129; t = 7.7191e+000; dt = 2.0543e-001; 38.6 %
+          [Mach = 0.065348, Nrkl = 2]
+step:130; t = 7.9245e+000; dt = 2.0133e-001; 39.6 %
+          [Mach = 0.065101, Nrkl = 2]
+step:131; t = 8.1259e+000; dt = 2.0179e-001; 40.6 %
+          [Mach = 0.064783, Nrkl = 2]
+step:132; t = 8.3277e+000; dt = 1.9787e-001; 41.6 %
+          [Mach = 0.064468, Nrkl = 2]
+step:133; t = 8.5255e+000; dt = 1.9846e-001; 42.6 %
+          [Mach = 0.064200, Nrkl = 2]
+step:134; t = 8.7240e+000; dt = 1.9468e-001; 43.6 %
+          [Mach = 0.063921, Nrkl = 2]
+step:135; t = 8.9187e+000; dt = 1.9525e-001; 44.6 %
+          [Mach = 0.063682, Nrkl = 2]
+step:136; t = 9.1139e+000; dt = 1.9161e-001; 45.6 %
+          [Mach = 0.063434, Nrkl = 2]
+step:137; t = 9.3055e+000; dt = 1.9214e-001; 46.5 %
+          [Mach = 0.063191, Nrkl = 2]
+step:138; t = 9.4977e+000; dt = 1.8863e-001; 47.5 %
+          [Mach = 0.062985, Nrkl = 2]
+step:139; t = 9.6863e+000; dt = 1.8914e-001; 48.4 %
+          [Mach = 0.062744, Nrkl = 2]
+step:140; t = 9.8754e+000; dt = 1.8558e-001; 49.4 %
+          [Mach = 0.062500, Nrkl = 2]
+step:141; t = 1.0061e+001; dt = 1.8607e-001; 50.3 %
+          [Mach = 0.062304, Nrkl = 2]
+step:142; t = 1.0247e+001; dt = 1.8277e-001; 51.2 %
+          [Mach = 0.062068, Nrkl = 2]
+step:143; t = 1.0430e+001; dt = 1.8325e-001; 52.1 %
+          [Mach = 0.061869, Nrkl = 2]
+step:144; t = 1.0613e+001; dt = 1.8004e-001; 53.1 %
+          [Mach = 0.061689, Nrkl = 2]
+step:145; t = 1.0793e+001; dt = 1.8049e-001; 54.0 %
+          [Mach = 0.061477, Nrkl = 2]
+step:146; t = 1.0974e+001; dt = 1.7737e-001; 54.9 %
+          [Mach = 0.061250, Nrkl = 2]
+step:147; t = 1.1151e+001; dt = 1.7766e-001; 55.8 %
+          [Mach = 0.061095, Nrkl = 2]
+step:148; t = 1.1329e+001; dt = 1.7463e-001; 56.6 %
+          [Mach = 0.060881, Nrkl = 2]
+step:149; t = 1.1503e+001; dt = 1.7505e-001; 57.5 %
+          [Mach = 0.060760, Nrkl = 2]
+step:150; t = 1.1678e+001; dt = 1.7208e-001; 58.4 %
+          [Mach = 0.060530, Nrkl = 2]
+step:151; t = 1.1850e+001; dt = 1.7249e-001; 59.3 %
+          [Mach = 0.060691, Nrkl = 2]
+step:152; t = 1.2023e+001; dt = 1.6959e-001; 60.1 %
+          [Mach = 0.060283, Nrkl = 2]
+step:153; t = 1.2192e+001; dt = 1.6998e-001; 61.0 %
+          [Mach = 0.060671, Nrkl = 2]
+step:154; t = 1.2362e+001; dt = 1.6701e-001; 61.8 %
+          [Mach = 0.060264, Nrkl = 2]
+step:155; t = 1.2529e+001; dt = 1.6739e-001; 62.6 %
+          [Mach = 0.060705, Nrkl = 2]
+step:156; t = 1.2697e+001; dt = 1.6459e-001; 63.5 %
+          [Mach = 0.060322, Nrkl = 2]
+step:157; t = 1.2861e+001; dt = 1.6496e-001; 64.3 %
+          [Mach = 0.060718, Nrkl = 2]
+step:158; t = 1.3026e+001; dt = 1.6220e-001; 65.1 %
+          [Mach = 0.060433, Nrkl = 2]
+step:159; t = 1.3189e+001; dt = 1.6255e-001; 65.9 %
+          [Mach = 0.060785, Nrkl = 2]
+step:160; t = 1.3351e+001; dt = 1.5975e-001; 66.8 %
+          [Mach = 0.060600, Nrkl = 2]
+step:161; t = 1.3511e+001; dt = 1.6009e-001; 67.6 %
+          [Mach = 0.060927, Nrkl = 2]
+step:162; t = 1.3671e+001; dt = 1.5743e-001; 68.4 %
+          [Mach = 0.060846, Nrkl = 2]
+step:163; t = 1.3828e+001; dt = 1.5776e-001; 69.1 %
+          [Mach = 0.061157, Nrkl = 2]
+step:164; t = 1.3986e+001; dt = 1.5515e-001; 69.9 %
+          [Mach = 0.061176, Nrkl = 2]
+step:165; t = 1.4141e+001; dt = 1.5547e-001; 70.7 %
+          [Mach = 0.061470, Nrkl = 2]
+step:166; t = 1.4297e+001; dt = 1.5282e-001; 71.5 %
+          [Mach = 0.061554, Nrkl = 2]
+step:167; t = 1.4450e+001; dt = 1.5313e-001; 72.2 %
+          [Mach = 0.061842, Nrkl = 2]
+step:168; t = 1.4603e+001; dt = 1.5062e-001; 73.0 %
+          [Mach = 0.061962, Nrkl = 2]
+step:169; t = 1.4753e+001; dt = 1.5092e-001; 73.8 %
+          [Mach = 0.062246, Nrkl = 2]
+step:170; t = 1.4904e+001; dt = 1.4844e-001; 74.5 %
+          [Mach = 0.062392, Nrkl = 2]
+step:171; t = 1.5053e+001; dt = 1.4874e-001; 75.3 %
+          [Mach = 0.062672, Nrkl = 2]
+step:172; t = 1.5201e+001; dt = 1.4629e-001; 76.0 %
+          [Mach = 0.062830, Nrkl = 2]
+step:173; t = 1.5348e+001; dt = 1.4650e-001; 76.7 %
+          [Mach = 0.063101, Nrkl = 2]
+step:174; t = 1.5494e+001; dt = 1.4408e-001; 77.5 %
+          [Mach = 0.063281, Nrkl = 2]
+step:175; t = 1.5638e+001; dt = 1.4435e-001; 78.2 %
+          [Mach = 0.063538, Nrkl = 2]
+step:176; t = 1.5783e+001; dt = 1.4195e-001; 78.9 %
+          [Mach = 0.063769, Nrkl = 2]
+step:177; t = 1.5925e+001; dt = 1.4221e-001; 79.6 %
+          [Mach = 0.064014, Nrkl = 2]
+step:178; t = 1.6067e+001; dt = 1.4001e-001; 80.3 %
+          [Mach = 0.064351, Nrkl = 2]
+step:179; t = 1.6207e+001; dt = 1.4022e-001; 81.0 %
+          [Mach = 0.064622, Nrkl = 2]
+step:180; t = 1.6347e+001; dt = 1.3498e-001; 81.7 %
+          [Mach = 0.065475, Nrkl = 2]
+step:181; t = 1.6482e+001; dt = 1.3507e-001; 82.4 %
+          [Mach = 0.075648, Nrkl = 2]
+step:182; t = 1.6617e+001; dt = 1.2824e-001; 83.1 %
+          [Mach = 0.082924, Nrkl = 2]
+step:183; t = 1.6745e+001; dt = 1.2822e-001; 83.7 %
+          [Mach = 0.095605, Nrkl = 3]
+step:184; t = 1.6874e+001; dt = 1.2238e-001; 84.4 %
+          [Mach = 0.103453, Nrkl = 3]
+step:185; t = 1.6996e+001; dt = 1.2253e-001; 85.0 %
+          [Mach = 0.114986, Nrkl = 3]
+step:186; t = 1.7119e+001; dt = 1.1774e-001; 85.6 %
+          [Mach = 0.152492, Nrkl = 3]
+step:187; t = 1.7236e+001; dt = 1.1799e-001; 86.2 %
+          [Mach = 0.185437, Nrkl = 3]
+step:188; t = 1.7354e+001; dt = 1.1368e-001; 86.8 %
+          [Mach = 0.205239, Nrkl = 3]
+step:189; t = 1.7468e+001; dt = 1.1399e-001; 87.3 %
+          [Mach = 0.211776, Nrkl = 3]
+step:190; t = 1.7582e+001; dt = 1.1013e-001; 87.9 %
+          [Mach = 0.218733, Nrkl = 3]
+step:191; t = 1.7692e+001; dt = 1.1050e-001; 88.5 %
+          [Mach = 0.233084, Nrkl = 3]
+step:192; t = 1.7803e+001; dt = 1.0746e-001; 89.0 %
+          [Mach = 0.243732, Nrkl = 3]
+step:193; t = 1.7910e+001; dt = 1.0755e-001; 89.6 %
+          [Mach = 0.300703, Nrkl = 3]
+step:194; t = 1.8018e+001; dt = 1.0508e-001; 90.1 %
+          [Mach = 0.340485, Nrkl = 3]
+step:195; t = 1.8123e+001; dt = 1.0539e-001; 90.6 %
+          [Mach = 0.386487, Nrkl = 3]
+step:196; t = 1.8228e+001; dt = 1.0299e-001; 91.1 %
+          [Mach = 0.412694, Nrkl = 3]
+step:197; t = 1.8331e+001; dt = 1.0215e-001; 91.7 %
+          [Mach = 0.443477, Nrkl = 3]
+step:198; t = 1.8433e+001; dt = 9.9440e-002; 92.2 %
+          [Mach = 0.448123, Nrkl = 3]
+step:199; t = 1.8533e+001; dt = 9.8356e-002; 92.7 %
+          [Mach = 0.453266, Nrkl = 3]
+step:200; t = 1.8631e+001; dt = 4.5179e-002; 93.2 %
+          [Mach = 0.441181, Nrkl = 2]
+step:201; t = 1.8676e+001; dt = 2.2644e-002; 93.4 %
+          [Mach = 0.437221, Nrkl = 2]
+step:202; t = 1.8699e+001; dt = 2.4909e-002; 93.5 %
+          [Mach = 0.435839, Nrkl = 2]
+step:203; t = 1.8724e+001; dt = 2.2147e-002; 93.6 %
+          [Mach = 0.433287, Nrkl = 2]
+step:204; t = 1.8746e+001; dt = 2.4362e-002; 93.7 %
+          [Mach = 0.431398, Nrkl = 2]
+step:205; t = 1.8770e+001; dt = 2.2094e-002; 93.9 %
+          [Mach = 0.428321, Nrkl = 2]
+step:206; t = 1.8792e+001; dt = 2.4304e-002; 94.0 %
+          [Mach = 0.425823, Nrkl = 2]
+step:207; t = 1.8817e+001; dt = 2.1571e-002; 94.1 %
+          [Mach = 0.422402, Nrkl = 2]
+step:208; t = 1.8838e+001; dt = 2.3728e-002; 94.2 %
+          [Mach = 0.419680, Nrkl = 2]
+step:209; t = 1.8862e+001; dt = 1.9872e-002; 94.3 %
+          [Mach = 0.415795, Nrkl = 2]
+step:210; t = 1.8882e+001; dt = 2.1859e-002; 94.4 %
+          [Mach = 0.412919, Nrkl = 2]
+step:211; t = 1.8904e+001; dt = 1.8679e-002; 94.5 %
+          [Mach = 0.409048, Nrkl = 2]
+step:212; t = 1.8922e+001; dt = 2.0546e-002; 94.6 %
+          [Mach = 0.406141, Nrkl = 2]
+step:213; t = 1.8943e+001; dt = 1.7839e-002; 94.7 %
+          [Mach = 0.406854, Nrkl = 2]
+step:214; t = 1.8961e+001; dt = 1.9623e-002; 94.8 %
+          [Mach = 0.407710, Nrkl = 2]
+step:215; t = 1.8980e+001; dt = 1.7216e-002; 94.9 %
+          [Mach = 0.408075, Nrkl = 2]
+step:216; t = 1.8998e+001; dt = 1.8938e-002; 95.0 %
+          [Mach = 0.408454, Nrkl = 2]
+step:217; t = 1.9016e+001; dt = 1.6713e-002; 95.1 %
+          [Mach = 0.408508, Nrkl = 2]
+step:218; t = 1.9033e+001; dt = 1.8385e-002; 95.2 %
+          [Mach = 0.408726, Nrkl = 2]
+step:219; t = 1.9052e+001; dt = 1.6255e-002; 95.3 %
+          [Mach = 0.408678, Nrkl = 2]
+step:220; t = 1.9068e+001; dt = 1.7880e-002; 95.3 %
+          [Mach = 0.408481, Nrkl = 2]
+step:221; t = 1.9086e+001; dt = 1.5882e-002; 95.4 %
+          [Mach = 0.408222, Nrkl = 2]
+step:222; t = 1.9102e+001; dt = 1.7470e-002; 95.5 %
+          [Mach = 0.407899, Nrkl = 2]
+step:223; t = 1.9119e+001; dt = 1.5581e-002; 95.6 %
+          [Mach = 0.407239, Nrkl = 2]
+step:224; t = 1.9135e+001; dt = 1.7140e-002; 95.7 %
+          [Mach = 0.405900, Nrkl = 2]
+step:225; t = 1.9152e+001; dt = 1.5279e-002; 95.8 %
+          [Mach = 0.404555, Nrkl = 2]
+step:226; t = 1.9167e+001; dt = 1.6807e-002; 95.8 %
+          [Mach = 0.403042, Nrkl = 2]
+step:227; t = 1.9184e+001; dt = 1.5018e-002; 95.9 %
+          [Mach = 0.401467, Nrkl = 2]
+step:228; t = 1.9199e+001; dt = 1.6520e-002; 96.0 %
+          [Mach = 0.399798, Nrkl = 2]
+step:229; t = 1.9215e+001; dt = 1.4796e-002; 96.1 %
+          [Mach = 0.397970, Nrkl = 2]
+step:230; t = 1.9230e+001; dt = 1.6276e-002; 96.2 %
+          [Mach = 0.396201, Nrkl = 2]
+step:231; t = 1.9246e+001; dt = 1.4549e-002; 96.2 %
+          [Mach = 0.394458, Nrkl = 2]
+step:232; t = 1.9261e+001; dt = 1.6004e-002; 96.3 %
+          [Mach = 0.392763, Nrkl = 2]
+step:233; t = 1.9277e+001; dt = 1.4343e-002; 96.4 %
+          [Mach = 0.390805, Nrkl = 2]
+step:234; t = 1.9291e+001; dt = 1.5777e-002; 96.5 %
+          [Mach = 0.388972, Nrkl = 2]
+step:235; t = 1.9307e+001; dt = 1.4149e-002; 96.5 %
+          [Mach = 0.387906, Nrkl = 2]
+step:236; t = 1.9321e+001; dt = 1.5564e-002; 96.6 %
+          [Mach = 0.389744, Nrkl = 2]
+step:237; t = 1.9337e+001; dt = 1.3956e-002; 96.7 %
+          [Mach = 0.394623, Nrkl = 2]
+step:238; t = 1.9351e+001; dt = 1.5351e-002; 96.8 %
+          [Mach = 0.404552, Nrkl = 2]
+step:239; t = 1.9366e+001; dt = 1.3798e-002; 96.8 %
+          [Mach = 0.416711, Nrkl = 2]
+step:240; t = 1.9380e+001; dt = 1.5178e-002; 96.9 %
+          [Mach = 0.426223, Nrkl = 2]
+step:241; t = 1.9395e+001; dt = 1.3614e-002; 97.0 %
+          [Mach = 0.438006, Nrkl = 2]
+step:242; t = 1.9409e+001; dt = 1.4976e-002; 97.0 %
+          [Mach = 0.447457, Nrkl = 2]
+step:243; t = 1.9424e+001; dt = 1.3460e-002; 97.1 %
+          [Mach = 0.459064, Nrkl = 2]
+step:244; t = 1.9437e+001; dt = 1.4806e-002; 97.2 %
+          [Mach = 0.468192, Nrkl = 2]
+step:245; t = 1.9452e+001; dt = 1.3303e-002; 97.3 %
+          [Mach = 0.479573, Nrkl = 2]
+step:246; t = 1.9465e+001; dt = 1.4634e-002; 97.3 %
+          [Mach = 0.488193, Nrkl = 2]
+step:247; t = 1.9480e+001; dt = 1.3156e-002; 97.4 %
+          [Mach = 0.499278, Nrkl = 2]
+step:248; t = 1.9493e+001; dt = 1.4471e-002; 97.5 %
+          [Mach = 0.507564, Nrkl = 2]
+step:249; t = 1.9508e+001; dt = 1.3025e-002; 97.5 %
+          [Mach = 0.518462, Nrkl = 2]
+step:250; t = 1.9521e+001; dt = 1.4328e-002; 97.6 %
+          [Mach = 0.526385, Nrkl = 2]
+step:251; t = 1.9535e+001; dt = 1.2889e-002; 97.7 %
+          [Mach = 0.536658, Nrkl = 2]
+step:252; t = 1.9548e+001; dt = 1.4178e-002; 97.7 %
+          [Mach = 0.543925, Nrkl = 2]
+step:253; t = 1.9562e+001; dt = 1.2781e-002; 97.8 %
+          [Mach = 0.554037, Nrkl = 2]
+step:254; t = 1.9575e+001; dt = 1.4059e-002; 97.9 %
+          [Mach = 0.560900, Nrkl = 2]
+step:255; t = 1.9589e+001; dt = 1.2658e-002; 97.9 %
+          [Mach = 0.570359, Nrkl = 2]
+step:256; t = 1.9601e+001; dt = 1.3924e-002; 98.0 %
+          [Mach = 0.577189, Nrkl = 2]
+step:257; t = 1.9615e+001; dt = 1.2568e-002; 98.1 %
+          [Mach = 0.586238, Nrkl = 2]
+step:258; t = 1.9628e+001; dt = 1.3825e-002; 98.1 %
+          [Mach = 0.592511, Nrkl = 2]
+step:259; t = 1.9642e+001; dt = 1.2464e-002; 98.2 %
+          [Mach = 0.601412, Nrkl = 2]
+step:260; t = 1.9654e+001; dt = 1.3710e-002; 98.3 %
+          [Mach = 0.606979, Nrkl = 2]
+step:261; t = 1.9668e+001; dt = 1.2387e-002; 98.3 %
+          [Mach = 0.615462, Nrkl = 2]
+step:262; t = 1.9680e+001; dt = 1.3625e-002; 98.4 %
+          [Mach = 0.621230, Nrkl = 2]
+step:263; t = 1.9694e+001; dt = 1.2301e-002; 98.5 %
+          [Mach = 0.629330, Nrkl = 2]
+step:264; t = 1.9706e+001; dt = 1.3531e-002; 98.5 %
+          [Mach = 0.634183, Nrkl = 2]
+step:265; t = 1.9720e+001; dt = 1.2235e-002; 98.6 %
+          [Mach = 0.642522, Nrkl = 2]
+step:266; t = 1.9732e+001; dt = 1.3459e-002; 98.7 %
+          [Mach = 0.647229, Nrkl = 2]
+step:267; t = 1.9746e+001; dt = 1.2163e-002; 98.7 %
+          [Mach = 0.654576, Nrkl = 2]
+step:268; t = 1.9758e+001; dt = 1.3379e-002; 98.8 %
+          [Mach = 0.660027, Nrkl = 2]
+step:269; t = 1.9771e+001; dt = 1.2104e-002; 98.9 %
+          [Mach = 0.667071, Nrkl = 2]
+step:270; t = 1.9783e+001; dt = 1.3315e-002; 98.9 %
+          [Mach = 0.671379, Nrkl = 2]
+step:271; t = 1.9796e+001; dt = 1.2042e-002; 99.0 %
+          [Mach = 0.678278, Nrkl = 2]
+step:272; t = 1.9809e+001; dt = 1.3246e-002; 99.0 %
+          [Mach = 0.683806, Nrkl = 2]
+step:273; t = 1.9822e+001; dt = 1.1991e-002; 99.1 %
+          [Mach = 0.690544, Nrkl = 2]
+step:274; t = 1.9834e+001; dt = 1.3191e-002; 99.2 %
+          [Mach = 0.694455, Nrkl = 2]
+step:275; t = 1.9847e+001; dt = 1.1939e-002; 99.2 %
+          [Mach = 0.701477, Nrkl = 2]
+step:276; t = 1.9859e+001; dt = 1.3133e-002; 99.3 %
+          [Mach = 0.705253, Nrkl = 2]
+step:277; t = 1.9872e+001; dt = 1.1898e-002; 99.4 %
+          [Mach = 0.712347, Nrkl = 2]
+step:278; t = 1.9884e+001; dt = 1.3087e-002; 99.4 %
+          [Mach = 0.717669, Nrkl = 2]
+step:279; t = 1.9897e+001; dt = 1.1855e-002; 99.5 %
+          [Mach = 0.724276, Nrkl = 2]
+step:280; t = 1.9909e+001; dt = 1.3041e-002; 99.5 %
+          [Mach = 0.728654, Nrkl = 2]
+step:281; t = 1.9922e+001; dt = 1.1822e-002; 99.6 %
+          [Mach = 0.735242, Nrkl = 2]
+step:282; t = 1.9934e+001; dt = 1.3004e-002; 99.7 %
+          [Mach = 0.739754, Nrkl = 2]
+step:283; t = 1.9947e+001; dt = 1.1788e-002; 99.7 %
+          [Mach = 0.746450, Nrkl = 2]
+step:284; t = 1.9959e+001; dt = 1.2967e-002; 99.8 %
+          [Mach = 0.750339, Nrkl = 2]
+step:285; t = 1.9971e+001; dt = 1.1763e-002; 99.9 %
+          [Mach = 0.758309, Nrkl = 2]
+step:286; t = 1.9983e+001; dt = 1.2939e-002; 99.9 %
+          [Mach = 0.764382, Nrkl = 2]
+step:287; t = 1.9996e+001; dt = 3.8212e-003; 100.0 %
+          [Mach = 0.765543, Nrkl = 2]
+> Writing file #1 (dbl) to disk...
+  [ 0.00 sec ]
+
+> Total allocated memory    6.35 Mb (proc #0)
+> Elapsed time              0d:0h:0m:34s
+> Average time/step        1.18e-001  (sec)  
+> Local time                Thu Dec 17 19:22:40 2026
+> Done

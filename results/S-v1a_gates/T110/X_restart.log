@@ -1,0 +1,3 @@
+{"exit_code": 1, "wall_s": 3.5}
+pluto.1.log: ! Amendment G-1: rejecting PrimToCons input step=46107 stage=1 rho=0.055196037352057248 p=0.0026399175752413184  @step = 46107 (stage = 1); [i,j = 13, 4], [x1,x2 =  11.250000, 0.375000]
+pluto.1.log: > Amendment G rank=1 step=46107 rejected=0 table_edge=0 below=0 retries=0 depth=0 plm=0/0/0

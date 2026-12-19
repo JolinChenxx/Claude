@@ -1,0 +1,144 @@
+
+   ___  __   __  ____________   
+  / _ \/ /  / / / /_  __/ __ \ 
+ / ___/ /__/ /_/ / / / / /_/ /  
+/_/  /____/\____/ /_/  \____/   
+=============================    v. 4.4-patch4 (Jun 2026)  
+
+> System:
+
+  sysconf.out file not found... 
+
+  - Basic data type size (Bytes):
+    o sizeof (char)     = 1
+    o sizeof (uchar)    = 1
+    o sizeof (uint16_t) = 2
+    o sizeof (short)    = 2
+    o sizeof (ushort)   = 2
+    o sizeof (int)      = 4
+    o sizeof (long)     = 4
+    o sizeof (*int)     = 8
+    o sizeof (float)    = 4
+    o sizeof (double)   = 8
+    o sizeof (*double)  = 8
+
+  - Structure data type (Bytes):
+    o sizeof (cmdLine)    = 64
+    o sizeof (Data)       = 272
+    o sizeof (Grid)       = 1024
+    o sizeof (Float_Vect) = 12
+    o sizeof (Image)      = 856
+    o sizeof (Output)     = 1768
+    o sizeof (RGB)        = 3
+    o sizeof (Runtime)    = 47008
+    o sizeof (Restart)    = 128
+    o sizeof (timeStep)   = 144
+    o sizeof (RBox)       = 112
+    o sizeof (State)      = 128
+    o sizeof (Sweep)      = 568
+
+> Local time:       Thu Dec 17 20:02:21 2026
+
+> Cmd line args:    -dec 2 1 
+
+> Header configuration:
+
+  PHYSICS:          HD
+  DIMENSIONS:       2
+  GEOMETRY:         Cylindrical
+  BODY_FORCE:       NO
+  RECONSTRUCTION:   Linear  (Primitive lim)
+  TIME STEPPING:    Runge-Kutta II
+  TRACERS:          1
+  VARIABLES:        6
+  ENTROPY_SWITCH:   NO
+  LOADED MODULES:
+
+  ROTATION:         NO
+  EOS:              Ideal
+
+> Runtime configuration (pluto.ini):
+
+  +----------------------------------------------------------
+  | [Grid]
+  | 
+  | X1-grid   1   0.0   4   u   0.04
+  | X2-grid   1   -0.25 500  u   1.0
+  | X3-grid   1   0.0   1   u   1.0
+  | 
+  | [Time]
+  | 
+  | CFL            0.3
+  | CFL_max_var    1.1
+  | tstop          0.5
+  | first_dt       1.e-5
+  | 
+  | [Solver]
+  | 
+  | Solver         hllc
+  | 
+  | [Boundary]
+  | 
+  | X1-beg      axisymmetric
+  | X1-end      reflective
+  | X2-beg      reflective
+  | X2-end      outflow
+  | X3-beg      outflow
+  | X3-end      outflow
+  | 
+  | [Static Grid Output]
+  | 
+  | uservar    0
+  | dbl        0.5  -1   single_file
+  | flt       -1.0  -1   single_file
+  | vtk       -1.0  -1   single_file
+  | tab       -1.0  -1
+  | ppm       -1.0  -1
+  | png       -1.0  -1
+  | log        1000
+  | analysis   0.005  -1
+  | 
+  | [Parameters]
+  | 
+  | SCRH                        0
+  +---------------------------------------------------------
+
+> Generating grid...
+
+  Global grid:
+  X1: [   0.0000,   0.0400],      4 point(s), 2 ghosts
+  X2: [  -0.2500,   1.0000],    500 point(s), 2 ghosts
+
+  Local grid:
+  X1: [   0.0000,   0.0200],      2 point(s); 2 ghosts; Active zones = [2, 3]
+  X2: [  -0.2500,   1.0000],    500 point(s); 2 ghosts; Active zones = [2, 501]
+
+> Memory allocation
+> Assigning initial conditions (Startup) ...
+> S-v1a: moving-wall table lip_tables/wall.bin, 163 frames x 4 x 500, t0 0 dt 0.003125 ns
+> Normalization Units:
+
+  [Density]:      1.673e-024 (gr/cm^3), 1.000e+000 (1/cm^3)
+  [Pressure]:     1.673e-014 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.496e+013 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.496e+008 (sec), 4.744e+000 (yrs) 
+ 
+> Number of processors: 2
+> Proc size:            2 X 500
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+  [ 0.00 sec ]
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+        [Mach = 0.400000]
+> Writing file #1 (dbl) to disk...
+  [ 0.00 sec ]
+
+> Total allocated memory    2.40 Mb (proc #0)
+> Elapsed time              0d:0h:0m:2s
+> Average time/step        3.40e-003  (sec)  
+> Local time                Thu Dec 17 20:02:23 2026
+> Done

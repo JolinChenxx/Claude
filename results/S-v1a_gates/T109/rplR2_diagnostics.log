@@ -1,0 +1,530 @@
+pluto.0.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_0.bin
+
+pluto.0.log: final 30 lines
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+  [ 0.00 sec ]
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_0.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,9] |v|=3.340e+003 m/s vr=4.157e+002 vz=3.314e+003 rho=3.058e+001 T=2.127e+004
+! lip dt-limit: step 1000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=5,3] rho=9.431e+001 T=1.299e+004 rhoe=6.102e+008 q=1.170e+019 dt_src=1.043e-011 s
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=5,21] |v|=9.206e+003 m/s vr=1.776e+003 vz=9.033e+003 rho=1.424e+000 T=6.221e+004
+! lip dt-limit: step 2000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=7,3] rho=3.849e+001 T=2.877e+004 rhoe=1.046e+009 q=1.315e+019 dt_src=1.590e-011 s
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,42] |v|=1.486e+004 m/s vr=4.282e+002 vz=1.485e+004 rho=2.718e-001 T=4.953e+004
+! lip dt-limit: step 3000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=7,3] rho=3.717e+001 T=2.930e+004 rhoe=1.046e+009 q=1.405e+019 dt_src=1.489e-011 s
+           [Mach = 5.676920, Nrkl = 2]
+pluto.1.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_1.bin
+pluto.1.log: ! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 3649 (stage = 3); [i,j = 3, 5], [x1,x2 =  6.250000, 0.625000]
+pluto.1.log: ! S-v1a replay: active floor ring i=4 covered at t=29.0591 (pair invalid)
+
+pluto.1.log: final 30 lines
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_1.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,7] |v|=2.572e+002 m/s vr=2.382e+002 vz=9.694e+001 rho=2.199e+000 T=4.309e+002
+! lip dt-limit: step 1000 kind 3 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=4,3] rho=3.256e-001 T=1.202e+003 rhoe=3.035e+005 q=-2.390e+002 dt_src=9.411e-010 s
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,36] |v|=6.786e+003 m/s vr=4.444e+003 vz=5.128e+003 rho=4.025e+000 T=2.334e+004
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,32] |v|=1.277e+004 m/s vr=7.533e+003 vz=1.031e+004 rho=3.006e-001 T=4.143e+004
+           [Mach = 5.676920, Nrkl = 2]
+! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 3649 (stage = 3); [i,j = 3, 5], [x1,x2 =  6.250000, 0.625000]
+! S-v1a replay: active floor ring i=4 covered at t=29.0591 (pair invalid)
+! Abort
+pluto.10.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_10.bin
+
+pluto.10.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_10.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,6] |v|=7.623e-141 m/s vr=7.623e-141 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,6] |v|=3.239e-139 m/s vr=3.239e-139 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,6] |v|=7.417e-138 m/s vr=7.417e-138 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 5.676920, Nrkl = 2]
+pluto.11.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_11.bin
+
+pluto.11.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_11.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,6] |v|=9.134e-160 m/s vr=-9.134e-160 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,6] |v|=2.191e-158 m/s vr=-2.191e-158 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,6] |v|=3.708e-157 m/s vr=3.708e-157 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 5.676920, Nrkl = 2]
+pluto.12.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_12.bin
+
+pluto.12.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            11 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_12.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 5.676920, Nrkl = 2]
+pluto.13.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_13.bin
+
+pluto.13.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            11 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_13.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 5.676920, Nrkl = 2]
+pluto.14.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_14.bin
+
+pluto.14.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            11 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_14.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 5.676920, Nrkl = 2]
+pluto.15.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_15.bin
+
+pluto.15.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            11 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_15.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+           [Mach = 5.676920, Nrkl = 2]
+pluto.2.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_2.bin
+
+pluto.2.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_2.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,3] |v|=1.223e+001 m/s vr=1.205e+001 vz=2.106e+000 rho=9.291e-001 T=3.912e+002
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,3] |v|=1.316e+001 m/s vr=1.298e+001 vz=2.186e+000 rho=9.058e-001 T=4.017e+002
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,36] |v|=4.745e+003 m/s vr=4.725e+003 vz=4.400e+002 rho=3.674e-001 T=5.991e+004
+           [Mach = 5.676920, Nrkl = 2]
+pluto.3.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_3.bin
+
+pluto.3.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_3.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,3] |v|=1.670e+000 m/s vr=1.665e+000 vz=1.325e-001 rho=1.192e+000 T=2.976e+002
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,3] |v|=1.933e+000 m/s vr=1.928e+000 vz=1.410e-001 rho=1.191e+000 T=2.980e+002
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,21] |v|=3.255e+000 m/s vr=3.182e+000 vz=6.814e-001 rho=1.211e+000 T=2.955e+002
+           [Mach = 5.676920, Nrkl = 2]
+pluto.4.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_4.bin
+
+pluto.4.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_4.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,3] |v|=8.264e-002 m/s vr=8.261e-002 vz=2.344e-003 rho=1.204e+000 T=2.932e+002
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,3] |v|=1.039e-001 m/s vr=1.039e-001 vz=2.476e-003 rho=1.204e+000 T=2.932e+002
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,3] |v|=1.283e-001 m/s vr=1.283e-001 vz=2.590e-003 rho=1.204e+000 T=2.932e+002
+           [Mach = 5.676920, Nrkl = 2]
+pluto.5.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_5.bin
+
+pluto.5.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_5.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,4] |v|=7.578e-004 m/s vr=7.577e-004 vz=8.633e-006 rho=1.204e+000 T=2.932e+002
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,4] |v|=1.074e-003 m/s vr=1.074e-003 vz=1.010e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,4] |v|=1.483e-003 m/s vr=1.483e-003 vz=1.141e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 5.676920, Nrkl = 2]
+pluto.6.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_6.bin
+
+pluto.6.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_6.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,3] |v|=4.999e-029 m/s vr=-4.999e-029 vz=1.156e-190 rho=1.204e+000 T=2.931e+002
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,3] |v|=2.320e-027 m/s vr=-2.320e-027 vz=-1.461e-182 rho=1.204e+000 T=2.931e+002
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,3] |v|=6.683e-026 m/s vr=-6.683e-026 vz=-1.739e-179 rho=1.204e+000 T=2.931e+002
+           [Mach = 5.676920, Nrkl = 2]
+pluto.7.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_7.bin
+
+pluto.7.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_7.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,6] |v|=8.707e-079 m/s vr=-8.707e-079 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,6] |v|=3.133e-078 m/s vr=-3.133e-078 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,6] |v|=8.167e-078 m/s vr=-8.167e-078 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 5.676920, Nrkl = 2]
+pluto.8.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_8.bin
+
+pluto.8.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_8.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,6] |v|=2.702e-112 m/s vr=2.702e-112 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,6] |v|=1.066e-111 m/s vr=1.066e-111 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,6] |v|=4.005e-111 m/s vr=4.005e-111 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 5.676920, Nrkl = 2]
+pluto.9.log: > S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_9.bin
+
+pluto.9.log: final 30 lines
+> Assigning initial conditions (Startup) ...
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_9.bin
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+step:1000; t = 2.5061e+001; dt = 1.0582e-003; 62.7 %
+! lip vmax: step 1000 [i,j=3,6] |v|=8.398e-125 m/s vr=8.398e-125 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 3.511012, Nrkl = 2]
+step:2000; t = 2.6557e+001; dt = 1.5754e-003; 66.4 %
+! lip vmax: step 2000 [i,j=3,6] |v|=9.653e-124 m/s vr=9.653e-124 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 2.386644, Nrkl = 2]
+step:3000; t = 2.7968e+001; dt = 1.4744e-003; 69.9 %
+! lip vmax: step 3000 [i,j=3,6] |v|=7.906e-123 m/s vr=7.906e-123 vz=0.000e+000 rho=1.204e+000 T=2.931e+002
+           [Mach = 5.676920, Nrkl = 2]

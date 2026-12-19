@@ -1,0 +1,4 @@
+# Preserve the SHA-256 of workstation-generated archive files on all platforms.
+*.csv -text
+*.json -text
+*.npz binary

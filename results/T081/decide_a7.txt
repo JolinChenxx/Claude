@@ -1,0 +1,12 @@
+{
+  "status": "dispatch alpha",
+  "alpha": 0.5,
+  "round": 1,
+  "evaluations": 5,
+  "path": [
+    "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it15",
+    "d:/sim_runs/t078/pe2_thin_g0wr_v1x9_r3/it16"
+  ],
+  "base_digest": "9e7759ebd3d395727beaf39595da1fa2d14a1c4ea0bc0f9843c2833f9c7b1259",
+  "authorised": true
+}

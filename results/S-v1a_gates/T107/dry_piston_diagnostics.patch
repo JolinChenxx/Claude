@@ -1,0 +1,33 @@
+--- piston/init.c
++++ local/piston/init.c
+@@ -23,7 +23,6 @@
+ void Analysis(const Data *d, Grid *grid)
+ {
+   static FILE *fp = NULL;
+-  if (fp == NULL) { fp = fopen("piston.log", "w"); fprintf(fp, "t mass cu mz energy I_r I_z work Pw_floor covers uncovers created failed c2p_fail max_res tx moving_faces\n"); }
+   double m = 0, cu = 0, mz = 0, e = 0;
+   int i, j, k = 0;
+   DOM_LOOP(k, j, i) {
+@@ -32,9 +31,19 @@
+     m += rho * dV; cu += rho * d->Vc[TRC][k][j][i] * dV; mz += rho * vz * dV;
+     e += (d->Vc[PRS][k][j][i] / (g_gamma - 1.0) + 0.5 * rho * (vz * vz + vr * vr)) * dV;
+   }
+-  fprintf(fp, "%.10e %.15e %.15e %.15e %.15e %.15e %.15e %.15e %g %g %g %g %g %g %g %g %ld\n", g_time, m, cu, mz, e,
+-          lip_wall_ledger[0], lip_wall_ledger[1], lip_wall_ledger[2], lip_wall_ledger[3], lip_wall_tx[0], lip_wall_tx[1],
+-          lip_wall_tx[2], lip_wall_tx[3], lip_wall_tx[4], lip_wall_tx[5], lip_wall_tx[6], lip_wall_moving_faces);
++  double sums[] = {m, cu, mz, e, lip_wall_ledger[0], lip_wall_ledger[1],
++                   lip_wall_ledger[2], lip_wall_ledger[3]};
++  long faces = lip_wall_moving_faces;
++  #ifdef PARALLEL
++  MPI_Allreduce(MPI_IN_PLACE, sums, 8, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
++  MPI_Allreduce(MPI_IN_PLACE, &faces, 1, MPI_LONG, MPI_SUM, MPI_COMM_WORLD);
++  #endif
++  if (prank != 0) return;
++  if (fp == NULL) { fp = fopen("piston.log", "w"); fprintf(fp, "t mass cu mz energy I_r I_z work Pw_floor covers uncovers created failed c2p_fail max_res tx moving_faces\n"); }
++  fprintf(fp, "%.10e %.15e %.15e %.15e %.15e %.15e %.15e %.15e %g %g %g %g %g %g %g %g %ld\n",
++          g_time, sums[0], sums[1], sums[2], sums[3], sums[4], sums[5], sums[6], sums[7],
++          lip_wall_tx[0], lip_wall_tx[1], lip_wall_tx[2], lip_wall_tx[3],
++          lip_wall_tx[4], lip_wall_tx[5], lip_wall_tx[6], faces);
+   fflush(fp);
+ }
+ 

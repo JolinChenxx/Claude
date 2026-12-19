@@ -1,0 +1,25 @@
+axis=0 speed_mps=0 ranks=15 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0.010728719361332861 duplicate_difference=0.010728719361332861
+axis=0 speed_mps=0 ranks=16 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0.010728719361332861 duplicate_difference=0.010728719361332861
+axis=0 speed_mps=20 ranks=15 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0.010883861935885713 duplicate_difference=0.010883751568125788
+axis=0 speed_mps=20 ranks=16 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0.010883861935885713 duplicate_difference=0.010883751568125788
+axis=1 speed_mps=0 ranks=15 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0.0049292146688552415 duplicate_difference=0.0049292146688552415
+axis=1 speed_mps=0 ranks=16 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0.0049292146688552415 duplicate_difference=0.0049292146688552415
+axis=1 speed_mps=20 ranks=15 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0.00496071011879551 duplicate_difference=0.0049606863720202858
+axis=1 speed_mps=20 ranks=16 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0.00496071011879551 duplicate_difference=0.0049606863720202858
+static_legacy_1 vs static_table_1 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+static_legacy_2 vs static_table_2 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+static_legacy_16 vs static_table_16 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+static_table_1 vs static_table_2 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+static_thin_1 vs static_thin_2 L1=[np.float64(2.004461523229749e-11), np.float64(6.278984470857662e-12), np.float64(7.534267595923989e-16), np.float64(0.0), np.float64(2.5200726812089596e-12), np.float64(3.2591570912627424e-12), np.float64(0.0)] max_normalized_Linf=9.2998288593586156e-07
+static_table_1 vs static_table_16 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+static_thin_1 vs static_thin_16 L1=[np.float64(2.2928966221846864e-11), np.float64(7.66933559676606e-12), np.float64(8.954469002096758e-16), np.float64(0.0), np.float64(2.9923825394746038e-12), np.float64(7.121463380218358e-12), np.float64(0.0)] max_normalized_Linf=9.2998288593586156e-07
+static_table_2 vs static_table_16 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+static_thin_2 vs static_thin_16 L1=[np.float64(2.884350989549374e-12), np.float64(1.3903511259083985e-12), np.float64(1.42020140617277e-16), np.float64(0.0), np.float64(4.723098582656443e-13), np.float64(3.862306288955614e-12), np.float64(0.0)] max_normalized_Linf=1.6670904274022689e-07
+static_table_1 V_gas_change=0 swept_V=0 gas_volume_residual=0
+static_table_2 V_gas_change=0 swept_V=0 gas_volume_residual=0
+static_table_16 V_gas_change=0 swept_V=0 gas_volume_residual=0
+static_thin_1 V_gas_change=0 swept_V=0 gas_volume_residual=0
+static_thin_2 V_gas_change=0 swept_V=0 gas_volume_residual=0
+static_thin_16 V_gas_change=0 swept_V=0 gas_volume_residual=0
+cold_expansion_1 t=1.000000e-002 step=49 min_rho=0.96282444010663426 min_prs=0.027460465329997918 min_T=99.341234065698472
+cold_expansion_16 t=1.000000e-002 step=49 min_rho=0.96282444010663426 min_prs=0.027460465329997918 min_T=99.341234065698472

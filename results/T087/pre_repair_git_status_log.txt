@@ -1,0 +1,173 @@
+﻿=== git status ===
+
+interactive rebase in progress; onto 5ef26693
+Last commands done (1439 commands done):
+   pick eab814df # [codex] registry: 2 rows from T072_it7_G0wr
+   pick aebab003 # [codex] status 2026-12-08 07:31 +08:00
+  (see more in file .git/rebase-merge/done)
+Next commands to do (211 remaining commands):
+   pick a7256903 # [codex] T073: lock performance critical-path investigation
+   pick 5f1d1382 # [codex] T073: correct task text encoding
+  (use "git rebase --edit-todo" to view and edit)
+You are currently rebasing branch 'ws' on '5ef26693'.
+  (fix conflicts and then run "git rebase --continue")
+  (use "git rebase --skip" to skip this patch)
+  (use "git rebase --abort" to check out the original branch)
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both added:      STATUS.md
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   results/run_registry.csv
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	D/
+	output/
+	results/P1/diag2/
+	results/T067/T055_G0wr/e5_ub_maps.npz
+	results/T067/T060_xg4/e5_lte_maps.npz
+	results/T067/T060_xg4/e5_ub_maps.npz
+	results/T067/T060_xg4_a3x01/e5_ub_maps.npz
+	results/T067/T060_xg4_dx125/e5_ub_maps.npz
+	results/T067/T060_xg4_np2x/e5_ub_maps.npz
+	results/T067/T060_xg4_np5x/e5_lte_maps.npz
+	results/T067/T060_xg4_np5x/e5_ub_maps.npz
+	results/T067/T061_xg4_G0wrr/e5_lte_maps.npz
+	results/T067/T061_xg4_G0wrr/e5_ub_maps.npz
+	results/T069/T060_xg4/image_v3r_t28/
+	results/T069/T061_xg4rr/image_v3r_t28/frames_a_sa.npz
+	results/T069/T061_xg4rr/image_v3r_t28/frames_a_thin.npz
+	results/T069/T061_xg4rr/image_v3r_t28/frames_b_sa.npz
+	results/T069/T061_xg4rr/image_v3r_t28/frames_b_thin.npz
+	results/T069/T061_xg4rr/image_v3r_t28/frames_c_sa.npz
+	results/T069/T061_xg4rr/image_v3r_t28/frames_c_thin.npz
+	results/T069/T061_xg4rr/image_v3r_t28/image_summary.json
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_a_sa_baseline.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_a_sa_high.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_a_sa_low.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_a_thin_baseline.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_a_thin_high.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_a_thin_low.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_b_sa_baseline.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_b_sa_low.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_b_thin_baseline.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_b_thin_high.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_b_thin_low.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_c_sa_baseline.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_c_sa_high.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_c_sa_low.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_c_thin_baseline.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_c_thin_high.csv
+	results/T069/T061_xg4rr/image_v3r_t28/metrics_c_thin_low.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/frames_a_sa.npz
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/frames_a_thin.npz
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/frames_b_sa.npz
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/frames_b_thin.npz
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/frames_c_sa.npz
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/frames_c_thin.npz
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_a_sa_baseline.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_a_sa_high.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_a_sa_low.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_a_thin_baseline.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_a_thin_high.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_a_thin_low.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_b_sa_baseline.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_b_sa_low.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_b_thin_baseline.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_b_thin_high.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_b_thin_low.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_c_sa_baseline.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_c_sa_high.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_c_sa_low.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_c_thin_baseline.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_c_thin_high.csv
+	results/T071/quicklook_C_G0wr_it4/image_v2r_t28/metrics_c_thin_low.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/frames_a_sa.npz
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/frames_a_thin.npz
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/frames_b_sa.npz
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/frames_b_thin.npz
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/frames_c_sa.npz
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/frames_c_thin.npz
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_a_sa_baseline.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_a_sa_high.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_a_sa_low.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_a_thin_baseline.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_a_thin_high.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_a_thin_low.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_b_sa_baseline.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_b_sa_low.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_b_thin_baseline.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_b_thin_high.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_b_thin_low.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_c_sa_baseline.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_c_sa_high.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_c_sa_low.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_c_thin_baseline.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_c_thin_high.csv
+	results/T071/quicklook_C_G0wr_it5/image_v2r_t28_retry4/metrics_c_thin_low.csv
+	results/T071/v3_B_G0wr_it5/
+	results/T071/v3_C_G0wr_it5/
+	results/T072/partial_it6_over110ns/high_xg4bdpe_C_G0wr/image_v2r_t28/frames_a_sa.npz
+	results/T072/partial_it6_over110ns/high_xg4bdpe_C_G0wr/image_v2r_t28/frames_a_thin.npz
+	results/T072/partial_it6_over110ns/high_xg4bdpe_C_G0wr/image_v2r_t28/frames_b_sa.npz
+	results/T072/partial_it6_over110ns/high_xg4bdpe_C_G0wr/image_v2r_t28/frames_b_thin.npz
+	results/T072/partial_it6_over110ns/high_xg4bdpe_C_G0wr/image_v2r_t28/frames_c_sa.npz
+	results/T072/partial_it6_over110ns/high_xg4bdpe_C_G0wr/image_v2r_t28/frames_c_thin.npz
+	results/T072/partial_it6_over110ns/high_xg4pe_C_G0wr/image_v2r_t28/frames_a_sa.npz
+	results/T072/partial_it6_over110ns/high_xg4pe_C_G0wr/image_v2r_t28/frames_a_thin.npz
+	results/T072/partial_it6_over110ns/high_xg4pe_C_G0wr/image_v2r_t28/frames_b_sa.npz
+	results/T072/partial_it6_over110ns/high_xg4pe_C_G0wr/image_v2r_t28/frames_b_thin.npz
+	results/T072/partial_it6_over110ns/high_xg4pe_C_G0wr/image_v2r_t28/frames_c_sa.npz
+	results/T072/partial_it6_over110ns/high_xg4pe_C_G0wr/image_v2r_t28/frames_c_thin.npz
+	results/T072/partial_it6_over210ns/
+	results/T072/quicklook_high_xg4bdpe_C_G0wr_it6/
+	results/T072/quicklook_high_xg4bdpe_C_G0wr_it7/
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/frames_a_sa.npz
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/frames_a_thin.npz
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/frames_b_sa.npz
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/frames_b_thin.npz
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/frames_c_sa.npz
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/frames_c_thin.npz
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_a_sa_baseline.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_a_sa_high.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_a_sa_low.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_a_thin_baseline.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_a_thin_high.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_a_thin_low.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_b_sa_baseline.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_b_sa_low.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_b_thin_baseline.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_b_thin_high.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_b_thin_low.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_c_sa_baseline.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_c_sa_high.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_c_sa_low.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_c_thin_baseline.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_c_thin_high.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it6/image_v2r_t28/metrics_c_thin_low.csv
+	results/T072/quicklook_high_xg4pe_C_G0wr_it7/
+	results/T072/v3_high_xg4bdpe_C_G0wr_it8/
+	results/T072/v3_high_xg4bdpe_C_G0wrr_it6/
+	results/T072/v3_high_xg4pe_C_G0wr_it8/
+	results/T075/
+	results/T076/
+	results/T077/
+	results/T078/
+	results/T080/
+	results/T081/
+	results/T083/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+=== git log -1 ===
+
+commit fb1a1899e684f49f4033e0c0182d3328362fd9c6
+Author: Codex <codex@openai.com>
+Date:   Tue Dec 8 06:31:37 2026 +0800
+
+    [codex] registry: 2 rows from T072_it7_G0wr

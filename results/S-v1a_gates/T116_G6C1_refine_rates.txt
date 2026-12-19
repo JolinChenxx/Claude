@@ -1,0 +1,737 @@
+
+   ___  __   __  ____________
+  / _ \/ /  / / / /_  __/ __ \
+ / ___/ /__/ /_/ / / / / /_/ /
+/_/  /____/\____/ /_/  \____/
+=============================    v. 4.4-patch4 (Jun 2026)
+
+> System:
+
+  sysconf.out file not found...
+
+  - Basic data type size (Bytes):
+    o sizeof (char)     = 1
+    o sizeof (uchar)    = 1
+    o sizeof (uint16_t) = 2
+    o sizeof (short)    = 2
+    o sizeof (ushort)   = 2
+    o sizeof (int)      = 4
+    o sizeof (long)     = 4
+    o sizeof (*int)     = 8
+    o sizeof (float)    = 4
+    o sizeof (double)   = 8
+    o sizeof (*double)  = 8
+
+  - Structure data type (Bytes):
+    o sizeof (cmdLine)    = 64
+    o sizeof (Data)       = 272
+    o sizeof (Grid)       = 1024
+    o sizeof (Float_Vect) = 12
+    o sizeof (Image)      = 856
+    o sizeof (Output)     = 1768
+    o sizeof (RGB)        = 3
+    o sizeof (Runtime)    = 47008
+    o sizeof (Restart)    = 128
+    o sizeof (timeStep)   = 144
+    o sizeof (RBox)       = 112
+    o sizeof (State)      = 128
+    o sizeof (Sweep)      = 568
+
+> Local time:       Sat Dec 19 10:31:54 2026
+
+> Cmd line args:
+
+> Header configuration:
+
+  PHYSICS:          HD
+  DIMENSIONS:       2
+  GEOMETRY:         Cylindrical
+  BODY_FORCE:       NO
+  RECONSTRUCTION:   Linear  (Primitive lim)
+  TIME STEPPING:    Runge-Kutta II
+  TRACERS:          2
+  VARIABLES:        7
+  ENTROPY_SWITCH:   NO
+  LOADED MODULES:
+
+  ROTATION:         NO
+  EOS:              PVTE_LAW
+  DIFFUSION TERMS:  Thermal Conduction [RKL]
+
+> Runtime configuration (pluto.ini):
+
+  +----------------------------------------------------------
+  | [Grid]
+  |
+  | X1-grid    3  0.0  60  u  30.0  48  u  150.0  80  s  1200.0
+  | X2-grid    3  0.0  80  u  20.0  80  u  100.0  110  s  1500.0
+  | X3-grid    1  0.0  1  u  1.0
+  |
+  | [Chombo Refinement]
+  |
+  | Levels 4
+  | Ref_ratio 2 2 2 2 2
+  | Regrid_interval 2 2 2 2
+  | Refine_thresh 0.3
+  | Tag_buffer_size 3
+  | Block_factor 8
+  | Max_grid_size 64
+  | Fill_ratio 0.75
+  |
+  | [Time]
+  |
+  | CFL 0.3
+  | CFL_max_var 1.1
+  | tstop 50
+  | rmax_par 1000
+  | first_dt 1.e-5
+  |
+  | [Solver]
+  |
+  | Solver hllc
+  |
+  | [Boundary]
+  |
+  | X1-beg axisymmetric
+  | X1-end outflow
+  | X2-beg reflective
+  | X2-end outflow
+  | X3-beg outflow
+  | X3-end outflow
+  |
+  | [Static Grid Output]
+  |
+  | uservar 3 T qlas qrad
+  | dbl 2.5 -1 single_file
+  | flt -1.0 -1 single_file
+  | vtk -1.0 -1 single_file
+  | tab -1.0 -1
+  | ppm -1.0 -1
+  | png -1.0 -1
+  | log 1000
+  | analysis 0.5 -1
+  |
+  | [Particles]
+  |
+  | Nparticles 0 -1
+  | particles_dbl 1.0 -1
+  | particles_flt -1.0 -1
+  | particles_vtk -1.0 -1
+  | particles_tab -1.0 -1
+  |
+  | [Parameters]
+  |
+  | E_PULSE      0.0004
+  | D_BEAM       2.2e-05
+  | FWHM         6e-08
+  | T_PEAK       5.467847186e-08
+  | NEC_LIMIT    0
+  | P_AMB        101325
+  | T_AMB        293.15
+  | SRC_ON       1
+  | T_FLOOR      293.15
+  | DROP_M       5.434793325e-12
+  | DROP_TCAP    7020
+  | DROP_LV      4730000
+  | DROP_T0      8.467847186e-08
+  | DROP_T1      3e-07
+  | BACKP        1
+  | BD_ON        0
+  | SIG_EN       1e-19
+  | LOTZ_A       4.5e-18
+  | DROP_TB      2835
+  | VMOM         0
+  | DROP_VD      344
+  | DROP_TPL     0
+  | DROP_A0      5.501596089e-06
+  | DROP_RL      8000
+  | COND_SIG     1
+  | COND_TB      2835
+  | PULSE_TAB    0
+  | CROWN_ON 0
+  | CRATER_D     5.821794803
+  | CRATER_R     9.565217391
+  | CROWN_W      5.821794803
+  | CROWN_TB     0
+  +---------------------------------------------------------
+
+> Generating grid...
+
+     - Stretched grid on dim 0 (ratio: 1.034403)
+     - Stretched grid on dim 1 (ratio: 1.036182)
+  Global grid:
+  X1: [   0.0000, 1200.0000],    188 point(s), 3 ghosts
+  X2: [   0.0000, 1500.0000],    270 point(s), 3 ghosts
+
+  Local grid:
+  X1: [   0.0000, 1200.0000],    188 point(s); 3 ghosts; Active zones = [3, 190]
+  X2: [   0.0000, 1500.0000],    270 point(s); 3 ghosts; Active zones = [3, 272]
+
+> Memory allocation
+> lip: P2-PE near-critical ablation source present in target_source.bin
+> Assigning initial conditions (Startup) ...
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs)
+
+> Number of processors: 1
+> Proc size:            188 X 270
+T116 case mixed_wall_heating rho=1 Y=0.25 T=900 Ts=1800
+G6C1 pair accepted elapsed=0 h=5.2380860537443369e-012 g0=0 gA=0 g_end=0 T0=900.00000000000068 TA=908.19719854312189 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.2380860537443369e-012 h=5.3147674449595052e-012 g0=0 gA=0 g_end=0 T0=908.17833000306598 TA=916.4264508375062 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0552853498703841e-011 h=5.3933981707508804e-012 g0=0 gA=0 g_end=0 T0=916.4068747227069 TA=924.71080013568076 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5946251669454723e-011 h=5.4740642386873909e-012 g0=0 gA=0 g_end=0 T0=924.69038247360993 TA=933.06936802899463 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1420315908142113e-011 h=5.5569069490975349e-012 g0=0 gA=0 g_end=0 T0=933.04803097817137 TA=941.50274849467962 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.6977222857239648e-011 h=5.6420162869393094e-012 g0=0 gA=0 g_end=0 T0=941.48045612344856 TA=950.01158318181695 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.2619239144178957e-011 h=5.7294872672459529e-012 g0=0 gA=0 g_end=0 T0=949.98829791847527 TA=958.5777621558891 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.8348726411424912e-011 h=5.8193484717780824e-012 g0=0 gA=0 g_end=0 T0=958.55361631386063 TA=967.1971645147795 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.4168074883202997e-011 h=5.9116768101187678e-012 g0=0 gA=0 g_end=0 T0=967.1720245109268 TA=975.89328732832291 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.0079751693321762e-011 h=6.0066682725611546e-012 g0=0 gA=0 g_end=0 T0=975.86704734781608 TA=984.66671563750026 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.6086419965882915e-011 h=6.1044404999369061e-012 g0=0 gA=0 g_end=0 T0=984.6393314287152 TA=993.51810187710498 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.2190860465819821e-011 h=6.2051181629797448e-012 g0=0 gA=0 g_end=0 T0=993.48952706155421 TA=1002.4352309015495 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.8395978628799562e-011 h=6.3087732795421302e-012 g0=0 gA=0 g_end=0 T0=1002.4055973439421 TA=1011.4028350947536 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.4704751908341694e-011 h=6.4154586173306829e-012 g0=0 gA=0 g_end=0 T0=1011.372021243467 TA=1020.4497384407367 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.112021052567238e-011 h=6.5254498967518937e-012 g0=0 gA=0 g_end=0 T0=1020.417599488224 TA=1029.5765065933276 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.7645660422424277e-011 h=6.6389039756258387e-012 g0=0 gA=0 g_end=0 T0=1029.5429873054659 TA=1038.7838006608704 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.428456439805011e-011 h=6.7559877862156855e-012 g0=0 gA=0 g_end=0 T0=1038.7488429901907 TA=1048.0662219713481 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0104055218426579e-010 h=6.8768447962387669e-012 g0=0 gA=0 g_end=0 T0=1048.0299478803129 TA=1057.3954948459041 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0791739698050456e-010 h=7.0014824347870649e-012 g0=0 gA=0 g_end=0 T0=1057.3578097164932 TA=1066.8067135826141 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1491887941529162e-010 h=7.1302933995917373e-012 g0=0 gA=0 g_end=0 T0=1066.767418685537 TA=1076.3004099719681 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2204917281488335e-010 h=7.2634916558909997e-012 g0=0 gA=0 g_end=0 T0=1076.2594352752012 TA=1085.8772504040719 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2931266447077437e-010 h=7.4013060308916232e-012 g0=0 gA=0 g_end=0 T0=1085.8345220680972 TA=1095.5379033825907 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3671397050166598e-010 h=7.5439815244546174e-012 g0=0 gA=0 g_end=0 T0=1095.493343493348 TA=1105.2440166029842 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4425795202612059e-010 h=7.6914883259224197e-012 g0=0 gA=0 g_end=0 T0=1105.1979237312935 TA=1115.0331452418638 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5194944035204302e-010 h=7.844354597905731e-012 g0=0 gA=0 g_end=0 T0=1114.9850850541955 TA=1124.9074030906502 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5979379494994875e-010 h=8.0028930178445728e-012 g0=0 gA=0 g_end=0 T0=1124.8572767686189 TA=1134.8674480214252 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.6779668796779331e-010 h=8.1674259827764677e-012 g0=0 gA=0 g_end=0 T0=1134.8151598250788 TA=1144.9139468665448 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.7596411395056977e-010 h=8.338300749441301e-012 g0=0 gA=0 g_end=0 T0=1144.8593953605819 TA=1155.0173021394103 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.8430241470001106e-010 h=8.5156084031840086e-012 g0=0 gA=0 g_end=0 T0=1154.9607783337226 TA=1165.1976560890332 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.9281802310319506e-010 h=8.6998994859637206e-012 g0=0 gA=0 g_end=0 T0=1165.1387344295911 TA=1175.4658234667957 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.0151792258915879e-010 h=8.891701583263987e-012 g0=0 gA=0 g_end=0 T0=1175.4043271906323 TA=1185.8224042684308 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1040962417242279e-010 h=9.0914839195210632e-012 g0=0 gA=0 g_end=0 T0=1185.7582063809532 TA=1196.2680540171552 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1950110809194385e-010 h=9.2997555445256111e-012 g0=0 gA=0 g_end=0 T0=1196.201019299813 TA=1206.7826763540429 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.2880086363646946e-010 h=9.5168240915719167e-012 g0=0 gA=0 g_end=0 T0=1206.7130715641538 TA=1217.3669297965725 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.3831768772804139e-010 h=9.7432457496393489e-012 g0=0 gA=0 g_end=0 T0=1217.2943588831524 TA=1228.0416374469405 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.4806093347768073e-010 h=9.9799039255544769e-012 g0=0 gA=0 g_end=0 T0=1227.9658063906484 TA=1238.8073012943091 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.580408374032352e-010 h=1.0227508735531573e-011 g0=0 gA=0 g_end=0 T0=1238.7280369425448 TA=1249.6645496936706 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.682683461387668e-010 h=1.0486837348201057e-011 g0=0 gA=0 g_end=0 T0=1249.581666546354 TA=1260.6039335843398 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.7875518348696784e-010 h=1.0758590949618046e-011 g0=0 gA=0 g_end=0 T0=1260.5176463604914 TA=1271.6035455517463 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.8951377443658586e-010 h=1.1043299797505252e-011 g0=0 gA=0 g_end=0 T0=1271.5135209904863 TA=1282.696125815351 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.0055707423409113e-010 h=1.1342460353444332e-011 g0=0 gA=0 g_end=0 T0=1282.6018892652619 TA=1293.882013179403 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.1189953458753546e-010 h=1.756672806383373e-012 g0=0 gA=0 g_end=0 T0=1293.7833204141743 TA=1295.4988595020948 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+T116 case mixed_wall_heating interval=3.1365620739391883e-010 accepted=42 rejected=0 initial_D=0 final_D=0 limited=0
+T116 midpoint N=128 max_fine_change=2.6855566200514737e-006
+T116 midpoint N=256 max_fine_change=6.5468915413131795e-007
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.25 reference=0.25 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=823811.48946572223 reference=823818.44092743448 scaled=8.4380991816860857e-006
+T116 compare[5] heun=823811.48946572223 reference=823818.44092743448 scaled=8.4380991816860857e-006
+T116 compare[6] heun=1295.4965194532101 reference=1295.506139252419 scaled=7.4255141811989545e-006
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=275729.52637662768 reference=275736.47783833969 scaled=2.5210526247783591e-005
+T116 compare[14] heun=3.2141058250202537e-011 reference=3.1896073733849775e-011 scaled=4.4698518260294923e-007
+T116 dump17 maximum_scaled_error=2.5210526247783591e-005
+G6C1 pair accepted elapsed=0 h=2.6190430268721685e-012 g0=0 gA=0 g_end=0 T0=900.00000000000068 TA=904.09950460771745 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.6190430268721685e-012 h=2.6190430268721685e-012 g0=0 gA=0 g_end=0 T0=904.09481080915407 TA=908.18313414875922 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.2380860537443369e-012 h=2.6573837224797526e-012 g0=0 gA=0 g_end=0 T0=908.17840257494481 TA=912.31271337453597 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.8954697762240895e-012 h=2.6573837224797518e-012 g0=0 gA=0 g_end=0 T0=912.30783169776907 TA=916.4118959711401 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0552853498703841e-011 h=2.6966990853754406e-012 g0=0 gA=0 g_end=0 T0=916.406999080064 TA=920.5599264868938 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3249552584079282e-011 h=2.6966990853754406e-012 g0=0 gA=0 g_end=0 T0=920.5548458346974 TA=924.69570136591722 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5946251669454723e-011 h=2.7370321193436971e-012 g0=0 gA=0 g_end=0 T0=924.69058349722923 TA=928.88104945870873 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.868328378879842e-011 h=2.7370321193436939e-012 g0=0 gA=0 g_end=0 T0=928.87573945892689 TA=933.05365875128894 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1420315908142113e-011 h=2.7784534745487687e-012 g0=0 gA=0 g_end=0 T0=933.04831146727963 TA=937.2766519481512 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.4198769382690882e-011 h=2.7784534745487654e-012 g0=0 gA=0 g_end=0 T0=937.2711036331084 TA=941.48640464992536 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.6977222857239648e-011 h=2.8210081434696563e-012 g0=0 gA=0 g_end=0 T0=941.48081902634772 TA=945.74737287118091 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.9798231000709304e-011 h=2.8210081434696531e-012 g0=0 gA=0 g_end=0 T0=945.74157686384194 TA=949.99457963467637 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.2619239144178957e-011 h=2.8647436336229744e-012 g0=0 gA=0 g_end=0 T0=949.98874634236995 TA=954.29385529407671 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.5483982777801931e-011 h=2.8647436336229809e-012 g0=0 gA=0 g_end=0 T0=954.28780178468901 TA=958.56015871146701 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.8348726411424912e-011 h=2.9096742358890392e-012 g0=0 gA=0 g_end=0 T0=958.55412415250089 TA=962.87694830815349 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.1258400647313951e-011 h=2.9096742358890456e-012 g0=0 gA=0 g_end=0 T0=962.87068911682798 TA=967.17891866642105 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.4168074883202997e-011 h=2.9558384050593827e-012 g0=0 gA=0 g_end=0 T0=967.17262323705938 TA=971.53431379143001 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.712391328826238e-011 h=2.9558384050593827e-012 g0=0 gA=0 g_end=0 T0=971.52778016742593 TA=975.87431018945665 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.0079751693321762e-011 h=3.0033341362805793e-012 g0=0 gA=0 g_end=0 T0=975.86774053448426 TA=980.26864296656504 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.3083085829602342e-011 h=3.0033341362805729e-012 g0=0 gA=0 g_end=0 T0=980.2618238650125 TA=984.64697770654493 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.6086419965882915e-011 h=3.0522202499684498e-012 g0=0 gA=0 g_end=0 T0=984.64012285010926 TA=989.08058555210653 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.9138640215851365e-011 h=3.0522202499684563e-012 g0=0 gA=0 g_end=0 T0=989.07346939724539 TA=993.49757226478187 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.2190860465819821e-011 h=3.1025590814898708e-012 g0=0 gA=0 g_end=0 T0=993.49042070692963 TA=997.97079500070993 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.5293419547309692e-011 h=3.1025590814898708e-012 g0=0 gA=0 g_end=0 T0=997.96336965363037 TA=1002.41397567834 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.8395978628799562e-011 h=3.1543866397710659e-012 g0=0 gA=0 g_end=0 T0=1002.4065711215031 TA=1006.9063274070764 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.1550365268570628e-011 h=3.1543866397710659e-012 g0=0 gA=0 g_end=0 T0=1006.8986520898227 TA=1011.3808132391723 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.4704751908341694e-011 h=3.2077293086653362e-012 g0=0 gA=0 g_end=0 T0=1011.3731043002962 TA=1015.9131099657103 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.791248121700703e-011 h=3.2077293086653491e-012 g0=0 gA=0 g_end=0 T0=1015.905104010097 TA=1020.4268354055731 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.112021052567238e-011 h=3.262724948375942e-012 g0=0 gA=0 g_end=0 T0=1020.4187964581951 TA=1024.9994067754953 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.4382935474048322e-011 h=3.2627249483759549e-012 g0=0 gA=0 g_end=0 T0=1024.9910563946814 TA=1029.5526857331581 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.7645660422424277e-011 h=3.3194519878129169e-012 g0=0 gA=0 g_end=0 T0=1029.5443030986855 TA=1034.165876276882 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.0965112410237193e-011 h=3.3194519878129169e-012 g0=0 gA=0 g_end=0 T0=1034.1571669817477 TA=1038.7590235050573 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.428456439805011e-011 h=3.3779938931078415e-012 g0=0 gA=0 g_end=0 T0=1038.7502828131569 TA=1043.4131800115606 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.7662558291157952e-011 h=3.3779938931078415e-012 g0=0 gA=0 g_end=0 T0=1043.4040965650247 TA=1048.0405606359711 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0104055218426579e-010 h=3.4384223981193891e-012 g0=0 gA=0 g_end=0 T0=1048.0314982664456 TA=1052.7154982807599 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0447897458238518e-010 h=3.4384223981193762e-012 g0=0 gA=0 g_end=0 T0=1052.706107839088 TA=1057.36891245574 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0791739698050456e-010 h=3.5007412173935296e-012 g0=0 gA=0 g_end=0 T0=1057.3594935171986 TA=1062.0851821313615 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1141813819789809e-010 h=3.5007412173935296e-012 g0=0 gA=0 g_end=0 T0=1062.0753899782717 TA=1066.7790613830905 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1491887941529162e-010 h=3.5651466997958804e-012 g0=0 gA=0 g_end=0 T0=1066.7692420148849 TA=1071.5369845114149 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.184840261150875e-010 h=3.5651466997958545e-012 g0=0 gA=0 g_end=0 T0=1071.526773165469 TA=1076.2716417441093 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2204917281488335e-010 h=3.6317458279455063e-012 g0=0 gA=0 g_end=0 T0=1076.2614046344131 TA=1081.0715692409017 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2568091864282886e-010 h=3.6317458279455063e-012 g0=0 gA=0 g_end=0 T0=1081.0609202701889 TA=1085.8473174723135 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2931266447077437e-010 h=3.7006530154458205e-012 g0=0 gA=0 g_end=0 T0=1085.8366443755347 TA=1090.6896022732781 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3301331748622019e-010 h=3.7006530154457946e-012 g0=0 gA=0 g_end=0 T0=1090.67849622875 TA=1095.5067544454234 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3671397050166598e-010 h=3.7719907622273168e-012 g0=0 gA=0 g_end=0 T0=1095.4956261172867 TA=1100.3731689108915 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.404859612638933e-010 h=3.7719907622272909e-012 g0=0 gA=0 g_end=0 T0=1100.3616775869657 TA=1105.2118649082083 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4425795202612059e-010 h=3.8457441629612147e-012 g0=0 gA=0 g_end=0 T0=1105.2003583093999 TA=1110.1192967440206 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.481036961890818e-010 h=3.8457441629612147e-012 g0=0 gA=0 g_end=0 T0=1110.1073165318987 TA=1114.9996909528625 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5194944035204302e-010 h=3.9221772989528776e-012 g0=0 gA=0 g_end=0 T0=1114.9876935379357 TA=1119.950190740682 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.558716176509959e-010 h=3.9221772989528518e-012 g0=0 gA=0 g_end=0 T0=1119.9376948768554 TA=1124.8725784402354 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5979379494994875e-010 h=4.001446508922284e-012 g0=0 gA=0 g_end=0 T0=1124.860067938064 TA=1129.8665022322482 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.6379524145887103e-010 h=4.001446508922284e-012 g0=0 gA=0 g_end=0 T0=1129.8534668168986 TA=1134.8311902561193 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.6779668796779331e-010 h=4.0837129913882403e-012 g0=0 gA=0 g_end=0 T0=1134.8181430621275 TA=1139.8688957002291 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.7188040095918156e-010 h=4.0837129913882145e-012 g0=0 gA=0 g_end=0 T0=1139.8552954117586 TA=1144.8761895816006 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.7596411395056977e-010 h=4.1691503747206602e-012 g0=0 gA=0 g_end=0 T0=1144.8625806996729 TA=1149.948164641617 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.8013326432529043e-010 h=4.1691503747206344e-012 g0=0 gA=0 g_end=0 T0=1149.9340569158378 TA=1154.9782150500503 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.8430241470001106e-010 h=4.2578042015919986e-012 g0=0 gA=0 g_end=0 T0=1154.9641320216272 TA=1160.0839906383974 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.8856021890160306e-010 h=4.2578042015919986e-012 g0=0 gA=0 g_end=0 T0=1160.0692989291642 TA=1165.1570017742131 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.9281802310319506e-010 h=4.3499497429818522e-012 g0=0 gA=0 g_end=0 T0=1165.1423095260643 TA=1170.307284380777 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.9716797284617691e-010 h=4.3499497429818781e-012 g0=0 gA=0 g_end=0 T0=1170.2919500610828 TA=1175.4234663594905 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.0151792258915879e-010 h=4.4458507916319991e-012 g0=0 gA=0 g_end=0 T0=1175.4081358331684 TA=1180.6186152142018 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.0596377338079079e-010 h=4.4458507916319991e-012 g0=0 gA=0 g_end=0 T0=1180.6026065808119 TA=1185.7782616325123 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1040962417242279e-010 h=4.5457419597605429e-012 g0=0 gA=0 g_end=0 T0=1185.7622616014808 TA=1191.018636656009 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1495536613218333e-010 h=4.5457419597605171e-012 g0=0 gA=0 g_end=0 T0=1191.0019199526482 TA=1196.2220378703214 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1950110809194385e-010 h=4.6498777722628039e-012 g0=0 gA=0 g_end=0 T0=1196.2053351063132 TA=1201.5078617026866 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.2415098586420665e-010 h=4.6498777722628039e-012 g0=0 gA=0 g_end=0 T0=1201.4904692138762 TA=1206.7348811111369 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.2880086363646946e-010 h=4.7584120457859519e-012 g0=0 gA=0 g_end=0 T0=1206.7175762829254 TA=1212.0460174169818 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.3355927568225541e-010 h=4.7584120457859777e-012 g0=0 gA=0 g_end=0 T0=1212.0279180574773 TA=1217.3172248370454 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.3831768772804139e-010 h=4.8716228748196737e-012 g0=0 gA=0 g_end=0 T0=1217.2991522687644 TA=1222.6743138291138 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.4318931060286106e-010 h=4.8716228748196737e-012 g0=0 gA=0 g_end=0 T0=1222.6554006931246 TA=1227.9897848170058 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.4806093347768073e-010 h=4.9899519627772587e-012 g0=0 gA=0 g_end=0 T0=1227.9709056827598 TA=1233.3931854565094 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.5305088544045799e-010 h=4.989951962777207e-012 g0=0 gA=0 g_end=0 T0=1233.3734153164917 TA=1238.7531888953347 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.580408374032352e-010 h=5.1137543677657714e-012 g0=0 gA=0 g_end=0 T0=1238.7334607587345 TA=1244.2032592445221 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.6315459177100097e-010 h=5.1137543677658231e-012 g0=0 gA=0 g_end=0 T0=1244.1825857904644 TA=1249.6080575866779 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.682683461387668e-010 h=5.2434186741005214e-012 g0=0 gA=0 g_end=0 T0=1249.5874350199097 TA=1255.1051553923226 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.7351176481286732e-010 h=5.2434186741005214e-012 g0=0 gA=0 g_end=0 T0=1255.0835289397687 TA=1260.5451606387749 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.7875518348696784e-010 h=5.3792954748090115e-012 g0=0 gA=0 g_end=0 T0=1260.5237169515935 TA=1266.0682685381428 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.8413447896177685e-010 h=5.3792954748090115e-012 g0=0 gA=0 g_end=0 T0=1266.0458114950513 TA=1271.5423620949684 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.8951377443658586e-010 h=5.5216498987526342e-012 g0=0 gA=0 g_end=0 T0=1271.5199767697893 TA=1277.1128902952789 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.9503542433533849e-010 h=5.5216498987526342e-012 g0=0 gA=0 g_end=0 T0=1277.0893818112881 TA=1282.6321802137363 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.0055707423409113e-010 h=5.6712301767221658e-012 g0=0 gA=0 g_end=0 T0=1282.6087555034285 TA=1288.2504372394624 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.0622830441081329e-010 h=5.6712301767221658e-012 g0=0 gA=0 g_end=0 T0=1288.2258163422659 TA=1293.8151483047511 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.1189953458753546e-010 h=8.783364031916865e-013 g0=0 gA=0 g_end=0 T0=1293.7906246007353 TA=1294.6484222792139 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.1277787099072715e-010 h=8.783364031916865e-013 g0=0 gA=0 g_end=0 T0=1294.6478374553358 TA=1295.504388945013 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.25 reference=0.25 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=823816.75378464221 reference=823818.44092743448 scaled=2.047954632303327e-006
+T116 compare[5] heun=823816.75378464221 reference=823818.44092743448 scaled=2.047954632303327e-006
+T116 compare[6] heun=1295.5038044961691 reference=1295.506139252419 scaled=1.8021962066601744e-006
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=275734.79069554753 reference=275736.47783833969 scaled=6.1186782589823906e-006
+T116 compare[14] heun=3.1957299223908535e-011 reference=3.1896073733849775e-011 scaled=1.1170863882051766e-007
+G6C1 refinement split=2 error=6.1186782589823906e-006 previous=2.5210526247783591e-005
+G6C1 pair accepted elapsed=0 h=1.3095215134360842e-012 g0=0 gA=0 g_end=0 T0=900.00000000000068 TA=902.04997925171222 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3095215134360842e-012 h=1.3095215134360842e-012 g0=0 gA=0 g_end=0 T0=902.04880872854369 TA=904.09599515452464 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.6190430268721685e-012 h=1.309521513436084e-012 g0=0 gA=0 g_end=0 T0=904.09481986989601 TA=906.13920622023636 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.9285645403082525e-012 h=1.3095215134360844e-012 g0=0 gA=0 g_end=0 T0=906.13802622004869 TA=908.17960532648965 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.2380860537443369e-012 h=1.3286918612398759e-012 g0=0 gA=0 g_end=0 T0=908.17842065643276 TA=910.24702801083004 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.5667779149842128e-012 h=1.3286918612398767e-012 g0=0 gA=0 g_end=0 T0=910.24580359772767 TA=912.30907904755384 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.8954697762240895e-012 h=1.3286918612398767e-012 g0=0 gA=0 g_end=0 T0=912.30785755811985 TA=914.36012698647528 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.2241616374639662e-012 h=1.3286918612398751e-012 g0=0 gA=0 g_end=0 T0=914.35890564903752 TA=916.40826004899043 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0552853498703841e-011 h=1.3483495426877195e-012 g0=0 gA=0 g_end=0 T0=916.40703412634184 TA=918.4837397011803 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1901203041391561e-011 h=1.3483495426877211e-012 g0=0 gA=0 g_end=0 T0=918.48247251828241 TA=920.55616231719353 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3249552584079282e-011 h=1.3483495426877211e-012 g0=0 gA=0 g_end=0 T0=920.55489044023921 TA=922.62555757878579 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4597902126767003e-011 h=1.3483495426877195e-012 g0=0 gA=0 g_end=0 T0=922.6242810566788 TA=924.69191873655438 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5946251669454723e-011 h=1.3685160596718469e-012 g0=0 gA=0 g_end=0 T0=924.69063761796372 TA=926.7861146268134 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.7314767729126569e-011 h=1.3685160596718502e-012 g0=0 gA=0 g_end=0 T0=926.78479016967742 TA=928.8771326486949 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.868328378879842e-011 h=1.3685160596718469e-012 g0=0 gA=0 g_end=0 T0=928.87580348741847 TA=930.96500459741719 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.0051799848470267e-011 h=1.3685160596718469e-012 g0=0 gA=0 g_end=0 T0=930.96367078289859 TA=933.04972377429283 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1420315908142113e-011 h=1.3892267372743843e-012 g0=0 gA=0 g_end=0 T0=933.0483853571817 TA=935.16280179915771 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.2809542645416498e-011 h=1.3892267372743843e-012 g0=0 gA=0 g_end=0 T0=935.16141782777311 TA=937.27257647808187 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.4198769382690882e-011 h=1.3892267372743843e-012 g0=0 gA=0 g_end=0 T0=937.27118779782688 TA=939.3790818754303 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.5587996119965266e-011 h=1.3892267372743811e-012 g0=0 gA=0 g_end=0 T0=939.3776885392881 TA=941.48231135636786 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.6977222857239648e-011 h=1.4105040717348265e-012 g0=0 gA=0 g_end=0 T0=941.48091341705822 TA=943.61443873112523 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.8387726928974474e-011 h=1.4105040717348298e-012 g0=0 gA=0 g_end=0 T0=943.61299290322484 TA=945.7431324518169 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.9798231000709304e-011 h=1.4105040717348265e-012 g0=0 gA=0 g_end=0 T0=945.74168191622016 TA=947.8684289905417 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.120873507244413e-011 h=1.4105040717348265e-012 g0=0 gA=0 g_end=0 T0=947.86697380241606 TA=949.99032179066955 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.2619239144178957e-011 h=1.4323718168114904e-012 g0=0 gA=0 g_end=0 T0=949.9888620049004 TA=952.14166707911068 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.4051610960990447e-011 h=1.432371816811484e-012 g0=0 gA=0 g_end=0 T0=952.14015694433226 TA=954.28944335163862 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.5483982777801931e-011 h=1.4323718168114904e-012 g0=0 gA=0 g_end=0 T0=954.28792851684659 TA=956.42544647545833 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.6916354594613422e-011 h=1.4323718168114904e-012 g0=0 gA=0 g_end=0 T0=956.42394020349025 TA=958.5557688157154 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.8348726411424912e-011 h=1.4548371179445228e-012 g0=0 gA=0 g_end=0 T0=958.55425958476258 TA=960.7159350945908 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.9803563529369435e-011 h=1.4548371179445164e-012 g0=0 gA=0 g_end=0 T0=960.71437353366628 TA=962.87240200288147 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.1258400647313951e-011 h=1.4548371179445228e-012 g0=0 gA=0 g_end=0 T0=962.87083586216499 TA=965.02521110146438 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.2713237765258474e-011 h=1.4548371179445228e-012 g0=0 gA=0 g_end=0 T0=965.02364043976399 TA=967.17435636217408 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.4168074883202997e-011 h=1.4779192025296914e-012 g0=0 gA=0 g_end=0 T0=967.17278123797018 TA=969.3538922717471 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.5645994085732688e-011 h=1.4779192025296914e-012 g0=0 gA=0 g_end=0 T0=969.35226217306263 TA=971.52958458050409 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.712391328826238e-011 h=1.4779192025296914e-012 g0=0 gA=0 g_end=0 T0=971.5279499259351 TA=973.70147764542889 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.8601832490792071e-011 h=1.4779192025296914e-012 g0=0 gA=0 g_end=0 T0=973.69983849621156 TA=975.86956557262363 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.0079751693321762e-011 h=1.5016670681402897e-012 g0=0 gA=0 g_end=0 T0=975.86792198964417 TA=978.06864130382894 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.1581418761462052e-011 h=1.5016670681402897e-012 g0=0 gA=0 g_end=0 T0=978.06693990842439 TA=980.26372346619632 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.3083085829602342e-011 h=1.5016670681402897e-012 g0=0 gA=0 g_end=0 T0=980.26201754734734 TA=982.45485943464087 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.4584752897742631e-011 h=1.5016670681402832e-012 g0=0 gA=0 g_end=0 T0=982.45314905612418 TA=984.64204346968438 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.6086419965882915e-011 h=1.5261101249842282e-012 g0=0 gA=0 g_end=0 T0=984.64032869490256 TA=986.86083050239381 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.7612530090867143e-011 h=1.5261101249842217e-012 g0=0 gA=0 g_end=0 T0=986.85905491868812 TA=989.07546803091236 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.9138640215851365e-011 h=1.5261101249842346e-012 g0=0 gA=0 g_end=0 T0=989.07368796558023 TA=991.28600663768827 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.0664750340835599e-011 h=1.5261101249842217e-012 g0=0 gA=0 g_end=0 T0=991.28422215716671 TA=993.492440759646 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.2190860465819821e-011 h=1.5512795407449419e-012 g0=0 gA=0 g_end=0 T0=993.49065192996659 TA=995.73111190828286 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.3742140006564763e-011 h=1.5512795407449289e-012 g0=0 gA=0 g_end=0 T0=995.72925910401864 TA=997.96547135900505 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.5293419547309692e-011 h=1.5512795407449419e-012 g0=0 gA=0 g_end=0 T0=997.96361412523697 TA=1000.1930733786209 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.6844699088054633e-011 h=1.5512795407449289e-012 g0=0 gA=0 g_end=0 T0=1000.1912224289489 TA=1002.4086697233987 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.8395978628799562e-011 h=1.5771933198855265e-012 g0=0 gA=0 g_end=0 T0=1002.4068210246717 TA=1004.6569847648425 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.9973171948685089e-011 h=1.5771933198855394e-012 g0=0 gA=0 g_end=0 T0=1004.6550694654538 TA=1006.9008351612337 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.1550365268570628e-011 h=1.5771933198855265e-012 g0=0 gA=0 g_end=0 T0=1006.8989155992665 TA=1009.1402782475309 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.3127558588456155e-011 h=1.5771933198855394e-012 g0=0 gA=0 g_end=0 T0=1009.1383544938444 TA=1011.3753092131532 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.4704751908341694e-011 h=1.6038646543326746e-012 g0=0 gA=0 g_end=0 T0=1011.3733813381519 TA=1013.6436722582037 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.6308616562674369e-011 h=1.6038646543326616e-012 g0=0 gA=0 g_end=0 T0=1013.6416743790753 TA=1015.9073972964414 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.791248121700703e-011 h=1.6038646543326746e-012 g0=0 gA=0 g_end=0 T0=1015.9053952310396 TA=1018.1665453930963 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.9516345871339705e-011 h=1.6038646543326746e-012 g0=0 gA=0 g_end=0 T0=1018.1645392152376 TA=1020.4211119959883 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.112021052567238e-011 h=1.6313624741879775e-012 g0=0 gA=0 g_end=0 T0=1020.419101779005 TA=1022.709697531478 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.2751572999860357e-011 h=1.6313624741879646e-012 g0=0 gA=0 g_end=0 T0=1022.7076136286104 TA=1024.9934645092342 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.4382935474048322e-011 h=1.6313624741879775e-012 g0=0 gA=0 g_end=0 T0=1024.9913765098081 TA=1027.2724780468589 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.6014297948236299e-011 h=1.6313624741879775e-012 g0=0 gA=0 g_end=0 T0=1027.2703860277909 TA=1029.5467338813482 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.7645660422424277e-011 h=1.6597259939064649e-012 g0=0 gA=0 g_end=0 T0=1029.5446379190312 TA=1031.8557176245959 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.9305386416330741e-011 h=1.659725993906452e-012 g0=0 gA=0 g_end=0 T0=1031.8535440785561 TA=1034.1596947827341 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.0965112410237193e-011 h=1.6597259939064649e-012 g0=0 gA=0 g_end=0 T0=1034.1575172445741 TA=1036.4587347897523 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.2624838404143658e-011 h=1.659725993906452e-012 g0=0 gA=0 g_end=0 T0=1036.4565533396305 TA=1038.7528337053873 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.428456439805011e-011 h=1.6889969465539272e-012 g0=0 gA=0 g_end=0 T0=1038.7506484228986 TA=1041.082392676976 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.5973561344604038e-011 h=1.6889969465539143e-012 g0=0 gA=0 g_end=0 T0=1041.0801256814755 TA=1043.4067491720887 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.7662558291157952e-011 h=1.6889969465539272e-012 g0=0 gA=0 g_end=0 T0=1043.4044783050761 TA=1045.7259772249965 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.9351555237711879e-011 h=1.6889969465539143e-012 g0=0 gA=0 g_end=0 T0=1045.7237025700142 TA=1048.0341510142487 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0104055218426579e-010 h=1.7192111990596946e-012 g0=0 gA=0 g_end=0 T0=1048.0318884217365 TA=1050.3741967799369 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0275976338332549e-010 h=1.7192111990596946e-012 g0=0 gA=0 g_end=0 T0=1050.3718530373574 TA=1052.7088619954259 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0447897458238518e-010 h=1.7192111990596816e-012 g0=0 gA=0 g_end=0 T0=1052.7065146187415 TA=1055.0382210882947 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0619818578144486e-010 h=1.7192111990596946e-012 g0=0 gA=0 g_end=0 T0=1055.0358701630544 TA=1057.3622712003937 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0791739698050456e-010 h=1.7503706086967648e-012 g0=0 gA=0 g_end=0 T0=1057.3599168115047 TA=1059.7230721184017 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0966776758920132e-010 h=1.7503706086967648e-012 g0=0 gA=0 g_end=0 T0=1059.7206280395039 TA=1062.0782782143192 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1141813819789809e-010 h=1.7503706086967648e-012 g0=0 gA=0 g_end=0 T0=1062.0758306585324 TA=1064.4279730479391 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1316850880659485e-010 h=1.7503706086967648e-012 g0=0 gA=0 g_end=0 T0=1064.4255221044207 TA=1066.7721542056615 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1491887941529162e-010 h=1.7825733498979402e-012 g0=0 gA=0 g_end=0 T0=1066.7696999628774 TA=1069.1538848746966 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1670145276518956e-010 h=1.7825733498979402e-012 g0=0 gA=0 g_end=0 T0=1069.1513360924364 TA=1071.5298013901484 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.184840261150875e-010 h=1.7825733498979143e-012 g0=0 gA=0 g_end=0 T0=1071.5272493092682 TA=1073.899992821368 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2026659946498541e-010 h=1.7825733498979402e-012 g0=0 gA=0 g_end=0 T0=1073.8974375347977 TA=1076.2644572464749 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2204917281488335e-010 h=1.8158729139727402e-012 g0=0 gA=0 g_end=0 T0=1076.2618988463976 TA=1078.6672974912408 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2386504572885609e-010 h=1.8158729139727661e-012 g0=0 gA=0 g_end=0 T0=1078.6646394011352 TA=1081.0640947271652 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2568091864282886e-010 h=1.8158729139727402e-012 g0=0 gA=0 g_end=0 T0=1081.0614335398388 TA=1083.4549439085415 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.274967915568016e-010 h=1.8158729139727661e-012 g0=0 gA=0 g_end=0 T0=1083.4522797208681 TA=1085.8398436567961 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2931266447077437e-010 h=1.8503265077229102e-012 g0=0 gA=0 g_end=0 T0=1085.8371765648435 TA=1088.2639745469137 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3116299097849728e-010 h=1.8503265077229102e-012 g0=0 gA=0 g_end=0 T0=1088.2612022903779 TA=1090.6818235206049 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3301331748622019e-010 h=1.8503265077228844e-012 g0=0 gA=0 g_end=0 T0=1090.6790483936788 TA=1093.0934918225487 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3486364399394307e-010 h=1.8503265077229102e-012 g0=0 gA=0 g_end=0 T0=1093.0907139262247 TA=1095.4989786739247 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3671397050166598e-010 h=1.8859953811136455e-012 g0=0 gA=0 g_end=0 T0=1095.4961981083347 TA=1097.9361926919569 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3859996588277963e-010 h=1.8859953811136713e-012 g0=0 gA=0 g_end=0 T0=1097.933323074019 TA=1100.3651357851647 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.404859612638933e-010 h=1.8859953811136455e-012 g0=0 gA=0 g_end=0 T0=1100.3622657477463 TA=1102.7876861021784 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4237195664500694e-010 h=1.8859953811136455e-012 g0=0 gA=0 g_end=0 T0=1102.7848136437674 TA=1105.2038417365511 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4425795202612059e-010 h=1.9228720814806073e-012 g0=0 gA=0 g_end=0 T0=1105.200966959633 TA=1107.6607706631994 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.461808241076012e-010 h=1.9228720814806073e-012 g0=0 gA=0 g_end=0 T0=1107.6577799783529 TA=1110.1109397832995 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.481036961890818e-010 h=1.9228720814806073e-012 g0=0 gA=0 g_end=0 T0=1110.1079468573635 TA=1112.5544634034279 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5002656827056241e-010 h=1.9228720814806073e-012 g0=0 gA=0 g_end=0 T0=1112.5514683441804 TA=1114.991342449737 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5194944035204302e-010 h=1.9610886494764388e-012 g0=0 gA=0 g_end=0 T0=1114.988345363975 TA=1117.4699312577134 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5391052900151946e-010 h=1.9610886494764388e-012 g0=0 gA=0 g_end=0 T0=1117.4668117703454 TA=1119.9414908841256 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.558716176509959e-010 h=1.961088649476413e-012 g0=0 gA=0 g_end=0 T0=1119.9383694723065 TA=1122.406143235072 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5783270630047231e-010 h=1.9610886494764388e-012 g0=0 gA=0 g_end=0 T0=1122.4030200111465 TA=1124.8638900376241 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5979379494994875e-010 h=2.0007232544611549e-012 g0=0 gA=0 g_end=0 T0=1124.8607651128752 TA=1127.3643223687618 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.617945182044099e-010 h=2.0007232544611291e-012 g0=0 gA=0 g_end=0 T0=1127.361068108296 TA=1129.8574437619375 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.6379524145887103e-010 h=2.0007232544611549e-012 g0=0 gA=0 g_end=0 T0=1129.8541879303659 TA=1132.343384279807 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.6579596471333219e-010 h=2.0007232544611291e-012 g0=0 gA=0 g_end=0 T0=1132.3401269942374 TA=1134.822146530702 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.6779668796779331e-010 h=2.0418564956941202e-012 g0=0 gA=0 g_end=0 T0=1134.8188879070965 TA=1137.3446071603255 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.6983854446348744e-010 h=2.0418564956941202e-012 g0=0 gA=0 g_end=0 T0=1137.3412118009992 TA=1139.8594619826329 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.7188040095918156e-010 h=2.0418564956941202e-012 g0=0 gA=0 g_end=0 T0=1139.8560654460191 TA=1142.3668498109907 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.7392225745487568e-010 h=2.0418564956940943e-012 g0=0 gA=0 g_end=0 T0=1142.3634522191649 TA=1144.8667742232478 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.7596411395056977e-010 h=2.0845751873603301e-012 g0=0 gA=0 g_end=0 T0=1144.8633756970478 TA=1147.4114490455452 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.780486891379301e-010 h=2.0845751873603301e-012 g0=0 gA=0 g_end=0 T0=1147.4079058788288 TA=1149.9383773452519 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.8013326432529043e-010 h=2.0845751873603043e-012 g0=0 gA=0 g_end=0 T0=1149.9348613277771 TA=1152.4572900684821 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.8221783951265073e-010 h=2.0845751873603301e-012 g0=0 gA=0 g_end=0 T0=1152.4537739520638 TA=1154.9684789416929 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.8430241470001106e-010 h=2.1289021007960122e-012 g0=0 gA=0 g_end=0 T0=1154.9649624130748 TA=1157.5252503092167 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.8643131680080708e-010 h=2.1289021007959864e-012 g0=0 gA=0 g_end=0 T0=1157.5215822343666 TA=1160.0738252100011 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.8856021890160306e-010 h=2.1289021007960122e-012 g0=0 gA=0 g_end=0 T0=1160.0701569574785 TA=1162.6143607836432 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.9068912100239908e-010 h=2.1289021007959864e-012 g0=0 gA=0 g_end=0 T0=1162.6106924835901 TA=1165.1468631419336 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.9281802310319506e-010 h=2.174974871490939e-012 g0=0 gA=0 g_end=0 T0=1165.1431949230564 TA=1167.7260438601838 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.94992997974686e-010 h=2.1749748714909132e-012 g0=0 gA=0 g_end=0 T0=1167.7222152632146 TA=1170.2966928467686 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.9716797284617691e-010 h=2.174974871490939e-012 g0=0 gA=0 g_end=0 T0=1170.2928646087867 TA=1172.8589778792395 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.9934294771766785e-010 h=2.174974871490939e-012 g0=0 gA=0 g_end=0 T0=1172.8551501358197 TA=1175.4129063522746 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.0151792258915879e-010 h=2.2229253958159996e-012 g0=0 gA=0 g_end=0 T0=1175.4090792374463 TA=1178.0146833622862 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.0374084798497479e-010 h=2.2229253958159996e-012 g0=0 gA=0 g_end=0 T0=1178.0106863230285 TA=1180.6075768455444 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.0596377338079079e-010 h=2.2229253958159996e-012 g0=0 gA=0 g_end=0 T0=1180.6035807612695 TA=1183.1917661187563 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.0818669877660679e-010 h=2.2229253958159996e-012 g0=0 gA=0 g_end=0 T0=1183.1877711306834 TA=1185.767259987294 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1040962417242279e-010 h=2.2728709798802715e-012 g0=0 gA=0 g_end=0 T0=1185.7632662349681 TA=1188.391821121186 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1268249515230306e-010 h=2.2728709798802715e-012 g0=0 gA=0 g_end=0 T0=1188.3876472065626 TA=1191.0071294075012 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1495536613218333e-010 h=2.2728709798802456e-012 g0=0 gA=0 g_end=0 T0=1191.0029571096022 TA=1193.6133766001067 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1722823711206358e-010 h=2.2728709798802715e-012 g0=0 gA=0 g_end=0 T0=1193.6092060659976 TA=1196.2105730561793 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.1950110809194385e-010 h=2.3249388861314149e-012 g0=0 gA=0 g_end=0 T0=1196.2064044311064 TA=1198.8581070721498 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.2182604697807527e-010 h=2.324938886131389e-012 g0=0 gA=0 g_end=0 T0=1198.8537472924472 TA=1201.4959087053717 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.2415098586420665e-010 h=2.3249388861314149e-012 g0=0 gA=0 g_end=0 T0=1201.4915683511379 TA=1204.114147241665 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.2647592475033807e-010 h=2.324938886131389e-012 g0=0 gA=0 g_end=0 T0=1204.109826211449 TA=1206.7230272690222 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.2880086363646946e-010 h=2.3792060228929889e-012 g0=0 gA=0 g_end=0 T0=1206.7187089446288 TA=1209.3833126990196 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.3118006965936245e-010 h=2.379206022892963e-012 g0=0 gA=0 g_end=0 T0=1209.3787932939313 TA=1212.0336028169652 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.3355927568225541e-010 h=2.379206022892963e-012 g0=0 gA=0 g_end=0 T0=1212.0290866262351 TA=1214.6741157203098 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.3593848170514837e-010 h=2.3792060228930147e-012 g0=0 gA=0 g_end=0 T0=1214.6696029001459 TA=1217.3048656122587 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.3831768772804139e-010 h=2.4358114374098368e-012 g0=0 gA=0 g_end=0 T0=1217.3003563167738 TA=1219.9883232713732 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.4075349916545122e-010 h=2.4358114374098368e-012 g0=0 gA=0 g_end=0 T0=1219.9836005792949 TA=1222.6613613793331 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.4318931060286106e-010 h=2.4358114374098368e-012 g0=0 gA=0 g_end=0 T0=1222.6566427968901 TA=1225.3242132852956 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.456251220402709e-010 h=2.4358114374098368e-012 g0=0 gA=0 g_end=0 T0=1225.3194989749181 TA=1227.9768952474733 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.4806093347768073e-010 h=2.4949759813886293e-012 g0=0 gA=0 g_end=0 T0=1227.9721853693052 TA=1230.6837144053584 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.5055590945906936e-010 h=2.4949759813886293e-012 g0=0 gA=0 g_end=0 T0=1230.6787776268827 TA=1233.3796670544866 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.5305088544045799e-010 h=2.4949759813885776e-012 g0=0 gA=0 g_end=0 T0=1233.3747353795304 TA=1236.0650032913336 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.5554586142184657e-010 h=2.4949759813886293e-012 g0=0 gA=0 g_end=0 T0=1236.0600768886941 TA=1238.739741638414 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.580408374032352e-010 h=2.5568771838828857e-012 g0=0 gA=0 g_end=0 T0=1238.7348206744061 TA=1241.470112024321 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.6059771458711809e-010 h=2.5568771838828857e-012 g0=0 gA=0 g_end=0 T0=1241.4649495899489 TA=1244.1891448196134 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.6315459177100097e-010 h=2.5568771838828857e-012 g0=0 gA=0 g_end=0 T0=1244.1839885926283 TA=1246.89710827711 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.6571146895488386e-010 h=2.5568771838829374e-012 g0=0 gA=0 g_end=0 T0=1246.8919584327966 TA=1249.5940234163434 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.682683461387668e-010 h=2.6217093370502607e-012 g0=0 gA=0 g_end=0 T0=1249.5888801272936 TA=1252.3481353561942 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.7089005547581706e-010 h=2.6217093370502607e-012 g0=0 gA=0 g_end=0 T0=1252.3427348534051 TA=1255.0904127209283 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.7351176481286732e-010 h=2.6217093370502607e-012 g0=0 gA=0 g_end=0 T0=1255.0850196522624 TA=1257.821143475235 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.7613347414991758e-010 h=2.6217093370502607e-012 g0=0 gA=0 g_end=0 T0=1257.8157580225627 TA=1260.5305647396835 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.7875518348696784e-010 h=2.6896477374045057e-012 g0=0 gA=0 g_end=0 T0=1260.5252271437128 TA=1263.2979111906889 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.8144483122437234e-010 h=2.6896477374045057e-012 g0=0 gA=0 g_end=0 T0=1263.2923030778754 TA=1266.0529690245855 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.8413447896177685e-010 h=2.6896477374045057e-012 g0=0 gA=0 g_end=0 T0=1266.0473697124189 TA=1268.7960441111184 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.8682412669918135e-010 h=2.6896477374045057e-012 g0=0 gA=0 g_end=0 T0=1268.7904537841243 TA=1271.5271634616447 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.8951377443658586e-010 h=2.7608249493762913e-012 g0=0 gA=0 g_end=0 T0=1271.5215823011888 TA=1274.3184502765037 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.9227459938596215e-010 h=2.7608249493763429e-012 g0=0 gA=0 g_end=0 T0=1274.3125794970099 TA=1277.0968990004133 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.9503542433533849e-010 h=2.7608249493762913e-012 g0=0 gA=0 g_end=0 T0=1277.0910385212542 TA=1279.8628394283696 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.9779624928471479e-010 h=2.7608249493763429e-012 g0=0 gA=0 g_end=0 T0=1279.8569894404561 TA=1282.616301907949 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.0055707423409113e-010 h=2.8356150883611087e-012 g0=0 gA=0 g_end=0 T0=1282.6104625987412 TA=1285.4317175971073 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.0339268932245224e-010 h=2.835615088361057e-012 g0=0 gA=0 g_end=0 T0=1285.4255689181591 TA=1288.233714755464 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.0622830441081329e-010 h=2.835615088361057e-012 g0=0 gA=0 g_end=0 T0=1288.2275780467185 TA=1291.0226482791686 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.0906391949917435e-010 h=2.8356150883611087e-012 g0=0 gA=0 g_end=0 T0=1291.016523737831 TA=1293.798552208382 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.1189953458753546e-010 h=4.3916820159584325e-013 g0=0 gA=0 g_end=0 T0=1293.7924400278864 TA=1294.2213472390868 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.123387027891313e-010 h=4.3916820159584325e-013 g0=0 gA=0 g_end=0 T0=1294.2212010564658 TA=1294.6497966395966 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.1277787099072715e-010 h=4.3916820159584325e-013 g0=0 gA=0 g_end=0 T0=1294.6496505037589 TA=1295.0779345869259 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.1321703919232299e-010 h=4.3916820159584325e-013 g0=0 gA=0 g_end=0 T0=1295.0777884979775 TA=1295.5057612094363 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.25 reference=0.25 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=823818.06221286603 reference=823818.44092743448 scaled=4.5970634988575169e-007
+T116 compare[5] heun=823818.06221286603 reference=823818.44092743448 scaled=4.5970634988575169e-007
+T116 compare[6] heun=1295.5056151674821 reference=1295.506139252419 scaled=4.045406817943758e-007
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=275736.09912377084 reference=275736.47783833969 scaled=1.3734656068132203e-006
+T116 compare[14] heun=3.1912523721940949e-011 reference=3.1896073733849775e-011 scaled=3.0013737358658432e-008
+G6C1 refinement split=4 error=1.3734656068132203e-006 previous=6.1186782589823906e-006
+T116 case mixed_wall_cooling rho=1 Y=0.5 T=2600 Ts=1500
+G6C1 pair accepted elapsed=0 h=6.281512905305576e-012 g0=0 gA=0 g_end=0 T0=2600.0000000000041 TA=2580.8216398326967 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.281512905305576e-012 h=6.3537250863792412e-012 g0=0 gA=0 g_end=0 T0=2581.0268685954911 TA=2561.9884597926371 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2635237991684817e-011 h=6.4279030334894526e-012 g0=0 gA=0 g_end=0 T0=2562.1938668653547 TA=2543.294375789505 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.906314102517427e-011 h=6.5041281727890458e-012 g0=0 gA=0 g_end=0 T0=2543.4999942659292 TA=2524.7383946599384 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.5567269197963316e-011 h=6.5824864760281174e-012 g0=0 gA=0 g_end=0 T0=2524.9442587182211 TA=2506.285974285769 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.2149755673991436e-011 h=6.6632431046323697e-012 g0=0 gA=0 g_end=0 T0=2506.5011800700263 TA=2487.2330455396514 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.8812998778623804e-011 h=6.7517406615210855e-012 g0=0 gA=0 g_end=0 T0=2487.4561307741224 TA=2468.3344005522272 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.5564739440144889e-011 h=6.8429265672851637e-012 g0=0 gA=0 g_end=0 T0=2468.5578971095856 TA=2449.5814425857598 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.2407666007430053e-011 h=6.9369255292898781e-012 g0=0 gA=0 g_end=0 T0=2449.8053966714547 TA=2430.973097556006 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.9344591536719933e-011 h=7.0338700653029466e-012 g0=0 gA=0 g_end=0 T0=2431.1975571616217 TA=2412.5083014079096 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.6378461602022881e-011 h=7.1339011236101802e-012 g0=0 gA=0 g_end=0 T0=2412.7333164265087 TA=2394.1769457725354 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.3512362725633058e-011 h=7.2371821645330077e-012 g0=0 gA=0 g_end=0 T0=2394.4101265851718 TA=2375.3977867539907 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.0749544890166061e-011 h=7.3492323157861865e-012 g0=0 gA=0 g_end=0 T0=2375.6384318073051 TA=2356.7751449041757 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.8098777205952253e-011 h=7.4651494882968993e-012 g0=0 gA=0 g_end=0 T0=2357.016587489034 TA=2338.3011636560373 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.5563926694249155e-011 h=7.585137907560443e-012 g0=0 gA=0 g_end=0 T0=2338.5434707624031 TA=2319.9747290575192 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.031490646018096e-010 h=7.7094163929132166e-012 g0=0 gA=0 g_end=0 T0=2320.2179707797136 TA=2301.7947390814002 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1085848099472281e-010 h=7.8382196822083648e-012 g0=0 gA=0 g_end=0 T0=2302.0389888443274 TA=2283.6813807370831 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1869670067693116e-010 h=7.972596099323659e-012 g0=0 gA=0 g_end=0 T0=2283.9339229065108 TA=2265.3411731781935 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2666929677625482e-010 h=8.1164094835710721e-012 g0=0 gA=0 g_end=0 T0=2265.5997629147382 TA=2247.1562655114499 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3478570625982588e-010 h=8.2659014543974975e-012 g0=0 gA=0 g_end=0 T0=2247.4162080987489 TA=2229.1207369936296 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4305160771422338e-010 h=8.4214156892279951e-012 g0=0 gA=0 g_end=0 T0=2229.3821313174258 TA=2211.2334696592907 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5147302340345136e-010 h=4.4245104483525732e-013 g0=0 gA=0 g_end=0 T0=2211.4964200757686 TA=2210.5692271286971 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+T116 case mixed_wall_cooling interval=1.5191547444828662e-010 accepted=22 rejected=0 initial_D=0 final_D=0 limited=0
+T116 midpoint N=128 max_fine_change=9.23837763034123e-005
+T116 midpoint N=256 max_fine_change=2.6091228160850125e-005
+T116 midpoint N=512 max_fine_change=6.5180663884253689e-006
+T116 midpoint N=1024 max_fine_change=1.5103639394590386e-006
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.5 reference=0.5 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=1177343.1525099841 reference=1177322.0234619582 scaled=1.7946702435586223e-005
+T116 compare[5] heun=1177343.1525099841 reference=1177322.0234619582 scaled=1.7946702435586223e-005
+T116 compare[6] heun=2210.5699305991598 reference=2210.5376653430662 scaled=1.459611233926498e-005
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=-273584.25988135097 reference=-273605.38893168198 scaled=7.7224540106888878e-005
+T116 compare[14] heun=0.0024237002187979442 reference=0.0024213928340980867 scaled=0.0009529162998109411
+T116 dump17 maximum_scaled_error=0.0009529162998109411
+G6C1 pair accepted elapsed=0 h=3.140756452652788e-012 g0=0 gA=0 g_end=0 T0=2600.0000000000041 TA=2590.4171648228248 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.140756452652788e-012 h=3.140756452652788e-012 g0=0 gA=0 g_end=0 T0=2590.4684463506856 TA=2580.9751387865967 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.281512905305576e-012 h=3.1768625431896206e-012 g0=0 gA=0 g_end=0 T0=2581.0258590687445 TA=2571.5129628490631 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.4583754484951966e-012 h=3.1768625431896206e-012 g0=0 gA=0 g_end=0 T0=2571.5642891005828 TA=2562.1410977351493 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2635237991684817e-011 h=3.2139515167447247e-012 g0=0 gA=0 g_end=0 T0=2562.191857341772 TA=2552.7483836947631 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5849189508429542e-011 h=3.2139515167447279e-012 g0=0 gA=0 g_end=0 T0=2552.799762940821 TA=2543.4461870555692 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.906314102517427e-011 h=3.2520640863945245e-012 g0=0 gA=0 g_end=0 T0=2543.4969940275441 TA=2534.1224302635983 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.2315205111568794e-011 h=3.2520640863945213e-012 g0=0 gA=0 g_end=0 T0=2534.1738710460795 TA=2524.8894141549254 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.5567269197963316e-011 h=3.2912432380140571e-012 g0=0 gA=0 g_end=0 T0=2524.9402767930651 TA=2515.6341138870307 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.8858512435977373e-011 h=3.2912432380140635e-012 g0=0 gA=0 g_end=0 T0=2515.6856250346545 TA=2506.4425949551737 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.2149755673991436e-011 h=3.3316215523161869e-012 g0=0 gA=0 g_end=0 T0=2506.4958139688565 TA=2496.867422647802 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.5481377226307623e-011 h=3.3316215523161804e-012 g0=0 gA=0 g_end=0 T0=2496.9231812925427 TA=2487.394616524251 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.8812998778623804e-011 h=3.3758703307605428e-012 g0=0 gA=0 g_end=0 T0=2487.449694454951 TA=2477.89447446545 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.2188869109384346e-011 h=3.3758703307605428e-012 g0=0 gA=0 g_end=0 T0=2477.950336111423 TA=2468.4952271062875 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.5564739440144889e-011 h=3.4214632836425819e-012 g0=0 gA=0 g_end=0 T0=2468.5504001688928 TA=2459.0677876949544 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.8986202723787471e-011 h=3.4214632836425819e-012 g0=0 gA=0 g_end=0 T0=2459.123763892801 TA=2449.7415689669447 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.2407666007430053e-011 h=3.468462764644937e-012 g0=0 gA=0 g_end=0 T0=2449.796848348903 TA=2440.3862837453376 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.587612877207499e-011 h=3.4684627646449435e-012 g0=0 gA=0 g_end=0 T0=2440.4423864921991 TA=2431.1325690126328 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.9344591536719933e-011 h=3.5169350326514676e-012 g0=0 gA=0 g_end=0 T0=2431.1879663280215 TA=2421.8488940825255 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.2861526569371401e-011 h=3.5169350326514806e-012 g0=0 gA=0 g_end=0 T0=2421.9051358508787 TA=2412.6671642537963 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.6378461602022881e-011 h=3.5669505618050881e-012 g0=0 gA=0 g_end=0 T0=2412.7226915706924 TA=2403.4545602657936 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.994541216382797e-011 h=3.5669505618050881e-012 g0=0 gA=0 g_end=0 T0=2403.5109540345647 TA=2394.3404786112897 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.3512362725633058e-011 h=3.6185910822665018e-012 g0=0 gA=0 g_end=0 T0=2394.3980098561979 TA=2384.8969203124975 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.713095380789956e-011 h=3.6185910822665018e-012 g0=0 gA=0 g_end=0 T0=2384.9570819896153 TA=2375.5658629850741 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.0749544890166061e-011 h=3.6746161578930892e-012 g0=0 gA=0 g_end=0 T0=2375.6252047508124 TA=2366.1986177684166 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.4424161048059151e-011 h=3.6746161578931021e-012 g0=0 gA=0 g_end=0 T0=2366.2589790484162 TA=2356.9427287737099 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.8098777205952253e-011 h=3.7325747441484513e-012 g0=0 gA=0 g_end=0 T0=2357.0022583065474 TA=2347.6495795569117 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.1831351950100704e-011 h=3.7325747441484513e-012 g0=0 gA=0 g_end=0 T0=2347.7101571894782 TA=2338.4683136714289 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.5563926694249155e-011 h=3.7925689537802207e-012 g0=0 gA=0 g_end=0 T0=2338.5280471211654 TA=2329.2486867549792 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.9356495648029376e-011 h=3.7925689537802207e-012 g0=0 gA=0 g_end=0 T0=2329.3094982659263 TA=2320.1415055329508 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.031490646018096e-010 h=3.8547081964566059e-012 g0=0 gA=0 g_end=0 T0=2320.2014597876055 TA=2310.9948323889398 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.070037727982662e-010 h=3.8547081964566059e-012 g0=0 gA=0 g_end=0 T0=2311.0558961367701 TA=2301.9612042830995 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1085848099472281e-010 h=3.9191098411041759e-012 g0=0 gA=0 g_end=0 T0=2302.021397022238 TA=2292.8869215624172 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1477759083582698e-010 h=3.9191098411041759e-012 g0=0 gA=0 g_end=0 T0=2292.9482567999862 TA=2283.8518048887822 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1869670067693116e-010 h=3.9862980496618295e-012 g0=0 gA=0 g_end=0 T0=2283.9142573679778 TA=2274.6224990374203 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2268299872659299e-010 h=3.9862980496618295e-012 g0=0 gA=0 g_end=0 T0=2274.6871593613669 TA=2265.5152824347142 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2666929677625482e-010 h=4.0582047417855433e-012 g0=0 gA=0 g_end=0 T0=2265.5789620128171 TA=2256.3618134827534 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3072750151804036e-010 h=4.0582047417855175e-012 g0=0 gA=0 g_end=0 T0=2256.4268123245461 TA=2247.3302764170689 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3478570625982588e-010 h=4.1329507271987487e-012 g0=0 gA=0 g_end=0 T0=2247.3942767100179 TA=2238.2511257774536 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3891865698702463e-010 h=4.1329507271987487e-012 g0=0 gA=0 g_end=0 T0=2238.3164878650255 TA=2229.2947287559641 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4305160771422338e-010 h=4.2107078446139919e-012 g0=0 gA=0 g_end=0 T0=2229.3590734868712 TA=2220.2893125788778 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4726231555883737e-010 h=4.2107078446139919e-012 g0=0 gA=0 g_end=0 T0=2220.3550640079625 TA=2211.4075247782662 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5147302340345136e-010 h=2.2122552241762866e-013 g0=0 gA=0 g_end=0 T0=2211.4722389641875 TA=2211.0086708322347 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5169424892586899e-010 h=2.2122552241762866e-013 g0=0 gA=0 g_end=0 T0=2211.0088466944462 TA=2210.5456078669158 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.5 reference=0.5 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=1177327.3397211158 reference=1177322.0234619582 scaled=4.515552288725904e-006
+T116 compare[5] heun=1177327.3397211158 reference=1177322.0234619582 scaled=4.515552288725904e-006
+T116 compare[6] heun=2210.5457835828493 reference=2210.5376653430662 scaled=3.672518188807365e-006
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=-273600.07267196913 reference=-273605.38893168198 scaled=1.9430391095773997e-005
+T116 compare[14] heun=0.0024219492619720977 reference=0.0024213928340980867 scaled=0.00022979661382301024
+G6C1 refinement split=2 error=0.00022979661382301024 previous=0.0009529162998109411
+G6C1 pair accepted elapsed=0 h=1.570378226326394e-012 g0=0 gA=0 g_end=0 T0=2600.0000000000041 TA=2595.2101636101092 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.570378226326394e-012 h=1.570378226326394e-012 g0=0 gA=0 g_end=0 T0=2595.2229807639892 TA=2590.4555730452548 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.140756452652788e-012 h=1.570378226326394e-012 g0=0 gA=0 g_end=0 T0=2590.4683198597618 TA=2585.7232241565457 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.711134678979182e-012 h=1.570378226326394e-012 g0=0 gA=0 g_end=0 T0=2585.7359010643822 TA=2581.0130014070387 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.281512905305576e-012 h=1.5884312715948103e-012 g0=0 gA=0 g_end=0 T0=2581.0256088379551 TA=2576.2707315718931 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.8699441769003863e-012 h=1.5884312715948103e-012 g0=0 gA=0 g_end=0 T0=2576.2835599283339 TA=2571.5511562186502 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.4583754484951966e-012 h=1.5884312715948103e-012 g0=0 gA=0 g_end=0 T0=2571.5639135569686 TA=2566.8538654969425 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1046806720090007e-011 h=1.5884312715948103e-012 g0=0 gA=0 g_end=0 T0=2566.8665522578603 TA=2562.1787426399565 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2635237991684817e-011 h=1.6069757583723623e-012 g0=0 gA=0 g_end=0 T0=2562.1913592611577 TA=2557.4711830229976 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.424221375005718e-011 h=1.6069757583723623e-012 g0=0 gA=0 g_end=0 T0=2557.4840246494696 TA=2552.786370793548 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5849189508429542e-011 h=1.6069757583723656e-012 g0=0 gA=0 g_end=0 T0=2552.7991406942315 TA=2548.1238900100116 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.7456165266801907e-011 h=1.6069757583723623e-012 g0=0 gA=0 g_end=0 T0=2548.1365886339972 TA=2543.4836226239145 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.906314102517427e-011 h=1.6260320431972606e-012 g0=0 gA=0 g_end=0 T0=2543.496250417179 TA=2538.8105189589091 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.068917306837153e-011 h=1.6260320431972639e-012 g0=0 gA=0 g_end=0 T0=2538.8233759906398 TA=2534.1602198166179 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.2315205111568794e-011 h=1.6260320431972606e-012 g0=0 gA=0 g_end=0 T0=2534.1730043845782 TA=2529.5323029251076 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.3941237154766055e-011 h=1.6260320431972606e-012 g0=0 gA=0 g_end=0 T0=2529.5450154871369 TA=2524.9266488999215 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.5567269197963316e-011 h=1.6456216190070285e-012 g0=0 gA=0 g_end=0 T0=2524.9392899106547 TA=2520.2877488168638 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.7212890816970344e-011 h=1.6456216190070285e-012 g0=0 gA=0 g_end=0 T0=2520.3006234607942 TA=2515.6717147727022 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=2.8858512435977373e-011 h=1.6456216190070285e-012 g0=0 gA=0 g_end=0 T0=2515.6845161830747 TA=2511.0781179137439 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.0504134054984401e-011 h=1.645621619007035e-012 g0=0 gA=0 g_end=0 T0=2511.0908465575376 TA=2506.4812048145559 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.2149755673991436e-011 h=1.6658107761580934e-012 g0=0 gA=0 g_end=0 T0=2506.494461395192 TA=2501.6816734184354 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.381556645014953e-011 h=1.6658107761580934e-012 g0=0 gA=0 g_end=0 T0=2501.6956114922364 TA=2496.9078419911771 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.5481377226307623e-011 h=1.665810776158087e-012 g0=0 gA=0 g_end=0 T0=2496.9216946992779 TA=2492.1587970362475 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.714718800246571e-011 h=1.6658107761580934e-012 g0=0 gA=0 g_end=0 T0=2492.1725649750824 TA=2487.4343934996268 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=3.8812998778623804e-011 h=1.6879351653802681e-012 g0=0 gA=0 g_end=0 T0=2487.4480772609513 TA=2482.6718657739852 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.0500933944004072e-011 h=1.6879351653802746e-012 g0=0 gA=0 g_end=0 T0=2482.6858296242103 TA=2477.9347085830263 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.2188869109384346e-011 h=1.6879351653802746e-012 g0=0 gA=0 g_end=0 T0=2477.9485860775098 TA=2473.2224069969625 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.3876804274764621e-011 h=1.6879351653802681e-012 g0=0 gA=0 g_end=0 T0=2473.2361987448685 TA=2468.5348141487998 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.5564739440144889e-011 h=1.7107316418212909e-012 g0=0 gA=0 g_end=0 T0=2468.5485207544598 TA=2463.8086039509394 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.727547108196618e-011 h=1.7107316418212909e-012 g0=0 gA=0 g_end=0 T0=2463.8225964653107 TA=2459.1078476502294 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=4.8986202723787471e-011 h=1.7107316418212909e-012 g0=0 gA=0 g_end=0 T0=2459.1217527730973 TA=2454.4320215289936 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.0696934365608762e-011 h=1.7107316418212909e-012 g0=0 gA=0 g_end=0 T0=2454.445839882882 TA=2449.780976824125 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.2407666007430053e-011 h=1.7342313823224685e-012 g0=0 gA=0 g_end=0 T0=2449.7947090265693 TA=2445.090807186546 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.4141897389752521e-011 h=1.7342313823224685e-012 g0=0 gA=0 g_end=0 T0=2445.1048313644096 TA=2440.4261808502965 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.587612877207499e-011 h=1.7342313823224685e-012 g0=0 gA=0 g_end=0 T0=2440.4401165526792 TA=2435.7865649251594 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.7610360154397458e-011 h=1.734231382322475e-012 g0=0 gA=0 g_end=0 T0=2435.8004127886156 TA=2431.1718086641608 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=5.9344591536719933e-011 h=1.7584675163257403e-012 g0=0 gA=0 g_end=0 T0=2431.1855693200814 TA=2426.51740479112 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.1103059053045674e-011 h=1.7584675163257274e-012 g0=0 gA=0 g_end=0 T0=2426.5314637506672 TA=2421.8886399164085 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.2861526569371401e-011 h=1.7584675163257403e-012 g0=0 gA=0 g_end=0 T0=2421.9026092655927 TA=2417.2849715702109 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.4619994085697141e-011 h=1.7584675163257403e-012 g0=0 gA=0 g_end=0 T0=2417.2988519603214 TA=2412.7062469290345 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.6378461602022881e-011 h=1.7834752809025505e-012 g0=0 gA=0 g_end=0 T0=2412.7200390060266 TA=2408.0873361843246 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.8161936882925432e-011 h=1.7834752809025376e-012 g0=0 gA=0 g_end=0 T0=2408.1014331703655 TA=2403.4941666953264 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=6.994541216382797e-011 h=1.7834752809025505e-012 g0=0 gA=0 g_end=0 T0=2403.5081728823229 TA=2398.9261859815333 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.172888744473052e-011 h=1.7834752809025376e-012 g0=0 gA=0 g_end=0 T0=2398.9401020362711 TA=2394.3807025583637 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.3512362725633058e-011 h=1.8092955411332509e-012 g0=0 gA=0 g_end=0 T0=2394.3949932558121 TA=2389.6456970862914 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.5321658266766309e-011 h=1.8092955411332509e-012 g0=0 gA=0 g_end=0 T0=2389.660737587365 TA=2384.9389884582265 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.713095380789956e-011 h=1.8092955411332509e-012 g0=0 gA=0 g_end=0 T0=2384.9539260713086 TA=2380.2595423887378 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=7.894024934903281e-011 h=1.8092955411332509e-012 g0=0 gA=0 g_end=0 T0=2380.2743779261341 TA=2375.607179484854 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.0749544890166061e-011 h=1.8373080789465446e-012 g0=0 gA=0 g_end=0 T0=2375.6219137515568 TA=2370.9098610400715 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.2586852969112606e-011 h=1.8373080789465446e-012 g0=0 gA=0 g_end=0 T0=2370.924951476356 TA=2366.2405636722838 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.4424161048059151e-011 h=1.8373080789465575e-012 g0=0 gA=0 g_end=0 T0=2366.2555497304097 TA=2361.5986424338694 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.6261469127005708e-011 h=1.8373080789465446e-012 g0=0 gA=0 g_end=0 T0=2361.613524946878 TA=2356.9839151829779 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.8098777205952253e-011 h=1.8662873720742256e-012 g0=0 gA=0 g_end=0 T0=2356.9986949763247 TA=2352.3235886713546 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=8.9965064578026478e-011 h=1.8662873720742256e-012 g0=0 gA=0 g_end=0 T0=2352.338733230823 TA=2347.6914178565044 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.1831351950100704e-011 h=1.8662873720742256e-012 g0=0 gA=0 g_end=0 T0=2347.7064564720663 TA=2343.0867446802663 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.369763932217493e-011 h=1.8662873720742256e-012 g0=0 gA=0 g_end=0 T0=2343.1016782068509 TA=2338.5093841129051 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.5563926694249155e-011 h=1.8962844768901104e-012 g0=0 gA=0 g_end=0 T0=2338.5242133975826 TA=2333.8857586895342 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.7460211171139266e-011 h=1.8962844768901104e-012 g0=0 gA=0 g_end=0 T0=2333.900961754221 TA=2329.2904325412496 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=9.9356495648029376e-011 h=1.8962844768901104e-012 g0=0 gA=0 g_end=0 T0=2329.3055280159069 TA=2324.7227338503153 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0125278012491949e-010 h=1.8962844768901104e-012 g0=0 gA=0 g_end=0 T0=2324.7377226130207 TA=2320.1824745512731 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.031490646018096e-010 h=1.9273540982283029e-012 g0=0 gA=0 g_end=0 T0=2320.1973574719332 TA=2315.5952617704606 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.050764187000379e-010 h=1.9273540982283029e-012 g0=0 gA=0 g_end=0 T0=2315.6105279306021 TA=2311.0365012426682 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.070037727982662e-010 h=1.9273540982283029e-012 g0=0 gA=0 g_end=0 T0=2311.0516580811022 TA=2306.5055066982572 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.0893112689649451e-010 h=1.9273540982283029e-012 g0=0 gA=0 g_end=0 T0=2306.5205551175432 TA=2302.0020868785914 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1085848099472281e-010 h=1.959554920552088e-012 g0=0 gA=0 g_end=0 T0=2302.0170277728012 TA=2297.4510006839751 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.128180359152749e-010 h=1.959554920552088e-012 g0=0 gA=0 g_end=0 T0=2297.4663347534274 TA=2292.9285295939299 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1477759083582698e-010 h=1.959554920552088e-012 g0=0 gA=0 g_end=0 T0=2292.9437525187941 TA=2288.4339721474607 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1673714575637907e-010 h=1.959554920552088e-012 g0=0 gA=0 g_end=0 T0=2288.4490848562368 TA=2283.8936492660373 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.1869670067693116e-010 h=1.9931490248309148e-012 g0=0 gA=0 g_end=0 T0=2283.9092655987902 TA=2279.2645057805935 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2068984970176208e-010 h=1.9931490248309148e-012 g0=0 gA=0 g_end=0 T0=2279.2806725574351 TA=2274.6659826575337 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2268299872659299e-010 h=1.9931490248309148e-012 g0=0 gA=0 g_end=0 T0=2274.682026284504 TA=2270.0971844370133 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.246761477514239e-010 h=1.9931490248309148e-012 g0=0 gA=0 g_end=0 T0=2270.1131060044568 TA=2265.5578922525651 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2666929677625482e-010 h=2.0291023708927717e-012 g0=0 gA=0 g_end=0 T0=2265.5736928397218 TA=2260.96623148661 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.2869839914714759e-010 h=2.0291023708927717e-012 g0=0 gA=0 g_end=0 T0=2260.9824829414038 TA=2256.4052763388786 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3072750151804036e-010 h=2.0291023708927717e-012 g0=0 gA=0 g_end=0 T0=2256.4214024006915 TA=2251.8742244286323 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3275660388893313e-010 h=2.0291023708927458e-012 g0=0 gA=0 g_end=0 T0=2251.890226221532 TA=2247.3728527293579 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3478570625982588e-010 h=2.0664753635993744e-012 g0=0 gA=0 g_end=0 T0=2247.3887313658224 TA=2242.818262512124 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3685218162342525e-010 h=2.0664753635993744e-012 g0=0 gA=0 g_end=0 T0=2242.8346048281905 TA=2238.2945876684503 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.3891865698702463e-010 h=2.0664753635993744e-012 g0=0 gA=0 g_end=0 T0=2238.3108022216829 TA=2233.8010061406899 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.40985132350624e-010 h=2.0664753635993744e-012 g0=0 gA=0 g_end=0 T0=2233.8170940910527 TA=2229.3372905075157 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4305160771422338e-010 h=2.1053539223070089e-012 g0=0 gA=0 g_end=0 T0=2229.3532530028565 TA=2224.819473002824 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4515696163653039e-010 h=2.105353922306983e-012 g0=0 gA=0 g_end=0 T0=2224.8359127055023 TA=2220.3327941304642 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4726231555883737e-010 h=2.1053539223070089e-012 g0=0 gA=0 g_end=0 T0=2220.3491035643956 TA=2215.8764110453208 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.4936766948114438e-010 h=2.105353922306983e-012 g0=0 gA=0 g_end=0 T0=2215.8925914087122 TA=2211.4500916791421 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5147302340345136e-010 h=1.1061276120882726e-013 g0=0 gA=0 g_end=0 T0=2211.4661441575226 TA=2211.2343650457742 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5158363616466019e-010 h=1.1061276120880141e-013 g0=0 gA=0 g_end=0 T0=2211.2344090111255 TA=2211.0027122395259 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5169424892586899e-010 h=1.1061276120880141e-013 g0=0 gA=0 g_end=0 T0=2211.0027561865859 TA=2210.7711417219389 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+G6C1 pair accepted elapsed=1.5180486168707779e-010 h=1.1061276120882726e-013 g0=0 gA=0 g_end=0 T0=2210.7711856507217 TA=2210.5396534598444 eligible=0/0/0 active=-1 lambda=0 switch_s=1.#QNAN raw_mass=0 integrated_mass=0 raw_total=0 integrated_total=0
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.5 reference=0.5 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=1177323.3541420747 reference=1177322.0234619582 scaled=1.1302601072835585e-006
+T116 compare[5] heun=1177323.3541420747 reference=1177322.0234619582 scaled=1.1302601072835585e-006
+T116 compare[6] heun=2210.5396973703546 reference=2210.5376653430662 scaled=9.192457202648858e-007
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=-273604.0582514308 reference=-273605.38893168198 scaled=4.8635016158690987e-006
+T116 compare[14] heun=0.002421528224844231 reference=0.0024213928340980867 scaled=5.5914407706878302e-005
+G6C1 refinement split=4 error=5.5914407706878302e-005 previous=0.00022979661382301024

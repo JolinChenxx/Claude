@@ -1,0 +1,8 @@
+MPI exit code unavailable
+ËùÔÚÎ»ÖÃ D:\sim_tools\T109\direct.ps1:15 ×Ö·û: 20
++  if($null -eq $rc){throw 'MPI exit code unavailable'}
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (MPI exit code unavailable:String) [], RuntimeException
+    + FullyQualifiedErrorId : MPI exit code unavailable
+ 
+

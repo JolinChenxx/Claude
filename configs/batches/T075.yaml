@@ -1,0 +1,11 @@
+# T075: pure numerical wall-pressure relaxation test on PE G0wr (zero physics change).
+# Uses identical v1x6 build, v1d_kz tables (Kurucz thin), and target thermodynamics as T072 PE G0wr,
+# seeded from T072/high_xg4pe_C_G0wr/it8, running it9 -> it12 (stop early on convergence).
+name: T075
+pluto_exe: D:/sim_tools/pluto_lip/build_v1x6/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d_kz
+root: D:/sim_runs/T075
+numerics:
+  runs:
+    - {id: high_xg4pe_pr_C_G0wr, case: configs/cases/v1rsxgpe_pr_high.yaml, grid: G0wr, nec: thin, tstop_ns: 800, procs: 16, picard: 12, start_it: 9, prev_run: D:/sim_runs/T072/high_xg4pe_C_G0wr/it8, src_on: 1, rmax_par: 1000}

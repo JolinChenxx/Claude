@@ -1,0 +1,42 @@
+name: T070
+pluto_exe: D:/sim_tools/pluto_lip/build_v1x5/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d_b
+root: D:/sim_runs/T070
+numerics:
+  runs:
+  - id: high_xg4_B_G0wr
+    case: configs/cases/v1rsxg_high.yaml
+    grid: G0wr
+    nec: thin
+    tstop_ns: 800
+    procs: 16
+    picard: 4
+    start_it: 4
+    prev_run: D:/sim_runs/T070/high_xg4_B_G0wr/it3
+    src_on: 1
+    rmax_par: 1000
+  - id: high_xg4_C_G0wr
+    case: configs/cases/v1rsxg_high.yaml
+    grid: G0wr
+    nec: thin
+    tstop_ns: 800
+    procs: 16
+    picard: 4
+    start_it: 4
+    prev_run: D:/sim_runs/T070/high_xg4_C_G0wr/it3
+    src_on: 1
+    rmax_par: 1000
+    tables: D:/sim_runs/tables/v1d_kz
+  - id: high_xg4_C_G0wrr
+    case: configs/cases/v1rsxg_high.yaml
+    grid: G0wrr
+    nec: thin
+    tstop_ns: 800
+    procs: 32
+    picard: 4
+    start_it: 4
+    prev_run: D:/sim_runs/T070/high_xg4_C_G0wrr/it3
+    src_on: 1
+    rmax_par: 1000
+    tables: D:/sim_runs/tables/v1d_kz

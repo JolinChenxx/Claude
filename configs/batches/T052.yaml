@@ -1,0 +1,9 @@
+# T052: crater + crown collimation (v1x, PREREG 2026-11-30) on the reported model, G0w, seeded as T048; tables v1d.
+name: T052
+pluto_exe: D:/sim_tools/pluto_lip/build_v1x/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d
+root: D:/sim_runs/T052
+numerics:
+  runs:
+    - {id: high_x_G0w, case: configs/cases/v1rsx_high.yaml, grid: G0w, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}

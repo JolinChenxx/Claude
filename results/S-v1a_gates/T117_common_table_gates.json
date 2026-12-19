@@ -1,0 +1,86 @@
+{
+  "guard_serial": {
+    "pid": 68328,
+    "exit_code": 0,
+    "table_sha256": {
+      "eos.bin": "9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd",
+      "opt.bin": "66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27"
+    },
+    "rows": [
+      "T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1",
+      "T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1",
+      "T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1",
+      "T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1",
+      "T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1"
+    ]
+  },
+  "guard_mpi": {
+    "pid": 44924,
+    "exit_code": 0,
+    "table_sha256": {
+      "eos.bin": "9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd",
+      "opt.bin": "66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27"
+    },
+    "rows": [
+      "T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1",
+      "T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1",
+      "T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1",
+      "T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1",
+      "T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1",
+      "T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1"
+    ]
+  },
+  "slab_serial": {
+    "pid": 13800,
+    "exit_code": 0,
+    "table_sha256": {
+      "eos.bin": "9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd",
+      "opt.bin": "66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27"
+    },
+    "N512": {
+      "N": "512",
+      "dL1": "5.9474398085743963e-006",
+      "dLinf": "0.00014076565480536374",
+      "L1_order": "0.62635552766544245",
+      "Linf_order": "0.628273665524689",
+      "err1L1": "0.014842966464013809",
+      "err2L1": "0.0095619643619158159",
+      "err1Linf": "0.35529945105429306",
+      "err2Linf": "0.22860322956773871"
+    },
+    "Linf_ratio": 1.5542188608888934,
+    "criterion_pass": false
+  },
+  "slab_mpi": {
+    "pid": 43940,
+    "exit_code": 0,
+    "table_sha256": {
+      "eos.bin": "9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd",
+      "opt.bin": "66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27"
+    },
+    "N512": {
+      "N": "512",
+      "dL1": "5.9474398085744048e-006",
+      "dLinf": "0.00014076565480536374",
+      "L1_order": "0.62635552766544145",
+      "Linf_order": "0.628273665524689",
+      "err1L1": "0.014842966464013814",
+      "err2L1": "0.0095619643619158264",
+      "err1Linf": "0.35529945105429306",
+      "err2Linf": "0.22860322956773871"
+    },
+    "Linf_ratio": 1.5542188608888934,
+    "criterion_pass": false
+  }
+}

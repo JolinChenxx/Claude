@@ -1,0 +1,56 @@
+[
+  {
+    "field": "trans",
+    "window": "all",
+    "gain": 1230.8476081923402,
+    "correlation": -0.08911957645900603,
+    "change_norm": 1.424549386598919e-09,
+    "source_change_norm": 1.1573726732028632e-12,
+    "ratio_Fchange_to_parent_defect": 1.2019996173753331
+  },
+  {
+    "field": "trans",
+    "window": "early_lt30ns",
+    "gain": 92.83287617607995,
+    "correlation": -0.3727501226358533,
+    "change_norm": 4.072857170686603e-12,
+    "source_change_norm": 4.3873004246485335e-14,
+    "ratio_Fchange_to_parent_defect": 0.09065710564070212
+  },
+  {
+    "field": "trans",
+    "window": "late_ge30ns",
+    "gain": 1231.7278749810628,
+    "correlation": -0.08914361364935047,
+    "change_norm": 1.4245435643369508e-09,
+    "source_change_norm": 1.1565408182053625e-12,
+    "ratio_Fchange_to_parent_defect": 1.202859252911195
+  },
+  {
+    "field": "pwall",
+    "window": "all",
+    "gain": 367.6462893050896,
+    "correlation": -0.3833349161179571,
+    "change_norm": 0.2650172337684936,
+    "source_change_norm": 0.0007208483846509607,
+    "ratio_Fchange_to_parent_defect": 0.35902957939950225
+  },
+  {
+    "field": "pwall",
+    "window": "early_lt30ns",
+    "gain": 141.03766494830597,
+    "correlation": -0.7439342286870805,
+    "change_norm": 0.006441811368398553,
+    "source_change_norm": 4.567440456958534e-05,
+    "ratio_Fchange_to_parent_defect": 0.1377320946760772
+  },
+  {
+    "field": "pwall",
+    "window": "late_ge30ns",
+    "gain": 368.27767762945996,
+    "correlation": -0.38307184325891924,
+    "change_norm": 0.26493893119094136,
+    "source_change_norm": 0.0007193999182798905,
+    "ratio_Fchange_to_parent_defect": 0.35964616956002016
+  }
+]

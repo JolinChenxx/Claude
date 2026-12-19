@@ -1,0 +1,111 @@
+{
+ "a_thin_baseline": {
+  "gain": 0.014715433388220293,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 297.03064526765303,
+  "P2_dt10_ns": NaN
+ },
+ "a_thin_low": {
+  "gain": 0.013810112768548767,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 331.1240729626249,
+  "P2_dt10_ns": NaN
+ },
+ "a_thin_high": {
+  "gain": 0.015417982589001403,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 287.5247278734078,
+  "P2_dt10_ns": NaN
+ },
+ "a_sa_baseline": {
+  "gain": 0.017273371603415813,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 285.99548302661265,
+  "P2_dt10_ns": NaN
+ },
+ "a_sa_low": {
+  "gain": 0.016090900298098062,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 315.33894204613046,
+  "P2_dt10_ns": NaN
+ },
+ "a_sa_high": {
+  "gain": 0.018199162546770054,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 279.33246008782,
+  "P2_dt10_ns": NaN
+ },
+ "b_thin_baseline": {
+  "gain": 0.004316829910022047,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 241.70314581905552,
+  "P2_dt10_ns": NaN
+ },
+ "b_thin_low": {
+  "gain": 0.003999135279471693,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 255.86916901277607,
+  "P2_dt10_ns": NaN
+ },
+ "b_thin_high": {
+  "gain": 0.004599063578970259,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 241.4880279590336,
+  "P2_dt10_ns": NaN
+ },
+ "b_sa_baseline": {
+  "gain": 0.004757470798750129,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 240.77727893475293,
+  "P2_dt10_ns": NaN
+ },
+ "b_sa_low": {
+  "gain": 0.004392487945487232,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 253.12858815112375,
+  "P2_dt10_ns": NaN
+ },
+ "b_sa_high": {
+  "gain": 0.0050867995551751016,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 241.70705906097933,
+  "P2_dt10_ns": NaN
+ },
+ "c_thin_baseline": {
+  "gain": 0.0032861583778283827,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 208.75594465994465,
+  "P2_dt10_ns": NaN
+ },
+ "c_thin_low": {
+  "gain": 0.003005073056544615,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 208.35983251993446,
+  "P2_dt10_ns": NaN
+ },
+ "c_thin_high": {
+  "gain": 0.003567536589161722,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 215.0636703235756,
+  "P2_dt10_ns": NaN
+ },
+ "c_sa_baseline": {
+  "gain": 0.0037255028243019517,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 211.10822638056771,
+  "P2_dt10_ns": NaN
+ },
+ "c_sa_low": {
+  "gain": 0.003404706150246261,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 209.93349057340646,
+  "P2_dt10_ns": NaN
+ },
+ "c_sa_high": {
+  "gain": 0.004048792355786598,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 218.21701917021116,
+  "P2_dt10_ns": NaN
+ },
+ "t_offset_ns": 28.0
+}

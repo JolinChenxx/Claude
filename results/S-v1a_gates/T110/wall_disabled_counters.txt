@@ -1,0 +1,16 @@
+> Amendment G rank=0 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=5934/75012/0
+> Amendment G rank=1 step=9700 rejected=1 table_edge=0 below=0 retries=1 depth=1 plm=13428/62195/0 RKL[4]=1
+> Amendment G rank=10 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=0/0/0
+> Amendment G rank=11 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=0/0/0
+> Amendment G rank=12 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=0/0/0
+> Amendment G rank=13 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=0/0/0
+> Amendment G rank=14 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=0/0/0
+> Amendment G rank=15 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=0/0/0
+> Amendment G rank=2 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=19514/49383/0
+> Amendment G rank=3 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=26113/50292/0
+> Amendment G rank=4 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=257288/49380/0
+> Amendment G rank=5 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=286486/33853/0
+> Amendment G rank=6 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=65526/22245/0
+> Amendment G rank=7 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=112468/16378/0
+> Amendment G rank=8 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=81604/2972/0
+> Amendment G rank=9 step=9700 rejected=0 table_edge=0 below=0 retries=1 depth=1 plm=0/0/0

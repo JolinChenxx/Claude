@@ -1,0 +1,4 @@
+digitised Fig. 4e1 OLS 130-440 ns: 293.3 m/s (published 344 m/s)
+| run | rise 130-440 (m/s) | RMSE 90-640 (um) | plateau slope 480-640 (m/s) | plateau residual (um) | log end (exp ns) |
+|---|---|---|---|---|---|
+| X_L12_mC 0.125 | 170.7 | 34.0 | 99.7 | -70.0 | 772 |

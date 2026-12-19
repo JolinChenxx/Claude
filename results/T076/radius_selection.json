@@ -1,0 +1,48 @@
+{
+  "run_dir": "D:\\sim_runs\\T072\\high_xg4pe_C_G0wr\\it8",
+  "tables": "D:\\sim_runs\\tables\\v1d_kz",
+  "bench_csv": "results\\T074\\rad_bench_PE_it8.csv",
+  "selection_times_ns": [
+    149.9994,
+    199.9991,
+    327.474,
+    499.9865
+  ],
+  "candidate_radii_um": [
+    25,
+    50,
+    100
+  ],
+  "primary_R_um": 100,
+  "bracket_R_um": 50,
+  "rms_log_static_4pt": {
+    "25": 0.5622633451417436,
+    "50": 0.35182892631312324,
+    "100": 0.15623816345550362
+  },
+  "rms_log_doppler_4pt": {
+    "25": 0.556104530153913,
+    "50": 0.3459929760816385,
+    "100": 0.15295699204736943
+  },
+  "rms_log_static_all6": {
+    "25": 0.46591343075834996,
+    "50": 0.2920489068804615,
+    "100": 0.17877607493080672
+  },
+  "rms_log_hiq_4pt": {
+    "25": 0.5625923465508224,
+    "50": 0.35208247795044745,
+    "100": 0.15637407158749658
+  },
+  "rms_log_fine40x48_4pt": {
+    "25": 0.5770898228695038,
+    "50": 0.3673414342939177,
+    "100": 0.16588048146722284
+  },
+  "primary_hiq_R_um": 100,
+  "primary_fine40x48_R_um": 100,
+  "ranking_reversed_on_refinement": false,
+  "ovlp_noC_gt_iso_violations": [],
+  "elapsed_s": 720.9
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "iteration": 13,
+    "run_dir": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r25\\it13",
+    "returncode": 0,
+    "t_ns": 800.0,
+    "target_abs_J": 2.857891324260627e-05,
+    "hydro_E_targ_abs_J": 3.2374550115e-05,
+    "abs_diff_pct": 13.281249850799393,
+    "total_source_mass_kg": 1.4639469613810897e-12,
+    "mass_change_pct": -53.79637175309245,
+    "pe_target_kg": 9.793822367003772e-13,
+    "M_pe_pluto_kg": 9.7946911924e-13,
+    "M_pe_suppressed_kg": 0.0,
+    "pe_blocked_J": 6.076825240692316e-08,
+    "pwall_rel_l2": 0.5329844698500787,
+    "tau_rel_l2": 0.08230860158456361,
+    "pwall_max_diff_Pa": 737892923.5581837,
+    "passes": false,
+    "E_gas_abs_over_E_inc": 0.38622995629938445,
+    "picard_relax": 0.25,
+    "total_mass_change_pct": -53.79637175309245,
+    "knight_kg": 4.845647246807125e-13,
+    "mass_parent_run_dir": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r25\\it12",
+    "feedback_measured_run_dir": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r25\\it12",
+    "feedback_measured_iteration": 12
+  }
+]

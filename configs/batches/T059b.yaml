@@ -1,0 +1,9 @@
+# T059b: UB-b member of T059 started separately at 16 ranks to run in parallel with UB-a (same physics; separate root).
+name: T059b
+pluto_exe: D:/sim_tools/pluto_lip/build_v2u/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d
+root: D:/sim_runs/T059b
+numerics:
+  runs:
+    - {id: high_ubb_G0wr, case: configs/cases/v1rs_high.yaml, grid: G0wr, nec: ubdep, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}

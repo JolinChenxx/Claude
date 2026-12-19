@@ -1,0 +1,3 @@
+thick same_decomposition=1 field_Linf=0 gas_volume_change=0 swept_volume=0
+thick same_decomposition=2 field_Linf=0 gas_volume_change=0 swept_volume=0
+thick same_decomposition=16 field_Linf=0 gas_volume_change=0 swept_volume=0
