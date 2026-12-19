@@ -1,3 +1,6 @@
+[2026-12-19 18:11:24 +08:00] T117 F16 58932 exited 0 at 46 ns; F15 70376 live at 43.78613 ns. Parallel triplet probes 37688/39804 started. Synthetic/saved/owner/trace and first B/E stages queued; ws 6d861ccf.
+T117 X 70180 live at 84.19786 ns, frame 84. Diagnostic X 58132 live. No handoff trigger.
+
 [2026-12-19 17:59:08 +08:00] T115 diagnostic X and T117 requalification X live. Latest budget t_ns 83.99988 and 83.99985, respectively. T117 F 16x1 finished at 46 ns and the runner advanced to shifted F 15x1 (budget pending, wall epoch 42.979955875395092 ns). Four WSL crown workers live without budget.csv.
 47 Windows PLUTO ranks. No imaging or benchmark workers observed. Host CPU averaged 17.9% across three samples (11.5/64 physical-core equivalents).
 Monitor exit 10 reflects inactive T117 fixtures. The F 16x1 completion was queued to the main thread. No new handoffs or ready T07x cards.
@@ -91,6 +94,3 @@ T114 threshold refresh published at 8a7f87ea. T112 left under its existing monit
 [2026-12-19 15:24:14 +08:00] T094/T098 scheduled progress published on ws at b3e12b16. T094 18 log rows and exit states matched the previous snapshot.
 T095 WSL X_L13 533 ns (Rsl, PID 1201, 1607 warning lines) and F_L13 413 ns (Rsl, PID 1202, 626 warning lines). Four L12 runs at 800 ns with no matching process.
 No ready cards started during this read-only monitoring pass.
-
-[2026-12-19 15:19:37 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 58.156773564493463 ns (wall epoch step 24023, frame 58). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (wall epoch step 18004, frame 50).
-Both launches and shifted completion already handed off. Paired qualification awaits the 64 ns endpoint. No ready cards started in this T116-only pass. T114 retains priority.
