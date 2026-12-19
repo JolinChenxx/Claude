@@ -1,3 +1,7 @@
+[2026-12-20 01:29:47 +08:00] T117 X restart, legacy control and Amendment H writer live across 48 PLUTO ranks. Latest budget.csv t_ns: X 83.99985 (wall epochs 84.44518), legacy 30.49909, H writer 33.99898. H reader and restarts pending.
+Host CPU averaged 8.69% (5.56/64 physical-core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
+Monitor state refreshed. Exit code unavailable from the shell session. No recent job exit marker, new incoming handoff or ready T07x card found.
+
 [2026-12-20 01:28:58 +08:00] T115 audited F and X handoffs verified at bcff9dfb and f2674de5. F thermal deficit 46.50272035 J/m3, X exited 0 at 90 ns.
 T117 X PID 70180 at 84.445051363 ns, H writer PID 53408 at 34.346583416 ns, legacy PID 34348 live.
 No T115 jobs or new cards started in this follow-up. T114 noon refresh pending, T115 items 3-5 open.
@@ -79,5 +83,3 @@ T114 threshold refresh is complete and the Dec 20 noon refresh retains priority.
 [2026-12-19 22:29:07 +08:00] T115 diagnostic X (post-phase) and T117 qualification X live with 16 PLUTO ranks each. Latest budget t_ns 85.99869 and 83.99985 ns respectively.
 Host CPU averaged 41.5% (26.5/64 physical-core equivalents). T117 annulus and four WSL crown processes observed. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
-
-[2026-12-19 22:27:46 +08:00] T115 X MPI PID 58132 live at 86.339462364400802 ns, step 67411, frame 86 (post-phase). F already handed off in bcff9dfb. T114 threshold refresh published; Dec 20 noon refresh retains priority. X still running, so no follow-up jobs started.
