@@ -1,3 +1,6 @@
+[2026-12-19 20:27:54 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.493651180786898 ns, step 64484, frame 84. T117 X PID 70180 live.
+T115 F comparison already handed off in bcff9dfb. No new jobs or cards started during the live-X check. T114 threshold refresh is published and Dec 20 noon refresh retains priority.
+
 [2026-12-19 20:26:21 +08:00] T117 X PID 70180 live at 84.340196 ns, step 51312, frame 84. Complete RKL audit at step 51299 selects cap 0.00002464061888 ns. Frames 85/86 pending; T115 PID 58132 live. No exit or handoff.
 
 [2026-12-19 20:00:45 +08:00] T115 X PID 58132 live at 84.489046358840554 ns, post-phase wall epoch step 63867, frame 84. T117 X PID 70180 live.
@@ -79,5 +82,3 @@ T095 WSL X_L13 at 542 ns (Rsl / 1201, 1626 warning lines); F_L13 at 418 ns (Rsl 
 Ready cards were outside the scope of this scheduled observation.
 
 [2026-12-19 17:15:29 +08:00] T117 slab classified as regime property. Rollback, stage clocks and X cap audit passed; reported at ws 2139b71f. F 16x1 PID 58932 launched, 42.53615 ns; shifted queued behind it. Both X jobs remain live. T114 noon refresh retains priority.
-
-[2026-12-19 17:10:31 +08:00] T117 waits on the already handed-off common-table slab miss (1.55422 vs 3.5, confirmed at 16 ranks). Later gates paused per card. Final X 70180 live at 83.78150 ns, step 46671, frame 84; diagnostic X 58132 live. No launch or duplicate handoff.
