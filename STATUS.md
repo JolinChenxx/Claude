@@ -1,3 +1,7 @@
+[2026-12-20 07:00:26 +08:00] T115: verified published F (-46.50272035 J/m3 on both layouts) and X (PID 58132, exit 0 at 90 ns) handoffs.
+T117 X PID 70180 wall epoch 85.470537 ns. Observer PID 20108 budget 35.49921 ns, switch PID 44356 budget 30.49884 ns.
+T114 threshold refresh published. No T115 jobs started while the noon refresh is pending.
+
 [2026-12-20 07:00:16 +08:00] T117 X restart, H control observer and switch-before restart live on 48 PLUTO ranks. Latest budget.csv t_ns 84.99714, 35.49921 and 30.49884 ns, respectively. Latest sampled X wall epoch 85.46982 ns.
 Host CPU averaged 61.23% (39.18/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card. origin/ws 75c77aca.
@@ -85,5 +89,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07x ca
 
 [2026-12-20 03:28:43 +08:00] T115 F and X already handed off. Verified F trial internal energy -46.50272035 J/m3 on both layouts and X PID 58132 exit 0 at 90 ns, wall step 70777.
 T114 threshold refresh delivered and noon refresh pending. No T115 jobs or ready card started. T112 latest budget sample 98.49913 ns.
-
-[2026-12-20 03:27:35 +08:00] T117 X PID 70180 at 84.467893987 ns, step 60571, frame 84. RKL step 60552 selected 8.961776984e-6 ns. Frames 85/86 and exit pending.
