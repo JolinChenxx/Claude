@@ -91,3 +91,18 @@ The F triplet observation replays started in parallel as PIDs 37688 (16×1) and 
 - Thin-static PIDs 68204, 8372 and 74472 exited 0 after 1000 steps without a flux assertion or nonzero work. The fixture had only retained the initial DBL because the output cadence exceeded its capped run length. This is an output setup issue. A rerun uses the same observation executable and writes a step-1000 DBL; the piston batch waits for that result.
 
 The second thin-static attempt (42652, 41580, 51604) again exited 0. The step-1000 DBL was skipped because the driver sets its last-step flag at the maxsteps limit before evaluating in-loop output, then advances to 1001, which is not on the 1000-step output cadence. The third attempt uses the same binary and cadence with maxsteps=1001, making step 1000 an interior output. The postprocessor selects that exact step. The piston wrapper initially held on the missing evidence, then hit a pre-existing empty staging directory on retry. It now uses a fresh directory and remains gated on the thin-static result. No piston solver launched.
+
+### Thin-static pass and piston convergence miss
+
+Thin-static PIDs 49716, 63180 and 71132 exited 0 and retained the step-1000 fields. Static flux checks stayed within 1e-13, work was zero, v/c0 was zero, and cross-layout L∞ was zero.
+
+All eight cylindrical-grid axial piston cases reached 0.5 ns and exited 0. Ideal fixture build PID 48764, SHA-256 04401f8279f16b1d4a6cc2f8c6b569ea0adc92ac5bdc32493ffa227bf352b863. The frozen-tree fixture diff and raw outputs are in D:/sim_runs/T117/be_piston_v2. Advance PIDs were 47936, 31204, 37340 and 75684; retreat PIDs were 25860, 34384, 65388 and 41660, ordered coarse native, coarse slow, fine native, fine slow.
+
+| Motion / cadence | Fine/coarse density L1 | Axial velocity L1 | Pressure L1 |
+|---|---:|---:|---:|
+| Advance / native | 0.771475 | 0.647452 | 0.660282 |
+| Advance / slow | **0.993289** | 0.797639 | 0.805750 |
+| Retreat / native | 0.606549 | 0.495224 | 0.493087 |
+| Retreat / slow | 0.580705 | 0.482314 | 0.472005 |
+
+The slow advance density L1 is 0.006706843949 on the 500-cell grid and 0.006661835990 on the 1000-cell grid. Both use the same analytic reference and cylindrical-volume weighting over gas, following the T113 collector. The registered fine/coarse limit is 0.85. The independent calculation reproduced the miss from the final DBLs. Across all eight cases the maximum gas Cu error was 1.37e-15, geometry length residual 6.44e-15, and remap residual 3.55e-16, with zero created/failed/C2P counters. Those checks pass. Complete analytic plateau, impulse and work qualification and later annulus, switch/native split and balance gates remain open. No later batch launched. Both existing X runs were left alone.
