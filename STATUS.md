@@ -1,3 +1,5 @@
+[2026-12-19 18:56:05 +08:00] T117 X PID 70180 live at 84.272338 ns, step 49287, frame 84. Complete RKL audit at step 49276 selects cap 0.00004814871268 ns. Frames 85/86 pending; T115 diagnostic PID 58132 live. No exit or handoff.
+
 [2026-12-19 18:46:13 +08:00] T117 both F replays exited 0 at 46 ns. Stencil, owner/trace, disabled and thick-static checks passed, ws c3b6ea41. Thin-static rerun writes missing final DBL; piston waits. X jobs untouched. No handoff trigger.
 
 [2026-12-19 18:28:58 +08:00] T115 diagnostic X and T117 qualification X live. T117 inherited F15 live. Latest budget t_ns: T115 X 83.99988, T117 X 83.99985, F15 45.49984.
@@ -87,6 +89,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready card
 
 [2026-12-19 15:56:36 +08:00] T115 X MPI PID 58132 live at 84.434920535462197 ns, wall epoch step 57787, frame 84. F comparison already handed off at bcff9dfb.
 T114 threshold refresh published at 8a7f87ea. Dec 20 noon refresh remains pending. No new T115 jobs or ready cards started during this continuation.
-
-[2026-12-19 15:49:35 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 60.592885324669517 ns (post-phase wall epoch step 25535, frame 61). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (terminal wall epoch step 18004, frame 50).
-Both launches and shifted completion already handed off. Paired qualification awaits the 64 ns endpoint. No ready cards started during this T116-only pass. T114 retains priority.
