@@ -1,4 +1,6 @@
-﻿[2026-12-19 22:26:37 +08:00] T117 X MPI PID 70180 live at 84.394099479 ns, step 54128, frame 84. RKL audit step 54114 selected cap 1.538201564e-5 ns. Frames 85/86 pending. T115 MPI PID 58132 live. No qualification batch action in this X monitoring pass.
+[2026-12-19 22:27:46 +08:00] T115 X MPI PID 58132 live at 86.339462364400802 ns, step 67411, frame 86 (post-phase). F already handed off in bcff9dfb. T114 threshold refresh published; Dec 20 noon refresh retains priority. X still running, so no follow-up jobs started.
+
+[2026-12-19 22:26:37 +08:00] T117 X MPI PID 70180 live at 84.394099479 ns, step 54128, frame 84. RKL audit step 54114 selected cap 1.538201564e-5 ns. Frames 85/86 pending. T115 MPI PID 58132 live. No qualification batch action in this X monitoring pass.
 
 [2026-12-19 22:10:38 +08:00] T117 B-2.1 advance certified at M=64000, retreat latest: ref_-1_16000 PID=28680 projected=54.19. Hydro waits for both certifications. Report pushed in 50899bca. T117 X PID 70180 and T115 X PID 58132 remain live.
 
@@ -73,9 +75,3 @@ Monitor exit 10 flagged inactive T117 thin-v2 fixtures. No new actionable event,
 [2026-12-19 19:54:22 +08:00] T117 ruling 1219-J pushed to ws 8dd843da. Gate 3 open, analytic mask ties confirmed. Latest X epochs T115 84.487885365578393 ns and T117 84.320613592875063 ns. Review only, no cards started or jobs changed. Restored prior status entries from 55f16ebd after a truncated history.
 
 [2026-12-19 19:46:43 +08:00] T117 thin static passed; slow advancing piston density convergence misses (0.993289 vs 0.85). Handoff pushed at ws 3aa39873. Later gates held. Separate X monitor continues; no jobs started in this pass.
-
-[2026-12-19 19:29:46 +08:00] T115 X restart t_ns=8.399988e+001. T117 frozen X restart t_ns=8.399985e+001, with B/E ideal-piston fixtures running and no budget.csv for those fixtures.
-64 PLUTO ranks / 64 physical cores. Host CPU 89% across 128 logical processors. No imaging or benchmark workers observed.
-Monitor exit 0. No ready T07x card or new unacknowledged handoff.
-
-
