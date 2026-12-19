@@ -1,3 +1,6 @@
+[2026-12-19 14:39:40 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 53.784208719711373 ns (step 20505, frame 54). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (step 18004, frame 50).
+Both launches already handed off. Final audit awaits the 16-rank endpoint. No cards started in this T116-only pass. T114 retains priority.
+
 [2026-12-19 14:29:17 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 52.301574139461941 ns (step 19526, frame 52) | F_15_50ns MPI PID 44104 live at 49.518133111773118 ns (step 17695, frame 50).
 Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
 
@@ -92,6 +95,3 @@ T116 1219-F both exited 1 at wall epoch 42.842794 ns (step 13682), source interv
 
 [2026-12-19 11:56:07 +08:00] T115 X PID 58132 live at completed wall epoch 84.353326654841851 ns (step 52135). Dump-17 F comparison already handed off.
 T114 retains priority with its F threshold and Dec 20 noon refresh pending. T112 PID 69836 live. No new T115 jobs or ready-card starts.
-
-[2026-12-19 11:48:25 +08:00] T115 X PID 58132 running at wall epoch 84.349542715199746 ns (step 51955). Dump-17 F comparison already acknowledged in e766c40d.
-T114 L13 X/F at 444/255 ns, with F below 262 ns and the Dec 20 noon refresh pending. No new T115 jobs. T112 PID 69836 remains live.
