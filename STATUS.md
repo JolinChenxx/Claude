@@ -1,3 +1,5 @@
+﻿[2026-12-20 07:56:51 +08:00] T117 H observer 20108 mask/identity checked to 41.854 ns, balances to 41.871 ns. Frozen switch 44356 matched parent prefix to 35.10176 ns. ws a5d6a739. Terminal and later restarts pending. X 70180 untouched.
+
 [2026-12-20 07:31:39 +08:00] T117 wall epochs: X PID 70180 86.111021366874525 ns, H control PID 20108 39.280117308676282 ns, switch-before PID 44356 33.549291999440264 ns.
 Terminal checks await solver output. No new launches. T114 threshold refresh published and noon refresh due at 12:00. The 800 ns hold remains in force.
 
@@ -87,6 +89,4 @@ T114 threshold refresh delivered; noon refresh pending. No new T115 job started;
 
 [2026-12-20 04:26:26 +08:00] T117 H matched reader PID 67308 verified through about 34.85 ns / 6328 intervals per rank. Residual 5.570e-16 and zero covered contributions. ws c5f6be1e. Restarts and control observer remain gated on reader. X 70180 and legacy 34348 untouched.
 
-[2026-12-20 03:59:47 +08:00] T117 X restart, legacy control and H matched reader live on 48 PLUTO ranks. Latest budget.csv t_ns: 83.99985, 40.99972 and 30.99840, respectively.
-Host CPU sampled at 21% (13.44/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, unacknowledged handoff or ready card.
+
