@@ -1,3 +1,7 @@
+[2026-12-19 13:59:22 +08:00] PlasmaPlume heartbeat. Host CPU averaged 89.0% (57.0/64 core-equivalents, scaled from total utilization). 63 Windows PLUTO ranks and four WSL crown workers live. No imaging or benchmark workers observed.
+T112 dryX_mC_G, T115 X restart, and T116 1219-H F (16/15 ranks) live. Latest budget t_ns in order: 85.99924, 83.99988, 47.99985, 44.99881. T095 L13 X/F at 527/408 ns and T114 mode C L13 X/F at 454/260 ns (crown logs).
+Monitor exit 10 for unchanged T116 verification fixtures. No new finish, crash, NaN, unacknowledged handoff or ready T07* card. No card started.
+
 [2026-12-19 13:56:41 +08:00] T115 X MPI PID 58132 live at wall epoch 84.399794284488721 ns (step 54900). Audited F comparison already handed off in bcff9dfb.
 T114 X/F L13 WSL PIDs 6980/6982 live at 454/259 ns. F below 262 ns. Dec 20 noon refresh pending. No new T115 jobs. T112 MPI PID 69836 live.
 
@@ -92,6 +96,3 @@ T115 X PID 58132 last observed in frame 84 at 84.326249 ns. No milestone or prod
 [2026-12-19 10:58:35 +08:00] T112 dryX_mC_G and T115 X_restart_90 live, 16 PLUTO ranks each. Latest budget t_ns 84.99810 and 83.99988 ns (T115 CSV is headerless). Wall epochs 85.45714 and 84.31931 ns.
 T095 X/F at 516/399 ns and T114 mode C X/F at 440/253 ns. Four 8-thread crown workers plus 32 PLUTO ranks occupy 64/64 nominal core slots. Host CPU sampled 63-91%. No imaging or benchmark workers observed.
 T116 G-6C.2 awaits the eleventh rate fixture. origin/ws bf570cbf. Monitor exit 0. No ready T07 cards or new handoffs.
-
-[2026-12-19 10:56:57 +08:00] T115 X PID 58132 live at wall epoch 84.318429122359177 ns, step 50689, frame 84. F comparison already pushed in bcff9dfb. T112 PID 69836 live at 85.450774126461141 ns.
-T114 mode C X/F at 440/253 ns. F threshold 262 ns and Dec 20 noon refresh pending. No new T115 jobs started.
