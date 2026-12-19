@@ -1,3 +1,6 @@
+[2026-12-19 15:59:33 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 61.311719123944471 ns (wall epoch step 25954, frame 61). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (terminal wall epoch step 18004, frame 50).
+Both launches and shifted completion already handed off. Paired qualification awaits the 64 ns endpoint. No ready cards started during this T116-only pass. T114 retains priority.
+
 [2026-12-19 15:58:52 +08:00] T112 diagnostic X at 98.49913 ns and T116 F qualification at 60.99831 ns (budget.csv). T115 X qualification at 84.43537 ns (wall log). T095 WSL X/F at 535/414 ns (A) and 465/265 ns (C), from crown logs.
 48 PLUTO ranks across three MPI jobs and four WSL crown workers. No imaging or benchmark workers seen. Host CPU 84% (about 53.8/64 physical-core equivalents).
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready cards on origin/ws.
@@ -95,6 +98,3 @@ No cards started in this T116-only pass. T114 retains priority. Both launches al
 [2026-12-19 13:28:54 +08:00] PlasmaPlume heartbeat. Host CPU 91% (58.2/64 core-equivalent); 63 Windows PLUTO ranks and four WSL crown workers live; no imaging or benchmark workers observed.
 T112 dryX_mC_G, T115 X restart and T116 1219-H F pair live. Latest budget t_ns respectively: 85.99924, 83.99988, 43.99984 (16 ranks), 42.99982 (15 ranks). T095/T114 L13 crown runs live.
 Monitor exit 0; no new actionable handoff or ready T07* card. No card started.
-
-[2026-12-19 13:27:23 +08:00] T115 X MPI PID 58132 live at wall epoch 84.391256977299165 ns (step 54309). Audited F already handed off in bcff9dfb.
-T114 F L13 PID 6982 live at 259 ns, below 262 ns. Dec 20 noon refresh pending. No new T115 jobs. T112 PID 69836 left running.
