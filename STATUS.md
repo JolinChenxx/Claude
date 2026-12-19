@@ -1,3 +1,5 @@
+[2026-12-19 10:38:57 +08:00] T116 independent ruling 1219-E pushed to ws 50d93ea6. Frozen h/4 failure stands pending a dated and reviewed amendment. Latest epochs T115 X 84.304937515275242 ns and T112 X 85.267419787390267 ns. Review only, no job changes.
+
 [2026-12-19 10:35:27 +0800] T116 G-6C.1 handoff pushed at 305e6274. Frozen tests and initial PVTE accuracy passed. Stopped at mixed cooling h/4 radiation error 5.59144e-5 above 5e-5.
 T115 X PID 58132 at 84.301966904281358 ns, step 50156, frame 84. F comparison already handed off. T112 PID 69836 at 85.145930847422107 ns.
 T114 X/F at 438/252 ns. F threshold 262 ns and Dec 20 noon refresh pending. No ready card started.
@@ -101,7 +103,3 @@ Monitor exit 0. Fetched origin/ws at e3822c43. No new actionable event, handoff,
 [2026-12-19 04:40:01 +08:00] T112 diagnostics: 16 Windows PLUTO ranks. Latest budget t_ns: dryX_mC_G 83.99967, dryF_pc_G 62.49938, dryX_pc_G 39.49934, ctrlG 39.99989. T113 G5 native uninterrupted 19.99980 ns.
 T095 four WSL crown workers at 490/378/408/240 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No imaging or benchmark workers identified. Host CPU 6% (~3.8/64 core equivalents).
 Monitor exit 0. Fetched origin/ws at e3822c43. No new actionable event, handoff, or ready card.
-
-[2026-12-19 03:58:18 +08:00] T112 diagnostics budget t_ns: dryX_mC_G 83.99967, dryF_pc_G 62.49938, dryX_pc_G 39.49934, ctrlG 39.99989. T113 G5 native uninterrupted 19.99980 ns.
-T095 four live WSL crown workers, X_L13/F_L13/X_L13_mC/F_L13_mC at 486/376/405/239 ns (crown.log). 16 Windows PLUTO ranks, no imaging/benchmark workers identified. Sampled CPU 10% (~6.4/64 core equivalents).
-Monitor exit 0. No new actionable event. No new handoff or ready T07* card found after initial fetch.
