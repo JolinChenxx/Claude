@@ -1,3 +1,5 @@
+﻿[2026-12-20 01:26:53 +08:00] T117 H moving PVTE F16/F15 exited 0 and passed frozen identity and balances through 46 ns, ws 0b2be5ec. Frozen replacement writer PID 53408 passed 34.06 ns; reader, restarts and control balances pending. X PID 70180 and legacy diagnostic PID 34348 untouched. 800 ns held.
+
 [2026-12-20 01:22:45 +08:00] T094/T095 scheduled read-only snapshot. T094 range and direct-run final rows and exit codes unchanged.
 T095 Ubuntu-24.04: X_L13 573 ns, 1730 u.x warning lines, Rsl PID 1201. F_L13 442 ns, 656 warning lines, Rsl PID 1202. Four L12 runs at 800 ns with no matching process.
 This scheduled pass was limited to read-only monitoring, so no ready card was started.
@@ -78,4 +80,4 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x c
 
 [2026-12-19 22:10:38 +08:00] T117 B-2.1 advance certified at M=64000, retreat latest: ref_-1_16000 PID=28680 projected=54.19. Hydro waits for both certifications. Report pushed in 50899bca. T117 X PID 70180 and T115 X PID 58132 remain live.
 
-[2026-12-19 22:05:31 +08:00] T117 annulus ruling 1219-L at ws e361076e. Reference inconclusive, centre sampling identified. X latest wall epochs T115 86.218490226716668 ns and T117 84.385743906788548 ns. Review only, no other cards started or jobs changed.
+
