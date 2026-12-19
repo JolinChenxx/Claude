@@ -2244,3 +2244,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - One coarse centre next to the annulus shock causes more than 99% of each refinement change. Centre sampling is the wrong observable for a discontinuous reference.
 - **B-2.1** (conservative shell means for both certification and scoring) is registered before any reprocessing. All limits are kept.
 - **Codex.** Reprocess the saved references under B-2.1 and certify them. Then, if the references certify, run the eight annulus cases.
+
+## 2026-12-19 23:05 B-2.1: both annulus references certify
+- **Projection.** The shell-average projection passed its 120-check analytic preflight to 2.2e-16.
+- **Advance reference.** Certified at M=64000 (32000/64000 consecutive passes). The last shell-mean changes are of order 1e-7.
+- **Retreat reference.** Certified at M=64000; changes of order 2.4e-6.
+- **Next.** The eight scored annulus cases on the frozen B-1 ideal executable.
