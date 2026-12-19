@@ -1,3 +1,6 @@
+[2026-12-19 15:39:25 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 59.767709671005029 ns (wall epoch step 25045, frame 60). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (terminal wall epoch step 18004, frame 50).
+Both launches and shifted completion already handed off. Qualification awaits the 64 ns endpoint. No ready cards started during this T116-only pass. T114 retains priority.
+
 [2026-12-19 15:29:32 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 58.948315836499525 ns (wall epoch step 24547, frame 59). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (terminal wall epoch step 18004, frame 50).
 Both launches and shifted completion already handed off. Paired qualification awaits the 64 ns endpoint. No ready cards started during this T116-only pass. T114 retains priority.
 
@@ -95,6 +98,3 @@ No cards started in this T116-only pass. T114 retains priority.
 
 [2026-12-19 13:09:19 +08:00] T116 1219-H F 16-rank MPI PID 32116 live at wall epoch 43.312938167631501 ns. Shifted 15-rank F still awaits 90% CPU admission.
 No cards started in this T116-only pass. T114 retains priority.
-
-[2026-12-19 13:03:02 +08:00] T116 1219-H F 16-rank MPI PID 32116 live at wall epoch 42.877248017361957 ns. Shifted 15-rank F awaits CPU admission. Launch handoff already on origin/ws at 3337b259.
-No new cards started in this T116-only pass. T114 retains priority.
