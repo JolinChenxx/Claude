@@ -1,3 +1,7 @@
+[2026-12-19 17:05:41 +08:00] T117 radial and axial shared inactive faces pass. RKL counts 2–65, smooth, rollback and fatal audit pass. Inherited guards, cold and slab fixtures submitted; results through 39e62da0 on ws.
+T115 X PID 58132 at 84.453442672454557 ns (step 59632, frame 84); T117 X PID 70180 at 83.420715957529794 ns (step 46521, frame 83).
+T114 threshold refresh previously published. December 20 noon refresh retains priority. No new T115 jobs or unrelated ready cards started in this scoped pass.
+
 [2026-12-19 16:59:05 +08:00] T117 final-build X requalification live (wall epoch 82.76035 ns, no budget.csv yet). T115 diagnostic X live (budget t_ns 83.99988 ns, wall epoch 84.45169 ns). T117 axial fixture requires a source-free rerun per origin/ws 138ad02b. T095 four WSL crown processes live without budget.csv.
 32 Windows PLUTO ranks, four WSL crown processes, zero imaging or benchmark workers. Host CPU sampled at 71.25% (~45.6/64 physical-core equivalents).
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x cards on origin/ws.
@@ -94,6 +98,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07*
 
 [2026-12-19 14:26:28 +08:00] T115 X MPI PID 58132 live at wall epoch 84.408469042427555 ns, step 55544, frame 84. Audited F comparison was handed off in bcff9dfb.
 T114 L13 X/F live at 456/260 ns (WSL PIDs 6980/6982). F threshold and Dec 20 noon refresh pending. No new cards or jobs started. T112 PID 69836 live.
-
-[2026-12-19 14:19:23 +08:00] T116 1219-H live. F_16_64ns MPI PID 32116 at 50.625377381344805 ns (step 18416, frame 51) | F_15_50ns MPI PID 44104 at 47.951984848592588 ns (step 16661, frame 48).
-Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
