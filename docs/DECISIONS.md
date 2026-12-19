@@ -2116,3 +2116,12 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - The ratios 4.15 and 4.11 (order 2.05 and 2.04) confirm second-order Heun. The miss is in radiation accuracy only; there is no defect.
 - **G-6C.2** has an independent rationale: going from 1e-3 to 5e-5 needs a factor of 20, while two second-order halvings give only 16. It is registered before any rerun. All local PVTE fixtures are judged at h/8 under the monotone-until-band rule, with every tolerance unchanged.
 - **Codex.** Rerun the full local refinement suite under G-6C.2, then the remaining §5 items in order, holding for review.
+
+## 2026-12-19 11:15 T116: G-6C local verification complete; astra 1219-F review requested
+- **G-6C.2 refinement.** All registered fixtures pass with E₈ ≤ 1.38e-5. The G-6C.1 h/4 FAIL remains in the record.
+- **Smooth wall-relaxation order.** Ratios 4.096 and 4.047 (≥ 3.5).
+- **§5 item 4.**
+  - Closure residual/gross 8.3e-28; opposite ledgers exact; coverage exact.
+  - A forced stage-2 rejection is bitwise equal to the clean partition.
+  - Four fatal paths (non-progress, exhausted retries, invalid PVTE, missing replay) leave flushed terminal rows and zero committed effects.
+- Item 5 and the F trajectories are held for astra 1219-F.
