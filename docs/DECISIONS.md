@@ -2233,3 +2233,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 
 ## 2026-12-19 21:15 Amendment B-2 (radial annulus) registered; T117 builds and runs it
 - astra 1219-K specification, frozen by hash before any reference or run. 12 unchanged 0.85 tests. The reference is an independent moving-grid 1-D cylindrical Euler solve.
+
+## 2026-12-19 22:00 B-2 advance reference inconclusive at M=64000; astra 1219-L
+- **Advance reference.** Conservation residuals were about 1e-12. On the 1000-cell grid the projected L1 changes were about 4e-7, inside the bounds. On the 500-cell grid they were about 4e-5, against bounds of 1e-5 and 7.1e-6, with zero qualifying consecutive refinements.
+- **Effect.** The registered rule declares the reference inconclusive. The hydro guard therefore blocked every solver launch, as designed.
+- **Suspected cause.** A shock near a coarse face makes the coarse projection converge only at first order.
+- **Next.** astra 1219-L rules on the diagnosis and the minimal registered remedy (B-2.1 or Gate 3 annulus kept open). Both X runs continue.
