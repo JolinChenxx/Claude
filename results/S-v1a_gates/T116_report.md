@@ -292,3 +292,27 @@ Latest post-phase wall epochs for the live 1219-H histories: F 16×1 (MPI PID 32
 ### 2026-12-19 15:04 +08:00 status
 
 Shifted F 15×1 (MPI PID 44104) exited 0 at its terminal wall epoch of exactly 50 ns, step 18004, frame 50. The new history wrote DBLs 18–20, including dump 20 at the terminal epoch. F 16×1 (MPI PID 32116) remained live at a post-phase wall epoch of 56.603717951423519 ns, step 22784, frame 57. Paired qualification remains open.
+
+### 2026-12-19 final 1219-H verification
+
+Both Windows tasks returned 0, and the verify chain recorded `PASS f`. Both F members reached their target wall epochs and exited 0. Qualification remains open because the frame 63 site and two-stage evidence is missing.
+
+| Member | MPI PID | Exit | Last wall epoch | Step / frame |
+|---|---:|---:|---:|---|
+| F_16_64ns | 32116 | 0 | 64 ns, terminal phase | 27481 / 64 |
+| F_15_50ns | 44104 | 0 | 50 ns, terminal phase | 18004 / 50 |
+
+| Site (µm) | Source and owner evidence |
+|---|---|
+| (9.75, 0.125), global (22,3) | Rank 1 in both layouts. Committed rows span 42.499747696545725 to 44.525971464289299 ns. Times 42.511518557566504 and 42.512766172305085 ns bracket 42.51152 ns. |
+| (10.25, 0.125), global (23,3) | Rank 1 in both layouts. Both committed the stage-2 call at the former abort epoch, 42.84279431374754 ns, step 13682. |
+| (31.25, 0.625), global (63,5) | Rank 5 (16 ranks) and rank 4 (15 ranks). Committed rows at 45.129317292933848 and 45.131469315855483 ns bracket 45.13 ns in both. |
+| (12.75, 4.625), global (28,21) | Rank 2 in the 16-rank run. Frame 64 has 260 committed source rows through 63.999997358194513 ns, with corresponding owner rows. The separate hydro `g_audit_2.csv` has 260 thin-wall PLM events per RK stage (1 and 2) at local (4,21) in frame 64. Frame 63 has no site source rows or local RK audit events. The shifted run ends in frame 50. |
+
+Every sampled site row matched its source commit marker by step, time and stage, and its owner ledger by step and time. The 16- and 15-rank owner ledgers record 41,602,849 and 19,807,662 accepted source substeps respectively, with zero rejected attempts and zero endpoint/range events. These counters and the passing clock gate establish committed execution and no recorded clock violation. The production ledgers do not expose the compensated words for an independent replay of every accepted interval.
+
+All booked gas/opposite pairs canceled exactly. For the 16- then 15-rank histories, aggregate observed-minus-booked residuals for mass, Cu, radial momentum, axial momentum and energy were (6.05e-29, 7.43e-31, 4.20e-25, 1.83e-24, 3.15e-19) and (2.21e-31, 8.46e-30, -1.28e-25, 1.19e-25, 3.98e-20) in ledger SI units. The largest aggregate absolute residual divided by gross absolute gas transfer was 9.78e-14 (16 ranks, axial momentum). This is an aggregate ledger comparison; sampled site state is not full-domain state for a per-transaction normalization.
+
+Only new binary dump 18 matched both full wall time and step (44.998807861899735 ns, step 15244). All ten fields were finite and bitwise identical. Dump 19 shares step 16388 and the printed DBL time, but full wall epochs differ (47.499297837467587 vs 47.499297837488662 ns), so it was excluded. Dump 20 differs in time and step. Inherited entries and dump 17 were excluded.
+
+Evidence lives in `D:/sim_tools/T116/{clock_h,h_chain}.log` and `D:/sim_runs/T116/f_1219h/{F_16_64ns,F_15_50ns}`. The shifted launch and its completion were already handed off in `5ec43f55` and `bdb2528f`.
