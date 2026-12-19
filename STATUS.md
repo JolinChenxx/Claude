@@ -1,3 +1,6 @@
+[2026-12-19 14:59:26 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 56.074802700657891 ns (wall epoch step 22349, frame 56). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (wall epoch step 18004, frame 50).
+Both launches already handed off. Final audit awaits the 16-rank endpoint. No cards started in this T116-only pass. T114 retains priority.
+
 [2026-12-19 14:58:59 +08:00] PlasmaPlume heartbeat. Five-sample host CPU average 83.3% (53.3/64 core-equivalents). 48 live Windows PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed.
 Latest budget t_ns: T112 dryX_mC_G 90.49928, T115 X restart 83.99988, T116 F 16-rank 55.49580 and shifted 15-rank exited 0 at 50. WSL crown logs: T095 X/F 531/412 ns and T114 mode C X/F 460/262 ns.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07* card.
@@ -94,5 +97,3 @@ Monitor exit 10 for unchanged T116 fixture budgets (no live fixture workers). No
 
 [2026-12-19 12:26:27 +08:00] T115 X MPI PID 58132 live at wall epoch 84.367998691041961 ns, step 52893. Audited F comparison already handed off.
 T114 threshold and Dec 20 noon refresh retain priority. No ready cards started on this T115 outcome check. T112 PID 69836 remains live.
-
-[2026-12-19 12:25:44 +08:00] T116 diagnosis 1219-G pushed to ws cd0b8e4b. Both F runs failed on the final coverage audit. Latest epochs T115 X 84.367671565869358 ns and T112 X 86.348168622846899 ns. Diagnosis only, no cards started or jobs changed.
