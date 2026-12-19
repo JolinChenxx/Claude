@@ -1,3 +1,6 @@
+[2026-12-19 16:56:29 +08:00] T117 final build frozen and X 70180 live with RKL audit. Diagnostic X 58132 remains live. Radial fixture 10248 exited 0; axial 45756 exited 1 at full-z-column guard. Handed off at ws 806cd67b.
+T117 later gates stopped at first miss. T114 Dec 20 noon retains priority.
+
 [2026-12-19 16:49:59 +08:00] T116 review 1219-I pushed to ws 189300a9. F trajectories pass with all 2,208 frame-63 site RK rows. T115 X latest epoch 84.449452105251467 ns. Review only, no other cards started or jobs changed.
 
 [2026-12-19 16:43:20 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 exited 0 at 64 ns (step 27481, frame 64). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (step 18004, frame 50).
@@ -93,6 +96,3 @@ Both launches already handed off. No cards started in this T116-only pass. T114 
 
 [2026-12-19 14:09:23 +08:00] T116 1219-H live. F_16_64ns MPI PID 32116 at 49.434790671047985 ns (step 17641, frame 49) | F_15_50ns MPI PID 44104 at 46.499337005421147 ns (step 15916, frame 46).
 Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
-
-[2026-12-19 14:05:18 +08:00] Status snapshot pushed to ws 0ce19dbd. Live T116 F 16/15 at 48.94566/45.89914 ns; T115 X at 84.40201 ns, frame 84; T114 mode C X/F at 454/260 ns.
-User requested a status-only pass. No jobs or cards started.
