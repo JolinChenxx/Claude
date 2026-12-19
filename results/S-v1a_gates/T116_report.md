@@ -221,4 +221,26 @@ The source-floor remainder now uses the compensated accepted prefix. A proposal,
 | Smooth wall relaxation | Ratios 4.09606 and 4.04745 for 16→32→64. |
 | Transaction and forced faults | Physical state and ledger bitwise identical after the second-stage rejection. Diagnostic rejection count 0→1 as intended. Maximum gross closure residual 8.297e-28. Non-progress, exhausted retries, invalid PVTE and missing replay coverage flushed the expected terminal reason and met all five zero-effect checks. |
 
-The archived-partition test holds the prefix lengths fixed. The old transaction runner compared the full CSV and stopped on the expected rejection-count difference. The resumed check verified that count independently, compared all other ledger fields byte-for-byte, and ran the remaining fault cases with the same binary. Logs are in D:/sim_tools/T116/coverage_gate.log and coverage_local.log.\n
+The archived-partition test holds the prefix lengths fixed. The old transaction runner compared the full CSV and stopped on the expected rejection-count difference. The resumed check verified that count independently, compared all other ledger fields byte-for-byte, and ran the remaining fault cases with the same binary. Logs are in D:/sim_tools/T116/coverage_gate.log and coverage_local.log.
+
+Independent Python math.fsum reconstruction also yielded 0 ulps and positive lengths for the 536-term case and all 546 archived partitions. Cold-wall heating passed: 200.00000000000003 K → 200.92864527037941 K, below Ts = 293.15 K, with the same final T in the actual outer call. Signed closure residual was 1.0625e-29 J and E4 was 8.85925e-7.
+
+### 1219-G first miss — valid MPI straddle
+
+**Blocked.** Native serial matched and split write/read passed. The two-rank control writer (MPI PID 35624) exited 0. Its valid same-column straddle reader (MPI PID 7288) exited 1 on step 0, RK stage 2, at 42.49975 ns, rank 0 global cell (29,3), with “source time cannot advance.” Neither rank wrote a committed source ledger. There was no Euler rejection.
+
+| Terminal clock quantity | Value |
+|---|---:|
+| H (s) | 2.0000000000000006e-14 |
+| covered (s) | 1.4815082839586393e-14 |
+| compensation (s) | -1.5777218104420236e-30 |
+| covered − H (s) | -5.1849171604136135e-15 |
+| attempted / accepted / rejected | 2 / 2 / 0 |
+| Last accepted s, h (s) | 7.3906528760732726e-15, 7.4244299635131217e-15 |
+| Failing h (s) | 5.1849171604136135e-15 |
+| LH (J/m³) | 1.4156613835021112e-5 |
+| W, Q (W/m³), D (kg/m³/s) | -2.1569484586656456e16, 2.3731999131657538e9, 1.6082442861177636e7 |
+
+Reconstructing from the flushed row, the failing h equals binary64 H − covered. The tentative compensated update, covered + (h − compensation), rounds to 2.0000000000000009e-14 s, one ulp above H. The prospective no-overshoot guard rejects it before a third Euler attempt. This is a failure of the corrected coverage path on a previously valid replay fixture. No thresholds or settings were changed in response.
+
+Raw evidence: D:/sim_runs/T116/coverage_pair_geometry/straddle/ (floor_audit_0.csv, g_audit_0.csv, owner logs and outcome.json) and D:/sim_tools/T116/coverage_pairs.log. The gate-dependent F launcher recorded “coverage-pairs failed; F not launched.” Remaining pair cases were withheld. T115 X MPI PID 58132 was live at 84.37333231 ns (frame 84). T112 control MPI PID 69836 remained live beyond 84.10 ns. T114 F L13 PID 6982 was live at 257 ns, below its refresh trigger.
