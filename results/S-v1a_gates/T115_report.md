@@ -37,3 +37,7 @@ Task Scheduler run PIDs: serial increment 71388, serial smooth 59220, MPI increm
 The thermal debit exceeds post-wall internal energy by 46.50272035 J/m³; negligible mass/Cu balance residuals show no additional injection is needed to explain the trial. The T113 raw candidate gives −46.50263719 J/m³. New-minus-old candidate U (code units) is [1.023e−14, 6.704e−13, −2.291e−12, 0, −6.786e−11, 1.023e−14, 0]: close but not bitwise identical.
 
 Task Scheduler MPI PIDs: 16 ranks 67520 (projected 68.69/128), 15 ranks 39188 (79.06/128), both exit 1 as expected. X PID 58132 remained live at 84.091704 ns (step 47345) at the comparison. G-6C and CFL unchanged; no 800 ns runs. Items 3–5 remain open.
+
+### X progress and rate — 2026-12-19 10:05 +08:00
+
+MPI PID 58132 remained live. The completed geometry epoch advanced from 84.270987024 ns (step 49362, 10:04:23.75) to 84.272665802 ns (step 49399, 10:05:52.23): **0.0683 ns/h** over the sampled 88.47 s. That interval averaged **4.54e−5 ns/step**; the latest explicit solver dt was **5.5494e−5 ns** at step 49000. At the sampled rate the remaining 5.7273 ns would take about **84 hours**, not a completion forecast: dt fell from 9.8788e−5 ns at step 48000, and both step size and throughput can change.
