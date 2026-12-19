@@ -1,3 +1,6 @@
+[2026-12-19 16:43:20 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 exited 0 at 64 ns (step 27481, frame 64). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (step 18004, frame 50).
+Final handoff afb7847f records missing frame 63 evidence. This pass was scoped to T116 and no other cards were started.
+
 [2026-12-19 16:29:32 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 63.26043483808521 ns (step 27090, frame 63). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (terminal step 18004, frame 50).
 Both launches were already handed off. Final qualification awaits the 64 ns endpoint. This pass was scoped to T116; no other cards were started.
 
@@ -94,7 +97,3 @@ User requested a status-only pass. No jobs or cards started.
 
 [2026-12-19 13:59:56 +08:00] T116 1219-H F_16_64ns MPI PID 32116 live at 48.321493901627036 ns (step 16902) | F_15_50ns MPI PID 44104 live at 45.399531743561717 ns (step 15425)
 Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
-
-[2026-12-19 13:59:22 +08:00] PlasmaPlume heartbeat. Host CPU averaged 89.0% (57.0/64 core-equivalents, scaled from total utilization). 63 Windows PLUTO ranks and four WSL crown workers live. No imaging or benchmark workers observed.
-T112 dryX_mC_G, T115 X restart, and T116 1219-H F (16/15 ranks) live. Latest budget t_ns in order: 85.99924, 83.99988, 47.99985, 44.99881. T095 L13 X/F at 527/408 ns and T114 mode C L13 X/F at 454/260 ns (crown logs).
-Monitor exit 10 for unchanged T116 verification fixtures. No new finish, crash, NaN, unacknowledged handoff or ready T07* card. No card started.
