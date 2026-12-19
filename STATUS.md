@@ -1,3 +1,7 @@
+[2026-12-19 15:28:54 +08:00] T112 diagnostics dryX_mC_G budget 93.4975 ns, T115 X qualification wall log 84.42717 ns, T116 F qualification budget 58.49955 ns (wall log 58.87898 ns). T095 WSL X/F mode C at 462/263 ns (crown logs).
+48 live PLUTO ranks (16 each), two WSL crown workers, no imaging or benchmark workers seen. Host CPU 83% (~53.1/64 physical-core equivalents).
+Monitor exit 0. No new actionable event or unacknowledged handoff. No ready cards on origin/ws.
+
 [2026-12-19 15:26:51 +08:00] T115 X MPI PID 58132 live at 84.426748879010319 ns, wall epoch step 57047, frame 84. F comparison already handed off at bcff9dfb.
 T114 threshold refresh published at 8a7f87ea. T112 left under its existing monitor. No ready cards or new jobs started during this T115 monitoring pass.
 
@@ -94,6 +98,3 @@ No new cards started in this T116-only pass. T114 retains priority.
 
 [2026-12-19 13:02:09 +08:00] T115 X MPI PID 58132 live at wall epoch 84.382981606648173 ns (step 53774). Audited F handed off in bcff9dfb. Follow-up remains active.
 T114 F L13 at 258 ns, below 262 ns. Dec 20 noon refresh is pending. No new T115 jobs under the T114 priority rule. T112 MPI PID 69836 left running.
-
-[2026-12-19 12:59:28 +08:00] T116 1219-H arithmetic, local and native gates passed. F 16×1 MPI PID 32116 live at 42.652095543575811 ns. Shifted 15×1 waits for the 90% cap. Launch handoff pushed at 3337b259.
-T114 F L13 live at 258 ns, below refresh threshold. T115 X PID 58132 at 84.381953286588384 ns. T112 dry X PID 69836 live beyond 84.10 ns. No other cards started during T116 verification.
