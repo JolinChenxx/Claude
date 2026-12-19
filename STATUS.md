@@ -1,3 +1,5 @@
+[2026-12-19 12:25:44 +08:00] T116 diagnosis 1219-G pushed to ws cd0b8e4b. Both F runs failed on the final coverage audit. Latest epochs T115 X 84.367671565869358 ns and T112 X 86.348168622846899 ns. Diagnosis only, no cards started or jobs changed.
+
 [2026-12-19 12:17:12 +08:00] T116 1219-F final handoff pushed on ws at 03a386bb. MPI PIDs 51076 and 72140 both exited 1 at wall epoch 42.84279431374754 ns (step 13682, frame 43), source interval coverage.
 T115 X PID 58132 observed live. T114 retains priority. This scheduled pass only monitors the existing T116 trajectories, so no ready cards were started.
 
@@ -98,6 +100,3 @@ origin/ws 11cf2bf5. Monitor exit 0, no new actionable event, unacknowledged hand
 [2026-12-19 08:26:29 +08:00] T115 X MPI PID 58132 running at wall epoch 83.953317467280726 ns (step 46865).
 T114 mode C X/F at 427/247 ns. F remains below 262 ns and Dec 20 noon refresh is pending. T115 follow-ups wait for X and T114.
 T112 MPI PID 69836 running at wall epoch 84.47065 ns. Existing monitor remains active. No jobs launched.
-
-[2026-12-19 08:11 +08:00] T115 X restart PID 58132 at 83.207019 ns (step 46434); static, piston, frame-63 and full-bit identity gates passed. Follow-ups wait on X and T114 refresh duties.
-T114 F L13 WSL PID 6982 at 247 ns (<262 ns). T112 dryX_mC_G MPI PID 69836 at 83.99967 ns; threshold/exit monitor remains active. No new launches this pass.
