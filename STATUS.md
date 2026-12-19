@@ -1,3 +1,6 @@
+[2026-12-19 15:09:26 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 57.197707763868252 ns (wall epoch step 23269, frame 57). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (wall epoch step 18004, frame 50).
+Both launches and shifted completion already handed off. Paired qualification awaits 64 ns. No cards started in this T116-only pass. T114 retains priority.
+
 [2026-12-19 15:05:10 +08:00] Shifted T116 F PID 44104 exited 0 at 50 ns, step 18004; handed off at ws bdb2528f. F PID 32116 live at 56.60372 ns. T115 X at 84.42026 ns, frame 84.
 T114 X/F mode C live at 460/262 ns. F has yet to pass the refresh trigger. No cards started in this status pass.
 
@@ -93,7 +96,3 @@ T114 F L13 PID 6982 live at 257 ns, trigger pending. T115 X 58132 live at 84.373
 
 [2026-12-19 12:37:06 +08:00] T116 1219-G compensated clock and corrected local gates passed. Corrected native replay checks running through Task Scheduler. F launcher waits for gates and the 90% cap.
 T114 F L13 at 257 ns, below refresh trigger. T115 X MPI 58132 live at 84.37246 ns, frame 84. T112 dryX MPI 69836 live at 85.99924 ns. No other ready card started during T116 verification.
-
-[2026-12-19 12:28:14 +08:00] T112 dryX_mC_G and T115 X_restart_90 live at budget t_ns 85.99924 and 83.99988 ns. T095 L13 X/F at 522/404 ns and T114 mode C X/F at 447/257 ns (crown.log).
-32 live PLUTO ranks and four 8-thread crown workers occupy 64/64 nominal physical-core slots. No imaging or benchmark workers observed.
-Monitor exit 10 for unchanged T116 fixture budgets (no live fixture workers). No new actionable event, unacknowledged handoff, or ready T07 card. Fetched ws cd0b8e4b.
