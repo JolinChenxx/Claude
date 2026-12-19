@@ -1,4 +1,8 @@
-﻿[2026-12-20 06:57:32 +08:00] T117 X PID 70180 at 85.456883882 ns, step 65103, frame 85. Complete RKL step 65092 selected 4.129048635e-4 ns. Frame 85 archived in c19d7f7f. Frame 86 and exit pending.
+[2026-12-20 07:00:16 +08:00] T117 X restart, H control observer and switch-before restart live on 48 PLUTO ranks. Latest budget.csv t_ns 84.99714, 35.49921 and 30.49884 ns, respectively. Latest sampled X wall epoch 85.46982 ns.
+Host CPU averaged 61.23% (39.18/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card. origin/ws 75c77aca.
+
+[2026-12-20 06:57:32 +08:00] T117 X PID 70180 at 85.456883882 ns, step 65103, frame 85. Complete RKL step 65092 selected 4.129048635e-4 ns. Frame 85 archived in c19d7f7f. Frame 86 and exit pending.
 
 [2026-12-20 06:56:56 +08:00] T117 H observer PID 20108 passed mask/identity to 35.15268 ns and balances to 35.16682 ns. First switch 44356 matched phase-1 rows/DBLs to 30.43326 ns. ws 75c77aca. Terminal checks and later restarts pending; X 70180 untouched.
 
@@ -83,7 +87,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07x ca
 T114 threshold refresh delivered and noon refresh pending. No T115 jobs or ready card started. T112 latest budget sample 98.49913 ns.
 
 [2026-12-20 03:27:35 +08:00] T117 X PID 70180 at 84.467893987 ns, step 60571, frame 84. RKL step 60552 selected 8.961776984e-6 ns. Frames 85/86 and exit pending.
-
-[2026-12-20 03:27:00 +08:00] T117 H writer PID 53408 exited 0 at 46 ns, sealed all 32 files; matched reader PID 67308 live at 23.527807413 ns. Early overlap checks pass. ws b8629bc9. Restarts/control ledger await reader; X 70180 and legacy 34348 untouched.
-
-
