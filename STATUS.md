@@ -1,3 +1,7 @@
+[2026-12-20 06:00:45 +08:00] T117 X restart, H control observer and switch-before restart live on 48 PLUTO ranks. Latest budget.csv t_ns 83.99985, 27.99917 and 25.99933, respectively. X wall epoch t_ns 84.494998719425908.
+Host CPU averaged 13.10% (8.38/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card. origin/ws 6549f529.
+
 [2026-12-20 06:00:09 +08:00] T115: verified both handoffs on ws. F confirmed -46.50272035 J/m3 on both layouts. X PID 58132 exited 0 at 90 ns, step 70777.
 Monitor exit 0. No new T115 jobs or ready cards started. Items 3-5 deferred for the T114 noon refresh.
 
@@ -85,6 +89,3 @@ T117 X PID 70180, H writer PID 53408 and legacy PID 34348 live. T112 latest budg
 [2026-12-20 02:29:56 +08:00] T117 X restart, legacy control and Amendment H writer live (48 PLUTO ranks). Latest budget.csv t_ns: X 83.99985, legacy 35.49899, writer 40.49867.
 Host CPU sample: 47% (30.08/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or incoming handoff. No ready T07x card.
-
-[2026-12-20 02:28:10 +08:00] T115 F and X handoffs verified on ws (bcff9dfb, f2674de5). F trial internal energy -46.50272035 J/m3 on both layouts. X MPI PID 58132 exited 0 at 90 ns.
-T117 X PID 70180 last reported at 84.45685 ns. No ready card started or T115 job launched. T114 threshold refresh delivered and noon refresh pending, so items 3-5 remain open.
