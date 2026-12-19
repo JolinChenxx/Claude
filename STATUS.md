@@ -1,3 +1,7 @@
+[2026-12-19 22:29:07 +08:00] T115 diagnostic X (post-phase) and T117 qualification X live with 16 PLUTO ranks each. Latest budget t_ns 85.99869 and 83.99985 ns respectively.
+Host CPU averaged 41.5% (26.5/64 physical-core equivalents). T117 annulus and four WSL crown processes observed. No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
+
 [2026-12-19 22:27:46 +08:00] T115 X MPI PID 58132 live at 86.339462364400802 ns, step 67411, frame 86 (post-phase). F already handed off in bcff9dfb. T114 threshold refresh published; Dec 20 noon refresh retains priority. X still running, so no follow-up jobs started.
 
 [2026-12-19 22:26:37 +08:00] T117 X MPI PID 70180 live at 84.394099479 ns, step 54128, frame 84. RKL audit step 54114 selected cap 1.538201564e-5 ns. Frames 85/86 pending. T115 MPI PID 58132 live. No qualification batch action in this X monitoring pass.
@@ -73,5 +77,3 @@ Monitor exit 10 flagged inactive T117 thin-v2 fixtures. No new actionable event,
 [2026-12-19 19:58:41 +08:00] T117 B-1 preflight passed all eight regenerated masks. Frozen ideal binary reused; first MPI PID 69860 live, remaining cases cap-gated. Report ws f8323ac2. Both current X runs untouched; no handoff trigger.
 
 [2026-12-19 19:54:22 +08:00] T117 ruling 1219-J pushed to ws 8dd843da. Gate 3 open, analytic mask ties confirmed. Latest X epochs T115 84.487885365578393 ns and T117 84.320613592875063 ns. Review only, no cards started or jobs changed. Restored prior status entries from 55f16ebd after a truncated history.
-
-[2026-12-19 19:46:43 +08:00] T117 thin static passed; slow advancing piston density convergence misses (0.993289 vs 0.85). Handoff pushed at ws 3aa39873. Later gates held. Separate X monitor continues; no jobs started in this pass.
