@@ -1,3 +1,5 @@
+﻿[2026-12-20 05:57:00 +08:00] T117 H matched reader 67308 exited 0 at 46 ns; terminal packet audit passed without straddles. ws 6549f529. Switch restart 44356 and control observer 20108 live; control prefix through 27.10558 ns passed balance limits. X 70180 untouched.
+
 [2026-12-20 05:29:55 +08:00] T117 X restart and H matched reader live on 32 PLUTO ranks. Latest budget.csv t_ns 83.99985 and 42.99908, respectively.
 Host CPU averaged 40.95% (26.21/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
@@ -86,6 +88,4 @@ T117 X PID 70180 last reported at 84.45685 ns. No ready card started or T115 job
 
 [2026-12-20 02:25:58 +08:00] T117 H Cu probe PID 24684 exited 0; nonzero conservative Cu transfer on covers/releases in both parities, ws 59f2598e. Frozen writer PID 53408 at 40.407745433 ns, 26 transactions and no forbidden counters. Matched read, restarts and control ledger pending. X 70180 and legacy 34348 untouched.
 
-[2026-12-20 02:00:52 +08:00] T117 X restart, legacy control, H writer and dump-8 Cu observer live (64 PLUTO ranks). Latest budget.csv t_ns: X 83.99985, legacy 33.49948, writer 37.49988, observer 20.49123.
-Host process CPU sample: 8.79/64 core equivalents. Four T095 WSL crown workers (X, F, X_mC, F_mC at 574, 444, 511, 290 ns in crown.log). No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, incoming handoff or ready T07x card. Scheduled pass is read-only on ws.
+
