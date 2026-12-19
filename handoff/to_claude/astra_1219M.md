@@ -1,0 +1,1 @@
+1219-M HOLD 800 ns. Close X, full PVTE balances including the legacy ambient release, frame-63 shared cut, 16-rank synthetic cases and reporting. Then seal one fresh writer before all reads. Details in results/S-v1a_gates/astra_1219M_review.md.
