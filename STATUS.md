@@ -1,3 +1,6 @@
+[2026-12-19 17:57:12 +08:00] T115 X MPI PID 58132 live at post-phase 84.465210086125126 ns, step 60927, frame 84. F comparison already handed off.
+Items 3–5 deferred during the live X check. T114 noon refresh retains priority. No new jobs or ready cards started in this scoped pass.
+
 [2026-12-19 17:56:16 +08:00] T117 X PID 70180 live at 84.160145 ns, step 47794, frame 84. Complete RKL audit row at 47791 selects cap 0.0001161098902 ns. Frames 85/86 pending; diagnostic X PID 58132 live. No launches or handoff.
 
 [2026-12-19 17:45:23 +08:00] T117 F 16x1 PID 58932 live at 44.941114 ns, step 15221. Shifted 15x1 still queued behind it. Next gates await both replay outcomes. Both X jobs remain live; no launch or handoff in this pass.
@@ -90,6 +93,3 @@ Both launches and shifted completion already handed off. Paired qualification aw
 
 [2026-12-19 15:18:40 +08:00] T114 trigger (a) published on ws at 8a7f87ea. F passed 262 ns. Refreshed items 2-4 and disabled the recurring schedule.
 X/F L13 workers 6980/6982 were live at frozen 461/263 ns. Task Scheduler analysis completed. No ready cards started during this T114-only pass.
-
-[2026-12-19 15:09:26 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 57.197707763868252 ns (wall epoch step 23269, frame 57). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (wall epoch step 18004, frame 50).
-Both launches and shifted completion already handed off. Paired qualification awaits 64 ns. No cards started in this T116-only pass. T114 retains priority.
