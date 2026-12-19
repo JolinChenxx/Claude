@@ -1,3 +1,6 @@
+[2026-12-19 08:46 +08:00] T115 item 2 handed off at bcff9dfb: both audited F dump-17 replays reproduced the −46.50 J/m³ source failure. X PID 58132 still running, last checked at 84.091704 ns.
+T114 refresh priority retained. T112 dryX_mC_G PID 69836 remains monitored. No new production runs.
+
 [2026-12-19 08:27:58 +08:00] T112 dryX_mC_G and T115 X restart running with 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.49753 respectively.
 T095/T114 four WSL crown workers at 505/390 ns (mode A X/F) and 427/248 ns (mode C X/F) from crown.log. No separate imaging or benchmark workers observed. Host CPU 69% (~44.2/64 physical-core equivalents).
 origin/ws 11cf2bf5. Monitor exit 0, no new actionable event, unacknowledged handoff or ready card.
@@ -104,7 +107,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* c
 [2026-12-18 21:22:25 +08:00] T094/T098 scheduled snapshot pushed in 25a87c64. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 456 ns (1432 warnings, Rsl PID 1201) and F_L13 reached 357 ns (598 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching process. Warning counts are 104, 0, 0 and 2 in report order.
 This scheduled pass covered read-only T094 and T095 monitoring. No task cards were started.
-
-[2026-12-18 20:56:48 +08:00] T112 four unscored diagnostics running, X/F restarts waiting on CPU cap. Latest t_ns (ns): ctrlG 37.9988, dryF_pc_G 36.9991, dryX_mC_G 37.9988, dryX_pc_G 37.4989. T113 G-5 stencil and MPI endpoint wrappers pending.
-64 live PLUTO ranks, 0 imaging/benchmark workers, 4 T095 WSL crown workers. Host CPU 92% (58.9/64 normalized core equivalents).
-Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card.
