@@ -1,3 +1,5 @@
+﻿[2026-12-20 00:57:37 +08:00] T117 H writer PID 53408 verified through 30.004 ns; 3473 ring epochs, max remap 3.691e-16. F16 PID 75312 and F15 PID 74616 matched parent prefixes through 44.410/44.254 ns. ws cd5f4a73. Matched read, restarts and companion await writer. Legacy PID 34348 and X PID 70180 untouched.
+
 [2026-12-20 00:30:04 +08:00] T117 X restart, Gate 1 diagnostics and Amendment H writer live across 79 PLUTO ranks. Latest budget.csv t_ns: X 83.99985, legacy 25.99927, F15/F16 42.99982 each, H writer 25.99933.
 Host CPU averaged 57.7% (36.9/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
 T115 X finished at 90 ns and was already handed off in f2674de5. No new incoming handoff or ready T07x card.
@@ -75,6 +77,4 @@ No new T115 jobs started while X runs and the T114 Dec 20 noon refresh retains p
 
 [2026-12-19 21:56:30 +08:00] T117 X PID 70180 live at 84.381837 ns, step 53368, frame 84. RKL audit step 53344 selects cap 0.00001701713334 ns. Frames 85/86 pending; T115 PID 58132 live. No exit or handoff.
 
-[2026-12-19 21:29:23 +08:00] T115 diagnostic X (post-phase) and T117 qualification X live, 16 PLUTO ranks each. Latest budget t_ns 84.99842 and 83.99985 respectively. T117 B-2 annulus workers and four T095 WSL crown processes active.
-Host CPU averaged 91.6% over three samples (58.6/64 physical-core equivalents). No imaging workers observed.
-Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
+
