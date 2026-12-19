@@ -1,4 +1,8 @@
-﻿[2026-12-20 06:29:57 +08:00] T117 H control observer PID 20108 passed live mask/identity checks to 31.61256 ns and live balance to 31.56517 ns. Switch restart 44356 matched through 28.23547 ns, terminals pending. ws 09f7b575. X PID 70180 untouched.
+[2026-12-20 06:30:03 +08:00] T117 X restart, H control observer and switch-before restart live on 48 PLUTO ranks. Latest budget.csv t_ns 83.99985, 31.49950 and 27.99917, respectively. X wall epoch t_ns 84.499369278023934.
+Host CPU sample 19% (12.16/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
+Monitor exit 10 for unchanged budgets on two completed 46 ns runs. No new actionable event, unacknowledged handoff, or ready card. origin/ws 6549f529.
+
+[2026-12-20 06:29:57 +08:00] T117 H control observer PID 20108 passed live mask/identity checks to 31.61256 ns and live balance to 31.56517 ns. Switch restart 44356 matched through 28.23547 ns, terminals pending. ws 09f7b575. X PID 70180 untouched.
 
 [2026-12-20 06:00:45 +08:00] T117 X restart, H control observer and switch-before restart live on 48 PLUTO ranks. Latest budget.csv t_ns 83.99985, 27.99917 and 25.99933, respectively. X wall epoch t_ns 84.494998719425908.
 Host CPU averaged 13.10% (8.38/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
@@ -85,7 +89,3 @@ T114 trigger (a) delivered. L13 crown samples X 517 ns and F 292 ns. Noon refres
 T117 X PID 70180, H writer PID 53408 and legacy PID 34348 live. T112 latest budget sample 98.5 ns. T117 no-progress event is from the earlier Cu-switch path.
 
 [2026-12-20 02:57:11 +08:00] T117 X PID 70180 at 84.462518719 ns, step 59981, frame 84. RKL step 59966 selected 9.279688852e-6 ns. Frames 85/86 and exit pending.
-
-[2026-12-20 02:56:35 +08:00] T117 H frozen writer PID 53408 verified live through 43.372821669 ns, 12351 source intervals and 136445 open-floor packets, max transfer reconciliation 4.580e-16. ws 3e594eb4. Seal/reader/restarts/control observer pending. X 70180 and legacy 34348 untouched.
-
-
