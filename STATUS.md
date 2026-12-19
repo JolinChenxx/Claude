@@ -1,4 +1,8 @@
-﻿[2026-12-20 06:37:36 +08:00] T117 X PID 70180 committed frame 85 at 84.500003731 ns step 64544; next epoch 64545 at 84.500011095 ns confirms full step. Eight switches, no creation/failed route/conversion/fallback. Frame 86 and 90 ns pending.
+[2026-12-20 06:39:30 +08:00] T115: verified published F and X handoffs. F trial internal energy -46.50272035 J/m3 on both layouts. X PID 58132 exited 0 at 90 ns, step 70777.
+T117 X PID 70180 wall epoch 84.812147195 ns. H control PID 20108 and switch restart PID 44356 live.
+Monitor exit 0. No new T115 jobs started. Items 3-5 await the T114 noon refresh.
+
+[2026-12-20 06:37:36 +08:00] T117 X PID 70180 committed frame 85 at 84.500003731 ns step 64544; next epoch 64545 at 84.500011095 ns confirms full step. Eight switches, no creation/failed route/conversion/fallback. Frame 86 and 90 ns pending.
 
 [2026-12-20 06:30:03 +08:00] T117 X restart, H control observer and switch-before restart live on 48 PLUTO ranks. Latest budget.csv t_ns 83.99985, 31.49950 and 27.99917, respectively. X wall epoch t_ns 84.499369278023934.
 Host CPU sample 19% (12.16/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
@@ -85,9 +89,3 @@ Scheduled inspection only. No card started.
 [2026-12-20 02:59:57 +08:00] T117 X restart, legacy control and Amendment H writer live (48 PLUTO ranks). Latest budget.csv t_ns values were 83.99985, 37.49923 and 43.49909, respectively.
 Host CPU averaged 50.04% (32.03/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0 on verification. No new actionable event, unacknowledged handoff or ready T07x card.
-
-[2026-12-20 02:58:25 +08:00] T115 F and X handoffs already on ws. Verified F -46.50272035 J/m3 on both layouts and X PID 58132 exit 0 at 90 ns.
-T114 trigger (a) delivered. L13 crown samples X 517 ns and F 292 ns. Noon refresh remains pending, so no T115 jobs or ready card started.
-T117 X PID 70180, H writer PID 53408 and legacy PID 34348 live. T112 latest budget sample 98.5 ns. T117 no-progress event is from the earlier Cu-switch path.
-
-
