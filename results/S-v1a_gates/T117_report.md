@@ -47,7 +47,7 @@ RKL fixture build PIDs were 35624 (serial) and 39112 (MPI). Run PIDs were 74892 
 
 Archived [serial hooks](T117_rkl_serial.diff), [MPI hooks](T117_rkl_mpi.diff), [fatal hooks](T117_fatal.diff) and [parsed final rows](T117_fatal_audit.json). These are instrumented fixtures derived from the frozen tree. The inherited row started with G-1 guards, cold expansion and diffusion slab, in that order, under Task Scheduler. Further inherited and B/E checks remain open.
 
-## Inherited G first miss
+## Inherited G and stiff-slab disposition
 
 | Check | Result |
 |---|---|
@@ -57,4 +57,4 @@ Archived [serial hooks](T117_rkl_serial.diff), [MPI hooks](T117_rkl_mpi.diff), [
 
 The original guard and slab staging inherited the older T110 table pack. The corrected repeats use the extended EOS and optics from final-build X (SHA-256 `9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd` and `66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27`). The earlier outputs remain under `D:/sim_runs/T117/inherited_v1`. The cold fixture used the common pack on its first run. Common-table evidence is in [the gate results](T117_common_table_gates.json).
 
-The stiff ratio reproduces the earlier regime-property result with passing smooth and rollback diagnostics. The T117 card requires handoff at the first miss. Later inherited and B/E gates are paused. Both X runs remain live. No 800 ns run was launched.
+Stiff slab 1.554 (serial and 16 ranks); smooth test passed; regime property per PREREG G-5; 3.5 criterion missed and recorded. The prior stop was lifted under the registered slab rule. Forced-rejection equivalence and stage-time checks were submitted as the first follow-up before the later inherited gates.
