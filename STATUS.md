@@ -1,3 +1,5 @@
+﻿[2026-12-20 03:27:00 +08:00] T117 H writer PID 53408 exited 0 at 46 ns, sealed all 32 files; matched reader PID 67308 live at 23.527807413 ns. Early overlap checks pass. ws b8629bc9. Restarts/control ledger await reader; X 70180 and legacy 34348 untouched.
+
 [2026-12-20 03:24:15 +08:00] T094/T095 read-only snapshot at 03:23:05 +08:00 pushed to ws (d43cd84c). T094 final rows and exit codes unchanged.
 T095 X_L13 579 ns (PID 1201, 1757 u.x warnings) and F_L13 449 ns (PID 1202, 662 warnings) live. All four listed L12 runs end at 800 ns and have no active PID.
 Scheduled inspection only. No card started.
@@ -86,4 +88,4 @@ T114 threshold refresh complete. Dec 20 noon refresh pending, so no new T115 job
 Host CPU averaged 13.3% (8.5/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
 
-[2026-12-19 23:57:24 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 89.065814443270853 ns, step 70402, frame 89. F comparison handed off in bcff9dfb. T114 threshold handled and noon refresh not due. This pass ends with X live, so no new T115 jobs started.
+
