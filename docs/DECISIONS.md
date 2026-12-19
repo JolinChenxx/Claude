@@ -2083,3 +2083,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   4. A shared inactive pair straddling an MPI cut.
   5. Forced fatal-path audit checks.
 - No material physics changed. S-v1a remains unscored in M2.
+
+## 2026-12-19 08:50 T115: F joint-sink mechanism confirmed; X past 84.066 ns on G-6A
+- **Dump-17 audited replay (16 and 15 ranks).** Rejected at step 13420 with internal energy −46.50272 J/m³; the T113 candidate gave −46.50264. Balance residuals: mass 9e-20, momentum ≤ 9e-16, energy 1.8e-11.
+- **Energy path, in J/m³.** The pre-source internal energy is 299,510.6. Laser adds 0.59 and radiation removes 0.24. The wall debit of 298,082.0 then leaves 1,429.0. Condensation's thermal debit of 1,475.5, computed at the original 40,258 K state, overspends that remainder. astra 1219-A's inferred balance is confirmed, so G-6C (the joint wall/condensation integration) is the right fix.
+- **X on G-6A.** It passed the old failure time: 84.0917 ns at step 47345, still running to 90 ns.
+- **Next.** astra 1219-C specifies G-6C (design only) now, in parallel. Implementation stays engineering and unscored in M2. M2 remains tier 2.
