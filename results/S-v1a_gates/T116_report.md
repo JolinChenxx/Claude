@@ -187,3 +187,23 @@ Both keep NEC_LIMIT=0, BD_ON=0 and the T113 dump-17 inputs. Audit sites: (9.75,0
 The shifted 15×1 run was subsequently admitted at 114.63/128 projected (89.56%): MPI PID 72140. At the next check, 15×1 reached 42.512766 ns (step 13421) and 16×1 reached 42.579669 ns (step 13473). Both passed the old abort point and remained live.
 
 Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS and step selection. It records the global winning receiving cell, the face terms and fluxes, wall and limiter states, neighbours, and the proposed and selected steps. MPI/PVTE syntax check passed (compiler PID 32096). Runtime MPI checking and independent stencil reconstruction remain open pending an authorized run. The existing T115 X executable and run were left intact.
+
+### 1219-F trajectory outcome on 109C
+
+**Blocked.** Both production MPI jobs exited 1 at step 13682, frame 43, after the last wall epoch at 42.84279431374754 ns (post phase). Both rank-1 logs report `G-6C source transaction rejected: source interval coverage` during the stage-2 source call (audit dt = 1.2874927488970705e-12 s). Rank-local abort cells below are as printed.
+
+| Run | MPI PID | Observed ranks | Required time | Exit / local abort cell |
+|---|---:|---:|---:|---|
+| F_16_64ns | 51076 | 16 (0–15) | >=64 ns | 1 at 11:51:15 +08:00 / (11,3) |
+| F_15_50ns | 72140 | 15 (0–14) | >=50 ns | 1 at 11:52:15 +08:00 / (10,3) |
+
+| Requested evidence | Observed in both runs |
+|---|---|
+| (9.75, 0.125) through 42.51152 ns | Global cell (22,3), rank 1 in both. Committed site rows span 42.499747696545725–42.841623865793999 ns, past the requested epoch. |
+| (31.25, 0.625) through 45.13 ns | Global cell (63,5), rank 5 in the 16-rank run and rank 4 in the 15-rank run. Committed site rows span the same interval. Coverage through 45.13 ns is missing. |
+| (12.75, 4.625), frame 63/64, both RK stages | Global cell (28,21), rank 2 in the 16-rank run and rank 1 in the 15-rank run. Partial site rows end in frame 43. Frame 63/64 and its two-stage evidence are missing. |
+| Shared-time fields | Each directory contains only `data.0017.dbl` at the input checkpoint (42.49975 ns, step 13410). SHA-256 matches (4B45874148EFD9B289D591AAFF6E40D0FD0EBEF58F7703643CF8A5195E40AA44). The inherited `dbl.out` lists dump 18, but its binary is absent in both runs. No evolved shared-time field pair exists. |
+
+Each site has 272 cell rows per run. Each row matched a commit marker by step/time/stage and its owner's source ledger by step/time. The relevant owner ledgers end at step 13681. Stage-2 `source_audit` rows exist at step 13682, but these do not establish a committed source call.
+
+Evidence: `D:/sim_tools/T116/f_trajectories.log` and `D:/sim_runs/T116/f_1219f/{F_16_64ns,F_15_50ns}/` (`launch.json`, `outcome.json`, `stdout.log`, `pluto.1.log`, `wall_epochs.log`, audit/ledger CSVs and DBL inventory). T115 X PID 58132 was observed live. T114 retains priority.
