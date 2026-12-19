@@ -1,3 +1,6 @@
+[2026-12-19 14:26:28 +08:00] T115 X MPI PID 58132 live at wall epoch 84.408469042427555 ns, step 55544, frame 84. Audited F comparison was handed off in bcff9dfb.
+T114 L13 X/F live at 456/260 ns (WSL PIDs 6980/6982). F threshold and Dec 20 noon refresh pending. No new cards or jobs started. T112 PID 69836 live.
+
 [2026-12-19 14:19:23 +08:00] T116 1219-H live. F_16_64ns MPI PID 32116 at 50.625377381344805 ns (step 18416, frame 51) | F_15_50ns MPI PID 44104 at 47.951984848592588 ns (step 16661, frame 48).
 Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
 
@@ -92,7 +95,3 @@ T115 X PID 58132 still running in frame 84. T114 retains priority; no 800 ns run
 [2026-12-19 11:28:34 +08:00] T112 dryX_mC_G and T115 X_restart_90 live, 16 PLUTO ranks each. Latest budget t_ns 85.49994 and 83.9988 ns. T095 X/F at 518/401 ns and T114 mode C X/F at 442/254 ns (crown.log). T116 replay writer failure already handed off.
 32 PLUTO ranks plus four 8-thread crown workers occupy 64/64 nominal physical-core slots. Host CPU sampled 42% of 128 logical CPUs. No imaging or benchmark workers observed.
 Monitor exit 0, no fresh events. No ready T07 cards or new handoffs since the previous heartbeat. origin/ws aa51c681.
-
-[2026-12-19 11:22:06 +08:00] T094/T098 read-only snapshot pushed to ws aa51c681. All 18 T094 rows, log timestamps and exit states match the previous snapshot.
-T095 X_L13 at 517 ns (Rsl / 1201, 1574 warnings), F_L13 at 400 ns (Rsl / 1202, 620 warnings). All four requested L12 runs are at 800 ns with no solver PID.
-Card launches were outside the scope of this scheduled check.
