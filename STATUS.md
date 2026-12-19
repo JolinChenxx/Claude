@@ -1,4 +1,6 @@
-﻿[2026-12-19 22:41:18 +08:00] T117 B-2.1 both references certified at M=64000; retreat evidence pushed in 87db8ec3. Hydro batch running; MPI PIDs 31796, 47644, 58132, 59352, 70180 (including X PIDs 70180 and 58132). Observation runs and scoring pending.
+﻿[2026-12-19 22:56:33 +08:00] T117 X PID 70180 running at 84.405111684 ns, step 54878, frame 84. RKL step 54874 selected cap 1.404974287e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live. No new milestone or handoff.
+
+[2026-12-19 22:41:18 +08:00] T117 B-2.1 both references certified at M=64000; retreat evidence pushed in 87db8ec3. Hydro batch running; MPI PIDs 31796, 47644, 58132, 59352, 70180 (including X PIDs 70180 and 58132). Observation runs and scoring pending.
 
 [2026-12-19 22:29:07 +08:00] T115 diagnostic X (post-phase) and T117 qualification X live with 16 PLUTO ranks each. Latest budget t_ns 85.99869 and 83.99985 ns respectively.
 Host CPU averaged 41.5% (26.5/64 physical-core equivalents). T117 annulus and four WSL crown processes observed. No imaging or benchmark workers observed.
@@ -75,7 +77,5 @@ T115 F comparison previously handed off in bcff9dfb. No card started on this pas
 [2026-12-19 19:59:10 +08:00] T115 diagnostic X and T117 qualification X live. Latest budget t_ns 83.99988 and 83.99985, respectively. T117 B-1 piston fixture live with no budget.csv found. Four T095 WSL crown workers live.
 48 Windows PLUTO ranks. No imaging or benchmark workers observed. Host CPU averaged 65.2% across three samples (41.7/64 physical-core equivalents).
 Monitor exit 10 flagged inactive T117 thin-v2 fixtures. No new actionable event, unacknowledged handoff, or ready card.
-
-[2026-12-19 19:58:41 +08:00] T117 B-1 preflight passed all eight regenerated masks. Frozen ideal binary reused; first MPI PID 69860 live, remaining cases cap-gated. Report ws f8323ac2. Both current X runs untouched; no handoff trigger.
 
 
