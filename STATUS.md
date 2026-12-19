@@ -1,3 +1,5 @@
+﻿[2026-12-19 21:59:26 +08:00] T117 B-2 reference inconclusive at M=64000. Hydro guard prevented solver launches. Report and handoff pushed in 83cc9188. T117 X PID 70180 live at 84.382901 ns, step 53431, frame 84. T115 X PID 58132 live. Gate 3 awaits review.
+
 [2026-12-19 21:59:14 +08:00] T115 diagnostic X (post-phase) and T117 qualification X live with 16 PLUTO ranks each. Latest budget t_ns 85.99869 and 83.99985 respectively.
 Host CPU averaged 41% across three total-counter samples (26.2/64 physical-core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
@@ -78,4 +80,4 @@ No new jobs or ready cards started during the live-X check. T114 threshold refre
 [2026-12-19 19:22:28 +08:00] T094/T098 read-only snapshot. All 18 T094 run rows and exit states are unchanged. WSL X_L13 550 ns (Rsl / 1201, 1645 u.x warning lines), F_L13 424 ns (Rsl / 1202, 639 warnings). Four L12 logs end at 800 ns with no matching process.
 No ready cards started during this scheduled snapshot.
 
-[2026-12-19 19:16:34 +08:00] T117 thin-static retry makes step 1000 an interior output; 1/2-rank MPI PIDs 49716/63180. 16-rank admission pending at CPU cap. Piston wrapper awaits thin verdict. Report ws 043f6035. No real miss or handoff trigger.
+
