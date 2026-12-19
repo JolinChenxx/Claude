@@ -1,3 +1,5 @@
+[2026-12-19 23:23:53 +08:00] T117 audit 1219-M pushed d203e205. Hold 800 ns pending X, balance and fixture closure. Latest X epochs T117 84.414520202619684 ns and T115 86.46990283945965 ns. Review only, no other cards or jobs started.
+
 [2026-12-19 23:23:44 +08:00] T094/T095 read-only snapshots pushed in c8c5025a. T094 all 18 final rows and exit states unchanged.
 T095 X_L13 PID 1201 (Rsl), step 564 at 10.1366 ns, 1702 warnings. F_L13 PID 1202 (Rsl), step 435 at 10.3691 ns, 648 warnings. The four listed L12 runs had no matching PID.
 This scheduled pass was limited to read-only monitoring.
@@ -76,6 +78,3 @@ T115 F comparison already handed off in bcff9dfb. No new jobs or cards started d
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
 
 [2026-12-19 20:28:44 +08:00] T117 B-1: six corrected piston cases exited 0. Coarse retreat MPI PIDs 54268/39216 live at 0.35966/0.16368 ns; comparison pending. Frozen executable hash confirmed. No handoff trigger.
-
-[2026-12-19 20:27:54 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.493651180786898 ns, step 64484, frame 84. T117 X PID 70180 live.
-T115 F comparison already handed off in bcff9dfb. No new jobs or cards started during the live-X check. T114 threshold refresh is published and Dec 20 noon refresh retains priority.
