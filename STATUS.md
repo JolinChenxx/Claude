@@ -1,4 +1,8 @@
-﻿[2026-12-20 05:27:17 +08:00] T117 X PID 70180 at 84.489047666 ns, step 63102, frame 84. Complete RKL row step 63091 selected 7.845271341e-6 ns. Frames 85/86 and exit pending.
+[2026-12-20 05:28:25 +08:00] T115: origin/ws contains the F comparison (bcff9dfb, -46.50272035 J/m3 on both layouts) and X completion (f2674de5, exit 0 at 90 ns).
+T117 X latest wall epoch: 63136 84.489314083494179 84 0 -433156.01052002941 -80772.45260652047 -52008.572837791682 300375 39.620473076433413 370 296 0 0 0 3.110e-016 91 1079999898 0 0 0 463.5625 361.5625 0 0 1
+Monitor exit 0. T114 threshold refresh delivered and Dec 20 noon refresh pending. No T115 jobs or ready cards started this pass. Items 3-5 remain open.
+
+[2026-12-20 05:27:17 +08:00] T117 X PID 70180 at 84.489047666 ns, step 63102, frame 84. Complete RKL row step 63091 selected 7.845271341e-6 ns. Frames 85/86 and exit pending.
 
 [2026-12-20 05:26:46 +08:00] T117 H matched reader PID 67308 at 42.487711316 ns; prefix overlap through step 11495, max relative 5.173e-14, no covered contributions. ws 2680435a. Control observer and restarts gated. Legacy 34348 exited 0 with conservation failure retained; X 70180 untouched.
 
@@ -85,7 +89,3 @@ Monitor exit 0. No new actionable event, incoming handoff or ready T07x card. Sc
 [2026-12-20 02:00:22 +08:00] T115 F and X handoffs verified on ws (bcff9dfb, f2674de5). F trial internal energy -46.50272035 J/m3. X exited 0 at 90 ns.
 T117 MPI PIDs 70180 and 53408 are live. T112 was left alone.
 T114 threshold refresh delivered. Noon refresh pending, so no T115 items 3-5 or new card launched.
-
-[2026-12-20 01:58:53 +08:00] T117 X PID 70180 at 84.451346266 ns, step 58819, frame 84. RKL step 58805 selected 9.983214655e-6 ns. Frames 85/86 and exit pending.
-
-
