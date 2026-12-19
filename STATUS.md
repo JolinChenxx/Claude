@@ -1,3 +1,5 @@
+[2026-12-19 12:44:12 +08:00] T116 ruling 1219-H pushed to ws 11ed1ff6. Symmetric final coverage within G-6C, MPI straddle verification pending. Latest epochs T115 X 84.375697791140311 ns and T112 X 86.38971964560524 ns. Review only, no cards started or jobs changed.
+
 [2026-12-19 12:39:34 +08:00] T116 blocked at corrected MPI straddle PID 7288, exit 1 before commit. Tentative final coverage +1 ulp. F withheld. Report and handoff pushed to ws 0ce96004.
 T114 F L13 PID 6982 live at 257 ns, trigger pending. T115 X 58132 live at 84.37333 ns. T112 dry X PID 69836 live and past 84.10 ns. No other cards started during T116 handoff.
 
@@ -96,7 +98,3 @@ T115 X PID 58132 running at last checked 84.149713 ns. T114 refreshes retain pri
 [2026-12-19 08:58:10 +08:00] T112 dryX_mC_G and T115 X restart active, 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.99988.
 T095/T114 four WSL crown workers (X_L13 507 ns, F_L13 392 ns, X_L13_mC 429 ns, F_L13_mC 249 ns). No separate imaging or benchmark workers observed. Host CPU 12% (~7.7/64 physical-core equivalents).
 origin/ws 8ea83cde. Monitor exit 0. New T116 G-6C handoff sent to main thread. No ready T07 cards.
-
-[2026-12-19 08:56:13 +08:00] T115 X MPI PID 58132 running at wall epoch 84.134868468063516 ns (step 47623). Audited F comparison already handed off in bcff9dfb.
-T114 mode C X/F at 429/249 ns. F threshold 262 ns and Dec 20 noon refresh are pending. No new T115 jobs.
-T112 MPI PID 69836 running at wall epoch 84.478616619713904 ns. Existing monitor remains in place.
