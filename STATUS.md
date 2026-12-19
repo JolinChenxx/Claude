@@ -1,3 +1,5 @@
+[2026-12-19 17:15:29 +08:00] T117 slab classified as regime property. Rollback, stage clocks and X cap audit passed; reported at ws 2139b71f. F 16x1 PID 58932 launched, 42.53615 ns; shifted queued behind it. Both X jobs remain live. T114 noon refresh retains priority.
+
 [2026-12-19 17:10:31 +08:00] T117 waits on the already handed-off common-table slab miss (1.55422 vs 3.5, confirmed at 16 ranks). Later gates paused per card. Final X 70180 live at 83.78150 ns, step 46671, frame 84; diagnostic X 58132 live. No launch or duplicate handoff.
 
 [2026-12-19 17:09:46 +08:00] T117 shared-face, RKL/fatal, G-1 and cold expansion passed. Common-table stiff slab missed 3.5 (1.554218861 at 1/16 ranks); later gates paused and evidence pushed through 8d532105.
@@ -94,6 +96,3 @@ Both launches already handed off. Final audit awaits the 16-rank endpoint. No ca
 
 [2026-12-19 14:39:40 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 53.784208719711373 ns (step 20505, frame 54). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (step 18004, frame 50).
 Both launches already handed off. Final audit awaits the 16-rank endpoint. No cards started in this T116-only pass. T114 retains priority.
-
-[2026-12-19 14:29:17 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 52.301574139461941 ns (step 19526, frame 52) | F_15_50ns MPI PID 44104 live at 49.518133111773118 ns (step 17695, frame 50).
-Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
