@@ -1,3 +1,7 @@
+[2026-12-19 15:24:14 +08:00] T094/T098 scheduled progress published on ws at b3e12b16. T094 18 log rows and exit states matched the previous snapshot.
+T095 WSL X_L13 533 ns (Rsl, PID 1201, 1607 warning lines) and F_L13 413 ns (Rsl, PID 1202, 626 warning lines). Four L12 runs at 800 ns with no matching process.
+No ready cards started during this read-only monitoring pass.
+
 [2026-12-19 15:19:37 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 58.156773564493463 ns (wall epoch step 24023, frame 58). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (wall epoch step 18004, frame 50).
 Both launches and shifted completion already handed off. Paired qualification awaits the 64 ns endpoint. No ready cards started in this T116-only pass. T114 retains priority.
 
@@ -94,5 +98,3 @@ T114 F L13 live at 258 ns, below refresh threshold. T115 X PID 58132 at 84.38195
 [2026-12-19 12:58:33 +08:00] T116 1219-H F 16-rank run live toward 64 ns, wall epoch 42.57157 ns, first budget row pending. F 15-rank run awaiting launch. T112/T115 X latest budget t_ns 85.99924/83.99988 ns, wall epochs 86.41504/84.38145 ns. T095 L13 X/F 524/405 ns and T114 mode C X/F 449/258 ns from crown logs.
 48 PLUTO ranks plus four 8-thread crown workers occupy 80 nominal slots for 64 physical cores. Host CPU sampled 66% of 128 logical CPUs. No imaging or benchmark workers observed.
 Monitor exit 10 for inactive T116 retry fixtures. No new actionable event, unacknowledged handoff, or ready T07 card at origin/ws 1a9e3664.
-
-[2026-12-19 12:44:12 +08:00] T116 ruling 1219-H pushed to ws 11ed1ff6. Symmetric final coverage within G-6C, MPI straddle verification pending. Latest epochs T115 X 84.375697791140311 ns and T112 X 86.38971964560524 ns. Review only, no cards started or jobs changed.
