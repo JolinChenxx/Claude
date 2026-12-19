@@ -1,3 +1,7 @@
+[2026-12-19 08:27:58 +08:00] T112 dryX_mC_G and T115 X restart running with 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.49753 respectively.
+T095/T114 four WSL crown workers at 505/390 ns (mode A X/F) and 427/248 ns (mode C X/F) from crown.log. No separate imaging or benchmark workers observed. Host CPU 69% (~44.2/64 physical-core equivalents).
+origin/ws 11cf2bf5. Monitor exit 0, no new actionable event, unacknowledged handoff or ready card.
+
 [2026-12-19 08:26:29 +08:00] T115 X MPI PID 58132 running at wall epoch 83.953317467280726 ns (step 46865).
 T114 mode C X/F at 427/247 ns. F remains below 262 ns and Dec 20 noon refresh is pending. T115 follow-ups wait for X and T114.
 T112 MPI PID 69836 running at wall epoch 84.47065 ns. Existing monitor remains active. No jobs launched.
@@ -104,5 +108,3 @@ This scheduled pass covered read-only T094 and T095 monitoring. No task cards we
 [2026-12-18 20:56:48 +08:00] T112 four unscored diagnostics running, X/F restarts waiting on CPU cap. Latest t_ns (ns): ctrlG 37.9988, dryF_pc_G 36.9991, dryX_mC_G 37.9988, dryX_pc_G 37.4989. T113 G-5 stencil and MPI endpoint wrappers pending.
 64 live PLUTO ranks, 0 imaging/benchmark workers, 4 T095 WSL crown workers. Host CPU 92% (58.9/64 normalized core equivalents).
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card.
-
-[2026-12-18 20:31:20 +08:00] T113 G-5A through G-5E committed and both PVTE builds passed; serial high-K endpoint passed. Interim report b858908d. Saved moving stencil probe scheduled; 16-rank endpoint waits behind cap-gated T112 restarts.
