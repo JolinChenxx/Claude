@@ -1,3 +1,7 @@
+[2026-12-19 09:58:23 +08:00] T112 dryX_mC_G and T115 X_restart_90 running with 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.99988.
+Four WSL crown workers, 8 threads each. Latest log times T095 X/F 512/396 ns and T114 mode C X/F 435/251 ns. No imaging or benchmark workers observed. Host CPU 10% (~6.4/64 physical-core equivalents).
+origin/ws ece2ff5a. Monitor exit 0. No ready T07 cards or new unacknowledged handoffs.
+
 [2026-12-19 09:56:29 +08:00] T115 X MPI PID 58132 running at wall epoch 84.261201213364998 ns (step 49159). F dump-17 comparison already handed off in bcff9dfb.
 T114 mode C X/F at 434/251 ns. F threshold 262 ns and Dec 20 noon refresh pending. No new T115 jobs.
 T112 MPI PID 69836 running at wall epoch 84.493140297483535 ns. Existing monitor retained.
@@ -104,5 +108,3 @@ Monitor exit 10 for unchanged T113 test budgets. No new actionable event, unackn
 [2026-12-19 01:25:07 +08:00] T094/T098 scheduled snapshot pushed in e3822c43. All 18 T094 final rows, log timestamps and job states are unchanged.
 T095 X_L13: 474 ns, 1463 warnings, Rsl PID 1201; F_L13: 368 ns, 604 warnings, Rsl PID 1202. All four L12 runs are at 800 ns with no matching process and 104, 0, 0 and 2 warnings in report order.
 Read-only monitoring; no cards or simulations started.
-
-[2026-12-18 23:43:15 +08:00] T113 Astra 1218-I confirmations, corrected restarted F pair, piston/ledger, same-build identity, Van Leer and replay audit under Task Scheduler. Corrected X PID 60780 at 83.37116 ns, step 46500; native uninterrupted exit 0 at step 293. Remaining launchers held by the 90% host cap.
