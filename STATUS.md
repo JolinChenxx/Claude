@@ -1,3 +1,5 @@
+[2026-12-19 08:08:51 +08:00] T115 independent review 1219-B pushed to ws 3205e0ba. Solid-pair cmax still enters CFL. Latest wall epochs T115 X 82.975635924616 ns and T112 X 84.465876805818851 ns. Review only, no new cards or job changes.
+
 [2026-12-19 07:58:06 +08:00] T115 piston qualification running (16 PLUTO ranks, no budget.csv yet). T112 dryX_mC_G (16 PLUTO ranks) latest budget t_ns 83.99967. Host CPU sampled at 11% (~7.0/64 physical-core equivalents). No imaging or benchmark workers observed.
 T095/T114 WSL crown workers: X_L13 503 ns, F_L13 389 ns, X_L13_mC 424 ns, F_L13_mC 246 ns (crown.log).
 Fetched origin/ws 3e35f178. No ready card or new handoff. Monitor exit 10 for T113 native split unchanged, with no new actionable event.
@@ -103,6 +105,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* c
 Monitor exit 0 on verification. No new actionable event or unacknowledged handoff found, and no ready T07* card.
 
 [2026-12-18 20:20:46 +08:00] T112 independent review 1218-H pushed to ws 12f755e1. Recommend stop and relaunch after MPI face and source guard fixes. Last budgets (ns) ctrlG 28.9994, dryX_mC_G 28.9997, dryF_pc_G 28.49857, dryX_pc_G 28.49857. Review only, no new cards or job changes.
-
-[2026-12-18 20:14:29 +08:00] T112 X and F restarts restaged with original T109 wall history, wall table, indexed restart inputs and verified extended tables. Scheduled launcher checks the 90% cap and publishes crossing or exit evidence per restart.
-2026-12-18 20:14:19.460507 X projected 123.4/128
