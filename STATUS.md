@@ -1,4 +1,6 @@
-﻿[2026-12-20 04:26:26 +08:00] T117 H matched reader PID 67308 verified through about 34.85 ns / 6328 intervals per rank. Residual 5.570e-16 and zero covered contributions. ws c5f6be1e. Restarts and control observer remain gated on reader. X 70180 and legacy 34348 untouched.
+﻿[2026-12-20 04:27:12 +08:00] T117 X PID 70180 at 84.478604108 ns, step 61810, frame 84. Complete RKL row step 61804 selected 8.351731752e-6 ns. Frames 85/86 and exit pending.
+
+[2026-12-20 04:26:26 +08:00] T117 H matched reader PID 67308 verified through about 34.85 ns / 6328 intervals per rank. Residual 5.570e-16 and zero covered contributions. ws c5f6be1e. Restarts and control observer remain gated on reader. X 70180 and legacy 34348 untouched.
 
 [2026-12-20 03:59:47 +08:00] T117 X restart, legacy control and H matched reader live on 48 PLUTO ranks. Latest budget.csv t_ns: 83.99985, 40.99972 and 30.99840, respectively.
 Host CPU sampled at 21% (13.44/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
@@ -86,7 +88,5 @@ Host CPU averaged 52.42% (33.55/64 physical-core equivalents). Four T095 WSL cro
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x or newer card.
 
 [2026-12-20 00:58:21 +08:00] T117 X PID 70180 at 84.438392983 ns, step 57577, frame 84. RKL step 57575 selected cap 1.093518785e-5 ns. Frames 85/86 pending, no exit or handoff.
-
-[2026-12-20 00:57:37 +08:00] T117 H writer PID 53408 verified through 30.004 ns; 3473 ring epochs, max remap 3.691e-16. F16 PID 75312 and F15 PID 74616 matched parent prefixes through 44.410/44.254 ns. ws cd5f4a73. Matched read, restarts and companion await writer. Legacy PID 34348 and X PID 70180 untouched.
 
 
