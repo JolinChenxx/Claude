@@ -1,3 +1,7 @@
+[2026-12-19 09:26:21 +08:00] T115 X MPI PID 58132 running at wall epoch 84.212076521753204 ns (step 48389). F dump-17 comparison already handed off in bcff9dfb.
+T114 mode C X/F at 431/250 ns. F threshold 262 ns and Dec 20 noon refresh pending. No new T115 jobs.
+T112 MPI PID 69836 running at wall epoch 84.48596040504674 ns. Existing monitor retained.
+
 [2026-12-19 09:22:06 +08:00] T094/T098 scheduled snapshot pushed to ws at ece2ff5a. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 508 ns (1557 warnings, Rsl PID 1201) and F_L13 reached 393 ns (617 warnings, Rsl PID 1202). All four L12 runs are at 800 ns with no matching solver PID. Warning counts are 104, 0, 0 and 2 in report order.
 Card execution was outside the scope of this scheduled read-only check.
@@ -100,7 +104,3 @@ T095 has four WSL crown workers. 81 Windows PLUTO ranks in the first snapshot, n
 Monitor exit 10 for historical T016r stall only. No new actionable event, unacknowledged handoff, or ready T07* card.
 
 [2026-12-18 23:23:39 +08:00] T113 independent review 1218-I pushed to ws e7c39634. Confirmed lower halo mirror fix from raw fluxes and fields. Latest saved DBLs (ns) T112/dryX_mC_G 59.99914, T112/dryF_pc_G 57.49932, T113/g5_mirror_restart_X 82.49864, T113/g5_mirror_restart_F 44.99939, T113/g5_mirror_restart_F_shift 44.99939. Review only, no new cards or job changes.
-
-[2026-12-18 23:22:21 +08:00] T094/T098 scheduled snapshot pushed in eb206a77. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
-T095 X_L13 reached 466 ns (1451 warnings, Rsl PID 1201) and F_L13 reached 363 ns (601 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
-This scheduled pass was limited to read-only monitoring. No task cards were started.
