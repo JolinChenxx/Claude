@@ -1,3 +1,7 @@
+[2026-12-19 23:29:46 +08:00] T115 diagnostic X post-phase and T117 qualification X active at 16 PLUTO ranks each. Latest budget.csv t_ns is 85.99869 ns for T115 and 83.99985 ns for T117.
+Host CPU averaged 70.9% (45.4/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
+
 [2026-12-19 23:23:53 +08:00] T117 audit 1219-M pushed d203e205. Hold 800 ns pending X, balance and fixture closure. Latest X epochs T117 84.414520202619684 ns and T115 86.46990283945965 ns. Review only, no other cards or jobs started.
 
 [2026-12-19 23:23:44 +08:00] T094/T095 read-only snapshots pushed in c8c5025a. T094 all 18 final rows and exit states unchanged.
@@ -76,5 +80,3 @@ T115 F comparison already handed off in bcff9dfb. No new jobs or cards started d
 [2026-12-19 20:29:14 +08:00] T115 diagnostic X and T117 qualification X live. Latest budget t_ns 83.99988 and 83.99985, respectively. Two T117 B-1 MPI fixtures live without budget.csv.
 64 Windows PLUTO ranks across 64 physical cores. Host CPU averaged 90.0% across three samples (57.6/64 core equivalents by utilization). No Windows imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
-
-[2026-12-19 20:28:44 +08:00] T117 B-1: six corrected piston cases exited 0. Coarse retreat MPI PIDs 54268/39216 live at 0.35966/0.16368 ns; comparison pending. Frozen executable hash confirmed. No handoff trigger.
