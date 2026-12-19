@@ -1,4 +1,6 @@
-﻿[2026-12-20 00:06:28 +08:00] T117 1219-M Gate 1 observer started: legacy write diagnostic 34348, F16 75312, F15 74616. ws f03d2ce7. Legacy latest sampled at 12.74 ns. Closure and identity pending. X MPI PIDs 70180 and 58132 live.
+﻿[2026-12-20 00:07:52 +08:00] T117 Gate 1 miss: real unfunded legacy ambient release at 17.257624114 ns, step 183. Handoff ws ee9addaf. Qualification continuation paused. Existing diagnostics 34348/75312/74616 and X PIDs 70180/58132 left running. 800 ns remains held.
+
+[2026-12-20 00:06:28 +08:00] T117 1219-M Gate 1 observer started: legacy write diagnostic 34348, F16 75312, F15 74616. ws f03d2ce7. Legacy latest sampled at 12.74 ns. Closure and identity pending. X MPI PIDs 70180 and 58132 live.
 
 [2026-12-19 23:59:31 +08:00] T115 diagnostic X post-phase and T117 qualification X each live at 16 PLUTO ranks. Latest budget.csv t_ns is 88.99825 ns for T115 and 83.99985 ns for T117.
 Host CPU averaged 13.3% (8.5/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
@@ -75,7 +77,5 @@ Dump-17 F already handed off in bcff9dfb. Monitor reported no new events. No new
 Scheduled read-only check of existing runs. Card execution was outside this pass.
 
 [2026-12-19 21:19:10 +08:00] T117 B-2 all eight masks verified. Reference advance M=16000 PID 75376 live; scored cases gated on both references. Switch/native and observed ledger checks passed, report ws 486e439f. Full-domain production balance remains open. Both X jobs untouched.
-
-[2026-12-19 21:11:00 +08:00] T117 annulus design 1219-K at ws a0dd2e34. B-2 registration proposed before runs. X latest wall epochs T115 85.057384427184189 ns and T117 84.363365618252274 ns. Design only, no other cards started or jobs changed.
 
 
