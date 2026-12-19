@@ -1,3 +1,5 @@
+﻿[2026-12-19 23:56:39 +08:00] T117 X PID 70180 live at 84.424827525 ns, step 56396, frame 84. RKL step 56391 selected cap 1.208080429e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live.
+
 [2026-12-19 23:32:03 +08:00] T115 X MPI PID 58132 live at wall epoch 86.48193890159969 ns, step 69036, frame 86. F comparison already handed off (bcff9dfb). No new T115 work started while X runs. T114 trigger (a) complete; noon refresh not due.
 
 [2026-12-19 23:31:07 +08:00] T117 X PID 70180 live at 84.416755280 ns, step 55747, frame 84. RKL step 55736 selected cap 1.282508720e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live.
@@ -76,5 +78,4 @@ Scheduled read-only check of existing runs. Card execution was outside this pass
 Host CPU averaged 83.8% over three samples (53.7/64 physical-core equivalents). No imaging or benchmark workers observed on Windows or WSL.
 Monitor exit 10 for historical T065 stall only. No new actionable event, unacknowledged handoff, or ready T07x card.
 
-[2026-12-19 20:57:13 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.49868194530417 ns, step 65177, frame 84. T117 X PID 70180 live.
-T115 F comparison already handed off in bcff9dfb. No new jobs or cards started during the live-X check. T114 threshold refresh is published and Dec 20 noon refresh retains priority.
+
