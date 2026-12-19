@@ -1,0 +1,63 @@
+--- a/main.c
++++ b/main.c
+@@ -112,6 +112,11 @@
+ 
+   data.Dts = &Dts;
+   Initialize (&data, &runtime, grd, &cmd_line);
++  printLog("T117_OWNER %d %d %d %d %d %.17g %.17g\n", prank,
++           grd->beg[IDIR]-grd->gbeg[IDIR], grd->end[IDIR]-grd->gbeg[IDIR],
++           grd->beg[JDIR]-grd->gbeg[JDIR], grd->end[JDIR]-grd->gbeg[JDIR],
++           grd->xl[IDIR][IBEG], grd->xr[IDIR][IEND]);
++
+ 
+ /* --------------------------------------------------------
+    0d. Initialize members of timeStep structure
+--- a/update_stage.c
++++ b/update_stage.c
+@@ -30,6 +30,14 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++
++static void frame63_bits(double x)
++{
++  unsigned long long u;
++  memcpy(&u, &x, sizeof u);
++  printLog(" %016llx", u);
++}
++
+ #include "lip_g.h"
+ #if EOS == PVTE_LAW
+ #include "lip_glue.h"
+--- a/update_stage.c
++++ b/update_stage.c
+@@ -263,6 +263,29 @@
+       { /* lipsim S-v1a step 1 (astra 1217-B F1): moving-wall piston flux at fluid|solid faces; identity for w = 0 */
+         extern void lip_wall_flux(const Sweep *, int, int, double, Grid *);
+         lip_wall_flux (&sweep, nbeg-1, nend, dt, grid);
++      if (g_stepNumber >= 26668 && g_dir == IDIR &&
++          grid->beg[JDIR]+g_j-JBEG-grid->gbeg[JDIR] == 10) {
++        for (int face = 19; face <= 22; ++face) {
++          int f = face + IBEG + grid->gbeg[IDIR] - grid->beg[IDIR];
++          if (f < nbeg-1 || f > nend) continue;
++          const double flags = (double)sweep.flag[f];
++          printLog("T117_FRAME63 %ld %d %d", g_stepNumber, g_intStage, face);
++          frame63_bits(g_time);
++          frame63_bits(dt);
++          frame63_bits(flags);
++          frame63_bits((double)sweep.flag[f+1]);
++          for (int n=0; n<NVAR; ++n) {
++            frame63_bits(sweep.stateL.v[f][n]);
++            frame63_bits(sweep.stateR.v[f][n]);
++            frame63_bits(sweep.stateL.u[f][n]);
++            frame63_bits(sweep.stateR.u[f][n]);
++            frame63_bits(sweep.flux[f][n]);
++          }
++          frame63_bits(sweep.press[f]);
++          printLog("\n");
++        }
++      }
++
+       }
+       #endif
+ 
