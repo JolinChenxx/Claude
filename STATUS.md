@@ -1,3 +1,5 @@
+[2026-12-19 17:56:16 +08:00] T117 X PID 70180 live at 84.160145 ns, step 47794, frame 84. Complete RKL audit row at 47791 selects cap 0.0001161098902 ns. Frames 85/86 pending; diagnostic X PID 58132 live. No launches or handoff.
+
 [2026-12-19 17:45:23 +08:00] T117 F 16x1 PID 58932 live at 44.941114 ns, step 15221. Shifted 15x1 still queued behind it. Next gates await both replay outcomes. Both X jobs remain live; no launch or handoff in this pass.
 
 [2026-12-19 17:28:45 +08:00] T115 diagnostic X and T117 requalification X/F are live. Latest budget t_ns: T115 X 83.99988, T117 X 83.99985, T117 inherited F 43.49965. T095 has four live WSL crown processes without budget.csv.
@@ -91,6 +93,3 @@ X/F L13 workers 6980/6982 were live at frozen 461/263 ns. Task Scheduler analysi
 
 [2026-12-19 15:09:26 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 57.197707763868252 ns (wall epoch step 23269, frame 57). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (wall epoch step 18004, frame 50).
 Both launches and shifted completion already handed off. Paired qualification awaits 64 ns. No cards started in this T116-only pass. T114 retains priority.
-
-[2026-12-19 15:05:10 +08:00] Shifted T116 F PID 44104 exited 0 at 50 ns, step 18004; handed off at ws bdb2528f. F PID 32116 live at 56.60372 ns. T115 X at 84.42026 ns, frame 84.
-T114 X/F mode C live at 460/262 ns. F has yet to pass the refresh trigger. No cards started in this status pass.
