@@ -1,4 +1,6 @@
-﻿[2026-12-20 02:25:58 +08:00] T117 H Cu probe PID 24684 exited 0; nonzero conservative Cu transfer on covers/releases in both parities, ws 59f2598e. Frozen writer PID 53408 at 40.407745433 ns, 26 transactions and no forbidden counters. Matched read, restarts and control ledger pending. X 70180 and legacy 34348 untouched.
+﻿[2026-12-20 02:26:57 +08:00] T117 X PID 70180 at 84.456851765 ns, step 59381, frame 84. RKL step 59368 selected 9.628758847e-6 ns. Frames 85/86 and exit pending.
+
+[2026-12-20 02:25:58 +08:00] T117 H Cu probe PID 24684 exited 0; nonzero conservative Cu transfer on covers/releases in both parities, ws 59f2598e. Frozen writer PID 53408 at 40.407745433 ns, 26 transactions and no forbidden counters. Matched read, restarts and control ledger pending. X 70180 and legacy 34348 untouched.
 
 [2026-12-20 02:00:52 +08:00] T117 X restart, legacy control, H writer and dump-8 Cu observer live (64 PLUTO ranks). Latest budget.csv t_ns: X 83.99985, legacy 33.49948, writer 37.49988, observer 20.49123.
 Host process CPU sample: 8.79/64 core equivalents. Four T095 WSL crown workers (X, F, X_mC, F_mC at 574, 444, 511, 290 ns in crown.log). No imaging or benchmark workers observed.
@@ -80,7 +82,5 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x
 [2026-12-19 23:23:44 +08:00] T094/T095 read-only snapshots pushed in c8c5025a. T094 all 18 final rows and exit states unchanged.
 T095 X_L13 PID 1201 (Rsl), step 564 at 10.1366 ns, 1702 warnings. F_L13 PID 1202 (Rsl), step 435 at 10.3691 ns, 648 warnings. The four listed L12 runs had no matching PID.
 This scheduled pass was limited to read-only monitoring.
-
-[2026-12-19 23:12:29 +08:00] T117 B-2.1 annulus passed all 12 ratios, scalar and ledger tests; report and handoff pushed in cf40920f. Full-domain production balance remains open. X MPI PIDs 70180 and 58132 live. Ordered fixture continuation finished.
 
 
