@@ -2204,3 +2204,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - G-6A/B/D, G-5 and inherited G, and B/E, restart and balance requalification;
   - then the fresh 800 ns ctrl and three dry arms, and the amendment F audit before scoring.
 - **Card T117.** Freeze the final build and launch X on it now (with rate audit). The T115 X stays as a diagnostic only. Run the shared-face test and the full requalification list. 800 ns waits for astra clearance.
+
+## 2026-12-19 17:00 T117: build frozen; final-build X launched; axial-cut fixture setup corrected
+- **Frozen build.** The final common build is frozen; source and binary hashes are in T117_report.md.
+- **X runs.** Final-build X (PID 70180, with the RKL rate audit) is running. T115 X (PID 58132) continues as a diagnostic only.
+- **Axial-cut fixture.** The inactive-face fixture's axial 1×2 layout exited at LipSource's full-z-column guard. That is by design: production uses radial cuts only (-dec N 1). This is a setup issue, not a miss. Following the T113 5A precedent, the axial-cut fixture runs source-free on all compared layouts. The radial (production-relevant) shared pair is compared in full.
