@@ -1,3 +1,5 @@
+[2026-12-19 18:17:44 +08:00] T117 F triplet and G-4 sampled endpoints passed, report pushed b575e85d. F15 MPI 70376 live at 44.229977496899643 ns, step 14791. Thin-static and piston batches staged behind prior gates. T117 X 70180 at 84.212117161726425 ns, frame 84; no handoff trigger.
+
 [2026-12-19 18:11:24 +08:00] T117 F16 58932 exited 0 at 46 ns; F15 70376 live at 43.78613 ns. Parallel triplet probes 37688/39804 started. Synthetic/saved/owner/trace and first B/E stages queued; ws 6d861ccf.
 T117 X 70180 live at 84.19786 ns, frame 84. Diagnostic X 58132 live. No handoff trigger.
 
@@ -90,7 +92,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready card
 
 [2026-12-19 15:26:51 +08:00] T115 X MPI PID 58132 live at 84.426748879010319 ns, wall epoch step 57047, frame 84. F comparison already handed off at bcff9dfb.
 T114 threshold refresh published at 8a7f87ea. T112 left under its existing monitor. No ready cards or new jobs started during this T115 monitoring pass.
-
-[2026-12-19 15:24:14 +08:00] T094/T098 scheduled progress published on ws at b3e12b16. T094 18 log rows and exit states matched the previous snapshot.
-T095 WSL X_L13 533 ns (Rsl, PID 1201, 1607 warning lines) and F_L13 413 ns (Rsl, PID 1202, 626 warning lines). Four L12 runs at 800 ns with no matching process.
-No ready cards started during this read-only monitoring pass.
