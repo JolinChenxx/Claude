@@ -178,4 +178,10 @@ Task Scheduler build PID 66416; fixture PID 56164 exited 0. Raw: `D:\sim_runs\T1
 
 Item 5 passed the staged checks. F uses a clean production build, with site-restricted source/outer rows and RK-stage audit output for the three requested coordinates. No numerical settings or limits changed. F stays unscored.
 
+### F launch — 2026-12-19 11:45 +08:00
+
+Task Scheduler `PlasmaPlume-T116-F-trajectories`: clean production MPI build PID 60284; dump-17 replay-off 16×1 PID 51076 targeting 64 ns, admitted at 96.45/128 logical CPUs. It passed the old 42.51152 ns abort point and reached 42.542604 ns (step 13445) at this check. Shifted 15×1 to 50 ns has staged inputs and is waiting for its own 90% admission check; its old checkpoint epoch is not progress.
+
+Both keep NEC_LIMIT=0, BD_ON=0 and the T113 dump-17 inputs. Audit sites: (9.75,0.125), (31.25,0.625) and (12.75,4.625) µm, with owner source and both RK stages traced. Raw runs: `D:\sim_runs\T116\f_1219f`. Neither trajectory is yet qualified. No 800 ns runs; T115 X remains running in frame 84.
+
 Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS and step selection. It records the global winning receiving cell, the face terms and fluxes, wall and limiter states, neighbours, and the proposed and selected steps. MPI/PVTE syntax check passed (compiler PID 32096). Runtime MPI checking and independent stencil reconstruction remain open pending an authorized run. The existing T115 X executable and run were left intact.
