@@ -1,3 +1,6 @@
+[2026-12-19 17:27:02 +08:00] T115 X MPI PID 58132 live at post-phase 84.458460051488615 ns, step 60172, frame 84. F dump-17 comparison already handed off.
+T114 Dec 20 noon refresh retains priority. No new jobs or unrelated ready cards started during this scoped pass.
+
 [2026-12-19 17:25:55 +08:00] T117 X PID 70180 live at post-phase 84.027286 ns, step 47051, frame 84. Latest complete RKL audit selects the cap. Frames 85/86 pending; no exit or handoff. Diagnostic X PID 58132 remains live. Observation only; no jobs started.
 
 [2026-12-19 17:23:31 +08:00] T094/T098 scheduled read-only snapshot pushed to ws 2f1e5918. T094 final rows and exit states unchanged across all 18 inspected runs.
@@ -92,6 +95,3 @@ Both launches already handed off. Final audit awaits the 16-rank endpoint. No ca
 [2026-12-19 14:58:59 +08:00] PlasmaPlume heartbeat. Five-sample host CPU average 83.3% (53.3/64 core-equivalents). 48 live Windows PLUTO ranks and four WSL crown workers. No imaging or benchmark workers observed.
 Latest budget t_ns: T112 dryX_mC_G 90.49928, T115 X restart 83.99988, T116 F 16-rank 55.49580 and shifted 15-rank exited 0 at 50. WSL crown logs: T095 X/F 531/412 ns and T114 mode C X/F 460/262 ns.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07* card.
-
-[2026-12-19 14:57:21 +08:00] T115 X MPI PID 58132 live at 84.418055532708081 ns, wall epoch step 56307, frame 84. Audited F comparison already handed off in bcff9dfb.
-T114 L13 X/F at 459/262 ns (WSL PIDs 6980/6982). F has reached the threshold; refresh requires passing it. Dec 20 noon refresh pending. No new cards or jobs started. T112 PID 69836 live.
