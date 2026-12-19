@@ -41,7 +41,8 @@ static const char *validate(void *context, const LipFloorState *state, double *t
 {
   Fixture *fixture = context;
   *temperature = *internal = state->u[LIP_FLOOR_ENERGY];
-  if (++fixture->calls == 7 && fixture->retry) return "forced near-end stage B";
+  const unsigned rejected_call = fixture->prefix ? 3+4*fixture->prefix_count : 7;
+  if (++fixture->calls == rejected_call && fixture->retry) return "forced near-end stage B";
   return *internal > 0.0 ? NULL : "invalid fixture energy";
 }
 
@@ -109,6 +110,31 @@ static int integrated(double H, const double *prefix, unsigned count, int tail,
   return 0;
 }
 
+static int tie_retry(double H, const double *prefix)
+{
+  const LipFloorState entry = {{1.0,0.25,0.0,0.0,1000.0}};
+  const double half = 0.5*(H-(prefix[0]+prefix[1]));
+  const double clean_prefix[] = {prefix[0],prefix[1],half};
+  Fixture retry = {.prefix=prefix,.prefix_count=2,.retry=1};
+  Fixture clean = {.prefix=clean_prefix,.prefix_count=3};
+  LipFloorProblem retry_problem = {&retry,H,1.0,validate,rates,record,NULL,fixed};
+  LipFloorProblem clean_problem = {&clean,H,1.0,validate,rates,record,NULL,fixed};
+  retry.tail_problem = &retry_problem;
+  clean.tail_problem = &clean_problem;
+  LipFloorResult result, baseline;
+  if (lip_floor_integrate(&retry_problem,&entry,&result) ||
+      lip_floor_integrate(&clean_problem,&entry,&baseline) ||
+      result.rejected != 1 || result.attempted != 5 || result.accepted != 4 ||
+      baseline.rejected || baseline.attempted != 4 || baseline.accepted != 4 ||
+      result.covered != baseline.covered || result.compensation != baseline.compensation ||
+      result.elapsed != H || result.transfer[LIP_FLOOR_LASER] != H ||
+      memcmp(result.state.u,baseline.state.u,sizeof result.state.u) ||
+      memcmp(result.transfer,baseline.transfer,sizeof result.transfer) ||
+      memcmp(retry.times,clean.times,sizeof retry.times)) return 1;
+  puts("rejected tie remainder: both clock words and accepted effects match clean halves");
+  return 0;
+}
+
 static int ties(void)
 {
   const double H = 0x1.6849b86a12b9dp-46;
@@ -121,6 +147,7 @@ static int ties(void)
   if (integrated(H,above,2,0,1,0.5,1) || integrated(H,above,2,1,1,0.5,2) ||
       integrated(H,below,2,0,-1,-0.5,3) || integrated(H,below,2,1,-1,-0.5,4) ||
       integrated(H,same,2,0,-1,-0.5,5) || integrated(H,same,2,1,-1,-0.5,6)) return 1;
+  if (tie_retry(H,above)) return 1;
   const double invalid[] = {nextafter(R,INFINITY),nextafter(R,0.0),R,R/2,NAN,0.0,DBL_TRUE_MIN};
   const int flags[] = {0,0,0,1,0,0,0};
   for (unsigned n=0;n<sizeof invalid/sizeof invalid[0];n++) {
