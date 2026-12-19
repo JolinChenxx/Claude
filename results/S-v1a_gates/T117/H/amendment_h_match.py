@@ -1,9 +1,10 @@
-﻿from collections import defaultdict
+from collections import defaultdict
 from fractions import Fraction
 import csv
 import json
 import math
 import struct
+import sys
 from amendment_h_audit import audit_epochs
 from amendment_h_table import ROOT, sha
 
@@ -20,8 +21,8 @@ def load_packets(path):
     return intervals
 
 def receipts(case,rank):
-    with (case/f"source_ledger_{rank}.csv").open(newline="") as f:
-        return list(csv.DictReader(f))
+    raw=(case/f"source_ledger_{rank}.csv").read_bytes().rsplit(b"\n",1)[0]
+    return list(csv.DictReader(raw.decode().splitlines()))
 
 def actual(row):
     return tuple(float(row[f"gas_packet_{q}"]) for q in ("mass","energy","pz"))
@@ -32,11 +33,11 @@ def compare(expected, observed):
     assert error<=1e-12,(expected,observed,error)
     return error
 
-def reconcile():
+def reconcile(live=False):
     writer=ROOT/"diagnostic_writer_46"
     reader=ROOT/"matched_reader_46"
     manifest=json.loads((ROOT/"sealed_diagnostic.json").read_text())["files"]
-    read_geometry,reader_epochs=audit_epochs(reader)
+    read_geometry,reader_epochs=audit_epochs(reader,terminal=not live)
     counts=dict(writer_calls=0,reader_calls=0,contributions=0,max_relative=0.,covered_contributions=0)
     for name,expected in manifest.items():
         assert sha(writer/name)==expected["sha256"]
@@ -51,7 +52,10 @@ def reconcile():
             counts["writer_calls"]+=1
         cursor=0
         elapsed=0.
-        for row in receipts(reader,rank):
+        reader_rows=receipts(reader,rank)
+        if live:
+            reader_rows=[row for row in reader_rows if int(row["step"])<max(reader_epochs)]
+        for row in reader_rows:
             end=elapsed+float(row["dt_s"])
             assert elapsed<end<=intervals[-1][1],(rank,row,end)
             terms=[[],[],[]]
@@ -77,10 +81,10 @@ def reconcile():
                 counts["max_relative"]=max(counts["max_relative"],compare(math.fsum(parts),observed))
             counts["reader_calls"]+=1
             elapsed=end
-    (ROOT/"diagnostic_overlap.json").write_text(json.dumps(counts,indent=2))
+    (ROOT/("diagnostic_overlap_live.json" if live else "diagnostic_overlap.json")).write_text(json.dumps(counts,indent=2))
     print(counts,flush=True)
     if counts["covered_contributions"]:
         print("Per-ring straddle provenance must also be verified before clearance.",flush=True)
 
 if __name__=="__main__":
-    reconcile()
+    reconcile(live="--live" in sys.argv)

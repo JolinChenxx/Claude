@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import csv, json, math, struct
 import numpy as np
 from amendment_h_audit import grid_axes
@@ -40,7 +40,8 @@ for line in raw.splitlines():
 header=struct.Struct("<4i")
 prefix=struct.Struct("<ddi")
 packet=struct.Struct("<iddd")
-target=max(epochs)-1
+terminal=(p/"outcome.json").exists() and json.loads((p/"outcome.json").read_text())["exit_code"]==0
+target=max(epochs) if terminal else max(epochs)-1
 common=None
 results=[]
 for rank in range(16):
@@ -82,6 +83,8 @@ for rank in range(16):
                 max_error=max(max_error,error)
             n_packet+=n
             n_empty+=not n
+        if terminal:
+            assert f.read(1)==b""
     if common is None:
         common=partition
     assert common==partition
@@ -89,5 +92,5 @@ for rank in range(16):
 report=dict(epochs=len(epochs),last_epoch=max(epochs),t_ns=epochs[max(epochs)][0],
             max_relative_ring_volume=maxv,max_remap=maxremap,packet_prefix_end_step=target,
             source_clock_end_s=sum(common[-1]),ranks=results)
-(ROOT/"writer_live_open_intervals.json").write_text(json.dumps(report,indent=2))
+(ROOT/("writer_terminal_open_intervals.json" if terminal else "writer_live_open_intervals.json")).write_text(json.dumps(report,indent=2))
 print(json.dumps(report))

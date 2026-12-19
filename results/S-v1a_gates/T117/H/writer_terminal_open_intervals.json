@@ -1,0 +1,123 @@
+{
+  "epochs": 13994,
+  "last_epoch": 13993,
+  "t_ns": 45.99846370108784,
+  "max_relative_ring_volume": 0.0,
+  "max_remap": 3.691e-16,
+  "packet_prefix_end_step": 13993,
+  "source_clock_end_s": 4.600000000000038e-08,
+  "ranks": [
+    {
+      "rank": 0,
+      "intervals": 13994,
+      "packets": 138894,
+      "empty": 332,
+      "max_relative": 4.579259554109435e-16
+    },
+    {
+      "rank": 1,
+      "intervals": 13994,
+      "packets": 16730,
+      "empty": 7012,
+      "max_relative": 3.835646042938338e-16
+    },
+    {
+      "rank": 2,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 3,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 4,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 5,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 6,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 7,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 8,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 9,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 10,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 11,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 12,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 13,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 14,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    },
+    {
+      "rank": 15,
+      "intervals": 13994,
+      "packets": 0,
+      "empty": 13994,
+      "max_relative": 0.0
+    }
+  ]
+}

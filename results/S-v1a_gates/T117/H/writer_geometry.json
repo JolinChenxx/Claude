@@ -1,0 +1,290 @@
+{
+  "epochs": 13994,
+  "max_relative_ring_volume_error": 0.0,
+  "max_remap": 3.691e-16,
+  "changes": [
+    {
+      "step": 181,
+      "time": 16.998081924899292,
+      "covers": 1,
+      "releases": 0,
+      "order": "source-first",
+      "frame": 17
+    },
+    {
+      "step": 183,
+      "time": 17.257624114430207,
+      "covers": 1,
+      "releases": 1,
+      "order": "source-first",
+      "frame": 17
+    },
+    {
+      "step": 194,
+      "time": 18.542424068634446,
+      "covers": 1,
+      "releases": 1,
+      "order": "hydro-first",
+      "frame": 19
+    },
+    {
+      "step": 196,
+      "time": 18.757169745829614,
+      "covers": 1,
+      "releases": 1,
+      "order": "hydro-first",
+      "frame": 19
+    },
+    {
+      "step": 343,
+      "time": 20.856316986762607,
+      "covers": 1,
+      "releases": 1,
+      "order": "source-first",
+      "frame": 21
+    },
+    {
+      "step": 356,
+      "time": 21.022979022466938,
+      "covers": 1,
+      "releases": 1,
+      "order": "hydro-first",
+      "frame": 21
+    },
+    {
+      "step": 369,
+      "time": 21.19361126150988,
+      "covers": 1,
+      "releases": 1,
+      "order": "source-first",
+      "frame": 21
+    },
+    {
+      "step": 446,
+      "time": 22.245749906922157,
+      "covers": 1,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 22
+    },
+    {
+      "step": 586,
+      "time": 24.14919867699793,
+      "covers": 2,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 24
+    },
+    {
+      "step": 587,
+      "time": 24.163697139570644,
+      "covers": 0,
+      "releases": 2,
+      "order": "source-first",
+      "frame": 24
+    },
+    {
+      "step": 596,
+      "time": 24.306453760993097,
+      "covers": 2,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 24
+    },
+    {
+      "step": 597,
+      "time": 24.32376237965259,
+      "covers": 0,
+      "releases": 2,
+      "order": "source-first",
+      "frame": 24
+    },
+    {
+      "step": 1642,
+      "time": 27.04731151919067,
+      "covers": 1,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 27
+    },
+    {
+      "step": 2649,
+      "time": 28.794602641362758,
+      "covers": 3,
+      "releases": 0,
+      "order": "source-first",
+      "frame": 29
+    },
+    {
+      "step": 2712,
+      "time": 28.891876317831915,
+      "covers": 0,
+      "releases": 3,
+      "order": "hydro-first",
+      "frame": 29
+    },
+    {
+      "step": 2759,
+      "time": 28.96418710392232,
+      "covers": 3,
+      "releases": 0,
+      "order": "source-first",
+      "frame": 29
+    },
+    {
+      "step": 2821,
+      "time": 29.059045062242966,
+      "covers": 0,
+      "releases": 3,
+      "order": "source-first",
+      "frame": 29
+    },
+    {
+      "step": 2866,
+      "time": 29.127699450458394,
+      "covers": 3,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 29
+    },
+    {
+      "step": 4980,
+      "time": 32.82718255894303,
+      "covers": 2,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 33
+    },
+    {
+      "step": 6874,
+      "time": 35.60022531684279,
+      "covers": 4,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 36
+    },
+    {
+      "step": 6896,
+      "time": 35.62546451299908,
+      "covers": 0,
+      "releases": 4,
+      "order": "hydro-first",
+      "frame": 36
+    },
+    {
+      "step": 7002,
+      "time": 35.76787177534291,
+      "covers": 4,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 36
+    },
+    {
+      "step": 7020,
+      "time": 35.792958977321874,
+      "covers": 0,
+      "releases": 4,
+      "order": "hydro-first",
+      "frame": 36
+    },
+    {
+      "step": 7121,
+      "time": 35.93540081909285,
+      "covers": 4,
+      "releases": 0,
+      "order": "source-first",
+      "frame": 36
+    },
+    {
+      "step": 7138,
+      "time": 35.96077780030682,
+      "covers": 0,
+      "releases": 4,
+      "order": "hydro-first",
+      "frame": 36
+    },
+    {
+      "step": 9935,
+      "time": 40.17544459690942,
+      "covers": 2,
+      "releases": 0,
+      "order": "source-first",
+      "frame": 40
+    },
+    {
+      "step": 13234,
+      "time": 44.46337168645536,
+      "covers": 2,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 44
+    },
+    {
+      "step": 13281,
+      "time": 44.52780354251857,
+      "covers": 6,
+      "releases": 0,
+      "order": "source-first",
+      "frame": 45
+    },
+    {
+      "step": 13863,
+      "time": 45.72803460572192,
+      "covers": 0,
+      "releases": 6,
+      "order": "source-first",
+      "frame": 46
+    },
+    {
+      "step": 13872,
+      "time": 45.7475318629456,
+      "covers": 6,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 46
+    },
+    {
+      "step": 13940,
+      "time": 45.895520905069596,
+      "covers": 0,
+      "releases": 6,
+      "order": "hydro-first",
+      "frame": 46
+    },
+    {
+      "step": 13948,
+      "time": 45.910845178411215,
+      "covers": 6,
+      "releases": 0,
+      "order": "hydro-first",
+      "frame": 46
+    }
+  ],
+  "terminal": [
+    13994.0,
+    46.0,
+    46.0,
+    0.0,
+    -18660.364006960946,
+    2080.9421691586385,
+    0.0,
+    0.0,
+    0.0,
+    58.0,
+    40.0,
+    0.0,
+    0.0,
+    0.0,
+    3.691e-16,
+    32.0,
+    1079999976.9375,
+    0.0,
+    0.0,
+    0.0,
+    58.4375,
+    35.375,
+    0.0,
+    0.0,
+    2.0
+  ]
+}
