@@ -1,4 +1,6 @@
-﻿[2026-12-20 06:56:56 +08:00] T117 H observer PID 20108 passed mask/identity to 35.15268 ns and balances to 35.16682 ns. First switch 44356 matched phase-1 rows/DBLs to 30.43326 ns. ws 75c77aca. Terminal checks and later restarts pending; X 70180 untouched.
+﻿[2026-12-20 06:57:32 +08:00] T117 X PID 70180 at 85.456883882 ns, step 65103, frame 85. Complete RKL step 65092 selected 4.129048635e-4 ns. Frame 85 archived in c19d7f7f. Frame 86 and exit pending.
+
+[2026-12-20 06:56:56 +08:00] T117 H observer PID 20108 passed mask/identity to 35.15268 ns and balances to 35.16682 ns. First switch 44356 matched phase-1 rows/DBLs to 30.43326 ns. ws 75c77aca. Terminal checks and later restarts pending; X 70180 untouched.
 
 [2026-12-20 06:39:30 +08:00] T115: verified published F and X handoffs. F trial internal energy -46.50272035 J/m3 on both layouts. X PID 58132 exited 0 at 90 ns, step 70777.
 T117 X PID 70180 wall epoch 84.812147195 ns. H control PID 20108 and switch restart PID 44356 live.
@@ -83,9 +85,5 @@ T114 threshold refresh delivered and noon refresh pending. No T115 jobs or ready
 [2026-12-20 03:27:35 +08:00] T117 X PID 70180 at 84.467893987 ns, step 60571, frame 84. RKL step 60552 selected 8.961776984e-6 ns. Frames 85/86 and exit pending.
 
 [2026-12-20 03:27:00 +08:00] T117 H writer PID 53408 exited 0 at 46 ns, sealed all 32 files; matched reader PID 67308 live at 23.527807413 ns. Early overlap checks pass. ws b8629bc9. Restarts/control ledger await reader; X 70180 and legacy 34348 untouched.
-
-[2026-12-20 03:24:15 +08:00] T094/T095 read-only snapshot at 03:23:05 +08:00 pushed to ws (d43cd84c). T094 final rows and exit codes unchanged.
-T095 X_L13 579 ns (PID 1201, 1757 u.x warnings) and F_L13 449 ns (PID 1202, 662 warnings) live. All four listed L12 runs end at 800 ns and have no active PID.
-Scheduled inspection only. No card started.
 
 
