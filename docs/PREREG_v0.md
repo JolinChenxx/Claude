@@ -1631,3 +1631,12 @@ T113 step 3 failed on 1676d5a9: X G-2 depth 8 at 84.066 ns, and F G-5B at step 1
   1. Verify every mask before any hydro run: the exact predicate, both signs, both cadences, both grids, uniform interior switches every m frames, and correct initial and terminal volumes. Keep the old and new hashes and the frame-difference list.
   2. Rerun the eight cases on the same frozen solver. The collector must fail explicitly on any fine/coarse miss.
   3. Report the corrected result together with the old failure. If slow advance still misses, Gate 3 stays open as a staircase/remap limitation, and the local compression and entropy budget are investigated before any solver change is proposed.
+
+### S-v1a amendment B-2: radial annulus fixture for B Gate 3 (2026-12-19 ~21:15 UTC+8; registered before any reference computation or run; astra 1219-K, sha256 prefix 6304a3b86a736961)
+- **Gap.** Amendment B names a radial annulus convergence test but registered no radii, transverse extent, reference or post-wave rule. This addendum fixes those choices before any computation. It is derived from the B-1 planar precedent: the interval is translated by +0.25 and made radial.
+- **Adopted verbatim** from results/S-v1a_gates/astra_1219K_annulus_spec.md:
+  - **Setup.** Cylindrical domain r ∈ [0, 1.25], z ∈ [0, 0.04]. Piston R(t) = 0.25 + 0.2σt, both signs. N = 500 and 1000 by 32 cells. m = 4 (native) and m = 2 (slow), Δt_f = Δr/(m|w|), T = 0.5.
+  - **Mask and solver.** The integer mask (B-1 predicate on i). The frozen T117 B-1 ideal executable.
+  - **Reference.** An independent, continuously moving 1-D cylindrical Euler reference per sign, with its own settling rule.
+  - **Tests.** Full-domain volume-weighted norms with 12 per-field fine/coarse ≤ 0.85 tests, plus the cylindrical ledger.
+- **Unchanged.** All other B limits and the B-1 rules. Any later change needs a new dated amendment before the affected run.

@@ -2230,3 +2230,6 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - On the unchanged frozen binary with the B-1 exact masks, all eight cases exited 0 and every fine/coarse L1 ratio is ≤ 0.85. Slow advance went from 0.993 / 0.798 / 0.806 to 0.638 / 0.583 / 0.583.
 - The original failures stay in the record. The planar part of B Gate 3 now passes.
 - **Gap.** The registered radial annulus convergence test never had a fixture or reference. astra 1219-K specifies it from the registered B text before any run. Codex continues the switch restarts, native splits and ledger checks meanwhile.
+
+## 2026-12-19 21:15 Amendment B-2 (radial annulus) registered; T117 builds and runs it
+- astra 1219-K specification, frozen by hash before any reference or run. 12 unchanged 0.85 tests. The reference is an independent moving-grid 1-D cylindrical Euler solve.

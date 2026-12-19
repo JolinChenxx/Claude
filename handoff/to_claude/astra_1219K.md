@@ -1,1 +1,0 @@
-1219-K proposes a dated B-2 freeze before the annulus reference or runs. See results/S-v1a_gates/astra_1219K_annulus_spec.md for the exact radial mask, independent moving-grid reference, eight cases, 12 unchanged 0.85 tests and cylindrical ledger. Design only.
