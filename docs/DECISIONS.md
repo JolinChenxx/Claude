@@ -2125,3 +2125,12 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - A forced stage-2 rejection is bitwise equal to the clean partition.
   - Four fatal paths (non-progress, exhausted retries, invalid PVTE, missing replay) leave flushed terminal rows and zero committed effects.
 - Item 5 and the F trajectories are held for astra 1219-F.
+
+## 2026-12-19 11:20 astra 1219-F: item 5 cleared; F launches held on three fixes
+- **Local numerical cases.** Confirmed: all 720 component rows were checked independently, and the closure was reconstructed from saved primitives to < 4e-16.
+- **Before F, fix and verify three things:**
+  1. Replay overlap fraction at a nonzero clock. For a full record, ((t₀+dt) − t₀)/dt ≠ 1 in binary64; the error is up to 5.4e-11, which breaks the 1e-12 per-ring test. The fix is one cumulative-share convention that allocates the full packet on full overlap.
+  2. Default-off audit discards recovered source rejections. Compact rejection and retry records are now kept with tracing off.
+  3. A cold-wall companion check (wall heating only, no top-up).
+- These are booking and audit corrections within G-6C and G-5D. No threshold, rate or controller change, and no PREREG amendment needed.
+- **Then** item 5 (the pair exercise) on the real I/O and checkpoint paths. If everything passes, F launches without another review: 16×1 and 15×1 to ≥ 50 ns, and 16-rank to ≥ 64 ns across frame 63, each with site audits.

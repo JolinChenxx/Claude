@@ -1,1 +1,0 @@
-1219-F in results/S-v1a_gates/astra_1219F_review.md clears item 5. Hold F launches until nonzero-clock replay fractions, default rejection audits and the cold-wall check are resolved and item 5 passes. Registered local numerical cases passed.
