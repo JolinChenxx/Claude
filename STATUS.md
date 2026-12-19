@@ -1,3 +1,6 @@
+[2026-12-19 12:37:06 +08:00] T116 1219-G compensated clock and corrected local gates passed. Corrected native replay checks running through Task Scheduler. F launcher waits for gates and the 90% cap.
+T114 F L13 at 257 ns, below refresh trigger. T115 X MPI 58132 live at 84.37246 ns, frame 84. T112 dryX MPI 69836 live at 85.99924 ns. No other ready card started during T116 verification.
+
 [2026-12-19 12:28:14 +08:00] T112 dryX_mC_G and T115 X_restart_90 live at budget t_ns 85.99924 and 83.99988 ns. T095 L13 X/F at 522/404 ns and T114 mode C X/F at 447/257 ns (crown.log).
 32 live PLUTO ranks and four 8-thread crown workers occupy 64/64 nominal physical-core slots. No imaging or benchmark workers observed.
 Monitor exit 10 for unchanged T116 fixture budgets (no live fixture workers). No new actionable event, unacknowledged handoff, or ready T07 card. Fetched ws cd0b8e4b.
@@ -96,6 +99,3 @@ T114 mode C X/F at 429/249 ns. F threshold 262 ns and Dec 20 noon refresh are pe
 T112 MPI PID 69836 running at wall epoch 84.478616619713904 ns. Existing monitor remains in place.
 
 [2026-12-19 08:54:02 +08:00] T115 independent G-6C design 1219-C pushed to ws 5c035c6d. Latest wall epochs T115 X 84.127172795469377 ns and T112 X 84.478056717968897 ns. Design only, no new cards or job changes.
-
-[2026-12-19 08:46 +08:00] T115 item 2 handed off at bcff9dfb: both audited F dump-17 replays reproduced the −46.50 J/m³ source failure. X PID 58132 still running, last checked at 84.091704 ns.
-T114 refresh priority retained. T112 dryX_mC_G PID 69836 remains monitored. No new production runs.
