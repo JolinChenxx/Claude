@@ -1,0 +1,1 @@
+1219-N HOLD Gate 1. Legacy release creates ambient gas and same-clock covers lose gas including Cu at step 340. Register the existing conservative table path with zero VOF for the ring-only writer, then requalify. See results/S-v1a_gates/astra_1219N_review.md.
