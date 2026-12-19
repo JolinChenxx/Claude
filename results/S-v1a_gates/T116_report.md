@@ -151,4 +151,14 @@ The independent verifier decoded real binary writer records, then reconciled fet
 
 The forced second-stage rejection produced exactly one identical owner discard/retry row with detailed tracing off and on (PIDs 34240 and 38452), and 191 accepted substeps per owner call. Physical and ledger outputs matched bitwise. The compact record includes trial stage, attempted U, global indices, elapsed and h; the owner ledger separates accepted/rejected and their endpoint/range counts. The detailed outer cell rows join stage records by step/time/RK/global cell and are accompanied by a separate commit marker. Raw audit fixtures: `D:\sim_runs\T116\g6c2_retry_audit`. No trajectory was launched.
 
+### 1219-F step 3 — cold-wall companion
+
+**Pass.** At the cold PVTE entry (ρ=1 kg/m³, Y=0.1, T≈200 K), Ts=T_FLOOR=293.15 K, with condensation and laser off, H=0.01τw=1.24499306224e−11 s. The local integrator and actual outer call both returned **200.92864527037941 K**; wall heat into gas was +615.95790091 J/m³, opposite target debit −1.20943051026e−16 J, and signed gas/target closure residual 1.06250e−29 J. At the target cell radiation was limited to zero; laser and material transfers were zero. No top-up to Ts occurred.
+
+| Partition | E₁ | E₂ | E₄ | E₈ |
+|---|---:|---:|---:|---:|
+| Cold-wall companion | 1.42568846e−5 | 3.55073197e−6 | 8.85924553e−7 | 2.21184483e−7 |
+
+Task Scheduler build PID 66416; fixture PID 56164 exited 0. Raw: `D:\sim_runs\T116\g6c2_cold_wall`.
+
 Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS and step selection. It records the global winning receiving cell, the face terms and fluxes, wall and limiter states, neighbours, and the proposed and selected steps. MPI/PVTE syntax check passed (compiler PID 32096). Runtime MPI checking and independent stencil reconstruction remain open pending an authorized run. The existing T115 X executable and run were left intact.

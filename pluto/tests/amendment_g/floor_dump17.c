@@ -289,6 +289,21 @@ static int run_local_rate_cases(const LipFloorPVTE *prototype)
   return 0;
 }
 
+int floor_cold_reference(const LipFloorPVTE *floor, const LipFloorState *entry, double interval,
+                         LipFloorResult *result, double *final_temperature)
+{
+  reset_fixture(floor,interval);
+  const LipFloorProblem problem = {&fixture,interval,0.0,lip_floor_pvte_validate,lip_floor_pvte_rates,
+                                   NULL,record_local_pair,NULL};
+  double entry_temperature, entry_internal, final_internal;
+  if (lip_floor_pvte_validate(&fixture.floor,entry,&entry_temperature,&entry_internal) ||
+      lip_floor_integrate(&problem,entry,result) ||
+      lip_floor_pvte_validate(&fixture.floor,&result->state,final_temperature,&final_internal))
+    return 1;
+  return dump17_reference(&fixture,entry,0.0,interval,result,*final_temperature,final_internal,
+                          entry_temperature,entry_internal);
+}
+
 int lip_floor_dump17_fixture(void)
 {
   LipFloorPVTE floor = {0};
