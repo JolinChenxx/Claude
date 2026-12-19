@@ -1,4 +1,6 @@
-﻿[2026-12-20 01:58:12 +08:00] T117 H writer PID 53408 verified through 37.61264 ns, step 8073. Cu-bearing released cell confirmed at source entry; short dump-8 remap observer queued (build PID 38704). ws cfd78120. Matched read and control balances pending. X 70180 and failed legacy diagnostic 34348 untouched.
+﻿[2026-12-20 01:58:53 +08:00] T117 X PID 70180 at 84.451346266 ns, step 58819, frame 84. RKL step 58805 selected 9.983214655e-6 ns. Frames 85/86 and exit pending.
+
+[2026-12-20 01:58:12 +08:00] T117 H writer PID 53408 verified through 37.61264 ns, step 8073. Cu-bearing released cell confirmed at source entry; short dump-8 remap observer queued (build PID 38704). ws cfd78120. Matched read and control balances pending. X 70180 and failed legacy diagnostic 34348 untouched.
 
 [2026-12-20 01:29:47 +08:00] T117 X restart, legacy control and Amendment H writer live across 48 PLUTO ranks. Latest budget.csv t_ns: X 83.99985 (wall epochs 84.44518), legacy 30.49909, H writer 33.99898. H reader and restarts pending.
 Host CPU averaged 8.69% (5.56/64 physical-core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
@@ -79,7 +81,5 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x c
 T114 threshold refresh is complete and the Dec 20 noon refresh retains priority. No new T115 jobs started while X is running.
 
 [2026-12-19 22:56:33 +08:00] T117 X PID 70180 running at 84.405111684 ns, step 54878, frame 84. RKL step 54874 selected cap 1.404974287e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live. No new milestone or handoff.
-
-[2026-12-19 22:41:18 +08:00] T117 B-2.1 both references certified at M=64000; retreat evidence pushed in 87db8ec3. Hydro batch running; MPI PIDs 31796, 47644, 58132, 59352, 70180 (including X PIDs 70180 and 58132). Observation runs and scoring pending.
 
 
