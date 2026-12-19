@@ -1,4 +1,6 @@
-﻿[2026-12-19 23:31:07 +08:00] T117 X PID 70180 live at 84.416755280 ns, step 55747, frame 84. RKL step 55736 selected cap 1.282508720e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live.
+[2026-12-19 23:32:03 +08:00] T115 X MPI PID 58132 live at wall epoch 86.48193890159969 ns, step 69036, frame 86. F comparison already handed off (bcff9dfb). No new T115 work started while X runs. T114 trigger (a) complete; noon refresh not due.
+
+[2026-12-19 23:31:07 +08:00] T117 X PID 70180 live at 84.416755280 ns, step 55747, frame 84. RKL step 55736 selected cap 1.282508720e-5 ns. Frames 85/86 and exit pending. T115 X PID 58132 live.
 
 [2026-12-19 23:30:00 +08:00] T117 1219-M literal frame-63 shared cut passed (48880/51884); ws 62a07e94. Four 16-rank synthetics dispatched after pass. Gate 1 observer pending. T117 X PID 70180 at 84.416357465 ns frame 84; T115 X PID 58132 live. 800 ns writer and reads held.
 
@@ -76,7 +78,3 @@ Monitor exit 10 for historical T065 stall only. No new actionable event, unackno
 
 [2026-12-19 20:57:13 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.49868194530417 ns, step 65177, frame 84. T117 X PID 70180 live.
 T115 F comparison already handed off in bcff9dfb. No new jobs or cards started during the live-X check. T114 threshold refresh is published and Dec 20 noon refresh retains priority.
-
-[2026-12-19 20:56:21 +08:00] T117 X PID 70180 live at 84.356075 ns, step 52008, frame 84. RKL audit at step 51999 selects cap 0.00002130563754 ns. Frames 85/86 pending; diagnostic PID 58132 live. No exit or handoff.
-
-
