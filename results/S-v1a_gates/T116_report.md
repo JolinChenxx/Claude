@@ -161,4 +161,11 @@ The forced second-stage rejection produced exactly one identical owner discard/r
 
 Task Scheduler build PID 66416; fixture PID 56164 exited 0. Raw: `D:\sim_runs\T116\g6c2_cold_wall`.
 
+### 1219-F item 5 — partial pair evidence
+
+- Native serial empty-stream smoke used an uninstrumented PLUTO main and actual writer, reader and checkpoint paths. Four empty records were contiguous. Matched read/write DBLs and native split/continuous DBLs matched bitwise at step 4. Final checkpoint sidecars were byte-identical within each read/write mode; the split writer's stream retained its prefix and matched the continuous stream. A preliminary output-cadence setup selected dump 0 and correctly failed on the already-advanced stream position; the corrected fixture saves checkpoints each step.
+- The active serial writer emitted 52 packets over four records. The analysis CSV had only the initial sample; the final native sidecar and per-call process ledger independently showed launched mass 1.052825656e−14 kg and evaporated gas credit 1.752224710e−22 kg, with exact agreement between the parcel debit and credited mass. Incident beam 2.593747383e−10 J closed to 2.58494e−25 J.
+- Matched and shifted active reads, with live back pressure toggled relative to the writer, matched independent ring/overlap packet mass, energy and axial impulse to relative 0 and 3.498e−16, respectively.
+- Task Scheduler PIDs: corrected native build 47428; continuous 37132/10944; split write 48492/17692; split read 28800/68224; active writer 40228; matched/shifted reads 71820/50424. Two-rank geometry/negative-case checks are scheduled; active forced retry and active checkpoint equivalence remain open. No F trajectory clearance.
+
 Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS and step selection. It records the global winning receiving cell, the face terms and fluxes, wall and limiter states, neighbours, and the proposed and selected steps. MPI/PVTE syntax check passed (compiler PID 32096). Runtime MPI checking and independent stencil reconstruction remain open pending an authorized run. The existing T115 X executable and run were left intact.
