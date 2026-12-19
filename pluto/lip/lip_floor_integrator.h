@@ -39,6 +39,7 @@ typedef struct {
   double transfer[LIP_FLOOR_ACCOUNTS];
   double elapsed, covered, min_internal, min_temperature;
   double compensation, last_start, last_h;
+  double tentative_covered, tentative_compensation;
   double max_removed_fraction, max_relative_removal;
   unsigned attempted, accepted, rejected, limited_stages;
 } LipFloorResult;
@@ -205,14 +206,26 @@ static inline const char *lip_floor_terminal(const LipFloorProblem *problem, con
   return reason;
 }
 
-static inline int lip_floor_advance_clock(double interval, double covered, double compensation,
-                                          double h, int last, double *next, double *next_error)
+static inline int lip_floor_coverage_ok(double interval, double covered)
 {
-  if (!(h > 0.0) || !isfinite(h) || h > interval-covered) return 0;
+  return fabs(covered-interval) <= 8.0*DBL_EPSILON*interval;
+}
+
+static inline const char *lip_floor_advance_clock(double interval, double covered, double compensation,
+                                                  double remaining, double h, int last,
+                                                  double *next, double *next_error)
+{
+  *next = *next_error = NAN;
+  if (!isfinite(interval) || !(covered >= 0.0 && covered < interval) ||
+      !isfinite(compensation) || !isfinite(remaining) || !(h > 0.0 && h <= remaining) ||
+      last != (h == remaining))
+    return "source time cannot advance";
   *next = covered;
   *next_error = compensation;
   lip_floor_sum(h,next,next_error);
-  return *next > covered && *next <= interval && (last || *next < interval);
+  if (!isfinite(*next) || !isfinite(*next_error)) return "source time cannot advance";
+  if (last) return lip_floor_coverage_ok(interval,*next) ? NULL : "source interval coverage";
+  return *next > covered && *next < interval ? NULL : "source time cannot advance";
 }
 
 static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
@@ -221,6 +234,7 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
   LipFloorResult result = {0};
   result.state = *entry;
   result.min_internal = result.min_temperature = INFINITY;
+  result.tentative_covered = result.tentative_compensation = NAN;
   double errors[LIP_FLOOR_ACCOUNTS] = {0};
   LipFloorRates last_rates = {0};
   LipFloorEuler last_update = {0};
@@ -242,9 +256,14 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
     const double gross = lip_floor_gross(&start,problem->laser);
     if (gross == 0.0 && start.removal == 0.0 && !problem->fixed_step) {
       double next, next_error;
-      if (!lip_floor_advance_clock(interval,result.covered,result.compensation,remaining,1,&next,&next_error))
-        return lip_floor_terminal(problem,"source time cannot advance",0,result.elapsed,remaining,
+      const char *clock_failure = lip_floor_advance_clock(interval,result.covered,result.compensation,
+                                                          remaining,remaining,1,&next,&next_error);
+      if (clock_failure) {
+        result.tentative_covered = next;
+        result.tentative_compensation = next_error;
+        return lip_floor_terminal(problem,clock_failure,0,result.elapsed,remaining,
                                    &result.state,&start,NULL,&result);
+      }
       result.last_start = result.elapsed;
       result.last_h = remaining;
       last_rates = start;
@@ -269,8 +288,14 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
     for (unsigned halvings=0; ; halvings++) {
       const int last = h == remaining;
       double next_covered, next_error;
-      if (!lip_floor_advance_clock(interval,result.covered,result.compensation,h,last,&next_covered,&next_error))
-        return lip_floor_terminal(problem,"source time cannot advance",0,result.elapsed,h,&result.state,&start,NULL,&result);
+      const char *clock_failure = lip_floor_advance_clock(interval,result.covered,result.compensation,
+                                                          remaining,h,last,&next_covered,&next_error);
+      if (clock_failure) {
+        result.tentative_covered = next_covered;
+        result.tentative_compensation = next_error;
+        return lip_floor_terminal(problem,clock_failure,0,result.elapsed,h,
+                                   &result.state,&start,NULL,&result);
+      }
       const double laser = last ? outer_laser - result.transfer[LIP_FLOOR_LASER] : h*problem->laser;
       LipFloorEuler first = {0}, second = {0};
       LipFloorState predictor, second_euler, candidate;
@@ -362,7 +387,7 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
       break;
     }
   }
-  if (fabs(result.covered-interval) > 8.0*DBL_EPSILON*interval)
+  if (!lip_floor_coverage_ok(interval,result.covered))
     return lip_floor_terminal(problem,"source interval coverage",0,result.last_start,result.last_h,
                               &result.state,&last_rates,&last_update,&result);
   *output = result;

@@ -244,3 +244,17 @@ Independent Python math.fsum reconstruction also yielded 0 ulps and positive len
 Reconstructing from the flushed row, the failing h equals binary64 H − covered. The tentative compensated update, covered + (h − compensation), rounds to 2.0000000000000009e-14 s, one ulp above H. The prospective no-overshoot guard rejects it before a third Euler attempt. This is a failure of the corrected coverage path on a previously valid replay fixture. No thresholds or settings were changed in response.
 
 Raw evidence: D:/sim_runs/T116/coverage_pair_geometry/straddle/ (floor_audit_0.csv, g_audit_0.csv, owner logs and outcome.json) and D:/sim_tools/T116/coverage_pairs.log. The gate-dependent F launcher recorded “coverage-pairs failed; F not launched.” Remaining pair cases were withheld. T115 X MPI PID 58132 was live at 84.37333231 ns (frame 84). T112 control MPI PID 69836 remained live beyond 84.10 ns. T114 F L13 PID 6982 was live at 257 ns, below its refresh trigger.
+
+### 1219-H final remainder at a rounding tie
+
+The integrator computes the binary64 remainder once per accepted prefix and reclassifies every retry using exact equality to that remainder. It rejects invalid lengths and requires strict compensated progress below H for shorter proposals. A full remainder uses the existing inclusive symmetric 8εH test, also retained before publication. On acceptance the raw head and compensation survive, including in a zero-RHS tail. Only logical elapsed becomes H. Terminal clock failures retain the computed tentative pair when available. Physics, tolerances and limits were unchanged.
+
+| Arithmetic gate | Corrected result |
+|---|---|
+| Positive and negative tie, active laser and zero-RHS tail | Three acceptances each. Heads +1/−1 ulp, compensation +½/−½ ulp, exact length sums +½/−½ ulp. Active laser reconciled its final share and the zero-RHS tails transferred zero. |
+| Positive remainder with stationary head | Active and zero-RHS runs accepted the last ulp once. Head H − 1 ulp and compensation −½ ulp, exact residual −½ ulp. |
+| True violations | Rejected both nextafter proposals, both inconsistent last flags, NaN, zero and nonfinal stagnation. The coverage predicate accepted H ± 11 ulps and rejected H ± 12. |
+| 536-term and archived partitions | 536 lengths gave head residual zero, exact −153/512 ulp. The old ordinary-prefix version gave −38 ulps. All 273 partitions per layout gave zero head residual. Exact archive signs were 264 above, 280 below, two equal, from −253/512 to +249/512 ulp. |
+| Near-end retry and zero-RHS regression | Accepted partition, clock and committed physics matched the clean retry control. Zero-RHS identity and closure passed. |
+
+Exact sums used Python Fraction on raw binary64 words from the scheduler fixture (PID 47692). The first test build hit MinGW's legacy printf format support, and the ANSI hex formatter also printed tiny nonzero values as zero. Raw binary64 output resolved the fixture reporting issue. Production arithmetic was the same in the passing rerun. Logs: D:/sim_tools/T116/clock_h.log and D:/sim_runs/T116/clock_1219h/lengths.log.

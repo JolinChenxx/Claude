@@ -172,6 +172,9 @@ static int lip_floor_record(void *context, const char *status, const char *reaso
                         "attempted=%u,accepted=%u,rejected=%u,last_s=%.17g,last_h=%.17g,LH=%.17g",
             interval,clock->covered,clock->compensation,clock->covered-interval,
             clock->attempted,clock->accepted,clock->rejected,clock->last_start,clock->last_h,outer_laser);
+    if (isfinite(clock->tentative_covered))
+      fprintf(floor_audit,",tentative_covered_s=%.17g,tentative_compensation_s=%.17g",
+              clock->tentative_covered,clock->tentative_compensation);
     fprintf(floor_audit,",rate_T=%.17g,rate_I=%.17g,rate_W=%.17g,rate_Q=%.17g,rate_D=%.17g,"
                         "rate_eps=%.17g,rate_wall_time=%.17g,rate_wall_gap=%.17g,rate_floor_I=%.17g,"
                         "rate_signed_D=%.17g,rate_eligible=%d",

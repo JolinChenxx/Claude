@@ -1,24 +1,40 @@
 #include "../../lip/lip_floor_integrator.h"
 #include <stdio.h>
+#include <stdint.h>
 
-static int partition(double H, const double *steps, unsigned count)
+static void print_bits(double value)
+{
+  uint64_t bits;
+  memcpy(&bits,&value,sizeof bits);
+  printf(" %08lx%08lx",(unsigned long)(bits>>32),(unsigned long)(bits&UINT32_MAX));
+}
+
+static int partition(double H, const double *steps, unsigned count, unsigned layout)
 {
   double covered = 0.0, compensation = 0.0;
+  printf("lengths %u",layout);
+  print_bits(H);
   for (unsigned n=0;n<count;n++) {
     const int last = n+1 == count;
-    const double h = last ? H-covered : steps[n];
+    const double remaining = H-covered;
+    const double h = last ? remaining : steps[n];
     double next, error;
-    if (!lip_floor_advance_clock(H,covered,compensation,h,last,&next,&error)) return 1;
+    if (lip_floor_advance_clock(H,covered,compensation,remaining,h,last,&next,&error)) return 1;
+    print_bits(h);
     covered = next;
     compensation = error;
   }
+  putchar('\n');
   return covered != H;
 }
 
 typedef struct {
   unsigned calls, count;
   int retry, zero_tail;
-  double times[4];
+  double times[536];
+  const double *prefix;
+  unsigned prefix_count;
+  LipFloorProblem *tail_problem;
 } Fixture;
 
 static const char *validate(void *context, const LipFloorState *state, double *temperature, double *internal)
@@ -36,14 +52,16 @@ static const char *rates(void *context, const LipFloorState *state, double tempe
   (void)state;
   out->temperature = temperature;
   out->internal_energy = internal;
-  out->radiation = fixture->zero_tail && internal >= 999.0 ? 10.0 : 0.0;
+  out->radiation = fixture->zero_tail == 1 && internal >= 999.0 ? 10.0 : 0.0;
   return NULL;
 }
 
 static double fixed(void *context, unsigned accepted, double elapsed)
 {
   Fixture *fixture = context;
-  (void)elapsed;
+  if (fixture->prefix)
+    return accepted < fixture->prefix_count ? fixture->prefix[accepted] :
+      fixture->tail_problem->interval-elapsed;
   return accepted == 0 ? 0.9375 : accepted == 1 && fixture->retry ? 0.0625 : 0.03125;
 }
 
@@ -55,9 +73,63 @@ static int record(void *context, const char *status, const char *reason, int sta
   (void)reason; (void)stage; (void)s; (void)state; (void)out;
   (void)update; (void)summary; (void)H; (void)laser;
   if (strcmp(status,"accepted-stage-0") == 0) {
-    if (fixture->count == 4) return 1;
+    if (fixture->count == 536) return 1;
     fixture->times[fixture->count++] = h;
   }
+  if (fixture->zero_tail && fixture->prefix && fixture->count == fixture->prefix_count &&
+      strcmp(status,"accepted-stage-1") == 0) fixture->tail_problem->fixed_step = NULL;
+  return 0;
+}
+
+static int integrated(double H, const double *prefix, unsigned count, int tail,
+                      int head_ulps, double compensation_ulps, unsigned label)
+{
+  const double u = nextafter(H,INFINITY)-H;
+  const LipFloorState entry = {{1.0,0.25,0.0,0.0,1000.0}};
+  Fixture fixture = {.prefix=prefix,.prefix_count=count,.zero_tail=tail ? 2 : 0};
+  LipFloorProblem problem = {&fixture,H,tail ? 0.0 : 1.0,validate,rates,record,NULL,fixed};
+  fixture.tail_problem = &problem;
+  LipFloorResult result;
+  const char *reason = lip_floor_integrate(&problem,&entry,&result);
+  if (reason) { printf("integration %u: %s\n",label,reason); return 1; }
+  if (result.elapsed != H || result.covered != H+head_ulps*u ||
+      result.compensation != compensation_ulps*u || result.accepted != count+1 ||
+      result.attempted != count+1-tail || result.rejected || fixture.count != count+1 ||
+      result.transfer[LIP_FLOOR_LASER] != problem.laser*H) return 1;
+  if (tail && (memcmp(result.state.u,entry.u,sizeof entry.u) ||
+               memcmp(result.transfer,(double[LIP_FLOOR_ACCOUNTS]){0},sizeof result.transfer))) return 1;
+  printf("lengths %u",label);
+  print_bits(H);
+  for (unsigned n=0;n<fixture.count;n++) print_bits(fixture.times[n]);
+  putchar('\n');
+  printf("integrated %u accepted=%u (head and compensation bits)",label,result.accepted);
+  print_bits(result.covered);
+  print_bits(result.compensation);
+  putchar('\n');
+  return 0;
+}
+
+static int ties(void)
+{
+  const double H = 0x1.6849b86a12b9dp-46;
+  const double u = nextafter(H,INFINITY)-H;
+  const double S = 0x1.0ae282a9205bep-46;
+  const double R = H-S;
+  const double above[] = {0x1.0a46bdb6d8d83p-47,0x1.0b7e479b67dfap-47};
+  const double below[] = {0x1.0a46bdb6d8d83p-47,0x1.0b7e479b67df8p-47};
+  const double same[] = {1.0000000000000002e-14,1.0e-14};
+  if (integrated(H,above,2,0,1,0.5,1) || integrated(H,above,2,1,1,0.5,2) ||
+      integrated(H,below,2,0,-1,-0.5,3) || integrated(H,below,2,1,-1,-0.5,4) ||
+      integrated(H,same,2,0,-1,-0.5,5) || integrated(H,same,2,1,-1,-0.5,6)) return 1;
+  const double invalid[] = {nextafter(R,INFINITY),nextafter(R,0.0),R,R/2,NAN,0.0,DBL_TRUE_MIN};
+  const int flags[] = {0,0,0,1,0,0,0};
+  for (unsigned n=0;n<sizeof invalid/sizeof invalid[0];n++) {
+    double next,error;
+    if (!lip_floor_advance_clock(H,S,-u/2,R,invalid[n],flags[n],&next,&error)) return 1;
+  }
+  for (int sign=-1;sign<=1;sign+=2)
+    if (!lip_floor_coverage_ok(H,H+sign*11*u) || lip_floor_coverage_ok(H,H+sign*12*u)) return 1;
+  puts("ties, true violations and symmetric predicate passed");
   return 0;
 }
 
@@ -66,7 +138,11 @@ int main(int argc, char **argv)
   const double H = 1.2874927488970705e-12;
   double steps[1024];
   for (unsigned n=0;n<536;n++) steps[n] = H/536.0;
-  if (partition(H,steps,536)) return 1;
+  if (ties() || partition(H,steps,536,536)) return 1;
+  double covered = 0.0, compensation = 0.0;
+  for (unsigned n=0;n<535;n++) lip_floor_sum(steps[n],&covered,&compensation);
+  lip_floor_sum(H-covered,&covered,&compensation);
+  if (integrated(H,steps,535,0,0,compensation/(nextafter(H,INFINITY)-H),537)) return 1;
   puts("536-term case: 0 ulps");
   if (argc != 2) return 1;
   FILE *file = fopen(argv[1],"r");
@@ -77,7 +153,7 @@ int main(int argc, char **argv)
   while ((parsed=fscanf(file,"%u%u%lf%u",&layout,&step,&interval,&count)) == 4) {
     if (count == 0 || count > 1024 || (layout != 15 && layout != 16)) return 1;
     for (unsigned n=0;n<count;n++) if (fscanf(file,"%lf",&steps[n]) != 1) return 1;
-    if (partition(interval,steps,count)) { printf("partition miss %u step %u\n",layout,step); return 1; }
+    if (partition(interval,steps,count,layout)) { printf("partition miss %u step %u\n",layout,step); return 1; }
     cases[layout-15]++;
   }
   if (parsed != EOF || fclose(file) || cases[0] != 273 || cases[1] != 273) return 1;
