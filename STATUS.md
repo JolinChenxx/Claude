@@ -1,3 +1,7 @@
+[2026-12-19 09:22:06 +08:00] T094/T098 scheduled snapshot pushed to ws at ece2ff5a. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
+T095 X_L13 reached 508 ns (1557 warnings, Rsl PID 1201) and F_L13 reached 393 ns (617 warnings, Rsl PID 1202). All four L12 runs are at 800 ns with no matching solver PID. Warning counts are 104, 0, 0 and 2 in report order.
+Card execution was outside the scope of this scheduled read-only check.
+
 [2026-12-19 09:01 +08:00] T116 G-6C local Heun/PVTE checkpoint pushed at 307df331; syntax check passed, outer transaction and §5 still pending. No T116 solver launched.
 T115 X PID 58132 running at last checked 84.149713 ns. T114 refreshes retain priority; F L13 last checked at 249 ns (<262). No new production runs.
 
@@ -100,7 +104,3 @@ Monitor exit 10 for historical T016r stall only. No new actionable event, unackn
 [2026-12-18 23:22:21 +08:00] T094/T098 scheduled snapshot pushed in eb206a77. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
 T095 X_L13 reached 466 ns (1451 warnings, Rsl PID 1201) and F_L13 reached 363 ns (601 warnings, Rsl PID 1202). All four L12 logs end at 800 ns with no matching processes and warning counts of 104, 0, 0 and 2 in report order.
 This scheduled pass was limited to read-only monitoring. No task cards were started.
-
-[2026-12-18 22:56:55 +08:00] T112 unscored diagnostics running. Latest budget t_ns: dryX_mC_G 56.99913, dryF_pc_G 56.49975. T113 saved moving stencil and MPI endpoint checks passed.
-T095 WSL crown X/F 465/362 ns and mode C X/F 386.9091/228.9444 ns (logs). 32 PLUTO ranks, 4 crown workers, 0 imaging/benchmark workers. Sampled host CPU 10% (6.4/64 core equivalents).
-Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card.
