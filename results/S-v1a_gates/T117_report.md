@@ -151,3 +151,17 @@ The frozen production native split task waits on the switch results. It compares
 - The eight scored runs and observation-only cylindrical ledger companion are queued behind certified references for both signs. The runner pins the B-1 ideal SHA, keeps the observation diff, checks DBL and wall epoch identity, and evaluates all 12 inequalities and scalar decisions with both the certified level and its predecessor. No scored annulus solver has launched.
 
 The advance reference completed M=16000 and 32000 with normalized step residuals at most 2.622e-12 and cumulative residuals at most 1.130e-12 through M=32000. The 32000-to-16000 comparison on the 500-cell grid gave density, radial velocity and pressure changes of 2.663e-5, 2.493e-5 and 2.743e-5, above their 1e-5, 1e-5 and 7.143e-6 bounds. There are zero consecutive refinements meeting all conditions at M=32000. The final registered level M=64000 (PID 61612) remains live. Even one passing comparison at that level cannot supply two consecutive passes. The registered sequence is continuing to its cap. Scored annulus cases have yet to launch.
+
+### B-2 result: reference inconclusive at the registered cap
+
+The advance reference completed M=64000 (PID 61612, exit 0, 102401 integration steps). Normalized maximum step and cumulative conservation residuals were 5.695e-12 and 1.443e-12. There were zero consecutive qualifying refinements at the cap.
+
+| M=64000 vs 32000 | Density | Radial velocity | Pressure |
+|---|---:|---:|---:|
+| 500-cell projected L1 change | 4.16812e-5 | 3.83220e-5 | 4.31362e-5 |
+| 1000-cell projected L1 change | 4.02124e-7 | 3.30612e-7 | 3.51651e-7 |
+| Registered bound | 1.00000e-5 | 1.00000e-5 | 7.14286e-6 |
+
+Window indices matched on both grids. The relative changes in impulse, work and shock speed were 4.323e-7, 4.323e-7 and 6.728e-6. The advance result is reference inconclusive under the registered two-consecutive-refinement rule. The reference task exited 1 on that criterion. The hydro task stopped at its reference-status guard before spawning any solver. The retreat reference, eight scored solver runs, reference sensitivity decisions, 12 scored L1 inequalities and cylindrical hydro ledgers remain unevaluated. Gate 3 stays open. Full-domain production balance remains an evidence gap. Frozen numerics and thresholds were unchanged.
+
+Raw reference evidence is in D:/sim_runs/T117/annulus_b2/ref_1_64000/ and scheduler logs are in D:/sim_tools/T117/annulus_b2.log and annulus_hydro.log.
