@@ -2148,3 +2148,10 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Missing output.** Dump 18 was not written, although dbl.out lists it, so there is no evolved field pair.
 - The failure is deterministic across layouts and closed safely (fail-closed).
 - **Next.** astra 1219-G diagnoses which coverage condition failed, whether it is a defect or stiffness, the minimal registered fix, and the missing DBL. No reruns until then.
+
+## 2026-12-19 12:30 astra 1219-G: F coverage failure is a two-clock arithmetic defect
+- **What failed.** The final compensated coverage check (|Σh − H| ≤ 8εH) at (10.25, 0.125) µm, with about 536 accepted steps and zero rejected. The cell was under strong wall cooling (H/τw ≈ 12, T 29,200 → 1,933 K) with PVTE admissible throughout.
+- **Cause.** The remainder H − elapsed used an ordinary running sum, while the coverage check used a compensated sum, so the ordinary sum's roundoff survives into the check. A deterministic 536-term counterexample gives −38 ulps. Using the compensated prefix gives 0 on all 273 archived calls in both layouts.
+- **Fix.** Use the compensated prefix for the remainder; limits and tolerance unchanged. This is an arithmetic repair within G-6C, so no amendment is needed. Terminal rows will carry the full coverage evidence, and 10.25 µm is added to the audit sites.
+- **Dump 18.** Not a failure: it was an inherited dbl.out line for 45.0 ns, which neither run reached.
+- **Codex.** Fix, add the 536-term, archived-partition, near-end-retry and zero-RHS-tail tests, rerun the affected checks, then relaunch the F trajectories if everything passes.

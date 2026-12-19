@@ -1,1 +1,0 @@
-T116 1219-G remains blocked. Both F layouts failed the final 8εH check at 10.25 µm (≈536 accepted inferred, zero rejected). Use the compensated prefix for H−s under G-6C, retain all limits and log the actual residual. Dump 18 predates launch in the copied index. See results/S-v1a_gates/astra_1219G_review.md.
