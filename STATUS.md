@@ -1,3 +1,6 @@
+[2026-12-19 14:19:23 +08:00] T116 1219-H live. F_16_64ns MPI PID 32116 at 50.625377381344805 ns (step 18416, frame 51) | F_15_50ns MPI PID 44104 at 47.951984848592588 ns (step 16661, frame 48).
+Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
+
 [2026-12-19 14:09:23 +08:00] T116 1219-H live. F_16_64ns MPI PID 32116 at 49.434790671047985 ns (step 17641, frame 49) | F_15_50ns MPI PID 44104 at 46.499337005421147 ns (step 15916, frame 46).
 Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
 
@@ -93,6 +96,3 @@ Monitor exit 0, no fresh events. No ready T07 cards or new handoffs since the pr
 [2026-12-19 11:22:06 +08:00] T094/T098 read-only snapshot pushed to ws aa51c681. All 18 T094 rows, log timestamps and exit states match the previous snapshot.
 T095 X_L13 at 517 ns (Rsl / 1201, 1574 warnings), F_L13 at 400 ns (Rsl / 1202, 620 warnings). All four requested L12 runs are at 800 ns with no solver PID.
 Card launches were outside the scope of this scheduled check.
-
-[2026-12-19 11:20 +08:00] T116 1219-F step 1 stopped: first real replay writer PID 34596 exited 1 before creating replay files. Handoff pushed at 3a048457; no later gates or F trajectories.
-T115 X PID 58132 remains in frame 84, 84.333500 ns. T114 retains priority.
