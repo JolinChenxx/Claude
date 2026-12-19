@@ -1,3 +1,5 @@
+﻿[2026-12-20 00:06:28 +08:00] T117 1219-M Gate 1 observer started: legacy write diagnostic 34348, F16 75312, F15 74616. ws f03d2ce7. Legacy latest sampled at 12.74 ns. Closure and identity pending. X MPI PIDs 70180 and 58132 live.
+
 [2026-12-19 23:59:31 +08:00] T115 diagnostic X post-phase and T117 qualification X each live at 16 PLUTO ranks. Latest budget.csv t_ns is 88.99825 ns for T115 and 83.99985 ns for T117.
 Host CPU averaged 13.3% (8.5/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
@@ -76,4 +78,4 @@ Scheduled read-only check of existing runs. Card execution was outside this pass
 
 [2026-12-19 21:11:00 +08:00] T117 annulus design 1219-K at ws a0dd2e34. B-2 registration proposed before runs. X latest wall epochs T115 85.057384427184189 ns and T117 84.363365618252274 ns. Design only, no other cards started or jobs changed.
 
-[2026-12-19 21:07:59 +08:00] T117 switch continuous 37340 and splits 11144/51796 exited 0; reversal continuous MPI 48656 live. Frozen native restart and balance tasks queued. Report ws 9aab701f. Annulus with astra; both X runs untouched.
+
