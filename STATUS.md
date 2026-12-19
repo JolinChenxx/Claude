@@ -1,3 +1,5 @@
+﻿[2026-12-20 06:37:36 +08:00] T117 X PID 70180 committed frame 85 at 84.500003731 ns step 64544; next epoch 64545 at 84.500011095 ns confirms full step. Eight switches, no creation/failed route/conversion/fallback. Frame 86 and 90 ns pending.
+
 [2026-12-20 06:30:03 +08:00] T117 X restart, H control observer and switch-before restart live on 48 PLUTO ranks. Latest budget.csv t_ns 83.99985, 31.49950 and 27.99917, respectively. X wall epoch t_ns 84.499369278023934.
 Host CPU sample 19% (12.16/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 10 for unchanged budgets on two completed 46 ns runs. No new actionable event, unacknowledged handoff, or ready card. origin/ws 6549f529.
@@ -88,4 +90,4 @@ Monitor exit 0 on verification. No new actionable event, unacknowledged handoff 
 T114 trigger (a) delivered. L13 crown samples X 517 ns and F 292 ns. Noon refresh remains pending, so no T115 jobs or ready card started.
 T117 X PID 70180, H writer PID 53408 and legacy PID 34348 live. T112 latest budget sample 98.5 ns. T117 no-progress event is from the earlier Cu-switch path.
 
-[2026-12-20 02:57:11 +08:00] T117 X PID 70180 at 84.462518719 ns, step 59981, frame 84. RKL step 59966 selected 9.279688852e-6 ns. Frames 85/86 and exit pending.
+
