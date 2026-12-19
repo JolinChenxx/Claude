@@ -27,6 +27,7 @@ def audit_epochs(folder, terminal=True):
     r,z=r_edges.mean(axis=1),z_edges.mean(axis=1)
     dr,dz=np.diff(r_edges,axis=1)[:,0],np.diff(z_edges,axis=1)[:,0]
     volume=dz[:,None]*(r*dr)[None,:]
+    total_volume=math.fsum(volume.ravel())
     crater=np.loadtxt(folder/"lip_tables/crater.txt")
     crown=np.loadtxt(folder/"lip_tables/crown.txt")
     columns=np.loadtxt(folder/"wall_epochs.log")
@@ -58,7 +59,7 @@ def audit_epochs(folder, terminal=True):
             previous=ring
             prior=row
         if previous is not None:
-            expected=math.fsum(volume[~previous])
+            expected=total_volume-math.fsum(volume[previous])
             relative=abs(row[16]-expected)/expected
             assert relative<=1e-12,(step,phase,row[16],expected)
             max_volume=max(max_volume,relative)
