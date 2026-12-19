@@ -1,3 +1,5 @@
+[2026-12-19 16:49:59 +08:00] T116 review 1219-I pushed to ws 189300a9. F trajectories pass with all 2,208 frame-63 site RK rows. T115 X latest epoch 84.449452105251467 ns. Review only, no other cards started or jobs changed.
+
 [2026-12-19 16:43:20 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 exited 0 at 64 ns (step 27481, frame 64). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (step 18004, frame 50).
 Final handoff afb7847f records missing frame 63 evidence. This pass was scoped to T116 and no other cards were started.
 
@@ -94,6 +96,3 @@ Both launches already handed off. No cards started in this T116-only pass. T114 
 
 [2026-12-19 14:05:18 +08:00] Status snapshot pushed to ws 0ce19dbd. Live T116 F 16/15 at 48.94566/45.89914 ns; T115 X at 84.40201 ns, frame 84; T114 mode C X/F at 454/260 ns.
 User requested a status-only pass. No jobs or cards started.
-
-[2026-12-19 13:59:56 +08:00] T116 1219-H F_16_64ns MPI PID 32116 live at 48.321493901627036 ns (step 16902) | F_15_50ns MPI PID 44104 live at 45.399531743561717 ns (step 15425)
-Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
