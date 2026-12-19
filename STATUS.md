@@ -1,3 +1,7 @@
+[2026-12-19 08:26:29 +08:00] T115 X MPI PID 58132 running at wall epoch 83.953317467280726 ns (step 46865).
+T114 mode C X/F at 427/247 ns. F remains below 262 ns and Dec 20 noon refresh is pending. T115 follow-ups wait for X and T114.
+T112 MPI PID 69836 running at wall epoch 84.47065 ns. Existing monitor remains active. No jobs launched.
+
 [2026-12-19 08:11 +08:00] T115 X restart PID 58132 at 83.207019 ns (step 46434); static, piston, frame-63 and full-bit identity gates passed. Follow-ups wait on X and T114 refresh duties.
 T114 F L13 WSL PID 6982 at 247 ns (<262 ns). T112 dryX_mC_G MPI PID 69836 at 83.99967 ns; threshold/exit monitor remains active. No new launches this pass.
 
@@ -102,7 +106,3 @@ This scheduled pass covered read-only T094 and T095 monitoring. No task cards we
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* card.
 
 [2026-12-18 20:31:20 +08:00] T113 G-5A through G-5E committed and both PVTE builds passed; serial high-K endpoint passed. Interim report b858908d. Saved moving stencil probe scheduled; 16-rank endpoint waits behind cap-gated T112 restarts.
-
-[2026-12-18 20:27:23 +08:00] T112 provisional diagnostics running. Latest budget t_ns (ns): ctrlG 30.9980, dryF_pc_G 30.4997, dryX_mC_G 30.4997, dryX_pc_G 30.4997. T113 G-5 implementation underway.
-64 live PLUTO ranks, 0 Windows imaging/benchmark workers, host CPU 55% (35.2/64 normalized core equivalents).
-Monitor exit 0 on verification. No new actionable event or unacknowledged handoff found, and no ready T07* card.
