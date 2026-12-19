@@ -1,4 +1,7 @@
-﻿[2026-12-20 02:26:57 +08:00] T117 X PID 70180 at 84.456851765 ns, step 59381, frame 84. RKL step 59368 selected 9.628758847e-6 ns. Frames 85/86 and exit pending.
+[2026-12-20 02:28:10 +08:00] T115 F and X handoffs verified on ws (bcff9dfb, f2674de5). F trial internal energy -46.50272035 J/m3 on both layouts. X MPI PID 58132 exited 0 at 90 ns.
+T117 X PID 70180 last reported at 84.45685 ns. No ready card started or T115 job launched. T114 threshold refresh delivered and noon refresh pending, so items 3-5 remain open.
+
+[2026-12-20 02:26:57 +08:00] T117 X PID 70180 at 84.456851765 ns, step 59381, frame 84. RKL step 59368 selected 9.628758847e-6 ns. Frames 85/86 and exit pending.
 
 [2026-12-20 02:25:58 +08:00] T117 H Cu probe PID 24684 exited 0; nonzero conservative Cu transfer on covers/releases in both parities, ws 59f2598e. Frozen writer PID 53408 at 40.407745433 ns, 26 transactions and no forbidden counters. Matched read, restarts and control ledger pending. X 70180 and legacy 34348 untouched.
 
@@ -78,9 +81,3 @@ Host CPU averaged 70.9% (45.4/64 physical-core equivalents). Four T095 WSL crown
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
 
 [2026-12-19 23:23:53 +08:00] T117 audit 1219-M pushed d203e205. Hold 800 ns pending X, balance and fixture closure. Latest X epochs T117 84.414520202619684 ns and T115 86.46990283945965 ns. Review only, no other cards or jobs started.
-
-[2026-12-19 23:23:44 +08:00] T094/T095 read-only snapshots pushed in c8c5025a. T094 all 18 final rows and exit states unchanged.
-T095 X_L13 PID 1201 (Rsl), step 564 at 10.1366 ns, 1702 warnings. F_L13 PID 1202 (Rsl), step 435 at 10.3691 ns, 648 warnings. The four listed L12 runs had no matching PID.
-This scheduled pass was limited to read-only monitoring.
-
-
