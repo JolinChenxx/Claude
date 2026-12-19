@@ -2171,3 +2171,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - 16×1 (PID 32116) has reached 43.889 ns (step 14512), past both earlier stopping points: the G-5B failure at 42.51 ns and the coverage failure at 42.84 ns.
 - Shifted 15×1 (PID 44104) was admitted at 13:12 and is at 42.834 ns.
 - Qualification of both runs is pending.
+
+## 2026-12-19 15:10 F 15×1 on G-6C completes 50 ns (exit 0)
+- Shifted 15×1 (PID 44104) reached exactly 50 ns at step 18004 and exited 0, writing new DBLs 18–20. This is the first S-v1a dump-17 F history to complete its gate time.
+- 16×1 is at 56.60 ns (frame 57), continuing to 64 ns across frame 63.
+- Paired qualification (common-time fields, site audits, ledgers) runs once 16×1 passes 50 ns and 64 ns. F_L13_mC is at exactly 262 ns, so the T114 trigger (a) is still pending.
