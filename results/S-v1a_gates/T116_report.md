@@ -288,3 +288,7 @@ Trajectory qualification is pending. Compare fields only using DBL binaries writ
 ### 2026-12-19 14:04 +08:00 status
 
 Latest post-phase wall epochs for the live 1219-H histories: F 16×1 (MPI PID 32116) at 48.945657401217566 ns, step 17320, frame 49. Shifted F 15×1 (MPI PID 44104) at 45.899140980504299 ns, step 15652, frame 46.
+
+### 2026-12-19 15:04 +08:00 status
+
+Shifted F 15×1 (MPI PID 44104) exited 0 at its terminal wall epoch of exactly 50 ns, step 18004, frame 50. The new history wrote DBLs 18–20, including dump 20 at the terminal epoch. F 16×1 (MPI PID 32116) remained live at a post-phase wall epoch of 56.603717951423519 ns, step 22784, frame 57. Paired qualification remains open.

@@ -18,3 +18,7 @@ L11/L12 data come from T104's `X_L11_mC`, `X_mC`, `F_L11_mC`, and `F_mC_crashed`
 ### 2026-12-19 14:04 +08:00 status
 
 Both WSL mode C runs are live. Latest crown.log solver samples are 454 ns for X_L13_mC (PID 6980) and 260 ns for F_L13_mC (PID 6982). The mode C logs provide sampled times without wall epochs or solver step numbers. F_L13_mC is below the 262 ns refresh trigger.
+
+### 2026-12-19 15:04 +08:00 status
+
+WSL X_L13_mC (PID 6980) and F_L13_mC (PID 6982) remain live. Latest complete crown.log samples are 460 ns and 262 ns, respectively. F is at the threshold and has yet to pass it. Trigger (a) remains pending.
