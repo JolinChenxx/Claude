@@ -1,3 +1,5 @@
+﻿[2026-12-20 02:56:35 +08:00] T117 H frozen writer PID 53408 verified live through 43.372821669 ns, 12351 source intervals and 136445 open-floor packets, max transfer reconciliation 4.580e-16. ws 3e594eb4. Seal/reader/restarts/control observer pending. X 70180 and legacy 34348 untouched.
+
 [2026-12-20 02:29:56 +08:00] T117 X restart, legacy control and Amendment H writer live (48 PLUTO ranks). Latest budget.csv t_ns: X 83.99985, legacy 35.49899, writer 40.49867.
 Host CPU sample: 47% (30.08/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or incoming handoff. No ready T07x card.
@@ -80,6 +82,4 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x
 
 [2026-12-19 23:30:00 +08:00] T117 1219-M literal frame-63 shared cut passed (48880/51884); ws 62a07e94. Four 16-rank synthetics dispatched after pass. Gate 1 observer pending. T117 X PID 70180 at 84.416357465 ns frame 84; T115 X PID 58132 live. 800 ns writer and reads held.
 
-[2026-12-19 23:29:46 +08:00] T115 diagnostic X post-phase and T117 qualification X active at 16 PLUTO ranks each. Latest budget.csv t_ns is 85.99869 ns for T115 and 83.99985 ns for T117.
-Host CPU averaged 70.9% (45.4/64 physical-core equivalents). Four T095 WSL crown workers active. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
+
