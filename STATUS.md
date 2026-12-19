@@ -1,3 +1,5 @@
+[2026-12-19 20:28:44 +08:00] T117 B-1: six corrected piston cases exited 0. Coarse retreat MPI PIDs 54268/39216 live at 0.35966/0.16368 ns; comparison pending. Frozen executable hash confirmed. No handoff trigger.
+
 [2026-12-19 20:27:54 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.493651180786898 ns, step 64484, frame 84. T117 X PID 70180 live.
 T115 F comparison already handed off in bcff9dfb. No new jobs or cards started during the live-X check. T114 threshold refresh is published and Dec 20 noon refresh retains priority.
 
@@ -80,5 +82,3 @@ T114 Dec 20 noon refresh retains priority. No new jobs or unrelated ready cards 
 [2026-12-19 17:23:31 +08:00] T094/T098 scheduled read-only snapshot pushed to ws 2f1e5918. T094 final rows and exit states unchanged across all 18 inspected runs.
 T095 WSL X_L13 at 542 ns (Rsl / 1201, 1626 warning lines); F_L13 at 418 ns (Rsl / 1202, 635). All four L12 logs end at 800 ns with no matching process.
 Ready cards were outside the scope of this scheduled observation.
-
-[2026-12-19 17:15:29 +08:00] T117 slab classified as regime property. Rollback, stage clocks and X cap audit passed; reported at ws 2139b71f. F 16x1 PID 58932 launched, 42.53615 ns; shifted queued behind it. Both X jobs remain live. T114 noon refresh retains priority.
