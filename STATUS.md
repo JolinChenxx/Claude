@@ -1,3 +1,6 @@
+[2026-12-19 13:19:27 +08:00] T116 1219-H both F runs live. Last wall epochs: MPI PID 32116 at 43.888973199947714 ns (step 14512) and MPI PID 44104 at 42.834252220234987 ns (step 13675). Shifted launch handoff pushed at 5ec43f55.
+No cards started in this T116-only pass. T114 retains priority.
+
 [2026-12-19 13:09:19 +08:00] T116 1219-H F 16-rank MPI PID 32116 live at wall epoch 43.312938167631501 ns. Shifted 15-rank F still awaits 90% CPU admission.
 No cards started in this T116-only pass. T114 retains priority.
 
@@ -91,7 +94,3 @@ T115 X PID 58132 at last sampled 84.284249 ns. Rate/dt report pushed f40939d2. T
 [2026-12-19 09:58:23 +08:00] T112 dryX_mC_G and T115 X_restart_90 running with 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.99988.
 Four WSL crown workers, 8 threads each. Latest log times T095 X/F 512/396 ns and T114 mode C X/F 435/251 ns. No imaging or benchmark workers observed. Host CPU 10% (~6.4/64 physical-core equivalents).
 origin/ws ece2ff5a. Monitor exit 0. No ready T07 cards or new unacknowledged handoffs.
-
-[2026-12-19 09:56:29 +08:00] T115 X MPI PID 58132 running at wall epoch 84.261201213364998 ns (step 49159). F dump-17 comparison already handed off in bcff9dfb.
-T114 mode C X/F at 434/251 ns. F threshold 262 ns and Dec 20 noon refresh pending. No new T115 jobs.
-T112 MPI PID 69836 running at wall epoch 84.493140297483535 ns. Existing monitor retained.
