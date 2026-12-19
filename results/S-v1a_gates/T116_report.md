@@ -184,4 +184,6 @@ Task Scheduler `PlasmaPlume-T116-F-trajectories`: clean production MPI build PID
 
 Both keep NEC_LIMIT=0, BD_ON=0 and the T113 dump-17 inputs. Audit sites: (9.75,0.125), (31.25,0.625) and (12.75,4.625) µm, with owner source and both RK stages traced. Raw runs: `D:\sim_runs\T116\f_1219f`. Neither trajectory is yet qualified. No 800 ns runs; T115 X remains running in frame 84.
 
+The shifted 15×1 run was subsequently admitted at 114.63/128 projected (89.56%): MPI PID 72140. At the next check, 15×1 reached 42.512766 ns (step 13421) and 16×1 reached 42.579669 ns (step 13473). Both passed the old abort point and remained live.
+
 Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS and step selection. It records the global winning receiving cell, the face terms and fluxes, wall and limiter states, neighbours, and the proposed and selected steps. MPI/PVTE syntax check passed (compiler PID 32096). Runtime MPI checking and independent stencil reconstruction remain open pending an authorized run. The existing T115 X executable and run were left intact.
