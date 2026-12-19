@@ -1,3 +1,7 @@
+[2026-12-19 11:28:34 +08:00] T112 dryX_mC_G and T115 X_restart_90 live, 16 PLUTO ranks each. Latest budget t_ns 85.49994 and 83.9988 ns. T095 X/F at 518/401 ns and T114 mode C X/F at 442/254 ns (crown.log). T116 replay writer failure already handed off.
+32 PLUTO ranks plus four 8-thread crown workers occupy 64/64 nominal physical-core slots. Host CPU sampled 42% of 128 logical CPUs. No imaging or benchmark workers observed.
+Monitor exit 0, no fresh events. No ready T07 cards or new handoffs since the previous heartbeat. origin/ws aa51c681.
+
 [2026-12-19 11:22:06 +08:00] T094/T098 read-only snapshot pushed to ws aa51c681. All 18 T094 rows, log timestamps and exit states match the previous snapshot.
 T095 X_L13 at 517 ns (Rsl / 1201, 1574 warnings), F_L13 at 400 ns (Rsl / 1202, 620 warnings). All four requested L12 runs are at 800 ns with no solver PID.
 Card launches were outside the scope of this scheduled check.
@@ -97,7 +101,3 @@ Fetched origin/ws at 3e35f178. No ready card or new unacknowledged handoff. Moni
 
 [2026-12-19 07:25 +08:00] T115 G-6AB/D pushed at 3e35f178. G-6A serial/16 rank gates passed, as did 9,409 active flux/timestep records. Task Scheduler qualification PID 38608 is running; X 90 ns restart is conditional on the remaining gates.
 T114 refreshes remain scheduled; F L13 last observed 245 ns. T112 dryX_mC_G MPI PID 69836 remains at 83.99967 ns; existing monitor checks 84.10 ns or exit. No 800 ns launches.
-
-[2026-12-19 07:22:37 +08:00] T094/T098 read-only check pushed to ws efea177f. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
-T095 WSL X_L13 at 501 ns (Rsl / 1201, 1530 warnings); F_L13 at 387 ns (Rsl / 1202, 613 warnings). All four requested L12 runs are at 800 ns with no solver PID.
-Card execution was outside this scheduled read-only check.
