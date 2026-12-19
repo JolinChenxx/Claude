@@ -1,3 +1,6 @@
+[2026-12-19 14:29:17 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 52.301574139461941 ns (step 19526, frame 52) | F_15_50ns MPI PID 44104 live at 49.518133111773118 ns (step 17695, frame 50).
+Both launches already handed off. No cards started in this T116-only pass. T114 retains priority.
+
 [2026-12-19 14:29:02 +08:00] PlasmaPlume heartbeat. Host CPU averaged 57.6% over five samples (36.8/64 core-equivalents). 63 Windows PLUTO ranks and four WSL crown workers live. No imaging or benchmark workers observed.
 Budget t_ns: T112 dryX_mC_G 87.99847, T115 X restart 83.99988, T116 F 16/15 ranks 51.99867/48.99879. WSL crown logs: T095 X/F 530/410 ns, T114 mode C X/F 457/260 ns.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07* card.
@@ -92,6 +95,3 @@ T114 retains priority with its F threshold and Dec 20 noon refresh pending. T112
 
 [2026-12-19 11:48:25 +08:00] T115 X PID 58132 running at wall epoch 84.349542715199746 ns (step 51955). Dump-17 F comparison already acknowledged in e766c40d.
 T114 L13 X/F at 444/255 ns, with F below 262 ns and the Dec 20 noon refresh pending. No new T115 jobs. T112 PID 69836 remains live.
-
-[2026-12-19 11:46 +08:00] T116 writer fixed, 1219-F local/pair checks passed. Clean F 16×1 PID 51076 at 42.579669 ns and 15×1 PID 72140 at 42.512766 ns; both past previous abort. Launch handoff fafa66be; outcome monitor scheduled.
-T115 X PID 58132 still running in frame 84. T114 retains priority; no 800 ns runs.
