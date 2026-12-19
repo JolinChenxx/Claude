@@ -284,3 +284,7 @@ All corrected checks passed. Windows Task Scheduler `PlasmaPlume-T116-verify-H` 
 Both F runs were live at 2026-12-19 13:19:27 +08:00. The last recorded wall epochs were MPI PID 32116 at 43.888973199947714 ns (step 14512) and MPI PID 44104 at 42.834252220234987 ns (step 13675).
 
 Trajectory qualification is pending. Compare fields only using DBL binaries written by the new histories. No 800 ns run launched.
+
+### 2026-12-19 14:04 +08:00 status
+
+Latest post-phase wall epochs for the live 1219-H histories: F 16×1 (MPI PID 32116) at 48.945657401217566 ns, step 17320, frame 49. Shifted F 15×1 (MPI PID 44104) at 45.899140980504299 ns, step 15652, frame 46.

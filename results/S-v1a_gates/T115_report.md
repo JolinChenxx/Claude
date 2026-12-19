@@ -41,3 +41,7 @@ Task Scheduler MPI PIDs: 16 ranks 67520 (projected 68.69/128), 15 ranks 39188 (7
 ### X progress and rate — 2026-12-19 10:05 +08:00
 
 MPI PID 58132 remained live. The completed geometry epoch advanced from 84.270987024 ns (step 49362, 10:04:23.75) to 84.272665802 ns (step 49399, 10:05:52.23): **0.0683 ns/h** over the sampled 88.47 s. That interval averaged **4.54e−5 ns/step**; the latest explicit solver dt was **5.5494e−5 ns** at step 49000. At the sampled rate the remaining 5.7273 ns would take about **84 hours**, not a completion forecast: dt fell from 9.8788e−5 ns at step 48000, and both step size and throughput can change.
+
+### 2026-12-19 14:04 +08:00 status
+
+T115 X (MPI PID 58132) is live. Latest post-phase wall epoch is 84.402007124562971 ns, step 55060, frame 84. Frame 85 at 84.5 ns has not been reached.

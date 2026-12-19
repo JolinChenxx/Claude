@@ -14,3 +14,7 @@ The X composite uses `scripts/composite_4e2.py`, T101 C0 band-b emission and C0 
 Task Scheduler wrapper PID 71880; X renderer PID 35520; exit 0. Projected host use at admission was 42.84 of 128 logical CPUs (33.5%). No solvers were launched, stopped, or restarted. T112 dryX_mC_G (MPI PID 69836) remains below 84.10 ns; its latest budget row is 83.99967 ns.
 
 L11/L12 data come from T104's `X_L11_mC`, `X_mC`, `F_L11_mC`, and `F_mC_crashed` directories. L13 crown/ledger inputs were frozen from WSL `~/runs/T095/{X,F}_L13_mC` for this delivery.
+
+### 2026-12-19 14:04 +08:00 status
+
+Both WSL mode C runs are live. Latest crown.log solver samples are 454 ns for X_L13_mC (PID 6980) and 260 ns for F_L13_mC (PID 6982). The mode C logs provide sampled times without wall epochs or solver step numbers. F_L13_mC is below the 262 ns refresh trigger.
