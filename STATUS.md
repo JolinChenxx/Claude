@@ -1,3 +1,6 @@
+[2026-12-19 11:56:07 +08:00] T115 X PID 58132 live at completed wall epoch 84.353326654841851 ns (step 52135). Dump-17 F comparison already handed off.
+T114 retains priority with its F threshold and Dec 20 noon refresh pending. T112 PID 69836 live. No new T115 jobs or ready-card starts.
+
 [2026-12-19 11:48:25 +08:00] T115 X PID 58132 running at wall epoch 84.349542715199746 ns (step 51955). Dump-17 F comparison already acknowledged in e766c40d.
 T114 L13 X/F at 444/255 ns, with F below 262 ns and the Dec 20 noon refresh pending. No new T115 jobs. T112 PID 69836 remains live.
 
@@ -98,5 +101,3 @@ T114 F L13 WSL PID 6982 at 247 ns (<262 ns). T112 dryX_mC_G MPI PID 69836 at 83.
 T095/T114 WSL crown workers: X_L13 503 ns, F_L13 389 ns, X_L13_mC 424 ns, F_L13_mC 246 ns (crown.log).
 Fetched origin/ws 3e35f178. No ready card or new handoff. Monitor exit 10 for T113 native split unchanged, with no new actionable event.
 
-[2026-12-19 07:55:38 +08:00] T115 qualification running on 109C. mirror_piston_ret_1000_slow MPI PID 59332, qualification runner PID 38608. X restart has yet to launch.
-Exact identity fixture confirms 9,409 records and one timestep bitwise identical. No ready card found. T112 exit and threshold reporting remain with its existing monitor.
