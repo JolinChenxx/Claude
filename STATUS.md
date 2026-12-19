@@ -1,3 +1,7 @@
+[2026-12-19 09:28:37 +08:00] T112 dryX_mC_G and T115 X_restart_90 running with 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.99988.
+Four WSL crown workers, 8 threads each. Latest logged times T095 X/F 509/394 ns and T114 mode C X/F 432/250 ns. No imaging or benchmark workers observed. Host CPU 8% (~5.1/64 physical-core equivalents).
+origin/ws ece2ff5a. Monitor exit 0 on verification. No ready T07 cards or new unacknowledged handoffs.
+
 [2026-12-19 09:26:21 +08:00] T115 X MPI PID 58132 running at wall epoch 84.212076521753204 ns (step 48389). F dump-17 comparison already handed off in bcff9dfb.
 T114 mode C X/F at 431/250 ns. F threshold 262 ns and Dec 20 noon refresh pending. No new T115 jobs.
 T112 MPI PID 69836 running at wall epoch 84.48596040504674 ns. Existing monitor retained.
@@ -102,5 +106,3 @@ Read-only monitoring; no cards or simulations started.
 [2026-12-18 23:33:28 +08:00] T112 diagnostics running. Latest budget t_ns dryX_mC_G 61.49994, dryF_pc_G 58.99927. T113 G5 checks in progress, native uninterrupted budget 19.99980 ns.
 T095 has four WSL crown workers. 81 Windows PLUTO ranks in the first snapshot, no imaging or benchmark workers identified. Sampled CPU 99.9% (64.0/64 core equivalents).
 Monitor exit 10 for historical T016r stall only. No new actionable event, unacknowledged handoff, or ready T07* card.
-
-[2026-12-18 23:23:39 +08:00] T113 independent review 1218-I pushed to ws e7c39634. Confirmed lower halo mirror fix from raw fluxes and fields. Latest saved DBLs (ns) T112/dryX_mC_G 59.99914, T112/dryF_pc_G 57.49932, T113/g5_mirror_restart_X 82.49864, T113/g5_mirror_restart_F 44.99939, T113/g5_mirror_restart_F_shift 44.99939. Review only, no new cards or job changes.
