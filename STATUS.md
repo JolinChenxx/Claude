@@ -1,3 +1,5 @@
+[2026-12-19 21:07:59 +08:00] T117 switch continuous 37340 and splits 11144/51796 exited 0; reversal continuous MPI 48656 live. Frozen native restart and balance tasks queued. Report ws 9aab701f. Annulus with astra; both X runs untouched.
+
 [2026-12-19 20:59:15 +08:00] T117 B-1 passes. Next radial annulus needs fixture/reference; prior switch restart runner staged without launch. Report ws e605c397. Both X jobs untouched; no handoff trigger.
 
 [2026-12-19 20:59:01 +08:00] T115 diagnostic X and T117 qualification X live, 16 Windows PLUTO ranks each. Latest budget t_ns 83.99988 and 83.99985, respectively.
@@ -79,6 +81,3 @@ T117 X 70180 live at 84.19786 ns, frame 84. Diagnostic X 58132 live. No handoff 
 [2026-12-19 17:59:08 +08:00] T115 diagnostic X and T117 requalification X live. Latest budget t_ns 83.99988 and 83.99985, respectively. T117 F 16x1 finished at 46 ns and the runner advanced to shifted F 15x1 (budget pending, wall epoch 42.979955875395092 ns). Four WSL crown workers live without budget.csv.
 47 Windows PLUTO ranks. No imaging or benchmark workers observed. Host CPU averaged 17.9% across three samples (11.5/64 physical-core equivalents).
 Monitor exit 10 reflects inactive T117 fixtures. The F 16x1 completion was queued to the main thread. No new handoffs or ready T07x cards.
-
-[2026-12-19 17:57:12 +08:00] T115 X MPI PID 58132 live at post-phase 84.465210086125126 ns, step 60927, frame 84. F comparison already handed off.
-Items 3–5 deferred during the live X check. T114 noon refresh retains priority. No new jobs or ready cards started in this scoped pass.
