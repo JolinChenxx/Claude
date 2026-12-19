@@ -22,3 +22,7 @@ Both WSL mode C runs are live. Latest crown.log solver samples are 454 ns for X_
 ### 2026-12-19 15:04 +08:00 status
 
 WSL X_L13_mC (PID 6980) and F_L13_mC (PID 6982) remain live. Latest complete crown.log samples are 460 ns and 262 ns, respectively. F is at the threshold and has yet to pass it. Trigger (a) remains pending.
+
+### 2026-12-19 15:18:15 +08:00 trigger (a) complete
+
+Published the [refresh of items 2–4](trigger-a/COMPLETED.md) after F_L13_mC passed 262 ns. At snapshot X/F were live at 461/263 ns (WSL PIDs 6980/6982). The refreshed F panel uses F_L13_mC. T114 remains open.
