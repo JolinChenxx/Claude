@@ -133,7 +133,8 @@ static const char *lip_floor_trace_validate(void *context, const LipFloorState *
 
 static int lip_floor_record(void *context, const char *status, const char *reason,
                             int attempted_stage, double elapsed, double h, const LipFloorState *state,
-                            const LipFloorRates *rates, const LipFloorEuler *update)
+                            const LipFloorRates *rates, const LipFloorEuler *update,
+                            const LipFloorResult *clock, double interval, double outer_laser)
 {
   LipFloorTrace *trace = context;
   const int terminal = strcmp(status,"terminal") == 0;
@@ -165,7 +166,25 @@ static int lip_floor_record(void *context, const char *status, const char *reaso
             rates->removal,rates->specific_thermal);
   if (update)
     for (int n=0;n<LIP_FLOOR_ACCOUNTS;n++) fprintf(floor_audit,",%.17g",update->transfer[n]);
-  fprintf(floor_audit,",%d,%s\n",attempted_stage,rejected ? "discard-and-retry" : status);
+  fprintf(floor_audit,",%d,%s",attempted_stage,rejected ? "discard-and-retry" : status);
+  if (terminal && clock) {
+    fprintf(floor_audit,",H_s=%.17g,covered_s=%.17g,compensation_s=%.17g,residual_s=%.17g,"
+                        "attempted=%u,accepted=%u,rejected=%u,last_s=%.17g,last_h=%.17g,LH=%.17g",
+            interval,clock->covered,clock->compensation,clock->covered-interval,
+            clock->attempted,clock->accepted,clock->rejected,clock->last_start,clock->last_h,outer_laser);
+    fprintf(floor_audit,",rate_T=%.17g,rate_I=%.17g,rate_W=%.17g,rate_Q=%.17g,rate_D=%.17g,"
+                        "rate_eps=%.17g,rate_wall_time=%.17g,rate_wall_gap=%.17g,rate_floor_I=%.17g,"
+                        "rate_signed_D=%.17g,rate_eligible=%d",
+            rates ? rates->temperature : NAN,rates ? rates->internal_energy : NAN,
+            rates ? rates->wall : NAN,rates ? rates->radiation : NAN,rates ? rates->removal : NAN,
+            rates ? rates->specific_thermal : NAN,rates ? rates->wall_time : NAN,
+            rates ? rates->wall_gap : NAN,rates ? rates->floor_energy : NAN,
+            rates ? rates->signed_removal : NAN,rates ? rates->removal_eligible : 0);
+    for (int n=0;n<LIP_FLOOR_ACCOUNTS;n++)
+      fprintf(floor_audit,",accepted_transfer_%d=%.17g,trial_transfer_%d=%.17g",
+              n,clock->transfer[n],n,update ? update->transfer[n] : NAN);
+  }
+  fputc('\n',floor_audit);
   const int flush = fflush(floor_audit);
   if (flush || ferror(floor_audit)) {
     fprintf(stderr,"G-6C floor audit write failure rank %d step %ld\n",prank,g_stepNumber);

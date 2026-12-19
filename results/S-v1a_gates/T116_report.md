@@ -207,3 +207,18 @@ Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS an
 Each site has 272 cell rows per run. Each row matched a commit marker by step/time/stage and its owner's source ledger by step/time. The relevant owner ledgers end at step 13681. Stage-2 `source_audit` rows exist at step 13682, but these do not establish a committed source call.
 
 Evidence: `D:/sim_tools/T116/f_trajectories.log` and `D:/sim_runs/T116/f_1219f/{F_16_64ns,F_15_50ns}/` (`launch.json`, `outcome.json`, `stdout.log`, `pluto.1.log`, `wall_epochs.log`, audit/ledger CSVs and DBL inventory). T115 X PID 58132 was observed live. T114 retains priority.
+
+### 1219-G compensated source clock
+
+The source-floor remainder now uses the compensated accepted prefix. A proposal, including any halved retry and the zero-RHS tail, must advance the tentative compensated clock without overshooting. Acceptance publishes the sum and compensation once. The final acceptance sets elapsed to H, with coverage audited independently against the unchanged 8εH bound. Rates, controller, and limits are unchanged. Terminal floor rows include H, covered, compensation, signed residual, counts, last accepted s/h, rates, LH, and scratch/trial transfers regardless of site selection. The relaunch runner adds (10.25, 0.125) µm to the existing audit sites.
+
+| Check | Corrected-build result |
+|---|---|
+| 536-term counterexample | 0 ulps residual |
+| Archived (22,3) partitions, steps 13410–13682 | 273/273 for 16×1 and 273/273 for 15×1, all at 0 ulps after replacing the last remainder |
+| Near-end rejected stage and zero-RHS tail | Retry matched the clean accepted partition, clock and physical result. Tail reached H with exact identity and closure. |
+| G-6C.2 local refinement | Both dump-17 inputs and all 10 registered rate cases passed. |
+| Smooth wall relaxation | Ratios 4.09606 and 4.04745 for 16→32→64. |
+| Transaction and forced faults | Physical state and ledger bitwise identical after the second-stage rejection. Diagnostic rejection count 0→1 as intended. Maximum gross closure residual 8.297e-28. Non-progress, exhausted retries, invalid PVTE and missing replay coverage flushed the expected terminal reason and met all five zero-effect checks. |
+
+The archived-partition test holds the prefix lengths fixed. The old transaction runner compared the full CSV and stopped on the expected rejection-count difference. The resumed check verified that count independently, compared all other ledger fields byte-for-byte, and ran the remaining fault cases with the same binary. Logs are in D:/sim_tools/T116/coverage_gate.log and coverage_local.log.\n
