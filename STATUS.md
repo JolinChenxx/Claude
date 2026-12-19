@@ -1,3 +1,7 @@
+[2026-12-19 14:49:22 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live. Last wall epoch: 21342 54.865036064817097 55 0 -104804.20935298562 -135361.95017572457 -14083.147967244618 17980 4.8097430961642509 124 91 0 0 0 2.703e-016 55 1079999958.84375 0 0 0 123.1875 82.03125 0 0 1
+Shifted F_15_50ns MPI PID 44104 exited 0. Last wall epoch: 18004 50 50 0 -73413.25300510235 -99925.573679840454 -10115.083744518224 8254 2.1389605839561385 103 68 0 0 0 2.537e-016 50 1079999959.46875 0 0 0 97.71875 57.1875 0 0 2
+Both launches already handed off. Final audit awaits the 16-rank endpoint. No cards started in this T116-only pass. T114 retains priority.
+
 [2026-12-19 14:39:40 +08:00] T116 1219-H. F_16_64ns MPI PID 32116 live at 53.784208719711373 ns (step 20505, frame 54). Shifted F_15_50ns MPI PID 44104 exited 0 at 50 ns (step 18004, frame 50).
 Both launches already handed off. Final audit awaits the 16-rank endpoint. No cards started in this T116-only pass. T114 retains priority.
 
@@ -92,6 +96,3 @@ T115 X PID 58132 observed live. T114 retains priority. This scheduled pass only 
 [2026-12-19 11:58:29 +08:00] T112 dryX_mC_G and T115 X_restart_90 live at budget t_ns 85.99924 and 83.99988 ns. T095 L13 X/F at 520/402 ns and T114 mode C X/F at 444/256 ns (crown.log).
 32 PLUTO ranks plus four 8-thread crown workers occupy 64/64 nominal physical-core slots. Host CPU sampled 88% of 128 logical CPUs. No imaging or benchmark workers observed.
 T116 1219-F both exited 1 at wall epoch 42.842794 ns (step 13682), source interval coverage. Alert sent to main thread. Monitor exit 0. No ready T07 cards or new handoffs. Fetched ws 61b7f99d.
-
-[2026-12-19 11:56:07 +08:00] T115 X PID 58132 live at completed wall epoch 84.353326654841851 ns (step 52135). Dump-17 F comparison already handed off.
-T114 retains priority with its F threshold and Dec 20 noon refresh pending. T112 PID 69836 live. No new T115 jobs or ready-card starts.
