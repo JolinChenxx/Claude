@@ -1,3 +1,6 @@
+[2026-12-19 10:56:57 +08:00] T115 X PID 58132 live at wall epoch 84.318429122359177 ns, step 50689, frame 84. F comparison already pushed in bcff9dfb. T112 PID 69836 live at 85.450774126461141 ns.
+T114 mode C X/F at 440/253 ns. F threshold 262 ns and Dec 20 noon refresh pending. No new T115 jobs started.
+
 [2026-12-19 10:42 +08:00] T116 G-6C.2: both dump-17 inputs and ten registered rate cases pass h/8, bf570cbf. Prior wall-cooling h/4 FAIL retained. Next gates wait on the requested eleventh rate fixture identification.
 T115 X PID 58132 running at 84.307283 ns, frame 84. No 85/86 milestone and no trajectory launches.
 
@@ -98,7 +101,3 @@ Fetched origin/ws at 3076f730; no new handoff or ready T07* card. No new actiona
 [2026-12-19 06:45:46 +08:00] T112 diagnostics: 16 Windows PLUTO ranks; dryX_mC_G budget t_ns 83.99967 (unchanged). T113 G5 verification: native uninterrupted 19.99980 ns, restart X 83.99988 ns.
 T095 four WSL crown workers at 497/384/418/244 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No live imaging or benchmark workers found. Sampled host CPU 59.2% (~37.9/64 physical-core equivalents).
 Fetched origin/ws at e3822c43; no new handoff or ready T07* card, and no new actionable event identified.
-
-[2026-12-19 04:58:11 +08:00] T112 dryX_mC_G diagnostics live with 16 Windows PLUTO ranks. Latest budget t_ns 83.99967. T113 G5 native uninterrupted 19.99980 ns.
-T095 four live WSL crown workers at 491/379/410/241 ns (X_L13/F_L13/X_L13_mC/F_L13_mC, crown.log). No imaging or benchmark workers found. Host CPU 5.5% (~3.5/64 physical-core equivalents).
-Monitor exit 0. Fetched origin/ws at e3822c43. No new actionable event, handoff, or ready T07* card.
