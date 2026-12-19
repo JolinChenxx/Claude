@@ -1,3 +1,6 @@
+[2026-12-19 08:11 +08:00] T115 X restart PID 58132 at 83.207019 ns (step 46434); static, piston, frame-63 and full-bit identity gates passed. Follow-ups wait on X and T114 refresh duties.
+T114 F L13 WSL PID 6982 at 247 ns (<262 ns). T112 dryX_mC_G MPI PID 69836 at 83.99967 ns; threshold/exit monitor remains active. No new launches this pass.
+
 [2026-12-19 08:08:51 +08:00] T115 independent review 1219-B pushed to ws 3205e0ba. Solid-pair cmax still enters CFL. Latest wall epochs T115 X 82.975635924616 ns and T112 X 84.465876805818851 ns. Review only, no new cards or job changes.
 
 [2026-12-19 07:58:06 +08:00] T115 piston qualification running (16 PLUTO ranks, no budget.csv yet). T112 dryX_mC_G (16 PLUTO ranks) latest budget t_ns 83.99967. Host CPU sampled at 11% (~7.0/64 physical-core equivalents). No imaging or benchmark workers observed.
@@ -103,5 +106,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07* c
 [2026-12-18 20:27:23 +08:00] T112 provisional diagnostics running. Latest budget t_ns (ns): ctrlG 30.9980, dryF_pc_G 30.4997, dryX_mC_G 30.4997, dryX_pc_G 30.4997. T113 G-5 implementation underway.
 64 live PLUTO ranks, 0 Windows imaging/benchmark workers, host CPU 55% (35.2/64 normalized core equivalents).
 Monitor exit 0 on verification. No new actionable event or unacknowledged handoff found, and no ready T07* card.
-
-[2026-12-18 20:20:46 +08:00] T112 independent review 1218-H pushed to ws 12f755e1. Recommend stop and relaunch after MPI face and source guard fixes. Last budgets (ns) ctrlG 28.9994, dryX_mC_G 28.9997, dryF_pc_G 28.49857, dryX_pc_G 28.49857. Review only, no new cards or job changes.
