@@ -1,4 +1,6 @@
-﻿[2026-12-20 00:24:58 +08:00] T117 H table preflight and frozen activation passed; writer MPI PID 53408 at 23.136664150754484 ns step 508; matched read, restarts and observer queued behind gates. Old diagnostics 34348/75312/74616 and X PID 70180 left running. ws 9f3b2bc1. 800 ns remains held.
+﻿[2026-12-20 00:26:38 +08:00] T117 X PID 70180 running at 84.431635126 ns, step 56974, frame 84. RKL step 56966 selected cap 1.149489033e-5 ns. Frames 85/86 and exit pending. No new milestone or handoff.
+
+[2026-12-20 00:24:58 +08:00] T117 H table preflight and frozen activation passed; writer MPI PID 53408 at 23.136664150754484 ns step 508; matched read, restarts and observer queued behind gates. Old diagnostics 34348/75312/74616 and X PID 70180 left running. ws 9f3b2bc1. 800 ns remains held.
 
 [2026-12-20 00:15:04 +08:00] T117 1219-N review d046aa58. Gate 1 held for ambient release and same-clock cover loss. T117 X 84.42939 ns, T115 diagnostic X reached 90 ns. Legacy/F16/F15 diagnostics at 23.962/42.838/42.800 ns. Diagnosis only, no new jobs or cards.
 
@@ -74,7 +76,5 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x c
 
 [2026-12-19 21:28:03 +08:00] T115 X MPI PID 58132 live at 85.470418624 ns, step 65955, frame 85 (post-phase). T117 X PID 70180 live at 84.370364813 ns, step 52724.
 Dump-17 F already handed off in bcff9dfb. Monitor reported no new events. No new T115 work started while X runs and T114 noon refresh retains priority.
-
-[2026-12-19 21:26:30 +08:00] T117 X PID 70180 live at 84.369876 ns, step 52698, frame 84. RKL audit at step 52690 selects cap 0.00001884822905 ns. Frames 85/86 pending; diagnostic PID 58132 live. No exit or handoff.
 
 
