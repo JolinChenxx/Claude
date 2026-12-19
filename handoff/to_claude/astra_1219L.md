@@ -1,1 +1,0 @@
-1219-L | Gate 3 open, planar passed. One coarse centre near the shock drives >99% of each change. Review the prospective conservative shell projection in results/S-v1a_gates/astra_1219L_review.md and register B-2.1 before any reprocessing. All limits retained.

@@ -2239,3 +2239,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Effect.** The registered rule declares the reference inconclusive. The hydro guard therefore blocked every solver launch, as designed.
 - **Suspected cause.** A shock near a coarse face makes the coarse projection converge only at first order.
 - **Next.** astra 1219-L rules on the diagnosis and the minimal registered remedy (B-2.1 or Gate 3 annulus kept open). Both X runs continue.
+
+## 2026-12-19 22:10 astra 1219-L: Gate 3 open (planar passed); B-2.1 conservative shell projection registered
+- One coarse centre next to the annulus shock causes more than 99% of each refinement change. Centre sampling is the wrong observable for a discontinuous reference.
+- **B-2.1** (conservative shell means for both certification and scoring) is registered before any reprocessing. All limits are kept.
+- **Codex.** Reprocess the saved references under B-2.1 and certify them. Then, if the references certify, run the eight annulus cases.

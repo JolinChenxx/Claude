@@ -1640,3 +1640,9 @@ T113 step 3 failed on 1676d5a9: X G-2 depth 8 at 84.066 ns, and F G-5B at step 1
   - **Reference.** An independent, continuously moving 1-D cylindrical Euler reference per sign, with its own settling rule.
   - **Tests.** Full-domain volume-weighted norms with 12 per-field fine/coarse ≤ 0.85 tests, plus the cylindrical ledger.
 - **Unchanged.** All other B limits and the B-1 rules. Any later change needs a new dated amendment before the affected run.
+- **(B-2.1, 2026-12-19 ~22:10 UTC+8; registered before any new projection or run; astra 1219-L, sha256 prefix 3e05f28baa86d50e.)**
+  - **Record.** The B-2 advance reference stays "reference inconclusive" at M = 64000, and the original projections are preserved. Gate 3 stays open (planar part passed under B-1).
+  - **Independent rationale.** Centre samples of a solution with a discontinuity are not a convergent observable: an arbitrarily small shift of the front across a target centre changes the sampled norm by the full cell weight. Conservative shell means, by contrast, satisfy Σ V_i |avg_i(A) − avg_i(B)| ≤ ∫|A − B| dV.
+  - **Change.** Use the conservative shell-average projection specified in results/S-v1a_gates/astra_1219L_review.md §3, applied identically to reference certification and to scoring.
+  - **Unchanged.** All limits, both grids, the terminal time, the cap, and the 12 per-field 0.85 tests.
+  - **Not allowed.** No fitted allowance, no moved terminal time, no dropped samples, no separate operators for certification and scoring.
