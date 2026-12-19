@@ -136,4 +136,19 @@ The fixture linked successfully (Task Scheduler build PID 34400). Its first real
 
 Raw case: `D:\sim_runs\T116\g6c2_overlap_first_write`; runner: `D:\sim_tools\T116\replay_overlap.py`. Neither clock's independent fetch comparison nor the shifted partition completed. Audit and cold-wall changes, item 5, and F trajectories were not started. X was left running in frame 84 (84.333500 ns, step 51256).
 
+### 1219-F steps 1–2 — writer recovery, booking and rejection audits
+
+The same fixture and working-directory layout succeeded against the archived T115 writer (`wb`; PIDs 70584 and 72568). The independent same-CRT probe (PID 13612) identified `fopen("./probe.inputs","wbx")` as unsupported, returning NULL with errno 22 (Invalid argument). This is the first metadata create in G-6C replay initialization—the runner and overlap arithmetic are not involved in that failure.
+
+On Windows, fresh metadata, stream and native checkpoint files now use CRT descriptor open with binary, create and exclusive flags, then attach a binary stream. The descriptor is not opened with truncation. Elsewhere the existing exclusive mode remains; resume mode and binary layout are unchanged. Initialization failures report the path, errno and strerror, and flush a terminal audit before quitting. Both collision probes returned errno 17 with existing files byte-identical.
+
+| Clock (s) | Aligned max relative error | Shifted max relative error |
+|---|---:|---:|
+| 5e−8 + 1e−12 | 0 | 2.282063e−16 |
+| 1e−7 + 1e−13 | 0 | 2.486642e−16 |
+
+The independent verifier decoded real binary writer records, then reconciled fetch and straddle rows with rational overlap arithmetic. Empty intervals were exact zero. Task Scheduler build PID 49976; writer/aligned/shifted/collision PIDs 46860/71820/9412/17796 and 18100/72460/40264/66184. Raw cases: `D:\sim_runs\T116\g6c2_overlap_fixed_*`.
+
+The forced second-stage rejection produced exactly one identical owner discard/retry row with detailed tracing off and on (PIDs 34240 and 38452), and 191 accepted substeps per owner call. Physical and ledger outputs matched bitwise. The compact record includes trial stage, attempted U, global indices, elapsed and h; the owner ledger separates accepted/rejected and their endpoint/range counts. The detailed outer cell rows join stage records by step/time/RK/global cell and are accompanied by a separate commit marker. Raw audit fixtures: `D:\sim_runs\T116\g6c2_retry_audit`. No trajectory was launched.
+
 Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS and step selection. It records the global winning receiving cell, the face terms and fluxes, wall and limiter states, neighbours, and the proposed and selected steps. MPI/PVTE syntax check passed (compiler PID 32096). Runtime MPI checking and independent stencil reconstruction remain open pending an authorized run. The existing T115 X executable and run were left intact.

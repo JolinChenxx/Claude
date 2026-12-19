@@ -14,6 +14,12 @@
 #include "lip_glue.h"
 #include "lip_g.h"
 #include "lip_floor_pvte.h"
+#include <errno.h>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#include <sys/stat.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 
@@ -61,6 +67,11 @@ static FILE  *rp_fp = NULL;
 static FILE *source_audit;
 static FILE *floor_audit;
 static FILE *floor_ledger;
+static FILE *source_cell_audit;
+
+typedef struct {
+  unsigned long accepted, rejected, accepted_endpoint, rejected_endpoint, accepted_range, rejected_range;
+} LipFloorCounts;
 
 enum LipSourceProcess {
   LIP_SOURCE_WALL, LIP_SOURCE_LASER, LIP_SOURCE_RADIATION, LIP_SOURCE_CONDENSATION,
@@ -68,7 +79,7 @@ enum LipSourceProcess {
 };
 
 static int lip_floor_ledger(double interval, double transfers[][LIP_FLOOR_COMPONENTS],
-                            const double *observed)
+                            const double *observed, const LipFloorCounts *counts)
 {
   if (!floor_ledger) {
     char path[64];
@@ -85,6 +96,7 @@ static int lip_floor_ledger(double interval, double transfers[][LIP_FLOOR_COMPON
         for (int n=0;n<LIP_FLOOR_COMPONENTS;n++)
           fprintf(floor_ledger,",gas_%s_%s,opposite_%s_%s",
                   processes[proc],components[n],processes[proc],components[n]);
+      fprintf(floor_ledger,",accepted_substeps,rejected_attempts,accepted_endpoint,rejected_endpoint,accepted_range,rejected_range");
       fputc('\n',floor_ledger);
     }
   }
@@ -94,6 +106,8 @@ static int lip_floor_ledger(double interval, double transfers[][LIP_FLOOR_COMPON
     for (int n=0;n<LIP_FLOOR_COMPONENTS;n++)
       fprintf(floor_ledger,",%.17g,%.17g",transfers[proc][n],
               transfers[proc][n] == 0.0 ? 0.0 : -transfers[proc][n]);
+  fprintf(floor_ledger,",%lu,%lu,%lu,%lu,%lu,%lu",counts->accepted,counts->rejected,
+          counts->accepted_endpoint,counts->rejected_endpoint,counts->accepted_range,counts->rejected_range);
   fputc('\n',floor_ledger);
   const int flush = fflush(floor_ledger);
   return flush || ferror(floor_ledger);
@@ -102,15 +116,38 @@ static int lip_floor_ledger(double interval, double transfers[][LIP_FLOOR_COMPON
 typedef struct {
   LipFloorPVTE floor;
   int ig, jg, detailed;
+  LipFloorCounts *counts;
+  unsigned long pending_endpoint, pending_range;
 } LipFloorTrace;
 
+static const char *lip_floor_trace_validate(void *context, const LipFloorState *state,
+                                           double *temperature, double *internal)
+{
+  LipFloorTrace *trace = context;
+  int quality;
+  const char *reason = lip_floor_pvte_status(&trace->floor,state,temperature,internal,&quality);
+  trace->pending_endpoint += quality > 0;
+  trace->pending_range += quality < 0;
+  return reason;
+}
+
 static int lip_floor_record(void *context, const char *status, const char *reason,
-                            double elapsed, double h, const LipFloorState *state,
+                            int attempted_stage, double elapsed, double h, const LipFloorState *state,
                             const LipFloorRates *rates, const LipFloorEuler *update)
 {
-  const LipFloorTrace *trace = context;
+  LipFloorTrace *trace = context;
   const int terminal = strcmp(status,"terminal") == 0;
-  if (!trace->detailed && !terminal) return 0;
+  const int rejected = strcmp(status,"rejected") == 0;
+  if (rejected || terminal) {
+    trace->counts->rejected_endpoint += trace->pending_endpoint;
+    trace->counts->rejected_range += trace->pending_range;
+    trace->pending_endpoint = trace->pending_range = 0;
+  } else if (strcmp(status,"accepted-stage-0") == 0) {
+    trace->counts->accepted_endpoint += trace->pending_endpoint;
+    trace->counts->accepted_range += trace->pending_range;
+    trace->pending_endpoint = trace->pending_range = 0;
+  }
+  if (!trace->detailed && !terminal && !rejected) return 0;
   if (!floor_audit) {
     char path[64];
     snprintf(path,sizeof path,"floor_audit_%d.csv",prank);
@@ -128,7 +165,7 @@ static int lip_floor_record(void *context, const char *status, const char *reaso
             rates->removal,rates->specific_thermal);
   if (update)
     for (int n=0;n<LIP_FLOOR_ACCOUNTS;n++) fprintf(floor_audit,",%.17g",update->transfer[n]);
-  fputc('\n',floor_audit);
+  fprintf(floor_audit,",%d,%s\n",attempted_stage,rejected ? "discard-and-retry" : status);
   const int flush = fflush(floor_audit);
   if (flush || ferror(floor_audit)) {
     fprintf(stderr,"G-6C floor audit write failure rank %d step %ld\n",prank,g_stepNumber);
@@ -202,6 +239,35 @@ static int lip_source_audit_row(int stage, int i, int j, double dt,
   const int flush = fflush(source_audit);
   return flush || ferror(source_audit);
 }
+
+static int lip_source_cell_row(const LipFloorTrace *trace, const double *before, const double *after,
+                               double volume, double packet_mass, double packet_energy, double packet_pz,
+                               double drop_mass, double drop_energy, double electron_energy)
+{
+  if (!source_cell_audit) {
+    char name[64];
+    snprintf(name,sizeof name,"source_cell_audit_%d.csv",prank);
+    source_cell_audit = fopen(name,"a");
+    if (!source_cell_audit || fseek(source_cell_audit,0,SEEK_END)) return 1;
+    if (ftell(source_cell_audit) == 0) {
+      fprintf(source_cell_audit,"step,t_ns,rk_stage,ig,jg,status,volume_m3,packet_kg_m3,packet_J_m3,packet_pz_SI,drop_kg_m3,drop_J_m3,electron_J_m3");
+      for (int nv=0;nv<NVAR;nv++) fprintf(source_cell_audit,",pre_U_%d",nv);
+      for (int nv=0;nv<NVAR;nv++) fprintf(source_cell_audit,",final_U_%d",nv);
+      fputc('\n',source_cell_audit);
+    }
+  }
+  if (!trace) {
+    fprintf(source_cell_audit,"%ld,%.17g,%d,-1,-1,commit\n",g_stepNumber,g_time,g_intStage);
+    return fflush(source_cell_audit) || ferror(source_cell_audit);
+  }
+  fprintf(source_cell_audit,"%ld,%.17g,%d,%d,%d,pending,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g",
+          g_stepNumber,g_time,g_intStage,trace->ig,trace->jg,volume,packet_mass,packet_energy,packet_pz,
+          drop_mass,drop_energy,electron_energy);
+  for (int nv=0;nv<NVAR;nv++) fprintf(source_cell_audit,",%.17g",before[nv]);
+  for (int nv=0;nv<NVAR;nv++) fprintf(source_cell_audit,",%.17g",after[nv]);
+  fputc('\n',source_cell_audit);
+  return ferror(source_cell_audit);
+}
 static double rp_tau = 0.0;
 static double *rp_m = NULL, *rp_E = NULL, *rp_pz = NULL;   /* per local column i: this call's amounts */
 static int    *rp_redir_n = NULL;               /* read: consecutive calls in which ring i was redirected */
@@ -209,6 +275,34 @@ double lip_replay_redir[2] = {0.0, 0.0};        /* read: straddle mass (kg) and 
 typedef struct { double t0, dt; int n; int *ig; double *m, *E, *pz; } RpRec;
 static RpRec *rp_rec = NULL; static long rp_nrec = 0, rp_cur = 0;
 long lip_replay_covered = 0;
+
+static void replay_io_fail(const char *operation, const char *path, int error)
+{
+  fprintf(stderr,"! replay %s: path=%s errno=%d (%s) rank=%d\n",
+          operation,path,error,strerror(error),prank);
+  fflush(stderr);
+  printLog("! replay %s: path=%s errno=%d (%s)\n",operation,path,error,strerror(error));
+  lip_g_audit("terminal","replay-init",operation,-1,-1,-1,NULL);
+  lip_g_summary();
+  QUIT_PLUTO(1);
+}
+
+static FILE *replay_create(const char *path)
+{
+#ifdef _WIN32
+  const int fd = _open(path,_O_WRONLY|_O_CREAT|_O_EXCL|_O_BINARY,_S_IREAD|_S_IWRITE);
+  if (fd < 0) return NULL;
+  FILE *file = _fdopen(fd,"wb");
+  if (!file) {
+    const int error = errno;
+    _close(fd);
+    errno = error;
+  }
+  return file;
+#else
+  return fopen(path,"wbx");
+#endif
+}
 
 static uint64_t replay_fingerprint_bytes(uint64_t digest, const void *buffer, size_t length)
 {
@@ -228,15 +322,15 @@ static uint64_t replay_fingerprint(Grid *grid)
     const unsigned char present = file != NULL;
     digest = replay_fingerprint_bytes(digest,&present,sizeof present);
     if (!file) {
-      if (n < 3) QUIT_PLUTO(1);
+      if (n < 3 || errno != ENOENT) replay_io_fail("open common input",path,errno);
       continue;
     }
     unsigned char block[8192];
     size_t length;
     while ((length=fread(block,1,sizeof block,file)) != 0)
       digest = replay_fingerprint_bytes(digest,block,length);
-    const int bad = ferror(file);
-    if (fclose(file) != 0 || bad) QUIT_PLUTO(1);
+    if (ferror(file)) replay_io_fail("read common input",path,errno ? errno : EIO);
+    if (fclose(file) != 0) replay_io_fail("close common input",path,errno);
   }
   for (int dir=0;dir<DIMENSIONS;dir++) {
     digest = replay_fingerprint_bytes(digest,&grid->np_int[dir],sizeof grid->np_int[dir]);
@@ -253,79 +347,87 @@ static void replay_init(Grid *grid, int resumed)
   if (rp_mode >= 0) return;
   const char *e = getenv("LIP_REPLAY");
   rp_mode = !e ? 0 : !strcmp(e, "write") ? 1 : !strcmp(e, "read") ? 2 : -2;
-  if (rp_mode == -2) { printLog("! LIP_REPLAY must be write or read\n"); QUIT_PLUTO(1); }
+  if (rp_mode == -2) replay_io_fail("LIP_REPLAY must be write or read",".",EINVAL);
   if (rp_mode == 0) return;
-  rp_m = ARRAY_1D(NX1_TOT, double); rp_E = ARRAY_1D(NX1_TOT, double); rp_pz = ARRAY_1D(NX1_TOT, double);
-  rp_redir_n = ARRAY_1D(NX1_TOT, int);
-  for (int i = 0; i < NX1_TOT; i++) rp_redir_n[i] = 0;
   char fn[1024]; const char *dir = getenv("LIP_REPLAY_DIR");
   const char *folder = (rp_mode == 2 && dir) ? dir : ".";
-  snprintf(fn, sizeof fn, "%s/replay_%d.bin",folder,prank);
+  const int stream_len = snprintf(fn,sizeof fn,"%s/replay_%d.bin",folder,prank);
   char meta[1024];
-  snprintf(meta,sizeof meta,"%s/replay_%d.inputs",folder,prank);
+  const int meta_len = snprintf(meta,sizeof meta,"%s/replay_%d.inputs",folder,prank);
+  if (stream_len < 0 || meta_len < 0 || (size_t)stream_len >= sizeof fn || (size_t)meta_len >= sizeof meta)
+    replay_io_fail("build replay path",folder,ENAMETOOLONG);
+  rp_m = calloc(NX1_TOT,sizeof *rp_m); rp_E = calloc(NX1_TOT,sizeof *rp_E);
+  rp_pz = calloc(NX1_TOT,sizeof *rp_pz); rp_redir_n = calloc(NX1_TOT,sizeof *rp_redir_n);
+  if (!rp_m || !rp_E || !rp_pz || !rp_redir_n) replay_io_fail("allocate replay arrays",fn,ENOMEM);
   const uint64_t fingerprint = replay_fingerprint(grid);
   const int new_stream = rp_mode == 1 && !resumed;
-  FILE *metadata = fopen(meta,new_stream ? "wbx" : "rb");
-  if (!metadata) QUIT_PLUTO(1);
+  FILE *metadata = new_stream ? replay_create(meta) : fopen(meta,"rb");
+  if (!metadata) replay_io_fail(new_stream ? "create input metadata" : "open input metadata",meta,errno);
   uint64_t stored_fingerprint = 0;
-  int bad_meta = new_stream ? fwrite(&fingerprint,sizeof fingerprint,1,metadata) != 1 :
-                 fread(&stored_fingerprint,sizeof stored_fingerprint,1,metadata) != 1 ||
-                 stored_fingerprint != fingerprint;
-  bad_meta |= fclose(metadata) != 0;
-  if (bad_meta) {
-    printLog("! G-6C replay common input/grid fingerprint mismatch: %s\n",meta);
-    QUIT_PLUTO(1);
+  if (new_stream && fwrite(&fingerprint,sizeof fingerprint,1,metadata) != 1)
+    replay_io_fail("write input metadata",meta,errno ? errno : EIO);
+  if (!new_stream) {
+    if (fread(&stored_fingerprint,sizeof stored_fingerprint,1,metadata) != 1)
+      replay_io_fail("read input metadata",meta,ferror(metadata) && errno ? errno : EIO);
+    if (stored_fingerprint != fingerprint) replay_io_fail("input/grid fingerprint mismatch",meta,EINVAL);
   }
+  if (fclose(metadata) != 0) replay_io_fail("close input metadata",meta,errno);
   int hdr[4] = {0x52504C31, grid->nproc[IDIR], grid->beg[IDIR], grid->np_int[IDIR]};
   if (rp_mode == 1) {
-    rp_fp = fopen(fn, resumed ? "rb+" : "wbx");
-    if (!rp_fp) QUIT_PLUTO(1);
+    rp_fp = resumed ? fopen(fn,"rb+") : replay_create(fn);
+    if (!rp_fp) replay_io_fail(resumed ? "open replay for resume" : "create replay stream",fn,errno);
     if (resumed) {
       int stored[4];
-      if (fread(stored,sizeof(int),4,rp_fp) != 4 || memcmp(stored,hdr,sizeof hdr) ||
-          fseek(rp_fp,0,SEEK_END)) QUIT_PLUTO(1);
-    } else if (fwrite(hdr,sizeof(int),4,rp_fp) != 4 || fflush(rp_fp)) QUIT_PLUTO(1);
+      if (fread(stored,sizeof(int),4,rp_fp) != 4)
+        replay_io_fail("read resumed replay header",fn,ferror(rp_fp) && errno ? errno : EIO);
+      if (memcmp(stored,hdr,sizeof hdr)) replay_io_fail("resumed replay header mismatch",fn,EINVAL);
+      if (fseek(rp_fp,0,SEEK_END)) replay_io_fail("seek resumed replay",fn,errno);
+    } else if (fwrite(hdr,sizeof(int),4,rp_fp) != 4 || fflush(rp_fp))
+      replay_io_fail("write replay header",fn,errno ? errno : EIO);
     print("> S-v1a replay: recording admitted Knight/PE sources to %s\n", fn);
     return;
   }
   FILE *fp = fopen(fn, "rb"); int h2[4];
-  if (fp == NULL || fread(h2, sizeof(int), 4, fp) != 4 || memcmp(h2, hdr, sizeof hdr)) {
-    printLog("! S-v1a replay: %s missing or decomposition mismatch\n", fn); QUIT_PLUTO(1);
-  }
+  if (!fp) replay_io_fail("open replay stream",fn,errno);
+  if (fread(h2,sizeof(int),4,fp) != 4)
+    replay_io_fail("read replay header",fn,ferror(fp) && errno ? errno : EIO);
+  if (memcmp(h2,hdr,sizeof hdr)) replay_io_fail("replay header or decomposition mismatch",fn,EINVAL);
   long cap = 1024;
   rp_rec = malloc(cap * sizeof(RpRec));
-  if (!rp_rec) QUIT_PLUTO(1);
+  if (!rp_rec) replay_io_fail("allocate replay records",fn,ENOMEM);
   double prior_end = 0.0;
   for (;;) {
     double td[2]; int n;
     const size_t bytes = fread(td,1,sizeof td,fp);
     if (!bytes && feof(fp)) break;
-    if (bytes != sizeof td || fread(&n,sizeof(int),1,fp) != 1 ||
-        !isfinite(td[0]) || !isfinite(td[1]) || td[0] != prior_end || td[1] <= 0.0 ||
+    if (bytes != sizeof td || fread(&n,sizeof(int),1,fp) != 1)
+      replay_io_fail("read replay interval",fn,ferror(fp) && errno ? errno : EIO);
+    if (!isfinite(td[0]) || !isfinite(td[1]) || td[0] != prior_end || td[1] <= 0.0 ||
         !isfinite(td[0]+td[1]) || td[0]+td[1] <= td[0] || n < 0 || n > grid->np_int[IDIR])
-      QUIT_PLUTO(1);
+      replay_io_fail("invalid replay interval",fn,EINVAL);
     prior_end = td[0]+td[1];
     if (rp_nrec == cap) {
       cap *= 2;
       RpRec *larger = realloc(rp_rec,cap*sizeof(RpRec));
-      if (!larger) QUIT_PLUTO(1);
+      if (!larger) replay_io_fail("grow replay records",fn,ENOMEM);
       rp_rec = larger;
     }
     RpRec *r = &rp_rec[rp_nrec++];
     r->t0 = td[0]; r->dt = td[1]; r->n = n;
     r->ig = malloc((n ? n : 1) * sizeof(int)); r->m = malloc((n ? n : 1) * sizeof(double));
     r->E = malloc((n ? n : 1) * sizeof(double)); r->pz = malloc((n ? n : 1) * sizeof(double));
-    if (!r->ig || !r->m || !r->E || !r->pz) QUIT_PLUTO(1);
+    if (!r->ig || !r->m || !r->E || !r->pz) replay_io_fail("allocate replay packet",fn,ENOMEM);
     for (int q = 0; q < n; q++) {
       double v3[3];
-      if (fread(&r->ig[q], sizeof(int), 1, fp) != 1 || fread(v3, sizeof(double), 3, fp) != 3) { printLog("! replay truncated\n"); QUIT_PLUTO(1); }
+      if (fread(&r->ig[q],sizeof(int),1,fp) != 1 || fread(v3,sizeof(double),3,fp) != 3)
+        replay_io_fail("read replay packet",fn,ferror(fp) && errno ? errno : EIO);
       if (r->ig[q] < grid->beg[IDIR] || r->ig[q] >= grid->beg[IDIR]+grid->np_int[IDIR] ||
           (q && r->ig[q] <= r->ig[q-1]) || !isfinite(v3[0]) || !isfinite(v3[1]) ||
-          !isfinite(v3[2]) || v3[0] <= 0.0 || v3[1] < 0.0) QUIT_PLUTO(1);
+          !isfinite(v3[2]) || v3[0] <= 0.0 || v3[1] < 0.0) replay_io_fail("invalid replay packet",fn,EINVAL);
       r->m[q] = v3[0]; r->E[q] = v3[1]; r->pz[q] = v3[2];
     }
   }
-  fclose(fp);
+  if (fclose(fp) != 0) replay_io_fail("close replay stream",fn,errno);
   print("> S-v1a replay: %ld recorded source intervals read from %s\n", rp_nrec, fn);
 }
 
@@ -336,7 +438,7 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
   replay_init(grid,restore);
   char name[96];
   snprintf(name,sizeof name,"source_restart_%04d_%d.bin",index,prank);
-  FILE *file = fopen(name,restore ? "rb" : "wbx");
+  FILE *file = restore ? fopen(name,"rb") : replay_create(name);
   if (!file) {
     printLog("! G-6C source checkpoint unavailable: %s\n",name);
     QUIT_PLUTO(1);
@@ -626,6 +728,9 @@ static const char *lip_source_candidate(const double *entry, double density, dou
 
 void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
 {
+  LipFloorCounts source_counts = {0};
+  const char *audit_option = getenv("LIP_SOURCE_AUDIT");
+  const int audit_source = audit_option && strcmp(audit_option,"1") == 0;
   double transfers[LIP_SOURCE_PROCESSES][LIP_FLOOR_COMPONENTS] = {{0}};
   double observed[LIP_FLOOR_COMPONENTS] = {0};
   double budget_next[sizeof B/sizeof *B];
@@ -948,8 +1053,6 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     }
     /* 3./4. update cells */
     double rp_cm = 0.0, rp_cE = 0.0, rp_cpz = 0.0;   /* S-v1a read: straddle carry of this column */
-    const char *audit_option = getenv("LIP_SOURCE_AUDIT");
-    const int audit_source = audit_option && strcmp(audit_option, "1") == 0;
     for (j = JBEG; j <= JEND; j++) {
       double v[NVAR];
       int nv;
@@ -1087,6 +1190,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       trace.ig = grid->beg[IDIR]+i-IBEG;
       trace.jg = grid->beg[JDIR]+j-JBEG;
       trace.detailed = audit_source;
+      trace.counts = &source_counts;
       memcpy(floor->preserved,before_source,sizeof before_source);
       floor->dz = dz[j-JBEG];
       floor->radiation_field = i_nec;
@@ -1107,11 +1211,15 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         }
         const double surface = lip_src_get(&lip_src,s_Ts,t_SI,r);
         floor->surface_temperature = isfinite(surface) ? fmax(g_inputParam[T_AMB],surface) : surface;
-        LipFloorProblem problem = {&trace,dt_SI,ql,lip_floor_pvte_validate,lip_floor_pvte_rates,
+        LipFloorProblem problem = {&trace,dt_SI,ql,lip_floor_trace_validate,lip_floor_pvte_rates,
                                    lip_floor_record,trace.detailed ? lip_floor_record_pair : NULL,NULL};
         LipFloorResult result;
         source_failure = lip_floor_integrate(&problem,&state,&result);
         if (source_failure) goto source_checked;
+        source_counts.accepted += result.accepted;
+        source_counts.rejected += result.rejected;
+        source_counts.accepted_endpoint += trace.pending_endpoint;
+        source_counts.accepted_range += trace.pending_range;
         state = result.state;
         audit_Ts = floor->surface_temperature;
         audit_wall = -result.transfer[LIP_FLOOR_WALL];
@@ -1159,6 +1267,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         if (source_failure) goto source_checked;
       }
       const double transverse_momentum = before_source[MX3]*LIP_RHO_SI*LIP_VEL_SI;
+      const double before_drop_mass = m, before_drop_energy = E;
       int drop_row = 1;
       if (g_inputParam[DROP_VD] > 0.0) {
         double tz = t_SI + dt_SI; if (g_inputParam[DROP_TPL] > 0.0 && tz > g_inputParam[DROP_TPL]) tz = g_inputParam[DROP_TPL]; double zd = g_inputParam[DROP_VD] * (tz - g_inputParam[DROP_T0]) / LIP_LEN_SI;
@@ -1218,6 +1327,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           LIP_LIM(4, (fabs(vz) + cv) / dz[0], cv);
         }
       }
+      const double drop_mass = m-before_drop_mass, drop_energy = E-before_drop_energy;
+      double electron_energy = 0.0;
       double rhoe_new = E - (pr*pr+pz*pz+transverse_momentum*transverse_momentum)/(2.0*m);
       double Y_new = mY/m;
       source_failure = lip_source_candidate(before_source,m,mY,pr,pz,E,source_u,primitive,&T_new);
@@ -1262,9 +1373,15 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           source_failure = "source audit write failed";
         if (source_failure) goto source_checked;
         electron_next[0] += dEx*dV;
+        electron_energy = dEx;
         transfers[LIP_SOURCE_ELECTRON][LIP_FLOOR_ENERGY] -= dEx*dV;
       }
 #endif
+      if (audit_source && lip_source_cell_row(&trace,before_source,source_u,dV,packet_m,packet_E,packet_pz,
+                                               drop_mass,drop_energy,electron_energy)) {
+        source_failure = "source cell audit write failed";
+        goto source_checked;
+      }
       memcpy(pending[(size_t)j*NX1_TOT+i],primitive,sizeof primitive);
       observed[LIP_FLOOR_RHO] += (source_u[RHO]-before_source[RHO])*LIP_RHO_SI*dV;
       observed[LIP_FLOOR_CU] += (source_u[TRC]-before_source[TRC])*LIP_RHO_SI*dV;
@@ -1307,7 +1424,8 @@ source_checked:
     }
   }
   {
-    int io_failed = lip_floor_ledger(dt_SI,transfers,observed);
+    int io_failed = lip_floor_ledger(dt_SI,transfers,observed,&source_counts);
+    if (audit_source && source_cell_audit) io_failed |= fflush(source_cell_audit) || ferror(source_cell_audit);
     if (rp_mode == 1) io_failed |= replay_write(grid,dt_SI);
     IDOM_LOOP(i) {
       if (straddle_destination[i] >= 0)
@@ -1366,6 +1484,9 @@ source_checked:
   Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl);
   if (rp_mode >= 1) rp_tau += dt_SI;
   lip_apply_walls(d, grid);   /* v1x crater/crown (no-op unless CROWN_ON) */
+  if (audit_source && source_cell_audit &&
+      lip_source_cell_row(NULL,NULL,NULL,0.0,0.0,0.0,0.0,0.0,0.0,0.0))
+    replay_io_fail("write source cell commit marker","source_cell_audit",EIO);
 }
 
 double lip_uservar(const char *name, int k, int j, int i)

@@ -23,19 +23,26 @@ static inline void lip_floor_code_state(const LipFloorPVTE *cell, const LipFloor
   code[ENG] = state->u[LIP_FLOOR_ENERGY]/LIP_PRS_SI;
 }
 
-static inline const char *lip_floor_pvte_validate(void *context, const LipFloorState *state,
-                                                  double *temperature, double *internal)
+static inline const char *lip_floor_pvte_status(void *context, const LipFloorState *state,
+                                                double *temperature, double *internal, int *quality)
 {
   const LipFloorPVTE *cell = context;
   double code[NVAR], primitive[NVAR];
   lip_floor_code_state(cell,state,code);
-  const char *reason = lip_g_source_status(code,primitive,temperature);
+  const char *reason = quality ? lip_g_source_quality(code,primitive,temperature,quality) :
+                                lip_g_source_status(code,primitive,temperature);
   if (reason) return reason;
   const double momentum_axis = cell->preserved[MX3]*LIP_RHO_SI*LIP_VEL_SI;
   const double pr = state->u[LIP_FLOOR_PR], pz = state->u[LIP_FLOOR_PZ];
   *internal = state->u[LIP_FLOOR_ENERGY] -
               (pr*pr+pz*pz+momentum_axis*momentum_axis)/(2.0*state->u[LIP_FLOOR_RHO]);
   return NULL;
+}
+
+static inline const char *lip_floor_pvte_validate(void *context, const LipFloorState *state,
+                                                  double *temperature, double *internal)
+{
+  return lip_floor_pvte_status(context,state,temperature,internal,NULL);
 }
 
 static inline double lip_floor_cv_towards(double density, double temperature,

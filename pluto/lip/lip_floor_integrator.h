@@ -44,7 +44,7 @@ typedef struct {
 
 typedef const char *(*LipFloorValidate)(void *, const LipFloorState *, double *, double *);
 typedef const char *(*LipFloorEvaluate)(void *, const LipFloorState *, double, double, LipFloorRates *);
-typedef int (*LipFloorRecord)(void *, const char *, const char *, double, double,
+typedef int (*LipFloorRecord)(void *, const char *, const char *, int, double, double,
                               const LipFloorState *, const LipFloorRates *, const LipFloorEuler *);
 
 typedef struct {
@@ -193,10 +193,10 @@ static inline void lip_floor_combine(const LipFloorState *entry, const LipFloorS
 }
 
 static inline const char *lip_floor_terminal(const LipFloorProblem *problem, const char *reason,
-                                             double elapsed, double h, const LipFloorState *state,
+                                             int stage, double elapsed, double h, const LipFloorState *state,
                                              const LipFloorRates *rates, const LipFloorEuler *update)
 {
-  if (problem->record && problem->record(problem->context,"terminal",reason,elapsed,h,state,rates,update))
+  if (problem->record && problem->record(problem->context,"terminal",reason,stage,elapsed,h,state,rates,update))
     return "source audit write failed";
   return reason;
 }
@@ -212,18 +212,18 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
   const double interval = problem->interval;
   const double outer_laser = problem->laser*interval;
   if (!(interval > 0.0) || !isfinite(interval) || !isfinite(outer_laser))
-    return lip_floor_terminal(problem,"invalid source interval",0.0,interval,entry,NULL,NULL);
+    return lip_floor_terminal(problem,"invalid source interval",0,0.0,interval,entry,NULL,NULL);
   while (result.elapsed < interval) {
     const double remaining = interval - result.elapsed;
     LipFloorRates start = {0};
     const char *reason = problem->validate(problem->context,&result.state,&start.temperature,
                                             &start.internal_energy);
     if (!reason) reason = lip_floor_evaluate(problem,&result.state,&start);
-    if (reason) return lip_floor_terminal(problem,reason,result.elapsed,0.0,&result.state,&start,NULL);
+    if (reason) return lip_floor_terminal(problem,reason,0,result.elapsed,0.0,&result.state,&start,NULL);
     result.min_internal = fmin(result.min_internal,start.internal_energy);
     result.min_temperature = fmin(result.min_temperature,start.temperature);
     if (result.accepted == 65536)
-      return lip_floor_terminal(problem,"source substep limit",result.elapsed,0.0,&result.state,&start,NULL);
+      return lip_floor_terminal(problem,"source substep limit",0,result.elapsed,0.0,&result.state,&start,NULL);
     const double gross = lip_floor_gross(&start,problem->laser);
     if (gross == 0.0 && start.removal == 0.0 && !problem->fixed_step) {
       lip_floor_sum(remaining,&result.covered,&time_error);
@@ -243,13 +243,14 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
       const int last = h == remaining;
       if (!(h > 0.0) || !isfinite(h) || !(result.elapsed+h > result.elapsed) ||
           h > remaining || (!last && result.elapsed+h >= interval))
-        return lip_floor_terminal(problem,"source time cannot advance",result.elapsed,h,&result.state,&start,NULL);
+        return lip_floor_terminal(problem,"source time cannot advance",0,result.elapsed,h,&result.state,&start,NULL);
       const double laser = last ? outer_laser - result.transfer[LIP_FLOOR_LASER] : h*problem->laser;
       LipFloorEuler first = {0}, second = {0};
       LipFloorState predictor, second_euler, candidate;
       LipFloorRates next = {0};
       LipFloorPair pair = {0};
       int combined = 0;
+      int attempted_stage = 0;
       const LipFloorState *failed_state = &result.state;
       const LipFloorRates *failed_rates = &start;
       const LipFloorEuler *failed_update = &first;
@@ -259,10 +260,11 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
       if (!reason) {
         for (size_t n=0;n<LIP_FLOOR_COMPONENTS;n++) predictor.u[n] = result.state.u[n] + first.delta.u[n];
         failed_state = &predictor;
+        attempted_stage = 1;
         reason = problem->validate(problem->context,&predictor,&next.temperature,&next.internal_energy);
         if (!reason) {
           reason = lip_floor_evaluate(problem,&predictor,&next);
-          if (reason) return lip_floor_terminal(problem,reason,result.elapsed,h,&predictor,&next,&first);
+          if (reason) return lip_floor_terminal(problem,reason,attempted_stage,result.elapsed,h,&predictor,&next,&first);
           failed_rates = &next;
           failed_update = &second;
           reason = lip_floor_euler(problem,&predictor,&next,h,laser,&second);
@@ -271,12 +273,14 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
       if (!reason) {
         for (size_t n=0;n<LIP_FLOOR_COMPONENTS;n++) second_euler.u[n] = predictor.u[n] + second.delta.u[n];
         failed_state = &second_euler;
+        attempted_stage = 2;
         reason = problem->validate(problem->context,&second_euler,&temperature_b,&internal_b);
       }
       if (!reason) {
         lip_floor_combine(&result.state,&predictor,&start,&next,&first,&second,h,&candidate,&pair);
         combined = 1;
         failed_state = &candidate;
+        attempted_stage = 3;
         reason = problem->validate(problem->context,&candidate,&temperature,&internal);
       }
       if (combined && problem->record_pair) {
@@ -290,11 +294,11 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
       }
       if (reason) {
         result.rejected++;
-        if (problem->record && problem->record(problem->context,"rejected",reason,result.elapsed,h,
+        if (problem->record && problem->record(problem->context,"rejected",reason,attempted_stage,result.elapsed,h,
                                               failed_state,failed_rates,failed_update))
           return "source audit write failed";
         if (halvings == 8)
-          return lip_floor_terminal(problem,"source retries exhausted",result.elapsed,h,
+          return lip_floor_terminal(problem,"source retries exhausted",attempted_stage,result.elapsed,h,
                                     failed_state,failed_rates,failed_update);
         h *= 0.5;
         continue;
@@ -315,8 +319,8 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
         result.max_removed_fraction = fmax(result.max_removed_fraction,h*next.removal/predictor.u[LIP_FLOOR_CU]);
       }
       if (problem->record &&
-          (problem->record(problem->context,"accepted-stage-0",NULL,result.elapsed,h,&result.state,&start,&first) ||
-           problem->record(problem->context,"accepted-stage-1",NULL,result.elapsed,h,&predictor,&next,&second)))
+          (problem->record(problem->context,"accepted-stage-0",NULL,0,result.elapsed,h,&result.state,&start,&first) ||
+           problem->record(problem->context,"accepted-stage-1",NULL,1,result.elapsed,h,&predictor,&next,&second)))
         return "source audit write failed";
       lip_floor_sum(h,&result.covered,&time_error);
       result.elapsed = last ? interval : result.elapsed+h;
@@ -326,7 +330,7 @@ static inline const char *lip_floor_integrate(const LipFloorProblem *problem,
     }
   }
   if (fabs(result.covered-interval) > 8.0*DBL_EPSILON*interval)
-    return lip_floor_terminal(problem,"source interval coverage",result.elapsed,0.0,&result.state,NULL,NULL);
+    return lip_floor_terminal(problem,"source interval coverage",0,result.elapsed,0.0,&result.state,NULL,NULL);
   *output = result;
   return NULL;
 }

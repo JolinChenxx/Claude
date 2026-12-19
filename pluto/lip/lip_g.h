@@ -26,6 +26,7 @@ void lip_g_audit(const char *, const char *, const char *, int, int, int, const 
 void lip_g_plm_event(int, int, int, const char *);
 void lip_g_source_temperature(const double *, double *, int, int, Grid *);
 const char *lip_g_source_status(const double *, double *, double *);
+const char *lip_g_source_quality(const double *, double *, double *, int *);
 int lip_g_hydro_c2p(Data_Arr u, Data_Arr v, uint16_t ***flag, RBox *box, Grid *grid);
 #endif
 

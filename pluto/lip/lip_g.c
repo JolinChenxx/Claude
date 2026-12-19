@@ -141,7 +141,7 @@ int lip_g_pressure_state(const double *v)
   return lip_g_pressure_temperature(v,&temperature);
 }
 
-static const char *convert(const double *u, double *v, double *temperature, int account)
+static const char *convert(const double *u, double *v, double *temperature, int account, int *quality)
 {
   for (int n=0;n<NVAR;n++) if (!isfinite(u[n])) return "nonfinite U";
   const double rho=u[RHO];
@@ -166,24 +166,32 @@ static const char *convert(const double *u, double *v, double *temperature, int 
   const double uncertainty = 32*DBL_EPSILON*(fabs(u[ENG])+kin)*to_si;
   if (!table_temperature(v,rhoe*to_si,0,uncertainty,&T,&endpoint,&low)) {
     if (account) below += low;
+    if (quality) *quality = low ? -1 : -2;
     return low ? "below EOS range" : "EOS inversion or upper range";
   }
   v[PRS]=Pressure(v,T);
   if (!(v[PRS]>0.) || !isfinite(v[PRS])) return "invalid EOS pressure";
   if (account) edge += endpoint;
+  if (quality) *quality = endpoint;
   *temperature = T;
   return NULL;
 }
 
 const char *lip_g_source_status(const double *u, double *v, double *temperature)
 {
-  return convert(u,v,temperature,0);
+  return convert(u,v,temperature,0,NULL);
+}
+
+const char *lip_g_source_quality(const double *u, double *v, double *temperature, int *quality)
+{
+  *quality = 0;
+  return convert(u,v,temperature,0,quality);
 }
 
 void lip_g_source_temperature(const double *u, double *temperature, int i, int j, Grid *grid)
 {
   double candidate[NVAR];
-  const char *reason = convert(u, candidate, temperature, 1);
+  const char *reason = convert(u, candidate, temperature, 1,NULL);
   if (!reason) return;
   rejected++;
   lip_g_audit("reject", "source", reason, i, j, KBEG, u);
@@ -202,7 +210,7 @@ int lip_g_convert_array(double **u, double **v, int beg, int end, uint16_t *flag
     /* Convert into scratch space so a rejected cell leaves both U and V intact. */
     double candidate[NVAR];
     double temperature;
-    const char *reason=convert(u[i],candidate,&temperature,1);
+    const char *reason=convert(u[i],candidate,&temperature,1,NULL);
     if (reason) {
       flag[i] |= FLAG_CONS2PRIM_FAIL;
       ifail=1;
