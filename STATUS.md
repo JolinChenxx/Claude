@@ -1,3 +1,6 @@
+[2026-12-19 10:17 +08:00] T116 dump-17 gate passed; stopped at sign-crossing accuracy failure (1.1424e-3 > 1e-3). Handoff b0884adb; no trajectories.
+T115 X PID 58132 at last sampled 84.284249 ns. Rate/dt report pushed f40939d2. T114 trigger duties retain priority.
+
 [2026-12-19 09:58:23 +08:00] T112 dryX_mC_G and T115 X_restart_90 running with 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.99988.
 Four WSL crown workers, 8 threads each. Latest log times T095 X/F 512/396 ns and T114 mode C X/F 435/251 ns. No imaging or benchmark workers observed. Host CPU 10% (~6.4/64 physical-core equivalents).
 origin/ws ece2ff5a. Monitor exit 0. No ready T07 cards or new unacknowledged handoffs.
@@ -104,7 +107,3 @@ Monitor exit 0, no new events. Fetched origin/ws unchanged; no new handoff or re
 [2026-12-19 01:41:38 +08:00] T112 diagnostics: dryX_mC_G advancing at t_ns 79.49956, dryF_pc_G last at 62.49938. T113 native verification last at 19.99980 ns. T095 has four live WSL crown workers.
 16 Windows PLUTO ranks, zero imaging or benchmark workers identified. Sampled host CPU 78.4%, equivalent to 50.2/64 physical cores.
 Monitor exit 10 for unchanged T113 test budgets. No new actionable event, unacknowledged handoff, or ready T07* card after fetching origin/ws.
-
-[2026-12-19 01:25:07 +08:00] T094/T098 scheduled snapshot pushed in e3822c43. All 18 T094 final rows, log timestamps and job states are unchanged.
-T095 X_L13: 474 ns, 1463 warnings, Rsl PID 1201; F_L13: 368 ns, 604 warnings, Rsl PID 1202. All four L12 runs are at 800 ns with no matching process and 104, 0, 0 and 2 warnings in report order.
-Read-only monitoring; no cards or simulations started.
