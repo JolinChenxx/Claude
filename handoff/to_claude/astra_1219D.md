@@ -1,1 +1,0 @@
-1219-D in results/S-v1a_gates/astra_1219D_review.md keeps 1e−3 and X to 90 ns. Register and review G-6C.1 signed-rate crossing quadrature before rerun. X is parabolic-cap limited, with roof changes at 84.5 and 85.5 ns.

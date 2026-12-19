@@ -1599,3 +1599,16 @@ T113 step 3 failed on 1676d5a9: X G-2 depth 8 at 84.066 ns, and F G-5B at step 1
   - local closure ≤ 1e-12 of the gross magnitudes; |Σh − H| ≤ 8ε·H; the dump-17 reconstruction reproduces −46.50272035 to within 1e-5 J/m³ before the new integrator is applied;
   - trajectories and repeated gates exactly as the spec's §5 tables.
   - Any later change to these values needs a new dated amendment and review **before** the affected test is rerun.
+- **(G-6C.1, 2026-12-19 ~10:35 UTC+8, registered before any rerun of the T116 case list; the text was written and reviewed by astra 1219-D.)** Signed-rate crossing quadrature for condensation, adopted verbatim from results/S-v1a_gates/astra_1219D_review.md §2 ("Exact rule" items 1–5 and "Tests to freeze with the change"), file sha256 prefix 66c8cc489932e309.
+  - **Rule.** When the two Heun stages of the continuous Hertz–Knudsen driver g strictly bracket zero, the positive part is integrated with the linear active fraction λ = b/(a+b). Mass, momentum and energy transfers use the positive stage's carried properties. All other pairs keep the existing arithmetic bitwise.
+  - **Unchanged.** The physical law, guards, θ, β, controller, work and retry limits, the 1e-3 accuracy limit, the refinement criteria and the midpoint reference.
+  - **New frozen tests.**
+    - Analytic switch quadrature at 1e-12 relative, at ξ = 0, 1/16, 1/4, 1/2, 3/4, 15/16 and 1.
+    - Invariance and rollback: same-sign, zero, disabled and veto pairs stay bitwise unchanged.
+    - Actual PVTE: dump 17, all eight original rate cases, the >half-Cu case, and the reverse fixture (T₀ = 2700 K, Ts = 1800 K, Y = 0.5, H = 2 wall times).
+  - **On a miss:** stop and preserve the stage trace. No second method and no relaxed criterion is pre-authorised.
+- **(X gate, 2026-12-19, astra 1219-D §3.)** The G-6A X dump-33 → 90 ns gate is kept.
+  - Interim milestones: the first successful frame-85 and frame-86 transactions (84.5 and 85.5 ns), each with its next full step and ledgers.
+  - A continuous chain of verified same-build native checkpoints is allowed. No time skip and no substitution of a dump from another trajectory.
+  - Opt-in instrumentation on the next build: record the global maximum parabolic rate (owner, indices, channel, stencil terms) for diagnosis only. Never change rmax_par, faces, density or CFL on that evidence.
+  - If the gate cannot be completed, it is reported as open.
