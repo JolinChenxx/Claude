@@ -2166,3 +2166,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - The corrected arithmetic, local and native replay checks all pass. The two-rank reader commits the third (29,3) substep and both ledgers.
 - **F relaunch.** 16×1 to ≥ 64 ns, PID 32116 (99.75/128 projected). Shifted 15×1 to ≥ 50 ns is staged and waits for CPU admission under the 90% cap.
 - Both runs are unqualified and unscored until completion evidence arrives.
+
+## 2026-12-19 13:20 F on corrected G-6C clock passes 42.84 ns
+- 16×1 (PID 32116) has reached 43.889 ns (step 14512), past both earlier stopping points: the G-5B failure at 42.51 ns and the coverage failure at 42.84 ns.
+- Shifted 15×1 (PID 44104) was admitted at 13:12 and is at 42.834 ns.
+- Qualification of both runs is pending.
