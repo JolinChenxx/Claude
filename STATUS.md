@@ -1,3 +1,5 @@
+[2026-12-19 11:15:20 +08:00] T116 review 1219-F pushed to ws 8ba77d7e. Item 5 cleared. F launches await replay, audit, cold-wall and pair checks. Latest epochs T115 X 84.330665127976971 ns and T112 X 85.649243912733738 ns. Independent review only, no job changes.
+
 [2026-12-19 11:09 +08:00] T116 local smooth order and item 4 passed; handoff pushed at 5d1fdfdc. Item 5/trajectories held for astra review.
 T115 X PID 58132 last observed in frame 84 at 84.326249 ns. No milestone or production launch.
 
@@ -97,6 +99,3 @@ Card execution was outside this scheduled read-only check.
 
 [2026-12-19 07:12:58 +08:00] T114 partial delivery pushed at 7775b1d2: X L13 composite, F L11 fallback, height ladder, metrics and ledger. Render finished; no new solver launches.
 WSL X_L13_mC PID 6980 at 420 ns, F_L13_mC PID 6982 at 245 ns. T112 dryX_mC_G MPI PID 69836 at 83.99967 ns; existing monitor checks 84.10 ns and exit. Further S-v1a work held for astra.
-
-[2026-12-19 07:06:32 +08:00] T113: 1676d5a9 step 3 failed (X G-2; both F G-5B); native split passed bitwise. T112 abort captured; handoff pushed to ws at 9237ca85.
-No 800 ns launch: T113 awaits review. Only observed Windows solver: T112 16 ranks (MPI PID 69836), previously reported dryX_mC_G budget 83.99967 ns.
