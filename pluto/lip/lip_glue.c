@@ -268,6 +268,43 @@ static int lip_source_cell_row(const LipFloorTrace *trace, const double *before,
   fputc('\n',source_cell_audit);
   return ferror(source_cell_audit);
 }
+
+static int source_site_count = -1;
+static double source_sites[16][2];
+
+int lip_source_audit_sites_enabled(void)
+{
+  if (source_site_count < 0) {
+    source_site_count = 0;
+    const char *sites = getenv("LIP_SOURCE_AUDIT_SITES");
+    while (sites && *sites) {
+      char *end;
+      const double radius = strtod(sites,&end);
+      if (end == sites || *end != ',' || !isfinite(radius) || source_site_count == 16) {
+        printLog("! invalid LIP_SOURCE_AUDIT_SITES\n");
+        QUIT_PLUTO(1);
+      }
+      sites = end+1;
+      const double height = strtod(sites,&end);
+      if (end == sites || (*end && *end != ';') || !isfinite(height)) {
+        printLog("! invalid LIP_SOURCE_AUDIT_SITES\n");
+        QUIT_PLUTO(1);
+      }
+      source_sites[source_site_count][0] = radius;
+      source_sites[source_site_count++][1] = height;
+      sites = *end ? end+1 : end;
+    }
+  }
+  return source_site_count != 0;
+}
+
+int lip_source_audit_site(const Grid *grid, int i, int j)
+{
+  if (!lip_source_audit_sites_enabled()) return 0;
+  for (int n=0;n<source_site_count;n++)
+    if (grid->x[IDIR][i] == source_sites[n][0] && grid->x[JDIR][j] == source_sites[n][1]) return 1;
+  return 0;
+}
 static double rp_tau = 0.0;
 static double *rp_m = NULL, *rp_E = NULL, *rp_pz = NULL;   /* per local column i: this call's amounts */
 static int    *rp_redir_n = NULL;               /* read: consecutive calls in which ring i was redirected */
@@ -731,6 +768,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
   LipFloorCounts source_counts = {0};
   const char *audit_option = getenv("LIP_SOURCE_AUDIT");
   const int audit_source = audit_option && strcmp(audit_option,"1") == 0;
+  const int audit_sites = lip_source_audit_sites_enabled();
   double transfers[LIP_SOURCE_PROCESSES][LIP_FLOOR_COMPONENTS] = {{0}};
   double observed[LIP_FLOOR_COMPONENTS] = {0};
   double budget_next[sizeof B/sizeof *B];
@@ -1189,7 +1227,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       LipFloorPVTE *floor = &trace.floor;
       trace.ig = grid->beg[IDIR]+i-IBEG;
       trace.jg = grid->beg[JDIR]+j-JBEG;
-      trace.detailed = audit_source;
+      trace.detailed = audit_source && (!audit_sites || lip_source_audit_site(grid,i,j));
       trace.counts = &source_counts;
       memcpy(floor->preserved,before_source,sizeof before_source);
       floor->dz = dz[j-JBEG];
@@ -1333,7 +1371,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       double Y_new = mY/m;
       source_failure = lip_source_candidate(before_source,m,mY,pr,pz,E,source_u,primitive,&T_new);
       memcpy(failure_u,source_u,sizeof failure_u);
-      if (audit_source &&
+      if (trace.detailed &&
           lip_source_audit_row(1,i,j,dt_SI,before_source,source_u,T,audit_Ts,
                                audit_wall,dE_rad,ql*dt_SI,audit_cond,audit_effusive,audit_pr,audit_pz))
         source_failure = "source audit write failed";
@@ -1367,7 +1405,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         source_u[TRC+1] = (Ex_old+dEx)*mCu_bd/(chiJ_bd*LIP_RHO_SI);
         memcpy(failure_u,source_u,sizeof failure_u);
         source_failure = lip_g_source_status(source_u,primitive,&T_new);
-        if (audit_source &&
+        if (trace.detailed &&
             lip_source_audit_row(2,i,j,dt_SI,before_source,source_u,T,audit_Ts,
                                  audit_wall,dE_rad,ql*dt_SI,audit_cond,audit_effusive,audit_pr,audit_pz))
           source_failure = "source audit write failed";
@@ -1377,7 +1415,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         transfers[LIP_SOURCE_ELECTRON][LIP_FLOOR_ENERGY] -= dEx*dV;
       }
 #endif
-      if (audit_source && lip_source_cell_row(&trace,before_source,source_u,dV,packet_m,packet_E,packet_pz,
+      if (trace.detailed && lip_source_cell_row(&trace,before_source,source_u,dV,packet_m,packet_E,packet_pz,
                                                drop_mass,drop_energy,electron_energy)) {
         source_failure = "source cell audit write failed";
         goto source_checked;

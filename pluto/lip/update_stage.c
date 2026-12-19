@@ -31,6 +31,9 @@
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
 #include "lip_g.h"
+#if EOS == PVTE_LAW
+#include "lip_glue.h"
+#endif
 
 /* ********************************************************************* */
 void UpdateStage(Data *d, Data_Arr Uc, Data_Arr Us, double **aflux,
@@ -223,6 +226,16 @@ void UpdateStage(Data *d, Data_Arr Uc, Data_Arr Us, double **aflux,
       
       CheckNaN (stateC->v, 0, ntot-1, "stateC->v");
       States  (&sweep, nbeg - 1, nend + 1, grid);
+#if EOS == PVTE_LAW
+      if (lip_source_audit_sites_enabled()) for (int cell=nbeg;cell<=nend;cell++) {
+        const int site_i = g_dir == IDIR ? cell : g_i;
+        const int site_j = g_dir == JDIR ? cell : g_j;
+        if (!lip_source_audit_site(grid,site_i,site_j)) continue;
+        printLog("G6C site RK step=%ld t=%.17g stage=%d dir=%d r=%.17g z=%.17g flags=%u rho=%.17g p=%.17g\n",
+                 g_stepNumber,g_time,g_intStage,g_dir,grid->x[IDIR][site_i],grid->x[JDIR][site_j],
+                 (unsigned)sweep.flag[cell],stateC->v[cell][RHO],stateC->v[cell][PRS]);
+      }
+#endif
 
       #if (RING_AVERAGE > 1) && (GEOMETRY == POLAR)
       if (g_dir == JDIR) RingAverageReconstruct(&sweep, nbeg-1, nend+1, grid);
