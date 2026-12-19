@@ -2272,3 +2272,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - the writer first, with a sealed stream before any read;
   - the amendment F reconstruction to 1e-12.
 - Codex closes items 2–5 while X runs.
+
+## 2026-12-20 00:10 Gate 1 miss: legacy ambient release creates mass without a donor debit; astra 1219-N
+- **Passed.** The literal frame-63 shared face and the 16-rank G-5A synthetic matrix.
+- **Miss.** The production Gate 1 observation shows that the legacy ambient release at step 183 (17.26 ns, (2.25, 0.125) µm) adds 0.339 mass and 0.071 energy per radian with no donor debit, far above the 1e-12 remap limit.
+- Qualification is stopped and the 800 ns runs stay on hold. astra 1219-N is asked for the mechanism, whether this term was ever registered, and the remedy (a ledger term, a donor-based refill under an amendment, or something else), plus its effect on the pairing and on earlier gates.
