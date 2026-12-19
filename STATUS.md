@@ -1,4 +1,6 @@
-﻿[2026-12-20 07:27:00 +08:00] T117 H observer 20108 mask/identity and balances checked through 38.60904 ns. First switch 44356 matched frozen prefix to 33.12468 ns. ws 1accddd4. Terminal and later restarts pending. X 70180 left untouched.
+﻿[2026-12-20 07:28:44 +08:00] T117 X PID 70180 committed frame 86 at 85.500108908 ns step 65232; step 65233 at 85.500391733 ns confirms full step. Latest sampled 86.037509816 ns. Handoff ws 41fa389f, budget archive 24ed5926. 90 ns watch active.
+
+[2026-12-20 07:27:00 +08:00] T117 H observer 20108 mask/identity and balances checked through 38.60904 ns. First switch 44356 matched frozen prefix to 33.12468 ns. ws 1accddd4. Terminal and later restarts pending. X 70180 left untouched.
 
 [2026-12-20 07:23:20 +08:00] T094/T095 read-only snapshot. All 26 T094 crown rows unchanged; range F_L12 and its retry exited 134.
 T095 X_L13 PID 1201 at 596 ns (1796 u.x warnings), F_L13 PID 1202 at 461 ns (675); both Rsl. Four level-12 runs last logged 800 ns and had no matching process.
@@ -86,7 +88,5 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready card.
 T114 noon refresh pending. No new T115 jobs or ready card started. T117 X latest wall epoch 84.47348 ns. T112 latest budget 98.49913 ns.
 
 [2026-12-20 03:57:23 +08:00] T117 X PID 70180 at 84.473303483 ns, step 61186, frame 84. Complete RKL row step 61183 selected 8.643661209e-6 ns. Frames 85/86 and exit pending.
-
-[2026-12-20 03:56:43 +08:00] T117 H matched reader PID 67308 verified through about 30.5 ns / 3765 intervals per rank, overlap residual 4.580e-16, zero covered contributions. ws 785e4bcd. Reader, restarts and control ledger pending. X 70180 and legacy 34348 untouched.
 
 
