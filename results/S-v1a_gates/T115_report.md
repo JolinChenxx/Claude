@@ -11,3 +11,11 @@
 | G-6D | Explicit flush at every completed audit row, including rejection/restore and pre-validation source rows. Opt-in source audit uses `LIP_SOURCE_AUDIT=1`; output includes actual SI dt, pre/trial U in code units, T/Ts, signed wall/radiative debits, laser, and mass/energy/momentum removed by condensation. Replay evidence pending. |
 
 Task Scheduler run PIDs: serial increment 71388, serial smooth 59220, MPI increment 49904, MPI smooth 10992 (all exit 0); qualification wrapper 38608. Raw logs/outcomes: `D:\sim_runs\T115` and `D:\sim_tools\T115`. Admission uses the workstation logical-CPU sampler and 90% cap.
+
+## After astra 1219-B — 2026-12-19 08:11 +08:00
+
+- No-solid-pair identity passed: 9,408 active face records and one inverse hydro timestep matched at full binary64 precision. This does not establish CFL independence when solid pairs exist. The CFL rule is unchanged.
+- Both frame-63 F replays exited 0 at 62.510 ns, step 24591; both RK stages of the axial 17|18 scratch pair matched after the fill. This pair was local on both radial layouts, not a shared MPI face.
+- PVTE static/radial comparisons at 1/2/16 ranks had zero field differences; thick static swept volume and gas-volume changes were zero. Eight piston cases and six piston restarts exited 0; all restart field maxima were zero and the maximum epoch difference was 6.78e−20.
+- Item 1: X dump-33 restart is running under Task Scheduler (16-rank MPI PID 58132); last completed geometry epoch observed was step 46434 at 83.207019 ns. If X fails, trace accepted Cu drift before any numerical change.
+- Items 2–5 are not started: T114 refreshes take priority and X must finish first. The 62.51 ns F replay validates the audit fields, not the dump-17 −46.5 J/m³ hypothesis. Hand off after the dump-17 comparison or on an earlier failure.
