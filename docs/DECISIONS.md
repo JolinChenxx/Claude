@@ -2219,3 +2219,9 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - **Final G-6 build.** Thin static passed. Of the eight piston cases, three motion/cadence pairs pass the B convergence limit (0.771, 0.607, 0.581). The slow-cadence advance gives a fine/coarse density L1 of 0.9933 against 0.85.
 - **Not a G-6 regression.** The T113 G-5 CSV has the same case at 0.9975; the ratio was never evaluated at the time. The gap is in qualification bookkeeping, not new behaviour.
 - **Next.** astra 1219-J rules on whether 0.85 was ever met, the mechanism (a cadence or staircase error that does not converge with Δx?), and the disposition under the no-post-hoc rule. T117 later gates are held until the ruling.
+
+## 2026-12-19 20:00 astra 1219-J: B Gate 3 open; amendment B-1 (exact integer piston mask) registered
+- No build has ever passed slow-advance density L1. T110 already missed at 0.997537. B correctly refines the frame interval with Δz.
+- The analytic mask generator breaks exact centre ties in floating point, giving irregular fine-grid cover timing. Near-wall density error accounts for 48% of the fine-grid error, and the entropy proxy drops.
+- **B-1** is registered before any rerun: the integer predicate restores the original strict-inequality specification. The 0.85 limit and all cases are kept.
+- **Codex (T117).** Regenerate and verify the masks, then rerun the eight piston cases on the frozen solver. If slow advance still misses, Gate 3 stays open and is investigated, with no solver change proposed until then.

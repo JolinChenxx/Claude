@@ -1621,3 +1621,13 @@ T113 step 3 failed on 1676d5a9: X G-2 depth 8 at 84.066 ns, and F G-5B at step 1
     - E₈ ≤ 5e-5 in every case.
     - E₄ and its original disposition are published.
   - **No** extrapolated pass, selective extra level or h/16. Every other tolerance, reference rule, controller, rate and smooth ratio (≥ 3.5) is unchanged. Stop on any miss.
+
+### S-v1a amendment B-1: exact analytic piston mask (2026-12-19 ~20:00 UTC+8; registered before any rerun; astra 1219-J, sha256 prefix 72dc6d2485397f42)
+- **Record.** The slow-advance B Gate 3 density L1 ratio failed on every build: T110/T113 0.997537, T115/T117 0.993289, against 0.85. These failures stay in the record.
+- **Independent rationale.** The original generator (commit aab576bc) specifies strict z_c < w·t_k. Its floating-point comparison of two separately rounded coordinates violates that specification at exact ties: 14/40 coarse and 21/80 fine early covers, and 41 irregular fine gaps against 4 coarse. The correction restores the registered intent and is defined before any rerun.
+- **Rule (analytic piston fixture only).** solid iff m·[2(j − N/5) + 1] < 2σk, in integer arithmetic. Equality is gas. Here m = 4 (native) or 2 (slow) and σ = sign(w).
+- **Unchanged.** Speed, frame clock and phase, both grids, terminal time, solver, references, gas domain, volume weights, the per-field 0.85 limit, all eight cases, and all other B gates. No tolerance band, cadence substitution or near-wall exclusion.
+- **Procedure.**
+  1. Verify every mask before any hydro run: the exact predicate, both signs, both cadences, both grids, uniform interior switches every m frames, and correct initial and terminal volumes. Keep the old and new hashes and the frame-difference list.
+  2. Rerun the eight cases on the same frozen solver. The collector must fail explicitly on any fine/coarse miss.
+  3. Report the corrected result together with the old failure. If slow advance still misses, Gate 3 stays open as a staircase/remap limitation, and the local compression and entropy budget are investigated before any solver change is proposed.
