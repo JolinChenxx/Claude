@@ -1,3 +1,7 @@
+[2026-12-19 13:23:49 +08:00] Scheduled T094/T095 read-only snapshot pushed on ws at eeafaae9. T094 all 18 final rows unchanged.
+T095 X_L13 at 525 ns (Rsl, PID 1201, 1590 warnings) and F_L13 at 406 ns (Rsl, PID 1202, 624 warnings). The four L12 runs logged 800 ns and had no active crown process.
+No cards started during the scheduled inspection.
+
 [2026-12-19 13:19:27 +08:00] T116 1219-H both F runs live. Last wall epochs: MPI PID 32116 at 43.888973199947714 ns (step 14512) and MPI PID 44104 at 42.834252220234987 ns (step 13675). Shifted launch handoff pushed at 5ec43f55.
 No cards started in this T116-only pass. T114 retains priority.
 
@@ -90,7 +94,3 @@ T116 awaits reviewed G-6C.1 implementation before rerun. origin/ws 41c12162. Mon
 
 [2026-12-19 10:17 +08:00] T116 dump-17 gate passed; stopped at sign-crossing accuracy failure (1.1424e-3 > 1e-3). Handoff b0884adb; no trajectories.
 T115 X PID 58132 at last sampled 84.284249 ns. Rate/dt report pushed f40939d2. T114 trigger duties retain priority.
-
-[2026-12-19 09:58:23 +08:00] T112 dryX_mC_G and T115 X_restart_90 running with 16 PLUTO ranks each. Latest budget t_ns 83.99967 and 83.99988.
-Four WSL crown workers, 8 threads each. Latest log times T095 X/F 512/396 ns and T114 mode C X/F 435/251 ns. No imaging or benchmark workers observed. Host CPU 10% (~6.4/64 physical-core equivalents).
-origin/ws ece2ff5a. Monitor exit 0. No ready T07 cards or new unacknowledged handoffs.
