@@ -1,3 +1,7 @@
+[2026-12-19 11:22:06 +08:00] T094/T098 read-only snapshot pushed to ws aa51c681. All 18 T094 rows, log timestamps and exit states match the previous snapshot.
+T095 X_L13 at 517 ns (Rsl / 1201, 1574 warnings), F_L13 at 400 ns (Rsl / 1202, 620 warnings). All four requested L12 runs are at 800 ns with no solver PID.
+Card launches were outside the scope of this scheduled check.
+
 [2026-12-19 11:20 +08:00] T116 1219-F step 1 stopped: first real replay writer PID 34596 exited 1 before creating replay files. Handoff pushed at 3a048457; no later gates or F trajectories.
 T115 X PID 58132 remains in frame 84, 84.333500 ns. T114 retains priority.
 
@@ -97,5 +101,3 @@ T114 refreshes remain scheduled; F L13 last observed 245 ns. T112 dryX_mC_G MPI 
 [2026-12-19 07:22:37 +08:00] T094/T098 read-only check pushed to ws efea177f. All 18 T094 final rows, timestamps and exit states match the previous snapshot.
 T095 WSL X_L13 at 501 ns (Rsl / 1201, 1530 warnings); F_L13 at 387 ns (Rsl / 1202, 613 warnings). All four requested L12 runs are at 800 ns with no solver PID.
 Card execution was outside this scheduled read-only check.
-
-[2026-12-19 07:14:52 +08:00] T113 independent diagnosis 1219-A pushed to ws ce881d89. Recommend M2 tier 2. T112 dryX_mC_G crossed 84.066 ns at step 37015, latest wall epoch 84.448790630692756 ns. Diagnosis only, no new cards or job changes.
