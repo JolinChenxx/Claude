@@ -94,8 +94,38 @@ Both dump-17 inputs and all ten rate cases in the registered G-6C.1 inventory (e
 | more_than_half_cu | 3.81569379e-5 | 9.13258813e-6 | 1.91547769e-6 | 1.13010177e-7 |
 | reverse_crossing | 1.02426090e-4 | 2.51687295e-5 | 6.07466941e-6 | 1.97100092e-6 |
 
-The requested count was eleven rate fixtures; the repository harness and archived G-6C.1 rate transcript each contain ten distinct rate cases. No additional fixture was invented. The smooth order, closure/failure injection, and pair exercise remain on hold pending clarification of the inventory. No h/16, solver changes or trajectories.
+Claude confirmed the registered inventory is both dump-17 inputs and the ten rate cases; the earlier count of eleven included dump 17. G-6C.2 passed the complete inventory. No h/16, solver changes or trajectories.
 
 Task Scheduler first build PID 17228 failed to link because the staged upstream object lacked the newer rate-audit symbol; staging the current `parabolic_update.c` resolved it without changing the solver or test settings. Retry build PID 39488; dump-17 fixture PIDs 28192/54228 and rate fixture PID 54460 exited 0. Raw logs: `D:\sim_runs\T116\floor_g6c2_refine_{16,15,rates}\stdout.log`. T115 X remained live (PID 58132), frame 84 at 84.307283 ns; neither milestone fired.
+
+## Isolated smooth wall relaxation
+
+Constant conductivity and heat capacity, no other sources, `H = τw = 1`, T₀ = 1000 and Ts = 1100. The test bypasses the selector with uniform substeps and compares to T(H) = 1063.2120558828558. Every partition was accepted without rejection.
+
+| Substeps | Final absolute temperature error | Previous/current |
+|---|---:|---:|
+| 16 | 0.02510975451 | — |
+| 32 | 0.006130220243 | 4.096060748 |
+| 64 | 0.001514587942 | 4.047450844 |
+
+**Pass** (both ratios ≥ 3.5). Task Scheduler compiler PID 53824; fixture PID 14136 exited 0.
+
+## §5 item 4 — local transaction checks
+
+One direct serial `LipSource` call with a nonzero replay packet, seeded parcel history and no hydro advancement. Test-only hooks select the target-cell partition and failure; production solver code and thresholds are unchanged.
+
+| Check | Result |
+|---|---|
+| Closure and opposite ledger | Maximum residual / gross = 8.30e−28 for clean and retry; every opposite process entry equals the negative gas transfer. |
+| Coverage | All 188 floor cells covered H = 1e−12 s; compensated relative discrepancy exactly zero. The target took four accepted quarters. |
+| Forced second-stage rejection | After one accepted quarter, rejected the second Euler candidate of the next half-step once. Final gas, ledgers, replay packet and cursor/cover/clock, and parcel history matched the clean partition bitwise. |
+| Forced non-progress | Exit 1, `source time cannot advance`, after one scratch quarter. |
+| Exhausted retries | Exit 1, `source retries exhausted`, after one scratch quarter and eight halvings of the next proposal. |
+| Invalid PVTE | Exit 1, `inadmissible source entry primitive`. |
+| Missing replay coverage | Exit 1, `incomplete replay interval`; only half of H supplied. |
+
+All four fatal cases left parseable terminal rows after exit, no committed source-ledger row, and unchanged fixture gas, budget, clocks, replay cursor/cover count and parcel inventory. [Parsed terminal evidence](T116_transaction_terminal.txt). The fixture injects a record into the real fetch path; on-disk pairing, cross-rank runs and split restart remain outside this result.
+
+Task Scheduler build PID 4092. Clean/retry PIDs 74320/47684 exited 0. Fatal fixture PIDs 12720/74104/69184/51296 exited 1 as expected. Raw runs: `D:\sim_runs\T116\g6c2_transaction`; staging and verification: `D:\sim_tools\T116\transaction.py`. Item 5 held for astra; no trajectory launched.
 
 Added the opt-in `LIP_RKL_RATE_AUDIT=1` instrumentation for the first RKL RHS and step selection. It records the global winning receiving cell, the face terms and fluxes, wall and limiter states, neighbours, and the proposed and selected steps. MPI/PVTE syntax check passed (compiler PID 32096). Runtime MPI checking and independent stencil reconstruction remain open pending an authorized run. The existing T115 X executable and run were left intact.
