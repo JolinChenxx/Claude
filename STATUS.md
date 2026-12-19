@@ -1,4 +1,6 @@
-﻿[2026-12-20 01:26:53 +08:00] T117 H moving PVTE F16/F15 exited 0 and passed frozen identity and balances through 46 ns, ws 0b2be5ec. Frozen replacement writer PID 53408 passed 34.06 ns; reader, restarts and control balances pending. X PID 70180 and legacy diagnostic PID 34348 untouched. 800 ns held.
+﻿[2026-12-20 01:27:35 +08:00] T117 X PID 70180 at 84.444842904 ns, step 58181, frame 84. RKL step 58160 selected 1.044616270e-5 ns. Frames 85/86 and exit pending.
+
+[2026-12-20 01:26:53 +08:00] T117 H moving PVTE F16/F15 exited 0 and passed frozen identity and balances through 46 ns, ws 0b2be5ec. Frozen replacement writer PID 53408 passed 34.06 ns; reader, restarts and control balances pending. X PID 70180 and legacy diagnostic PID 34348 untouched. 800 ns held.
 
 [2026-12-20 01:22:45 +08:00] T094/T095 scheduled read-only snapshot. T094 range and direct-run final rows and exit codes unchanged.
 T095 Ubuntu-24.04: X_L13 573 ns, 1730 u.x warning lines, Rsl PID 1201. F_L13 442 ns, 656 warning lines, Rsl PID 1202. Four L12 runs at 800 ns with no matching process.
@@ -77,7 +79,5 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x c
 [2026-12-19 22:27:46 +08:00] T115 X MPI PID 58132 live at 86.339462364400802 ns, step 67411, frame 86 (post-phase). F already handed off in bcff9dfb. T114 threshold refresh published; Dec 20 noon refresh retains priority. X still running, so no follow-up jobs started.
 
 [2026-12-19 22:26:37 +08:00] T117 X MPI PID 70180 live at 84.394099479 ns, step 54128, frame 84. RKL audit step 54114 selected cap 1.538201564e-5 ns. Frames 85/86 pending. T115 MPI PID 58132 live. No qualification batch action in this X monitoring pass.
-
-[2026-12-19 22:10:38 +08:00] T117 B-2.1 advance certified at M=64000, retreat latest: ref_-1_16000 PID=28680 projected=54.19. Hydro waits for both certifications. Report pushed in 50899bca. T117 X PID 70180 and T115 X PID 58132 remain live.
 
 
