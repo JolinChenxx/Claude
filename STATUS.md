@@ -1,3 +1,7 @@
+[2026-12-20 02:00:52 +08:00] T117 X restart, legacy control, H writer and dump-8 Cu observer live (64 PLUTO ranks). Latest budget.csv t_ns: X 83.99985, legacy 33.49948, writer 37.49988, observer 20.49123.
+Host process CPU sample: 8.79/64 core equivalents. Four T095 WSL crown workers (X, F, X_mC, F_mC at 574, 444, 511, 290 ns in crown.log). No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, incoming handoff or ready T07x card. Scheduled pass is read-only on ws.
+
 [2026-12-20 02:00:22 +08:00] T115 F and X handoffs verified on ws (bcff9dfb, f2674de5). F trial internal energy -46.50272035 J/m3. X exited 0 at 90 ns.
 T117 MPI PIDs 70180 and 53408 are live. T112 was left alone.
 T114 threshold refresh delivered. Noon refresh pending, so no T115 items 3-5 or new card launched.
@@ -80,6 +84,3 @@ This scheduled pass was limited to read-only monitoring.
 [2026-12-19 22:59:23 +08:00] T115 diagnostic X post-phase and T117 qualification X active, 16 PLUTO ranks each. Latest budget.csv t_ns: T115 85.99869 ns, T117 83.99985 ns.
 Host CPU averaged 41.1% (26.3/64 physical-core equivalents). Four WSL crown processes. No imaging or benchmark workers.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
-
-[2026-12-19 22:57:22 +08:00] T115 X MPI PID 58132 live at 86.421034590406279 ns, step 68156, frame 86 (post-phase). Audited F already handed off in bcff9dfb.
-T114 threshold refresh is complete and the Dec 20 noon refresh retains priority. No new T115 jobs started while X is running.
