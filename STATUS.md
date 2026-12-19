@@ -1,3 +1,6 @@
+[2026-12-19 13:02:09 +08:00] T115 X MPI PID 58132 live at wall epoch 84.382981606648173 ns (step 53774). Audited F handed off in bcff9dfb. Follow-up remains active.
+T114 F L13 at 258 ns, below 262 ns. Dec 20 noon refresh is pending. No new T115 jobs under the T114 priority rule. T112 MPI PID 69836 left running.
+
 [2026-12-19 12:59:28 +08:00] T116 1219-H arithmetic, local and native gates passed. F 16×1 MPI PID 32116 live at 42.652095543575811 ns. Shifted 15×1 waits for the 90% cap. Launch handoff pushed at 3337b259.
 T114 F L13 live at 258 ns, below refresh threshold. T115 X PID 58132 at 84.381953286588384 ns. T112 dry X PID 69836 live beyond 84.10 ns. No other cards started during T116 verification.
 
@@ -94,7 +97,3 @@ origin/ws ece2ff5a. Monitor exit 0 on verification. No ready T07 cards or new un
 [2026-12-19 09:26:21 +08:00] T115 X MPI PID 58132 running at wall epoch 84.212076521753204 ns (step 48389). F dump-17 comparison already handed off in bcff9dfb.
 T114 mode C X/F at 431/250 ns. F threshold 262 ns and Dec 20 noon refresh pending. No new T115 jobs.
 T112 MPI PID 69836 running at wall epoch 84.48596040504674 ns. Existing monitor retained.
-
-[2026-12-19 09:22:06 +08:00] T094/T098 scheduled snapshot pushed to ws at ece2ff5a. All 18 T094 final rows, log timestamps and exit states match the previous snapshot.
-T095 X_L13 reached 508 ns (1557 warnings, Rsl PID 1201) and F_L13 reached 393 ns (617 warnings, Rsl PID 1202). All four L12 runs are at 800 ns with no matching solver PID. Warning counts are 104, 0, 0 and 2 in report order.
-Card execution was outside the scope of this scheduled read-only check.
