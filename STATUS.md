@@ -1,3 +1,7 @@
+[2026-12-20 05:00:06 +08:00] T117 X restart, legacy control and H matched reader live on 48 PLUTO ranks. Latest budget t_ns 8.399985e+001, 4.449960e+001 and 3.849951e+001 respectively. X wall epoch 84.4841972154437 ns.
+Host CPU sampled at 100% (64.00/64 normalized core equivalents). Four T095 WSL crown workers. No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event or handoff, and no ready T07x card.
+
 [2026-12-20 04:58:41 +08:00] T115 F and X handoffs verified on origin/ws. F reproduced -46.50272035 J/m3 on both layouts. X PID 58132 exited 0 at 90 ns, step 70777.
 T117 X PID 70180 latest wall epoch 84 ns, step 62470; legacy and matched-reader MPI PIDs 34348 and 67308 live at check.
 T114 threshold refresh delivered; Dec 20 noon refresh pending. No new T115 jobs or cards started. Items 3-5 remain open.
@@ -85,5 +89,3 @@ Monitor state refreshed. Exit code unavailable from the shell session. No recent
 [2026-12-20 01:28:58 +08:00] T115 audited F and X handoffs verified at bcff9dfb and f2674de5. F thermal deficit 46.50272035 J/m3, X exited 0 at 90 ns.
 T117 X PID 70180 at 84.445051363 ns, H writer PID 53408 at 34.346583416 ns, legacy PID 34348 live.
 No T115 jobs or new cards started in this follow-up. T114 noon refresh pending, T115 items 3-5 open.
-
-[2026-12-20 01:27:35 +08:00] T117 X PID 70180 at 84.444842904 ns, step 58181, frame 84. RKL step 58160 selected 1.044616270e-5 ns. Frames 85/86 and exit pending.
