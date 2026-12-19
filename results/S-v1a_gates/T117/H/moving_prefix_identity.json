@@ -1,0 +1,206 @@
+{
+  "F_16": {
+    "owners": [
+      {
+        "rank": 0,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 1,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 2,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 3,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 4,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 5,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 6,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 7,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 8,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 9,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 10,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 11,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 12,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 13,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 14,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      },
+      {
+        "rank": 15,
+        "rows": 1522,
+        "last_step": 14931,
+        "prefix_equal": true
+      }
+    ],
+    "epochs": 1523,
+    "first": 13410,
+    "last": 14932,
+    "t_ns": 44.40986944824247,
+    "epoch_differences": []
+  },
+  "F_15": {
+    "owners": [
+      {
+        "rank": 0,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 1,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 2,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 3,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 4,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 5,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 6,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 7,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 8,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 9,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 10,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 11,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 12,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 13,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      },
+      {
+        "rank": 14,
+        "rows": 1400,
+        "last_step": 14809,
+        "prefix_equal": true
+      }
+    ],
+    "epochs": 1401,
+    "first": 13410,
+    "last": 14810,
+    "t_ns": 44.25392016543297,
+    "epoch_differences": []
+  }
+}
