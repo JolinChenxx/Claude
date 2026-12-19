@@ -1,3 +1,6 @@
+[2026-12-19 18:57:16 +08:00] T115 X MPI PID 58132 live at post-phase wall epoch 84.477888352358065 ns, step 62438, frame 84. F comparison already handed off in bcff9dfb.
+No new jobs or ready cards started during this live-X pass. T114 threshold refresh is published and the Dec 20 noon refresh retains priority.
+
 [2026-12-19 18:56:05 +08:00] T117 X PID 70180 live at 84.272338 ns, step 49287, frame 84. Complete RKL audit at step 49276 selects cap 0.00004814871268 ns. Frames 85/86 pending; T115 diagnostic PID 58132 live. No exit or handoff.
 
 [2026-12-19 18:46:13 +08:00] T117 both F replays exited 0 at 46 ns. Stencil, owner/trace, disabled and thick-static checks passed, ws c3b6ea41. Thin-static rerun writes missing final DBL; piston waits. X jobs untouched. No handoff trigger.
@@ -87,5 +90,3 @@ Both launches and shifted completion already handed off. Paired qualification aw
 48 PLUTO ranks across three MPI jobs and four WSL crown workers. No imaging or benchmark workers seen. Host CPU 84% (about 53.8/64 physical-core equivalents).
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready cards on origin/ws.
 
-[2026-12-19 15:56:36 +08:00] T115 X MPI PID 58132 live at 84.434920535462197 ns, wall epoch step 57787, frame 84. F comparison already handed off at bcff9dfb.
-T114 threshold refresh published at 8a7f87ea. Dec 20 noon refresh remains pending. No new T115 jobs or ready cards started during this continuation.
