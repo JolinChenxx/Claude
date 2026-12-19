@@ -279,6 +279,8 @@ Active two-rank clean and forced-retry runs (49188 and 68176) booked one retry i
 All corrected checks passed. Windows Task Scheduler `PlasmaPlume-T116-verify-H` built clean production MPI (build PID 35172). New outputs are in `D:/sim_runs/T116/f_1219h`. Both layouts use the T113 dump-17 dry inputs with NEC_LIMIT=0, BD_ON=0 and replay off. Source audit sites are (9.75,0.125), (10.25,0.125), (31.25,0.625) and (12.75,4.625) µm.
 
 - 16×1 to ≥64 ns: MPI PID 32116, admitted at 99.75/128 logical CPUs.
-- Shifted 15×1 to ≥50 ns is staged and waiting for CPU admission.
+- Shifted 15 ranks to at least 50 ns: MPI PID 44104, admitted at 115.1744/128 logical CPUs (89.98%) at 13:12:50 UTC+8.
+
+Both F runs were live at 2026-12-19 13:19:27 +08:00. The last recorded wall epochs were MPI PID 32116 at 43.888973199947714 ns (step 14512) and MPI PID 44104 at 42.834252220234987 ns (step 13675).
 
 Trajectory qualification is pending. Compare fields only using DBL binaries written by the new histories. No 800 ns run launched.
