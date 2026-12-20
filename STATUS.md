@@ -1,4 +1,6 @@
-﻿[2026-12-20 20:34:40 +08:00] Fresh T117 dispatcher live: F16 34192, F15 4724, after-switch 35200, changed-cut 72880. No terminal evidence. T118 RPL2 lane reader staged; integration remains pending. No new solver launches.
+﻿[2026-12-20 20:58:44 +08:00] T117 X PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+
+[2026-12-20 20:34:40 +08:00] Fresh T117 dispatcher live: F16 34192, F15 4724, after-switch 35200, changed-cut 72880. No terminal evidence. T118 RPL2 lane reader staged; integration remains pending. No new solver launches.
 
 [2026-12-20 20:32:59 +08:00] T117 X complete: MPI PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
 
@@ -87,7 +89,5 @@ Measured 18.95/64 normalized core equivalents from sampled Windows process CPU t
 Monitor exit 10 for NO PROGRESS on the archived thin legacy comparison. No new actionable terminal event, handoff or ready card at origin/ws 07cdb3d3. No alert queued.
 
 [2026-12-20 14:28:04 +08:00] T117 X complete, PID 70180 exit 0 at 90 ns, step 69949, frame 90. Milestones and terminal handoff previously delivered. T114 noon refresh complete. No solver actions.
-
-[2026-12-20 14:04:00 +08:00] T117 archived RKL winner-face old-range fractions, sampled subset only. F16/F15 and parallel restarts still live (37892/37824/34452/25860). Await terminal results. No launches this pass.
 
 
