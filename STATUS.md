@@ -1,3 +1,6 @@
+[2026-12-20 22:59:31 +08:00] T117 X PID 70180 verified exited 0 at 90 ns, step 69949, frame 90. Frame 85/86 and terminal outcomes already archived and handed off.
+T114 noon snapshot is archived. No solver action on this X monitoring pass.
+
 [2026-12-20 22:33:59 +08:00] T117 fresh dispatcher active. Last wall epochs F16 35.698 ns (34192), F15 35.558 ns (4724), after-switch 32.285 ns (35200), changed-cut 32.215 ns (72880).
 No terminal outcomes. T118 independent checkpoint cursor smoke and record-1479 regression passed. Candidate qualification remains pending.
 
@@ -87,7 +90,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at
 [2026-12-20 16:28:20 +08:00] T117 X complete. PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 16:03:33 +08:00] T117 zero-start F16/F15 source ledger prefixes close exactly through 43.103/42.544 ns (37892/37824). Restarts 34452/25860 live at 35.411/35.085 ns at check. No terminal fragments or new launches.
-
-[2026-12-20 16:01:30 +08:00] T117 restart qualification and frozen parents active on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after and changed-cut 34.99974 each; F16 42.99991; F15 41.99889.
-Windows host CPU 18.56/64 normalized core equivalents (29% total). Four T095 WSL crown workers at 633, 488, 588 and 322 ns from crown.log. No live imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event or unacknowledged handoff and no ready card at origin/ws 6b832027.
