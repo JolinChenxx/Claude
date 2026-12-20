@@ -1,3 +1,5 @@
+[2026-12-21 03:35:48 +08:00] T117 observer PIDs 71688/44712 matched partial prefixes through steps 6701/6731. F16 parent 34192 exited 0 at 46 ns. F15 4724 and restart PIDs 35200/72880 running; terminal balances and full observation gate pending.
+
 [2026-12-21 03:33:59 +08:00] T117 replay-off qualification and step 3 observation replays. Snapshot: 77 native PLUTO ranks, host CPU 26.6/64 normalized core equivalents (3 samples), no imaging or benchmark workers seen.
 T117 budget t_ns: F16 46.00000 (exit 0), F15 45.49990, after-switch 40.49867, changed-cut 39.99946. Step 3 cuts 15/16 at 35.202/35.223 ns from wall_epochs.log. T095 WSL X/F/X mC/F mC crown.log at 692/527/651/361 ns.
 Monitor exit 0. Fetched ws 77dfe35e. Sent one F16 completion notice. Step 3 handoff already consumed. No ready T07 card.
@@ -80,7 +82,3 @@ Monitor exit 0. Origin/ws 748ef49b. No new actionable event or handoff and no re
 [2026-12-20 23:24:13 +08:00] T094/T098 scheduled read-only snapshot. T094 range: 10 terminal jobs, 8 with exit 0. All 26 T094 crown.log rows recorded.
 T095 WSL2: X_L13 671 ns (Rsl / 1201, 1993 warnings), F_L13 514 ns (Rsl / 1202, 741 warnings), X_L12_rg05 800 ns (absent, 104 warnings), X_L12_rg2 800 ns (absent, 0 warnings), X_L12_as5 800 ns (absent, 0 warnings), F_L12_as5 800 ns (absent, 2 warnings).
 Scheduled progress check only. Card execution was outside this pass.
-
-[2026-12-20 23:02:12 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Budget t_ns F16/F15 37.49938/36.99868 and switch-after/cut-before near zero. Wall epochs for the restart pair reached 33.676/33.594 ns.
-T095 has four WSL crown solvers at 670/512/627/345 ns (X/F/X mC/F mC). No imaging or benchmark workers observed. Host CPU measured 32.1/64 normalized core equivalents over three seconds.
-Origin/ws 3f63d30e. No new actionable event or handoff found and no ready T07 card. Monitor updated its state, but the exit line was truncated.
