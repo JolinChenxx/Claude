@@ -26,3 +26,7 @@ WSL X_L13_mC (PID 6980) and F_L13_mC (PID 6982) remain live. Latest complete cro
 ### 2026-12-19 15:18:15 +08:00 trigger (a) complete
 
 Published the [refresh of items 2–4](trigger-a/COMPLETED.md) after F_L13_mC passed 262 ns. At snapshot X/F were live at 461/263 ns (WSL PIDs 6980/6982). The refreshed F panel uses F_L13_mC. T114 remains open.
+
+### 2026-12-20 12:00:41 +08:00 trigger (b)
+
+Published the [separate noon refresh of items 2–4](trigger-b/COMPLETED.md). Both original workers were live at 568 ns (X) and 314 ns (F) on the solver clock. The F panel uses F_L13_mC. T114 remains open.
