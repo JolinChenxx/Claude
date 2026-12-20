@@ -1,3 +1,7 @@
+[2026-12-21 02:32:39 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns for F16/F15/switch-after/cut-before 44.49869/43.99946/38.99958/38.49951.
+T095 WSL crown X/F/X mC/F mC at 686/524/647/358 ns from crown.log. No imaging or benchmark workers observed. Host CPU averaged 18.9/64 normalized core equivalents over three samples.
+Monitor exit 0. Fetched ws 49478b1e. No new actionable event or handoff and no ready T07 card.
+
 [2026-12-21 02:31:00 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
 
 [2026-12-21 02:04:22 +08:00] T117 fresh F16/F15 at 44.037/43.501 ns (34192/4724); after-switch/changed-cut at 38.445/38.208 ns (35200/72880). No terminal outcomes. T118 covered-source checkpoint counter staged and syntax checked; native restore pending.
@@ -82,5 +86,3 @@ Monitor exit 0. Origin/ws 5e3e332e. No new actionable event, handoff or ready T0
 [2026-12-20 21:33:29 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Budget t_ns F16/F15 32.49989, changed-cut/after-switch near zero; wall epochs for the restart pair show 29.780/29.886 ns. No imaging or benchmark workers observed.
 T095 WSL L13 crown.log ns X/F/X mC/F mC 662/508/619/340. Host CPU averaged 16.4/64 normalized core equivalents across three samples (25.7%).
 Monitor exit 0. Origin/ws f2756d04. No new actionable event or handoff and no ready T07 card.
-
-[2026-12-20 21:29:48 +08:00] T117 X verified complete: MPI PID 70180 exited 0 at 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
