@@ -1,3 +1,5 @@
+[2026-12-21 02:51:24 +08:00] T117 1221-A review cda5323b. Item 9 FAIL. Changed cut at 39.273 ns diagnostic only, after-switch at 39.514 ns. Cut-dependent PE mass reproduced. 800 ns held. Review only, no jobs or cards started.
+
 [2026-12-21 02:32:39 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns for F16/F15/switch-after/cut-before 44.49869/43.99946/38.99958/38.49951.
 T095 WSL crown X/F/X mC/F mC at 686/524/647/358 ns from crown.log. No imaging or benchmark workers observed. Host CPU averaged 18.9/64 normalized core equivalents over three samples.
 Monitor exit 0. Fetched ws 49478b1e. No new actionable event or handoff and no ready T07 card.
@@ -82,7 +84,3 @@ Monitor exit 0. Origin/ws 5e3e332e. No new actionable event, handoff or ready T0
 [2026-12-20 22:02:21 +08:00] T117 X terminal verified: PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 21:35:45 +08:00] T117 fresh F16/F15 (34192/4724) live at 32.896/32.687 ns, fresh after-switch/cut (35200/72880) live at 29.861/29.754 ns at check. T118 endpoint stream and staged shares committed; seal, checkpoint and receipt work pending. No solver launches.
-
-[2026-12-20 21:33:29 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Budget t_ns F16/F15 32.49989, changed-cut/after-switch near zero; wall epochs for the restart pair show 29.780/29.886 ns. No imaging or benchmark workers observed.
-T095 WSL L13 crown.log ns X/F/X mC/F mC 662/508/619/340. Host CPU averaged 16.4/64 normalized core equivalents across three samples (25.7%).
-Monitor exit 0. Origin/ws f2756d04. No new actionable event or handoff and no ready T07 card.
