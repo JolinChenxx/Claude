@@ -1,3 +1,5 @@
+﻿[2026-12-20 10:45:38 +08:00] T117 1220-A. RKL zero RHS bitwise through 66 on serial and 16 ranks. Before-switch MPI PID 44356, parallel restart dispatcher and zero-start moving balance task queued. X 90 ns accepted. T114 noon snapshot scheduled and has priority. Remaining T117 evidence pending, 800 ns held.
+
 [2026-12-20 10:38:47 +08:00] T117 1220-A review 4d67df7f. X at 90 ns, maximum 66 stages. Before-switch identity through 45.107 ns. 800 ns held for replay tail, qualification and separate clearance. Review only, no new jobs or cards.
 
 [2026-12-20 10:30:39 +08:00] T117 H switch-before live on 16 PLUTO ranks, budget.csv t_ns 44.49954 (headerless). T117 X restart completion at 90 ns already recorded.
@@ -83,4 +85,4 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card. 
 T117 X PID 70180 wall epoch 84.812147195 ns. H control PID 20108 and switch restart PID 44356 live.
 Monitor exit 0. No new T115 jobs started. Items 3-5 await the T114 noon refresh.
 
-[2026-12-20 06:37:36 +08:00] T117 X PID 70180 committed frame 85 at 84.500003731 ns step 64544; next epoch 64545 at 84.500011095 ns confirms full step. Eight switches, no creation/failed route/conversion/fallback. Frame 86 and 90 ns pending.
+
