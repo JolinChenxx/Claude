@@ -1,0 +1,9 @@
+# 1220-C · T117 item 8 disposition
+
+**Confirm the 12:35 decision. No change to [H.1](../../docs/PREREG_v0.md#L1672), its limits or its repeat scope.** Close the frozen-stream investigation as failed and superseded. Item 8 qualification stays open on the fresh H.1 seal. Preserve both findings independently. The receipt error affects an interior overlap. The 37-ULP clock discrepancy leaves a terminal suffix unconsumed.
+
+I recomputed the single energy share at rank 0, record 1479, ring 11, reader step 1480, open destination (11,3), using the [five archived binary64 operands](T117_report.md#L332). The overlap ends at the record end and spans only 7.39454e−6 of its width. Subtracting nearly equal rounded products reproduces the committed receipt bitwise, `0x1.98638beea0000p-65` J. Its error against the rational share is 6.55669e−12, above 1e−12. The [selected checker](T117/1220-A/selected_receipts.py#L64) rounds each expected share to binary64 before comparison, explaining the small difference in the last reported digits.
+
+[H.1 §3 step 2](astra_1220B_replay_clock_spec.md#L27), registered before this finding, gives `0x1.98638beeab802p-65` J on those same operands. This equals the correctly rounded rational result, with relative error 3.57e−17. The [T118 checker regression](T118_report.md#archived-ring-11-regression) independently reports the same result. Retain this case. Require rejection of the frozen receipt and acceptance of the direct share against the independent rational reference. Keep the original bits without converting units for this arithmetic test. A fresh reader may partition differently.
+
+Continue replay-off items 7, 9 and 10. [H.1 §§4–5](astra_1220B_replay_clock_spec.md#L40) still require the full all-ring, per-overlap, destination and component audit on a new sealed 46 ns write and matched read, including exact terminal exhaustion. The regression earns no stream credit. The 800 ns campaign remains held for separate clearance.
