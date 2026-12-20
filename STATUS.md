@@ -1,3 +1,6 @@
+[2026-12-21 07:37:44 +08:00] T117 restart terminal evidence on ws. PID 72880 changed-cut remains FAIL at 46 ns; PID 35200 matched after-switch. F15/F16 24704/28980 at 39.719/40.323 ns.
+T118 short writer exited 0, sealed-reader smoke queued. No 46 ns candidate work.
+
 [2026-12-21 07:32:43 +08:00] T117 F15/F16 observers active at budget t_ns 38.99892/39.49896 with 31 native PLUTO ranks. T095 has four live WSL solvers at 707/549/669/374 ns from crown.log (X/F/X mC/F mC).
 Host CPU snapshot 52% (33.3/64 normalized core equivalents). No imaging or benchmark workers observed.
 Fetched ws 6984c24e. Monitor exit 0. No new actionable event, changed handoff, or ready T07 card.
@@ -83,5 +86,3 @@ Scheduled observation only. No cards started.
 [2026-12-21 03:14:53 +08:00] T117 1221-B draft pushed at 285e9ba5. Step 3 evidence and prospective H.1 comparator review pending. Item 9 FAIL, 800 ns held. Spec-only request, no launches or changes to running work.
 
 [2026-12-21 03:06:22 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
-
-[2026-12-21 03:05:11 +08:00] T117 read-only changed-cut diagnosis handed off at 3cadf588. PID 72880 stays diagnostic to 46 ns. Existing dispatcher continues; no new solver launched. Continuation updated to 1221-A; T114 07:00 refresh retains priority.
