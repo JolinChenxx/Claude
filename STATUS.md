@@ -1,4 +1,8 @@
 ## 2026-12-21 06:27:38 +08:00
+T118 aligned and shifted fixtures passed 6/6. Rounding task started. T119 waits for the H.1 isolated gates.
+T117 solver PIDs 24704, 28980, 35200 and 72880 remain active. T114 07:00 refresh is scheduled.
+
+## 2026-12-21 06:27:38 +08:00
 T117 X PID 70180 exited 0 at 90 ns, frame 90, step 69949. Frames 85 and 86 and the terminal outcome are already on ws. No launch required.
 
 [2026-12-21 06:03:08 +08:00] T117 observer and restart comparisons active (62 Windows PLUTO ranks). T118 H.1 build active. Four T095 WSL solvers. Host CPU averaged 14.3/64 normalized core equivalents over three samples. No imaging or benchmark workers observed.
@@ -79,5 +83,3 @@ Monitor exit 0. Fetched ws 49478b1e. No new actionable event or handoff and no r
 [2026-12-21 02:02:27 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns for F16/F15/switch-after/cut-before 43.49991/42.99991/37.99973/37.99973.
 T095 WSL crown X/F/X mC/F mC at 683/522/643/356 ns from crown.log. No imaging or benchmark workers observed. Host CPU averaged 0.9/64 normalized core equivalents over three samples.
 Monitor exit 0. Origin/ws 92e68144. No new actionable event or handoff and no ready T07 card.
-
-[2026-12-21 01:59:39 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
