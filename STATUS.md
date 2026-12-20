@@ -1,4 +1,8 @@
-﻿[2026-12-20 11:30:57 +08:00] T117 X terminal verified again: MPI PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Frame 85/86 and terminal handoffs already delivered. T114 noon +08 refresh retains priority. No solver actions.
+[2026-12-20 11:31:41 +08:00] T117 restart qualification and zero-start balances live on 62 Windows PLUTO ranks. Latest budget t_ns 25.99933 after-switch, 25.99933 changed-cut (headerless first column), 28.99936 F16 and 28.99936 F15. T118 implementation staged.
+Host CPU 33.68/64 normalized core equivalents over three seconds. Four T095 WSL crown workers at log times 612, 472, 565 and 313 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card in origin/ws d6c4371f.
+
+[2026-12-20 11:30:57 +08:00] T117 X terminal verified again: MPI PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Frame 85/86 and terminal handoffs already delivered. T114 noon +08 refresh retains priority. No solver actions.
 
 [2026-12-20 11:26:53 +08:00] T117 after-switch 34452 and changed-cut 25860 prefixes match through ~26.2 ns. F16 37892 at 28.993 ns, F15 37824 at 28.796 ns. All four live. No new launches. T114 noon refresh retains priority.
 
@@ -76,9 +80,3 @@ No ready T07 card or changed handoff. origin/ws a5d6a739. Monitor ran and update
 
 [2026-12-20 07:31:39 +08:00] T117 wall epochs: X PID 70180 86.111021366874525 ns, H control PID 20108 39.280117308676282 ns, switch-before PID 44356 33.549291999440264 ns.
 Terminal checks await solver output. No new launches. T114 threshold refresh published and noon refresh due at 12:00. The 800 ns hold remains in force.
-
-[2026-12-20 07:31:17 +08:00] T117 X restart, H ledger observer and switch-before restart sampled at 07:29 on 48 PLUTO ranks. Latest sampled budget.csv t_ns 85.99982, 38.99958 and 32.99857 ns, respectively.
-Host CPU averaged 20.07% (12.84/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, handoff, or ready T07 card. origin/ws c11e0753.
-
-
