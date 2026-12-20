@@ -1,3 +1,5 @@
+[2026-12-21 05:05:42 +08:00] T117 Step 3b MPI 73108/27856 matched partial exact prefixes through 6793/6781. F observers 24704/28980 match own frozen parents through 2416/2460 and DBL 11. Restarts 72880/35200 are still active. No terminal gate or new handoff.
+
 [2026-12-21 05:05:17 +08:00] T117 Step 3b and F observers and restart comparisons running. 93 native PLUTO ranks and four T095 WSL solvers. Host CPU 30.1/64 normalized core equivalents (one Windows sample). No imaging or benchmark workers observed.
 T117 budget t_ns: F15/F16 observed 27.99917 each, after-switch 42.49913, changed-cut 41.99970, Step 3b cut15 35.49921 and cut16 35.495 from wall_epochs.log (budget pending). T095 WSL X/F/X mC/F mC crown.log 697/532/658/366 ns.
 Fetched ws 46d90235. Step 3b addendum already in execution. No ready T07 card. Monitor exit 10 flagged old Step 3 budgets only. No new actionable event or alert sent.
@@ -78,5 +80,3 @@ T095 WSL crown X/F/X mC/F mC at 679/519/638/353 ns. No imaging or benchmark work
 Monitor exit 0. Origin/ws 8430c3e8. No new actionable event or handoff and no ready T07 card.
 
 [2026-12-21 00:59:20 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
-
-[2026-12-21 00:39:44 +08:00] T117 fresh F16/F15 at 41.321/40.778 ns (34192/4724); after-switch/changed-cut at 35.916/35.836 ns (35200/72880). No terminal outcomes. T118 checkpoint prefix validator syntax checked; restore wiring and candidate tests pending.
