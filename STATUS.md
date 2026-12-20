@@ -1,3 +1,5 @@
+﻿[2026-12-20 08:56:46 +08:00] T117 H control observer 20108 exited 0 at 46 ns, terminal balances and bitwise frozen identity passed. ws 1afbc3e0. Switch 44356 matched parent to 39.10158 ns, terminal and later cut/switch cases pending. X 70180 untouched.
+
 [2026-12-20 08:30:17 +08:00] T117 X restart, H ledger observer and switch-before restart live on 48 PLUTO ranks. Latest complete budget.csv t_ns samples were 85.99982, 45.49967 and 36.99909 ns, respectively.
 Host CPU averaged 1.68% over three samples (1.08/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, changed handoff or ready T07 card. origin/ws 92a2aba3.
@@ -88,4 +90,4 @@ Monitor exit 0. No new actionable event or handoff, and no ready T07x card.
 T117 X PID 70180 latest wall epoch 84 ns, step 62470; legacy and matched-reader MPI PIDs 34348 and 67308 live at check.
 T114 threshold refresh delivered; Dec 20 noon refresh pending. No new T115 jobs or cards started. Items 3-5 remain open.
 
-[2026-12-20 04:57:18 +08:00] T117 X PID 70180 at 84.483809742 ns, step 62444, frame 84. Complete RKL row step 62437 selected 8.083520374e-6 ns. Frames 85/86 and exit pending.
+
