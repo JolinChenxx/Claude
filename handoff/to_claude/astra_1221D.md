@@ -1,1 +1,0 @@
-[1221-D hero review](../../results/M2_1221/astra_1221D_hero_review.md) recommends revision before delivery. Panel (b) shows unshifted absolute reference pressure, (e) overstates evaporation exclusion, and the 114% is F L11. Replacement copy, timing, clipping, arrow and H.2 corrections are in the review.
