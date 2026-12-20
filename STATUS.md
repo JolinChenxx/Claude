@@ -1,4 +1,6 @@
-﻿[2026-12-20 20:32:59 +08:00] T117 X complete: MPI PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+﻿[2026-12-20 20:34:40 +08:00] Fresh T117 dispatcher live: F16 34192, F15 4724, after-switch 35200, changed-cut 72880. No terminal evidence. T118 RPL2 lane reader staged; integration remains pending. No new solver launches.
+
+[2026-12-20 20:32:59 +08:00] T117 X complete: MPI PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 20:31:40 +08:00] T117 replay-off 1220-E restart pair active (31 PLUTO ranks). Latest budget t_ns: cut_before_parallel 18.97691, switch_after_parallel 19.48820. No imaging or benchmark workers observed.
 T095 four WSL L13 crown runs. Latest crown.log ns: X 657, F 505, X mC 613, F mC 337. Host CPU averaged 30.9/64 normalized core equivalents (48.3%).
@@ -87,9 +89,5 @@ Monitor exit 10 for NO PROGRESS on the archived thin legacy comparison. No new a
 [2026-12-20 14:28:04 +08:00] T117 X complete, PID 70180 exit 0 at 90 ns, step 69949, frame 90. Milestones and terminal handoff previously delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 14:04:00 +08:00] T117 archived RKL winner-face old-range fractions, sampled subset only. F16/F15 and parallel restarts still live (37892/37824/34452/25860). Await terminal results. No launches this pass.
-
-[2026-12-20 14:01:31 +08:00] T117 restart qualification and frozen runs live on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after 31.49950, changed-cut 30.99840, F16 37.49938, F15 36.99868.
-Host CPU 34.13/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 623, 482, 577 and 318 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card at origin/ws 79bc828b.
 
 
