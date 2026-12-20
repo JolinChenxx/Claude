@@ -28,6 +28,9 @@ typedef struct {
 } LipReplayStep;
 
 extern LipReplayStep lip_replay_step;
+void   lip_replay_driver_init(int resumed);
+void   lip_replay_driver_begin(void);
+void   lip_replay_driver_complete(int integration_error);
 void   lip_source_checkpoint(Grid *grid, int index, int restore);
 int    lip_source_audit_site(const Grid *grid, int i, int j);
 int    lip_source_audit_sites_enabled(void);

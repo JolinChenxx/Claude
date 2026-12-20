@@ -141,6 +141,9 @@ int main (int argc, char *argv[])
 #endif
 
   g_stepNumber = 0;
+#if EOS == PVTE_LAW
+  lip_replay_driver_init(cmd_line.restart == YES || cmd_line.h5restart == YES);
+#endif
 
 /* --------------------------------------------------------
    0e. Check if restart is necessary.
@@ -227,6 +230,7 @@ int main (int argc, char *argv[])
     lip_replay_step = (LipReplayStep){
       g_stepNumber, g_time, g_time + g_dt, g_dt, runtime.tstop, physical_final
     };
+    lip_replay_driver_begin();
     #endif
     #if FAILSAFE == NO
     err = Integrate (&data, &Dts, grd);
@@ -276,6 +280,13 @@ int main (int argc, char *argv[])
      ---------------------------------------------------- */
 
     g_time += g_dt;
+#if EOS == PVTE_LAW
+    #if FAILSAFE == NO
+    lip_replay_driver_complete(err);
+    #else
+    lip_replay_driver_complete(0);
+    #endif
+#endif
 
     #if SHOW_TIMING
     clock_end = clock();

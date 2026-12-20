@@ -14,7 +14,9 @@
 #include "lip_glue.h"
 #include "lip_g.h"
 #include "lip_floor_pvte.h"
+#include "lip_replay_wire.h"
 #include <errno.h>
+#include <fenv.h>
 #ifdef _WIN32
 #include <fcntl.h>
 #include <io.h>
@@ -344,6 +346,77 @@ static void replay_io_fail(const char *operation, const char *path, int error)
   lip_g_audit("terminal","replay-init",operation,-1,-1,-1,NULL);
   lip_g_summary();
   QUIT_PLUTO(1);
+}
+
+static int rp_driver_mode;
+static int rp_source_committed;
+static int rp_driver_resumed, rp_driver_has_step;
+static double rp_driver_start;
+static double rp_driver_boundary;
+static uint64_t rp_driver_next_step;
+
+void lip_replay_driver_init(int resumed)
+{
+  const char *mode = getenv("LIP_REPLAY");
+  rp_driver_mode = !mode ? 0 : !strcmp(mode,"write") ? 1 : !strcmp(mode,"read") ? 2 : -1;
+#ifdef PARALLEL
+  int first_mode = rp_driver_mode;
+  MPI_Bcast(&first_mode,1,MPI_INT,0,MPI_COMM_WORLD);
+  if (first_mode != rp_driver_mode) replay_io_fail("rank replay mode mismatch",".",EINVAL);
+#endif
+  if (rp_driver_mode < 0) replay_io_fail("invalid replay mode",".",EINVAL);
+  if (!rp_driver_mode) return;
+  rp_driver_resumed = resumed;
+  rp_driver_has_step = 0;
+
+  const char *start = getenv("LIP_REPLAY_START_NS");
+  if (start) {
+    char *end;
+    errno = 0;
+    rp_driver_start = strtod(start,&end);
+    if (errno || end == start || *end || !isfinite(rp_driver_start))
+      replay_io_fail("invalid declared replay start",".",EINVAL);
+  }
+  if (fegetround() != FE_TONEAREST)
+    replay_io_fail("replay requires nearest rounding",".",EINVAL);
+}
+
+void lip_replay_driver_begin(void)
+{
+  if (!rp_driver_mode) return;
+  const LipReplayStep s = lip_replay_step;
+  rp_source_committed = 0;
+  const LipReplaySpan span = {rp_driver_start,s.stop};
+  const LipReplayInterval interval = {(uint64_t)s.step,s.left,s.right,s.dt,s.dt*LIP_TIME_SI};
+  if (!rp_driver_has_step) {
+    rp_driver_boundary = rp_driver_resumed ? s.left : span.start;
+    rp_driver_next_step = (uint64_t)s.step;
+  }
+  if (s.step < 0 ||
+      !lip_replay_interval_valid(span,interval,rp_driver_next_step,rp_driver_boundary,LIP_TIME_SI) ||
+      (s.physical_final && s.right != s.stop))
+    replay_io_fail("invalid full-step replay clock",".",EINVAL);
+#ifdef PARALLEL
+  unsigned char local[64], root_bytes[64];
+  lip_replay_interval_bytes(local,interval,0);
+  lip_replay_put_real(local+44,span.start);
+  lip_replay_put_real(local+52,span.stop);
+  lip_replay_put_le(local+60,(uint64_t)s.physical_final,4);
+  memcpy(root_bytes,local,sizeof local);
+  MPI_Bcast(root_bytes,sizeof root_bytes,MPI_BYTE,0,MPI_COMM_WORLD);
+  if (memcmp(root_bytes,local,sizeof local))
+    replay_io_fail("rank full-step replay clock mismatch",".",EINVAL);
+#endif
+}
+
+void lip_replay_driver_complete(int integration_error)
+{
+  if (!rp_driver_mode) return;
+  if (integration_error || !rp_source_committed || g_time != lip_replay_step.right)
+    replay_io_fail("full-step replay clock did not commit",".",EINVAL);
+  rp_driver_has_step = 1;
+  rp_driver_boundary = g_time;
+  rp_driver_next_step = (uint64_t)lip_replay_step.step + 1;
 }
 
 static FILE *replay_create(const char *path)
@@ -835,6 +908,9 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
   if (grid->nproc[JDIR] != 1) { printLog("! LipSource: run with -dec N 1 (full z columns per rank)\n"); QUIT_PLUTO(1); }
   { extern void lip_wall_epoch(Data *, Grid *); if (g_inputParam[CROWN_ON] > 0.5) lip_wall_epoch(d, grid); }   /* S-v1a */
   replay_init(grid,0);
+  if (rp_driver_mode && (rp_source_committed || g_stepNumber != lip_replay_step.step ||
+                        g_time != lip_replay_step.left || dt != lip_replay_step.dt))
+    replay_io_fail("LipSource clock differs from full-step replay latch",".",EINVAL);
   long staged_cursor = rp_cur;
   const char *source_failure = NULL;
   double failure_u[NVAR] = {0.0};
@@ -1547,6 +1623,7 @@ source_checked:
   if (audit_source && source_cell_audit &&
       lip_source_cell_row(NULL,NULL,NULL,0.0,0.0,0.0,0.0,0.0,0.0,0.0))
     replay_io_fail("write source cell commit marker","source_cell_audit",EIO);
+  if (rp_driver_mode) rp_source_committed = 1;
 }
 
 double lip_uservar(const char *name, int k, int j, int i)
