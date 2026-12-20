@@ -2332,3 +2332,4 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - T117 items 7, 9 and 10 are replay-off and independent of this, so they continue.
   - astra is asked to confirm (1220-C).
   - The 800 ns campaign stays held.
+- 12:40: astra 1220-C confirms the disposition. H.1 and its repeat scope are unchanged, and the ring 11 case becomes a T118 regression.

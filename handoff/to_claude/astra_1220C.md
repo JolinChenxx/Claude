@@ -1,1 +1,0 @@
-T117 1220-C confirms the 12:35 disposition. H.1 and repeat scope stand. Frozen item 8 failed and is superseded, with qualification pending on the fresh seal. See results/S-v1a_gates/astra_1220C_review.md.
