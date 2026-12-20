@@ -1,5 +1,6 @@
 """Independent exact arithmetic for the H.1 receipt audit."""
 
+import csv
 from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
@@ -113,6 +114,62 @@ def verify_sealed_lanes(directory, entries, ownership, span, unit_seconds):
     return lanes
 
 
+def read_receipt_audit(path, owned, unit_seconds):
+    """Read only fully committed source and hydro transactions."""
+    calls, shares, receipts = [], [], []
+    active = None
+    with path.open(newline="") as stream:
+        for tag, *fields in csv.reader(stream):
+            step = int(fields[0])
+            if tag == "call":
+                if active is not None:
+                    raise ValueError("overlapping source transactions")
+                _, a, b, dt, time_si, dt_si, cursor, point, count = fields
+                a, b, dt, time_si, dt_si, point = map(
+                    float.fromhex, (a, b, dt, time_si, dt_si, point)
+                )
+                if time_si != a * unit_seconds or dt_si != dt * unit_seconds:
+                    raise ValueError("physical source clock mismatch")
+                active = (Call(step, a, b, dt), int(cursor), point, int(count))
+                pending_shares, pending_receipts = [], {}
+                source_committed = False
+                continue
+            if active is None or step != active[0].step:
+                raise ValueError("unexpected audit step")
+            if tag == "share" and not source_committed:
+                _, index, ring, destination, lo, hi, *triple = fields
+                key = (int(index), step, int(ring), Fraction(float.fromhex(lo)),
+                       Fraction(float.fromhex(hi)))
+                pending_shares.append((key, int(destination), tuple(map(float.fromhex, triple))))
+            elif tag == "receipt" and not source_committed:
+                _, ring, destination, volume, *values = fields
+                ring, destination = int(ring), int(destination)
+                if ring in pending_receipts or not owned[0] <= ring < owned[1]:
+                    raise ValueError("duplicate or out-of-range receipt")
+                volume = Fraction(float.fromhex(volume))
+                density = tuple(Fraction(float.fromhex(value)) for value in values)
+                if volume < 0 or (destination < 0 and (volume or any(density))):
+                    raise ValueError("invalid zero or active destination receipt")
+                pending_receipts[ring] = (destination, tuple(value * volume for value in density))
+            elif tag == "source_commit" and not source_committed and len(fields) == 1:
+                if len(pending_shares) != active[3] or len(pending_receipts) != owned[1] - owned[0]:
+                    raise ValueError("incomplete source receipt inventory")
+                source_committed = True
+            elif tag == "hydro_commit" and source_committed:
+                _, advanced, final = fields
+                if float.fromhex(advanced) != active[0].right or final not in ("0", "1"):
+                    raise ValueError("inconsistent hydro commit")
+                calls.append((*active, final == "1"))
+                shares.extend(pending_shares)
+                receipts.append(pending_receipts)
+                active = None
+            else:
+                raise ValueError(f"unexpected audit row {tag}")
+    if active is not None or not calls or not calls[-1][-1] or any(c[-1] for c in calls[:-1]):
+        raise ValueError("missing terminal hydro commit")
+    return calls, shares, receipts
+
+
 def validate_partition(calls, start, stop):
     if not calls or not isfinite(start) or not isfinite(stop) or start >= stop:
         raise ValueError("invalid or empty partition")
@@ -190,6 +247,53 @@ def verify_components(expected, observed):
     if pending:
         raise ValueError(f"missing {len(pending)} receipts")
     return maxima, totals
+
+
+def reconcile_reader(writer, packets, audit, span, destination_for):
+    """Compare committed deliveries against exact overlap weights.
+
+    The caller derives destination_for(step, ring) from the committed reader
+    geometry and validates redirection windows against the writer mask history.
+    """
+    calls, shares, receipts = audit
+    readers = [entry[0] for entry in calls]
+    expected = list(expected_shares(writer, readers, packets, *span))
+    observed = []
+    for key, destination, triple in shares:
+        if destination != destination_for(key[1], key[2]):
+            raise ValueError(f"wrong replay destination for {key}")
+        observed.append((key, triple))
+    maxima, _ = verify_components(expected, observed)
+    group = defaultdict(list)
+    recovered = defaultdict(list)
+    original = defaultdict(list)
+    for key, triple in expected:
+        record, step, ring, *_ = key
+        group[step, ring].append(triple)
+        original[record, ring].append(triple)
+    for key, triple in observed:
+        recovered[key[0], key[2]].append(triple)
+    for (record, ring), triples in recovered.items():
+        for q in range(3):
+            component_error(
+                sum(Fraction(triple[q]) for triple in triples),
+                (part[q] for part in original[record, ring]),
+            )
+    consumed = 0
+    for (call, cursor, point, _, _), totals in zip(calls, receipts, strict=True):
+        while consumed < len(writer) and writer[consumed].right <= call.right:
+            consumed += 1
+        if point != call.right or cursor != consumed:
+            raise ValueError(f"wrong replay cursor at step {call.step}")
+        for ring, (destination, triple) in totals.items():
+            terms = group.pop((call.step, ring), ())
+            if terms and destination != destination_for(call.step, ring):
+                raise ValueError(f"wrong committed destination at step {call.step}, ring {ring}")
+            for q in range(3):
+                component_error(triple[q], (term[q] for term in terms))
+    if group or consumed != len(writer):
+        raise ValueError("omitted committed receipts or unconsumed records")
+    return maxima
 
 
 def frozen_tail_regression():

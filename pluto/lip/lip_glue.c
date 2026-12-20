@@ -336,9 +336,12 @@ double lip_replay_redir[2] = {0.0, 0.0};        /* read: straddle mass (kg) and 
 typedef struct { uint32_t ring; double value[3]; } RpPacket;
 typedef struct { LipReplayInterval interval; size_t first, count; } RpRec;
 typedef struct { size_t record; uint32_t ring; double lo, hi, amount[3]; } RpShare;
+typedef struct { int j; double volume, density[3]; } RpReceipt;
 static RpRec *rp_rec;
 static RpPacket *rp_packets;
 static RpShare *rp_shares;
+static RpReceipt *rp_receipts;
+static FILE *rp_audit;
 static size_t rp_nrec, rp_cur, rp_npackets, rp_nshares;
 static size_t rp_record_cap, rp_packet_cap, rp_share_cap;
 long lip_replay_covered = 0;
@@ -420,6 +423,9 @@ void lip_replay_driver_complete(int integration_error)
   if (!rp_driver_mode) return;
   if (integration_error || !rp_source_committed || g_time != lip_replay_step.right)
     replay_io_fail("full-step replay clock did not commit",".",EINVAL);
+  if (fprintf(rp_audit,"hydro_commit,%ld,%a,%d\n",g_stepNumber,g_time,
+              lip_replay_step.physical_final) < 0 || fflush(rp_audit) || ferror(rp_audit))
+    replay_io_fail("write hydro replay commit","replay_receipts",EIO);
   rp_driver_has_step = 1;
   rp_driver_boundary = g_time;
   rp_driver_next_step = (uint64_t)lip_replay_step.step + 1;
@@ -540,8 +546,14 @@ static void replay_init(Grid *grid, int resumed)
     replay_io_fail("build replay path",folder,ENAMETOOLONG);
   rp_m = calloc(NX1_TOT,sizeof *rp_m); rp_E = calloc(NX1_TOT,sizeof *rp_E);
   rp_pz = calloc(NX1_TOT,sizeof *rp_pz); rp_redir_n = calloc(NX1_TOT,sizeof *rp_redir_n);
-  if (!rp_m || !rp_E || !rp_pz || !rp_redir_n) replay_io_fail("allocate replay arrays",fn,ENOMEM);
+  rp_receipts = calloc(NX1_TOT,sizeof *rp_receipts);
+  if (!rp_m || !rp_E || !rp_pz || !rp_redir_n || !rp_receipts)
+    replay_io_fail("allocate replay arrays",fn,ENOMEM);
   if (resumed) replay_io_fail("RPL2 native checkpoint validation is pending",fn,EINVAL);
+  char audit_path[64];
+  snprintf(audit_path,sizeof audit_path,"replay_receipts_%d.csv",prank);
+  rp_audit = replay_create(audit_path);
+  if (!rp_audit) replay_io_fail("create replay receipts",audit_path,errno);
   const uint64_t fingerprint = replay_fingerprint(grid);
   const LipReplayHeader header = {
     {rp_driver_start,RuntimeGet()->tstop},(uint32_t)prank,
@@ -744,6 +756,31 @@ static int replay_write(Grid *grid)
   }
   bad |= fflush(rp_fp) != 0;
   return bad || ferror(rp_fp);
+}
+
+static int replay_audit_pending(Grid *grid, LipReplayCursor cursor)
+{
+  const LipReplayInterval call = replay_current_interval();
+  int bad = fprintf(rp_audit,"call,%ld,%a,%a,%a,%a,%a,%zu,%a,%zu\n",
+                    g_stepNumber,call.a,call.b,call.dt,call.a*LIP_TIME_SI,call.dt_si,
+                    cursor.record,cursor.point,rp_nshares) < 0;
+  for (size_t i = 0; i < rp_nshares; ++i) {
+    const RpShare *share = &rp_shares[i];
+    const int column = (int)share->ring - grid->beg[IDIR] + IBEG;
+    const RpReceipt *receipt = &rp_receipts[column];
+    if (receipt->j < 0 || !(receipt->density[0] > 0.0)) return 1;
+    bad |= fprintf(rp_audit,"share,%ld,%zu,%u,%d,%a,%a,%a,%a,%a\n",
+                   g_stepNumber,share->record,(unsigned)share->ring,receipt->j,
+                   share->lo,share->hi,share->amount[0],share->amount[1],share->amount[2]) < 0;
+  }
+  for (int i = IBEG; i <= IEND; ++i) {
+    const RpReceipt *receipt = &rp_receipts[i];
+    const int ring = grid->beg[IDIR] + i - IBEG;
+    bad |= fprintf(rp_audit,"receipt,%ld,%d,%d,%a,%a,%a,%a\n",
+                   g_stepNumber,ring,receipt->j,receipt->volume,
+                   receipt->density[0],receipt->density[1],receipt->density[2]) < 0;
+  }
+  return bad || fflush(rp_audit) || ferror(rp_audit);
 }
 
 void lip_init(void)
@@ -964,6 +1001,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
   const char *source_failure = NULL;
   double failure_u[NVAR] = {0.0};
   int failure_i = IBEG, failure_j = JBEG;
+  if (rp_mode >= 1)
+    for (i = IBEG; i <= IEND; ++i) rp_receipts[i] = (RpReceipt){.j = -1};
   if (rp_mode == 1) for (i = 0; i < NX1_TOT; i++) rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
   if (rp_mode == 2) source_failure = replay_fetch(grid,&staged_cursor);
   if (!source_failure) IDOM_LOOP(i) {
@@ -1370,6 +1409,11 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         source_failure = "invalid admitted source packet";
         goto source_checked;
       }
+      if (rp_mode >= 1 && (j == JBEG || straddle_destination[i] == j)) {
+        rp_receipts[i] = (RpReceipt){
+          grid->beg[JDIR]+j-JBEG,dV,{packet_m,packet_E,packet_pz}
+        };
+      }
       LipFloorTrace trace = {0};
       LipFloorPVTE *floor = &trace.floor;
       trace.ig = grid->beg[IDIR]+i-IBEG;
@@ -1612,6 +1656,14 @@ source_checked:
     int io_failed = lip_floor_ledger(dt_SI,transfers,observed,&source_counts);
     if (audit_source && source_cell_audit) io_failed |= fflush(source_cell_audit) || ferror(source_cell_audit);
     if (rp_mode == 1) io_failed |= replay_write(grid);
+    if (rp_mode >= 1) {
+      /* Writer records advance once per successful call, including zero packets. */
+      if (rp_mode == 1) {
+        staged_cursor.record++;
+        staged_cursor.point = lip_replay_step.right;
+      }
+      io_failed |= replay_audit_pending(grid,staged_cursor);
+    }
     IDOM_LOOP(i) {
       if (straddle_destination[i] >= 0)
         io_failed |= replay_straddle(grid,i,straddle_destination[i]);
@@ -1672,7 +1724,12 @@ source_checked:
   if (audit_source && source_cell_audit &&
       lip_source_cell_row(NULL,NULL,NULL,0.0,0.0,0.0,0.0,0.0,0.0,0.0))
     replay_io_fail("write source cell commit marker","source_cell_audit",EIO);
-  if (rp_driver_mode) rp_source_committed = 1;
+  if (rp_driver_mode) {
+    if (fprintf(rp_audit,"source_commit,%ld\n",g_stepNumber) < 0 ||
+        fflush(rp_audit) || ferror(rp_audit))
+      replay_io_fail("write source replay commit","replay_receipts",EIO);
+    rp_source_committed = 1;
+  }
 }
 
 double lip_uservar(const char *name, int k, int j, int i)
