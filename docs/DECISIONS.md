@@ -2339,3 +2339,4 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - Raw data is kept. Codex is doing a read-only survey: L13 liveness, volumes, the largest directories, audit sizing.
 - Freeing space by relocating completed data needs the user's approval. Relaunch waits on storage.
 - 17:12: Survey (results/infra/109C_storage_1220.md). The L13 runs are on the C: VHDX and safe, with 67 GB free on C:. No mounted volume can take 300 GB. Item 9's all-cell audit is projected at about 515 GB. The storage fix needs a user decision. Codex is measuring compressibility read-only. T118 builds and relaunches are on hold.
+- 17:25: gzip-1 sample of the three T117 candidate trees gives about 13% output/input. Projected about 606 GB freed by in-place LZX, roughly 9.5 h serial baseline. Awaiting user choice (A compress / B COMSOL Temp / C external disk).
