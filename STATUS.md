@@ -1,3 +1,5 @@
+﻿[2026-12-20 13:03:36 +08:00] T117 condensation source totals archived. F16/F15 parents and after-switch/changed-cut restarts still live (37892/37824/34452/25860). No terminal fragments or new launches. Frozen item 8 closed under H.1.
+
 [2026-12-20 13:01:02 +08:00] T117 restart qualification and frozen zero-start runs active on 62 Windows PLUTO ranks. Latest budget t_ns 28.99936 for both restart cuts, 34.99944 for F16 and 34.49999 for F15. T118 H.1 regression recorded, fresh qualification pending.
 Host CPU 5.46/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 619, 478, 573 and 316 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at origin/ws 0e8b7468.
@@ -77,4 +79,4 @@ Monitor exit 10 for an unchanged completed H ledger budget (46 ns). No new actio
 
 [2026-12-20 09:27:30 +08:00] T117 X PID 70180 at 86.482178728 ns, step 68208, frame 86. Complete RKL step 68206 selected 5.756938214e-5 ns. Frames 85/86 archived and handed off; 90 ns exit pending.
 
-[2026-12-20 09:26:56 +08:00] T117 H switch-before PID 44356 matched 10323 parent epochs and 11 DBLs through 40.924466831 ns. ws cd31c8ba. After-switch and changed-cut queued; terminal control balance remains passed. X PID 70180 untouched.
+
