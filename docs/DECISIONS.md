@@ -2304,3 +2304,20 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - The replay endpoint convention is replaced by a common represented ns step-endpoint clock with cursor consumption and full exhaustion. Physical dt and source integration are unchanged.
 - The 37-ULP diagnostic stream is kept as regression evidence and is not certified.
 - T118 implements H.1. Its diff goes to astra before any 46 ns runs. The T114 noon refresh comes first. 800 ns stays held, and S-v1a stays unscored for M2.
+
+## 2026-12-20 12:00 — M2 tier decision (formal, per PREREG_v0 §M2 consequence, L1505)
+- Condition: S-v1a acceptance items 1–5 were not complete at 12-20 12:00 UTC+8.
+  - The 800 ns paired runs were never released. astra 1220-A held them.
+  - Amendment H.1 was registered at 10:55 and is unimplemented.
+- **Decision: M2 uses fallback tier 2.** It consists of:
+  - the mode C composites at the finest available grid (T114 refresh);
+  - the height ladder;
+  - the metrics;
+  - the mode C ledger;
+  - the heating and Cu-source ledger.
+- S-v1a is reported as unscored engineering status, mainly:
+  - G-6 passed;
+  - X on the final build reached 90 ns;
+  - H control passed;
+  - H.1 is in progress.
+- This applies the rule as registered. It is not a judgement on results.
