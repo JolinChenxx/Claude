@@ -1,4 +1,8 @@
-﻿[2026-12-20 09:57:32 +08:00] T117 X PID 70180 at 88.518693269 ns, step 69358, frame 89. RKL step 69356 selected 0.002507661998 ns. Frames 85/86 handed off; no exit record yet.
+[2026-12-20 10:00:47 +08:00] T117 X restart and H switch-before live on 32 PLUTO ranks. Latest budget.csv t_ns 88.49761 and 42.49913 ns, respectively (headerless active restart files).
+Host CPU 4.59/64 normalized core equivalents over three seconds. Four T095 WSL crown workers live at log times X 605, F 470, X mC 558 and F mC 309 ns. No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, changed handoff or ready card. origin/ws d2b62372.
+
+[2026-12-20 09:57:32 +08:00] T117 X PID 70180 at 88.518693269 ns, step 69358, frame 89. RKL step 69356 selected 0.002507661998 ns. Frames 85/86 handed off; no exit record yet.
 
 [2026-12-20 09:56:50 +08:00] T117 H switch-before PID 44356 verified through 42.674621006 ns, 11634 identical epochs and all 12 available DBLs. ws d2b62372. After-switch and cut still queued; X 70180 untouched.
 
@@ -83,7 +87,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card. 
 
 [2026-12-20 06:00:09 +08:00] T115: verified both handoffs on ws. F confirmed -46.50272035 J/m3 on both layouts. X PID 58132 exited 0 at 90 ns, step 70777.
 Monitor exit 0. No new T115 jobs or ready cards started. Items 3-5 deferred for the T114 noon refresh.
-
-[2026-12-20 05:57:34 +08:00] T117 X PID 70180 at 84.494657355 ns, step 63829, frame 84. Complete RKL row step 63805 selected 7.600856952e-6 ns. Frames 85/86 and exit pending.
-
-
