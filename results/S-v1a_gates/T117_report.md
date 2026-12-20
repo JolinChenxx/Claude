@@ -385,3 +385,28 @@ Both L13 workers were alive on the WSL check after cleanup. X PID 6980 last comp
 The fresh 15-rank changed-cut restart (MPI PID 72880, dump 6) first differs from the frozen 16-rank H diagnostic writer in the registered exact phase-1 wall-epoch time column at step 7861. The changed-cut time is 37.317221965656074 ns versus 37.31722196565607 ns in the parent, a one-ULP difference. In the 8,851-row prefix inspected, the time was the only differing exact column. Fresh DBLs 7–14 match the frozen parent by SHA-256. Fresh DBL 15, at approximately 37.5 ns, differs. The 46 ns terminal check is still pending. This is an item 9 miss under the existing exact criterion.
 
 The fresh after-switch prefix (PID 35200) matched all exact columns over 9,042 inspected phase-1 rows through step 9225, with zero scaled ledger difference, maximum remap residual 3.691e-16, and matching DBLs 8–15. The F16/F15 parent PIDs 34192/4724 were still running at 44.619/44.068 ns when checked. Items 7 and 10 remain open. No new jobs were launched or stopped. Frozen item 8 remains superseded by H.1.
+
+### 1221-A read-only changed-cut diagnosis
+
+The changed-cut run remains FAIL. The 15-rank PID 72880 stays on the frozen path to 46 ns for diagnosis. No solver, input, runtime setting or threshold was changed.
+
+I joined the committed floor-cell rows at global rings 13–16, axial index 3, over steps 7682–7861 to the frozen writer's per-ring packet records. All 720 ring/step pairs were present. At step 7774 the changed-cut ring-16 packet density was 0.058333180652442564 kg/m³, versus 0.05833318065244256 when converting the writer's stored mass using the receiving volume. The archived PE calculation independently reproduces the unequal admitted masses on this step. At earlier steps, differences between a stored packet divided by volume and a native density can include the packet encoding and recovery rounding, so these comparisons do not identify the first physical state difference. The corresponding axial packet impulse at these sites is zero in both histories.
+
+The writer has no pre/post U audit at rings 13–16 in that interval, and the same-cut dump-6 control has no cell audit. Across the 540 comparable writer and changed-cut rows at (7,3), (8,3) and (11,3), the first pre/post U mismatch is radial momentum at (11,3), step 7804, during the hydro-first operator order. Pre-source values are 27.426424052247263 (writer) and 27.426424052247253 (changed cut). The first incoming packet mismatch at the three shared sites is a mass density difference at (11,3), step 7805. The same-cut dump-6 control agrees with the writer at the sampled rank-0 and rank-1 packet-ledger entries and dt at 7682, 7774, 7804 and 7805. These observations bound the first difference on the audited sites. The pre/post state and cell flags on both sides of the affected faces were not recorded, so the causal link from the PE normalization to the step-7804 winning cell is still open.
+
+At common DBL 14 (step 6431, printed 34.99974 ns), all ten fields are bitwise equal. At common DBL 15 (step 7978, printed 37.49988 ns), the following field differences are in native output units.
+
+| Field | Different binary64 words | Maximum absolute difference |
+|---|---:|---:|
+| rho | 8368 | 8.76180e-5 |
+| vx1 | 14967 | 1.24568e-3 |
+| vx2 | 12385 | 1.35279e-3 |
+| vx3 | 0 | 0 |
+| prs | 8369 | 2.85051e-3 |
+| tr1 | 24892 | 7.43156e-12 |
+| tr2 | 0 | 0 |
+| T | 8369 | 1.30092 |
+| qlas | 7743 | 5.85066e12 |
+| qrad | 8366 | 1.13997e11 |
+
+Full terminal ledgers, counters, field differences and missing balance terms will be assessed from the original completion records. No observation replay or changed-path build was launched in this read-only pass.
