@@ -1,3 +1,5 @@
+﻿[2026-12-20 13:34:07 +08:00] T117 rarefaction screening recorded and frozen thin legacy comparison started, PID 7384. F16/F15 37892/37824 at 36.493/35.972 ns; after-switch/changed-cut 34452/25860 at 30.390/30.239 ns. No terminal fragments or new 800 ns runs.
+
 [2026-12-20 13:30:56 +08:00] T117 restart qualification and frozen zero-start runs live on 62 PLUTO ranks. Latest budget.csv t_ns: switch-after and changed-cut 29.99995 each, F16 35.99885, F15 35.49928.
 Host CPU 41.19/64 normalized core equivalents over three samples. Four T095 WSL crown workers at 621, 481, 575 and 317 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card at origin/ws 1b655eda.
@@ -77,4 +79,4 @@ Monitor exit 0. No new actionable event, changed handoff or ready card. origin/w
 
 [2026-12-20 10:28:54 +08:00] T117 X PID 70180 exited 0 at 90 ns, step 69949, frame 90, dump 36. All 16 terminal counters checked. Outcome archived for handoff. 800 ns remains held.
 
-[2026-12-20 10:26:51 +08:00] T117 H switch-before PID 44356 matched 12931 epochs and 12 DBLs through 44.290832109 ns, ws f57c0cb1. Terminal check, after-switch and changed-cut queued. X handled by its separate monitor.
+
