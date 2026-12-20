@@ -232,8 +232,8 @@ def main(argv=None):
          "liquid under any bound (K / S_lo / S_up) at L13. Before 108 ns unresolved.", "#e8590c", "-"),
         ("Liquid → plume: Cu vapour", "Evaporation capacity 0.51 ng (S_lo, X) ≈ 33 % of plume Cu (1.53 ng);\n"
          "F: 114 %. Channel retained (W7), not yet coupled into the gas solver.", "#1971c2", "--"),
-        ("Liquid → plume: moving wall", "VOF surface as a moving PLUTO wall (S-v1a): G-6 fixes qualified, X to 90 ns\n"
-         "on the frozen build; 800 ns paired runs pending clearance. Not in these fields.", "#862e9c", "--"),
+        ("Liquid → plume: moving wall", "VOF surface as a moving PLUTO wall (S-v1a, engineering): X ran to 90 ns; a changed-cut\n"
+         "restart failed the exact check (fix H.2 registered); 800 ns held. Not in these fields.", "#862e9c", "--"),
     ]
     for i, (hd, body, colr, ls) in enumerate(boxes):
         y = 0.92 - i * 0.235
