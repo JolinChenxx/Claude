@@ -1,3 +1,5 @@
+﻿[2026-12-20 11:26:53 +08:00] T117 after-switch 34452 and changed-cut 25860 prefixes match through ~26.2 ns. F16 37892 at 28.993 ns, F15 37824 at 28.796 ns. All four live. No new launches. T114 noon refresh retains priority.
+
 [2026-12-20 11:23:11 +08:00] T094/T095 read-only snapshot pushed to ws cba3922e. T094 final rows and exit states are unchanged.
 T095 X_L13 at 611 ns (Rsl, PID 1201, 1,865 warning lines), F_L13 at 472 ns (Rsl, PID 1202, 712 warning lines). The other four requested runs have final rows at 800 ns and no matching process.
 This scheduled pass was limited to monitoring, so no ready card was selected.
@@ -79,4 +81,4 @@ Monitor exit 0. No new actionable event, handoff, or ready T07 card. origin/ws c
 
 [2026-12-20 07:28:44 +08:00] T117 X PID 70180 committed frame 86 at 85.500108908 ns step 65232; step 65233 at 85.500391733 ns confirms full step. Latest sampled 86.037509816 ns. Handoff ws 41fa389f, budget archive 24ed5926. 90 ns watch active.
 
-[2026-12-20 07:27:00 +08:00] T117 H observer 20108 mask/identity and balances checked through 38.60904 ns. First switch 44356 matched frozen prefix to 33.12468 ns. ws 1accddd4. Terminal and later restarts pending. X 70180 left untouched.
+
