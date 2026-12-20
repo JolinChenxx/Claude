@@ -1,3 +1,5 @@
+[2026-12-21 00:03:21 +08:00] T117 X PID 70180 terminal records verified: exit 0, 90 ns at step 69949, frame 90. Milestones and terminal outcome already pushed. No solver action.
+
 [2026-12-20 23:35:29 +08:00] Fresh T117 F16/F15 38.846/38.456 ns (34192/4724); after-switch/changed-cut 34.500/34.430 ns (35200/72880). No terminal outcomes. T118 versioned checkpoint prefix staged; native restore and tests pending.
 
 [2026-12-20 23:32:06 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns F16/F15/switch-after/cut-before 38.49930/37.99922/34.49899/33.99898.
@@ -90,7 +92,3 @@ T095 WSL live at the snapshot: X_L13 639 ns (PID 1201), F_L13 494 ns (PID 1202),
 The scheduled pass was scoped to read-only monitoring, so no ready card was started.
 
 [2026-12-20 17:03:07 +08:00] T117 handed off D: exhaustion (~6.4 MB free). F16/F15/restart PIDs 37892/37824/34452/25860 all exited on source-audit writes. No terminal qualification, no data deleted, no relaunch.
-
-[2026-12-20 17:02:06 +08:00] T117 restart qualification and frozen parents: four MPI aborts (code 1) at 16:47 UTC+8. Zero live PLUTO ranks. Last budget.csv t_ns: switch-after 36.49853, changed-cut 35.99907, F16 43.99946, F15 43.49991. Main thread notified.
-T095: four live WSL crown workers; latest crown.log t_ns in X, F, X mC, F mC order: 638, 493, 594, 325. Measured WSL CPU 31.69/64 core equivalents. Windows host counters disagreed. Zero imaging or benchmark workers observed.
-Monitor exit 0. No new handoff or ready card at origin/ws e2ca050c.
