@@ -1,4 +1,7 @@
-﻿[2026-12-20 21:04:18 +08:00] Fresh T117 F16/F15 (34192/4724) at 30.267/30.108 ns, after-switch/changed-cut (35200/72880) at 28.533/28.472 ns. All live at check. T118 staged driver/source clock guards; no candidate build or run.
+[2026-12-20 21:25:33 +08:00] Scheduled read-only T094/T095 snapshot. T094 rows and job states unchanged. T095 X_L13 661 ns (PID 1201) and F_L13 507 ns (PID 1202) active. Four listed L12 runs have final rows at 800 ns and no matching processes.
+This pass was limited to scheduled progress monitoring.
+
+[2026-12-20 21:04:18 +08:00] Fresh T117 F16/F15 (34192/4724) at 30.267/30.108 ns, after-switch/changed-cut (35200/72880) at 28.533/28.472 ns. All live at check. T118 staged driver/source clock guards; no candidate build or run.
 
 [2026-12-20 21:02:28 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns: F16/F15 29.99995, changed-cut 27.99917, after-switch 28.49848. No imaging or benchmark workers observed.
 T095 four WSL L13 crown runs, latest crown.log ns: X 659, F 506, X mC 616, F mC 339. Host CPU averaged 56.5/64 normalized core equivalents over 3 s.
@@ -87,7 +90,4 @@ Host CPU 32.64/64 normalized core equivalents (Windows total sample). Four T095 
 Monitor exit 0. No new actionable events or handoffs and no ready T07 card at origin/ws 8c0457ea.
 
 [2026-12-20 14:58:08 +08:00] T117 X complete: PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
-
-[2026-12-20 14:33:48 +08:00] T117 sampled trace-Cu sensitivity archived. Restarts 34452/25860 prefix identity maintained through 32.770/32.520 ns. Zero-start parents 37892/37824 at 39.619/38.732 ns at check. No terminal fragments. No 800 ns launches.
-
 
