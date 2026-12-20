@@ -1,4 +1,4 @@
-﻿# T118 H.1 replay clock
+# T118 H.1 replay clock
 
 The specification SHA-256 matches the registered prefix `6681b94b8cecdbc7`.
 The candidate has an initial passive capture of the full-step driver clock.
@@ -65,18 +65,6 @@ No separate solver audit derivative is needed for RPL2 receipts. No isolated sol
 
 ### H.1 isolated aligned and shifted clocks
 
-All six standalone cases passed using the production wire and overlap helpers and the exact-rational checker. Each pairing ran at both offsets.
-
-| Writer → reader | Writer / reader calls | Overlaps per lane | Largest relative residual |
-|---|---:|---:|---:|
-| A → A | 5 / 5 | 5 | 0 |
-| A → B | 5 / 7 | 10 | 0 |
-| B → A | 7 / 5 | 10 | 5.551115123125783e-17 |
-
-Record 1479, ring 11 reproduced the frozen residual of 6.556693830082437e-12. Direct weighting gave relative residuals of 5.569947551948778e-17 for mass, 3.57259870109998e-17 for energy and zero for axial impulse. Per-case evidence is in H1_isolated/aligned.json. Integrated solver checks are pending.
-
-### H.1 isolated aligned and shifted clocks
-
 All six standalone cases passed using the production wire and overlap helpers with the exact-rational checker. Each partition was tested at both offsets.
 
 | Writer to reader | Calls (writer / reader) | Overlaps per lane | Largest relative residual |
@@ -90,3 +78,7 @@ Record 1479, ring 11 reproduced the frozen receipt residual of 6.556693830082437
 ### H.1 isolated rounding and end cases
 
 The three standalone cases passed. One step versus ten gave a maximum relative residual of 9.25185853854297e-17. Ten versus one gave zero. The predecessor split gave 8.635067969306774e-17 and retained a positive final share. The archived endpoint reconstruction tiled all 13,994 calls per side with 27,790 intersections in each direction. That check carries no certification of the frozen stream. See H1_isolated/rounding.json.
+
+### H.1 independent negative controls
+
+The independent checker rejected all 20 injected faults. See H1_isolated/negative.jsonl. Production fatal-path and exclusive-create collision tests are still pending.
