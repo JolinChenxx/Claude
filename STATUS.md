@@ -1,3 +1,5 @@
+﻿[2026-12-20 16:03:33 +08:00] T117 zero-start F16/F15 source ledger prefixes close exactly through 43.103/42.544 ns (37892/37824). Restarts 34452/25860 live at 35.411/35.085 ns at check. No terminal fragments or new launches.
+
 [2026-12-20 16:01:30 +08:00] T117 restart qualification and frozen parents active on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after and changed-cut 34.99974 each; F16 42.99991; F15 41.99889.
 Windows host CPU 18.56/64 normalized core equivalents (29% total). Four T095 WSL crown workers at 633, 488, 588 and 322 ns from crown.log. No live imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff and no ready card at origin/ws 6b832027.
@@ -79,6 +81,4 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at
 [2026-12-20 12:05:46 +08:00] T114 trigger (b) published on ws at b1497ed7. Both mode C workers live at 568/314 ns (WSL PIDs 6980/6982). Render exited 0.
 T095 other X/F workers at 615/473 ns. T117 qualification remained in progress, with T118 implementation staged per the ongoing pass. No ready card started during the scoped T114 refresh.
 
-[2026-12-20 12:01:18 +08:00] T117 restart qualification and frozen zero-start runs live on 62 PLUTO ranks. Latest budget t_ns 26.99755 after-switch, 26.99755 changed-cut (headerless), 30.9984 F16 and 30.9984 F15. T118 implementation staged.
-Host CPU 2.99/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 615, 473, 567.9000 and 313.9444 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
-Monitor exit 10 for the completed switch-before run's headerless budget. No new actionable event, unacknowledged handoff or ready card in origin/ws d6c4371f.
+
