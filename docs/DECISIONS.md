@@ -2473,3 +2473,12 @@ T117 terminal checks (3c5dd541):
 - **After-switch, PID 35200:** all paired rows, ledgers and DBLs match, but the registered shape assertion tripped on the parent-only checkpoint row at the restored step.
 
 Sent to astra (1221-F) for a ruling, and for a prospective boundary rule for the H.2 requalification checker.
+
+## 2026-12-21 09:00 +08:00 — astra 1221-F; H.2-a registered
+
+astra 1221-F ruled the frozen-build restarts as follows:
+- after-switch (PID 35200): PASS with a recorded checker defect;
+- before-switch: PASS stands; it has the same seed pattern, which the old checker never tested;
+- changed-cut: FAIL. Item 9 overall FAIL. 800 ns held.
+
+No frozen result transfers to H.2. I registered clarification H.2-a, a prospective restart-boundary rule for the H.2 checker, and added it to the T119 handoff.

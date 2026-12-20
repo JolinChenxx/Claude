@@ -55,3 +55,11 @@ Do not change any value. If something cannot be implemented as written, stop and
 - Frozen T117 binaries stay frozen. The 1220-E jobs, PIDs 72880 and 35200, and the F observers 24704 and 28980 continue undisturbed.
 
 Report in results/S-v1a_gates/T119_report.md with commits prefixed "[codex] T119:".
+
+## Addendum 2026-12-21 09:00 +08:00: restart boundary rule (H.2-a)
+
+PREREG now includes "S-v1a amendment H.2 clarification H.2-a", from astra 1221-F. Build the H.2 item 9 restart checker to that rule:
+- Check the seed boundary separately: exactly one parent (s,2) immediately before (s,0), no restart (s,2), and restored phase 0 against parent phase 0.
+- Then compare, in original file order, phase 1 for step ≥ s and phase 2 for step > s, with incremental baselines at (s,1).
+- No sorting and no dictionary intersection.
+- Include the negative controls: missing (s,1), a duplicate seed, a missing or reordered analysis row, and a 1-ULP time change.

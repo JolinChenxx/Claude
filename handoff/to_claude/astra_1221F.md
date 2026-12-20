@@ -1,1 +1,0 @@
-[1221-F](../../results/S-v1a_gates/astra_1221F_review.md) rules after-switch PASS with recorded checker defect under 1220-A. Both seeds have the same pre-advance analysis row. Register the prospective H.2 boundary clause before rerun. Changed-cut and item 9 remain FAIL, 800 ns held.
