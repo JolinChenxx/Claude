@@ -1,3 +1,6 @@
+## 2026-12-21 06:27:38 +08:00
+T117 X PID 70180 exited 0 at 90 ns, frame 90, step 69949. Frames 85 and 86 and the terminal outcome are already on ws. No launch required.
+
 [2026-12-21 06:03:08 +08:00] T117 observer and restart comparisons active (62 Windows PLUTO ranks). T118 H.1 build active. Four T095 WSL solvers. Host CPU averaged 14.3/64 normalized core equivalents over three samples. No imaging or benchmark workers observed.
 T117 budget t_ns F15/F16 observed 31.99999/32.49989, switch-after/changed-cut both 0 in budget, 43.97339/43.69427 in wall_epochs.log. T095 X/F/X mC/F mC at 702/538/664/369 ns from crown.log.
 Fetched ws 9f9153f6. Monitor exit 0. No ready T07 card. Sent one queued-mode notice for the new T119 H.2 handoff.
@@ -78,5 +81,3 @@ T095 WSL crown X/F/X mC/F mC at 683/522/643/356 ns from crown.log. No imaging or
 Monitor exit 0. Origin/ws 92e68144. No new actionable event or handoff and no ready T07 card.
 
 [2026-12-21 01:59:39 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
-
-[2026-12-21 01:34:28 +08:00] T117 fresh F16/F15 at 43.229/42.770 ns (34192/4724); after-switch/changed-cut at 37.744/37.579 ns (35200/72880). No terminal outcomes. T118 MPI syntax check passed; native restore and registered tests pending.
