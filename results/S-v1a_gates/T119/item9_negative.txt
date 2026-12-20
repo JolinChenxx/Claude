@@ -1,0 +1,6 @@
+missing_seed_phase1 : rejected: restart seed 7: phases [0]
+duplicate_seed : rejected: parent seed 7: phases [2, 2, 0, 1]
+missing_analysis : rejected: restart: 6 analysis rows, expected 7
+shared_missing_analysis : rejected: parent: 6 analysis rows, expected 7
+reordered_analysis : rejected: restart: expected (8, 2), found (8, 1)
+one_ulp_time : rejected: (7, 1) column 1: 0x1.e000000000000p+3 != 0x1.e000000000001p+3
