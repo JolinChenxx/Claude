@@ -1,3 +1,5 @@
+﻿[2026-12-20 09:26:56 +08:00] T117 H switch-before PID 44356 matched 10323 parent epochs and 11 DBLs through 40.924466831 ns. ws cd31c8ba. After-switch and changed-cut queued; terminal control balance remains passed. X PID 70180 untouched.
+
 [2026-12-20 09:22:52 +08:00] T094/T098 scheduled read-only snapshot pushed to ws (37ac9a38). T094 rows and exit states match the prior snapshot.
 T095 WSL2 X_L13 at 603 ns (Rsl, PID 1201, 1,830 warnings), F_L13 at 468 ns (Rsl, PID 1202, 682 warnings). Four L12 runs have final rows at 800 ns and no live processes.
 This pass was limited to progress reporting.
@@ -86,4 +88,4 @@ Monitor exit 0. T114 threshold refresh delivered and Dec 20 noon refresh pending
 
 [2026-12-20 05:27:17 +08:00] T117 X PID 70180 at 84.489047666 ns, step 63102, frame 84. Complete RKL row step 63091 selected 7.845271341e-6 ns. Frames 85/86 and exit pending.
 
-[2026-12-20 05:26:46 +08:00] T117 H matched reader PID 67308 at 42.487711316 ns; prefix overlap through step 11495, max relative 5.173e-14, no covered contributions. ws 2680435a. Control observer and restarts gated. Legacy 34348 exited 0 with conservation failure retained; X 70180 untouched.
+
