@@ -1,3 +1,7 @@
+[2026-12-21 04:03:03 +08:00] T117 replay-off qualification and 1221-A observer replays active. 93 native PLUTO ranks and four T095 WSL solvers. Host use averaged 34.3/64 normalized core equivalents over three samples. No imaging or benchmark workers observed.
+T117 budget t_ns: F15/F16 frozen 46/46 (exit 0); after-switch/changed-cut 40.99915/40.49867; 1221-A cuts 15/16 both 36.49853; F15/F16 observed both 11.47766. T095 WSL X/F/X mC/F mC crown.log at 694/528/653/363 ns.
+Fetched ws 7c976468. Monitor exit 10 flagged unchanged budget for completed F16. Sent one F15 completion notice. No new handoff or ready card.
+
 [2026-12-21 03:59:23 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
 
 [2026-12-21 03:35:48 +08:00] T117 observer PIDs 71688/44712 matched partial prefixes through steps 6701/6731. F16 parent 34192 exited 0 at 46 ns. F15 4724 and restart PIDs 35200/72880 running; terminal balances and full observation gate pending.
@@ -78,5 +82,3 @@ Monitor exit 0. Origin/ws 1dd3f8a2. No new actionable event or handoff and no re
 [2026-12-20 23:32:06 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns F16/F15/switch-after/cut-before 38.49930/37.99922/34.49899/33.99898.
 T095 WSL crown X/F/X mC/F mC at 672/514/632/347 ns. No imaging or benchmark workers observed. Host CPU averaged 22.6/64 normalized core equivalents.
 Monitor exit 0. Origin/ws 748ef49b. No new actionable event or handoff and no ready T07 card.
-
-[2026-12-20 23:29:00 +08:00] T117 X PID 70180 terminal outcome reconfirmed: exit 0, exactly 90 ns at step 69949, frame 90. Milestones, ledgers and terminal RKL evidence already pushed. No solver action.
