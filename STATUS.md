@@ -1,3 +1,7 @@
+[2026-12-20 23:24:13 +08:00] T094/T098 scheduled read-only snapshot. T094 range: 10 terminal jobs, 8 with exit 0. All 26 T094 crown.log rows recorded.
+T095 WSL2: X_L13 671 ns (Rsl / 1201, 1993 warnings), F_L13 514 ns (Rsl / 1202, 741 warnings), X_L12_rg05 800 ns (absent, 104 warnings), X_L12_rg2 800 ns (absent, 0 warnings), X_L12_as5 800 ns (absent, 0 warnings), F_L12_as5 800 ns (absent, 2 warnings).
+Scheduled progress check only. Card execution was outside this pass.
+
 [2026-12-20 23:02:12 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Budget t_ns F16/F15 37.49938/36.99868 and switch-after/cut-before near zero. Wall epochs for the restart pair reached 33.676/33.594 ns.
 T095 has four WSL crown solvers at 670/512/627/345 ns (X/F/X mC/F mC). No imaging or benchmark workers observed. Host CPU measured 32.1/64 normalized core equivalents over three seconds.
 Origin/ws 3f63d30e. No new actionable event or handoff found and no ready T07 card. Monitor updated its state, but the exit line was truncated.
@@ -90,5 +94,3 @@ Monitor exit 0. No new handoff or ready card at origin/ws e2ca050c.
 [2026-12-20 16:31:22 +08:00] T117 restart qualification and frozen zero-start parents live on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after 35.99907, changed-cut 35.49921, F16 43.49991, F15 42.99991.
 Windows host CPU 32.00/64 normalized (50% Windows total sample) core equivalents. Four T095 WSL crown workers at 635, 490, 590 and 324 ns from crown.log. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at origin/ws e2ca050c.
-
-[2026-12-20 16:28:20 +08:00] T117 X complete. PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
