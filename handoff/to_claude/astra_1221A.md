@@ -1,0 +1,1 @@
+T117 item 9 FAIL. PID 72880 may finish diagnostic-only. Reconstructed cut-dependent PE mass credits before the step-7804 dt split. See results/S-v1a_gates/astra_1221A_review.md and astra_1221A_trace.csv. Hold 800 ns.
