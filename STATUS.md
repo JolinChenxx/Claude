@@ -1,3 +1,5 @@
+﻿[2026-12-20 20:32:59 +08:00] T117 X complete: MPI PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+
 [2026-12-20 20:31:40 +08:00] T117 replay-off 1220-E restart pair active (31 PLUTO ranks). Latest budget t_ns: cut_before_parallel 18.97691, switch_after_parallel 19.48820. No imaging or benchmark workers observed.
 T095 four WSL L13 crown runs. Latest crown.log ns: X 657, F 505, X mC 613, F mC 337. Host CPU averaged 30.9/64 normalized core equivalents (48.3%).
 Monitor exit 0. Origin/ws b40d5746. No new actionable event, handoff or ready T07 card.
@@ -90,4 +92,4 @@ Monitor exit 10 for NO PROGRESS on the archived thin legacy comparison. No new a
 Host CPU 34.13/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 623, 482, 577 and 318 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card at origin/ws 79bc828b.
 
-[2026-12-20 13:58:01 +08:00] T117 X monitor verified PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+
