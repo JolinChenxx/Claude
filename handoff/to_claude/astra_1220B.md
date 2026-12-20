@@ -1,1 +1,0 @@
-T117 1220-B — Register results/S-v1a_gates/astra_1220B_replay_clock_spec.md (SHA-256 prefix 6681b94b8cecdbc7) before implementation. Require full consumption and a fresh 46 ns seal. The 800 ns hold remains.

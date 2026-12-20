@@ -1668,3 +1668,39 @@ T113 step 3 failed on 1676d5a9: X G-2 depth 8 at 84.066 ns, and F G-5B at step 1
   - The 1219-M production balances are repeated from 0 to 46 ns for the replacement control and both moving F layouts. Limits: ≤ 1e-12 per transaction, ≤ 1e-10 per step, ≤ 1e-6 cumulative PVTE, ≤ 1e-9 ideal, and zero forbidden events.
   - X finishes on the final build.
 - **Unchanged.** The executable, the it15 ring inputs and every numerical limit. Under G (L1471) a fresh writer and new reads follow requalification.
+
+### S-v1a amendment H.1: replay endpoints and complete packet consumption (2026-12-20 ~10:55 UTC+8; registered before any implementation; astra 1220-B, sha256 prefix 6681b94b8cecdbc7)
+- **Record.**
+  - astra 1220-A §3.1 found that, on the 46 ns H diagnostic stream, the reader's replay clock ends 37 ULP before the writer's. The final writer packets are therefore not fully consumed.
+  - The existing checker did not test the tail. Its receipt check summed rings per rank.
+  - That stream and its finding are preserved unchanged as regression evidence. They are not certified.
+- **Independent rationale.**
+  - Each writer packet is a uniform measure on its hydro step, and the reader must divide that measure exactly once.
+  - Two strictly increasing partitions of the same closed span have half-open intersections that partition both lists exactly.
+  - Accumulating rounded dt_SI on separate sides does not commute with the hydro clock, so two correct runs can end on either side of each other. The represented PLUTO step endpoints give an exact common coordinate.
+  - No measured distance or amount sets any rule.
+- **Rule.** Binding text: results/S-v1a_gates/astra_1220B_replay_clock_spec.md, §§2–4.
+  - Use one ns time coordinate with a span declared before the run.
+  - Latch the step endpoints (a, b = RN64(a + d)). Physical dt_SI and all physical source integration stay unchanged.
+  - Use a new RPL2 stream format.
+  - The reader consumes in order with a cursor (q, x). Shares are duration-weighted directly: f = RN64(RN64(hi − lo) / RN64(v − u)).
+  - At the stop time, require full exhaustion on every rank.
+  - Checkpoints are versioned.
+  - An independent exact-rational checker verifies every record, call, ring and destination. The tolerance is ≤ 1e-12 of the gross shares in each group, and exactly zero for a zero gross. A missing interval always fails.
+  - All §4 tests apply: aligned and shifted, rounding and end cases, negative controls, integrated G-6C, native split.
+- **Repeat scope** (astra 1220-B §5):
+  - candidate §4 checks;
+  - a fresh H 46 ns write, step-for-step identical in physics to the frozen H writer;
+  - a seal, then a fresh matched read with full receipts;
+  - H restarts against the new parent;
+  - zero-start F16/F15 moving checks;
+  - T117 addendum items 5–10.
+  Limited carry-forward applies only after an identity and diff review. Any change to the common physics path triggers the full 1219-I §4 and 1219-C §5 requalification.
+- **Unchanged.**
+  - physical source dt and the admission law;
+  - the G-6C local clock (8εH);
+  - every numerical limit;
+  - amendment F and 1219-C routing;
+  - the hydro update.
+- **Not allowed.** No snapping, clipping, extra intervals, minimum of the two end times, tolerance increase, credit assigned to the last receipt, or ledger adjustment.
+- **Release.** No automatic release. The 800 ns campaign needs a separate clearance (1219-M §3). The 46 ns streams carry no production credit. S-v1a stays unscored for M2.

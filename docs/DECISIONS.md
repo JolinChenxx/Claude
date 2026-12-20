@@ -2299,3 +2299,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - the restarts, which run concurrently;
   - G-4/G-5D/E reporting.
 - The T117 card gets addendum items 5–10. The 800 ns release needs a separate clearance. S-v1a stays unscored for M2.
+
+## 2026-12-20 10:55 — amendment H.1 registered (astra 1220-B, sha 6681b94b8cecdbc7); card T118
+- The replay endpoint convention is replaced by a common represented ns step-endpoint clock with cursor consumption and full exhaustion. Physical dt and source integration are unchanged.
+- The 37-ULP diagnostic stream is kept as regression evidence and is not certified.
+- T118 implements H.1. Its diff goes to astra before any 46 ns runs. The T114 noon refresh comes first. 800 ns stays held, and S-v1a stays unscored for M2.
