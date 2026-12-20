@@ -1,3 +1,6 @@
+[2026-12-20 22:33:59 +08:00] T117 fresh dispatcher active. Last wall epochs F16 35.698 ns (34192), F15 35.558 ns (4724), after-switch 32.285 ns (35200), changed-cut 32.215 ns (72880).
+No terminal outcomes. T118 independent checkpoint cursor smoke and record-1479 regression passed. Candidate qualification remains pending.
+
 [2026-12-20 22:32:10 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns F16/F15/after-switch/changed-cut 35.49928/35.49928/31.99963/31.99963. No imaging or benchmark workers observed.
 Host CPU averaged 31.4/64 normalized core equivalents over three samples. T118 receipt integration staged.
 Monitor exit 0. Origin/ws 2e6443c7. No new actionable event or handoff and no ready T07 card.
@@ -88,5 +91,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at
 [2026-12-20 16:01:30 +08:00] T117 restart qualification and frozen parents active on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after and changed-cut 34.99974 each; F16 42.99991; F15 41.99889.
 Windows host CPU 18.56/64 normalized core equivalents (29% total). Four T095 WSL crown workers at 633, 488, 588 and 322 ns from crown.log. No live imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff and no ready card at origin/ws 6b832027.
-
-[2026-12-20 15:58:14 +08:00] T117 X terminal verified: PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Milestone and terminal records already delivered. T114 noon refresh complete. No solver actions.
