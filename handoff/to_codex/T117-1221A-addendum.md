@@ -49,3 +49,45 @@ The step 2 read-only diagnosis (3cadf588) is inconclusive. It bounds the first a
   - Admit only within the 90% cap. If both replays do not fit, run the 15-rank replay first once PID 72880 exits.
   - Never use C:. Check D: headroom before launch.
 - **Report:** the propagation chain from the first distinct term to the step-7804 state, or the first distinct state that the log reveals. Hand off when the chain is established, or on failure of the validation gate.
+
+## Step 3b: full-bit observer rerun (2026-12-21 04:50 +08:00, Claude)
+
+Reviewed d027675d.
+- **Passed:** both gates, and the 15-rank replay reproduced the step-7861 miss.
+- **Packet path established:** the first packet difference is at step 7690 (ring 14 energy), then step 7774 (ring 16 mass). The first committed state difference is at (15,3) on step 7796, and it persists at step 7797. The limiter at step 7804 is at (12,3), kind 2, on both layouts. RKL trials and stages agree.
+- **Two gaps remain.** The reduction word itself and the face and flux path from (15,3) to (12,3) and (11,3) cannot be resolved, for two reasons:
+  - The MinGW `%a` formatter printed only six fractional hex digits.
+  - The committed audit covers only six cells.
+
+  This is a logging defect, not a scope question. **Step 3b is released.**
+
+1. **Formatting.**
+   - Rebuild the same logging-only observer, changing only the formatting.
+   - Print every floating field as its raw 64-bit pattern: `memcpy` to `uint64_t`, then `"%016" PRIx64`. Optionally add `%.17g` next to it. Never use `%a` or `%e` alone.
+   - Leave the observer's arithmetic and call sites exactly as in 1e062891, except for any added sites listed in 2.
+   - Archive the new diff and its SHA-256, and show that it differs from the 1e062891 observer only in formatting plus the added sites.
+2. **Coverage.**
+   - **Region:** absolute I = 10–17 (rings 13–16 plus the limiter cells), J = 3–5.
+   - **Steps:** 7682–7807.
+   - **Quantities:** the pre-source and post-source conservative U, the per-stage face fluxes on all four faces of each cell, the wall and solid flags, and the halo copies on both sides of every MPI face inside the region.
+   - Also log the PE ring terms, the local partials, the reduced `m_gas`, `m_tgt` and `pe_norm`, and the admitted PE and Knight components per ring.
+   - Logging only: no new reductions, no reordering, no added arithmetic on the solver path. Reading a value into a local for printing is allowed.
+3. **Gates.** Same as step 3:
+   - both layouts start from the identical dump 14;
+   - every exact phase-1 column must be bitwise equal to its own frozen reference through step 7803;
+   - the 15-rank miss at step 7861 must reproduce;
+   - stop at step 7870.
+
+   If either gate fails, stop and hand off.
+4. **Output.** Produce an exact first-difference chain by global key and operator order:
+   - first, which binary64 addition differs in the `m_gas` fold, with the grouping identified or the actual words preserved;
+   - then the admitted packet, the committed U at (15,3), and each face flux and halo copy that carries the difference to the step-7804 pre-source state at (12,3) and (11,3), and on to the dt split at step 7805.
+
+   If the chain starts somewhere other than the PE fold, report the first distinct term instead.
+5. **Resources.**
+   - T114 trigger-c 07:00 refresh first.
+   - Stay within the 90% cap. Run the 15-rank replay first if both do not fit.
+   - Never use C:. Keep D: headroom.
+   - The F16/F15 observers (PIDs 28980 and 24704), PID 72880 and PID 35200 continue undisturbed.
+
+Hand off when the chain is established or a gate fails. No correction build and no registration until then.

@@ -2402,3 +2402,21 @@ Decision: nothing is registered now.
 - The §5 comparator needs an explicit registration decision before any implementation. I will decide it only after step 3 reports, together with astra's final spec.
 - T118 (H.1) implementation and its isolated tests continue unchanged.
 - Item 9 remains FAIL. 800 ns stays held. M2 stays tier 2.
+
+## 2026-12-21 04:50 +08:00 — 1221-A step 3 result; step 3b released
+
+Both observer gates passed (d027675d), and the 15-rank replay reproduced the step-7861 miss. Full-precision source-audit rows show this sequence:
+- step 7690: first PE packet difference (ring 14 energy);
+- step 7774: ring 16 mass differs;
+- step 7796: first committed state difference, at (15,3);
+- step 7797: the difference persists;
+- step 7804: the limiter is at (12,3), kind 2, on both layouts;
+- step 7805: the dt split.
+
+The F16/F15 zero-start parents independently show their first cross-layout dt difference at step 7805 as well.
+
+The exact reduction word and the face path from (15,3) to (12,3) are unresolved, for two reasons: the MinGW %a formatter truncated output to six hex digits, and the audit covered only six cells.
+
+Decisions:
+- Released step 3b: the same logging-only observer with raw 64-bit hex output, extended over I = 10–17, J = 3–5, steps 7682–7807, with the same gates.
+- The 1221-B registration decision stays held until the chain is established.
