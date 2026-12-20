@@ -1,4 +1,8 @@
-﻿[2026-12-20 14:58:08 +08:00] T117 X complete: PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+[2026-12-20 15:01:07 +08:00] T117 restart qualification and frozen zero-start runs active on 62 PLUTO ranks. Latest budget.csv t_ns: switch-after/changed-cut 33.49835 each, F16 40.99859, F15 39.99987.
+Host CPU 32.64/64 normalized core equivalents (Windows total sample). Four T095 WSL crown workers at log times 628, 485, 581 and 320 ns (X, F, X mC, F mC). No live imaging or benchmark workers observed.
+Monitor exit 0. No new actionable events or handoffs and no ready T07 card at origin/ws 8c0457ea.
+
+[2026-12-20 14:58:08 +08:00] T117 X complete: PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 14:33:48 +08:00] T117 sampled trace-Cu sensitivity archived. Restarts 34452/25860 prefix identity maintained through 32.770/32.520 ns. Zero-start parents 37892/37824 at 39.619/38.732 ns at check. No terminal fragments. No 800 ns launches.
 
@@ -78,7 +82,3 @@ This scheduled pass was limited to monitoring, so no ready card was selected.
 [2026-12-20 11:01:13 +08:00] T117 restart qualification and zero-start balances live. Latest budget t_ns is 21.994 after-switch, 21.487 changed-cut, 25.999 F16, 25.999 F15. T118 implementation staged.
 Host CPU 18.38/64 normalized core equivalents (three samples). 62 live Windows PLUTO ranks, four T095 WSL crown workers at log times 609, 471, 563 and 312 ns (X, F, X mC, F mC), and no imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or ready card. T117 and T118 handoffs already acknowledged in origin/ws 3a91d713.
-
-[2026-12-20 10:59:12 +08:00] T117 X watch complete. PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Frame 85 and 86 ledgers and terminal outcome already pushed and handed off. T114 noon refresh retains priority. No solver actions this pass.
-
-
