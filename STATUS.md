@@ -1,3 +1,5 @@
+[2026-12-20 10:38:47 +08:00] T117 1220-A review 4d67df7f. X at 90 ns, maximum 66 stages. Before-switch identity through 45.107 ns. 800 ns held for replay tail, qualification and separate clearance. Review only, no new jobs or cards.
+
 [2026-12-20 10:30:39 +08:00] T117 H switch-before live on 16 PLUTO ranks, budget.csv t_ns 44.49954 (headerless). T117 X restart completion at 90 ns already recorded.
 Host CPU 32.08/64 normalized core equivalents over three seconds. Four T095 WSL crown workers at log times X 607, F 471, X mC 560.90 and F mC 309.94 ns. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, changed handoff or ready card. origin/ws 98e44c0c.
@@ -82,7 +84,3 @@ T117 X PID 70180 wall epoch 84.812147195 ns. H control PID 20108 and switch rest
 Monitor exit 0. No new T115 jobs started. Items 3-5 await the T114 noon refresh.
 
 [2026-12-20 06:37:36 +08:00] T117 X PID 70180 committed frame 85 at 84.500003731 ns step 64544; next epoch 64545 at 84.500011095 ns confirms full step. Eight switches, no creation/failed route/conversion/fallback. Frame 86 and 90 ns pending.
-
-[2026-12-20 06:30:03 +08:00] T117 X restart, H control observer and switch-before restart live on 48 PLUTO ranks. Latest budget.csv t_ns 83.99985, 31.49950 and 27.99917, respectively. X wall epoch t_ns 84.499369278023934.
-Host CPU sample 19% (12.16/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor exit 10 for unchanged budgets on two completed 46 ns runs. No new actionable event, unacknowledged handoff, or ready card. origin/ws 6549f529.
