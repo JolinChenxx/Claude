@@ -2420,3 +2420,22 @@ The exact reduction word and the face path from (15,3) to (12,3) are unresolved,
 Decisions:
 - Released step 3b: the same logging-only observer with raw 64-bit hex output, extended over I = 10–17, J = 3–5, steps 7682–7807, with the same gates.
 - The 1221-B registration decision stays held until the chain is established.
+
+## 2026-12-21 05:45 +08:00 — Step 3b chain established → astra 1221-C
+
+Codex step 3b (f959331b) passed both exact gates and reproduced the 7861 miss. The full-bit chain:
+- 7684: the first m_gas fold differs by 1 ULP, from (13+14)+(15+16) vs ((13+14)+15)+16 grouping.
+- 7687: pe_norm and ring 13 admission differ.
+- 7690: first packet difference.
+- 7796: (15,3) committed density differs.
+- 7797–7803: radial face fluxes carry the difference.
+- 7804: the (12,3) kind-2 limiter.
+- 7805: dt split.
+
+Every link was reproduced by independent binary64 arithmetic. Sent to astra (1221-C) for:
+- chain review against 1221-B §1.4;
+- the final registration-ready spec;
+- a §5 comparator recommendation with H.2 amendment text;
+- T118 sequencing.
+
+No registration or code before that review. Item 9 FAIL, 800 ns held.
