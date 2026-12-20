@@ -1,0 +1,7 @@
+{
+  "build_pid": 36460,
+  "compiler": "gcc.exe (x86_64-win32-sjlj-rev0, Built by MinGW-W64 project) 5.1.0",
+  "diff_sha256": "038f431c0b3949642665ba0837cce855641a9d3a94772f499ae6681cba254a94",
+  "format_and_coverage_sha256": "d0ec7ac920b6718c834834cc8a7918b4e176a9ca532890b0d592af1ff9b21341",
+  "executable_sha256": "5abe5daddc25d5b74be75c6d0dec063aee5a390a6716c771ac66259578e87fef"
+}

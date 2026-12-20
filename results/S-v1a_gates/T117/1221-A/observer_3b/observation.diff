@@ -1,0 +1,351 @@
+--- a/lip_glue.c
++++ b/lip_glue.c
+@@ -12,6 +12,7 @@
+  * Budgets (J, kg) are accumulated per rank and written by lip_analysis() to budget.csv; the surface
+  * transmission I_surf/I_top(t, r) is appended to surftrans_<rank>.txt for the Picard iteration. */
+ #include "lip_glue.h"
++#include "obs_1221a.h"
+ #include "lip_g.h"
+ #include "lip_floor_pvte.h"
+ #include <errno.h>
+@@ -963,11 +964,16 @@
+       double rr = grid->x[IDIR][i] * LIP_LEN_SI, drr = grid->dx[IDIR][i] * LIP_LEN_SI;
+       if (lip_solid_ij(grid, i, JBEG)) continue;
+       m_gas += lip_src_get(&lip_src, s_mpe, t_SI, rr) * 2.0 * CONST_PI * rr * drr;
+-    }
++      if (obs_window())
++        OBS("term %ld %d %B %B %B\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,
++            rr,lip_src_get(&lip_src,s_mpe,t_SI,rr)*2.0*CONST_PI*rr*drr,m_gas);
++    }
++    if (obs_window()) OBS("PE local %ld %B %B\n",g_stepNumber,m_gas,m_tgt);
+ #ifdef PARALLEL
+     { double lg = m_gas; MPI_Allreduce(&lg, &m_gas, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD); }
+ #endif
+     if (m_gas > 0.0 && m_tgt > 0.0) pe_norm = m_tgt / m_gas;
++    if (obs_window()) OBS("PE global %ld %B %B %B\n",g_stepNumber,m_gas,m_tgt,pe_norm);
+   }
+   int par_any = 0;
+   if (v1r && parcel_count_next > 0) {
+@@ -1175,6 +1181,7 @@
+       }
+       if (rp_mode != 2 && j == JBEG && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
+         double mdot = lip_src_get(&lip_src, s_mdot, t_SI, r);
++        if (obs_window()) OBS("Knight input %ld %d %B %B\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mdot,v[PRS]);
+         wall_pressure_next[i] = v[PRS] * LIP_PRS_SI;          /* wall-cell gas pressure, Picard input of the target model */
+         if (mdot > 0.0) {
+           double Tv = lip_src_get(&lip_src, s_Tv, t_SI, r), rv = lip_src_get(&lip_src, s_rhov, t_SI, r);
+@@ -1195,6 +1202,7 @@
+           }
+           double dm = mdot / dz[0] * dt_SI;
+           double hv = lip_vapour_enthalpy(&lip_eos, rv, uv, Tv);
++          if (obs_window()) OBS("Knight admitted %ld %d %B %B %B\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mdot,dm,hv);
+           /* v1 correction (pre-declared, PREREG_v0 §5 / STATE 11-17): inject mass and the vapour's stagnation
+              enthalpy only; no direct momentum next to the reflecting wall (the ṁu_v momentum source drove
+              E − ½ρv² negative in the first cells -> ConsToPrim repairs). The pressure accelerates the vapour. */
+@@ -1213,6 +1221,7 @@
+          wall-cell pressure >= p_sat(T_cap). */
+       if (rp_mode != 2 && j == JBEG && s_mpe >= 0 && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
+         double mpe = lip_src_get(&lip_src, s_mpe, t_SI, r) * pe_norm;   /* P2-PE v2: area-consistent credit */
++        if (obs_window()) OBS("PE input %ld %d %B %B\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mpe,v[PRS]);
+         if (mpe > 0.0) {
+           const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;   /* registry k_B, A_Cu, amu */
+           double Tc = g_inputParam[DROP_TCAP], Tb = g_inputParam[COND_TB] > 0.0 ? g_inputParam[COND_TB] : 2835.0;
+@@ -1228,6 +1237,7 @@
+             double rs = psat * mCu / (kB * Tc), u = mpe / rs;
+             double hpe = lip_eos_e(&lip_eos, rs, Tc, 1.0) + psat / rs + 0.5 * u * u;
+             double dm = mpe / dz[0] * dt_SI;
++            if (obs_window()) OBS("PE admitted %ld %d %B %B %B\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mpe,dm,hpe);
+             m += dm; mY += dm; E += dm * hpe; evap_now = 1;
+             if (rp_mode == 1) { rp_m[i] += dm * dV; rp_E[i] += dm * hpe * dV; }
+             budget_next[6] += dm * dV; budget_next[7] += dm * hpe * dV; pe_next[0] += dm * dV;
+@@ -1437,6 +1447,15 @@
+         transfers[LIP_SOURCE_ELECTRON][LIP_FLOOR_ENERGY] -= dEx*dV;
+       }
+ #endif
++
++      if (obs_window() && trace.ig>=10 && trace.ig<=17 && trace.jg>=3 && trace.jg<=5) {
++        FILE *out=obs_file();
++        obs_format(out,"source cell %ld %d %d %d %u %B %B %B %B",
++                   g_stepNumber,g_intStage,trace.ig,trace.jg,(unsigned)d->flag[k][j][i],
++                   dV,packet_m,packet_E,packet_pz);
++        for (int q=0;q<NVAR;q++) obs_format(out," %B %B",before_source[q],source_u[q]);
++        fputc('\n',out); fflush(out);
++      }
+       if (trace.detailed && lip_source_cell_row(&trace,before_source,source_u,dV,packet_m,packet_E,packet_pz,
+                                                drop_mass,drop_energy,electron_energy)) {
+         source_failure = "source cell audit write failed";
+@@ -1541,12 +1560,16 @@
+ #if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+   lip_rate_audit_source(inv_src * LIP_TIME_SI);
+ #endif
++  if (obs_clock()) OBS("source winner %ld %d %d %d %B %B %B %B\n",g_stepNumber,lim_kind,
++      lim_i<0?-1:grid->beg[IDIR]+lim_i-IBEG,lim_j<0?-1:grid->beg[JDIR]+lim_j-JBEG,
++      inv_src,Dts->invDt_hyp,lim_rhoe,lim_q);
+   Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl);
+   if (rp_mode >= 1) rp_tau += dt_SI;
+   lip_apply_walls(d, grid);   /* v1x crater/crown (no-op unless CROWN_ON) */
+   if (audit_source && source_cell_audit &&
+       lip_source_cell_row(NULL,NULL,NULL,0.0,0.0,0.0,0.0,0.0,0.0,0.0))
+     replay_io_fail("write source cell commit marker","source_cell_audit",EIO);
++  if (obs_window()) OBS("source commit %ld\n",g_stepNumber);
+ }
+ 
+ double lip_uservar(const char *name, int k, int j, int i)
+--- a/main.c
++++ b/main.c
+@@ -30,6 +30,7 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#include "obs_1221a.h"
+ #include "lip_g.h"
+ #if EOS == PVTE_LAW
+ #include "lip_glue.h"
+@@ -508,6 +509,7 @@
+    -------------------------------------------------------- */
+ 
+ #ifdef PARALLEL
++  if (obs_clock()) OBS("reduce local %ld %B %B\n",g_stepNumber,Dts->invDt_hyp,Dts->invDt_par);
+   xloc = Dts->invDt_hyp;
+   MPI_Allreduce (&xloc, &xglob, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
+   Dts->invDt_hyp = xglob;
+@@ -515,6 +517,7 @@
+   xloc = Dts->invDt_par;
+   MPI_Allreduce (&xloc, &xglob, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
+   Dts->invDt_par = xglob;
++  if (obs_clock()) OBS("reduce global %ld %B %B\n",g_stepNumber,Dts->invDt_hyp,Dts->invDt_par);
+   #endif
+   #if COOLING != NO
+   xloc = Dts->dt_cool;
+@@ -642,6 +645,7 @@
+    -------------------------------------------------------- */
+ 
+   dtnext = MIN(dtnext, runtime->cfl_max_var*g_dt);
++  if (obs_clock()) OBS("dt %ld %B %B %B\n",g_stepNumber,g_dt,runtime->cfl_max_var*g_dt,dtnext);
+ 
+   if (dtnext < runtime->first_dt*1.e-9){
+     char *str = IndentString();
+--- a/rkl.c
++++ b/rkl.c
+@@ -72,6 +72,7 @@
+ */
+ /* /////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#include "obs_1221a.h"
+ #include "lip_g.h"
+ #include <limits.h>
+ 
+@@ -216,6 +217,7 @@
+   if (!isfinite(s_str) || s_str>=INT_MAX-1.) return 1;
+   s_RKL = MAX(2,1 + INT_FLOOR(s_str));
+   Dts->Nrkl = s_RKL;
++  if (obs_clock()) OBS("RKL stages %ld %B %B %d\n",g_stepNumber,g_time,dt,s_RKL);
+ 
+ /* --------------------------------------------------------
+    5. Unflag zone tagged with the ENTROPY_SWITCH since
+@@ -353,6 +355,7 @@
+   }
+   lip_g_depth=MAX(lip_g_depth,depth);
+   const int invalid=rkl_trial(d,dt,Dts,grid);
++  if (obs_clock()) OBS("RKL trial %ld %B %B %u %d %d\n",g_stepNumber,time,dt,depth,invalid,Dts->Nrkl);
+   if (invalid) {
+     lip_g_retries++;
+     q=0;
+--- a/update_stage.c
++++ b/update_stage.c
+@@ -30,6 +30,7 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#include "obs_1221a.h"
+ #include "lip_g.h"
+ #if EOS == PVTE_LAW
+ #include "lip_glue.h"
+@@ -59,6 +60,23 @@
+ 
+   static Sweep sweep;
+   State *stateC = &(sweep.stateC);
++
++  if (obs_window()) {
++    FILE *out=obs_file();
++    for (int aj=JBEG; aj<=JEND; ++aj) {
++      const int jg=grid->beg[JDIR]+aj-JBEG;
++      if (jg<3 || jg>5) continue;
++      for (int ai=0; ai<NX1_TOT; ++ai) {
++        const int ig=grid->beg[IDIR]+ai-IBEG;
++        if (ig<10 || ig>17) continue;
++        fprintf(out,"halo %ld %d %d %d %d %u",g_stepNumber,g_intStage,ig,jg,
++                ai>=IBEG && ai<=IEND,(unsigned)d->flag[KBEG][aj][ai]);
++        for (int q=0;q<NVAR;q++) obs_format(out," %B",d->Vc[q][KBEG][aj][ai]);
++        fputc('\n',out);
++      }
++    }
++    fflush(out);
++  }
+   State *stateL = &(sweep.stateL);
+   State *stateR = &(sweep.stateR);
+ 
+@@ -276,6 +294,27 @@
+        2d. Compute right hand side side
+        ---------------------------------------------------- */
+ 
++
++      if (obs_window()) {
++        for (int face=nbeg-1; face<=nend; ++face) {
++          const int left_i = g_dir==IDIR ? face : i;
++          const int left_j = g_dir==JDIR ? face : j;
++          const int right_i = left_i+(g_dir==IDIR), right_j = left_j+(g_dir==JDIR);
++          const int ig = grid->beg[IDIR]+left_i-IBEG, jg = grid->beg[JDIR]+left_j-JBEG;
++          if (g_dir==IDIR) {
++            if (ig<9 || ig>17 || jg<3 || jg>5) continue;
++          } else {
++            if (ig<10 || ig>17 || jg<2 || jg>5) continue;
++          }
++          FILE *out=obs_file();
++          obs_format(out,"face %ld %d %d %d %d %u %u %B",
++                  g_stepNumber,g_intStage,g_dir,ig,jg,(unsigned)d->flag[k][left_j][left_i],
++                  (unsigned)d->flag[k][right_j][right_i],sweep.press[face]);
++          for (int q=0;q<NVAR;q++) obs_format(out," %B %B %B %B %B",Uc[k][left_j][left_i][q],
++              Uc[k][right_j][right_i][q],stateL->v[face][q],stateR->v[face][q],sweep.flux[face][q]);
++          fputc('\n',out); fflush(out);
++        }
++      }
+       RightHandSide (&sweep, Dts, nbeg, nend, dt, grid);
+ 
+       #if FORCED_TURB == YES
+@@ -291,6 +330,16 @@
+        ---------------------------------------------------- */
+ 
+       for ((*ip) = nbeg; (*ip) <= nend; (*ip)++) { 
++
++        if (obs_window()) {
++          const int ig=grid->beg[IDIR]+i-IBEG, jg=grid->beg[JDIR]+j-JBEG;
++          if (ig>=10 && ig<=17 && jg>=3 && jg<=5) {
++            FILE *out=obs_file();
++            fprintf(out,"cell pre %ld %d %d %d %d %u",g_stepNumber,g_intStage,g_dir,ig,jg,(unsigned)d->flag[k][j][i]);
++            for (int q=0;q<NVAR;q++) obs_format(out," %B %B",Uc[k][j][i][q],sweep.rhs[*ip][q]);
++            fputc('\n',out); fflush(out);
++          }
++        }
+         #if RADIATION_NR
+         NMHD_LOOP(nv) {
+         #else
+@@ -300,6 +349,19 @@
+           #if INCLUDE_LES == YES
+           Uc[k][j][i][nv] += les_rhs[nv][k][j][i];
+           #endif
++        }
++      }
++
++      if (obs_window()) for ((*ip)=nbeg;(*ip)<=nend;(*ip)++) {
++
++        if (obs_window()) {
++          const int ig=grid->beg[IDIR]+i-IBEG, jg=grid->beg[JDIR]+j-JBEG;
++          if (ig>=10 && ig<=17 && jg>=3 && jg<=5) {
++            FILE *out=obs_file();
++            fprintf(out,"cell %ld %d %d %d %d %u",g_stepNumber,g_intStage,g_dir,ig,jg,(unsigned)d->flag[k][j][i]);
++            for (int q=0;q<NVAR;q++) obs_format(out," %B %B",Uc[k][j][i][q],sweep.rhs[*ip][q]);
++            fputc('\n',out); fflush(out);
++          }
+         }
+       }
+       #ifdef CHOMBO
+@@ -410,6 +472,14 @@
+ 
+ #if DIMENSIONS > 1
+   if (g_intStage == 1){
++
++    if (obs_clock()) {
++      double best=-1.0; int wi=-1,wj=-1;
++      DOM_LOOP(k,j,i) if (C_dt[k][j][i]>best) {
++        best=C_dt[k][j][i]; wi=grid->beg[IDIR]+i-IBEG; wj=grid->beg[JDIR]+j-JBEG;
++      }
++      OBS("hydro winner %ld %d %d %B\n",g_stepNumber,wi,wj,best);
++    }
+     DOM_LOOP(k,j,i) Dts->invDt_hyp = MAX(Dts->invDt_hyp, C_dt[k][j][i]);
+     Dts->invDt_hyp /= (double)(INCLUDE_IDIR + INCLUDE_JDIR + INCLUDE_KDIR);
+ #if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+--- a/parabolic_update.c
++++ b/parabolic_update.c
+@@ -92,6 +92,7 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#include "obs_1221a.h"
+ #include "lip_g.h"
+ #include <limits.h>
+ #if EOS == PVTE_LAW
+@@ -790,6 +791,19 @@
+     #endif
+   }
+ #if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
++
++  if (rate_capture && obs_clock()) {
++    double best=-1.0; int wi=-1,wj=-1,kind=0;
++    BOX_LOOP(domBox,k,j,i) {
++      const double thermal=C_dtp[TC_OP][k][j][i], cu=cu_rate[k][j][i];
++      const double rate=fmax(thermal,cu);
++      if (rate>best) {
++        best=rate; wi=grid->beg[IDIR]+i-IBEG; wj=grid->beg[JDIR]+j-JBEG;
++        kind=cu>thermal?2:1;
++      }
++    }
++    OBS("par winner %ld %d %d %d %B %B\n",g_stepNumber,kind,wi,wj,best,scrh);
++  }
+   if (rate_capture) {
+     double global_rate = scrh;
+ #ifdef PARALLEL
+--- /dev/null
++++ b/obs_1221a.h
+@@ -0,0 +1,51 @@
++#ifndef OBS_1221A_H
++#define OBS_1221A_H
++#include <stdio.h>
++#include <stdarg.h>
++#include <stdint.h>
++#include <inttypes.h>
++#include <string.h>
++static inline int obs_window(void) {
++  return g_stepNumber >= 7682 && g_stepNumber <= 7807;
++}
++static inline int obs_clock(void) {
++  return g_stepNumber >= 7803 && g_stepNumber <= 7807;
++}
++static inline FILE *obs_file(void) {
++  static FILE *file;
++  if (!file) {
++    char name[64];
++    snprintf(name,sizeof name,"obs_%d.log",prank);
++    file = fopen(name,"a");
++    if (!file) QUIT_PLUTO(1);
++  }
++  return file;
++}
++
++static inline void obs_word(FILE *file, double value) {
++  uint64_t bits;
++  memcpy(&bits,&value,sizeof bits);
++  fprintf(file,"%016" PRIx64,bits);
++}
++static inline void obs_format(FILE *file, const char *format, ...) {
++  va_list args;
++  va_start(args,format);
++  for (; *format; ++format) {
++    if (*format!='%') { fputc(*format,file); continue; }
++    ++format;
++    switch (*format) {
++      case 'B': obs_word(file,va_arg(args,double)); break;
++      case 'd': fprintf(file,"%d",va_arg(args,int)); break;
++      case 'u': fprintf(file,"%u",va_arg(args,unsigned)); break;
++      case 'l':
++        if (*++format!='d') QUIT_PLUTO(1);
++        fprintf(file,"%ld",va_arg(args,long));
++        break;
++      default: QUIT_PLUTO(1);
++    }
++  }
++  va_end(args);
++}
++
++#define OBS(...) do { FILE *out = obs_file(); obs_format(out,__VA_ARGS__); fflush(out); } while (0)
++#endif
