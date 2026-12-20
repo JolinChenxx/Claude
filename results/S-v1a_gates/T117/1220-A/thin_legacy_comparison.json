@@ -1,0 +1,19 @@
+{
+  "step": 1000,
+  "solver_ns": 0.01,
+  "thin_solid_cells_excluded": 40,
+  "common_gas_cells": 2264,
+  "field_max_abs": {
+    "rho": 0.0,
+    "vx1": 0.0,
+    "vx2": 0.0,
+    "vx3": 0.0,
+    "prs": 0.0,
+    "tr1": 0.0,
+    "tr2": 0.0,
+    "T": 0.0,
+    "qlas": 0.0,
+    "qrad": 0.0
+  },
+  "legacy_binary_sha256": "54e173b5a31ddf0f7eba5899d6a8acacf9bca79205df13f453471027999925d6"
+}
