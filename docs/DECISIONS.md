@@ -2361,3 +2361,7 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - C: free is unchanged (+11 MB).
   - Frozen binaries, sealed H files, T078 r3 and the needed dumps were all verified.
   - Codex hold released. T117 items 7 and 9 relaunch in clean paths after a storage check; T118 resumes.
+
+## 2026-12-21 01:40 +08:00 — T117 item 9 changed-cut exact miss → astra 1221-A
+
+Fresh replay-off changed-cut restart (15 ranks, PID 72880) first differs from the frozen 16-rank parent at step 7861 by one ULP in the phase-1 wall-epoch time column (37.317221965656074 vs 37.31722196565607 ns); DBLs 7–14 match, DBL 15 differs. After-switch (PID 35200) still matches through step 9225. Recorded as an item 9 miss under the registered exact criterion; no threshold change. Sent to astra (1221-A) for disposition, a diagnosis plan, whether 72880 may continue to 46 ns as diagnostic only, and any effect on items 7/10, T118 and M2 §5 wording. The 800 ns campaign stays held.
