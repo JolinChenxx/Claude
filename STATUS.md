@@ -1,4 +1,6 @@
-﻿[2026-12-20 10:45:38 +08:00] T117 1220-A. RKL zero RHS bitwise through 66 on serial and 16 ranks. Before-switch MPI PID 44356, parallel restart dispatcher and zero-start moving balance task queued. X 90 ns accepted. T114 noon snapshot scheduled and has priority. Remaining T117 evidence pending, 800 ns held.
+[2026-12-20 10:46:53 +08:00] T117 1220-B spec c65b919f, SHA-256 prefix 6681b94b8cecdbc7. Awaiting registration. X at 90 ns, H qualification pending, 800 ns held. Design only, no new jobs or cards.
+
+[2026-12-20 10:45:38 +08:00] T117 1220-A. RKL zero RHS bitwise through 66 on serial and 16 ranks. Before-switch MPI PID 44356, parallel restart dispatcher and zero-start moving balance task queued. X 90 ns accepted. T114 noon snapshot scheduled and has priority. Remaining T117 evidence pending, 800 ns held.
 
 [2026-12-20 10:38:47 +08:00] T117 1220-A review 4d67df7f. X at 90 ns, maximum 66 stages. Before-switch identity through 45.107 ns. 800 ns held for replay tail, qualification and separate clearance. Review only, no new jobs or cards.
 
@@ -80,9 +82,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card. 
 [2026-12-20 06:57:32 +08:00] T117 X PID 70180 at 85.456883882 ns, step 65103, frame 85. Complete RKL step 65092 selected 4.129048635e-4 ns. Frame 85 archived in c19d7f7f. Frame 86 and exit pending.
 
 [2026-12-20 06:56:56 +08:00] T117 H observer PID 20108 passed mask/identity to 35.15268 ns and balances to 35.16682 ns. First switch 44356 matched phase-1 rows/DBLs to 30.43326 ns. ws 75c77aca. Terminal checks and later restarts pending; X 70180 untouched.
-
-[2026-12-20 06:39:30 +08:00] T115: verified published F and X handoffs. F trial internal energy -46.50272035 J/m3 on both layouts. X PID 58132 exited 0 at 90 ns, step 70777.
-T117 X PID 70180 wall epoch 84.812147195 ns. H control PID 20108 and switch restart PID 44356 live.
-Monitor exit 0. No new T115 jobs started. Items 3-5 await the T114 noon refresh.
-
-
