@@ -1,4 +1,8 @@
-﻿[2026-12-20 12:58:00 +08:00] T117 X monitoring complete. Verified PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. X handoffs already delivered. T114 noon refresh complete. No solver actions.
+[2026-12-20 13:01:02 +08:00] T117 restart qualification and frozen zero-start runs active on 62 Windows PLUTO ranks. Latest budget t_ns 28.99936 for both restart cuts, 34.99944 for F16 and 34.49999 for F15. T118 H.1 regression recorded, fresh qualification pending.
+Host CPU 5.46/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 619, 478, 573 and 316 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at origin/ws 0e8b7468.
+
+[2026-12-20 12:58:00 +08:00] T117 X monitoring complete. Verified PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. X handoffs already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 12:32:43 +08:00] T117 1220-C review 97ee04e3. Confirmed H.1 repeat scope and ring-11 regression. Fresh 46 ns seal pending, 800 ns held. Review only, no jobs or cards started.
 
@@ -74,9 +78,3 @@ Monitor exit 10 for an unchanged completed H ledger budget (46 ns). No new actio
 [2026-12-20 09:27:30 +08:00] T117 X PID 70180 at 86.482178728 ns, step 68208, frame 86. Complete RKL step 68206 selected 5.756938214e-5 ns. Frames 85/86 archived and handed off; 90 ns exit pending.
 
 [2026-12-20 09:26:56 +08:00] T117 H switch-before PID 44356 matched 10323 parent epochs and 11 DBLs through 40.924466831 ns. ws cd31c8ba. After-switch and changed-cut queued; terminal control balance remains passed. X PID 70180 untouched.
-
-[2026-12-20 09:22:52 +08:00] T094/T098 scheduled read-only snapshot pushed to ws (37ac9a38). T094 rows and exit states match the prior snapshot.
-T095 WSL2 X_L13 at 603 ns (Rsl, PID 1201, 1,830 warnings), F_L13 at 468 ns (Rsl, PID 1202, 682 warnings). Four L12 runs have final rows at 800 ns and no live processes.
-This pass was limited to progress reporting.
-
-
