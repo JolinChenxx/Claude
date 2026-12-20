@@ -1,4 +1,6 @@
-﻿[2026-12-20 15:33:02 +08:00] T117 after-switch/cut 34452/25860 prefix field identity through dump 13 and exact phase-1 identity to 34.590/34.311 ns. F16/F15 parents 37892/37824 at 42.189/41.492 ns. All live. No terminal fragments or launches.
+﻿[2026-12-20 15:58:14 +08:00] T117 X terminal verified: PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Milestone and terminal records already delivered. T114 noon refresh complete. No solver actions.
+
+[2026-12-20 15:33:02 +08:00] T117 after-switch/cut 34452/25860 prefix field identity through dump 13 and exact phase-1 identity to 34.590/34.311 ns. F16/F15 parents 37892/37824 at 42.189/41.492 ns. All live. No terminal fragments or launches.
 
 [2026-12-20 15:31:29 +08:00] T117 restart qualification and frozen parents active on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after 34.49899, changed-cut 33.99898, F16 41.99889, F15 40.99859.
 Host CPU sample 28.8/64 normalized core equivalents (45%). Four T095 WSL crown workers at 631, 487, 585 and 321 ns from crown.log. No live imaging or benchmark workers observed.
@@ -78,7 +80,5 @@ Host CPU 2.99/64 normalized core equivalents (three samples). Four T095 WSL crow
 Monitor exit 10 for the completed switch-before run's headerless budget. No new actionable event, unacknowledged handoff or ready card in origin/ws d6c4371f.
 
 [2026-12-20 11:57:57 +08:00] T117 X diagnostic complete and already handed off. Reverified exit 0, 90 ns, step 69949, frame 90. T114 noon +08 refresh takes priority. No solver actions.
-
-[2026-12-20 11:56:36 +08:00] T117 F16/F15 frozen parents at 31.008/30.711 ns (37892/37824); after-switch and changed-cut at 27.148/26.967 ns (34452/25860). All four live, no terminal fragments. T114 noon refresh retains priority. No launches this pass.
 
 
