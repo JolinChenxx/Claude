@@ -1,3 +1,6 @@
+[2026-12-21 07:23:19 +08:00] T094/T098 scheduled read-only snapshot pushed at 6984c24e. All 26 T094 runs have exit codes. T095 X_L13 at 707 ns (Rsl / 1201), F_L13 at 547 ns (Rsl / 1202). The other four monitored T095 runs have 800 ns final rows and no matching process.
+This pass was scoped to the scheduled progress snapshot.
+
 [2026-12-21 07:16:21 +08:00] T114 1221-D/E pushed at b0c4f04d. Hero v3 cleared and trigger-c numbers checked. M2 text corrections handed off. Review only, no jobs launched or changed.
 
 [2026-12-21 07:02:53 +08:00] T117 observer and restart comparisons active with 62 native PLUTO ranks. Four T095 WSL solvers. Host CPU averaged 32.2/64 normalized core equivalents over three samples. No imaging or benchmark workers observed. T114 07:00 snapshot recorded. T118 rounding archived and T119 awaits H.1 gates.
@@ -82,9 +85,3 @@ Scheduled observation only. No cards started.
 [2026-12-21 03:04:16 +08:00] T117 replay-off, 62 native PLUTO ranks. Budget t_ns for F16/F15/switch-after/cut-before 45.49990/44.49869/39.49877/38.99958. Changed-cut is diagnostic-only. The 800 ns campaign stays held.
 T095 WSL X/F/X mC/F mC at 689/526/649/359 ns from crown.log. No imaging or benchmark workers observed. Host CPU averaged 50.1/64 normalized core equivalents over three samples.
 Monitor exit 0. Fetched ws b6312be4. Notified main thread of T117-1221A-addendum. No ready T07 card.
-
-[2026-12-21 02:51:24 +08:00] T117 1221-A review cda5323b. Item 9 FAIL. Changed cut at 39.273 ns diagnostic only, after-switch at 39.514 ns. Cut-dependent PE mass reproduced. 800 ns held. Review only, no jobs or cards started.
-
-[2026-12-21 02:32:39 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns for F16/F15/switch-after/cut-before 44.49869/43.99946/38.99958/38.49951.
-T095 WSL crown X/F/X mC/F mC at 686/524/647/358 ns from crown.log. No imaging or benchmark workers observed. Host CPU averaged 18.9/64 normalized core equivalents over three samples.
-Monitor exit 0. Fetched ws 49478b1e. No new actionable event or handoff and no ready T07 card.
