@@ -62,3 +62,27 @@ The isolated candidate loads solver source from commit `9f9153f6353335dca472a987
 | Production wire and cursor fixture | 72356 | `355406ee633123b918f2ca7ff12fe4245c754ef98467eee427a039a945da4409` |
 
 No separate solver audit derivative is needed for RPL2 receipts. No isolated solver test has run yet. The 46 ns review hold applies.
+
+### H.1 isolated aligned and shifted clocks
+
+All six standalone cases passed using the production wire and overlap helpers and the exact-rational checker. Each pairing ran at both offsets.
+
+| Writer → reader | Writer / reader calls | Overlaps per lane | Largest relative residual |
+|---|---:|---:|---:|
+| A → A | 5 / 5 | 5 | 0 |
+| A → B | 5 / 7 | 10 | 0 |
+| B → A | 7 / 5 | 10 | 5.551115123125783e-17 |
+
+Record 1479, ring 11 reproduced the frozen residual of 6.556693830082437e-12. Direct weighting gave relative residuals of 5.569947551948778e-17 for mass, 3.57259870109998e-17 for energy and zero for axial impulse. Per-case evidence is in H1_isolated/aligned.json. Integrated solver checks are pending.
+
+### H.1 isolated aligned and shifted clocks
+
+All six standalone cases passed using the production wire and overlap helpers with the exact-rational checker. Each partition was tested at both offsets.
+
+| Writer to reader | Calls (writer / reader) | Overlaps per lane | Largest relative residual |
+|---|---:|---:|---:|
+| A → A | 5 / 5 | 5 | 0 |
+| A → B | 5 / 7 | 10 | 0 |
+| B → A | 7 / 5 | 10 | 5.551115123125783e-17 |
+
+Record 1479, ring 11 reproduced the frozen receipt residual of 6.556693830082437e-12. The direct duration-weighted residuals were 5.569947551948778e-17 for mass, 3.57259870109998e-17 for energy and zero for axial impulse. The per-case evidence is in H1_isolated/aligned.json. Integrated solver checks are pending.
