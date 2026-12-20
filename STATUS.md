@@ -1,4 +1,8 @@
-﻿[2026-12-20 15:58:14 +08:00] T117 X terminal verified: PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Milestone and terminal records already delivered. T114 noon refresh complete. No solver actions.
+[2026-12-20 16:01:30 +08:00] T117 restart qualification and frozen parents active on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after and changed-cut 34.99974 each; F16 42.99991; F15 41.99889.
+Windows host CPU 18.56/64 normalized core equivalents (29% total). Four T095 WSL crown workers at 633, 488, 588 and 322 ns from crown.log. No live imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event or unacknowledged handoff and no ready card at origin/ws 6b832027.
+
+[2026-12-20 15:58:14 +08:00] T117 X terminal verified: PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Milestone and terminal records already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 15:33:02 +08:00] T117 after-switch/cut 34452/25860 prefix field identity through dump 13 and exact phase-1 identity to 34.590/34.311 ns. F16/F15 parents 37892/37824 at 42.189/41.492 ns. All live. No terminal fragments or launches.
 
@@ -78,7 +82,3 @@ T095 other X/F workers at 615/473 ns. T117 qualification remained in progress, w
 [2026-12-20 12:01:18 +08:00] T117 restart qualification and frozen zero-start runs live on 62 PLUTO ranks. Latest budget t_ns 26.99755 after-switch, 26.99755 changed-cut (headerless), 30.9984 F16 and 30.9984 F15. T118 implementation staged.
 Host CPU 2.99/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 615, 473, 567.9000 and 313.9444 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
 Monitor exit 10 for the completed switch-before run's headerless budget. No new actionable event, unacknowledged handoff or ready card in origin/ws d6c4371f.
-
-[2026-12-20 11:57:57 +08:00] T117 X diagnostic complete and already handed off. Reverified exit 0, 90 ns, step 69949, frame 90. T114 noon +08 refresh takes priority. No solver actions.
-
-
