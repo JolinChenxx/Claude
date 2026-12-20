@@ -1,3 +1,4 @@
+#include <limits.h>
 /* lip_glue.c -- table loading, EOS helpers, the operator-split source step LipSource() and budgets.
  *
  * LipSource (called once per full step from the local copy of split_source.c), per radial column:
@@ -656,30 +657,51 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
   lip_replay_put_le(expected+92,rp_input_fingerprint,8);
   memcpy(header,expected,sizeof header);
   int bad = stream_end < 0 || audit_end < 0 || rp_boundary != g_time;
-#define LIP_CHECKPOINT(block, count) do { \
-    const size_t size = sizeof *(block); \
-    bad |= (restore ? fread((block),size,(count),file) : fwrite((block),size,(count),file)) != (size_t)(count); \
-  } while (0)
-  LIP_CHECKPOINT(header,sizeof header);
-  LIP_CHECKPOINT(rp_redir_n,NX1_TOT);
-  LIP_CHECKPOINT(&drop_done,1);
-  LIP_CHECKPOINT(&np_par,1);
-  LIP_CHECKPOINT(par_tL,LIP_NPAR);
-  LIP_CHECKPOINT(par_m0,LIP_NPAR);
-  LIP_CHECKPOINT(par_m,LIP_NPAR);
-  LIP_CHECKPOINT(B_par,2);
-  LIP_CHECKPOINT(B,9);
-  LIP_CHECKPOINT(B_bp,1);
-  LIP_CHECKPOINT(B_mom,1);
-  LIP_CHECKPOINT(B_cd,1);
-  LIP_CHECKPOINT(B_pe,2);
-  LIP_CHECKPOINT(B_dr,1);
-  LIP_CHECKPOINT(B_bd,1);
-  LIP_CHECKPOINT(lip_replay_redir,2);
-#undef LIP_CHECKPOINT
+  if (restore) {
+    if (fread(header,1,sizeof header,file) != sizeof header ||
+        memcmp(header,expected,sizeof header))
+      replay_io_fail("validate source checkpoint header",name,EINVAL);
+  } else {
+    bad |= fwrite(header,1,sizeof header,file) != sizeof header;
+  }
+  int *integers[] = {rp_redir_n, &np_par};
+  const size_t integer_counts[] = {NX1_TOT, 1};
+  for (size_t block = 0; block < sizeof integers/sizeof integers[0]; ++block) {
+    for (size_t i = 0; i < integer_counts[block]; ++i) {
+      unsigned char bytes[4];
+      if (restore) {
+        if (fread(bytes,1,sizeof bytes,file) != sizeof bytes ||
+            lip_replay_get_le(bytes,sizeof bytes) > INT_MAX)
+          replay_io_fail("read source checkpoint count",name,EINVAL);
+        integers[block][i] = (int)lip_replay_get_le(bytes,sizeof bytes);
+      } else {
+        if (integers[block][i] < 0)
+          replay_io_fail("invalid source checkpoint count",name,EINVAL);
+        lip_replay_put_le(bytes,(uint32_t)integers[block][i],sizeof bytes);
+        bad |= fwrite(bytes,1,sizeof bytes,file) != sizeof bytes;
+      }
+    }
+  }
+  double *reals[] = {
+    &drop_done, par_tL, par_m0, par_m, B_par, B, B_bp, B_mom,
+    B_cd, B_pe, B_dr, B_bd, lip_replay_redir
+  };
+  const size_t real_counts[] = {1, LIP_NPAR, LIP_NPAR, LIP_NPAR, 2, 9, 1, 1, 1, 2, 1, 1, 2};
+  for (size_t block = 0; block < sizeof reals/sizeof reals[0]; ++block) {
+    for (size_t i = 0; i < real_counts[block]; ++i) {
+      unsigned char bytes[8];
+      if (restore) {
+        if (fread(bytes,1,sizeof bytes,file) != sizeof bytes)
+          replay_io_fail("read source checkpoint value",name,EINVAL);
+        reals[block][i] = lip_replay_get_real(bytes);
+      } else {
+        lip_replay_put_real(bytes,reals[block][i]);
+        bad |= fwrite(bytes,1,sizeof bytes,file) != sizeof bytes;
+      }
+    }
+  }
   if (restore)
-    bad |= memcmp(header,expected,sizeof header) != 0 ||
-           fgetc(file) != EOF || ferror(file) || np_par < 0 || np_par > LIP_NPAR;
+    bad |= fgetc(file) != EOF || ferror(file) || np_par > LIP_NPAR;
   bad |= fclose(file) != 0;
   if (bad) {
     printLog("! G-6C source checkpoint or replay position mismatch: %s\n",name);
