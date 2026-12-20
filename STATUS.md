@@ -1,4 +1,6 @@
-﻿[2026-12-20 12:31:56 +08:00] T117 frozen item 8 closed as miss, superseded by H.1. Replay-off continuation resumed. F16/F15 and restarts live (37892/37824/34452/25860). T118 archived ring-11 regression reproduces frozen miss and direct-share pass. No new solver launches.
+[2026-12-20 12:32:43 +08:00] T117 1220-C review 97ee04e3. Confirmed H.1 repeat scope and ring-11 regression. Fresh 46 ns seal pending, 800 ns held. Review only, no jobs or cards started.
+
+[2026-12-20 12:31:56 +08:00] T117 frozen item 8 closed as miss, superseded by H.1. Replay-off continuation resumed. F16/F15 and restarts live (37892/37824/34452/25860). T118 archived ring-11 regression reproduces frozen miss and direct-share pass. No new solver launches.
 
 [2026-12-20 12:31:21 +08:00] T117 restart qualification and frozen zero-start runs live on 62 Windows PLUTO ranks. Latest budget t_ns: 27.99917 after-switch and changed-cut, 33.49920 F16, 32.99989 F15. T118 implementation staged per prior heartbeat.
 Host CPU 27.71/64 normalized core equivalents (average of three samples). Four T095 WSL crown workers at log times 617, 475, 570 and 315 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
@@ -78,7 +80,3 @@ This pass was limited to progress reporting.
 [2026-12-20 09:00:37 +08:00] T117 X restart and H switch-before live on 32 PLUTO ranks. Latest budget.csv t_ns 85.99982 and 38.99958 ns, respectively. H control completed at 46 ns and was already recorded.
 Host CPU 8.94% over two seconds (5.72/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, changed handoff or ready T07 card. origin/ws 1afbc3e0.
-
-[2026-12-20 08:57:31 +08:00] T117 X PID 70180 at 86.442763419 ns, step 67602, frame 86. Complete RKL step 67599 selected 7.401700218e-5 ns. Frames 85/86 already handed off; 90 ns exit pending.
-
-
