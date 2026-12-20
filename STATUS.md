@@ -1,3 +1,5 @@
+[2026-12-21 07:40:32 +08:00] T117 1221-F review pushed at 6857cdf0. Both same-layout continuations match in file order. After-switch PASS with checker defect, changed-cut FAIL, 800 ns held. Review only. No launches or job changes.
+
 [2026-12-21 07:37:44 +08:00] T117 restart terminal evidence on ws. PID 72880 changed-cut remains FAIL at 46 ns; PID 35200 matched after-switch. F15/F16 24704/28980 at 39.719/40.323 ns.
 T118 short writer exited 0, sealed-reader smoke queued. No 46 ns candidate work.
 
