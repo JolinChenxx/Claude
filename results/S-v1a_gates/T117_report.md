@@ -320,3 +320,9 @@ Frozen 16-rank MPI PID 70180 exited 0. The terminal wall epoch and dump 36 both 
 ### 1220-A restart and moving balance progress
 
 The frozen before-switch restart (MPI PID 44356) exited 0 at exactly 46 ns, step 13994, with zero phase-1 column differences and maximum remap residual 3.691e-16. The parallel dispatcher started after-switch PID 34452 and changed-cut PID 25860 under its shared 31-rank admission (85.39 projected logical-core equivalents out of 128). The zero-start frozen F16 and F15 parents are live on PIDs 37892 and 37824, respectively. Their balance companions remain queued.
+
+### 1220-A sampled G-4 residence
+
+The archived `residence.csv` sums owner inventories before taking fractions at each sampled time, separately for floor, adjacent wall and bulk. The old-range condition is density below 1e-5 kg/m³ or temperature below 200 K. On X from 82.998259855 to 90 ns, only the adjacent-wall samples had nonzero below-old fractions. The maxima were 7.134e-8 mass, 1.229e-7 energy and 4.378e-10 thin emission. The sampled dump-17 F16/F15 and H diagnostic writer inventories had zero below-old fractions. These are sampled inventories. Qualification-wide heat and Cu flux fractions, rarefaction, trace-condensation energy and the thin-versus-legacy comparison remain open. The existing legacy static fixture stops at step 1 and the thin fixture reports step 1000, so their terminal fields do not provide a matched thin comparison.
+
+The sealed reader has detailed source-cell receipts only on ranks 0 and 1 at selected sites. The all-rank source ledger sums receipts within each rank. Neither supplies committed per-ring evidence for every overlap and destination. The existing aggregate reconciliation and open 37-ULP tail disposition stand. A complete item 8 requires additional observed receipts, with frozen writer and reader files preserved.
