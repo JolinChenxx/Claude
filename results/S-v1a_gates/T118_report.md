@@ -88,3 +88,5 @@ The frozen H.1 serial binary rejected a pre-existing replay_0.bin in the indepen
 ### Short serial sealed-stream smoke
 
 At 0.002 ns, writer PID 72872 and reader PID 47120 exited 0. The independent checker sealed the writer lanes and receipts. The first seal attempt used a different binary64 unit expression in the fixture runner. With the compiled SI conversion expression, seal creation and reader verification passed. The reader and writer dump index and all DBLs matched bitwise. This smoke does not establish the full active G-6C, shifted read or native split gates.
+
+The sealed-reader corruption control added one trailing byte to a copy of the writer lane while keeping the authentic seal. PID 73628 exited 1 and flushed the terminal validate sealed writer header row at the combined length/digest/header check, before source commit. The fixture wrapper initially expected the literal word lane in that row and raised an assertion after the solver had correctly rejected the stream. The solver outcome and exact row are archived.
