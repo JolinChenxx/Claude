@@ -1,3 +1,5 @@
+﻿[2026-12-20 14:04:00 +08:00] T117 archived RKL winner-face old-range fractions, sampled subset only. F16/F15 and parallel restarts still live (37892/37824/34452/25860). Await terminal results. No launches this pass.
+
 [2026-12-20 14:01:31 +08:00] T117 restart qualification and frozen runs live on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after 31.49950, changed-cut 30.99840, F16 37.49938, F15 36.99868.
 Host CPU 34.13/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 623, 482, 577 and 318 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card at origin/ws 79bc828b.
@@ -77,4 +79,4 @@ Monitor exit 0. No new actionable event or ready card. T117 and T118 handoffs al
 
 [2026-12-20 10:45:38 +08:00] T117 1220-A. RKL zero RHS bitwise through 66 on serial and 16 ranks. Before-switch MPI PID 44356, parallel restart dispatcher and zero-start moving balance task queued. X 90 ns accepted. T114 noon snapshot scheduled and has priority. Remaining T117 evidence pending, 800 ns held.
 
-[2026-12-20 10:38:47 +08:00] T117 1220-A review 4d67df7f. X at 90 ns, maximum 66 stages. Before-switch identity through 45.107 ns. 800 ns held for replay tail, qualification and separate clearance. Review only, no new jobs or cards.
+
