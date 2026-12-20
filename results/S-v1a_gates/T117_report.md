@@ -373,3 +373,9 @@ At 16:02 +08:00 the zero-start frozen F16 and F15 source ledgers each had a cont
 | Changed-cut | 25860 | 36.235094635 | 7289 | rank 0 cell (6,247) |
 
 Both Scheduler wrappers exited after their first MPI exit 1. The second member in each pair also reports MPI abort code 1 in stdout and a source-audit write rejection in the rank logs. D: had about 6.4 MB free at inspection. Rank-0 terminal numerical counters show zero rejected states, table-edge events, below-range events and retries for all four. This is a shared storage failure, with no numerical acceptance result inferred. Neither F observer launched and neither restart reached 46 ns or emitted a terminal fragment. All raw data was left in place. Recovery needs storage or an approved run volume, and an audit-volume check before relaunch. The frozen stream remains uncertified under the H.1 disposition.
+
+### 1220-E recovery: fresh replay-off dispatch
+
+Preflight measured 2,484,479,127,552 bytes free on D:, above the required 1,270,000,000,000 bytes. The dispatcher verified the frozen MPI and observer executable SHAs and staged fresh directories beneath D:/sim_runs/T117/replay_off_1220E. One Task Scheduler task manages all six jobs, with the observers admitted after both zero-start parents exit successfully. After-switch PID 35200 and changed-cut PID 72880 launched together at 64.21/128 projected logical-core equivalents. F16 PID 34192 and F15 PID 4724 launched at 94.84/128 combined projected equivalents. The earlier aborted histories receive no credit. No remaining files from those runs were changed.
+
+Both L13 workers were alive on the WSL check after cleanup. X PID 6980 last complete crown row began at 613 ns, and F PID 6982 at 337 ns.
