@@ -1,3 +1,5 @@
+﻿[2026-12-20 12:58:00 +08:00] T117 X monitoring complete. Verified PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. X handoffs already delivered. T114 noon refresh complete. No solver actions.
+
 [2026-12-20 12:32:43 +08:00] T117 1220-C review 97ee04e3. Confirmed H.1 repeat scope and ring-11 regression. Fresh 46 ns seal pending, 800 ns held. Review only, no jobs or cards started.
 
 [2026-12-20 12:31:56 +08:00] T117 frozen item 8 closed as miss, superseded by H.1. Replay-off continuation resumed. F16/F15 and restarts live (37892/37824/34452/25860). T118 archived ring-11 regression reproduces frozen miss and direct-share pass. No new solver launches.
@@ -77,6 +79,4 @@ Monitor exit 10 for an unchanged completed H ledger budget (46 ns). No new actio
 T095 WSL2 X_L13 at 603 ns (Rsl, PID 1201, 1,830 warnings), F_L13 at 468 ns (Rsl, PID 1202, 682 warnings). Four L12 runs have final rows at 800 ns and no live processes.
 This pass was limited to progress reporting.
 
-[2026-12-20 09:00:37 +08:00] T117 X restart and H switch-before live on 32 PLUTO ranks. Latest budget.csv t_ns 85.99982 and 38.99958 ns, respectively. H control completed at 46 ns and was already recorded.
-Host CPU 8.94% over two seconds (5.72/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, changed handoff or ready T07 card. origin/ws 1afbc3e0.
+
