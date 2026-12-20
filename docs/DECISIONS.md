@@ -2338,3 +2338,4 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - The zero-start F16/F15 runs and the after-switch / changed-cut restarts aborted on source-audit writes when D: reached about 6.4 MB free. Rank-0 counters show zero rejects, edge, below-range and retries. No pass and no miss is inferred.
 - Raw data is kept. Codex is doing a read-only survey: L13 liveness, volumes, the largest directories, audit sizing.
 - Freeing space by relocating completed data needs the user's approval. Relaunch waits on storage.
+- 17:12: Survey (results/infra/109C_storage_1220.md). The L13 runs are on the C: VHDX and safe, with 67 GB free on C:. No mounted volume can take 300 GB. Item 9's all-cell audit is projected at about 515 GB. The storage fix needs a user decision. Codex is measuring compressibility read-only. T118 builds and relaunches are on hold.
