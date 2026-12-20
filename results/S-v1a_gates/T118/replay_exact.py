@@ -94,3 +94,32 @@ def verify_components(expected, observed):
     if pending:
         raise ValueError(f"missing {len(pending)} receipts")
     return maxima, totals
+
+
+def frozen_tail_regression():
+    """T117 writer record 1479, ring 11, reader step 1480 at (11, 3)."""
+    u, v, lo, hi = map(float.fromhex, (
+        "0x1.c9cbcb5846c6ap-26", "0x1.c9d3adc50e314p-26",
+        "0x1.c9d3adc13c0bcp-26", "0x1.c9d3adc50e314p-26",
+    ))
+    packet = tuple(map(float.fromhex, (
+        "0x1.ac947ac98a879p-69", "0x1.a55bfb3012d05p-48", "0x0.0p+0",
+    )))
+    key = (1479, 1480, 11, Fraction(lo), Fraction(hi))
+    exact_weight = (Fraction(hi) - Fraction(lo)) / (Fraction(v) - Fraction(u))
+    expected = tuple(Fraction(value) * exact_weight for value in packet)
+    frozen = tuple(value - ((lo - u) / (v - u)) * value for value in packet)
+    direct = tuple(((hi - lo) / (v - u)) * value for value in packet)
+    if frozen[1] != 4.3239851822837771e-20:
+        raise ValueError("frozen energy receipt did not reproduce bitwise")
+    error = abs(Fraction(frozen[1]) - expected[1]) / abs(expected[1])
+    if error <= LIMIT:
+        raise ValueError("frozen counterexample did not exceed the registered limit")
+    direct_errors, _ = verify_components([(key, expected)], [(key, direct)])
+    return float(error), tuple(map(float, direct_errors))
+
+
+if __name__ == "__main__":
+    frozen_error, direct_errors = frozen_tail_regression()
+    print(f"Frozen energy relative error: {frozen_error:.17g}")
+    print(f"H.1 direct duration relative errors (mass, energy, impulse): {direct_errors}")
