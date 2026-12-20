@@ -2354,3 +2354,10 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - minimal regression files.
 - **Deleted:** aborted or superseded runs, bulk audit CSVs whose results are in git, old dumps, and COMSOL temporary trees.
 - Codex holds all launches and writes until the cleanup is done. The L13 WSL runs on C: are untouched.
+- 20:30 1220-E complete:
+  - D: free went from 641 GB to 2,484 GB. The 641 GB already free at the start came from COMSOL/Temp, which had already emptied before the cleanup, apparently on its own.
+  - Deleted 1,839 GB (logical). In-scope data retained: 211.8 GB.
+  - Excluded: junlin 681 GB, psTi 210 GB, backup 180 GB, FHY 107 GB.
+  - C: free is unchanged (+11 MB).
+  - Frozen binaries, sealed H files, T078 r3 and the needed dumps were all verified.
+  - Codex hold released. T117 items 7 and 9 relaunch in clean paths after a storage check; T118 resumes.
