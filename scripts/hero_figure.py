@@ -166,6 +166,8 @@ def main(argv=None):
     axA.text(W * 0.5, -0.075 * Z, "schlieren |∇ln ρ| + gas flow", ha="center", va="top", fontsize=7.5, transform=axA.transData)
     axA.set_xlabel("x (µm)", labelpad=14); axA.set_ylabel("z (µm)")
     axA.text(-W + 12, Z - 22, "it15 gas (one-way reference)", color="w", fontsize=7.5)
+    axA.annotate("dense cold Cu core\n(T at old table floor, 200 K)", xy=(-12, 55), xytext=(-150, 120), color="w", fontsize=6.5,
+                 arrowprops=dict(arrowstyle="-", color="w", lw=0.6))
     axA.text(W - 12, Z - 22, f"liquid: {a.vof_label}", color="k", fontsize=7.5, ha="right",
              bbox=dict(fc="w", ec="none", alpha=0.7, pad=1.5))
     # zoom box
