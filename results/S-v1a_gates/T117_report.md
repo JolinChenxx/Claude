@@ -419,3 +419,7 @@ Task Scheduler task PlasmaPlume-T117-obs-1221A built the logging derivative in D
 The three available frozen dump-14 copies agree at SHA-256 `603d094f965193206cb117ae71dcb8cd7f610776833f3b903c2c8e3c4ade2ead`. Dispatcher PID 54140 is staging separate replay-off destinations at D:/sim_runs/T117/obs_1221A/cut_15 and cut_16. Neither MPI member had started at the staging check. Both use the original tstop and the existing -maxsteps 7870 switch. The gate compares each exact phase-1 prefix through step 7803 to its own frozen reference and requires reproduction of the changed-cut time miss at step 7861. The trace remains unqualified until those checks complete.
 
 After input staging, the dispatcher admitted observer MPI PIDs 71688 and 44712 for the 15- and 16-rank cuts together at 85.68/128 projected logical-core equivalents. Startup and both validation gates remain pending.
+
+The running observer prefixes match all registered exact columns bitwise through step 6701 on 15 ranks (271 rows, PID 71688) and step 6731 on 16 ranks (301 rows, PID 44712), each against its own frozen reference. These are partial checks. The 7803 prefix and step-7861 reproduction gates remain pending, and the diagnostic traces have not been interpreted.
+
+The fresh F16 parent (PID 34192) exited 0 with both the terminal wall epoch and new DBL 19 at exactly 46 ns, step 13532. This confirms the parent only. The F15 parent and both restart members were still running, and neither F observer had started at the check.
