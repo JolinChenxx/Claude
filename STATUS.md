@@ -1,4 +1,6 @@
-﻿[2026-12-20 13:34:07 +08:00] T117 rarefaction screening recorded and frozen thin legacy comparison started, PID 7384. F16/F15 37892/37824 at 36.493/35.972 ns; after-switch/changed-cut 34452/25860 at 30.390/30.239 ns. No terminal fragments or new 800 ns runs.
+﻿[2026-12-20 13:58:01 +08:00] T117 X monitor verified PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+
+[2026-12-20 13:34:07 +08:00] T117 rarefaction screening recorded and frozen thin legacy comparison started, PID 7384. F16/F15 37892/37824 at 36.493/35.972 ns; after-switch/changed-cut 34452/25860 at 30.390/30.239 ns. No terminal fragments or new 800 ns runs.
 
 [2026-12-20 13:30:56 +08:00] T117 restart qualification and frozen zero-start runs live on 62 PLUTO ranks. Latest budget.csv t_ns: switch-after and changed-cut 29.99995 each, F16 35.99885, F15 35.49928.
 Host CPU 41.19/64 normalized core equivalents over three samples. Four T095 WSL crown workers at 621, 481, 575 and 317 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
@@ -76,7 +78,5 @@ Monitor exit 0. No new actionable event or ready card. T117 and T118 handoffs al
 [2026-12-20 10:30:39 +08:00] T117 H switch-before live on 16 PLUTO ranks, budget.csv t_ns 44.49954 (headerless). T117 X restart completion at 90 ns already recorded.
 Host CPU 32.08/64 normalized core equivalents over three seconds. Four T095 WSL crown workers at log times X 607, F 471, X mC 560.90 and F mC 309.94 ns. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, changed handoff or ready card. origin/ws 98e44c0c.
-
-[2026-12-20 10:28:54 +08:00] T117 X PID 70180 exited 0 at 90 ns, step 69949, frame 90, dump 36. All 16 terminal counters checked. Outcome archived for handoff. 800 ns remains held.
 
 
