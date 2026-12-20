@@ -1,4 +1,6 @@
-﻿[2026-12-20 11:56:36 +08:00] T117 F16/F15 frozen parents at 31.008/30.711 ns (37892/37824); after-switch and changed-cut at 27.148/26.967 ns (34452/25860). All four live, no terminal fragments. T114 noon refresh retains priority. No launches this pass.
+﻿[2026-12-20 11:57:57 +08:00] T117 X diagnostic complete and already handed off. Reverified exit 0, 90 ns, step 69949, frame 90. T114 noon +08 refresh takes priority. No solver actions.
+
+[2026-12-20 11:56:36 +08:00] T117 F16/F15 frozen parents at 31.008/30.711 ns (37892/37824); after-switch and changed-cut at 27.148/26.967 ns (34452/25860). All four live, no terminal fragments. T114 noon refresh retains priority. No launches this pass.
 
 [2026-12-20 11:31:41 +08:00] T117 restart qualification and zero-start balances live on 62 Windows PLUTO ranks. Latest budget t_ns 25.99933 after-switch, 25.99933 changed-cut (headerless first column), 28.99936 F16 and 28.99936 F15. T118 implementation staged.
 Host CPU 33.68/64 normalized core equivalents over three seconds. Four T095 WSL crown workers at log times 612, 472, 565 and 313 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
@@ -77,7 +79,5 @@ Host CPU averaged 12.83% (8.21/64 normalized core equivalents). Four T095 WSL cr
 No ready T07 card or changed handoff. origin/ws a5d6a739. Monitor ran and updated state. Its event summary and exit code were truncated in capture.
 
 [2026-12-20 07:57:33 +08:00] T117 X PID 70180 at 86.295146266 ns, step 66323, frame 86. Complete RKL step 66301 selected 2.021298049e-4 ns. Frames 85/86 archived and handed off; 90 ns exit pending.
-
-[2026-12-20 07:56:51 +08:00] T117 H observer 20108 mask/identity checked to 41.854 ns, balances to 41.871 ns. Frozen switch 44356 matched parent prefix to 35.10176 ns. ws a5d6a739. Terminal and later restarts pending. X 70180 untouched.
 
 
