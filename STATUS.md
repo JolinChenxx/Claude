@@ -1,3 +1,7 @@
+[2026-12-20 23:02:12 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Budget t_ns F16/F15 37.49938/36.99868 and switch-after/cut-before near zero. Wall epochs for the restart pair reached 33.676/33.594 ns.
+T095 has four WSL crown solvers at 670/512/627/345 ns (X/F/X mC/F mC). No imaging or benchmark workers observed. Host CPU measured 32.1/64 normalized core equivalents over three seconds.
+Origin/ws 3f63d30e. No new actionable event or handoff found and no ready T07 card. Monitor updated its state, but the exit line was truncated.
+
 [2026-12-20 22:59:31 +08:00] T117 X PID 70180 verified exited 0 at 90 ns, step 69949, frame 90. Frame 85/86 and terminal outcomes already archived and handed off.
 T114 noon snapshot is archived. No solver action on this X monitoring pass.
 
@@ -88,5 +92,3 @@ Windows host CPU 32.00/64 normalized (50% Windows total sample) core equivalents
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at origin/ws e2ca050c.
 
 [2026-12-20 16:28:20 +08:00] T117 X complete. PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
-
-[2026-12-20 16:03:33 +08:00] T117 zero-start F16/F15 source ledger prefixes close exactly through 43.103/42.544 ns (37892/37824). Restarts 34452/25860 live at 35.411/35.085 ns at check. No terminal fragments or new launches.
