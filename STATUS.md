@@ -1,4 +1,6 @@
-﻿[2026-12-20 14:33:48 +08:00] T117 sampled trace-Cu sensitivity archived. Restarts 34452/25860 prefix identity maintained through 32.770/32.520 ns. Zero-start parents 37892/37824 at 39.619/38.732 ns at check. No terminal fragments. No 800 ns launches.
+﻿[2026-12-20 14:58:08 +08:00] T117 X complete: PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+
+[2026-12-20 14:33:48 +08:00] T117 sampled trace-Cu sensitivity archived. Restarts 34452/25860 prefix identity maintained through 32.770/32.520 ns. Zero-start parents 37892/37824 at 39.619/38.732 ns at check. No terminal fragments. No 800 ns launches.
 
 [2026-12-20 14:31:51 +08:00] T117 restart qualification and frozen zero-start runs active on 62 PLUTO ranks. Latest budget.csv t_ns: switch-after 32.49954, changed-cut 31.99963, F16 39.49896, F15 38.49930.
 Measured 18.95/64 normalized core equivalents from sampled Windows process CPU time. Four T095 WSL crown workers at 625, 484, 578 and 319 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
@@ -78,7 +80,5 @@ Host CPU 18.38/64 normalized core equivalents (three samples). 62 live Windows P
 Monitor exit 0. No new actionable event or ready card. T117 and T118 handoffs already acknowledged in origin/ws 3a91d713.
 
 [2026-12-20 10:59:12 +08:00] T117 X watch complete. PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Frame 85 and 86 ledgers and terminal outcome already pushed and handed off. T114 noon refresh retains priority. No solver actions this pass.
-
-[2026-12-20 10:58:27 +08:00] T117 old-range residence archived. F16/F15 frozen runs at ~26 ns (37892/37824); after-switch/cut at ~20 ns (34452/25860). Per-ring audit, remaining reporting and balances pending. No launches this pass. T114 noon refresh has priority.
 
 
