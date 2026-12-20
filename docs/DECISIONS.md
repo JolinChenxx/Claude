@@ -2365,3 +2365,14 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 ## 2026-12-21 01:40 +08:00 — T117 item 9 changed-cut exact miss → astra 1221-A
 
 Fresh replay-off changed-cut restart (15 ranks, PID 72880) first differs from the frozen 16-rank parent at step 7861 by one ULP in the phase-1 wall-epoch time column (37.317221965656074 vs 37.31722196565607 ns); DBLs 7–14 match, DBL 15 differs. After-switch (PID 35200) still matches through step 9225. Recorded as an item 9 miss under the registered exact criterion; no threshold change. Sent to astra (1221-A) for disposition, a diagnosis plan, whether 72880 may continue to 46 ns as diagnostic only, and any effect on items 7/10, T118 and M2 §5 wording. The 800 ns campaign stays held.
+
+## 2026-12-21 02:00 +08:00 — astra 1221-A disposition (T117 item 9)
+
+astra 1221-A: changed-cut item 9 **FAIL**, with no retrospective credit. The root-cause lead is the PE normalization. The open-ring sum is formed locally and then MPI_SUM-reduced, so binary64 grouping depends on the cut. Reconstructed masses differ bitwise from step 7774, before the dt split at 7804/7805. Causality is still to be verified.
+
+Decisions:
+- PID 72880 runs to 46 ns as diagnostic only.
+- Codex addendum handoff/to_codex/T117-1221A-addendum.md covers read-only diagnosis and continued work on items 7/10 and T118.
+- No correction until a dated amendment is registered after an astra spec.
+- M2 §5 updated with astra's wording: tier 2 stands, S-v1a unscored.
+- 800 ns stays held.
