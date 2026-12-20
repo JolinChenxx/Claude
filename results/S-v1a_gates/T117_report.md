@@ -410,3 +410,12 @@ At common DBL 14 (step 6431, printed 34.99974 ns), all ten fields are bitwise eq
 | qrad | 8366 | 1.13997e11 |
 
 Full terminal ledgers, counters, field differences and missing balance terms will be assessed from the original completion records. No observation replay or changed-path build was launched in this read-only pass.
+
+
+### 1221-A released observation replay
+
+Task Scheduler task PlasmaPlume-T117-obs-1221A built the logging derivative in D:/sim_tools/T117/obs_1221A/build from frozen T117 sources and MPI flags, using MinGW-W64 GCC 5.1.0. Build PID 50384 was admitted at 55.48/128 projected logical-core equivalents. The [source diff](T117/1221-A/observer/observation.diff) SHA-256 is `46796bb33f9fa7638073c2489f0e43e54ea4cb1175e825f24ddff0aa83580aee` and executable SHA-256 is `0ddef869f2bce63b05a3cd591dfa75cc3e6650a759c8cd13cecdd794ab4625b5`. The frozen executable was not modified.
+
+The three available frozen dump-14 copies agree at SHA-256 `603d094f965193206cb117ae71dcb8cd7f610776833f3b903c2c8e3c4ade2ead`. Dispatcher PID 54140 is staging separate replay-off destinations at D:/sim_runs/T117/obs_1221A/cut_15 and cut_16. Neither MPI member had started at the staging check. Both use the original tstop and the existing -maxsteps 7870 switch. The gate compares each exact phase-1 prefix through step 7803 to its own frozen reference and requires reproduction of the changed-cut time miss at step 7861. The trace remains unqualified until those checks complete.
+
+After input staging, the dispatcher admitted observer MPI PIDs 71688 and 44712 for the 15- and 16-rank cuts together at 85.68/128 projected logical-core equivalents. Startup and both validation gates remain pending.
