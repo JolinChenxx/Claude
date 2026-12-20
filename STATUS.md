@@ -1,4 +1,8 @@
-﻿[2026-12-20 16:58:18 +08:00] T117 X terminal verified: PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+[2026-12-20 17:02:06 +08:00] T117 restart qualification and frozen parents: four MPI aborts (code 1) at 16:47 UTC+8. Zero live PLUTO ranks. Last budget.csv t_ns: switch-after 36.49853, changed-cut 35.99907, F16 43.99946, F15 43.49991. Main thread notified.
+T095: four live WSL crown workers; latest crown.log t_ns in X, F, X mC, F mC order: 638, 493, 594, 325. Measured WSL CPU 31.69/64 core equivalents. Windows host counters disagreed. Zero imaging or benchmark workers observed.
+Monitor exit 0. No new handoff or ready card at origin/ws e2ca050c.
+
+[2026-12-20 16:58:18 +08:00] T117 X terminal verified: PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 16:32:13 +08:00] T117 F16/F15 frozen parents at 43.954/43.371 ns (37892/37824), observers queued. After-switch/cut at 36.207/35.782 ns (34452/25860). No terminal results or new launches. Full-domain reporting evidence pending.
 
@@ -77,7 +81,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at
 [2026-12-20 12:58:00 +08:00] T117 X monitoring complete. Verified PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. X handoffs already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 12:32:43 +08:00] T117 1220-C review 97ee04e3. Confirmed H.1 repeat scope and ring-11 regression. Fresh 46 ns seal pending, 800 ns held. Review only, no jobs or cards started.
-
-[2026-12-20 12:31:56 +08:00] T117 frozen item 8 closed as miss, superseded by H.1. Replay-off continuation resumed. F16/F15 and restarts live (37892/37824/34452/25860). T118 archived ring-11 regression reproduces frozen miss and direct-share pass. No new solver launches.
-
-
