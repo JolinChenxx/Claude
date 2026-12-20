@@ -1,4 +1,8 @@
-﻿[2026-12-20 22:02:21 +08:00] T117 X terminal verified: PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+[2026-12-20 22:02:57 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns F16/F15 34.49999/34.49999, after-switch/cut 30.99840/30.49884. No identifiable imaging or benchmark workers.
+T095 WSL L13 crown.log ns X/F/X mC/F mC 664/509/622/342. Host CPU averaged 33.7/64 normalized core equivalents across three samples (52.7%).
+Monitor exit 0. Origin/ws 5e3e332e. No new actionable event, handoff or ready T07 card.
+
+[2026-12-20 22:02:21 +08:00] T117 X terminal verified: PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 21:35:45 +08:00] T117 fresh F16/F15 (34192/4724) live at 32.896/32.687 ns, fresh after-switch/cut (35200/72880) live at 29.861/29.754 ns at check. T118 endpoint stream and staged shares committed; seal, checkpoint and receipt work pending. No solver launches.
 
@@ -86,7 +90,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff and no ready c
 [2026-12-20 15:31:29 +08:00] T117 restart qualification and frozen parents active on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after 34.49899, changed-cut 33.99898, F16 41.99889, F15 40.99859.
 Host CPU sample 28.8/64 normalized core equivalents (45%). Four T095 WSL crown workers at 631, 487, 585 and 321 ns from crown.log. No live imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or handoff and no ready T07 card at origin/ws c51e9e14.
-
-[2026-12-20 15:29:05 +08:00] Verified T117 X PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
-
-
