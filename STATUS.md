@@ -1,3 +1,7 @@
+[2026-12-20 23:32:06 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns F16/F15/switch-after/cut-before 38.49930/37.99922/34.49899/33.99898.
+T095 WSL crown X/F/X mC/F mC at 672/514/632/347 ns. No imaging or benchmark workers observed. Host CPU averaged 22.6/64 normalized core equivalents.
+Monitor exit 0. Origin/ws 748ef49b. No new actionable event or handoff and no ready T07 card.
+
 [2026-12-20 23:29:00 +08:00] T117 X PID 70180 terminal outcome reconfirmed: exit 0, exactly 90 ns at step 69949, frame 90. Milestones, ledgers and terminal RKL evidence already pushed. No solver action.
 
 [2026-12-20 23:24:13 +08:00] T094/T098 scheduled read-only snapshot. T094 range: 10 terminal jobs, 8 with exit 0. All 26 T094 crown.log rows recorded.
@@ -90,5 +94,3 @@ T095: four live WSL crown workers; latest crown.log t_ns in X, F, X mC, F mC ord
 Monitor exit 0. No new handoff or ready card at origin/ws e2ca050c.
 
 [2026-12-20 16:58:18 +08:00] T117 X terminal verified: PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
-
-[2026-12-20 16:32:13 +08:00] T117 F16/F15 frozen parents at 43.954/43.371 ns (37892/37824), observers queued. After-switch/cut at 36.207/35.782 ns (34452/25860). No terminal results or new launches. Full-domain reporting evidence pending.
