@@ -298,3 +298,5 @@ Observer PID 20108 exited 0 at 46 ns. Its terminal collector passed the five-com
 The first frozen switch restart PID 44356 matched 8992 phase-1 records through step 9158 (39.101584661 ns), with all ten available DBLs through dump 15 byte-identical. It remains active; its terminal check and the after-switch and changed-cut cases remain pending. The matched writer/read, Cu probe and moving production balances retain their recorded passes. The 800 ns hold remains in force.
 
 The before-switch frozen restart (PID 44356) matched every one of 10323 consecutive phase-1 records through step 10489 (40.924466831 ns), including all eleven available DBLs through dump 16 byte-for-byte. It remains active. The after-switch and shifted-cut cases are still queued behind its terminal result. The control balance finalizer remains complete with exit 0.
+
+The before-switch restart PID 44356 matched 11634 consecutive phase-1 records through step 11800 (42.674621006 ns), and all twelve available DBLs through dump 17 matched the frozen parent byte-for-byte. Its terminal result and the two queued restart cases remain pending. No additional solver was launched.
