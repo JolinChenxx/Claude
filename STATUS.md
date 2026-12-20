@@ -1,4 +1,6 @@
-﻿[2026-12-20 16:03:33 +08:00] T117 zero-start F16/F15 source ledger prefixes close exactly through 43.103/42.544 ns (37892/37824). Restarts 34452/25860 live at 35.411/35.085 ns at check. No terminal fragments or new launches.
+﻿[2026-12-20 16:28:20 +08:00] T117 X complete. PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+
+[2026-12-20 16:03:33 +08:00] T117 zero-start F16/F15 source ledger prefixes close exactly through 43.103/42.544 ns (37892/37824). Restarts 34452/25860 live at 35.411/35.085 ns at check. No terminal fragments or new launches.
 
 [2026-12-20 16:01:30 +08:00] T117 restart qualification and frozen parents active on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after and changed-cut 34.99974 each; F16 42.99991; F15 41.99889.
 Windows host CPU 18.56/64 normalized core equivalents (29% total). Four T095 WSL crown workers at 633, 488, 588 and 322 ns from crown.log. No live imaging or benchmark workers observed.
@@ -77,8 +79,5 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at
 [2026-12-20 12:29:07 +08:00] T117 X diagnostic complete and already handed off. Verified MPI PID 70180 exit 0, exactly 90 ns, step 69949, frame 90. T114 noon refresh delivered. No solver actions.
 
 [2026-12-20 12:28:29 +08:00] T117 item 8 handoff: sealed rank-0 ring-11 energy receipt 6.557e-12 relative vs 1e-12. T114 noon refresh delivered. Existing T117 PIDs 37892,37824,34452,25860 left running. No new launches.
-
-[2026-12-20 12:05:46 +08:00] T114 trigger (b) published on ws at b1497ed7. Both mode C workers live at 568/314 ns (WSL PIDs 6980/6982). Render exited 0.
-T095 other X/F workers at 615/473 ns. T117 qualification remained in progress, with T118 implementation staged per the ongoing pass. No ready card started during the scoped T114 refresh.
 
 
