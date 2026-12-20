@@ -1,3 +1,5 @@
+﻿[2026-12-20 14:33:48 +08:00] T117 sampled trace-Cu sensitivity archived. Restarts 34452/25860 prefix identity maintained through 32.770/32.520 ns. Zero-start parents 37892/37824 at 39.619/38.732 ns at check. No terminal fragments. No 800 ns launches.
+
 [2026-12-20 14:31:51 +08:00] T117 restart qualification and frozen zero-start runs active on 62 PLUTO ranks. Latest budget.csv t_ns: switch-after 32.49954, changed-cut 31.99963, F16 39.49896, F15 38.49930.
 Measured 18.95/64 normalized core equivalents from sampled Windows process CPU time. Four T095 WSL crown workers at 625, 484, 578 and 319 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
 Monitor exit 10 for NO PROGRESS on the archived thin legacy comparison. No new actionable terminal event, handoff or ready card at origin/ws 07cdb3d3. No alert queued.
@@ -79,4 +81,4 @@ Monitor exit 0. No new actionable event or ready card. T117 and T118 handoffs al
 
 [2026-12-20 10:58:27 +08:00] T117 old-range residence archived. F16/F15 frozen runs at ~26 ns (37892/37824); after-switch/cut at ~20 ns (34452/25860). Per-ring audit, remaining reporting and balances pending. No launches this pass. T114 noon refresh has priority.
 
-[2026-12-20 10:51:34 +08:00] T117 before-switch exited 0 at 46 ns. After-switch 34452, changed-cut 25860, zero-start F16 37892 and F15 37824 live. T118 passive latch and rational checker core staged. No T118 run before candidate freeze and T114 noon refresh still has priority.
+
