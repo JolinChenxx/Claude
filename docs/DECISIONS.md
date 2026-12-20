@@ -2321,3 +2321,14 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - H control passed;
   - H.1 is in progress.
 - This applies the rule as registered. It is not a judgement on results.
+
+## 2026-12-20 12:35 — T117 item 8 receipt miss on the frozen stream: disposition
+- **The miss.** On the sealed frozen 46 ns stream, rank 0 record 1479, ring 11, reader step 1480 gave a receipt with relative error 6.557e-12 against the 1e-12 limit. The frozen cumulative-product subtraction reproduces the value bitwise.
+- **This is the defect H.1 already replaces.** Amendment H.1 (registered 10:55, before this miss was found) explicitly removes that subtraction (1220-B §3 step 2, "can have error on the scale of the entire packet"). H.1 §5.2 also requires item 8 to be repeated on the fresh H.1 seal.
+- **Disposition.**
+  - The miss is recorded as a second finding against the frozen stream, alongside the 37-ULP tail. The frozen stream stays uncertified.
+  - Item 8 is reassigned to the H.1 seal.
+  - No threshold changes and no change to the frozen build.
+  - T117 items 7, 9 and 10 are replay-off and independent of this, so they continue.
+  - astra is asked to confirm (1220-C).
+  - The 800 ns campaign stays held.
