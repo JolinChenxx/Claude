@@ -1,3 +1,5 @@
+[2026-12-21 03:06:22 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
+
 [2026-12-21 03:05:11 +08:00] T117 read-only changed-cut diagnosis handed off at 3cadf588. PID 72880 stays diagnostic to 46 ns. Existing dispatcher continues; no new solver launched. Continuation updated to 1221-A; T114 07:00 refresh retains priority.
 
 [2026-12-21 03:04:16 +08:00] T117 replay-off, 62 native PLUTO ranks. Budget t_ns for F16/F15/switch-after/cut-before 45.49990/44.49869/39.49877/38.99958. Changed-cut is diagnostic-only. The 800 ns campaign stays held.
@@ -82,7 +84,3 @@ Host CPU averaged 31.4/64 normalized core equivalents over three samples. T118 r
 Monitor exit 0. Origin/ws 2e6443c7. No new actionable event or handoff and no ready T07 card.
 
 [2026-12-20 22:04:48 +08:00] Fresh T117 F16/F15 (34192/4724) at 34.556/34.454 ns, after-switch/cut (35200/72880) at 31.008/30.923 ns. No terminal results. T118 staged committed receipt audit and checker; no candidate build or run.
-
-[2026-12-20 22:02:57 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns F16/F15 34.49999/34.49999, after-switch/cut 30.99840/30.49884. No identifiable imaging or benchmark workers.
-T095 WSL L13 crown.log ns X/F/X mC/F mC 664/509/622/342. Host CPU averaged 33.7/64 normalized core equivalents across three samples (52.7%).
-Monitor exit 0. Origin/ws 5e3e332e. No new actionable event, handoff or ready T07 card.
