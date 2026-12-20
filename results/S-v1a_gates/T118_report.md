@@ -82,3 +82,5 @@ The three standalone cases passed. One step versus ten gave a maximum relative r
 ### H.1 independent negative controls
 
 The independent checker rejected all 20 injected faults. See H1_isolated/negative.jsonl. Production fatal-path and exclusive-create collision tests are still pending.
+
+The frozen H.1 serial binary rejected a pre-existing replay_0.bin in the independent collision fixture. PID 12348 exited 1 with errno 17 (File exists), preserved the sentinel byte for byte and flushed a terminal replay-init audit row. See H1_isolated/exclusive_create_terminal.csv and exclusive_create_outcome.json.
