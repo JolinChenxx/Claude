@@ -1,3 +1,5 @@
+[2026-12-21 03:14:53 +08:00] T117 1221-B draft pushed at 285e9ba5. Step 3 evidence and prospective H.1 comparator review pending. Item 9 FAIL, 800 ns held. Spec-only request, no launches or changes to running work.
+
 [2026-12-21 03:06:22 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
 
 [2026-12-21 03:05:11 +08:00] T117 read-only changed-cut diagnosis handed off at 3cadf588. PID 72880 stays diagnostic to 46 ns. Existing dispatcher continues; no new solver launched. Continuation updated to 1221-A; T114 07:00 refresh retains priority.
@@ -82,5 +84,3 @@ No terminal outcomes. T118 independent checkpoint cursor smoke and record-1479 r
 [2026-12-20 22:32:10 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns F16/F15/after-switch/changed-cut 35.49928/35.49928/31.99963/31.99963. No imaging or benchmark workers observed.
 Host CPU averaged 31.4/64 normalized core equivalents over three samples. T118 receipt integration staged.
 Monitor exit 0. Origin/ws 2e6443c7. No new actionable event or handoff and no ready T07 card.
-
-[2026-12-20 22:04:48 +08:00] Fresh T117 F16/F15 (34192/4724) at 34.556/34.454 ns, after-switch/cut (35200/72880) at 31.008/30.923 ns. No terminal results. T118 staged committed receipt audit and checker; no candidate build or run.
