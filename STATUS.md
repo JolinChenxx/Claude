@@ -1,3 +1,5 @@
+[2026-12-21 04:36:55 +08:00] T117 trace observers 71688/44712 exited 0 and passed prefix/reproduction gates. Trace and six-digit formatter limit handed off in d027675d. F observers 28980/24704 and restarts 35200/72880 continue.
+
 [2026-12-21 04:32:31 +08:00] T117 observer replays and restart comparisons active. 62 native PLUTO ranks and four T095 WSL solvers. Host CPU averaged 38.2/64 normalized core equivalents over three samples. No imaging or benchmark workers observed.
 T117 budget t_ns: F15/F16 observed 25.99933 each, 1221-A cuts 15/16 at 36.99909 each, after-switch/changed-cut at 41.49887 each. T095 WSL X/F/X mC/F mC crown.log at 695/531/654/364 ns.
 Fetched ws 7fb6cc66. Monitor exit 10 reported an unchanged budget for completed F15. No new actionable event, handoff, or ready card.
@@ -78,7 +80,3 @@ Monitor exit 0 on verification. Origin/ws 9fb7ff7f. No new handoff or ready T07 
 [2026-12-21 00:29:03 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already pushed. No solver action.
 
 [2026-12-21 00:06:06 +08:00] Fresh T117 F16/F15 40.274/39.688 ns (34192/4724); after-switch/changed-cut 35.312/35.208 ns (35200/72880). No terminal outcomes. T118 checkpoint payload encoding staged; native restore and candidate tests pending.
-
-[2026-12-21 00:03:33 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns F16/F15/after-switch/changed-cut 39.99987/39.49896/34.99974/34.99974. T118 checkpoint clock and positions staged.
-T095 WSL crown X/F/X mC/F mC at 674/516/635/349 ns. No imaging or benchmark workers observed. Host CPU averaged 17.8/64 normalized core equivalents over three samples.
-Monitor exit 0. Origin/ws 1dd3f8a2. No new actionable event or handoff and no ready T07 card.
