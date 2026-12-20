@@ -1,4 +1,8 @@
-﻿[2026-12-20 07:57:33 +08:00] T117 X PID 70180 at 86.295146266 ns, step 66323, frame 86. Complete RKL step 66301 selected 2.021298049e-4 ns. Frames 85/86 archived and handed off; 90 ns exit pending.
+[2026-12-20 08:00:30 +08:00] T117 X restart, H ledger observer and switch-before live on 48 PLUTO ranks. Latest budget.csv t_ns 85.99982, 41.99970 and 34.99974 ns, respectively.
+Host CPU averaged 12.83% (8.21/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
+No ready T07 card or changed handoff. origin/ws a5d6a739. Monitor ran and updated state. Its event summary and exit code were truncated in capture.
+
+[2026-12-20 07:57:33 +08:00] T117 X PID 70180 at 86.295146266 ns, step 66323, frame 86. Complete RKL step 66301 selected 2.021298049e-4 ns. Frames 85/86 archived and handed off; 90 ns exit pending.
 
 [2026-12-20 07:56:51 +08:00] T117 H observer 20108 mask/identity checked to 41.854 ns, balances to 41.871 ns. Frozen switch 44356 matched parent prefix to 35.10176 ns. ws a5d6a739. Terminal and later restarts pending. X 70180 untouched.
 
@@ -86,7 +90,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x
 
 [2026-12-20 04:28:23 +08:00] T115: F and X handoffs verified on origin/ws. Both F layouts gave -46.50272035 J/m3. X MPI PID 58132 exited 0 at 90 ns, wall step 70777.
 T114 threshold refresh delivered; noon refresh pending. No new T115 job started; items 3-5 remain open. T117 X latest recorded wall epoch 84.478604108 ns; T112 latest budget 98.49913 ns.
-
-[2026-12-20 04:27:12 +08:00] T117 X PID 70180 at 84.478604108 ns, step 61810, frame 84. Complete RKL row step 61804 selected 8.351731752e-6 ns. Frames 85/86 and exit pending.
-
-
