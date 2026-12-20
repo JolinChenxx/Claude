@@ -1,4 +1,6 @@
-﻿[2026-12-20 12:28:29 +08:00] T117 item 8 handoff: sealed rank-0 ring-11 energy receipt 6.557e-12 relative vs 1e-12. T114 noon refresh delivered. Existing T117 PIDs 37892,37824,34452,25860 left running. No new launches.
+﻿[2026-12-20 12:29:07 +08:00] T117 X diagnostic complete and already handed off. Verified MPI PID 70180 exit 0, exactly 90 ns, step 69949, frame 90. T114 noon refresh delivered. No solver actions.
+
+[2026-12-20 12:28:29 +08:00] T117 item 8 handoff: sealed rank-0 ring-11 energy receipt 6.557e-12 relative vs 1e-12. T114 noon refresh delivered. Existing T117 PIDs 37892,37824,34452,25860 left running. No new launches.
 
 [2026-12-20 12:05:46 +08:00] T114 trigger (b) published on ws at b1497ed7. Both mode C workers live at 568/314 ns (WSL PIDs 6980/6982). Render exited 0.
 T095 other X/F workers at 615/473 ns. T117 qualification remained in progress, with T118 implementation staged per the ongoing pass. No ready card started during the scoped T114 refresh.
@@ -78,7 +80,5 @@ Monitor exit 0. No new actionable event, changed handoff or ready T07 card. orig
 [2026-12-20 08:30:17 +08:00] T117 X restart, H ledger observer and switch-before restart live on 48 PLUTO ranks. Latest complete budget.csv t_ns samples were 85.99982, 45.49967 and 36.99909 ns, respectively.
 Host CPU averaged 1.68% over three samples (1.08/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, changed handoff or ready T07 card. origin/ws 92a2aba3.
-
-[2026-12-20 08:28:17 +08:00] T117 X PID 70180 at 86.388768810 ns, step 66986, frame 86. Complete RKL step 66978 selected 1.055600821e-4 ns. Frames 85/86 already handed off; 90 ns exit pending.
 
 
