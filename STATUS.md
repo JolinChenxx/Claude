@@ -1,3 +1,7 @@
+[2026-12-20 18:01:03 +08:00] T095 L13 crown runs active in WSL. Latest crown.log t_ns (budget.csv absent): X 643, F 497, X mC 600, F mC 328.
+WSL CPU 30.5/64 core equivalents. Zero live PLUTO ranks, imaging or benchmark workers. T117 remains stopped after the reported disk-full aborts; D: free ~5 MB.
+Monitor exit 0. Origin/ws 3c654198 unchanged; no new actionable event, unacknowledged handoff or ready T07 card.
+
 [2026-12-20 17:31:14 +08:00] T095 L13 crown runs active in WSL. Latest crown.log t_ns (no budget.csv): X 640, F 495, X mC 598, F mC 326.
 Zero live PLUTO ranks, imaging or benchmark workers. WSL measured 32/64 core equivalents (50% across 64 vCPUs); Windows host sample 53%. T117 remains stopped after the reported disk-full aborts; D: free ~5 MB.
 Monitor exit 10 for unchanged T117 budgets. No new actionable event, handoff or ready card at origin/ws 3c654198.
@@ -81,5 +85,3 @@ This pass was scoped to read-only progress, so no ready card was started.
 [2026-12-20 13:15:42 +08:00] T114 M2 1220-D review 35063c58. Trigger-b X/F snapshot 568/314 ns. W2 decisions retained, grid and it15 wording corrections sent. Review only, no new jobs or cards.
 
 [2026-12-20 13:09:29 +08:00] T114 item 6 W2 delivered. X L13 covers 528 ns, F L13 log ends 316 ns with last W2 VOF frame 280 ns. All four runs used unchanged W2 code. No solver launches.
-
-[2026-12-20 13:03:36 +08:00] T117 condensation source totals archived. F16/F15 parents and after-switch/changed-cut restarts still live (37892/37824/34452/25860). No terminal fragments or new launches. Frozen item 8 closed under H.1.
