@@ -1,3 +1,5 @@
+[2026-12-21 03:59:23 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
+
 [2026-12-21 03:35:48 +08:00] T117 observer PIDs 71688/44712 matched partial prefixes through steps 6701/6731. F16 parent 34192 exited 0 at 46 ns. F15 4724 and restart PIDs 35200/72880 running; terminal balances and full observation gate pending.
 
 [2026-12-21 03:33:59 +08:00] T117 replay-off qualification and step 3 observation replays. Snapshot: 77 native PLUTO ranks, host CPU 26.6/64 normalized core equivalents (3 samples), no imaging or benchmark workers seen.
@@ -78,7 +80,3 @@ T095 WSL crown X/F/X mC/F mC at 672/514/632/347 ns. No imaging or benchmark work
 Monitor exit 0. Origin/ws 748ef49b. No new actionable event or handoff and no ready T07 card.
 
 [2026-12-20 23:29:00 +08:00] T117 X PID 70180 terminal outcome reconfirmed: exit 0, exactly 90 ns at step 69949, frame 90. Milestones, ledgers and terminal RKL evidence already pushed. No solver action.
-
-[2026-12-20 23:24:13 +08:00] T094/T098 scheduled read-only snapshot. T094 range: 10 terminal jobs, 8 with exit 0. All 26 T094 crown.log rows recorded.
-T095 WSL2: X_L13 671 ns (Rsl / 1201, 1993 warnings), F_L13 514 ns (Rsl / 1202, 741 warnings), X_L12_rg05 800 ns (absent, 104 warnings), X_L12_rg2 800 ns (absent, 0 warnings), X_L12_as5 800 ns (absent, 0 warnings), F_L12_as5 800 ns (absent, 2 warnings).
-Scheduled progress check only. Card execution was outside this pass.
