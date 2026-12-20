@@ -302,3 +302,7 @@ The before-switch frozen restart (PID 44356) matched every one of 10323 consecut
 The before-switch restart PID 44356 matched 11634 consecutive phase-1 records through step 11800 (42.674621006 ns), and all twelve available DBLs through dump 17 matched the frozen parent byte-for-byte. Its terminal result and the two queued restart cases remain pending. No additional solver was launched.
 
 The frozen before-switch restart PID 44356 matched 12931 consecutive phase-1 records through step 13097 (44.290832109 ns). All twelve completed DBLs through dump 17 matched the frozen parent. The terminal check and both queued restart cases remain pending.
+
+### T117 X terminal 90 ns outcome
+
+Frozen 16-rank MPI PID 70180 exited 0. The terminal wall epoch and dump 36 both record exactly 90 ns at step 69949, frame 90. Windows Task Scheduler returned 0. The terminal epoch recorded 388 covers, 309 releases and 98 transactions, with maximum remap residual 3.110e-16 and zero creation, failed routes, conversion failures or fallback events. All 16 terminal G counters recorded zero rejected states, table-edge or below-range events, and retries. The replicated cap-hit counter was 21830 per rank. The last completed step used 6.814212394e-4 ns, with 1227 accepted source substeps and zero source rejections across all owners. The terminal output, wall, budget, source and RKL evidence is archived in T117/X. This verifies the trajectory outcome; the full RKL stage-envelope join is separate.

@@ -1,0 +1,12 @@
+{
+  "step": 69949,
+  "time_ns": 90,
+  "pid": 70180,
+  "exit_code": 0,
+  "field_sha256": "8560bd10ee241588656af05f323f5e0b6f02a05aad32e7811ad44053f8f48689",
+  "field_bytes": 4060800,
+  "source_dt_s": "6.8142123940617708e-013",
+  "source_rejected": 0,
+  "source_substeps": 1227,
+  "terminal_g_ranks": 16
+}
