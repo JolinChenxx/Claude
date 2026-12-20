@@ -1,4 +1,6 @@
-﻿[2026-12-20 13:03:36 +08:00] T117 condensation source totals archived. F16/F15 parents and after-switch/changed-cut restarts still live (37892/37824/34452/25860). No terminal fragments or new launches. Frozen item 8 closed under H.1.
+﻿[2026-12-20 13:09:29 +08:00] T114 item 6 W2 delivered. X L13 covers 528 ns, F L13 log ends 316 ns with last W2 VOF frame 280 ns. All four runs used unchanged W2 code. No solver launches.
+
+[2026-12-20 13:03:36 +08:00] T117 condensation source totals archived. F16/F15 parents and after-switch/changed-cut restarts still live (37892/37824/34452/25860). No terminal fragments or new launches. Frozen item 8 closed under H.1.
 
 [2026-12-20 13:01:02 +08:00] T117 restart qualification and frozen zero-start runs active on 62 Windows PLUTO ranks. Latest budget t_ns 28.99936 for both restart cuts, 34.99944 for F16 and 34.49999 for F15. T118 H.1 regression recorded, fresh qualification pending.
 Host CPU 5.46/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 619, 478, 573 and 316 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
@@ -76,7 +78,5 @@ Monitor exit 0. No new actionable event, changed handoff or ready card. origin/w
 [2026-12-20 09:30:49 +08:00] T117 X restart and H switch-before live on 32 PLUTO ranks. Latest budget.csv t_ns 85.99982 and 40.99915 ns, respectively.
 Host CPU 6.80/64 normalized core equivalents over three seconds. Four T095 WSL crown workers live, with log times X 604, F 468, X mC 554, F mC 308 ns. No imaging or benchmark workers observed.
 Monitor exit 10 for an unchanged completed H ledger budget (46 ns). No new actionable event, changed handoff, or ready workstation card. origin/ws cd31c8ba.
-
-[2026-12-20 09:27:30 +08:00] T117 X PID 70180 at 86.482178728 ns, step 68208, frame 86. Complete RKL step 68206 selected 5.756938214e-5 ns. Frames 85/86 archived and handed off; 90 ns exit pending.
 
 
