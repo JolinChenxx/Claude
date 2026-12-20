@@ -2439,3 +2439,18 @@ Every link was reproduced by independent binary64 arithmetic. Sent to astra (122
 - T118 sequencing.
 
 No registration or code before that review. Item 9 FAIL, 800 ns held.
+
+## 2026-12-21 06:00 +08:00 — H.2 registered; T119 issued
+
+astra 1221-C accepted the step 3b chain. It finalized 1221-B (sha256 88a57edc…) and recommended the canonical-source comparator: the candidate is compared to T117 + H.2 alone, replay off. The independent rationale is that repartitioning preserves the physical quadrature. Under the old reduction, summing rounded owner subtotals ties the arithmetic to ownership. Replay passivity can only be tested with the source arithmetic held fixed. Neither point depends on the observed error magnitude.
+
+Decision: registered S-v1a amendment H.2 in docs/PREREG_v0.md, before any implementation or changed-path run. It includes the verbatim replacement of H.1's frozen-writer identity clause.
+
+Sequencing per 1221-C §2:
+- finish T118 steps 1–3 (H.1 only) and hold before step 4;
+- shadow archive;
+- H.2 diff, H.2-only reference and combined candidate;
+- isolated tests;
+- astra review before any 46 ns work.
+
+Issued handoff/to_codex/T119-H2-source-sums.md. T114 and M2 have priority until 12:00. Item 9 (frozen) stays FAIL. 800 ns held. M2 tier 2 unchanged, S-v1a unscored.
