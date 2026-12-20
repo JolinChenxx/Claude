@@ -3,6 +3,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
+from hashlib import file_digest
 from math import isfinite
 from struct import Struct
 
@@ -11,6 +12,7 @@ LIMIT = Fraction(1, 10**12)
 HEADER = Struct("<4sI4sdd6IQ")
 RECORD = Struct("<QddddI")
 PACKET = Struct("<Iddd")
+SPAN = Struct("<dd")
 
 
 @dataclass(frozen=True)
@@ -37,7 +39,7 @@ def read_rpl2(path, rank, ranks, owned, span, unit_seconds):
         )
         if (
             (magic, version, unit) != (b"RPL2", 2, b"ns\0\0")
-            or (start, stop) != span
+            or SPAN.pack(start, stop) != SPAN.pack(*span)
             or (owner, count, radial, axial) != (rank, ranks, ranks, 1)
             or (lo, hi) != owned
             or lo > hi
@@ -65,6 +67,50 @@ def read_rpl2(path, rank, ranks, owned, span, unit_seconds):
             calls.append(Call(step, a, b, dt))
     validate_partition(calls, start, stop)
     return calls, packets
+
+
+def verify_sealed_lanes(directory, entries, ownership, span, unit_seconds):
+    """Verify the manifest's lane bytes and independently parse each lane.
+
+    The caller supplies the ordered ownership from the writer's actual grid.
+    Entries are keyed by basename and include bytes, sha256 and, for lanes,
+    records. The sidecars are checked byte-for-byte via the same manifest.
+    """
+    ranks = len(ownership)
+    expected = {
+        f"replay_{rank}.{suffix}" for rank in range(ranks) for suffix in ("bin", "inputs")
+    }
+    if not ranks or set(entries) != expected:
+        raise ValueError("missing or unexpected sealed files")
+    for name, entry in entries.items():
+        path = directory / name
+        with path.open("rb") as stream:
+            size = stream.seek(0, 2)
+            stream.seek(0)
+            digest = file_digest(stream, "sha256").hexdigest()
+        if size != entry["bytes"] or digest != entry["sha256"]:
+            raise ValueError(f"sealed bytes differ for {name}")
+
+    common = None
+    lanes = []
+    previous_end = ownership[0][0]
+    for rank, owned in enumerate(ownership):
+        if owned[0] != previous_end or owned[1] < owned[0]:
+            raise ValueError("writer ownership is not a contiguous partition")
+        previous_end = owned[1]
+        name = f"replay_{rank}.bin"
+        calls, packets = read_rpl2(directory / name, rank, ranks, owned, span, unit_seconds)
+        if len(calls) != entries[name]["records"]:
+            raise ValueError(f"sealed record count differs for {name}")
+        # Packing compares the actual floating-point bits, including signed zero.
+        clock = tuple(RECORD.pack(c.step, c.left, c.right, c.dt, c.dt * unit_seconds, 0)
+                      for c in calls)
+        if common is None:
+            common = clock
+        elif clock != common:
+            raise ValueError(f"writer rank clocks differ for {name}")
+        lanes.append((calls, packets))
+    return lanes
 
 
 def validate_partition(calls, start, stop):

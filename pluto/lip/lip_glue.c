@@ -50,13 +50,13 @@ static double preion_K_in = 0.0;  /* v1y bracket (PREREG 2026-12-03): K from lip
 static double B[9];   /* budget: inc, gas_abs, targ_abs, esc, rad, rad_limited, mass_src, energy_src, wall (gas->target) */
 static double drop_done;
 
-/* S-v1a source replay (PREREG S-v1a item 4, astra 1217-B B6 / 1217-E (b)): env LIP_REPLAY=write|read.
+/* S-v1a source replay (PREREG S-v1a item 4 and H.1): env LIP_REPLAY=write|read.
    write: per LipSource call, the admitted Knight + PE extensive contributions of every owned floor ring (j = JBEG):
           mass (= Cu mass, kg), total energy (J) and z momentum (kg m/s, only if VMOM) are appended to
-          replay_<rank>.bin as {tau0, dtau, n, n x (ig, m, E, pz)}; tau is the source clock (sum of LipSource dt, SI),
-          so Strang half calls and alternating calls give contiguous intervals.
+          replay_<rank>.bin in RPL2 format, with the full-step driver interval in ns and the
+          physical source dt in seconds. Both binary64 endpoints are stored explicitly.
    read:  the same files (LIP_REPLAY_DIR, same -dec) are replayed: each call injects, per ring, the recorded amounts
-          integrated over the overlap of [tau, tau + dt] with the recorded intervals (totals preserved). Back-pressure
+          integrated over the intersection of the driver interval and each recorded interval. Back-pressure
           gating, PE normalisation and admission caps are NOT re-evaluated. evap_now keeps its meaning (replayed mass > 0).
           A replayed amount on a covered floor ring is a cover straddle (T108/T109 rplR, 12-18: the replay and control step
           boundaries differ, so the control's last open-ring record overlaps a replay step that starts after the cover
@@ -329,12 +329,18 @@ int lip_source_audit_site(const Grid *grid, int i, int j)
     if (grid->x[IDIR][i] == source_sites[n][0] && grid->x[JDIR][j] == source_sites[n][1]) return 1;
   return 0;
 }
-static double rp_tau = 0.0;
+static double rp_boundary = 0.0;
 static double *rp_m = NULL, *rp_E = NULL, *rp_pz = NULL;   /* per local column i: this call's amounts */
 static int    *rp_redir_n = NULL;               /* read: consecutive calls in which ring i was redirected */
 double lip_replay_redir[2] = {0.0, 0.0};        /* read: straddle mass (kg) and energy (J) moved up past a covered floor cell */
-typedef struct { double t0, dt; int n; int *ig; double *m, *E, *pz; } RpRec;
-static RpRec *rp_rec = NULL; static long rp_nrec = 0, rp_cur = 0;
+typedef struct { uint32_t ring; double value[3]; } RpPacket;
+typedef struct { LipReplayInterval interval; size_t first, count; } RpRec;
+typedef struct { size_t record; uint32_t ring; double lo, hi, amount[3]; } RpShare;
+static RpRec *rp_rec;
+static RpPacket *rp_packets;
+static RpShare *rp_shares;
+static size_t rp_nrec, rp_cur, rp_npackets, rp_nshares;
+static size_t rp_record_cap, rp_packet_cap, rp_share_cap;
 long lip_replay_covered = 0;
 
 static void replay_io_fail(const char *operation, const char *path, int error)
@@ -474,6 +480,50 @@ static uint64_t replay_fingerprint(Grid *grid)
   return digest;
 }
 
+static void *replay_grow(void *array, size_t *capacity, size_t width)
+{
+  if (*capacity > SIZE_MAX / 2) return NULL;
+  const size_t next = *capacity ? 2 * *capacity : 1024;
+  if (next > SIZE_MAX / width) return NULL;
+  void *resized = realloc(array,next*width);
+  if (resized) *capacity = next;
+  return resized;
+}
+
+static int replay_store_interval(void *context, LipReplayInterval interval, uint32_t packets)
+{
+  (void)context;
+  if (rp_nrec == rp_record_cap) {
+    RpRec *larger = replay_grow(rp_rec,&rp_record_cap,sizeof *rp_rec);
+    if (!larger) return 0;
+    rp_rec = larger;
+  }
+  rp_rec[rp_nrec++] = (RpRec){interval,rp_npackets,packets};
+  return 1;
+}
+
+static int replay_store_packet(void *context, uint32_t ring, const double values[3])
+{
+  (void)context;
+  if (rp_npackets == rp_packet_cap) {
+    RpPacket *larger = replay_grow(rp_packets,&rp_packet_cap,sizeof *rp_packets);
+    if (!larger) return 0;
+    rp_packets = larger;
+  }
+  RpPacket *packet = &rp_packets[rp_npackets++];
+  packet->ring = ring;
+  memcpy(packet->value,values,sizeof packet->value);
+  return 1;
+}
+
+static LipReplayInterval replay_current_interval(void)
+{
+  const LipReplayStep step = lip_replay_step;
+  return (LipReplayInterval){
+    (uint64_t)step.step,step.left,step.right,step.dt,step.dt*LIP_TIME_SI
+  };
+}
+
 static void replay_init(Grid *grid, int resumed)
 {
   if (rp_mode >= 0) return;
@@ -491,76 +541,66 @@ static void replay_init(Grid *grid, int resumed)
   rp_m = calloc(NX1_TOT,sizeof *rp_m); rp_E = calloc(NX1_TOT,sizeof *rp_E);
   rp_pz = calloc(NX1_TOT,sizeof *rp_pz); rp_redir_n = calloc(NX1_TOT,sizeof *rp_redir_n);
   if (!rp_m || !rp_E || !rp_pz || !rp_redir_n) replay_io_fail("allocate replay arrays",fn,ENOMEM);
+  if (resumed) replay_io_fail("RPL2 native checkpoint validation is pending",fn,EINVAL);
   const uint64_t fingerprint = replay_fingerprint(grid);
-  const int new_stream = rp_mode == 1 && !resumed;
-  FILE *metadata = new_stream ? replay_create(meta) : fopen(meta,"rb");
-  if (!metadata) replay_io_fail(new_stream ? "create input metadata" : "open input metadata",meta,errno);
-  uint64_t stored_fingerprint = 0;
-  if (new_stream && fwrite(&fingerprint,sizeof fingerprint,1,metadata) != 1)
-    replay_io_fail("write input metadata",meta,errno ? errno : EIO);
-  if (!new_stream) {
-    if (fread(&stored_fingerprint,sizeof stored_fingerprint,1,metadata) != 1)
-      replay_io_fail("read input metadata",meta,ferror(metadata) && errno ? errno : EIO);
-    if (stored_fingerprint != fingerprint) replay_io_fail("input/grid fingerprint mismatch",meta,EINVAL);
+  const LipReplayHeader header = {
+    {rp_driver_start,RuntimeGet()->tstop},(uint32_t)prank,
+    (uint32_t)grid->nproc[IDIR],(uint32_t)grid->nproc[IDIR],
+    (uint32_t)grid->nproc[JDIR],(uint32_t)grid->beg[IDIR],
+    (uint32_t)(grid->beg[IDIR]+grid->np_int[IDIR]),fingerprint
+  };
+  rp_boundary = header.span.start;
+  unsigned char fingerprint_bytes[8];
+  lip_replay_put_le(fingerprint_bytes,fingerprint,sizeof fingerprint_bytes);
+  FILE *metadata = rp_mode == 1 ? replay_create(meta) : fopen(meta,"rb");
+  if (!metadata) replay_io_fail("open input metadata",meta,errno);
+  if (rp_mode == 1) {
+    if (fwrite(fingerprint_bytes,1,sizeof fingerprint_bytes,metadata) != sizeof fingerprint_bytes)
+      replay_io_fail("write input metadata",meta,errno ? errno : EIO);
+  } else {
+    unsigned char stored[sizeof fingerprint_bytes];
+    if (fread(stored,1,sizeof stored,metadata) != sizeof stored ||
+        memcmp(stored,fingerprint_bytes,sizeof stored) || fgetc(metadata) != EOF || ferror(metadata))
+      replay_io_fail("validate input metadata",meta,EINVAL);
   }
   if (fclose(metadata) != 0) replay_io_fail("close input metadata",meta,errno);
-  int hdr[4] = {0x52504C31, grid->nproc[IDIR], grid->beg[IDIR], grid->np_int[IDIR]};
   if (rp_mode == 1) {
-    rp_fp = resumed ? fopen(fn,"rb+") : replay_create(fn);
-    if (!rp_fp) replay_io_fail(resumed ? "open replay for resume" : "create replay stream",fn,errno);
-    if (resumed) {
-      int stored[4];
-      if (fread(stored,sizeof(int),4,rp_fp) != 4)
-        replay_io_fail("read resumed replay header",fn,ferror(rp_fp) && errno ? errno : EIO);
-      if (memcmp(stored,hdr,sizeof hdr)) replay_io_fail("resumed replay header mismatch",fn,EINVAL);
-      if (fseek(rp_fp,0,SEEK_END)) replay_io_fail("seek resumed replay",fn,errno);
-    } else if (fwrite(hdr,sizeof(int),4,rp_fp) != 4 || fflush(rp_fp))
+    unsigned char bytes[60];
+    lip_replay_header_bytes(bytes,header);
+    rp_fp = replay_create(fn);
+    if (!rp_fp) replay_io_fail("create replay stream",fn,errno);
+    if (fwrite(bytes,1,sizeof bytes,rp_fp) != sizeof bytes || fflush(rp_fp))
       replay_io_fail("write replay header",fn,errno ? errno : EIO);
-    print("> S-v1a replay: recording admitted Knight/PE sources to %s\n", fn);
     return;
   }
-  FILE *fp = fopen(fn, "rb"); int h2[4];
+  FILE *fp = fopen(fn,"rb");
   if (!fp) replay_io_fail("open replay stream",fn,errno);
-  if (fread(h2,sizeof(int),4,fp) != 4)
-    replay_io_fail("read replay header",fn,ferror(fp) && errno ? errno : EIO);
-  if (memcmp(h2,hdr,sizeof hdr)) replay_io_fail("replay header or decomposition mismatch",fn,EINVAL);
-  long cap = 1024;
-  rp_rec = malloc(cap * sizeof(RpRec));
-  if (!rp_rec) replay_io_fail("allocate replay records",fn,ENOMEM);
-  double prior_end = 0.0;
-  for (;;) {
-    double td[2]; int n;
-    const size_t bytes = fread(td,1,sizeof td,fp);
-    if (!bytes && feof(fp)) break;
-    if (bytes != sizeof td || fread(&n,sizeof(int),1,fp) != 1)
-      replay_io_fail("read replay interval",fn,ferror(fp) && errno ? errno : EIO);
-    if (!isfinite(td[0]) || !isfinite(td[1]) || td[0] != prior_end || td[1] <= 0.0 ||
-        !isfinite(td[0]+td[1]) || td[0]+td[1] <= td[0] || n < 0 || n > grid->np_int[IDIR])
-      replay_io_fail("invalid replay interval",fn,EINVAL);
-    prior_end = td[0]+td[1];
-    if (rp_nrec == cap) {
-      cap *= 2;
-      RpRec *larger = realloc(rp_rec,cap*sizeof(RpRec));
-      if (!larger) replay_io_fail("grow replay records",fn,ENOMEM);
-      rp_rec = larger;
-    }
-    RpRec *r = &rp_rec[rp_nrec++];
-    r->t0 = td[0]; r->dt = td[1]; r->n = n;
-    r->ig = malloc((n ? n : 1) * sizeof(int)); r->m = malloc((n ? n : 1) * sizeof(double));
-    r->E = malloc((n ? n : 1) * sizeof(double)); r->pz = malloc((n ? n : 1) * sizeof(double));
-    if (!r->ig || !r->m || !r->E || !r->pz) replay_io_fail("allocate replay packet",fn,ENOMEM);
-    for (int q = 0; q < n; q++) {
-      double v3[3];
-      if (fread(&r->ig[q],sizeof(int),1,fp) != 1 || fread(v3,sizeof(double),3,fp) != 3)
-        replay_io_fail("read replay packet",fn,ferror(fp) && errno ? errno : EIO);
-      if (r->ig[q] < grid->beg[IDIR] || r->ig[q] >= grid->beg[IDIR]+grid->np_int[IDIR] ||
-          (q && r->ig[q] <= r->ig[q-1]) || !isfinite(v3[0]) || !isfinite(v3[1]) ||
-          !isfinite(v3[2]) || v3[0] <= 0.0 || v3[1] < 0.0) replay_io_fail("invalid replay packet",fn,EINVAL);
-      r->m[q] = v3[0]; r->E[q] = v3[1]; r->pz[q] = v3[2];
-    }
+  LipReplayInterval first;
+  uint32_t packets;
+  if (fseek(fp,60,SEEK_SET) || lip_replay_read_interval(fp,&first,&packets) != 1 ||
+      fseek(fp,0,SEEK_SET))
+    replay_io_fail("read first replay interval",fn,errno ? errno : EIO);
+  const LipReplayVisitor visitor = {replay_store_interval,replay_store_packet,NULL};
+  size_t validated = 0;
+  if (!lip_replay_read_lane(fp,header,first.step,LIP_TIME_SI,visitor,&validated) ||
+      validated != rp_nrec)
+    replay_io_fail("validate replay lane",fn,EINVAL);
+  if (fclose(fp)) replay_io_fail("close replay stream",fn,errno);
+#ifdef PARALLEL
+  /* Every writer rank used the same full-step clock, including empty lanes. */
+  unsigned long long counts[2] = {rp_nrec,rp_nrec};
+  MPI_Allreduce(MPI_IN_PLACE,counts,1,MPI_UNSIGNED_LONG_LONG,MPI_MIN,MPI_COMM_WORLD);
+  MPI_Allreduce(MPI_IN_PLACE,counts+1,1,MPI_UNSIGNED_LONG_LONG,MPI_MAX,MPI_COMM_WORLD);
+  if (counts[0] != counts[1]) replay_io_fail("writer lane count mismatch",fn,EINVAL);
+  for (size_t i = 0; i < rp_nrec; ++i) {
+    unsigned char own[44], reference[44];
+    lip_replay_interval_bytes(own,rp_rec[i].interval,0);
+    memcpy(reference,own,sizeof own);
+    MPI_Bcast(reference,sizeof reference,MPI_BYTE,0,MPI_COMM_WORLD);
+    if (memcmp(own,reference,sizeof own))
+      replay_io_fail("writer lane interval mismatch",fn,EINVAL);
   }
-  if (fclose(fp) != 0) replay_io_fail("close replay stream",fn,errno);
-  print("> S-v1a replay: %ld recorded source intervals read from %s\n", rp_nrec, fn);
+#endif
 }
 
 void lip_source_checkpoint(Grid *grid, int index, int restore)
@@ -575,7 +615,7 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
     printLog("! G-6C source checkpoint unavailable: %s\n",name);
     QUIT_PLUTO(1);
   }
-  const int expected[] = {0x47364331,rp_mode,NX1_TOT,grid->beg[IDIR],grid->np_int[IDIR]};
+  const int expected[] = {0x47364332,rp_mode,NX1_TOT,grid->beg[IDIR],grid->np_int[IDIR]};
   int header[sizeof expected/sizeof *expected];
   memcpy(header,expected,sizeof header);
   long stream_end = rp_mode == 1 ? ftell(rp_fp) : 0;
@@ -589,7 +629,7 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
   LIP_CHECKPOINT(header,sizeof header/sizeof *header);
   LIP_CHECKPOINT(&checkpoint_time,1);
   LIP_CHECKPOINT(&stream_end,1);
-  LIP_CHECKPOINT(&rp_tau,1);
+  LIP_CHECKPOINT(&rp_boundary,1);
   LIP_CHECKPOINT(&rp_cur,1);
   LIP_CHECKPOINT(rp_redir_n,NX1_TOT);
   LIP_CHECKPOINT(&drop_done,1);
@@ -610,88 +650,97 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
   bad |= fclose(file) != 0;
   if (restore)
     bad |= memcmp(header,expected,sizeof header) != 0 || checkpoint_time != g_time ||
-           stream_end != actual_end || !isfinite(rp_tau) || rp_tau < 0.0 ||
-           rp_cur < 0 || rp_cur > rp_nrec || np_par < 0 || np_par > LIP_NPAR;
+           stream_end != actual_end || !isfinite(rp_boundary) || rp_boundary < rp_driver_start ||
+           rp_cur > rp_nrec || np_par < 0 || np_par > LIP_NPAR;
   if (bad) {
     printLog("! G-6C source checkpoint or replay position mismatch: %s\n",name);
     QUIT_PLUTO(1);
   }
 }
-static void replay_overlap_packet(const RpRec *record, int packet, double lo, double hi,
-                                  double *amount)
+/* Stage actual shares once, then use the same amounts for fetch and audit. */
+static const char *replay_fetch(Grid *grid, LipReplayCursor *cursor)
 {
-  const double start = record->t0, end = start+record->dt;
-  const double before = lo == start ? 0.0 : (lo-start)/(end-start);
-  const double after = hi == end ? 1.0 : (hi-start)/(end-start);
-  const double full[] = {record->m[packet],record->E[packet],record->pz[packet]};
-  for (size_t component=0;component<sizeof full/sizeof *full;component++) {
-    const double lower = lo == start ? 0.0 : before*full[component];
-    const double upper = hi == end ? full[component] : after*full[component];
-    amount[component] = lo == start && hi == end ? full[component] : upper-lower;
-  }
-}
-
-/* read mode: fill rp_m/E/pz for [rp_tau, rp_tau + dtau] by overlap integration */
-static const char *replay_fetch(Grid *grid, double dtau, long *cursor)
-{
+  const LipReplayInterval reader = replay_current_interval();
+  if (cursor->point != reader.a) return "replay cursor differs from reader interval";
+  rp_nshares = 0;
   for (int i = 0; i < NX1_TOT; i++) rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
-  double a = rp_tau, b = rp_tau + dtau;
-  if (!isfinite(a) || !isfinite(b) || b <= a) return "invalid replay interval";
-  while (*cursor < rp_nrec && rp_rec[*cursor].t0 + rp_rec[*cursor].dt <= a) (*cursor)++;
-  double covered = a;
-  for (long q = *cursor; q < rp_nrec && rp_rec[q].t0 < b; q++) {
-    RpRec *r = &rp_rec[q];
-    double lo = fmax(a, r->t0), hi = fmin(b, r->t0 + r->dt);
-    if (hi <= lo || lo != covered) return "incomplete or overlapping replay coverage";
-    covered = hi;
-    for (int n = 0; n < r->n; n++) {
-      int i = r->ig[n] - grid->beg[IDIR] + IBEG;
+  while (cursor->point < reader.b) {
+    const size_t q = cursor->record;
+    if (q >= rp_nrec) return "missing replay interval";
+    const RpRec *record = &rp_rec[q];
+    double lo, hi;
+    if (!lip_replay_intersection(cursor,record->interval,reader,&lo,&hi))
+      return "incomplete or overlapping replay coverage";
+    for (size_t n = 0; n < record->count; ++n) {
+      const RpPacket *packet = &rp_packets[record->first+n];
+      const int i = (int)packet->ring - grid->beg[IDIR] + IBEG;
       if (i < IBEG || i > IEND) return "replay ring outside owned grid";
-      double amount[3];
-      replay_overlap_packet(r,n,lo,hi,amount);
-      rp_m[i] += amount[0]; rp_E[i] += amount[1]; rp_pz[i] += amount[2];
+      if (rp_nshares == rp_share_cap) {
+        RpShare *larger = replay_grow(rp_shares,&rp_share_cap,sizeof *rp_shares);
+        if (!larger) return "allocate staged replay shares";
+        rp_shares = larger;
+      }
+      RpShare *share = &rp_shares[rp_nshares++];
+      share->record = q;
+      share->ring = packet->ring;
+      share->lo = lo;
+      share->hi = hi;
+      if (!lip_replay_share(record->interval,lo,hi,packet->value,share->amount))
+        return "unrepresentable replay contribution";
+      rp_m[i] += share->amount[0];
+      rp_E[i] += share->amount[1];
+      rp_pz[i] += share->amount[2];
+      if (!isfinite(rp_m[i]) || !isfinite(rp_E[i]) || !isfinite(rp_pz[i]))
+        return "nonfinite accumulated replay contribution";
     }
   }
-  return covered == b ? NULL : "incomplete replay interval";
+  if (!lip_replay_reader_end(*cursor,rp_nrec,reader.b,lip_replay_step.stop))
+    return "replay cursor not exhausted at the declared stop";
+  return NULL;
 }
-static int replay_straddle(Grid *grid, int i, int j, double dtau, long cursor)
+static int replay_straddle(Grid *grid, int i, int j)
 {
   static FILE *fp;
   if (!fp) {
     char name[64];
-    snprintf(name, sizeof name, "replay_straddle_%d.csv", prank);
-    fp = fopen(name, "a");
+    snprintf(name,sizeof name,"replay_straddle_%d.csv",prank);
+    fp = fopen(name,"a");
     if (!fp) return 1;
-    setvbuf(fp, NULL, _IOLBF, 0);
+    setvbuf(fp,NULL,_IOLBF,0);
   }
-  const int ig = grid->beg[IDIR] + i - IBEG, jg = grid->beg[JDIR] + j - JBEG;
-  for (long q = cursor; q < rp_nrec && rp_rec[q].t0 < rp_tau + dtau; q++) {
-    const RpRec *r = &rp_rec[q];
-    double lo = fmax(rp_tau, r->t0), hi = fmin(rp_tau + dtau, r->t0 + r->dt);
-    if (hi <= lo || r->dt <= 0.0) continue;
-    for (int n = 0; n < r->n; n++) if (r->ig[n] == ig) {
-      double amount[3];
-      replay_overlap_packet(r,n,lo,hi,amount);
-      fprintf(fp, "%ld,%d,%d,%.17g,%.17g,%ld,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
-              g_stepNumber, ig, jg, g_time, rp_tau, q, r->t0, r->dt, lo, hi,
-              amount[0],amount[1],amount[2]);
-    }
+  const uint32_t ig = (uint32_t)(grid->beg[IDIR] + i - IBEG);
+  const int jg = grid->beg[JDIR] + j - JBEG;
+  for (size_t q = 0; q < rp_nshares; ++q) {
+    const RpShare *share = &rp_shares[q];
+    if (share->ring != ig) continue;
+    const LipReplayInterval interval = rp_rec[share->record].interval;
+    fprintf(fp,"%ld,%u,%d,%.17g,%.17g,%zu,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
+            g_stepNumber,(unsigned)ig,jg,g_time,rp_boundary,share->record,interval.a,interval.b,
+            share->lo,share->hi,share->amount[0],share->amount[1],share->amount[2]);
   }
   const int flushed = fflush(fp);
   return flushed || ferror(fp);
 }
 
-static int replay_write(Grid *grid, double dtau)
+static int replay_write(Grid *grid)
 {
-  int n = 0;
-  for (int i = IBEG; i <= IEND; i++) if (rp_m[i] != 0.0 || rp_E[i] != 0.0 || rp_pz[i] != 0.0) n++;
-  double td[2] = {rp_tau, dtau};
-  int bad = fwrite(td,sizeof(double),2,rp_fp) != 2;
-  bad |= fwrite(&n,sizeof(int),1,rp_fp) != 1;
-  for (int i = IBEG; i <= IEND; i++) if (rp_m[i] != 0.0 || rp_E[i] != 0.0 || rp_pz[i] != 0.0) {
-    int ig = grid->beg[IDIR] + (i - IBEG); double v3[3] = {rp_m[i], rp_E[i], rp_pz[i]};
-    bad |= fwrite(&ig,sizeof(int),1,rp_fp) != 1;
-    bad |= fwrite(v3,sizeof(double),3,rp_fp) != 3;
+  uint32_t n = 0;
+  for (int i = IBEG; i <= IEND; ++i) {
+    if (rp_m[i] == 0.0 && rp_E[i] == 0.0 && rp_pz[i] == 0.0) continue;
+    if (!(isfinite(rp_m[i]) && rp_m[i] > 0.0 && isfinite(rp_E[i]) &&
+          rp_E[i] >= 0.0 && isfinite(rp_pz[i]))) return 1;
+    ++n;
+  }
+  unsigned char record[44];
+  lip_replay_interval_bytes(record,replay_current_interval(),n);
+  int bad = fwrite(record,1,sizeof record,rp_fp) != sizeof record;
+  for (int i = IBEG; i <= IEND; ++i) {
+    if (rp_m[i] == 0.0) continue;
+    const uint32_t ring = (uint32_t)(grid->beg[IDIR] + i - IBEG);
+    const double value[] = {rp_m[i],rp_E[i],rp_pz[i]};
+    unsigned char bytes[28];
+    lip_replay_packet_bytes(bytes,ring,value);
+    bad |= fwrite(bytes,1,sizeof bytes,rp_fp) != sizeof bytes;
   }
   bad |= fflush(rp_fp) != 0;
   return bad || ferror(rp_fp);
@@ -911,12 +960,12 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
   if (rp_driver_mode && (rp_source_committed || g_stepNumber != lip_replay_step.step ||
                         g_time != lip_replay_step.left || dt != lip_replay_step.dt))
     replay_io_fail("LipSource clock differs from full-step replay latch",".",EINVAL);
-  long staged_cursor = rp_cur;
+  LipReplayCursor staged_cursor = {rp_cur,rp_boundary};
   const char *source_failure = NULL;
   double failure_u[NVAR] = {0.0};
   int failure_i = IBEG, failure_j = JBEG;
   if (rp_mode == 1) for (i = 0; i < NX1_TOT; i++) rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
-  if (rp_mode == 2) source_failure = replay_fetch(grid,dt_SI,&staged_cursor);
+  if (rp_mode == 2) source_failure = replay_fetch(grid,&staged_cursor);
   if (!source_failure) IDOM_LOOP(i) {
     JDOM_LOOP(j) {
       if (lip_solid_ij(grid,i,j)) continue;
@@ -1562,10 +1611,10 @@ source_checked:
   {
     int io_failed = lip_floor_ledger(dt_SI,transfers,observed,&source_counts);
     if (audit_source && source_cell_audit) io_failed |= fflush(source_cell_audit) || ferror(source_cell_audit);
-    if (rp_mode == 1) io_failed |= replay_write(grid,dt_SI);
+    if (rp_mode == 1) io_failed |= replay_write(grid);
     IDOM_LOOP(i) {
       if (straddle_destination[i] >= 0)
-        io_failed |= replay_straddle(grid,i,straddle_destination[i],dt_SI,staged_cursor);
+        io_failed |= replay_straddle(grid,i,straddle_destination[i]);
     }
 #ifdef PARALLEL
     MPI_Allreduce(MPI_IN_PLACE,&io_failed,1,MPI_INT,MPI_MAX,MPI_COMM_WORLD);
@@ -1575,7 +1624,7 @@ source_checked:
       QUIT_PLUTO(1);
     }
   }
-  rp_cur = staged_cursor;
+  rp_cur = staged_cursor.record;
   memcpy(B,budget_next,sizeof B);
   memcpy(B_bp,backpressure_next,sizeof B_bp);
   memcpy(B_mom,injected_momentum_next,sizeof B_mom);
@@ -1618,7 +1667,7 @@ source_checked:
   lip_rate_audit_source(inv_src * LIP_TIME_SI);
 #endif
   Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl);
-  if (rp_mode >= 1) rp_tau += dt_SI;
+  if (rp_mode >= 1) rp_boundary = lip_replay_step.right;
   lip_apply_walls(d, grid);   /* v1x crater/crown (no-op unless CROWN_ON) */
   if (audit_source && source_cell_audit &&
       lip_source_cell_row(NULL,NULL,NULL,0.0,0.0,0.0,0.0,0.0,0.0,0.0))
