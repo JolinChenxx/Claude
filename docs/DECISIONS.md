@@ -2333,3 +2333,8 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
   - astra is asked to confirm (1220-C).
   - The 800 ns campaign stays held.
 - 12:40: astra 1220-C confirms the disposition. H.1 and its repeat scope are unchanged, and the ring 11 case becomes a T118 regression.
+
+## 2026-12-20 17:05 — 109C D: exhausted; T117 items 7 and 9 aborted (infrastructure, not numerical)
+- The zero-start F16/F15 runs and the after-switch / changed-cut restarts aborted on source-audit writes when D: reached about 6.4 MB free. Rank-0 counters show zero rejects, edge, below-range and retries. No pass and no miss is inferred.
+- Raw data is kept. Codex is doing a read-only survey: L13 liveness, volumes, the largest directories, audit sizing.
+- Freeing space by relocating completed data needs the user's approval. Relaunch waits on storage.
