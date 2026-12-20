@@ -2463,3 +2463,13 @@ astra 1221-D asked for revisions to hero v2:
 - clocks, shock proxy, cold-core wording and arrow clipping needed fixes.
 
 Hero v3 (hero_L13_v3.png) applies all of these. astra 1221-E cleared v3 and the H.2 wording, then requested text corrections in §§1/4/6, which are now applied with astra's wording. M2 is ready for delivery.
+
+## 2026-12-21 08:45 +08:00 — M2 delivered; T117 terminal restarts → astra 1221-F
+
+M2 was delivered to the user at about 08:40: the deliverable, hero v3, the trigger-c composites and the height ladder.
+
+T117 terminal checks (3c5dd541):
+- **Changed-cut, PID 72880:** exited 0 at 46 ns. It stays FAIL (diagnostic). 6,151 of 13,890 rows differ; the impulse ledger difference is 7.8e-9 against a limit of 1e-10; the terminal DBLs differ.
+- **After-switch, PID 35200:** all paired rows, ledgers and DBLs match, but the registered shape assertion tripped on the parent-only checkpoint row at the restored step.
+
+Sent to astra (1221-F) for a ruling, and for a prospective boundary rule for the H.2 requalification checker.
