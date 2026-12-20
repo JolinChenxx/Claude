@@ -2101,3 +2101,61 @@ WSL2 Ubuntu-24.04. Counts include every `run.err` line containing `warning: conv
 | X_L12_rg2 | 800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875 | 2026-12-16 11:48:42 +0800 | 0 | absent |
 | X_L12_as5 | 800 1210.85 81.5625 9.68683 30 0.3125 8.40932 10.6875 1675.24 0.00249448 25.0625 | 2026-12-16 16:20:25 +0800 | 0 | absent |
 | F_L12_as5 | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2026-12-16 15:46:28 +0800 | 2 | absent |
+
+## Scheduled read-only progress snapshot - 2026-12-20 23:24:13 +08:00
+
+Range runs under `D:\sim_runs\T094\range`.
+
+| Run | Final crown.log row | Log modified (UTC+8) | Job state |
+| --- | --- | --- | --- |
+| F_L11 | [object Object] | 2026-12-15 03:21:43 | finished (exit 0) |
+| F_L12 | [object Object] | 2026-12-15 09:19:52 | finished (exit 134) |
+| F_L12_retry | [object Object] | 2026-12-15 10:00:45 | finished (exit 134) |
+| X_L10 | [object Object] | 2026-12-15 02:47:01 | finished (exit 0) |
+| X_L11 | [object Object] | 2026-12-15 03:04:44 | finished (exit 0) |
+| X_L11_HA1 | [object Object] | 2026-12-15 03:06:17 | finished (exit 0) |
+| X_L11_HA4 | [object Object] | 2026-12-15 03:10:35 | finished (exit 0) |
+| X_L11_rg05 | [object Object] | 2026-12-15 03:20:56 | finished (exit 0) |
+| X_L11_rg2 | [object Object] | 2026-12-15 03:08:40 | finished (exit 0) |
+| X_L12 | [object Object] | 2026-12-15 08:45:43 | finished (exit 0) |
+
+Run directories directly under `D:\sim_runs\T094`.
+
+| Run | Final crown.log row | Log modified (UTC+8) | Job state |
+| --- | --- | --- | --- |
+| F_L11 | [object Object] | 2026-12-15 02:03:07 | finished (exit 134) |
+| X_L10 | [object Object] | 2026-12-15 01:45:36 | finished (exit 139) |
+| X_L11 | [object Object] | 2026-12-15 02:12:19 | finished (exit 139) |
+| X_L11_HA1 | [object Object] | 2026-12-15 02:13:34 | finished (exit 139) |
+| X_L11_HA4 | [object Object] | 2026-12-15 02:14:06 | finished (exit 134) |
+| X_L11_rg05 | [object Object] | 2026-12-15 02:14:50 | finished (exit 139) |
+| X_L11_rg2 | [object Object] | 2026-12-15 02:02:58 | finished (exit 139) |
+| X_L12 | [object Object] | 2026-12-15 05:00:00 | finished (exit 139) |
+
+Earlier corrected batch under `D:\sim_runs\T094\corrected_eaafe4c3`.
+
+| Run | Final crown.log row | Log modified (UTC+8) | Job state |
+| --- | --- | --- | --- |
+| F_L11 | [object Object] | 2026-12-15 03:06:19 | finished (exit 134) |
+| X_L10 | [object Object] | 2026-12-15 02:50:38 | finished (exit 139) |
+| X_L11 | [object Object] | 2026-12-15 03:17:52 | finished (exit 139) |
+| X_L11_HA1 | [object Object] | 2026-12-15 03:20:49 | finished (exit 139) |
+| X_L11_HA4 | [object Object] | 2026-12-15 03:18:35 | finished (exit 134) |
+| X_L11_rg05 | [object Object] | 2026-12-15 03:19:36 | finished (exit 139) |
+| X_L11_rg2 | [object Object] | 2026-12-15 03:09:55 | finished (exit 139) |
+| X_L12 | [object Object] | 2026-12-15 06:00:35 | finished (exit 139) |
+
+Related jobs T094_C2F finished (exit 0), T094_C2X finished (exit 0), T094_render finished (exit 0).
+
+### T095 WSL2 runs
+
+WSL2 Ubuntu-24.04. Counts include every `run.err` line containing `warning: convergence for u.x not reached`. Process states and PIDs come from WSL `ps`, matched by run working directory.
+
+| Run | Final crown.log row | Log modified (UTC+8) | u.x warning lines | Process state / PID |
+| --- | --- | --- | ---: | --- |
+| X_L13 | 671 1278.6 68.7812 10.2288 33 0.59375 8.97822 10.7812 1651.14 0.00385162 15.1562 | 2026-12-20 23:08:52 +0800 | 1993 | Rsl / 1201 |
+| F_L13 | 514 1311.56 187.656 10.4925 77 0.53125 8.54244 10.7812 1607.74 0.00301821 19.0312 | 2026-12-20 23:22:47 +0800 | 741 | Rsl / 1202 |
+| X_L12_rg05 | 800 1198.31 89.9375 9.5865 34 0.3125 8.24002 10.6875 1674.92 0.00265316 18.6875 | 2026-12-17 03:46:00 +0800 | 104 | absent |
+| X_L12_rg2 | 800 1256.19 76.4375 10.0495 32 0.5625 8.72013 10.6875 1674.84 0.00288965 15.1875 | 2026-12-16 11:48:42 +0800 | 0 | absent |
+| X_L12_as5 | 800 1210.85 81.5625 9.68683 30 0.3125 8.40932 10.6875 1675.24 0.00249448 25.0625 | 2026-12-16 16:20:25 +0800 | 0 | absent |
+| F_L12_as5 | 800 1313.84 284.938 10.5107 66 0.0625 9.61722 11.0625 1675.27 0.000983831 19.0625 | 2026-12-16 15:46:28 +0800 | 2 | absent |
