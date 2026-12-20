@@ -1,3 +1,5 @@
+[2026-12-21 04:29:27 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
+
 [2026-12-21 04:07:14 +08:00] T117 F15/F16 parents exited 0 at 46 ns. F16/F15 balance observers running (28980/24704). Trace observer PIDs 71688/44712 matched partial prefixes through steps 7553/7625. Restarts 35200/72880 active. No new handoff.
 
 [2026-12-21 04:03:03 +08:00] T117 replay-off qualification and 1221-A observer replays active. 93 native PLUTO ranks and four T095 WSL solvers. Host use averaged 34.3/64 normalized core equivalents over three samples. No imaging or benchmark workers observed.
@@ -78,5 +80,3 @@ T095 WSL crown X/F/X mC/F mC at 674/516/635/349 ns. No imaging or benchmark work
 Monitor exit 0. Origin/ws 1dd3f8a2. No new actionable event or handoff and no ready T07 card.
 
 [2026-12-21 00:03:21 +08:00] T117 X PID 70180 terminal records verified: exit 0, 90 ns at step 69949, frame 90. Milestones and terminal outcome already pushed. No solver action.
-
-[2026-12-20 23:35:29 +08:00] Fresh T117 F16/F15 38.846/38.456 ns (34192/4724); after-switch/changed-cut 34.500/34.430 ns (35200/72880). No terminal outcomes. T118 versioned checkpoint prefix staged; native restore and tests pending.
