@@ -1,3 +1,7 @@
+[2026-12-20 19:01:11 +08:00] T095 has four live WSL L13 crown runs. Latest crown.log t_ns (budget.csv absent): X 650, F 500, X mC 603, F mC 331.
+Host CPU 30.7/64 normalized core equivalents (48%); crown workers average 31.8 CPU equivalents. Zero live PLUTO ranks, imaging or benchmark workers. T117 remains stopped after the reported disk-full aborts; D: free ~5 MB.
+Monitor exit 0. Origin/ws 3c654198 unchanged; no new actionable event, unacknowledged handoff or ready T07 card.
+
 [2026-12-20 18:31:19 +08:00] T095 has four live WSL L13 crown runs. Latest crown.log t_ns (budget.csv absent): X 647, F 498, X mC 601, F mC 330.
 Host CPU 33.9/64 normalized core equivalents (53%); crown workers average 31.8 CPU equivalents. Zero live PLUTO ranks, imaging or benchmark workers. T117 remains stopped after the reported disk-full aborts; D: free ~5 MB.
 Monitor exit 0. Origin/ws 3c654198 unchanged; no new actionable event, unacknowledged handoff or ready card.
@@ -85,5 +89,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 
 [2026-12-20 13:23:01 +08:00] T094/T098 scheduled progress published on ws at 1b655eda. T094 final rows unchanged (8 range exit 0, 2 exit 134). T095 warning counts and all six run states recorded.
 WSL live: X_L13 620 ns (PID 1201), F_L13 480 ns (PID 1202), X_L13_mC 575 ns (PID 6980), F_L13_mC 317 ns (PID 6982). The four monitored L12 runs end at 800 ns with no live process.
 This pass was scoped to read-only progress, so no ready card was started.
-
-[2026-12-20 13:15:42 +08:00] T114 M2 1220-D review 35063c58. Trigger-b X/F snapshot 568/314 ns. W2 decisions retained, grid and it15 wording corrections sent. Review only, no new jobs or cards.
