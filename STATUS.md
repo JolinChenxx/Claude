@@ -1,4 +1,8 @@
-﻿[2026-12-20 08:57:31 +08:00] T117 X PID 70180 at 86.442763419 ns, step 67602, frame 86. Complete RKL step 67599 selected 7.401700218e-5 ns. Frames 85/86 already handed off; 90 ns exit pending.
+[2026-12-20 09:00:37 +08:00] T117 X restart and H switch-before live on 32 PLUTO ranks. Latest budget.csv t_ns 85.99982 and 38.99958 ns, respectively. H control completed at 46 ns and was already recorded.
+Host CPU 8.94% over two seconds (5.72/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, changed handoff or ready T07 card. origin/ws 1afbc3e0.
+
+[2026-12-20 08:57:31 +08:00] T117 X PID 70180 at 86.442763419 ns, step 67602, frame 86. Complete RKL step 67599 selected 7.401700218e-5 ns. Frames 85/86 already handed off; 90 ns exit pending.
 
 [2026-12-20 08:56:46 +08:00] T117 H control observer 20108 exited 0 at 46 ns, terminal balances and bitwise frozen identity passed. ws 1afbc3e0. Switch 44356 matched parent to 39.10158 ns, terminal and later cut/switch cases pending. X 70180 untouched.
 
@@ -83,9 +87,3 @@ Monitor exit 0. T114 threshold refresh delivered and Dec 20 noon refresh pending
 [2026-12-20 05:23:00 +08:00] T094/T095 read-only progress snapshot. T094 range and direct-run crown logs unchanged. All ten range jobs have exit markers.
 T095 X_L13 589 ns (Rsl / 1201, 1773 u.x warning lines) and F_L13 455 ns (Rsl / 1202, 670 warnings). Four L12 logs end at 800 ns with no matched process.
 Scheduled snapshot only. Card execution was outside this pass.
-
-[2026-12-20 05:00:06 +08:00] T117 X restart, legacy control and H matched reader live on 48 PLUTO ranks. Latest budget t_ns 8.399985e+001, 4.449960e+001 and 3.849951e+001 respectively. X wall epoch 84.4841972154437 ns.
-Host CPU sampled at 100% (64.00/64 normalized core equivalents). Four T095 WSL crown workers. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event or handoff, and no ready T07x card.
-
-
