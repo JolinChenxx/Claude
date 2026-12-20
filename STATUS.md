@@ -1,4 +1,8 @@
-﻿[2026-12-20 15:29:05 +08:00] Verified T117 X PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+[2026-12-20 15:31:29 +08:00] T117 restart qualification and frozen parents active on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after 34.49899, changed-cut 33.99898, F16 41.99889, F15 40.99859.
+Host CPU sample 28.8/64 normalized core equivalents (45%). Four T095 WSL crown workers at 631, 487, 585 and 321 ns from crown.log. No live imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event or handoff and no ready T07 card at origin/ws c51e9e14.
+
+[2026-12-20 15:29:05 +08:00] Verified T117 X PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 15:24:30 +08:00] T094/T098 scheduled progress published on ws at c51e9e14. T094 range rows unchanged: 8 exit 0, 2 exit 134. Both progress files record all six monitored T095 rows, warning counts and process states.
 WSL live at the snapshot: X_L13 630 ns (PID 1201), F_L13 487 ns (PID 1202), X_L13_mC 584 ns (PID 6980), F_L13_mC 321 ns (PID 6982). All four monitored L12 runs end at 800 ns with no live process.
@@ -78,7 +82,3 @@ Monitor exit 10 for the completed switch-before run's headerless budget. No new 
 [2026-12-20 11:31:41 +08:00] T117 restart qualification and zero-start balances live on 62 Windows PLUTO ranks. Latest budget t_ns 25.99933 after-switch, 25.99933 changed-cut (headerless first column), 28.99936 F16 and 28.99936 F15. T118 implementation staged.
 Host CPU 33.68/64 normalized core equivalents over three seconds. Four T095 WSL crown workers at log times 612, 472, 565 and 313 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card in origin/ws d6c4371f.
-
-[2026-12-20 11:30:57 +08:00] T117 X terminal verified again: MPI PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Frame 85/86 and terminal handoffs already delivered. T114 noon +08 refresh retains priority. No solver actions.
-
-
