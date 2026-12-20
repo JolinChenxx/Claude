@@ -1,3 +1,5 @@
+[2026-12-21 01:29:24 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
+
 [2026-12-21 01:23:44 +08:00] T094/T098 scheduled read-only snapshot. T094 range: 10 terminal jobs, 8 with exit 0. All 26 T094 crown.log rows recorded.
 T095 WSL2: X_L13 681 ns (Rsl / 1201, 2011 warnings), F_L13 520 ns (Rsl / 1202, 743 warnings), X_L12_rg05 800 ns (absent, 104 warnings), X_L12_rg2 800 ns (absent, 0 warnings), X_L12_as5 800 ns (absent, 0 warnings), F_L12_as5 800 ns (absent, 2 warnings).
 
@@ -81,7 +83,3 @@ Monitor exit 0. Origin/ws 60210cb2. No new actionable event, handoff or ready T0
 [2026-12-20 20:34:40 +08:00] Fresh T117 dispatcher live: F16 34192, F15 4724, after-switch 35200, changed-cut 72880. No terminal evidence. T118 RPL2 lane reader staged; integration remains pending. No new solver launches.
 
 [2026-12-20 20:32:59 +08:00] T117 X complete: MPI PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
-
-[2026-12-20 20:31:40 +08:00] T117 replay-off 1220-E restart pair active (31 PLUTO ranks). Latest budget t_ns: cut_before_parallel 18.97691, switch_after_parallel 19.48820. No imaging or benchmark workers observed.
-T095 four WSL L13 crown runs. Latest crown.log ns: X 657, F 505, X mC 613, F mC 337. Host CPU averaged 30.9/64 normalized core equivalents (48.3%).
-Monitor exit 0. Origin/ws b40d5746. No new actionable event, handoff or ready T07 card.
