@@ -1,3 +1,5 @@
+[2026-12-20 23:35:29 +08:00] Fresh T117 F16/F15 38.846/38.456 ns (34192/4724); after-switch/changed-cut 34.500/34.430 ns (35200/72880). No terminal outcomes. T118 versioned checkpoint prefix staged; native restore and tests pending.
+
 [2026-12-20 23:32:06 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns F16/F15/switch-after/cut-before 38.49930/37.99922/34.49899/33.99898.
 T095 WSL crown X/F/X mC/F mC at 672/514/632/347 ns. No imaging or benchmark workers observed. Host CPU averaged 22.6/64 normalized core equivalents.
 Monitor exit 0. Origin/ws 748ef49b. No new actionable event or handoff and no ready T07 card.
@@ -92,5 +94,3 @@ The scheduled pass was scoped to read-only monitoring, so no ready card was star
 [2026-12-20 17:02:06 +08:00] T117 restart qualification and frozen parents: four MPI aborts (code 1) at 16:47 UTC+8. Zero live PLUTO ranks. Last budget.csv t_ns: switch-after 36.49853, changed-cut 35.99907, F16 43.99946, F15 43.49991. Main thread notified.
 T095: four live WSL crown workers; latest crown.log t_ns in X, F, X mC, F mC order: 638, 493, 594, 325. Measured WSL CPU 31.69/64 core equivalents. Windows host counters disagreed. Zero imaging or benchmark workers observed.
 Monitor exit 0. No new handoff or ready card at origin/ws e2ca050c.
-
-[2026-12-20 16:58:18 +08:00] T117 X terminal verified: PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
