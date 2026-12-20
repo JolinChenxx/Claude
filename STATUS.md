@@ -1,3 +1,7 @@
+[2026-12-21 05:05:17 +08:00] T117 Step 3b and F observers and restart comparisons running. 93 native PLUTO ranks and four T095 WSL solvers. Host CPU 30.1/64 normalized core equivalents (one Windows sample). No imaging or benchmark workers observed.
+T117 budget t_ns: F15/F16 observed 27.99917 each, after-switch 42.49913, changed-cut 41.99970, Step 3b cut15 35.49921 and cut16 35.495 from wall_epochs.log (budget pending). T095 WSL X/F/X mC/F mC crown.log 697/532/658/366 ns.
+Fetched ws 46d90235. Step 3b addendum already in execution. No ready T07 card. Monitor exit 10 flagged old Step 3 budgets only. No new actionable event or alert sent.
+
 [2026-12-21 05:04:12 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
 
 [2026-12-21 04:45:47 +08:00] T117 Step 3b observer built (36460) and admitted both layouts at 68.46/128: MPI 73108 (15) and 27856 (16). Exact gates pending. Existing 28980/24704 and 72880/35200 untouched. T114 07:00 priority retained.
@@ -76,7 +80,3 @@ Monitor exit 0. Origin/ws 8430c3e8. No new actionable event or handoff and no re
 [2026-12-21 00:59:20 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
 
 [2026-12-21 00:39:44 +08:00] T117 fresh F16/F15 at 41.321/40.778 ns (34192/4724); after-switch/changed-cut at 35.916/35.836 ns (35200/72880). No terminal outcomes. T118 checkpoint prefix validator syntax checked; restore wiring and candidate tests pending.
-
-[2026-12-21 00:33:41 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Budget t_ns F16/F15 40.99859/40.49929; switch-after/cut-before near zero in budget.csv, with wall epochs at 35.916/35.836 ns.
-T095 WSL crown X/F/X mC/F mC at 677/517/637/351 ns. No imaging or benchmark workers observed. Host CPU averaged 31.2/64 normalized core equivalents over three samples.
-Monitor exit 0 on verification. Origin/ws 9fb7ff7f. No new handoff or ready T07 card.
