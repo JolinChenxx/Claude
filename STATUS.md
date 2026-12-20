@@ -1,3 +1,5 @@
+[2026-12-21 05:37:49 +08:00] T117 Step 3b PIDs 73108/27856 exited 0 and both gates passed. Full-bit PE reduction-to-dt chain recorded and handed off. F15/F16 observers 24704/28980 at 30.239/30.491 ns; changed-cut/after-switch 72880/35200 at 42.989/43.280 ns.
+
 [2026-12-21 05:32:58 +08:00] T117 Step 3b cut16 exited 0 at step 7870 (37.332505 ns), prefix gate passed. Cut15 active at 37.294639 ns (epoch log; latest budget t_ns 0 for both cuts). F15/F16 observers at t_ns 29.99995 each; after-switch/changed-cut restarts at 42.99908/42.49913.
 77 native PLUTO ranks and four T095 WSL solvers. Host CPU 58.9/64 normalized core equivalents (92% Windows processor load snapshot). No imaging or benchmark workers observed.
 Fetched ws b8eea7f1. Monitor exit 0. No ready T07 card or new handoff. Queued one cut16 completion alert.
@@ -78,6 +80,3 @@ T095 WSL crown X/F/X mC/F mC at 681/521/640/354 ns. No imaging or benchmark work
 Monitor exit 0. Origin/ws 7c5ff09a. No new actionable event or handoff and no ready T07 card.
 
 [2026-12-21 01:29:24 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
-
-[2026-12-21 01:23:44 +08:00] T094/T098 scheduled read-only snapshot. T094 range: 10 terminal jobs, 8 with exit 0. All 26 T094 crown.log rows recorded.
-T095 WSL2: X_L13 681 ns (Rsl / 1201, 2011 warnings), F_L13 520 ns (Rsl / 1202, 743 warnings), X_L12_rg05 800 ns (absent, 104 warnings), X_L12_rg2 800 ns (absent, 0 warnings), X_L12_as5 800 ns (absent, 0 warnings), F_L12_as5 800 ns (absent, 2 warnings).
