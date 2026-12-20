@@ -1,3 +1,5 @@
+﻿[2026-12-20 11:56:36 +08:00] T117 F16/F15 frozen parents at 31.008/30.711 ns (37892/37824); after-switch and changed-cut at 27.148/26.967 ns (34452/25860). All four live, no terminal fragments. T114 noon refresh retains priority. No launches this pass.
+
 [2026-12-20 11:31:41 +08:00] T117 restart qualification and zero-start balances live on 62 Windows PLUTO ranks. Latest budget t_ns 25.99933 after-switch, 25.99933 changed-cut (headerless first column), 28.99936 F16 and 28.99936 F15. T118 implementation staged.
 Host CPU 33.68/64 normalized core equivalents over three seconds. Four T095 WSL crown workers at log times 612, 472, 565 and 313 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card in origin/ws d6c4371f.
@@ -78,5 +80,4 @@ No ready T07 card or changed handoff. origin/ws a5d6a739. Monitor ran and update
 
 [2026-12-20 07:56:51 +08:00] T117 H observer 20108 mask/identity checked to 41.854 ns, balances to 41.871 ns. Frozen switch 44356 matched parent prefix to 35.10176 ns. ws a5d6a739. Terminal and later restarts pending. X 70180 untouched.
 
-[2026-12-20 07:31:39 +08:00] T117 wall epochs: X PID 70180 86.111021366874525 ns, H control PID 20108 39.280117308676282 ns, switch-before PID 44356 33.549291999440264 ns.
-Terminal checks await solver output. No new launches. T114 threshold refresh published and noon refresh due at 12:00. The 800 ns hold remains in force.
+
