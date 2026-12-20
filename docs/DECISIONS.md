@@ -2388,3 +2388,17 @@ Decisions:
   - Stop at step 7870.
   - Within the 90% cap, with T114 first.
 - Asked astra for an amendment spec draft (1221-B), so it is ready if causality is confirmed. Nothing will be registered or run on a changed path before review.
+
+## 2026-12-21 03:25 +08:00 — astra 1221-B draft received, held
+
+The draft is results/S-v1a_gates/astra_1221B_layout_independent_sum_spec.md (sha256 13bc2bfff610ed92). It proposes:
+- a canonical serial binary64 fold in increasing global index for four state-bearing sums: PE m_gas, drop_W, par_W and par_ev;
+- assembly via MPI_Allgatherv;
+- a combined freeze with H.1, with one fresh 46 ns parent and seal and a full repeat matrix;
+- a prospective cross-build comparator (§5) that would replace H.1's identity-to-frozen-writer clause with identity to a canonical-sum reference derivative.
+
+Decision: nothing is registered now.
+- The draft stays conditional on the step 3 causal chain.
+- The §5 comparator needs an explicit registration decision before any implementation. I will decide it only after step 3 reports, together with astra's final spec.
+- T118 (H.1) implementation and its isolated tests continue unchanged.
+- Item 9 remains FAIL. 800 ns stays held. M2 stays tier 2.
