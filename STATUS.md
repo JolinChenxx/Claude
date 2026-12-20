@@ -1,4 +1,6 @@
-﻿[2026-12-20 08:27:33 +08:00] T117 H observer 20108 verified to 45.078 ns; terminal collector queued. First frozen switch 44356 matched parent to 37.22635 ns; remaining cases queued. ws 92a2aba3. X 70180 untouched.
+﻿[2026-12-20 08:28:17 +08:00] T117 X PID 70180 at 86.388768810 ns, step 66986, frame 86. Complete RKL step 66978 selected 1.055600821e-4 ns. Frames 85/86 already handed off; 90 ns exit pending.
+
+[2026-12-20 08:27:33 +08:00] T117 H observer 20108 verified to 45.078 ns; terminal collector queued. First frozen switch 44356 matched parent to 37.22635 ns; remaining cases queued. ws 92a2aba3. X 70180 untouched.
 
 [2026-12-20 08:00:30 +08:00] T117 X restart, H ledger observer and switch-before live on 48 PLUTO ranks. Latest budget.csv t_ns 85.99982, 41.99970 and 34.99974 ns, respectively.
 Host CPU averaged 12.83% (8.21/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
@@ -85,9 +87,5 @@ T114 threshold refresh delivered; Dec 20 noon refresh pending. No new T115 jobs 
 [2026-12-20 04:57:18 +08:00] T117 X PID 70180 at 84.483809742 ns, step 62444, frame 84. Complete RKL row step 62437 selected 8.083520374e-6 ns. Frames 85/86 and exit pending.
 
 [2026-12-20 04:56:39 +08:00] T117 H reader PID 67308 overlap checked through step 8581, about 38.29 ns. 137312 receipts, max relative 5.570e-16, no covered contributions. ws 116593f0. Restarts/control ledger await reader. X 70180 and legacy 34348 untouched.
-
-[2026-12-20 04:29:46 +08:00] T117 X restart, legacy control and H matched reader live on 48 PLUTO ranks. Latest budget.csv t_ns: 83.99985, 42.49874 and 34.99974, respectively.
-Host CPU averaged 42.20% (27.01/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
 
 
