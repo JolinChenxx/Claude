@@ -664,6 +664,18 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
   } else {
     bad |= fwrite(header,1,sizeof header,file) != sizeof header;
   }
+  unsigned char covered_bytes[8];
+  if (restore) {
+    if (fread(covered_bytes,1,sizeof covered_bytes,file) != sizeof covered_bytes ||
+        lip_replay_get_le(covered_bytes,sizeof covered_bytes) > LONG_MAX)
+      replay_io_fail("read source checkpoint covered count",name,EINVAL);
+    lip_replay_covered = (long)lip_replay_get_le(covered_bytes,sizeof covered_bytes);
+  } else {
+    if (lip_replay_covered < 0)
+      replay_io_fail("invalid source checkpoint covered count",name,EINVAL);
+    lip_replay_put_le(covered_bytes,(uint64_t)lip_replay_covered,sizeof covered_bytes);
+    bad |= fwrite(covered_bytes,1,sizeof covered_bytes,file) != sizeof covered_bytes;
+  }
   int *integers[] = {rp_redir_n, &np_par};
   const size_t integer_counts[] = {NX1_TOT, 1};
   for (size_t block = 0; block < sizeof integers/sizeof integers[0]; ++block) {
