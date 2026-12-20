@@ -1,3 +1,7 @@
+[2026-12-20 13:23:01 +08:00] T094/T098 scheduled progress published on ws at 1b655eda. T094 final rows unchanged (8 range exit 0, 2 exit 134). T095 warning counts and all six run states recorded.
+WSL live: X_L13 620 ns (PID 1201), F_L13 480 ns (PID 1202), X_L13_mC 575 ns (PID 6980), F_L13_mC 317 ns (PID 6982). The four monitored L12 runs end at 800 ns with no live process.
+This pass was scoped to read-only progress, so no ready card was started.
+
 [2026-12-20 13:15:42 +08:00] T114 M2 1220-D review 35063c58. Trigger-b X/F snapshot 568/314 ns. W2 decisions retained, grid and it15 wording corrections sent. Review only, no new jobs or cards.
 
 [2026-12-20 13:09:29 +08:00] T114 item 6 W2 delivered. X L13 covers 528 ns, F L13 log ends 316 ns with last W2 VOF frame 280 ns. All four runs used unchanged W2 code. No solver launches.
@@ -74,5 +78,3 @@ Host CPU 4.59/64 normalized core equivalents over three seconds. Four T095 WSL c
 Monitor exit 0. No new actionable event, changed handoff or ready card. origin/ws d2b62372.
 
 [2026-12-20 09:57:32 +08:00] T117 X PID 70180 at 88.518693269 ns, step 69358, frame 89. RKL step 69356 selected 0.002507661998 ns. Frames 85/86 handed off; no exit record yet.
-
-[2026-12-20 09:56:50 +08:00] T117 H switch-before PID 44356 verified through 42.674621006 ns, 11634 identical epochs and all 12 available DBLs. ws d2b62372. After-switch and cut still queued; X 70180 untouched.
