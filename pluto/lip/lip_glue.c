@@ -16,6 +16,7 @@
 #include "lip_g.h"
 #include "lip_floor_pvte.h"
 #include "lip_replay_wire.h"
+#include "lip_replay_digest.h"
 #include <errno.h>
 #include <fenv.h>
 #ifdef _WIN32
@@ -335,7 +336,7 @@ static uint64_t rp_input_fingerprint;
 static double *rp_m = NULL, *rp_E = NULL, *rp_pz = NULL;   /* per local column i: this call's amounts */
 static int    *rp_redir_n = NULL;               /* read: consecutive calls in which ring i was redirected */
 double lip_replay_redir[2] = {0.0, 0.0};        /* read: straddle mass (kg) and energy (J) moved up past a covered floor cell */
-typedef struct { uint32_t ring; double value[3]; } RpPacket;
+typedef struct { size_t record; uint32_t ring; double value[3]; } RpPacket;
 typedef struct { LipReplayInterval interval; size_t first, count; } RpRec;
 typedef struct { size_t record; uint32_t ring; double lo, hi, amount[3]; } RpShare;
 typedef struct { int j; double volume, density[3]; } RpReceipt;
@@ -343,7 +344,10 @@ static RpRec *rp_rec;
 static RpPacket *rp_packets;
 static RpShare *rp_shares;
 static RpReceipt *rp_receipts;
-static FILE *rp_audit;
+static FILE *rp_audit, *rp_straddle_audit;
+static unsigned char rp_seal_sha[32];
+static uint64_t rp_first_step;
+static LipReplayHeader rp_header;
 static size_t rp_nrec, rp_cur, rp_npackets, rp_nshares;
 static size_t rp_record_cap, rp_packet_cap, rp_share_cap;
 long lip_replay_covered = 0;
@@ -361,7 +365,7 @@ static void replay_io_fail(const char *operation, const char *path, int error)
 
 static int rp_driver_mode;
 static int rp_source_committed;
-static int rp_driver_resumed, rp_driver_has_step;
+static int rp_driver_resumed, rp_driver_seed, rp_driver_has_step;
 static double rp_driver_start;
 static double rp_driver_boundary;
 static uint64_t rp_driver_next_step;
@@ -379,8 +383,16 @@ void lip_replay_driver_init(int resumed)
   if (!rp_driver_mode) return;
   rp_driver_resumed = resumed;
   rp_driver_has_step = 0;
-
   const char *start = getenv("LIP_REPLAY_START_NS");
+  const char *seed = getenv("LIP_REPLAY_SEED");
+  if (seed && (strcmp(seed,"1") || !resumed || !start))
+    replay_io_fail("invalid replay seed declaration",".",EINVAL);
+  rp_driver_seed = seed != NULL;
+#ifdef PARALLEL
+  int root_seed = rp_driver_seed;
+  MPI_Bcast(&root_seed,1,MPI_INT,0,MPI_COMM_WORLD);
+  if (root_seed != rp_driver_seed) replay_io_fail("rank replay seed mismatch",".",EINVAL);
+#endif
   if (start) {
     char *end;
     errno = 0;
@@ -400,12 +412,14 @@ void lip_replay_driver_begin(void)
   const LipReplaySpan span = {rp_driver_start,s.stop};
   const LipReplayInterval interval = {(uint64_t)s.step,s.left,s.right,s.dt,s.dt*LIP_TIME_SI};
   if (!rp_driver_has_step) {
-    rp_driver_boundary = rp_driver_resumed ? s.left : span.start;
+    if (rp_driver_resumed && !rp_driver_seed)
+      replay_io_fail("missing validated source restart clock",".",EINVAL);
+    rp_driver_boundary = span.start;
     rp_driver_next_step = (uint64_t)s.step;
   }
   if (s.step < 0 ||
       !lip_replay_interval_valid(span,interval,rp_driver_next_step,rp_driver_boundary,LIP_TIME_SI) ||
-      (s.physical_final && s.right != s.stop))
+      (!!s.physical_final != (s.right == s.stop)))
     replay_io_fail("invalid full-step replay clock",".",EINVAL);
 #ifdef PARALLEL
   unsigned char local[64], root_bytes[64];
@@ -423,9 +437,15 @@ void lip_replay_driver_begin(void)
 void lip_replay_driver_complete(int integration_error)
 {
   if (!rp_driver_mode) return;
-  if (integration_error || !rp_source_committed || g_time != lip_replay_step.right)
+  if (integration_error || !rp_source_committed || g_time != lip_replay_step.right ||
+      rp_boundary != g_time)
     replay_io_fail("full-step replay clock did not commit",".",EINVAL);
-  if (fprintf(rp_audit,"hydro_commit,%ld,%a,%d\n",g_stepNumber,g_time,
+  if (rp_driver_mode == 2) {
+    const LipReplayCursor cursor = {rp_cur,rp_boundary};
+    if (!lip_replay_reader_end(cursor,rp_nrec,g_time,lip_replay_step.stop))
+      replay_io_fail("replay reader hydro commit coverage",".",EINVAL);
+  }
+  if (fprintf(rp_audit,"hydro_commit,%ld,%.17g,%d\n",g_stepNumber,g_time,
               lip_replay_step.physical_final) < 0 || fflush(rp_audit) || ferror(rp_audit))
     replay_io_fail("write hydro replay commit","replay_receipts",EIO);
   rp_driver_has_step = 1;
@@ -436,9 +456,9 @@ void lip_replay_driver_complete(int integration_error)
 static FILE *replay_create(const char *path)
 {
 #ifdef _WIN32
-  const int fd = _open(path,_O_WRONLY|_O_CREAT|_O_EXCL|_O_BINARY,_S_IREAD|_S_IWRITE);
+  const int fd = _open(path,_O_RDWR|_O_CREAT|_O_EXCL|_O_BINARY,_S_IREAD|_S_IWRITE);
   if (fd < 0) return NULL;
-  FILE *file = _fdopen(fd,"wb");
+  FILE *file = _fdopen(fd,"w+b");
   if (!file) {
     const int error = errno;
     _close(fd);
@@ -446,7 +466,7 @@ static FILE *replay_create(const char *path)
   }
   return file;
 #else
-  return fopen(path,"wbx");
+  return fopen(path,"w+bx");
 #endif
 }
 
@@ -479,10 +499,10 @@ static uint64_t replay_fingerprint(Grid *grid)
     if (fclose(file) != 0) replay_io_fail("close common input",path,errno);
   }
   for (int dir=0;dir<DIMENSIONS;dir++) {
-    digest = replay_fingerprint_bytes(digest,&grid->np_int[dir],sizeof grid->np_int[dir]);
-    for (int idx=grid->lbeg[dir];idx<=grid->lend[dir];idx++) {
-      digest = replay_fingerprint_bytes(digest,&grid->x[dir][idx],sizeof(double));
-      digest = replay_fingerprint_bytes(digest,&grid->dx[dir][idx],sizeof(double));
+    digest = replay_fingerprint_bytes(digest,&grid->np_int_glob[dir],sizeof grid->np_int_glob[dir]);
+    for (int idx=grid->gbeg[dir];idx<=grid->gend[dir];idx++) {
+      digest = replay_fingerprint_bytes(digest,&grid->x_glob[dir][idx],sizeof(double));
+      digest = replay_fingerprint_bytes(digest,&grid->dx_glob[dir][idx],sizeof(double));
     }
   }
   return digest;
@@ -498,30 +518,55 @@ static void *replay_grow(void *array, size_t *capacity, size_t width)
   return resized;
 }
 
+typedef struct {
+  size_t cursor;
+  uint32_t first_ring, end_ring;
+  int first_lane;
+} LipReplayLaneStore;
+
 static int replay_store_interval(void *context, LipReplayInterval interval, uint32_t packets)
 {
-  (void)context;
-  if (rp_nrec == rp_record_cap) {
-    RpRec *larger = replay_grow(rp_rec,&rp_record_cap,sizeof *rp_rec);
-    if (!larger) return 0;
-    rp_rec = larger;
+  LipReplayLaneStore *store = context;
+  (void)packets;
+  if (store->first_lane) {
+    if (rp_nrec == rp_record_cap) {
+      RpRec *larger = replay_grow(rp_rec,&rp_record_cap,sizeof *rp_rec);
+      if (!larger) return 0;
+      rp_rec = larger;
+    }
+    rp_rec[rp_nrec++] = (RpRec){interval,0,0};
+  } else {
+    unsigned char actual[44], reference[44];
+    if (store->cursor >= rp_nrec) return 0;
+    lip_replay_interval_bytes(actual,interval,0);
+    lip_replay_interval_bytes(reference,rp_rec[store->cursor].interval,0);
+    if (memcmp(actual,reference,sizeof actual)) return 0;
   }
-  rp_rec[rp_nrec++] = (RpRec){interval,rp_npackets,packets};
+  ++store->cursor;
   return 1;
 }
 
 static int replay_store_packet(void *context, uint32_t ring, const double values[3])
 {
-  (void)context;
+  const LipReplayLaneStore *store = context;
+  if (ring < store->first_ring || ring >= store->end_ring) return 1;
   if (rp_npackets == rp_packet_cap) {
     RpPacket *larger = replay_grow(rp_packets,&rp_packet_cap,sizeof *rp_packets);
     if (!larger) return 0;
     rp_packets = larger;
   }
   RpPacket *packet = &rp_packets[rp_npackets++];
+  packet->record = store->cursor-1;
   packet->ring = ring;
   memcpy(packet->value,values,sizeof packet->value);
   return 1;
+}
+
+static int replay_packet_order(const void *left, const void *right)
+{
+  const RpPacket *a = left, *b = right;
+  if (a->record != b->record) return a->record < b->record ? -1 : 1;
+  return (a->ring > b->ring) - (a->ring < b->ring);
 }
 
 static LipReplayInterval replay_current_interval(void)
@@ -530,6 +575,135 @@ static LipReplayInterval replay_current_interval(void)
   return (LipReplayInterval){
     (uint64_t)step.step,step.left,step.right,step.dt,step.dt*LIP_TIME_SI
   };
+}
+
+/* Seal v2: 32-byte header, then a 96-byte entry per writer lane.
+   Immutable entries bind first step, count, stream and sidecar bytes. */
+typedef struct {
+  uint64_t first_step, records, lane_size, sidecar_size;
+  unsigned char lane_sha[32], sidecar_sha[32];
+} LipReplaySealEntry;
+
+static int replay_digest_matches(FILE *file, const unsigned char expected[32], uint64_t expected_size)
+{
+  unsigned char actual[32];
+  uint64_t size;
+  return lip_replay_digest(file,actual,&size) && size == expected_size &&
+         memcmp(actual,expected,sizeof actual) == 0;
+}
+
+static FILE *replay_open_seal(const char *folder, LipReplaySpan expected, uint32_t *ranks)
+{
+  char path[1024];
+  const int n = snprintf(path,sizeof path,"%s/replay.seal",folder);
+  if (n < 0 || (size_t)n >= sizeof path)
+    replay_io_fail("build replay seal path",folder,ENAMETOOLONG);
+  const char *identity = getenv("LIP_REPLAY_SEAL_SHA256");
+  if (!identity || strlen(identity) != 64)
+    replay_io_fail("missing replay seal identity",path,EINVAL);
+  FILE *file = fopen(path,"rb");
+  if (!file) replay_io_fail("open replay seal",path,errno);
+  unsigned char digest[32], bytes[32], span[16];
+  uint64_t size;
+  char actual[65];
+  if (!lip_replay_digest(file,digest,&size))
+    replay_io_fail("hash replay seal",path,EIO);
+  for (size_t i = 0; i < sizeof digest; ++i)
+    snprintf(actual+2*i,3,"%02x",(unsigned)digest[i]);
+  if (strcmp(actual,identity))
+    replay_io_fail("wrong replay seal identity",path,EINVAL);
+  memcpy(rp_seal_sha,digest,sizeof rp_seal_sha);
+#ifdef PARALLEL
+  unsigned char root_digest[32];
+  memcpy(root_digest,digest,sizeof digest);
+  MPI_Bcast(root_digest,sizeof root_digest,MPI_BYTE,0,MPI_COMM_WORLD);
+  if (memcmp(digest,root_digest,sizeof digest))
+    replay_io_fail("rank replay seal identity mismatch",path,EINVAL);
+#endif
+  lip_replay_put_real(span,expected.start);
+  lip_replay_put_real(span+8,expected.stop);
+  if (fread(bytes,1,sizeof bytes,file) != sizeof bytes ||
+      memcmp(bytes,"RPS2",4) || lip_replay_get_le(bytes+4,4) != 2 ||
+      memcmp(bytes+8,"ns\0\0",4) ||
+      memcmp(bytes+16,span,sizeof span))
+    replay_io_fail("invalid replay seal header",path,EINVAL);
+  *ranks = (uint32_t)lip_replay_get_le(bytes+12,4);
+  if (!*ranks || size != 32+UINT64_C(96)*(*ranks))
+    replay_io_fail("invalid replay seal length",path,EINVAL);
+  return file;
+}
+
+static LipReplaySealEntry replay_seal_entry(FILE *file, const char *path)
+{
+  unsigned char entry[96];
+  if (fread(entry,1,sizeof entry,file) != sizeof entry)
+    replay_io_fail("read replay seal lane entry",path,EIO);
+  LipReplaySealEntry result = {
+    lip_replay_get_le(entry,8), lip_replay_get_le(entry+8,8),
+    lip_replay_get_le(entry+16,8), lip_replay_get_le(entry+24,8), {0}, {0}
+  };
+  memcpy(result.lane_sha,entry+32,32);
+  memcpy(result.sidecar_sha,entry+64,32);
+  if (!result.records || result.sidecar_size != 8)
+    replay_io_fail("invalid replay seal lane counts",path,EINVAL);
+  return result;
+}
+
+static void replay_load_sealed(const char *folder, const Grid *grid, LipReplayHeader reader)
+{
+  uint32_t writers;
+  FILE *manifest = replay_open_seal(folder,reader.span,&writers);
+  const uint32_t floor_first = (uint32_t)grid->gbeg[IDIR];
+  const uint32_t floor_end = (uint32_t)grid->gend[IDIR]+1;
+  if (writers > floor_end-floor_first)
+    replay_io_fail("invalid sealed writer decomposition",folder,EINVAL);
+  uint32_t next_ring = floor_first;
+  for (uint32_t rank = 0; rank < writers; ++rank) {
+    const LipReplaySealEntry entry = replay_seal_entry(manifest,folder);
+    char path[1024], sidecar[1024];
+    const int n = snprintf(path,sizeof path,"%s/replay_%u.bin",folder,(unsigned)rank);
+    const int m = snprintf(sidecar,sizeof sidecar,"%s/replay_%u.inputs",folder,(unsigned)rank);
+    if (n < 0 || m < 0 || (size_t)n >= sizeof path || (size_t)m >= sizeof sidecar)
+      replay_io_fail("build sealed lane paths",folder,ENAMETOOLONG);
+    FILE *file = fopen(path,"rb");
+    if (!file) replay_io_fail("open sealed writer lane",path,errno);
+    LipReplayHeader writer;
+    if (!replay_digest_matches(file,entry.lane_sha,entry.lane_size) ||
+        lip_replay_read_header(file,&writer) != 1 ||
+        writer.rank != rank || writer.ranks != writers || writer.radial_ranks != writers ||
+        writer.axial_ranks != 1 || writer.ring_first != next_ring ||
+        writer.ring_end <= next_ring || writer.ring_end > floor_end ||
+        writer.fingerprint != reader.fingerprint)
+      replay_io_fail("validate sealed writer header",path,EINVAL);
+    next_ring = writer.ring_end;
+    writer.span = reader.span;
+    FILE *meta = fopen(sidecar,"rb");
+    if (!meta) replay_io_fail("open sealed writer inputs",sidecar,errno);
+    unsigned char bytes[8];
+    if (!replay_digest_matches(meta,entry.sidecar_sha,entry.sidecar_size) ||
+        fread(bytes,1,sizeof bytes,meta) != sizeof bytes ||
+        lip_replay_get_le(bytes,sizeof bytes) != reader.fingerprint)
+      replay_io_fail("validate sealed writer inputs",sidecar,EINVAL);
+    if (fclose(meta)) replay_io_fail("close sealed writer inputs",sidecar,errno);
+    LipReplayLaneStore store = {0,reader.ring_first,reader.ring_end,rank == 0};
+    const LipReplayVisitor visitor = {replay_store_interval,replay_store_packet,&store};
+    size_t count = 0;
+    if (fseek(file,0,SEEK_SET) ||
+        !lip_replay_read_lane(file,writer,entry.first_step,LIP_TIME_SI,visitor,&count) ||
+        count != rp_nrec || count != entry.records)
+      replay_io_fail("validate replay lane",path,EINVAL);
+    if (fclose(file)) replay_io_fail("close sealed writer lane",path,errno);
+  }
+  if (next_ring != floor_end || fgetc(manifest) != EOF || ferror(manifest))
+    replay_io_fail("incomplete sealed writer partition",folder,EINVAL);
+  if (fclose(manifest)) replay_io_fail("close replay seal",folder,errno);
+  if (rp_npackets) qsort(rp_packets,rp_npackets,sizeof *rp_packets,replay_packet_order);
+  size_t packet = 0;
+  for (size_t rec = 0; rec < rp_nrec; ++rec) {
+    rp_rec[rec].first = packet;
+    while (packet < rp_npackets && rp_packets[packet].record == rec) ++packet;
+    rp_rec[rec].count = packet-rp_rec[rec].first;
+  }
 }
 
 static void replay_init(Grid *grid, int resumed)
@@ -551,11 +725,6 @@ static void replay_init(Grid *grid, int resumed)
   rp_receipts = calloc(NX1_TOT,sizeof *rp_receipts);
   if (!rp_m || !rp_E || !rp_pz || !rp_redir_n || !rp_receipts)
     replay_io_fail("allocate replay arrays",fn,ENOMEM);
-  if (resumed) replay_io_fail("RPL2 native checkpoint validation is pending",fn,EINVAL);
-  char audit_path[64];
-  snprintf(audit_path,sizeof audit_path,"replay_receipts_%d.csv",prank);
-  rp_audit = replay_create(audit_path);
-  if (!rp_audit) replay_io_fail("create replay receipts",audit_path,errno);
   rp_input_fingerprint = replay_fingerprint(grid);
   const uint64_t fingerprint = rp_input_fingerprint;
   const LipReplayHeader header = {
@@ -564,64 +733,82 @@ static void replay_init(Grid *grid, int resumed)
     (uint32_t)grid->nproc[JDIR],(uint32_t)grid->beg[IDIR],
     (uint32_t)(grid->beg[IDIR]+grid->np_int[IDIR]),fingerprint
   };
+  rp_header = header;
+  rp_first_step = (uint64_t)g_stepNumber;
   rp_boundary = header.span.start;
+  char audit_path[64];
+  snprintf(audit_path,sizeof audit_path,"replay_receipts_%d.csv",prank);
+  rp_audit = resumed ? fopen(audit_path,"r+b") : replay_create(audit_path);
+  if (!rp_audit) replay_io_fail("open replay receipts",audit_path,errno);
+  if (rp_mode == 2) {
+    if (resumed) {
+      snprintf(audit_path,sizeof audit_path,"replay_straddle_%d.csv",prank);
+      rp_straddle_audit = fopen(audit_path,"r+b");
+      if (!rp_straddle_audit && errno != ENOENT)
+        replay_io_fail("open replay straddle audit",audit_path,errno);
+    }
+    replay_load_sealed(folder,grid,header);
+    return;
+  }
+
   unsigned char fingerprint_bytes[8];
   lip_replay_put_le(fingerprint_bytes,fingerprint,sizeof fingerprint_bytes);
-  FILE *metadata = rp_mode == 1 ? replay_create(meta) : fopen(meta,"rb");
-  if (!metadata) replay_io_fail("open input metadata",meta,errno);
-  if (rp_mode == 1) {
+  FILE *metadata = resumed ? fopen(meta,"rb") : replay_create(meta);
+  if (!metadata) replay_io_fail("open writer input metadata",meta,errno);
+  if (!resumed) {
     if (fwrite(fingerprint_bytes,1,sizeof fingerprint_bytes,metadata) != sizeof fingerprint_bytes)
       replay_io_fail("write input metadata",meta,errno ? errno : EIO);
   } else {
     unsigned char stored[sizeof fingerprint_bytes];
     if (fread(stored,1,sizeof stored,metadata) != sizeof stored ||
         memcmp(stored,fingerprint_bytes,sizeof stored) || fgetc(metadata) != EOF || ferror(metadata))
-      replay_io_fail("validate input metadata",meta,EINVAL);
+      replay_io_fail("validate resumed input metadata",meta,EINVAL);
   }
-  if (fclose(metadata) != 0) replay_io_fail("close input metadata",meta,errno);
-  if (rp_mode == 1) {
+  if (fclose(metadata)) replay_io_fail("close input metadata",meta,errno);
+  rp_fp = resumed ? fopen(fn,"r+b") : replay_create(fn);
+  if (!rp_fp) replay_io_fail("open writer lane",fn,errno);
+  if (!resumed) {
     unsigned char bytes[60];
     lip_replay_header_bytes(bytes,header);
-    rp_fp = replay_create(fn);
-    if (!rp_fp) replay_io_fail("create replay stream",fn,errno);
     if (fwrite(bytes,1,sizeof bytes,rp_fp) != sizeof bytes || fflush(rp_fp))
       replay_io_fail("write replay header",fn,errno ? errno : EIO);
-    return;
   }
-  FILE *fp = fopen(fn,"rb");
-  if (!fp) replay_io_fail("open replay stream",fn,errno);
-  LipReplayInterval first;
-  uint32_t packets;
-  if (fseek(fp,60,SEEK_SET) || lip_replay_read_interval(fp,&first,&packets) != 1 ||
-      fseek(fp,0,SEEK_SET))
-    replay_io_fail("read first replay interval",fn,errno ? errno : EIO);
-  const LipReplayVisitor visitor = {replay_store_interval,replay_store_packet,NULL};
-  size_t validated = 0;
-  if (!lip_replay_read_lane(fp,header,first.step,LIP_TIME_SI,visitor,&validated) ||
-      validated != rp_nrec)
-    replay_io_fail("validate replay lane",fn,EINVAL);
-  if (fclose(fp)) replay_io_fail("close replay stream",fn,errno);
-#ifdef PARALLEL
-  /* Every writer rank used the same full-step clock, including empty lanes. */
-  unsigned long long counts[2] = {rp_nrec,rp_nrec};
-  MPI_Allreduce(MPI_IN_PLACE,counts,1,MPI_UNSIGNED_LONG_LONG,MPI_MIN,MPI_COMM_WORLD);
-  MPI_Allreduce(MPI_IN_PLACE,counts+1,1,MPI_UNSIGNED_LONG_LONG,MPI_MAX,MPI_COMM_WORLD);
-  if (counts[0] != counts[1]) replay_io_fail("writer lane count mismatch",fn,EINVAL);
-  for (size_t i = 0; i < rp_nrec; ++i) {
-    unsigned char own[44], reference[44];
-    lip_replay_interval_bytes(own,rp_rec[i].interval,0);
-    memcpy(reference,own,sizeof own);
-    MPI_Bcast(reference,sizeof reference,MPI_BYTE,0,MPI_COMM_WORLD);
-    if (memcmp(own,reference,sizeof own))
-      replay_io_fail("writer lane interval mismatch",fn,EINVAL);
-  }
+}
+
+static int replay_seek_end(FILE *file)
+{
+#ifdef _WIN32
+  return _fseeki64(file,0,SEEK_END) == 0;
+#else
+  return fseeko(file,0,SEEK_END) == 0;
 #endif
+}
+
+static int replay_checkpoint_digest(FILE *file, unsigned char digest[32], uint64_t *size)
+{
+  if (!file) {
+    memset(digest,0,32);
+    *size = 0;
+    return 1;
+  }
+  return fflush(file) == 0 && lip_replay_digest(file,digest,size) && replay_seek_end(file);
+}
+
+static size_t replay_unique_cursor(double boundary)
+{
+  size_t lo = 0, hi = rp_nrec;
+  while (lo < hi) {
+    const size_t mid = lo + (hi-lo)/2;
+    if (rp_rec[mid].interval.b <= boundary) lo = mid+1;
+    else hi = mid;
+  }
+  return lo;
 }
 
 void lip_source_checkpoint(Grid *grid, int index, int restore)
 {
   const char *mode = getenv("LIP_REPLAY");
-  if (!mode) return;
+  if (!mode || (restore && rp_driver_seed)) return;
   replay_init(grid,restore);
   char name[96];
   snprintf(name,sizeof name,"source_restart_%04d_%d.bin",index,prank);
@@ -630,15 +817,38 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
     printLog("! G-6C source checkpoint unavailable: %s\n",name);
     QUIT_PLUTO(1);
   }
-  /* Fixed-width clock and owner metadata for the H.1 checkpoint. */
-#ifdef _WIN32
-  const int64_t stream_end = rp_mode == 1 ? _ftelli64(rp_fp) : 0;
-  const int64_t audit_end = _ftelli64(rp_audit);
-#else
-  const int64_t stream_end = rp_mode == 1 ? ftello(rp_fp) : 0;
-  const int64_t audit_end = ftello(rp_audit);
-#endif
-  unsigned char expected[100], header[sizeof expected];
+  /* RPC2 fixed header: clock and ownership, then file identities. */
+  unsigned char expected[244] = {0}, header[sizeof expected];
+  uint64_t stream_end, audit_end, straddle_end;
+  if (!replay_checkpoint_digest(rp_fp,expected+108,&stream_end) ||
+      !replay_checkpoint_digest(rp_audit,expected+140,&audit_end) ||
+      !replay_checkpoint_digest(rp_straddle_audit,expected+180,&straddle_end))
+    replay_io_fail("hash replay checkpoint files",name,EIO);
+  if (restore) {
+    if (fread(header,1,sizeof header,file) != sizeof header)
+      replay_io_fail("read source checkpoint header",name,EINVAL);
+    rp_first_step = lip_replay_get_le(header+100,8);
+    rp_boundary = g_time;
+    if (g_stepNumber < 0 || rp_first_step > (uint64_t)g_stepNumber ||
+        !isfinite(g_time) || g_time < rp_driver_start || g_time > RuntimeGet()->tstop)
+      replay_io_fail("invalid source checkpoint clock",name,EINVAL);
+    if (rp_mode == 1) {
+      const LipReplayVisitor skip = {0};
+      if (fseek(rp_fp,0,SEEK_SET) ||
+          !lip_replay_read_prefix(rp_fp,rp_header,rp_first_step,LIP_TIME_SI,g_time,skip,&rp_cur) ||
+          rp_cur != (uint64_t)g_stepNumber-rp_first_step || !replay_seek_end(rp_fp))
+        replay_io_fail("validate writer checkpoint prefix",name,EINVAL);
+    } else {
+      rp_cur = replay_unique_cursor(g_time);
+      const LipReplayCursor cursor = {rp_cur,g_time};
+      if (!lip_replay_reader_end(cursor,rp_nrec,g_time,RuntimeGet()->tstop) ||
+          (rp_cur < rp_nrec && !(rp_rec[rp_cur].interval.a <= g_time &&
+                                 g_time < rp_rec[rp_cur].interval.b)))
+        replay_io_fail("validate reader checkpoint cursor",name,EINVAL);
+    }
+  }
+  lip_replay_put_le(expected+172,straddle_end,8);
+  memcpy(expected+212,rp_seal_sha,sizeof rp_seal_sha);
   memcpy(expected,"RPC2",4);
   const uint32_t fields[] = {
     2, (uint32_t)rp_mode, (uint32_t)prank, (uint32_t)grid->nproc[IDIR],
@@ -655,14 +865,13 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
   lip_replay_put_le(expected+76,(uint64_t)stream_end,8);
   lip_replay_put_le(expected+84,(uint64_t)audit_end,8);
   lip_replay_put_le(expected+92,rp_input_fingerprint,8);
-  memcpy(header,expected,sizeof header);
-  int bad = stream_end < 0 || audit_end < 0 || rp_boundary != g_time;
+  lip_replay_put_le(expected+100,rp_first_step,8);
+  int bad = rp_boundary != g_time;
   if (restore) {
-    if (fread(header,1,sizeof header,file) != sizeof header ||
-        memcmp(header,expected,sizeof header))
+    if (memcmp(header,expected,sizeof header))
       replay_io_fail("validate source checkpoint header",name,EINVAL);
   } else {
-    bad |= fwrite(header,1,sizeof header,file) != sizeof header;
+    bad |= fwrite(expected,1,sizeof expected,file) != sizeof expected;
   }
   unsigned char covered_bytes[8];
   if (restore) {
@@ -715,9 +924,11 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
   if (restore)
     bad |= fgetc(file) != EOF || ferror(file) || np_par > LIP_NPAR;
   bad |= fclose(file) != 0;
-  if (bad) {
-    printLog("! G-6C source checkpoint or replay position mismatch: %s\n",name);
-    QUIT_PLUTO(1);
+  if (bad) replay_io_fail("validate source checkpoint payload",name,EINVAL);
+  if (restore) {
+    rp_driver_boundary = rp_boundary;
+    rp_driver_next_step = (uint64_t)g_stepNumber;
+    rp_driver_has_step = 1;
   }
 }
 /* Stage actual shares once, then use the same amounts for fetch and audit. */
@@ -763,14 +974,13 @@ static const char *replay_fetch(Grid *grid, LipReplayCursor *cursor)
 }
 static int replay_straddle(Grid *grid, int i, int j)
 {
-  static FILE *fp;
-  if (!fp) {
+  if (!rp_straddle_audit) {
     char name[64];
     snprintf(name,sizeof name,"replay_straddle_%d.csv",prank);
-    fp = fopen(name,"a");
-    if (!fp) return 1;
-    setvbuf(fp,NULL,_IOLBF,0);
+    rp_straddle_audit = replay_create(name);
+    if (!rp_straddle_audit) return 1;
   }
+  FILE *fp = rp_straddle_audit;
   const uint32_t ig = (uint32_t)(grid->beg[IDIR] + i - IBEG);
   const int jg = grid->beg[JDIR] + j - JBEG;
   for (size_t q = 0; q < rp_nshares; ++q) {
@@ -812,7 +1022,7 @@ static int replay_write(Grid *grid)
 static int replay_audit_pending(Grid *grid, LipReplayCursor cursor)
 {
   const LipReplayInterval call = replay_current_interval();
-  int bad = fprintf(rp_audit,"call,%ld,%a,%a,%a,%a,%a,%zu,%a,%zu\n",
+  int bad = fprintf(rp_audit,"call,%ld,%.17g,%.17g,%.17g,%.17g,%.17g,%zu,%.17g,%zu\n",
                     g_stepNumber,call.a,call.b,call.dt,call.a*LIP_TIME_SI,call.dt_si,
                     cursor.record,cursor.point,rp_nshares) < 0;
   for (size_t i = 0; i < rp_nshares; ++i) {
@@ -820,14 +1030,14 @@ static int replay_audit_pending(Grid *grid, LipReplayCursor cursor)
     const int column = (int)share->ring - grid->beg[IDIR] + IBEG;
     const RpReceipt *receipt = &rp_receipts[column];
     if (receipt->j < 0 || !(receipt->density[0] > 0.0)) return 1;
-    bad |= fprintf(rp_audit,"share,%ld,%zu,%u,%d,%a,%a,%a,%a,%a\n",
+    bad |= fprintf(rp_audit,"share,%ld,%zu,%u,%d,%.17g,%.17g,%.17g,%.17g,%.17g\n",
                    g_stepNumber,share->record,(unsigned)share->ring,receipt->j,
                    share->lo,share->hi,share->amount[0],share->amount[1],share->amount[2]) < 0;
   }
   for (int i = IBEG; i <= IEND; ++i) {
     const RpReceipt *receipt = &rp_receipts[i];
     const int ring = grid->beg[IDIR] + i - IBEG;
-    bad |= fprintf(rp_audit,"receipt,%ld,%d,%d,%a,%a,%a,%a\n",
+    bad |= fprintf(rp_audit,"receipt,%ld,%d,%d,%.17g,%.17g,%.17g,%.17g\n",
                    g_stepNumber,ring,receipt->j,receipt->volume,
                    receipt->density[0],receipt->density[1],receipt->density[2]) < 0;
   }

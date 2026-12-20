@@ -5,7 +5,7 @@ from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 from math import isfinite
 from struct import Struct
 
@@ -16,7 +16,11 @@ RECORD = Struct("<QddddI")
 PACKET = Struct("<Iddd")
 SPAN = Struct("<dd")
 FINGERPRINT = Struct("<Q")
+SEAL_HEADER = Struct("<4sI4sIdd")
+SEAL_ENTRY = Struct("<4Q32s32s")
 FINGERPRINT = Struct("<Q")
+SEAL_HEADER = Struct("<4sI4sIdd")
+SEAL_ENTRY = Struct("<4Q32s32s")
 
 
 @dataclass(frozen=True)
@@ -134,6 +138,13 @@ def verify_sealed_lanes(directory, entries, ownership, span, unit_seconds):
     return lanes
 
 
+def audit_real(value):
+    """Read a round-tripping decimal or the exact hex of an offline fixture."""
+    if value.lstrip("+-").lower().startswith("0x"):
+        return float.fromhex(value)
+    return float(value)
+
+
 def read_receipt_audit(path, owned, unit_seconds):
     """Read only fully committed source and hydro transactions."""
     calls, shares, receipts = [], [], []
@@ -146,7 +157,7 @@ def read_receipt_audit(path, owned, unit_seconds):
                     raise ValueError("overlapping source transactions")
                 _, a, b, dt, time_si, dt_si, cursor, point, count = fields
                 a, b, dt, time_si, dt_si, point = map(
-                    float.fromhex, (a, b, dt, time_si, dt_si, point)
+                    audit_real, (a, b, dt, time_si, dt_si, point)
                 )
                 if (
                     not all(map(isfinite, (a, b, dt, time_si, dt_si, point)))
@@ -165,7 +176,7 @@ def read_receipt_audit(path, owned, unit_seconds):
             if tag == "share" and not source_committed:
                 _, index, ring, destination, lo, hi, *triple = fields
                 ring, destination = int(ring), int(destination)
-                amounts = tuple(map(float.fromhex, triple))
+                amounts = tuple(map(audit_real, triple))
                 if (
                     len(amounts) != 3
                     or not all(map(isfinite, amounts))
@@ -174,16 +185,16 @@ def read_receipt_audit(path, owned, unit_seconds):
                     or int(index) < 0
                 ):
                     raise ValueError("invalid overlap receipt")
-                key = (int(index), step, ring, Fraction(float.fromhex(lo)),
-                       Fraction(float.fromhex(hi)))
+                key = (int(index), step, ring, Fraction(audit_real(lo)),
+                       Fraction(audit_real(hi)))
                 pending_shares.append((key, destination, amounts))
             elif tag == "receipt" and not source_committed:
                 _, ring, destination, volume, *values = fields
                 ring, destination = int(ring), int(destination)
                 if ring in pending_receipts or not owned[0] <= ring < owned[1]:
                     raise ValueError("duplicate or out-of-range receipt")
-                volume = Fraction(float.fromhex(volume))
-                density = tuple(Fraction(float.fromhex(value)) for value in values)
+                volume = Fraction(audit_real(volume))
+                density = tuple(Fraction(audit_real(value)) for value in values)
                 if (
                     len(density) != 3
                     or destination < -1
@@ -198,7 +209,7 @@ def read_receipt_audit(path, owned, unit_seconds):
                 source_committed = True
             elif tag == "hydro_commit" and source_committed:
                 _, advanced, final = fields
-                if float.fromhex(advanced) != active[0].right or final not in ("0", "1"):
+                if audit_real(advanced) != active[0].right or final not in ("0", "1"):
                     raise ValueError("inconsistent hydro commit")
                 calls.append((*active, final == "1"))
                 shares.extend(pending_shares)
@@ -335,6 +346,53 @@ def reconcile_reader(writer, packets, audit, span, destination_for):
     if group or consumed != len(writer):
         raise ValueError("omitted committed receipts or unconsumed records")
     return maxima
+
+
+def write_verified_seal(directory, ownership, span, unit_seconds):
+    """Seal a completed writer only after independently reconciling receipts."""
+    if not ownership:
+        raise ValueError("writer ownership cannot be empty")
+    entries = {}
+    audits = []
+    for rank, owned in enumerate(ownership):
+        calls, shares, receipts = read_receipt_audit(
+            directory / f"replay_receipts_{rank}.csv", owned, unit_seconds
+        )
+        if shares:
+            raise ValueError("writer audit contains reader shares")
+        audits.append((calls, receipts))
+        for suffix in ("bin", "inputs"):
+            name = f"replay_{rank}.{suffix}"
+            with (directory / name).open("rb") as stream:
+                size = stream.seek(0, 2)
+                stream.seek(0)
+                digest = file_digest(stream, "sha256").hexdigest()
+            entries[name] = {"bytes": size, "sha256": digest, "records": len(calls)}
+    lanes = verify_sealed_lanes(directory, entries, ownership, span, unit_seconds)
+    encoded = [SEAL_HEADER.pack(b"RPS2", 2, b"ns\0\0", len(lanes), *span)]
+    for rank, ((calls, packets), (audited, receipts)) in enumerate(zip(lanes, audits)):
+        for index, (call, audit, rings) in enumerate(zip(calls, audited, receipts)):
+            measured, cursor, point, _, _ = audit
+            def clock(item):
+                return RECORD.pack(item.step, item.left, item.right, item.dt, 0., 0)
+            if (clock(measured) != clock(call) or cursor != index + 1
+                    or SPAN.pack(point, point) != SPAN.pack(call.right, call.right)):
+                raise ValueError(f"writer audit clock or cursor mismatch on rank {rank}")
+            for ring, (destination, triple) in rings.items():
+                expected = packets[index].get(ring, (0., 0., 0.))
+                if expected[0] and destination < 0:
+                    raise ValueError(f"active writer packet missing destination on rank {rank}")
+                for value, amount in zip(triple, expected):
+                    component_error(value, (Fraction(amount),))
+        lane, sidecar = (entries[f"replay_{rank}.{ext}"] for ext in ("bin", "inputs"))
+        encoded.append(SEAL_ENTRY.pack(
+            calls[0].step, len(calls), lane["bytes"], sidecar["bytes"],
+            bytes.fromhex(lane["sha256"]), bytes.fromhex(sidecar["sha256"]),
+        ))
+    payload = b"".join(encoded)
+    with (directory / "replay.seal").open("xb") as stream:
+        stream.write(payload)
+    return sha256(payload).hexdigest(), entries
 
 
 def frozen_tail_regression():
