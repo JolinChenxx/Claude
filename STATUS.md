@@ -1,4 +1,6 @@
-﻿[2026-12-20 11:26:53 +08:00] T117 after-switch 34452 and changed-cut 25860 prefixes match through ~26.2 ns. F16 37892 at 28.993 ns, F15 37824 at 28.796 ns. All four live. No new launches. T114 noon refresh retains priority.
+﻿[2026-12-20 11:30:57 +08:00] T117 X terminal verified again: MPI PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Frame 85/86 and terminal handoffs already delivered. T114 noon +08 refresh retains priority. No solver actions.
+
+[2026-12-20 11:26:53 +08:00] T117 after-switch 34452 and changed-cut 25860 prefixes match through ~26.2 ns. F16 37892 at 28.993 ns, F15 37824 at 28.796 ns. All four live. No new launches. T114 noon refresh retains priority.
 
 [2026-12-20 11:23:11 +08:00] T094/T095 read-only snapshot pushed to ws cba3922e. T094 final rows and exit states are unchanged.
 T095 X_L13 at 611 ns (Rsl, PID 1201, 1,865 warning lines), F_L13 at 472 ns (Rsl, PID 1202, 712 warning lines). The other four requested runs have final rows at 800 ns and no matching process.
@@ -78,7 +80,5 @@ Terminal checks await solver output. No new launches. T114 threshold refresh pub
 [2026-12-20 07:31:17 +08:00] T117 X restart, H ledger observer and switch-before restart sampled at 07:29 on 48 PLUTO ranks. Latest sampled budget.csv t_ns 85.99982, 38.99958 and 32.99857 ns, respectively.
 Host CPU averaged 20.07% (12.84/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, handoff, or ready T07 card. origin/ws c11e0753.
-
-[2026-12-20 07:28:44 +08:00] T117 X PID 70180 committed frame 86 at 85.500108908 ns step 65232; step 65233 at 85.500391733 ns confirms full step. Latest sampled 86.037509816 ns. Handoff ws 41fa389f, budget archive 24ed5926. 90 ns watch active.
 
 
