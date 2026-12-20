@@ -1,6 +1,7 @@
 """Independent exact arithmetic for the H.1 receipt audit."""
 
 import csv
+from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
@@ -22,6 +23,15 @@ class Call:
     left: float
     right: float
     dt: float
+
+
+def verify_reader_checkpoint(writer, boundary, record, point):
+    """Check the saved position against an independently validated partition."""
+    if not writer or not writer[0].left <= boundary <= writer[-1].right:
+        raise ValueError("checkpoint boundary outside the writer span")
+    expected_record = bisect_right([call.right for call in writer], boundary)
+    if record != expected_record or Struct("<d").pack(point) != Struct("<d").pack(boundary):
+        raise ValueError("checkpoint cursor differs from the sealed writer partition")
 
 
 def read_rpl2(path, rank, ranks, owned, span, unit_seconds):
