@@ -379,3 +379,9 @@ Both Scheduler wrappers exited after their first MPI exit 1. The second member i
 Preflight measured 2,484,479,127,552 bytes free on D:, above the required 1,270,000,000,000 bytes. The dispatcher verified the frozen MPI and observer executable SHAs and staged fresh directories beneath D:/sim_runs/T117/replay_off_1220E. One Task Scheduler task manages all six jobs, with the observers admitted after both zero-start parents exit successfully. After-switch PID 35200 and changed-cut PID 72880 launched together at 64.21/128 projected logical-core equivalents. F16 PID 34192 and F15 PID 4724 launched at 94.84/128 combined projected equivalents. The earlier aborted histories receive no credit. No remaining files from those runs were changed.
 
 Both L13 workers were alive on the WSL check after cleanup. X PID 6980 last complete crown row began at 613 ns, and F PID 6982 at 337 ns.
+
+### 1220-E replay-off changed-cut miss
+
+The fresh 15-rank changed-cut restart (MPI PID 72880, dump 6) first differs from the frozen 16-rank H diagnostic writer in the registered exact phase-1 wall-epoch time column at step 7861. The changed-cut time is 37.317221965656074 ns versus 37.31722196565607 ns in the parent, a one-ULP difference. In the 8,851-row prefix inspected, the time was the only differing exact column. Fresh DBLs 7–14 match the frozen parent by SHA-256. Fresh DBL 15, at approximately 37.5 ns, differs. The 46 ns terminal check is still pending. This is an item 9 miss under the existing exact criterion.
+
+The fresh after-switch prefix (PID 35200) matched all exact columns over 9,042 inspected phase-1 rows through step 9225, with zero scaled ledger difference, maximum remap residual 3.691e-16, and matching DBLs 8–15. The F16/F15 parent PIDs 34192/4724 were still running at 44.619/44.068 ns when checked. Items 7 and 10 remain open. No new jobs were launched or stopped. Frozen item 8 remains superseded by H.1.
