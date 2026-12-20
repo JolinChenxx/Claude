@@ -429,3 +429,22 @@ The fresh F15 parent (PID 4724) also exited 0. Its terminal wall epoch and new D
 The 1221-A observer exact phase-1 prefixes continued matching their respective frozen references through step 7553 for the 15-rank replay (1,123 rows) and step 7625 for the 16-rank replay (1,195 rows). Neither full gate was available at the check.
 
 The fresh F16/F15 frozen parents used byte-identical target-source tables (SHA-256 5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c) and wall tables (d598f3fac2bfbdc05b853fd75acf462bc24a6290338566220f8c79e55b867973). Each rank-0 source ledger contains 13,532 calls. The first cross-layout physical dt difference is at step 7805, 1.724007061977266e-12 s (F16) versus 1.7240070619772662e-12 s (F15). The first represented time difference is at step 7945, 37.477079505496164 versus 37.477079505496157 ns. These are cross-layout diagnostics. The input equality and nearby clock divergence locate a comparison window but do not identify the PE mechanism or establish either arm's registered observer identity.
+
+### 1221-A observation gates and trace
+
+Both observer layouts exited 0 at step 7870 (16 ranks, PID 44712; 15 ranks, PID 71688). Each matched all exact phase-1 columns bitwise for 1,373 rows from step 6431 through 7803. The 15-rank observer reproduced the frozen step-7861 time mismatch. [Gate records](T117/1221-A/observer/gates.json).
+
+The committed cell audit provides the following sequence at full precision. Values are listed in 16-rank then 15-rank order.
+
+| Step | Located difference |
+|---|---|
+| 7690 | First unequal recorded packet at the six selected floor cells. Ring 14 energy density is 620898.98838973977 versus 620898.98838973965 J/m³. The selected cell's recorded pre/post conservative states still agree. |
+| 7774 | Ring 16 has unequal mass density, 0.05833318065244255 versus 0.058333180652442564 kg/m³, with identical audited pre/post conservative states. This agrees with the decomposition-dependent PE credit isolated in 1221-A. |
+| 7796 | First unequal committed post-source conservative state among the six cells. At (15,3), equal pre-source density 25.17443762209124 receives mass density 0.20177027964601457 versus 0.20177027964601463 kg/m³. Post-source density is 25.376207901737253 versus 25.376207901737256. |
+| 7797 | The density difference persists into the next pre-source state at (15,3). The first unequal resolved face flux in the printed observer records is the stage-1 lower axial face there, with density flux 0x1.c00000p-47 versus 0x1.300000p-46 in code units. |
+| 7804 | Both layouts identify (12,3), kind 2, as the source limiter on rank 0. Its pre-source radial momentum is 28.910241688150474 versus 28.910241688150485. At (11,3) it is 27.426424052247263 versus 27.426424052247253. The incoming mass and energy densities agree at both cells. |
+| 7805 | The first unequal physical dt is 1.6793794844904295e-12 versus 1.6793794844904275e-12 s. The actual RKL stage sequence at 7803–7807 is 6, 7, 6, 7, 6 on every rank of both runs, one depth-zero trial accepted per step. |
+
+The observer captured different PE rank partials at 7774 and 7796, consistent with the changed grouping in 1221-A. The installed formatter rendered the plain %a fields with six fractional hex digits. The reduced denominator, target numerator, normalization, admitted PE/Knight components, face states and raw reduction values are therefore rounded in the observer logs. The apparent equality of those printed fields cannot resolve the one-ULP mechanism. The comparison excludes uninitialized conservative ghost slots at MPI faces. The source audit establishes the packet-to-density change and persistence at (15,3), and the observer identifies the same eventual limiter. The intermediate full-bit flux and operator path from (15,3) to (12,3) and (11,3) remains unresolved. The exact replay gate passed, while the observer precision is insufficient for a complete causal trace. No correction or rerun was launched.
+
+[Committed cell rows](T117/1221-A/observer/committed_sites.csv), [comparison inventory](T117/1221-A/observer/first_differences.jsonl), and [per-rank rate rows](T117/1221-A/observer/rate_7803_7807.log).
