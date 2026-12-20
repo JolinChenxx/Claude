@@ -316,3 +316,7 @@ Frozen 16-rank MPI PID 70180 exited 0. The terminal wall epoch and dump 36 both 
 - The dedicated T114 noon +08:00 refresh is enabled and has priority. The 800 ns campaign remains on hold.
 
 **Item 5 PASS.** Serial and 16-rank MPI both produced bitwise identity for every stage count 2–66 at Cu = 8.71891233510053, 8.7189123351005282 (one ULP below the upper bound), and −8.71891233509181e−12 (lower bound). The workstation archived both fixture hook diffs in `T117/1220-A/`.
+
+### 1220-A restart and moving balance progress
+
+The frozen before-switch restart (MPI PID 44356) exited 0 at exactly 46 ns, step 13994, with zero phase-1 column differences and maximum remap residual 3.691e-16. The parallel dispatcher started after-switch PID 34452 and changed-cut PID 25860 under its shared 31-rank admission (85.39 projected logical-core equivalents out of 128). The zero-start frozen F16 and F15 parents are live on PIDs 37892 and 37824, respectively. Their balance companions remain queued.
