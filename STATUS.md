@@ -1,4 +1,8 @@
-﻿[2026-12-20 22:04:48 +08:00] Fresh T117 F16/F15 (34192/4724) at 34.556/34.454 ns, after-switch/cut (35200/72880) at 31.008/30.923 ns. No terminal results. T118 staged committed receipt audit and checker; no candidate build or run.
+[2026-12-20 22:32:10 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns F16/F15/after-switch/changed-cut 35.49928/35.49928/31.99963/31.99963. No imaging or benchmark workers observed.
+Host CPU averaged 31.4/64 normalized core equivalents over three samples. T118 receipt integration staged.
+Monitor exit 0. Origin/ws 2e6443c7. No new actionable event or handoff and no ready T07 card.
+
+[2026-12-20 22:04:48 +08:00] Fresh T117 F16/F15 (34192/4724) at 34.556/34.454 ns, after-switch/cut (35200/72880) at 31.008/30.923 ns. No terminal results. T118 staged committed receipt audit and checker; no candidate build or run.
 
 [2026-12-20 22:02:57 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns F16/F15 34.49999/34.49999, after-switch/cut 30.99840/30.49884. No identifiable imaging or benchmark workers.
 T095 WSL L13 crown.log ns X/F/X mC/F mC 664/509/622/342. Host CPU averaged 33.7/64 normalized core equivalents across three samples (52.7%).
@@ -86,7 +90,3 @@ Windows host CPU 18.56/64 normalized core equivalents (29% total). Four T095 WSL
 Monitor exit 0. No new actionable event or unacknowledged handoff and no ready card at origin/ws 6b832027.
 
 [2026-12-20 15:58:14 +08:00] T117 X terminal verified: PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Milestone and terminal records already delivered. T114 noon refresh complete. No solver actions.
-
-[2026-12-20 15:33:02 +08:00] T117 after-switch/cut 34452/25860 prefix field identity through dump 13 and exact phase-1 identity to 34.590/34.311 ns. F16/F15 parents 37892/37824 at 42.189/41.492 ns. All live. No terminal fragments or launches.
-
-
