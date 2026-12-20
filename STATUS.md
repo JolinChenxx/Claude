@@ -1,3 +1,7 @@
+[2026-12-21 00:03:33 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns F16/F15/after-switch/changed-cut 39.99987/39.49896/34.99974/34.99974. T118 checkpoint clock and positions staged.
+T095 WSL crown X/F/X mC/F mC at 674/516/635/349 ns. No imaging or benchmark workers observed. Host CPU averaged 17.8/64 normalized core equivalents over three samples.
+Monitor exit 0. Origin/ws 1dd3f8a2. No new actionable event or handoff and no ready T07 card.
+
 [2026-12-21 00:03:21 +08:00] T117 X PID 70180 terminal records verified: exit 0, 90 ns at step 69949, frame 90. Milestones and terminal outcome already pushed. No solver action.
 
 [2026-12-20 23:35:29 +08:00] Fresh T117 F16/F15 38.846/38.456 ns (34192/4724); after-switch/changed-cut 34.500/34.430 ns (35200/72880). No terminal outcomes. T118 versioned checkpoint prefix staged; native restore and tests pending.
@@ -90,5 +94,3 @@ Monitor exit 10 for unchanged T117 budgets. No new actionable event, handoff or 
 [2026-12-20 17:24:23 +08:00] T094/T098 scheduled progress pushed to ws at 10cc4bdb. T094 range rows unchanged, with eight exits at 0 and two at 134. Both progress files include all six requested T095 runs.
 T095 WSL live at the snapshot: X_L13 639 ns (PID 1201), F_L13 494 ns (PID 1202), X_L13_mC 596 ns (PID 6980), F_L13_mC 326 ns (PID 6982). The four monitored L12 runs have final rows at 800 ns and no live process.
 The scheduled pass was scoped to read-only monitoring, so no ready card was started.
-
-[2026-12-20 17:03:07 +08:00] T117 handed off D: exhaustion (~6.4 MB free). F16/F15/restart PIDs 37892/37824/34452/25860 all exited on source-audit writes. No terminal qualification, no data deleted, no relaunch.
