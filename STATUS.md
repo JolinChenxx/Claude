@@ -1,4 +1,6 @@
-﻿[2026-12-20 16:32:13 +08:00] T117 F16/F15 frozen parents at 43.954/43.371 ns (37892/37824), observers queued. After-switch/cut at 36.207/35.782 ns (34452/25860). No terminal results or new launches. Full-domain reporting evidence pending.
+﻿[2026-12-20 16:58:18 +08:00] T117 X terminal verified: PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+
+[2026-12-20 16:32:13 +08:00] T117 F16/F15 frozen parents at 43.954/43.371 ns (37892/37824), observers queued. After-switch/cut at 36.207/35.782 ns (34452/25860). No terminal results or new launches. Full-domain reporting evidence pending.
 
 [2026-12-20 16:31:22 +08:00] T117 restart qualification and frozen zero-start parents live on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after 35.99907, changed-cut 35.49921, F16 43.49991, F15 42.99991.
 Windows host CPU 32.00/64 normalized (50% Windows total sample) core equivalents. Four T095 WSL crown workers at 635, 490, 590 and 324 ns from crown.log. No imaging or benchmark workers observed.
@@ -77,9 +79,5 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at
 [2026-12-20 12:32:43 +08:00] T117 1220-C review 97ee04e3. Confirmed H.1 repeat scope and ring-11 regression. Fresh 46 ns seal pending, 800 ns held. Review only, no jobs or cards started.
 
 [2026-12-20 12:31:56 +08:00] T117 frozen item 8 closed as miss, superseded by H.1. Replay-off continuation resumed. F16/F15 and restarts live (37892/37824/34452/25860). T118 archived ring-11 regression reproduces frozen miss and direct-share pass. No new solver launches.
-
-[2026-12-20 12:31:21 +08:00] T117 restart qualification and frozen zero-start runs live on 62 Windows PLUTO ranks. Latest budget t_ns: 27.99917 after-switch and changed-cut, 33.49920 F16, 32.99989 F15. T118 implementation staged per prior heartbeat.
-Host CPU 27.71/64 normalized core equivalents (average of three samples). Four T095 WSL crown workers at log times 617, 475, 570 and 315 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at origin/ws b98c44b1.
 
 
