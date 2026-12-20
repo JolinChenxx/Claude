@@ -1,4 +1,8 @@
-﻿[2026-12-20 13:27:55 +08:00] T117 X monitor verified completed PID 70180 exit 0 at 90 ns, step 69949, frame 90. Milestones and handoff already delivered. T114 noon refresh complete. No solver actions.
+[2026-12-20 13:30:56 +08:00] T117 restart qualification and frozen zero-start runs live on 62 PLUTO ranks. Latest budget.csv t_ns: switch-after and changed-cut 29.99995 each, F16 35.99885, F15 35.49928.
+Host CPU 41.19/64 normalized core equivalents over three samples. Four T095 WSL crown workers at 621, 481, 575 and 317 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card at origin/ws 1b655eda.
+
+[2026-12-20 13:27:55 +08:00] T117 X monitor verified completed PID 70180 exit 0 at 90 ns, step 69949, frame 90. Milestones and handoff already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 13:23:01 +08:00] T094/T098 scheduled progress published on ws at 1b655eda. T094 final rows unchanged (8 range exit 0, 2 exit 134). T095 warning counts and all six run states recorded.
 WSL live: X_L13 620 ns (PID 1201), F_L13 480 ns (PID 1202), X_L13_mC 575 ns (PID 6980), F_L13_mC 317 ns (PID 6982). The four monitored L12 runs end at 800 ns with no live process.
@@ -74,9 +78,3 @@ Monitor exit 0. No new actionable event, changed handoff or ready card. origin/w
 [2026-12-20 10:28:54 +08:00] T117 X PID 70180 exited 0 at 90 ns, step 69949, frame 90, dump 36. All 16 terminal counters checked. Outcome archived for handoff. 800 ns remains held.
 
 [2026-12-20 10:26:51 +08:00] T117 H switch-before PID 44356 matched 12931 epochs and 12 DBLs through 44.290832109 ns, ws f57c0cb1. Terminal check, after-switch and changed-cut queued. X handled by its separate monitor.
-
-[2026-12-20 10:00:47 +08:00] T117 X restart and H switch-before live on 32 PLUTO ranks. Latest budget.csv t_ns 88.49761 and 42.49913 ns, respectively (headerless active restart files).
-Host CPU 4.59/64 normalized core equivalents over three seconds. Four T095 WSL crown workers live at log times X 605, F 470, X mC 558 and F mC 309 ns. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, changed handoff or ready card. origin/ws d2b62372.
-
-
