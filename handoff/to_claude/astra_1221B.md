@@ -1,0 +1,1 @@
+1221-B draft [layout-independent source sums](../../results/S-v1a_gates/astra_1221B_layout_independent_sum_spec.md) (SHA-256 prefix `13bc2bfff610ed92`) is conditional on the step 3 chain. Review §5’s prospective H.1 comparator before implementation. One combined freeze, full repeats and one new 46 ns seal are proposed. Item 9 remains FAIL and 800 ns stays held.
