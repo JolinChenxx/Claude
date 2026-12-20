@@ -423,3 +423,7 @@ After input staging, the dispatcher admitted observer MPI PIDs 71688 and 44712 f
 The running observer prefixes match all registered exact columns bitwise through step 6701 on 15 ranks (271 rows, PID 71688) and step 6731 on 16 ranks (301 rows, PID 44712), each against its own frozen reference. These are partial checks. The 7803 prefix and step-7861 reproduction gates remain pending, and the diagnostic traces have not been interpreted.
 
 The fresh F16 parent (PID 34192) exited 0 with both the terminal wall epoch and new DBL 19 at exactly 46 ns, step 13532. This confirms the parent only. The F15 parent and both restart members were still running, and neither F observer had started at the check.
+
+The fresh F15 parent (PID 4724) also exited 0. Its terminal wall epoch and new DBL 19 both record exactly 46 ns at step 13532. The existing replay-off dispatcher admitted F16 observer PID 28980 and F15 observer PID 24704 at 98.03/128 projected logical-core equivalents. Both are now running. Their full-domain balances and bitwise identity remain unverified.
+
+The 1221-A observer exact phase-1 prefixes continued matching their respective frozen references through step 7553 for the 15-rank replay (1,123 rows) and step 7625 for the 16-rank replay (1,195 rows). Neither full gate was available at the check.
