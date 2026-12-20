@@ -330,6 +330,7 @@ int lip_source_audit_site(const Grid *grid, int i, int j)
   return 0;
 }
 static double rp_boundary = 0.0;
+static uint64_t rp_input_fingerprint;
 static double *rp_m = NULL, *rp_E = NULL, *rp_pz = NULL;   /* per local column i: this call's amounts */
 static int    *rp_redir_n = NULL;               /* read: consecutive calls in which ring i was redirected */
 double lip_replay_redir[2] = {0.0, 0.0};        /* read: straddle mass (kg) and energy (J) moved up past a covered floor cell */
@@ -554,7 +555,8 @@ static void replay_init(Grid *grid, int resumed)
   snprintf(audit_path,sizeof audit_path,"replay_receipts_%d.csv",prank);
   rp_audit = replay_create(audit_path);
   if (!rp_audit) replay_io_fail("create replay receipts",audit_path,errno);
-  const uint64_t fingerprint = replay_fingerprint(grid);
+  rp_input_fingerprint = replay_fingerprint(grid);
+  const uint64_t fingerprint = rp_input_fingerprint;
   const LipReplayHeader header = {
     {rp_driver_start,RuntimeGet()->tstop},(uint32_t)prank,
     (uint32_t)grid->nproc[IDIR],(uint32_t)grid->nproc[IDIR],
@@ -627,22 +629,38 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
     printLog("! G-6C source checkpoint unavailable: %s\n",name);
     QUIT_PLUTO(1);
   }
-  const int expected[] = {0x47364332,rp_mode,NX1_TOT,grid->beg[IDIR],grid->np_int[IDIR]};
-  int header[sizeof expected/sizeof *expected];
+  /* Fixed-width clock and owner metadata for the H.1 checkpoint. */
+#ifdef _WIN32
+  const int64_t stream_end = rp_mode == 1 ? _ftelli64(rp_fp) : 0;
+  const int64_t audit_end = _ftelli64(rp_audit);
+#else
+  const int64_t stream_end = rp_mode == 1 ? ftello(rp_fp) : 0;
+  const int64_t audit_end = ftello(rp_audit);
+#endif
+  unsigned char expected[100], header[sizeof expected];
+  memcpy(expected,"RPC2",4);
+  const uint32_t fields[] = {
+    2, (uint32_t)rp_mode, (uint32_t)prank, (uint32_t)grid->nproc[IDIR],
+    (uint32_t)grid->nproc[JDIR], (uint32_t)grid->beg[IDIR],
+    (uint32_t)(grid->beg[IDIR]+grid->np_int[IDIR]), (uint32_t)NX1_TOT
+  };
+  for (size_t i = 0; i < sizeof fields/sizeof fields[0]; ++i)
+    lip_replay_put_le(expected+4+4*i,fields[i],4);
+  lip_replay_put_real(expected+36,rp_driver_start);
+  lip_replay_put_real(expected+44,RuntimeGet()->tstop);
+  lip_replay_put_real(expected+52,rp_boundary);
+  lip_replay_put_le(expected+60,(uint64_t)g_stepNumber,8);
+  lip_replay_put_le(expected+68,rp_cur,8);
+  lip_replay_put_le(expected+76,(uint64_t)stream_end,8);
+  lip_replay_put_le(expected+84,(uint64_t)audit_end,8);
+  lip_replay_put_le(expected+92,rp_input_fingerprint,8);
   memcpy(header,expected,sizeof header);
-  long stream_end = rp_mode == 1 ? ftell(rp_fp) : 0;
-  const long actual_end = stream_end;
-  double checkpoint_time = g_time;
-  int bad = stream_end < 0;
+  int bad = stream_end < 0 || audit_end < 0 || rp_boundary != g_time;
 #define LIP_CHECKPOINT(block, count) do { \
     const size_t size = sizeof *(block); \
     bad |= (restore ? fread((block),size,(count),file) : fwrite((block),size,(count),file)) != (size_t)(count); \
   } while (0)
-  LIP_CHECKPOINT(header,sizeof header/sizeof *header);
-  LIP_CHECKPOINT(&checkpoint_time,1);
-  LIP_CHECKPOINT(&stream_end,1);
-  LIP_CHECKPOINT(&rp_boundary,1);
-  LIP_CHECKPOINT(&rp_cur,1);
+  LIP_CHECKPOINT(header,sizeof header);
   LIP_CHECKPOINT(rp_redir_n,NX1_TOT);
   LIP_CHECKPOINT(&drop_done,1);
   LIP_CHECKPOINT(&np_par,1);
@@ -659,11 +677,10 @@ void lip_source_checkpoint(Grid *grid, int index, int restore)
   LIP_CHECKPOINT(B_bd,1);
   LIP_CHECKPOINT(lip_replay_redir,2);
 #undef LIP_CHECKPOINT
-  bad |= fclose(file) != 0;
   if (restore)
-    bad |= memcmp(header,expected,sizeof header) != 0 || checkpoint_time != g_time ||
-           stream_end != actual_end || !isfinite(rp_boundary) || rp_boundary < rp_driver_start ||
-           rp_cur > rp_nrec || np_par < 0 || np_par > LIP_NPAR;
+    bad |= memcmp(header,expected,sizeof header) != 0 ||
+           fgetc(file) != EOF || ferror(file) || np_par < 0 || np_par > LIP_NPAR;
+  bad |= fclose(file) != 0;
   if (bad) {
     printLog("! G-6C source checkpoint or replay position mismatch: %s\n",name);
     QUIT_PLUTO(1);
