@@ -137,12 +137,18 @@ typedef struct {
   void *context;
 } LipReplayVisitor;
 
-/* Walk one lane through EOF. The caller supplies the independently known
-   first hydro step, ownership and span, and owns all staged visitor data. */
-static inline int lip_replay_read_lane(FILE *file, LipReplayHeader expected,
-                                      uint64_t first_step, double time_unit,
-                                      LipReplayVisitor visitor, size_t *records)
+/* A resume prefix keeps the original header span and must end exactly at
+   the checkpoint boundary. The visitor is optional for validation alone. */
+static inline int lip_replay_read_prefix(FILE *file, LipReplayHeader expected,
+                                        uint64_t first_step, double time_unit,
+                                        double checkpoint_boundary,
+                                        LipReplayVisitor visitor, size_t *records)
 {
+  if (!(isfinite(expected.span.start) && isfinite(expected.span.stop) &&
+        expected.span.start < expected.span.stop &&
+        expected.span.start <= checkpoint_boundary &&
+        checkpoint_boundary <= expected.span.stop &&
+        expected.ring_first <= expected.ring_end)) return 0;
   LipReplayHeader stored;
   unsigned char actual_bytes[60], expected_bytes[60];
   if (lip_replay_read_header(file,&stored) != 1) return 0;
@@ -159,8 +165,9 @@ static inline int lip_replay_read_lane(FILE *file, LipReplayHeader expected,
     if (!read) break;
     if (read < 0 || next == UINT64_MAX || count == SIZE_MAX ||
         !lip_replay_interval_valid(expected.span,step,next,boundary,time_unit) ||
+        step.b > checkpoint_boundary ||
         packets > expected.ring_end - expected.ring_first) return 0;
-    if (!visitor.interval(visitor.context,step,packets)) return 0;
+    if (visitor.interval && !visitor.interval(visitor.context,step,packets)) return 0;
     uint32_t previous = 0;
     for (uint32_t index = 0; index < packets; ++index) {
       uint32_t ring;
@@ -168,16 +175,24 @@ static inline int lip_replay_read_lane(FILE *file, LipReplayHeader expected,
       if (lip_replay_read_packet(file,&ring,values) != 1 ||
           ring < expected.ring_first || ring >= expected.ring_end ||
           (index && ring <= previous) ||
-          !visitor.packet(visitor.context,ring,values)) return 0;
+          (visitor.packet && !visitor.packet(visitor.context,ring,values))) return 0;
       previous = ring;
     }
     boundary = step.b;
     ++next;
     ++count;
   }
-  if (!count || boundary != expected.span.stop) return 0;
+  if (boundary != checkpoint_boundary) return 0;
   *records = count;
   return 1;
+}
+
+static inline int lip_replay_read_lane(FILE *file, LipReplayHeader expected,
+                                      uint64_t first_step, double time_unit,
+                                      LipReplayVisitor visitor, size_t *records)
+{
+  return lip_replay_read_prefix(file,expected,first_step,time_unit,
+                                expected.span.stop,visitor,records);
 }
 
 #endif
