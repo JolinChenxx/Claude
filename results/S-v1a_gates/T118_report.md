@@ -86,3 +86,7 @@ All six standalone cases passed using the production wire and overlap helpers wi
 | B → A | 7 / 5 | 10 | 5.551115123125783e-17 |
 
 Record 1479, ring 11 reproduced the frozen receipt residual of 6.556693830082437e-12. The direct duration-weighted residuals were 5.569947551948778e-17 for mass, 3.57259870109998e-17 for energy and zero for axial impulse. The per-case evidence is in H1_isolated/aligned.json. Integrated solver checks are pending.
+
+### H.1 isolated rounding and end cases
+
+The three standalone cases passed. One step versus ten gave a maximum relative residual of 9.25185853854297e-17. Ten versus one gave zero. The predecessor split gave 8.635067969306774e-17 and retained a positive final share. The archived endpoint reconstruction tiled all 13,994 calls per side with 27,790 intersections in each direction. That check carries no certification of the frozen stream. See H1_isolated/rounding.json.
