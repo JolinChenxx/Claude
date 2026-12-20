@@ -1,4 +1,8 @@
-﻿[2026-12-20 12:29:07 +08:00] T117 X diagnostic complete and already handed off. Verified MPI PID 70180 exit 0, exactly 90 ns, step 69949, frame 90. T114 noon refresh delivered. No solver actions.
+[2026-12-20 12:31:21 +08:00] T117 restart qualification and frozen zero-start runs live on 62 Windows PLUTO ranks. Latest budget t_ns: 27.99917 after-switch and changed-cut, 33.49920 F16, 32.99989 F15. T118 implementation staged per prior heartbeat.
+Host CPU 27.71/64 normalized core equivalents (average of three samples). Four T095 WSL crown workers at log times 617, 475, 570 and 315 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at origin/ws b98c44b1.
+
+[2026-12-20 12:29:07 +08:00] T117 X diagnostic complete and already handed off. Verified MPI PID 70180 exit 0, exactly 90 ns, step 69949, frame 90. T114 noon refresh delivered. No solver actions.
 
 [2026-12-20 12:28:29 +08:00] T117 item 8 handoff: sealed rank-0 ring-11 energy receipt 6.557e-12 relative vs 1e-12. T114 noon refresh delivered. Existing T117 PIDs 37892,37824,34452,25860 left running. No new launches.
 
@@ -76,9 +80,3 @@ Monitor exit 0. No new actionable event, changed handoff or ready T07 card. orig
 [2026-12-20 08:57:31 +08:00] T117 X PID 70180 at 86.442763419 ns, step 67602, frame 86. Complete RKL step 67599 selected 7.401700218e-5 ns. Frames 85/86 already handed off; 90 ns exit pending.
 
 [2026-12-20 08:56:46 +08:00] T117 H control observer 20108 exited 0 at 46 ns, terminal balances and bitwise frozen identity passed. ws 1afbc3e0. Switch 44356 matched parent to 39.10158 ns, terminal and later cut/switch cases pending. X 70180 untouched.
-
-[2026-12-20 08:30:17 +08:00] T117 X restart, H ledger observer and switch-before restart live on 48 PLUTO ranks. Latest complete budget.csv t_ns samples were 85.99982, 45.49967 and 36.99909 ns, respectively.
-Host CPU averaged 1.68% over three samples (1.08/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, changed handoff or ready T07 card. origin/ws 92a2aba3.
-
-
