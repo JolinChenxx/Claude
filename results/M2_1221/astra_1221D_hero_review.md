@@ -66,3 +66,29 @@ I checked the trace colours and visible endpoints against the rendered axes. L12
 [H.2](../../docs/PREREG_v0.md#L1708) was registered at about 06:00. The hero's engineering status is substantively correct. [M2 §§5–7](DELIVERABLE_M2.md#L146) still describe the diagnosis and registration as future work. Suggested update for the affected sentences:
 
 > 换划分续算未通过严格一致性检验。逐位复查显示，相爆源归一化的分区求和顺序改变了注入量，差异经流场传播至时间步选择。H.2 已登记，仍待与 H.1 合并后重新验收。X 在原冻结版本上从断点续算至 90 ns。800 ns 成对算例未放行，运动壁不计入 M2。
+
+## 5. Addendum · Trigger-c update at `607e2350`
+
+**The new endpoint numbers check out.** I joined the four logs in §4 above by identical integer solver ns, subtracted 28 ns, included both endpoints and used the coarser height as the percentage denominator. Rechecked the retained claims at `1da27f6e`. That revision supersedes the original v2 caption and H.2 comments above. See [1221-E](astra_1221E_final_check.md) for v3.
+
+**§§0–1.** The [snapshot](../T114/trigger-c/SNAPSHOT.txt) at 07:00:12 records solver 667/372 ns, hence experiment 639/344 ns for X/F. The [X composite](../T114/trigger-c/fig/X_L13_mC/composite_4e2.png), [F composite](../T114/trigger-c/fig/F_L13_mC/composite_4e2.png) and [six-run ladder](../T114/trigger-c/fig/height_vs_4e1_L11L12L13.png) match the new frame and fallback descriptions, including F 330 nominal (VOF 332 experiment, 360 solver). The 760 ns columns use 762 ns VOF and 740 ns emission on the experiment clock.
+
+Keep the dated [trigger-b metrics](../T114/trigger-b/metrics.md) and [mode-C ledger](../T114/trigger-b/ledger.md). The [full-window rule](../../handoff/to_codex/T114-M2-tier2-assets.md#L19) leaves X L13 one sample short of 640 ns and F L13 short of 440 and 640 ns. No new complete height window opens. This does **not** set the ledger date. [W2](../T114/w2/W2_L13.md) uses its own archived samples through solver 574/316 ns of available X/F logs, distinct from trigger b's 568/314 ns.
+
+> 第 1、4 节使用 12-21 07:00 的 trigger c 快照。第 2 节和第 3 节的 mode C 面积统计保留 12-20 12:00 的 trigger b 结果，W2 沿用单独归档的配对样本。X_L13 的实验时间止于 639 ns，缺少 640 ns 端点，因此不报告该网格的全窗 RMSE、平台斜率和平台残差，也不外推。
+
+**X, §4.** The 331 samples at 0–330 ns give mean absolute difference 0.78201 µm and maximum 2.5937 µm. The three differences at nominal 150, 210 and 330 ns are 0.4063, 0.6563 and 0.5937 µm in magnitude. At 400/500/540 ns the increases are 3.718/8.302/10.312%. At 600 ns, 94.0625 → 106.531 µm is +13.2555%. At 639 ns, 97.4375 → 112.281 µm is +15.2339%. The reported rounded numbers are correct. The gap dips at 407, 420 and 440 ns. “总体扩大” is accurate. A growing discrepancy over **time** between two levels demonstrates grid sensitivity. It cannot determine the continuum error or an order of convergence.
+
+> 在实验时间 400–639 ns，X 的 L13 高度始终高于 L12，相对差距总体由 3.7% 扩大到 15.2%。后段高度仍对网格敏感，现有结果尚未证明网格收敛。
+
+**Replace the old inference about the missing endpoint.** The earlier 540 ns snapshot left 100 samples unknown. At 639 ns the sign of both signed plateau differences is already constrained. Let `h = H_L13(640) ≥ 0` in µm. From the logged sums and [metric definitions](../../scripts/spatter_metrics.py#L36), the L13 minus L12 signed residual is `(1537.9371 + h)/161` µm. The OLS slope difference is `29.40741 + 80000 h/347760` m/s (mean time 560 ns). Both are positive for any admissible last sample. These are algebraic bounds only. Leave both registered cells n/a. RMSE direction and continuum bias remain undetermined.
+
+> 按完整时间窗规则，两级网格目前可直接报告并比较的登记指标为上升速度，L12 为 170.7 m/s，L13 为 183.6 m/s。其余全窗指标待补齐 640 ns 数据后计算。
+
+**F, §4.** The [L12 log](../T104/vof/F_mC_crashed/crown.log) ends at solver 262 ns. L13 reaches 372 ns, 110 ns later. The L12/L13 maximum absolute difference over experiment 0–234 ns is 3.5937 µm. The L11/L13 comparison uses 345 samples over 0–344 ns. All L13 values are higher, with mean absolute gap 5.08941 µm and maximum 11.156 µm at 342 ns. At 150 ns the increase is 9.8023%. Over 210–344 ns the exact range is 6.7448% at 220 ns to 8.5242% at 342 ns. Avoid applying a percentage range to the whole record because L11 starts at zero.
+
+> L11 与 L13 在实验时间 0–344 ns 的逐点绝对差均值为 5.09 µm，最大为 11.16 µm。L13 始终高于 L11，150 ns 高 9.8%，210–344 ns 高约 6.7%–8.5%。
+
+Carry the same trigger-c endpoints into the grid summary in §6. Keep the F resolution-sensitivity caveat in §4.
+
+The earlier F render-input archive gap is closed at `5828efb5`, which adds the [360 ns facets](../T114/trigger-c/vof/F_L13_mC/facets_0360.dat) and [pieces](../T114/trigger-c/vof/F_L13_mC/pieces_0360.dat).
