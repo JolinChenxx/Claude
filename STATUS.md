@@ -1,3 +1,5 @@
+﻿[2026-12-20 15:29:05 +08:00] Verified T117 X PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+
 [2026-12-20 15:24:30 +08:00] T094/T098 scheduled progress published on ws at c51e9e14. T094 range rows unchanged: 8 exit 0, 2 exit 134. Both progress files record all six monitored T095 rows, warning counts and process states.
 WSL live at the snapshot: X_L13 630 ns (PID 1201), F_L13 487 ns (PID 1202), X_L13_mC 584 ns (PID 6980), F_L13_mC 321 ns (PID 6982). All four monitored L12 runs end at 800 ns with no live process.
 This scheduled pass was scoped to read-only monitoring, so no ready card was started.
@@ -79,4 +81,4 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card i
 
 [2026-12-20 11:30:57 +08:00] T117 X terminal verified again: MPI PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Frame 85/86 and terminal handoffs already delivered. T114 noon +08 refresh retains priority. No solver actions.
 
-[2026-12-20 11:26:53 +08:00] T117 after-switch 34452 and changed-cut 25860 prefixes match through ~26.2 ns. F16 37892 at 28.993 ns, F15 37824 at 28.796 ns. All four live. No new launches. T114 noon refresh retains priority.
+
