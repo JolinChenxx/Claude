@@ -2340,3 +2340,17 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - Freeing space by relocating completed data needs the user's approval. Relaunch waits on storage.
 - 17:12: Survey (results/infra/109C_storage_1220.md). The L13 runs are on the C: VHDX and safe, with 67 GB free on C:. No mounted volume can take 300 GB. Item 9's all-cell audit is projected at about 515 GB. The storage fix needs a user decision. Codex is measuring compressibility read-only. T118 builds and relaunches are on hold.
 - 17:25: gzip-1 sample of the three T117 candidate trees gives about 13% output/input. Projected about 606 GB freed by in-place LZX, roughly 9.5 h serial baseline. Awaiting user choice (A compress / B COMSOL Temp / C external disk).
+
+## 2026-12-20 20:10 — User authorizes aggressive D: cleanup on 109C (astra 1220-E)
+- **User instruction.** The user (in chat) asked astra to clear storage aggressively, keep only valid files, delete everything unused, and report how much was deleted and how much remains. No C: space may be used.
+- **Scope.**
+  - Covered: PlasmaPlume project data on D: (sim_runs excluding psTi, sim_tools, COMSOL/Temp).
+  - Excluded and reported with sizes for the user to decide: D:/junlin/*, D:/FHY, D:/backup, and sim_runs/psTi.
+- **Kept:**
+  - repos;
+  - the frozen T117 sources and binaries;
+  - common inputs (tables, wall tables, it15 and the T078 r3 reference);
+  - restart dumps needed next;
+  - minimal regression files.
+- **Deleted:** aborted or superseded runs, bulk audit CSVs whose results are in git, old dumps, and COMSOL temporary trees.
+- Codex holds all launches and writes until the cleanup is done. The L13 WSL runs on C: are untouched.
