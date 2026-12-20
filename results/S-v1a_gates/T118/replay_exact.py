@@ -15,6 +15,8 @@ HEADER = Struct("<4sI4sdd6IQ")
 RECORD = Struct("<QddddI")
 PACKET = Struct("<Iddd")
 SPAN = Struct("<dd")
+FINGERPRINT = Struct("<Q")
+FINGERPRINT = Struct("<Q")
 
 
 @dataclass(frozen=True)
@@ -34,7 +36,7 @@ def verify_reader_checkpoint(writer, boundary, record, point):
         raise ValueError("checkpoint cursor differs from the sealed writer partition")
 
 
-def read_rpl2(path, rank, ranks, owned, span, unit_seconds):
+def read_rpl2(path, rank, ranks, owned, span, unit_seconds, fingerprint):
     """Read one completed stream, rejecting malformed or incomplete records."""
     calls = []
     packets = {}
@@ -45,7 +47,7 @@ def read_rpl2(path, rank, ranks, owned, span, unit_seconds):
                 raise ValueError("short RPL2 field")
             return raw
 
-        magic, version, unit, start, stop, owner, count, radial, axial, lo, hi, _ = (
+        magic, version, unit, start, stop, owner, count, radial, axial, lo, hi, stored = (
             HEADER.unpack(bytes_for(HEADER.size))
         )
         if (
@@ -54,6 +56,8 @@ def read_rpl2(path, rank, ranks, owned, span, unit_seconds):
             or (owner, count, radial, axial) != (rank, ranks, ranks, 1)
             or (lo, hi) != owned
             or lo > hi
+            or stored != fingerprint
+            or stored != fingerprint
         ):
             raise ValueError("invalid RPL2 header")
         while raw := stream.read(RECORD.size):
@@ -110,7 +114,13 @@ def verify_sealed_lanes(directory, entries, ownership, span, unit_seconds):
             raise ValueError("writer ownership is not a contiguous partition")
         previous_end = owned[1]
         name = f"replay_{rank}.bin"
-        calls, packets = read_rpl2(directory / name, rank, ranks, owned, span, unit_seconds)
+        metadata = (directory / f"replay_{rank}.inputs").read_bytes()
+        if len(metadata) != FINGERPRINT.size:
+            raise ValueError(f"invalid input sidecar size for {name}")
+        fingerprint, = FINGERPRINT.unpack(metadata)
+        calls, packets = read_rpl2(
+            directory / name, rank, ranks, owned, span, unit_seconds, fingerprint
+        )
         if len(calls) != entries[name]["records"]:
             raise ValueError(f"sealed record count differs for {name}")
         # Packing compares the actual floating-point bits, including signed zero.
