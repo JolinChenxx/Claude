@@ -1,0 +1,9 @@
+reference
+# step t_epoch_ns frame nchg I_r I_z work Pw_floor swept_V covers uncovers created failed c2p max_res transactions V_gas fb_cover fb_groups fb_maxdist V_cover V_uncover V_fb_cover V_fb_uncover phase(0 pre,1 post,2 terminal) (per radian, code units)
+13994 46 46 0 -18660.364006960946 2080.9421691586385 0 0 0 58 40 0 0 0 3.691e-016 32 1079999976.9375 0 0 0 58.4375 35.375 0 0 2
+after-switch
+# step t_epoch_ns frame nchg I_r I_z work Pw_floor swept_V covers uncovers created failed c2p max_res transactions V_gas fb_cover fb_groups fb_maxdist V_cover V_uncover V_fb_cover V_fb_uncover phase(0 pre,1 post,2 terminal) (per radian, code units)
+13994 46 46 0 -18660.364006960946 2080.9421691586385 0 0 0 58 40 0 0 0 3.691e-016 32 1079999976.9375 0 0 0 58.4375 35.375 0 0 2
+changed-cut
+# step t_epoch_ns frame nchg I_r I_z work Pw_floor swept_V covers uncovers created failed c2p max_res transactions V_gas fb_cover fb_groups fb_maxdist V_cover V_uncover V_fb_cover V_fb_uncover phase(0 pre,1 post,2 terminal) (per radian, code units)
+13994 46 46 0 -18660.364098152186 2080.9421729381461 0 0 0 58 40 0 0 0 3.691e-016 32 1079999976.9375 0 0 0 58.4375 35.375 0 0 2
