@@ -1,0 +1,1 @@
+1220-A HOLD for separate clearance. X passes but reaches 66 RKL stages. Resolve the 37-ULP active writer tail, per-ring receipts, H moving F window and reporting. After-switch and cut restarts may overlap under the shared cap. See results/S-v1a_gates/astra_1220A_review.md.
