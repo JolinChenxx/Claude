@@ -1,3 +1,5 @@
+﻿[2026-12-20 08:27:33 +08:00] T117 H observer 20108 verified to 45.078 ns; terminal collector queued. First frozen switch 44356 matched parent to 37.22635 ns; remaining cases queued. ws 92a2aba3. X 70180 untouched.
+
 [2026-12-20 08:00:30 +08:00] T117 X restart, H ledger observer and switch-before live on 48 PLUTO ranks. Latest budget.csv t_ns 85.99982, 41.99970 and 34.99974 ns, respectively.
 Host CPU averaged 12.83% (8.21/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 No ready T07 card or changed handoff. origin/ws a5d6a739. Monitor ran and updated state. Its event summary and exit code were truncated in capture.
@@ -88,5 +90,4 @@ T114 threshold refresh delivered; Dec 20 noon refresh pending. No new T115 jobs 
 Host CPU averaged 42.20% (27.01/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
 
-[2026-12-20 04:28:23 +08:00] T115: F and X handoffs verified on origin/ws. Both F layouts gave -46.50272035 J/m3. X MPI PID 58132 exited 0 at 90 ns, wall step 70777.
-T114 threshold refresh delivered; noon refresh pending. No new T115 job started; items 3-5 remain open. T117 X latest recorded wall epoch 84.478604108 ns; T112 latest budget 98.49913 ns.
+
