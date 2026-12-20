@@ -1,3 +1,5 @@
+[2026-12-21 05:04:12 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
+
 [2026-12-21 04:45:47 +08:00] T117 Step 3b observer built (36460) and admitted both layouts at 68.46/128: MPI 73108 (15) and 27856 (16). Exact gates pending. Existing 28980/24704 and 72880/35200 untouched. T114 07:00 priority retained.
 
 [2026-12-21 04:36:55 +08:00] T117 trace observers 71688/44712 exited 0 and passed prefix/reproduction gates. Trace and six-digit formatter limit handed off in d027675d. F observers 28980/24704 and restarts 35200/72880 continue.
@@ -78,5 +80,3 @@ Monitor exit 0. Origin/ws 8430c3e8. No new actionable event or handoff and no re
 [2026-12-21 00:33:41 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Budget t_ns F16/F15 40.99859/40.49929; switch-after/cut-before near zero in budget.csv, with wall epochs at 35.916/35.836 ns.
 T095 WSL crown X/F/X mC/F mC at 677/517/637/351 ns. No imaging or benchmark workers observed. Host CPU averaged 31.2/64 normalized core equivalents over three samples.
 Monitor exit 0 on verification. Origin/ws 9fb7ff7f. No new handoff or ready T07 card.
-
-[2026-12-21 00:29:03 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already pushed. No solver action.
