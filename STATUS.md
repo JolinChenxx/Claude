@@ -1,4 +1,6 @@
-﻿[2026-12-20 10:26:51 +08:00] T117 H switch-before PID 44356 matched 12931 epochs and 12 DBLs through 44.290832109 ns, ws f57c0cb1. Terminal check, after-switch and changed-cut queued. X handled by its separate monitor.
+﻿[2026-12-20 10:28:54 +08:00] T117 X PID 70180 exited 0 at 90 ns, step 69949, frame 90, dump 36. All 16 terminal counters checked. Outcome archived for handoff. 800 ns remains held.
+
+[2026-12-20 10:26:51 +08:00] T117 H switch-before PID 44356 matched 12931 epochs and 12 DBLs through 44.290832109 ns, ws f57c0cb1. Terminal check, after-switch and changed-cut queued. X handled by its separate monitor.
 
 [2026-12-20 10:00:47 +08:00] T117 X restart and H switch-before live on 32 PLUTO ranks. Latest budget.csv t_ns 88.49761 and 42.49913 ns, respectively (headerless active restart files).
 Host CPU 4.59/64 normalized core equivalents over three seconds. Four T095 WSL crown workers live at log times X 605, F 470, X mC 558 and F mC 309 ns. No imaging or benchmark workers observed.
@@ -82,9 +84,5 @@ Host CPU sample 19% (12.16/64 normalized core equivalents). Four T095 WSL crown 
 Monitor exit 10 for unchanged budgets on two completed 46 ns runs. No new actionable event, unacknowledged handoff, or ready card. origin/ws 6549f529.
 
 [2026-12-20 06:29:57 +08:00] T117 H control observer PID 20108 passed live mask/identity checks to 31.61256 ns and live balance to 31.56517 ns. Switch restart 44356 matched through 28.23547 ns, terminals pending. ws 09f7b575. X PID 70180 untouched.
-
-[2026-12-20 06:00:45 +08:00] T117 X restart, H control observer and switch-before restart live on 48 PLUTO ranks. Latest budget.csv t_ns 83.99985, 27.99917 and 25.99933, respectively. X wall epoch t_ns 84.494998719425908.
-Host CPU averaged 13.10% (8.38/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card. origin/ws 6549f529.
 
 
