@@ -1,4 +1,8 @@
-﻿[2026-12-20 10:59:12 +08:00] T117 X watch complete. PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Frame 85 and 86 ledgers and terminal outcome already pushed and handed off. T114 noon refresh retains priority. No solver actions this pass.
+[2026-12-20 11:01:13 +08:00] T117 restart qualification and zero-start balances live. Latest budget t_ns is 21.994 after-switch, 21.487 changed-cut, 25.999 F16, 25.999 F15. T118 implementation staged.
+Host CPU 18.38/64 normalized core equivalents (three samples). 62 live Windows PLUTO ranks, four T095 WSL crown workers at log times 609, 471, 563 and 312 ns (X, F, X mC, F mC), and no imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event or ready card. T117 and T118 handoffs already acknowledged in origin/ws 3a91d713.
+
+[2026-12-20 10:59:12 +08:00] T117 X watch complete. PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Frame 85 and 86 ledgers and terminal outcome already pushed and handed off. T114 noon refresh retains priority. No solver actions this pass.
 
 [2026-12-20 10:58:27 +08:00] T117 old-range residence archived. F16/F15 frozen runs at ~26 ns (37892/37824); after-switch/cut at ~20 ns (34452/25860). Per-ring audit, remaining reporting and balances pending. No launches this pass. T114 noon refresh has priority.
 
@@ -76,9 +80,3 @@ Monitor exit 0. No new actionable event, handoff, or ready T07 card. origin/ws c
 [2026-12-20 07:23:20 +08:00] T094/T095 read-only snapshot. All 26 T094 crown rows unchanged; range F_L12 and its retry exited 134.
 T095 X_L13 PID 1201 at 596 ns (1796 u.x warnings), F_L13 PID 1202 at 461 ns (675); both Rsl. Four level-12 runs last logged 800 ns and had no matching process.
 Scheduled monitoring pass only. No cards started.
-
-[2026-12-20 07:00:26 +08:00] T115: verified published F (-46.50272035 J/m3 on both layouts) and X (PID 58132, exit 0 at 90 ns) handoffs.
-T117 X PID 70180 wall epoch 85.470537 ns. Observer PID 20108 budget 35.49921 ns, switch PID 44356 budget 30.49884 ns.
-T114 threshold refresh published. No T115 jobs started while the noon refresh is pending.
-
-
