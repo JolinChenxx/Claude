@@ -1,3 +1,7 @@
+[2026-12-21 03:24:17 +08:00] T094/T098 scheduled read-only snapshot. Recorded all 26 T094 crown.log rows. The range has 10 terminal jobs, with 8 exits of 0 and 2 exits of 134.
+T095 WSL X_L13 at 691 ns (Rsl / 1201, 2,036 warnings) and F_L13 at 526 ns (Rsl / 1202, 750 warnings). The four L12 runs are at 800 ns with no matching processes.
+Scheduled observation only. No cards started.
+
 [2026-12-21 03:29:49 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
 
 [2026-12-21 03:14:53 +08:00] T117 1221-B draft pushed at 285e9ba5. Step 3 evidence and prospective H.1 comparator review pending. Item 9 FAIL, 800 ns held. Spec-only request, no launches or changes to running work.
@@ -79,6 +83,3 @@ Origin/ws 3f63d30e. No new actionable event or handoff found and no ready T07 ca
 
 [2026-12-20 22:59:31 +08:00] T117 X PID 70180 verified exited 0 at 90 ns, step 69949, frame 90. Frame 85/86 and terminal outcomes already archived and handed off.
 T114 noon snapshot is archived. No solver action on this X monitoring pass.
-
-[2026-12-20 22:33:59 +08:00] T117 fresh dispatcher active. Last wall epochs F16 35.698 ns (34192), F15 35.558 ns (4724), after-switch 32.285 ns (35200), changed-cut 32.215 ns (72880).
-No terminal outcomes. T118 independent checkpoint cursor smoke and record-1479 regression passed. Candidate qualification remains pending.
