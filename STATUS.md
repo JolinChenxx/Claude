@@ -1,4 +1,6 @@
-﻿[2026-12-20 09:26:56 +08:00] T117 H switch-before PID 44356 matched 10323 parent epochs and 11 DBLs through 40.924466831 ns. ws cd31c8ba. After-switch and changed-cut queued; terminal control balance remains passed. X PID 70180 untouched.
+﻿[2026-12-20 09:27:30 +08:00] T117 X PID 70180 at 86.482178728 ns, step 68208, frame 86. Complete RKL step 68206 selected 5.756938214e-5 ns. Frames 85/86 archived and handed off; 90 ns exit pending.
+
+[2026-12-20 09:26:56 +08:00] T117 H switch-before PID 44356 matched 10323 parent epochs and 11 DBLs through 40.924466831 ns. ws cd31c8ba. After-switch and changed-cut queued; terminal control balance remains passed. X PID 70180 untouched.
 
 [2026-12-20 09:22:52 +08:00] T094/T098 scheduled read-only snapshot pushed to ws (37ac9a38). T094 rows and exit states match the prior snapshot.
 T095 WSL2 X_L13 at 603 ns (Rsl, PID 1201, 1,830 warnings), F_L13 at 468 ns (Rsl, PID 1202, 682 warnings). Four L12 runs have final rows at 800 ns and no live processes.
@@ -85,7 +87,5 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x
 [2026-12-20 05:28:25 +08:00] T115: origin/ws contains the F comparison (bcff9dfb, -46.50272035 J/m3 on both layouts) and X completion (f2674de5, exit 0 at 90 ns).
 T117 X latest wall epoch: 63136 84.489314083494179 84 0 -433156.01052002941 -80772.45260652047 -52008.572837791682 300375 39.620473076433413 370 296 0 0 0 3.110e-016 91 1079999898 0 0 0 463.5625 361.5625 0 0 1
 Monitor exit 0. T114 threshold refresh delivered and Dec 20 noon refresh pending. No T115 jobs or ready cards started this pass. Items 3-5 remain open.
-
-[2026-12-20 05:27:17 +08:00] T117 X PID 70180 at 84.489047666 ns, step 63102, frame 84. Complete RKL row step 63091 selected 7.845271341e-6 ns. Frames 85/86 and exit pending.
 
 
