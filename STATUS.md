@@ -1,3 +1,6 @@
+[2026-12-20 12:05:46 +08:00] T114 trigger (b) published on ws at b1497ed7. Both mode C workers live at 568/314 ns (WSL PIDs 6980/6982). Render exited 0.
+T095 other X/F workers at 615/473 ns. T117 qualification remained in progress, with T118 implementation staged per the ongoing pass. No ready card started during the scoped T114 refresh.
+
 [2026-12-20 12:01:18 +08:00] T117 restart qualification and frozen zero-start runs live on 62 PLUTO ranks. Latest budget t_ns 26.99755 after-switch, 26.99755 changed-cut (headerless), 30.9984 F16 and 30.9984 F15. T118 implementation staged.
 Host CPU 2.99/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 615, 473, 567.9000 and 313.9444 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
 Monitor exit 10 for the completed switch-before run's headerless budget. No new actionable event, unacknowledged handoff or ready card in origin/ws d6c4371f.
@@ -77,7 +80,3 @@ Monitor exit 0. No new actionable event, changed handoff or ready T07 card. orig
 [2026-12-20 08:28:17 +08:00] T117 X PID 70180 at 86.388768810 ns, step 66986, frame 86. Complete RKL step 66978 selected 1.055600821e-4 ns. Frames 85/86 already handed off; 90 ns exit pending.
 
 [2026-12-20 08:27:33 +08:00] T117 H observer 20108 verified to 45.078 ns; terminal collector queued. First frozen switch 44356 matched parent to 37.22635 ns; remaining cases queued. ws 92a2aba3. X 70180 untouched.
-
-[2026-12-20 08:00:30 +08:00] T117 X restart, H ledger observer and switch-before live on 48 PLUTO ranks. Latest budget.csv t_ns 85.99982, 41.99970 and 34.99974 ns, respectively.
-Host CPU averaged 12.83% (8.21/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-No ready T07 card or changed handoff. origin/ws a5d6a739. Monitor ran and updated state. Its event summary and exit code were truncated in capture.
