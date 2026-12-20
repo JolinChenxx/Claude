@@ -1,5 +1,6 @@
 """Measure below-old-range flux fractions among archived RKL winner faces."""
 
+import csv
 import json
 import math
 import sys
@@ -19,6 +20,11 @@ def summarize(directory):
     faces = set()
     terms = [[], []]
     selected = [[], []]
+    weighted = [[], []]
+    weighted_selected = [[], []]
+    with (directory / "source_ledger_0.csv").open(newline="") as stream:
+        calls = {int(row["step"]): (float(row["t_ns"]), float(row["dt_s"]))
+                 for row in csv.DictReader(stream)}
     times = []
     below_faces = 0
     for path in sorted(directory.glob("pluto.*.log")):
@@ -30,6 +36,9 @@ def summarize(directory):
                     step = int(winner["step"])
                     if step in owners:
                         raise ValueError(f"duplicate winner for step {step}")
+                    time, dt = calls[step]
+                    if time != float(winner["t"]) or not math.isfinite(dt) or dt <= 0:
+                        raise ValueError(f"source clock mismatch for step {step}")
                     owners.add(step)
                     times.append(float(winner["t"]))
                 elif "RKL rate audit face step=" in line:
@@ -48,19 +57,31 @@ def summarize(directory):
                         face["neighbour_rho"], face["neighbour_T"]
                     )
                     below_faces += below
-                    for flux, accum, subset in zip(("Fenergy", "Fcu"), terms, selected):
+                    for flux, accum, subset, accum_dt, subset_dt in zip(
+                        ("Fenergy", "Fcu"), terms, selected, weighted, weighted_selected
+                    ):
                         value = float(face["area"]) * abs(float(face[flux]))
                         accum.append(value)
+                        accum_dt.append(value * dt)
                         if below:
                             subset.append(value)
+                            subset_dt.append(value * dt)
+    if owners != calls.keys():
+        raise ValueError("winner steps do not cover the source ledger")
     totals = list(map(math.fsum, terms))
     below_totals = list(map(math.fsum, selected))
+    weighted_totals = list(map(math.fsum, weighted))
+    weighted_below = list(map(math.fsum, weighted_selected))
     return dict(
         winner_steps=len(owners), interval_ns=[min(times), max(times)],
         faces=len(faces), below_faces=below_faces, flux_order=["energy", "Cu"],
         absolute_area_weighted_totals=totals, below_totals=below_totals,
         below_fractions=[part / total if total else None
                          for part, total in zip(below_totals, totals)],
+        absolute_area_dt_weighted_totals=weighted_totals,
+        below_area_dt_weighted_totals=weighted_below,
+        below_area_dt_weighted_fractions=[part / total if total else None
+                                         for part, total in zip(weighted_below, weighted_totals)],
     )
 
 
