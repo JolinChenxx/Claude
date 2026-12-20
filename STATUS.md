@@ -1,3 +1,5 @@
+[2026-12-21 00:39:44 +08:00] T117 fresh F16/F15 at 41.321/40.778 ns (34192/4724); after-switch/changed-cut at 35.916/35.836 ns (35200/72880). No terminal outcomes. T118 checkpoint prefix validator syntax checked; restore wiring and candidate tests pending.
+
 [2026-12-21 00:33:41 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Budget t_ns F16/F15 40.99859/40.49929; switch-after/cut-before near zero in budget.csv, with wall epochs at 35.916/35.836 ns.
 T095 WSL crown X/F/X mC/F mC at 677/517/637/351 ns. No imaging or benchmark workers observed. Host CPU averaged 31.2/64 normalized core equivalents over three samples.
 Monitor exit 0 on verification. Origin/ws 9fb7ff7f. No new handoff or ready T07 card.
@@ -86,7 +88,3 @@ Monitor ran and updated state. Origin/ws 3c654198 unchanged, with no new handoff
 [2026-12-20 19:01:11 +08:00] T095 has four live WSL L13 crown runs. Latest crown.log t_ns (budget.csv absent): X 650, F 500, X mC 603, F mC 331.
 Host CPU 30.7/64 normalized core equivalents (48%); crown workers average 31.8 CPU equivalents. Zero live PLUTO ranks, imaging or benchmark workers. T117 remains stopped after the reported disk-full aborts; D: free ~5 MB.
 Monitor exit 0. Origin/ws 3c654198 unchanged; no new actionable event, unacknowledged handoff or ready T07 card.
-
-[2026-12-20 18:31:19 +08:00] T095 has four live WSL L13 crown runs. Latest crown.log t_ns (budget.csv absent): X 647, F 498, X mC 601, F mC 330.
-Host CPU 33.9/64 normalized core equivalents (53%); crown workers average 31.8 CPU equivalents. Zero live PLUTO ranks, imaging or benchmark workers. T117 remains stopped after the reported disk-full aborts; D: free ~5 MB.
-Monitor exit 0. Origin/ws 3c654198 unchanged; no new actionable event, unacknowledged handoff or ready card.
