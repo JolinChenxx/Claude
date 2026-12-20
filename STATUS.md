@@ -1,4 +1,8 @@
-﻿[2026-12-20 21:29:48 +08:00] T117 X verified complete: MPI PID 70180 exited 0 at 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+[2026-12-20 21:33:29 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Budget t_ns F16/F15 32.49989, changed-cut/after-switch near zero; wall epochs for the restart pair show 29.780/29.886 ns. No imaging or benchmark workers observed.
+T095 WSL L13 crown.log ns X/F/X mC/F mC 662/508/619/340. Host CPU averaged 16.4/64 normalized core equivalents across three samples (25.7%).
+Monitor exit 0. Origin/ws f2756d04. No new actionable event or handoff and no ready T07 card.
+
+[2026-12-20 21:29:48 +08:00] T117 X verified complete: MPI PID 70180 exited 0 at 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 21:25:33 +08:00] Scheduled read-only T094/T095 snapshot. T094 rows and job states unchanged. T095 X_L13 661 ns (PID 1201) and F_L13 507 ns (PID 1202) active. Four listed L12 runs have final rows at 800 ns and no matching processes.
 This pass was limited to scheduled progress monitoring.
@@ -86,9 +90,3 @@ WSL live at the snapshot: X_L13 630 ns (PID 1201), F_L13 487 ns (PID 1202), X_L1
 This scheduled pass was scoped to read-only monitoring, so no ready card was started.
 
 [2026-12-20 15:03:15 +08:00] T117 F16/F15 parents at 41.062/40.230 ns (37892/37824); after-switch/cut 33.769/33.527 ns (34452/25860). No terminal fragments. Added time-weighted RKL winner-face fractions. No launches.
-
-[2026-12-20 15:01:07 +08:00] T117 restart qualification and frozen zero-start runs active on 62 PLUTO ranks. Latest budget.csv t_ns: switch-after/changed-cut 33.49835 each, F16 40.99859, F15 39.99987.
-Host CPU 32.64/64 normalized core equivalents (Windows total sample). Four T095 WSL crown workers at log times 628, 485, 581 and 320 ns (X, F, X mC, F mC). No live imaging or benchmark workers observed.
-Monitor exit 0. No new actionable events or handoffs and no ready T07 card at origin/ws 8c0457ea.
-
-
