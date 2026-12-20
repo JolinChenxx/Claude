@@ -12,3 +12,9 @@ run. The §4 table is pending and this smoke check supplies no gate credit.
 ### Archived ring-11 regression
 
 Using the stored binary64 packet and overlap from frozen writer record 1479, ring 11, reader step 1480, the checker reproduced the frozen energy receipt bitwise. The relative error against the exact rational share was 6.5566938300824374e-12. Direct duration weighting on the same overlap gave relative errors of 5.569947551948778e-17 for mass, 3.57259870109998e-17 for energy and exactly zero for impulse. This is a Python arithmetic regression. The integrated candidate and the full §4 table remain pending.
+
+### H.1 clock and RPL2 wire components
+
+The candidate now has the binary64 interval validity, staged cursor intersection, direct duration share and terminal exhaustion helpers, plus the little-endian codec and an independent Python parser. The wire layout is 60 bytes for the header (`4s I 4s d d 6I Q`: magic, version, ns unit, span, rank, rank count, radial rank count, axial rank count, inclusive/exclusive owned ring bounds, fingerprint), 44 per record (`Q d d d d I`: step, a, b, dt, dt_SI, packet count), and 28 per packet (`I d d d`: ring, mass, energy, impulse). Doubles are binary64. Encoding uses no native structure padding.
+
+The record-1479 Python regression was rerun successfully. The stream and cursor helpers still need integration with LipSource, seal verification, the commit/checkpoint path and the receipt audit. No H.1 candidate executable was built or run, and the registered test table is pending.

@@ -4,9 +4,13 @@ from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
 from math import isfinite
+from struct import Struct
 
 
 LIMIT = Fraction(1, 10**12)
+HEADER = Struct("<4sI4sdd6IQ")
+RECORD = Struct("<QddddI")
+PACKET = Struct("<Iddd")
 
 
 @dataclass(frozen=True)
@@ -15,6 +19,52 @@ class Call:
     left: float
     right: float
     dt: float
+
+
+def read_rpl2(path, rank, ranks, owned, span, unit_seconds):
+    """Read one completed stream, rejecting malformed or incomplete records."""
+    calls = []
+    packets = {}
+    with path.open("rb") as stream:
+        def bytes_for(size):
+            raw = stream.read(size)
+            if len(raw) != size:
+                raise ValueError("short RPL2 field")
+            return raw
+
+        magic, version, unit, start, stop, owner, count, radial, axial, lo, hi, _ = (
+            HEADER.unpack(bytes_for(HEADER.size))
+        )
+        if (
+            (magic, version, unit) != (b"RPL2", 2, b"ns\0\0")
+            or (start, stop) != span
+            or (owner, count, radial, axial) != (rank, ranks, ranks, 1)
+            or (lo, hi) != owned
+            or lo > hi
+        ):
+            raise ValueError("invalid RPL2 header")
+        while raw := stream.read(RECORD.size):
+            if len(raw) != RECORD.size:
+                raise ValueError("trailing RPL2 bytes or short record")
+            step, a, b, dt, dt_si, packet_count = RECORD.unpack(raw)
+            if packet_count > hi - lo or dt_si != dt * unit_seconds:
+                raise ValueError("invalid packet count or physical timestep")
+            rings = {}
+            previous = lo - 1
+            for _ in range(packet_count):
+                ring, mass, energy, impulse = PACKET.unpack(bytes_for(PACKET.size))
+                if (
+                    not previous < ring < hi
+                    or not all(map(isfinite, (mass, energy, impulse)))
+                    or mass <= 0 or energy < 0
+                ):
+                    raise ValueError("invalid RPL2 packet")
+                rings[ring] = (mass, energy, impulse)
+                previous = ring
+            packets[len(calls)] = rings
+            calls.append(Call(step, a, b, dt))
+    validate_partition(calls, start, stop)
+    return calls, packets
 
 
 def validate_partition(calls, start, stop):
