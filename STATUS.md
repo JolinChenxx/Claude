@@ -1,3 +1,7 @@
+[2026-12-20 11:23:11 +08:00] T094/T095 read-only snapshot pushed to ws cba3922e. T094 final rows and exit states are unchanged.
+T095 X_L13 at 611 ns (Rsl, PID 1201, 1,865 warning lines), F_L13 at 472 ns (Rsl, PID 1202, 712 warning lines). The other four requested runs have final rows at 800 ns and no matching process.
+This scheduled pass was limited to monitoring, so no ready card was selected.
+
 [2026-12-20 11:01:13 +08:00] T117 restart qualification and zero-start balances live. Latest budget t_ns is 21.994 after-switch, 21.487 changed-cut, 25.999 F16, 25.999 F15. T118 implementation staged.
 Host CPU 18.38/64 normalized core equivalents (three samples). 62 live Windows PLUTO ranks, four T095 WSL crown workers at log times 609, 471, 563 and 312 ns (X, F, X mC, F mC), and no imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or ready card. T117 and T118 handoffs already acknowledged in origin/ws 3a91d713.
@@ -76,7 +80,3 @@ Monitor exit 0. No new actionable event, handoff, or ready T07 card. origin/ws c
 [2026-12-20 07:28:44 +08:00] T117 X PID 70180 committed frame 86 at 85.500108908 ns step 65232; step 65233 at 85.500391733 ns confirms full step. Latest sampled 86.037509816 ns. Handoff ws 41fa389f, budget archive 24ed5926. 90 ns watch active.
 
 [2026-12-20 07:27:00 +08:00] T117 H observer 20108 mask/identity and balances checked through 38.60904 ns. First switch 44356 matched frozen prefix to 33.12468 ns. ws 1accddd4. Terminal and later restarts pending. X 70180 left untouched.
-
-[2026-12-20 07:23:20 +08:00] T094/T095 read-only snapshot. All 26 T094 crown rows unchanged; range F_L12 and its retry exited 134.
-T095 X_L13 PID 1201 at 596 ns (1796 u.x warnings), F_L13 PID 1202 at 461 ns (675); both Rsl. Four level-12 runs last logged 800 ns and had no matching process.
-Scheduled monitoring pass only. No cards started.
