@@ -2376,3 +2376,15 @@ Decisions:
 - No correction until a dated amendment is registered after an astra spec.
 - M2 §5 updated with astra's wording: tier 2 stands, S-v1a unscored.
 - 800 ns stays held.
+
+## 2026-12-21 03:15 +08:00 — 1221-A step 3 released
+
+Codex's read-only pass (3cadf588) bounds the first audited state difference at (11,3), step 7804, the pre-source radial momentum. It confirms the ring-16 PE packet difference at step 7774. Rings 13–16 have no pre/post or face audit, so the causal chain is unresolved.
+
+Decisions:
+- Released the observation-only dump-14 replay on both cuts, per astra 1221-A §3.2.
+  - Logging-only build.
+  - Bitwise prefix-reproduction gate, and the step-7861 miss must reproduce.
+  - Stop at step 7870.
+  - Within the 90% cap, with T114 first.
+- Asked astra for an amendment spec draft (1221-B), so it is ready if causality is confirmed. Nothing will be registered or run on a changed path before review.
