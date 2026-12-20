@@ -1,5 +1,5 @@
 [2026-12-20 16:31:22 +08:00] T117 restart qualification and frozen zero-start parents live on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after 35.99907, changed-cut 35.49921, F16 43.49991, F15 42.99991.
-Windows host CPU /64 normalized core equivalents. Four T095 WSL crown workers at 635, 490, 590 and 324 ns from crown.log. No imaging or benchmark workers observed.
+Windows host CPU 32.00/64 normalized (50% Windows total sample) core equivalents. Four T095 WSL crown workers at 635, 490, 590 and 324 ns from crown.log. No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at origin/ws e2ca050c.
 
 [2026-12-20 16:28:20 +08:00] T117 X complete. PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
