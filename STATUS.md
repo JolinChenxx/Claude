@@ -1,3 +1,5 @@
+[2026-12-21 05:46:51 +08:00] T117 1221-C review and final 1221-B pushed at 09db7011. Step 3b supports prospective H.2. T118 review boundary before step 4. Item 9 FAIL, 800 ns held. Review only, no jobs launched or changed.
+
 [2026-12-21 05:37:49 +08:00] T117 Step 3b PIDs 73108/27856 exited 0 and both gates passed. Full-bit PE reduction-to-dt chain recorded and handed off. F15/F16 observers 24704/28980 at 30.239/30.491 ns; changed-cut/after-switch 72880/35200 at 42.989/43.280 ns.
 
 [2026-12-21 05:32:58 +08:00] T117 Step 3b cut16 exited 0 at step 7870 (37.332505 ns), prefix gate passed. Cut15 active at 37.294639 ns (epoch log; latest budget t_ns 0 for both cuts). F15/F16 observers at t_ns 29.99995 each; after-switch/changed-cut restarts at 42.99908/42.49913.
@@ -78,5 +80,3 @@ Monitor exit 0. Origin/ws 92e68144. No new actionable event or handoff and no re
 [2026-12-21 01:32:26 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns for F16/F15/switch-after/cut-before 42.99991/42.49956/37.49988/37.49988.
 T095 WSL crown X/F/X mC/F mC at 681/521/640/354 ns. No imaging or benchmark workers observed. Host CPU averaged 16.4/64 normalized core equivalents over three samples.
 Monitor exit 0. Origin/ws 7c5ff09a. No new actionable event or handoff and no ready T07 card.
-
-[2026-12-21 01:29:24 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
