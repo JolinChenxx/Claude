@@ -1,3 +1,5 @@
+﻿[2026-12-20 09:56:50 +08:00] T117 H switch-before PID 44356 verified through 42.674621006 ns, 11634 identical epochs and all 12 available DBLs. ws d2b62372. After-switch and cut still queued; X 70180 untouched.
+
 [2026-12-20 09:30:49 +08:00] T117 X restart and H switch-before live on 32 PLUTO ranks. Latest budget.csv t_ns 85.99982 and 40.99915 ns, respectively.
 Host CPU 6.80/64 normalized core equivalents over three seconds. Four T095 WSL crown workers live, with log times X 604, F 468, X mC 554, F mC 308 ns. No imaging or benchmark workers observed.
 Monitor exit 10 for an unchanged completed H ledger budget (46 ns). No new actionable event, changed handoff, or ready workstation card. origin/ws cd31c8ba.
@@ -84,6 +86,4 @@ Monitor exit 0. No new T115 jobs or ready cards started. Items 3-5 deferred for 
 
 [2026-12-20 05:57:00 +08:00] T117 H matched reader 67308 exited 0 at 46 ns; terminal packet audit passed without straddles. ws 6549f529. Switch restart 44356 and control observer 20108 live; control prefix through 27.10558 ns passed balance limits. X 70180 untouched.
 
-[2026-12-20 05:29:55 +08:00] T117 X restart and H matched reader live on 32 PLUTO ranks. Latest budget.csv t_ns 83.99985 and 42.99908, respectively.
-Host CPU averaged 40.95% (26.21/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
+
