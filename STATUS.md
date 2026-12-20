@@ -1,4 +1,6 @@
-﻿[2026-12-20 10:58:27 +08:00] T117 old-range residence archived. F16/F15 frozen runs at ~26 ns (37892/37824); after-switch/cut at ~20 ns (34452/25860). Per-ring audit, remaining reporting and balances pending. No launches this pass. T114 noon refresh has priority.
+﻿[2026-12-20 10:59:12 +08:00] T117 X watch complete. PID 70180 exited 0 at exactly 90 ns, step 69949, frame 90. Frame 85 and 86 ledgers and terminal outcome already pushed and handed off. T114 noon refresh retains priority. No solver actions this pass.
+
+[2026-12-20 10:58:27 +08:00] T117 old-range residence archived. F16/F15 frozen runs at ~26 ns (37892/37824); after-switch/cut at ~20 ns (34452/25860). Per-ring audit, remaining reporting and balances pending. No launches this pass. T114 noon refresh has priority.
 
 [2026-12-20 10:51:34 +08:00] T117 before-switch exited 0 at 46 ns. After-switch 34452, changed-cut 25860, zero-start F16 37892 and F15 37824 live. T118 passive latch and rational checker core staged. No T118 run before candidate freeze and T114 noon refresh still has priority.
 
@@ -78,9 +80,5 @@ Scheduled monitoring pass only. No cards started.
 [2026-12-20 07:00:26 +08:00] T115: verified published F (-46.50272035 J/m3 on both layouts) and X (PID 58132, exit 0 at 90 ns) handoffs.
 T117 X PID 70180 wall epoch 85.470537 ns. Observer PID 20108 budget 35.49921 ns, switch PID 44356 budget 30.49884 ns.
 T114 threshold refresh published. No T115 jobs started while the noon refresh is pending.
-
-[2026-12-20 07:00:16 +08:00] T117 X restart, H control observer and switch-before restart live on 48 PLUTO ranks. Latest budget.csv t_ns 84.99714, 35.49921 and 30.49884 ns, respectively. Latest sampled X wall epoch 85.46982 ns.
-Host CPU averaged 61.23% (39.18/64 normalized core equivalents). Four T095 WSL crown workers live. No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card. origin/ws 75c77aca.
 
 
