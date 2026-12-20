@@ -300,3 +300,5 @@ The first frozen switch restart PID 44356 matched 8992 phase-1 records through s
 The before-switch frozen restart (PID 44356) matched every one of 10323 consecutive phase-1 records through step 10489 (40.924466831 ns), including all eleven available DBLs through dump 16 byte-for-byte. It remains active. The after-switch and shifted-cut cases are still queued behind its terminal result. The control balance finalizer remains complete with exit 0.
 
 The before-switch restart PID 44356 matched 11634 consecutive phase-1 records through step 11800 (42.674621006 ns), and all twelve available DBLs through dump 17 matched the frozen parent byte-for-byte. Its terminal result and the two queued restart cases remain pending. No additional solver was launched.
+
+The frozen before-switch restart PID 44356 matched 12931 consecutive phase-1 records through step 13097 (44.290832109 ns). All twelve completed DBLs through dump 17 matched the frozen parent. The terminal check and both queued restart cases remain pending.
