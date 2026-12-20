@@ -1,3 +1,5 @@
+﻿[2026-12-20 22:04:48 +08:00] Fresh T117 F16/F15 (34192/4724) at 34.556/34.454 ns, after-switch/cut (35200/72880) at 31.008/30.923 ns. No terminal results. T118 staged committed receipt audit and checker; no candidate build or run.
+
 [2026-12-20 22:02:57 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns F16/F15 34.49999/34.49999, after-switch/cut 30.99840/30.49884. No identifiable imaging or benchmark workers.
 T095 WSL L13 crown.log ns X/F/X mC/F mC 664/509/622/342. Host CPU averaged 33.7/64 normalized core equivalents across three samples (52.7%).
 Monitor exit 0. Origin/ws 5e3e332e. No new actionable event, handoff or ready T07 card.
@@ -87,6 +89,4 @@ Monitor exit 0. No new actionable event or unacknowledged handoff and no ready c
 
 [2026-12-20 15:33:02 +08:00] T117 after-switch/cut 34452/25860 prefix field identity through dump 13 and exact phase-1 identity to 34.590/34.311 ns. F16/F15 parents 37892/37824 at 42.189/41.492 ns. All live. No terminal fragments or launches.
 
-[2026-12-20 15:31:29 +08:00] T117 restart qualification and frozen parents active on 62 Windows PLUTO ranks. Latest budget.csv t_ns: switch-after 34.49899, changed-cut 33.99898, F16 41.99889, F15 40.99859.
-Host CPU sample 28.8/64 normalized core equivalents (45%). Four T095 WSL crown workers at 631, 487, 585 and 321 ns from crown.log. No live imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event or handoff and no ready T07 card at origin/ws c51e9e14.
+
