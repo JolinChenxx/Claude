@@ -84,3 +84,7 @@ The three standalone cases passed. One step versus ten gave a maximum relative r
 The independent checker rejected all 20 injected faults. See H1_isolated/negative.jsonl. Production fatal-path and exclusive-create collision tests are still pending.
 
 The frozen H.1 serial binary rejected a pre-existing replay_0.bin in the independent collision fixture. PID 12348 exited 1 with errno 17 (File exists), preserved the sentinel byte for byte and flushed a terminal replay-init audit row. See H1_isolated/exclusive_create_terminal.csv and exclusive_create_outcome.json.
+
+### Short serial sealed-stream smoke
+
+At 0.002 ns, writer PID 72872 and reader PID 47120 exited 0. The independent checker sealed the writer lanes and receipts. The first seal attempt used a different binary64 unit expression in the fixture runner. With the compiled SI conversion expression, seal creation and reader verification passed. The reader and writer dump index and all DBLs matched bitwise. This smoke does not establish the full active G-6C, shifted read or native split gates.
