@@ -1,4 +1,8 @@
-﻿[2026-12-20 17:03:07 +08:00] T117 handed off D: exhaustion (~6.4 MB free). F16/F15/restart PIDs 37892/37824/34452/25860 all exited on source-audit writes. No terminal qualification, no data deleted, no relaunch.
+[2026-12-20 17:24:23 +08:00] T094/T098 scheduled progress pushed to ws at 10cc4bdb. T094 range rows unchanged, with eight exits at 0 and two at 134. Both progress files include all six requested T095 runs.
+T095 WSL live at the snapshot: X_L13 639 ns (PID 1201), F_L13 494 ns (PID 1202), X_L13_mC 596 ns (PID 6980), F_L13_mC 326 ns (PID 6982). The four monitored L12 runs have final rows at 800 ns and no live process.
+The scheduled pass was scoped to read-only monitoring, so no ready card was started.
+
+[2026-12-20 17:03:07 +08:00] T117 handed off D: exhaustion (~6.4 MB free). F16/F15/restart PIDs 37892/37824/34452/25860 all exited on source-audit writes. No terminal qualification, no data deleted, no relaunch.
 
 [2026-12-20 17:02:06 +08:00] T117 restart qualification and frozen parents: four MPI aborts (code 1) at 16:47 UTC+8. Zero live PLUTO ranks. Last budget.csv t_ns: switch-after 36.49853, changed-cut 35.99907, F16 43.99946, F15 43.49991. Main thread notified.
 T095: four live WSL crown workers; latest crown.log t_ns in X, F, X mC, F mC order: 638, 493, 594, 325. Measured WSL CPU 31.69/64 core equivalents. Windows host counters disagreed. Zero imaging or benchmark workers observed.
@@ -79,7 +83,3 @@ This pass was scoped to read-only progress, so no ready card was started.
 [2026-12-20 13:01:02 +08:00] T117 restart qualification and frozen zero-start runs active on 62 Windows PLUTO ranks. Latest budget t_ns 28.99936 for both restart cuts, 34.99944 for F16 and 34.49999 for F15. T118 H.1 regression recorded, fresh qualification pending.
 Host CPU 5.46/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 619, 478, 573 and 316 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at origin/ws 0e8b7468.
-
-[2026-12-20 12:58:00 +08:00] T117 X monitoring complete. Verified PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. X handoffs already delivered. T114 noon refresh complete. No solver actions.
-
-
