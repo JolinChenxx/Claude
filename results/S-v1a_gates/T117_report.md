@@ -362,3 +362,14 @@ The 14:32 replay-off restart prefixes still matched the frozen parent in all reg
 At 15:31 +08:00 the evolved after-switch DBLs 8–13 and changed-cut DBLs 7–13 matched the frozen parent byte for byte. The exact phase-1 columns matched through step 6144 (34.589632 ns, 5,961 rows) and step 5950 (34.310760 ns, 5,784 rows). Scaled ledger differences were 0 and 6.438e-15, with maximum remap residual 3.691e-16 in both. These are prefix checks only.
 
 At 16:02 +08:00 the zero-start frozen F16 and F15 source ledgers each had a contiguous prefix from step zero with identical step, time and dt across all owners. F16 had 11,727 common calls through 43.1028412 ns and F15 had 11,293 through 42.5437869 ns. Every gas and opposite entry canceled exactly over these prefixes. Full-domain balance and observer identity require the terminal histories and are still pending.
+
+### 17:01 +08:00 infrastructure stop: audit writes on exhausted D:
+
+| Case | MPI PID | Last wall epoch (ns) | Step | First identified source audit write error |
+|---|---:|---:|---:|---|
+| Zero-start F16 frozen | 37892 | 44.494386797 | 12828 | rank 1 cell (11,3) |
+| Zero-start F15 frozen | 37824 | 43.864707401 | 12327 | rank 1 cell (9,3) |
+| After-switch | 34452 | 36.719508041 | 7535 | rank 0 cell (7,98) |
+| Changed-cut | 25860 | 36.235094635 | 7289 | rank 0 cell (6,247) |
+
+Both Scheduler wrappers exited after their first MPI exit 1. The second member in each pair also reports MPI abort code 1 in stdout and a source-audit write rejection in the rank logs. D: had about 6.4 MB free at inspection. Rank-0 terminal numerical counters show zero rejected states, table-edge events, below-range events and retries for all four. This is a shared storage failure, with no numerical acceptance result inferred. Neither F observer launched and neither restart reached 46 ns or emitted a terminal fragment. All raw data was left in place. Recovery needs storage or an approved run volume, and an audit-volume check before relaunch. The frozen stream remains uncertified under the H.1 disposition.
