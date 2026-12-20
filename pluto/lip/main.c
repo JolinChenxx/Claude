@@ -33,6 +33,10 @@
 #include "lip_g.h"
 #if EOS == PVTE_LAW
 #include "lip_glue.h"
+
+#if EOS == PVTE_LAW
+LipReplayStep lip_replay_step;
+#endif
 #endif
 #include "globals.h"
 
@@ -183,7 +187,8 @@ int main (int argc, char *argv[])
          - or max number of steps has been reached
      ------------------------------------------------------ */
 
-    if ((g_time + g_dt) >= runtime.tstop*(1.0 - 1.e-8)) {
+    const int physical_final = (g_time + g_dt) >= runtime.tstop*(1.0 - 1.e-8);
+    if (physical_final) {
       g_dt      = (runtime.tstop - g_time);
       last_step = 1;
     }
@@ -218,6 +223,11 @@ int main (int argc, char *argv[])
        int i,j,k;
        TOT_LOOP(k,j,i) data.flag[k][j][i] = 0;
     }
+    #if EOS == PVTE_LAW
+    lip_replay_step = (LipReplayStep){
+      g_stepNumber, g_time, g_time + g_dt, g_dt, runtime.tstop, physical_final
+    };
+    #endif
     #if FAILSAFE == NO
     err = Integrate (&data, &Dts, grd);
     #elif FAILSAFE == YES

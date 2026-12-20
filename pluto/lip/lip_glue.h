@@ -20,6 +20,14 @@ void   lip_init(void);                                  /* loads lip_tables/{eos
 double lip_T_from_prim(double *v);                      /* K, from (rho, prs, Y) */
 double lip_Y(const double *v);
 void   LipSource(Data *d, double dt, timeStep *Dts, Grid *grid);
+
+typedef struct {
+  long step;
+  double left, right, dt, stop;
+  int physical_final;
+} LipReplayStep;
+
+extern LipReplayStep lip_replay_step;
 void   lip_source_checkpoint(Grid *grid, int index, int restore);
 int    lip_source_audit_site(const Grid *grid, int i, int j);
 int    lip_source_audit_sites_enabled(void);
