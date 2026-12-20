@@ -1,4 +1,8 @@
-﻿[2026-12-20 14:28:04 +08:00] T117 X complete, PID 70180 exit 0 at 90 ns, step 69949, frame 90. Milestones and terminal handoff previously delivered. T114 noon refresh complete. No solver actions.
+[2026-12-20 14:31:51 +08:00] T117 restart qualification and frozen zero-start runs active on 62 PLUTO ranks. Latest budget.csv t_ns: switch-after 32.49954, changed-cut 31.99963, F16 39.49896, F15 38.49930.
+Measured 18.95/64 normalized core equivalents from sampled Windows process CPU time. Four T095 WSL crown workers at 625, 484, 578 and 319 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
+Monitor exit 10 for NO PROGRESS on the archived thin legacy comparison. No new actionable terminal event, handoff or ready card at origin/ws 07cdb3d3. No alert queued.
+
+[2026-12-20 14:28:04 +08:00] T117 X complete, PID 70180 exit 0 at 90 ns, step 69949, frame 90. Milestones and terminal handoff previously delivered. T114 noon refresh complete. No solver actions.
 
 [2026-12-20 14:04:00 +08:00] T117 archived RKL winner-face old-range fractions, sampled subset only. F16/F15 and parallel restarts still live (37892/37824/34452/25860). Await terminal results. No launches this pass.
 
@@ -76,7 +80,3 @@ Monitor exit 0. No new actionable event or ready card. T117 and T118 handoffs al
 [2026-12-20 10:58:27 +08:00] T117 old-range residence archived. F16/F15 frozen runs at ~26 ns (37892/37824); after-switch/cut at ~20 ns (34452/25860). Per-ring audit, remaining reporting and balances pending. No launches this pass. T114 noon refresh has priority.
 
 [2026-12-20 10:51:34 +08:00] T117 before-switch exited 0 at 46 ns. After-switch 34452, changed-cut 25860, zero-start F16 37892 and F15 37824 live. T118 passive latch and rational checker core staged. No T118 run before candidate freeze and T114 noon refresh still has priority.
-
-[2026-12-20 10:46:53 +08:00] T117 1220-B spec c65b919f, SHA-256 prefix 6681b94b8cecdbc7. Awaiting registration. X at 90 ns, H qualification pending, 800 ns held. Design only, no new jobs or cards.
-
-
