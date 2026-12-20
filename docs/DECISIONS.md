@@ -2288,3 +2288,14 @@ rplR2 (be0846f7) aborted at the same point (ring i=4, 29.0591 ns) with zero stra
 - The G-6A-build X restart from dump 33 reached 90 ns at step 70777 (frame 90), wrote dump 36 and exited 0. It ran about 85 h less than the 12-19 10:05 projection: throughput recovered after the frame 85/86 wall changes.
 - It is diagnostic only. The qualifying run is the final-build X (PID 70180), which continues.
 - Amendment H preflight passed, and the frozen diagnostic pair has started (T117).
+
+## 2026-12-20 10:45 — astra 1220-A: X at 90 ns passes; 800 ns stays held
+- X on the frozen build exited 0 at 90 ns and was accepted. It reached 66 RKL stages, so the zero-RHS coverage extends to 66. No rerun.
+- The H control mechanism, Cu transfer and 0–46 ns balance were accepted.
+- Open before release:
+  - the per-PREREG H scope, which requires zero-start moving F16/F15 balances;
+  - per-ring receipt matching;
+  - a 37-ULP replay writer tail. This needs an endpoint-convention amendment, with an astra spec to come first; the frozen writer and reader are not changed in the meantime.
+  - the restarts, which run concurrently;
+  - G-4/G-5D/E reporting.
+- The T117 card gets addendum items 5–10. The 800 ns release needs a separate clearance. S-v1a stays unscored for M2.
