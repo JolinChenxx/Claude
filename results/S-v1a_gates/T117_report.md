@@ -336,3 +336,9 @@ The sealed rank-0 stream SHA matched its manifest. At committed reader step 1480
 T114 noon trigger-b exited 0 and the handoff was consumed. At this pass's check the already-launched F16/F15 parents (37892/37824) were at 33.358/32.926 ns, and the after-switch/changed-cut restarts (34452/25860) were at 28.301/28.169 ns. No job or frozen binary was altered.
 
 **Frozen-stream item 8 disposition (12:35 decision): miss — superseded by H.1.** The ring-11 receipt and 37-ULP tail are distinct findings. The frozen stream remains uncertified and its audit is closed. The selected-receipt checker remains archived. H.1 §5.2 repeats the per-ring audit on a fresh seal. Replay-off items 7, 9 and 10 continue independently.
+
+### 1220-A condensation source ledger
+
+Across 381,488 X owner calls the condensation book removed 1.07650e-14 kg and 2.18465e-7 J from gas. The corresponding totals are 2.94709e-15 kg and 1.15056e-7 J for each F dump-17 layout, and 1.73813e-14 kg and 4.50531e-7 J for the H control. Condensation accounts for 3.77%, 3.19% and 4.34% of the gross sum of booked condensation, wall and radiation gas energy in those three histories, respectively. The opposite entry cancels exactly on every owner row for the reported components. See the archived `condensation_totals.json` and its collector.
+
+These sums establish transfer magnitudes and bookkeeping closure. Attribution specifically to trace Cu outside the old density range and its sensitivity remains open because these rank ledgers integrate over all owner cells. The energy shares above are source ledger fractions. Spatial transport fractions and rarefaction remain open.

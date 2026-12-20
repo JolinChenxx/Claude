@@ -1,0 +1,74 @@
+[
+  {
+    "case": "D:/sim_runs/T117/X_restart_90",
+    "ranks": 16,
+    "owner_calls": 381488,
+    "max_opposite_residual": 0.0,
+    "signed": {
+      "gas_condensation_mass": -1.076504513909154e-14,
+      "gas_condensation_energy": -2.1846540867840464e-07,
+      "gas_wall_energy": -2.7641672471059033e-06,
+      "gas_radiation_energy": -2.806121606330789e-06
+    },
+    "gross": {
+      "gas_condensation_mass": 1.076504513909154e-14,
+      "gas_condensation_energy": 2.1846540867840464e-07,
+      "gas_wall_energy": 2.7641672471059033e-06,
+      "gas_radiation_energy": 2.806121606330789e-06
+    }
+  },
+  {
+    "case": "D:/sim_runs/T117/inherited_f/F_16",
+    "ranks": 16,
+    "owner_calls": 36576,
+    "max_opposite_residual": 0.0,
+    "signed": {
+      "gas_condensation_mass": -2.9470875416739317e-15,
+      "gas_condensation_energy": -1.1505605428537574e-07,
+      "gas_wall_energy": -3.120245378418595e-06,
+      "gas_radiation_energy": -3.6828487186364025e-07
+    },
+    "gross": {
+      "gas_condensation_mass": 2.9470875416739317e-15,
+      "gas_condensation_energy": 1.1505605428537574e-07,
+      "gas_wall_energy": 3.120245378418595e-06,
+      "gas_radiation_energy": 3.6828487186364025e-07
+    }
+  },
+  {
+    "case": "D:/sim_runs/T117/inherited_f/F_15",
+    "ranks": 15,
+    "owner_calls": 34290,
+    "max_opposite_residual": 0.0,
+    "signed": {
+      "gas_condensation_mass": -2.947087541673808e-15,
+      "gas_condensation_energy": -1.1505605428535678e-07,
+      "gas_wall_energy": -3.120245378418338e-06,
+      "gas_radiation_energy": -3.6828487211160353e-07
+    },
+    "gross": {
+      "gas_condensation_mass": 2.947087541673808e-15,
+      "gas_condensation_energy": 1.1505605428535678e-07,
+      "gas_wall_energy": 3.120245378418338e-06,
+      "gas_radiation_energy": 3.6828487211160353e-07
+    }
+  },
+  {
+    "case": "D:/sim_runs/T117/amendment_h/diagnostic_writer_46",
+    "ranks": 16,
+    "owner_calls": 223904,
+    "max_opposite_residual": 0.0,
+    "signed": {
+      "gas_condensation_mass": -1.7381265070449252e-14,
+      "gas_condensation_energy": -4.505310307634305e-07,
+      "gas_wall_energy": -8.474113555917186e-06,
+      "gas_radiation_energy": -1.4636544488620314e-06
+    },
+    "gross": {
+      "gas_condensation_mass": 1.7381265070449252e-14,
+      "gas_condensation_energy": 4.505310307634305e-07,
+      "gas_wall_energy": 8.474630782984623e-06,
+      "gas_radiation_energy": 1.4636544488620314e-06
+    }
+  }
+]
