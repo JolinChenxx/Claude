@@ -1,4 +1,6 @@
-﻿[2026-12-20 21:35:45 +08:00] T117 fresh F16/F15 (34192/4724) live at 32.896/32.687 ns, fresh after-switch/cut (35200/72880) live at 29.861/29.754 ns at check. T118 endpoint stream and staged shares committed; seal, checkpoint and receipt work pending. No solver launches.
+﻿[2026-12-20 22:02:21 +08:00] T117 X terminal verified: PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
+
+[2026-12-20 21:35:45 +08:00] T117 fresh F16/F15 (34192/4724) live at 32.896/32.687 ns, fresh after-switch/cut (35200/72880) live at 29.861/29.754 ns at check. T118 endpoint stream and staged shares committed; seal, checkpoint and receipt work pending. No solver launches.
 
 [2026-12-20 21:33:29 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Budget t_ns F16/F15 32.49989, changed-cut/after-switch near zero; wall epochs for the restart pair show 29.780/29.886 ns. No imaging or benchmark workers observed.
 T095 WSL L13 crown.log ns X/F/X mC/F mC 662/508/619/340. Host CPU averaged 16.4/64 normalized core equivalents across three samples (25.7%).
@@ -86,9 +88,5 @@ Host CPU sample 28.8/64 normalized core equivalents (45%). Four T095 WSL crown w
 Monitor exit 0. No new actionable event or handoff and no ready T07 card at origin/ws c51e9e14.
 
 [2026-12-20 15:29:05 +08:00] Verified T117 X PID 70180 exit 0 at 90 ns, step 69949, frame 90. Both milestones and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
-
-[2026-12-20 15:24:30 +08:00] T094/T098 scheduled progress published on ws at c51e9e14. T094 range rows unchanged: 8 exit 0, 2 exit 134. Both progress files record all six monitored T095 rows, warning counts and process states.
-WSL live at the snapshot: X_L13 630 ns (PID 1201), F_L13 487 ns (PID 1202), X_L13_mC 584 ns (PID 6980), F_L13_mC 321 ns (PID 6982). All four monitored L12 runs end at 800 ns with no live process.
-This scheduled pass was scoped to read-only monitoring, so no ready card was started.
 
 
