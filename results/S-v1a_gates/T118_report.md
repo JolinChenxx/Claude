@@ -50,3 +50,15 @@ The runtime now opens the writer seal at replay.seal and requires its lowercase 
 RPC2 restore checks the stored hydro clock, owner range, stream or seal identity, and receipt and straddle audit hashes and lengths before permitting append. A resumed writer revalidates the exact stream prefix through its checkpoint and a resumed reader derives its unique cursor from the sealed endpoints. The new 244-byte header retains the earlier 100-byte fields, then stores the first step, writer SHA-256, receipt SHA-256, straddle byte length and SHA-256, and reader seal SHA-256. An independent nonzero hydro seed requires explicit LIP_REPLAY_SEED=1 together with LIP_REPLAY_START_NS. The driver verifies replay exhaustion again after hydro, and the receipt log uses round-tripping decimal output to avoid the MinGW short %a representation.
 
 The frozen MPI compiler configuration passed syntax checking for LipSource and the driver. Record 1479 reproduced the frozen receipt miss and passed direct duration weighting. A Python seal smoke accepted a completed committed synthetic packet and rejected a receipt mismatch and exclusive-create collision. Candidate solver builds and the registered integrated/native fixtures have not run yet. Nothing was run at 46 ns.
+
+### T118 isolated H.1 build freeze
+
+The isolated candidate loads solver source from commit `9f9153f6353335dca472a987317f759e518b4a86`, tree `c102ef3080810e5b78fcac67f1b9f1b8e52a9342`, on the T117 base. The [H.1-only diff](T118/H1_isolated/H1.diff) has SHA-256 `3281b312fe07ca6047eefacc23946a5cb66bb1d465ca785ddcf41db84dd5b848`. Task Scheduler compiled with the frozen MinGW-W64 GCC 5.1.0 configuration. The [compiler flags and link commands](T118/H1_isolated/compiler_flags.txt) and [build manifest](T118/H1_isolated/build.json) are archived.
+
+| Executable | Compiler task PID | SHA-256 |
+|---|---:|---|
+| Serial candidate with built-in receipt audit | 70952 | `41df0f7def61becda3a10a7a2abc7d0618d7f4a44b8318bd64b31cce9ac88e2d` |
+| MPI candidate with built-in receipt audit | 68540 | `574d56e5f4392bee6e2083bbff1f30cfe617b10ea74a7d0077be93eb40cfde88` |
+| Production wire and cursor fixture | 72356 | `355406ee633123b918f2ca7ff12fe4245c754ef98467eee427a039a945da4409` |
+
+No separate solver audit derivative is needed for RPL2 receipts. No isolated solver test has run yet. The 46 ns review hold applies.
