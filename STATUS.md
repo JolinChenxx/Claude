@@ -1,3 +1,7 @@
+[2026-12-20 17:31:14 +08:00] T095 L13 crown runs active in WSL. Latest crown.log t_ns (no budget.csv): X 640, F 495, X mC 598, F mC 326.
+Zero live PLUTO ranks, imaging or benchmark workers. WSL measured 32/64 core equivalents (50% across 64 vCPUs); Windows host sample 53%. T117 remains stopped after the reported disk-full aborts; D: free ~5 MB.
+Monitor exit 10 for unchanged T117 budgets. No new actionable event, handoff or ready card at origin/ws 3c654198.
+
 [2026-12-20 17:24:23 +08:00] T094/T098 scheduled progress pushed to ws at 10cc4bdb. T094 range rows unchanged, with eight exits at 0 and two at 134. Both progress files include all six requested T095 runs.
 T095 WSL live at the snapshot: X_L13 639 ns (PID 1201), F_L13 494 ns (PID 1202), X_L13_mC 596 ns (PID 6980), F_L13_mC 326 ns (PID 6982). The four monitored L12 runs have final rows at 800 ns and no live process.
 The scheduled pass was scoped to read-only monitoring, so no ready card was started.
@@ -79,7 +83,3 @@ This pass was scoped to read-only progress, so no ready card was started.
 [2026-12-20 13:09:29 +08:00] T114 item 6 W2 delivered. X L13 covers 528 ns, F L13 log ends 316 ns with last W2 VOF frame 280 ns. All four runs used unchanged W2 code. No solver launches.
 
 [2026-12-20 13:03:36 +08:00] T117 condensation source totals archived. F16/F15 parents and after-switch/changed-cut restarts still live (37892/37824/34452/25860). No terminal fragments or new launches. Frozen item 8 closed under H.1.
-
-[2026-12-20 13:01:02 +08:00] T117 restart qualification and frozen zero-start runs active on 62 Windows PLUTO ranks. Latest budget t_ns 28.99936 for both restart cuts, 34.99944 for F16 and 34.49999 for F15. T118 H.1 regression recorded, fresh qualification pending.
-Host CPU 5.46/64 normalized core equivalents (three samples). Four T095 WSL crown workers at log times 619, 478, 573 and 316 ns (X, F, X mC, F mC). No imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, unacknowledged handoff or ready card at origin/ws 0e8b7468.
