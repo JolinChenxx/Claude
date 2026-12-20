@@ -1,3 +1,6 @@
+[2026-12-21 05:23:05 +08:00] T094/T095 scheduled read-only snapshot. All 26 T094 runs have exit codes. T095 X_L13 at 698 ns (Rsl / 1201), F_L13 at 534 ns (Rsl / 1202). The other four monitored runs are at 800 ns with no matching process.
+The scheduled pass covered progress reporting only. No cards were started.
+
 [2026-12-21 05:05:42 +08:00] T117 Step 3b MPI 73108/27856 matched partial exact prefixes through 6793/6781. F observers 24704/28980 match own frozen parents through 2416/2460 and DBL 11. Restarts 72880/35200 are still active. No terminal gate or new handoff.
 
 [2026-12-21 05:05:17 +08:00] T117 Step 3b and F observers and restart comparisons running. 93 native PLUTO ranks and four T095 WSL solvers. Host CPU 30.1/64 normalized core equivalents (one Windows sample). No imaging or benchmark workers observed.
@@ -78,5 +81,3 @@ T095 WSL2: X_L13 681 ns (Rsl / 1201, 2011 warnings), F_L13 520 ns (Rsl / 1202, 7
 [2026-12-21 01:02:06 +08:00] T117 replay-off qualification active, 62 native PLUTO ranks. Latest budget t_ns F16/F15/switch-after/cut-before 41.99889/41.49972/36.49853/36.49853. T118 exact replay checkpoint prefix validation committed.
 T095 WSL crown X/F/X mC/F mC at 679/519/638/353 ns. No imaging or benchmark workers observed. Host CPU sampled at 0.0/64 normalized core equivalents (0%).
 Monitor exit 0. Origin/ws 8430c3e8. No new actionable event or handoff and no ready T07 card.
-
-[2026-12-21 00:59:20 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
