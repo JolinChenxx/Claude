@@ -1,3 +1,7 @@
+[2026-12-21 07:02:53 +08:00] T117 observer and restart comparisons active with 62 native PLUTO ranks. Four T095 WSL solvers. Host CPU averaged 32.2/64 normalized core equivalents over three samples. No imaging or benchmark workers observed. T114 07:00 snapshot recorded. T118 rounding archived and T119 awaits H.1 gates.
+T117 budget t_ns for F15/F16 observers 34.99944/35.49928. Switch-after and changed-cut budgets show 0, with wall logs at 45.68219/45.31204 ns. T095 X/F/X mC/F mC at 705/542/667/372 ns in crown.log.
+Fetched ws c6640c9b. No ready T07 card or new handoff. Monitor exit 0.
+
 [2026-12-21 06:35:30 +08:00] T117 Step 3b already handed off. Fresh F15/F16 observers 24704/28980 at 33.780/34.114 ns. Changed-cut 72880 at 44.339 ns diagnostic only; after-switch 35200 at 44.633 ns.
 T118 standalone rounding passed. T114 07:00 refresh remains first when due.
 
@@ -82,5 +86,3 @@ Monitor exit 0. Fetched ws b6312be4. Notified main thread of T117-1221A-addendum
 [2026-12-21 02:32:39 +08:00] T117 replay-off qualification active with 62 native PLUTO ranks. Latest budget t_ns for F16/F15/switch-after/cut-before 44.49869/43.99946/38.99958/38.49951.
 T095 WSL crown X/F/X mC/F mC at 686/524/647/358 ns from crown.log. No imaging or benchmark workers observed. Host CPU averaged 18.9/64 normalized core equivalents over three samples.
 Monitor exit 0. Fetched ws 49478b1e. No new actionable event or handoff and no ready T07 card.
-
-[2026-12-21 02:31:00 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
