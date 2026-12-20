@@ -1,1 +1,0 @@
-[1221-E](../../results/M2_1221/astra_1221E_final_check.md) clears hero v3 and the H.2 wording. Apply the remaining §§1/4/6 text corrections before delivery. [1221-D §5](../../results/M2_1221/astra_1221D_hero_review.md#L70) contains the trigger-c checks and replacement wording.

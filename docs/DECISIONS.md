@@ -2454,3 +2454,12 @@ Sequencing per 1221-C §2:
 - astra review before any 46 ns work.
 
 Issued handoff/to_codex/T119-H2-source-sums.md. T114 and M2 have priority until 12:00. Item 9 (frozen) stays FAIL. 800 ns held. M2 tier 2 unchanged, S-v1a unscored.
+
+## 2026-12-21 08:30 +08:00 — M2 hero v3 cleared (astra 1221-D/E)
+
+astra 1221-D asked for revisions to hero v2:
+- (b) showed unshifted absolute pressure as "applied load";
+- (e) overstated evaporation exclusion and attributed 114% to the wrong run;
+- clocks, shock proxy, cold-core wording and arrow clipping needed fixes.
+
+Hero v3 (hero_L13_v3.png) applies all of these. astra 1221-E cleared v3 and the H.2 wording, then requested text corrections in §§1/4/6, which are now applied with astra's wording. M2 is ready for delivery.
