@@ -148,7 +148,13 @@ def read_receipt_audit(path, owned, unit_seconds):
                 a, b, dt, time_si, dt_si, point = map(
                     float.fromhex, (a, b, dt, time_si, dt_si, point)
                 )
-                if time_si != a * unit_seconds or dt_si != dt * unit_seconds:
+                if (
+                    not all(map(isfinite, (a, b, dt, time_si, dt_si, point)))
+                    or dt_si <= 0
+                    or SPAN.pack(time_si, dt_si) != SPAN.pack(a * unit_seconds, dt * unit_seconds)
+                    or int(cursor) < 0
+                    or int(count) < 0
+                ):
                     raise ValueError("physical source clock mismatch")
                 active = (Call(step, a, b, dt), int(cursor), point, int(count))
                 pending_shares, pending_receipts = [], {}
@@ -158,9 +164,19 @@ def read_receipt_audit(path, owned, unit_seconds):
                 raise ValueError("unexpected audit step")
             if tag == "share" and not source_committed:
                 _, index, ring, destination, lo, hi, *triple = fields
-                key = (int(index), step, int(ring), Fraction(float.fromhex(lo)),
+                ring, destination = int(ring), int(destination)
+                amounts = tuple(map(float.fromhex, triple))
+                if (
+                    len(amounts) != 3
+                    or not all(map(isfinite, amounts))
+                    or not owned[0] <= ring < owned[1]
+                    or destination < 0
+                    or int(index) < 0
+                ):
+                    raise ValueError("invalid overlap receipt")
+                key = (int(index), step, ring, Fraction(float.fromhex(lo)),
                        Fraction(float.fromhex(hi)))
-                pending_shares.append((key, int(destination), tuple(map(float.fromhex, triple))))
+                pending_shares.append((key, destination, amounts))
             elif tag == "receipt" and not source_committed:
                 _, ring, destination, volume, *values = fields
                 ring, destination = int(ring), int(destination)
@@ -168,7 +184,12 @@ def read_receipt_audit(path, owned, unit_seconds):
                     raise ValueError("duplicate or out-of-range receipt")
                 volume = Fraction(float.fromhex(volume))
                 density = tuple(Fraction(float.fromhex(value)) for value in values)
-                if volume < 0 or (destination < 0 and (volume or any(density))):
+                if (
+                    len(density) != 3
+                    or destination < -1
+                    or (destination == -1 and (volume or any(density)))
+                    or (destination >= 0 and volume <= 0)
+                ):
                     raise ValueError("invalid zero or active destination receipt")
                 pending_receipts[ring] = (destination, tuple(value * volume for value in density))
             elif tag == "source_commit" and not source_committed and len(fields) == 1:
