@@ -30,3 +30,13 @@ This card is rendering and measurement only. No new mechanisms. Use no parameter
 - T112 dryX_mC_G (PID 69836) keeps running. Leave it alone. It is the control for whether G-5 caused the 84.066 ns X failure.
 - Do not delete data. Do not launch any S-v1a 800 ns run.
 - If the network drops, launch the jobs first and push afterwards in a retry loop.
+
+## Addendum 2026-12-20 13:10 +08:00: item 6, W2 refresh on L13 (measurement only)
+
+6. Rerun scripts/w2_budget.py **unchanged**, with the PREREG W2 amendment-1 settings as in results/T105/NOTES.md (amendment-1 section). Use the same it15 gas snapshots and bounds (K_up, S_lo, S_up). Run it on X_L13_mC and F_L13_mC over whatever VOF range each covers at run time. Also rerun X_L12_mC and F_L11_mC as unchanged references, checking that they reproduce T105.
+   - Write results/T114/w2/{X_L13_mC,F_L13_mC}/*.json and results/T114/w2/W2_L13.md.
+   - Use the same tables as T105 amendment 1: energy-limited evaporated mass by bound, the leading-liquid δ, the E-kill status, the exchange-omission check and the Cu-branch trigger.
+   - If an L13 run does not reach solver 528 ns, report its last covered time and give "n/a (ends at t)" for the 528 ns entries. Do not extrapolate.
+   - No new parameters, no changes to the bounds, no new mechanism.
+
+**Need by:** 2026-12-21 08:00 +08:00. This comes after any T117 hand-off in progress, but before T118 steps 2–3. It is light CPU. Hand off to handoff/to_claude/T114.md when done.
