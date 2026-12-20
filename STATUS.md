@@ -1,3 +1,5 @@
+[2026-12-21 03:29:49 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
+
 [2026-12-21 03:14:53 +08:00] T117 1221-B draft pushed at 285e9ba5. Step 3 evidence and prospective H.1 comparator review pending. Item 9 FAIL, 800 ns held. Spec-only request, no launches or changes to running work.
 
 [2026-12-21 03:06:22 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
@@ -80,7 +82,3 @@ T114 noon snapshot is archived. No solver action on this X monitoring pass.
 
 [2026-12-20 22:33:59 +08:00] T117 fresh dispatcher active. Last wall epochs F16 35.698 ns (34192), F15 35.558 ns (4724), after-switch 32.285 ns (35200), changed-cut 32.215 ns (72880).
 No terminal outcomes. T118 independent checkpoint cursor smoke and record-1479 regression passed. Candidate qualification remains pending.
-
-[2026-12-20 22:32:10 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns F16/F15/after-switch/changed-cut 35.49928/35.49928/31.99963/31.99963. No imaging or benchmark workers observed.
-Host CPU averaged 31.4/64 normalized core equivalents over three samples. T118 receipt integration staged.
-Monitor exit 0. Origin/ws 2e6443c7. No new actionable event or handoff and no ready T07 card.
