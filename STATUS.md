@@ -1,3 +1,6 @@
+[2026-12-21 01:23:44 +08:00] T094/T098 scheduled read-only snapshot. T094 range: 10 terminal jobs, 8 with exit 0. All 26 T094 crown.log rows recorded.
+T095 WSL2: X_L13 681 ns (Rsl / 1201, 2011 warnings), F_L13 520 ns (Rsl / 1202, 743 warnings), X_L12_rg05 800 ns (absent, 104 warnings), X_L12_rg2 800 ns (absent, 0 warnings), X_L12_as5 800 ns (absent, 0 warnings), F_L12_as5 800 ns (absent, 2 warnings).
+
 [2026-12-21 01:04:32 +08:00] T117 fresh F16/F15 at 42.428/41.947 ns (34192/4724); after-switch/changed-cut at 36.955/36.786 ns (35200/72880). No terminal outcomes. T118 receipt parser smoke passed; native restore and candidate tests pending.
 
 [2026-12-21 01:02:06 +08:00] T117 replay-off qualification active, 62 native PLUTO ranks. Latest budget t_ns F16/F15/switch-after/cut-before 41.99889/41.49972/36.49853/36.49853. T118 exact replay checkpoint prefix validation committed.
@@ -82,5 +85,3 @@ Monitor exit 0. Origin/ws 60210cb2. No new actionable event, handoff or ready T0
 [2026-12-20 20:31:40 +08:00] T117 replay-off 1220-E restart pair active (31 PLUTO ranks). Latest budget t_ns: cut_before_parallel 18.97691, switch_after_parallel 19.48820. No imaging or benchmark workers observed.
 T095 four WSL L13 crown runs. Latest crown.log ns: X 657, F 505, X mC 613, F mC 337. Host CPU averaged 30.9/64 normalized core equivalents (48.3%).
 Monitor exit 0. Origin/ws b40d5746. No new actionable event, handoff or ready T07 card.
-
-[2026-12-20 20:26:01 +08:00] T117 1220-E cleanup 7c963188. D: 2,484.479 GB free, net +1,843.274 GB. Frozen binaries and H seal verified. Prior 20:02 monitor X/F mC 610/335 ns. No guest access or job launches under the hold.
