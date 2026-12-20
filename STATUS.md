@@ -1,3 +1,5 @@
+[2026-12-21 01:59:39 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
+
 [2026-12-21 01:34:28 +08:00] T117 fresh F16/F15 at 43.229/42.770 ns (34192/4724); after-switch/changed-cut at 37.744/37.579 ns (35200/72880). No terminal outcomes. T118 MPI syntax check passed; native restore and registered tests pending.
 
 [2026-12-21 01:32:26 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns for F16/F15/switch-after/cut-before 42.99991/42.49956/37.49988/37.49988.
@@ -83,5 +85,3 @@ This pass was limited to scheduled progress monitoring.
 [2026-12-20 21:02:28 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns: F16/F15 29.99995, changed-cut 27.99917, after-switch 28.49848. No imaging or benchmark workers observed.
 T095 four WSL L13 crown runs, latest crown.log ns: X 659, F 506, X mC 616, F mC 339. Host CPU averaged 56.5/64 normalized core equivalents over 3 s.
 Monitor exit 0. Origin/ws 60210cb2. No new actionable event, handoff or ready T07 card.
-
-[2026-12-20 20:58:44 +08:00] T117 X PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
