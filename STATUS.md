@@ -1,3 +1,5 @@
+[2026-12-21 01:34:28 +08:00] T117 fresh F16/F15 at 43.229/42.770 ns (34192/4724); after-switch/changed-cut at 37.744/37.579 ns (35200/72880). No terminal outcomes. T118 MPI syntax check passed; native restore and registered tests pending.
+
 [2026-12-21 01:32:26 +08:00] T117 replay-off qualification active with 62 PLUTO ranks. Latest budget t_ns for F16/F15/switch-after/cut-before 42.99991/42.49956/37.49988/37.49988.
 T095 WSL crown X/F/X mC/F mC at 681/521/640/354 ns. No imaging or benchmark workers observed. Host CPU averaged 16.4/64 normalized core equivalents over three samples.
 Monitor exit 0. Origin/ws 7c5ff09a. No new actionable event or handoff and no ready T07 card.
@@ -83,5 +85,3 @@ T095 four WSL L13 crown runs, latest crown.log ns: X 659, F 506, X mC 616, F mC 
 Monitor exit 0. Origin/ws 60210cb2. No new actionable event, handoff or ready T07 card.
 
 [2026-12-20 20:58:44 +08:00] T117 X PID 70180 exit 0 at exactly 90 ns, step 69949, frame 90. Both milestone ledgers and terminal handoff already delivered. T114 noon refresh complete. No solver actions.
-
-[2026-12-20 20:34:40 +08:00] Fresh T117 dispatcher live: F16 34192, F15 4724, after-switch 35200, changed-cut 72880. No terminal evidence. T118 RPL2 lane reader staged; integration remains pending. No new solver launches.
