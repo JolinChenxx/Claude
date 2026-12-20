@@ -1,3 +1,7 @@
+[2026-12-21 07:32:43 +08:00] T117 F15/F16 observers active at budget t_ns 38.99892/39.49896 with 31 native PLUTO ranks. T095 has four live WSL solvers at 707/549/669/374 ns from crown.log (X/F/X mC/F mC).
+Host CPU snapshot 52% (33.3/64 normalized core equivalents). No imaging or benchmark workers observed.
+Fetched ws 6984c24e. Monitor exit 0. No new actionable event, changed handoff, or ready T07 card.
+
 [2026-12-21 07:23:19 +08:00] T094/T098 scheduled read-only snapshot pushed at 6984c24e. All 26 T094 runs have exit codes. T095 X_L13 at 707 ns (Rsl / 1201), F_L13 at 547 ns (Rsl / 1202). The other four monitored T095 runs have 800 ns final rows and no matching process.
 This pass was scoped to the scheduled progress snapshot.
 
@@ -81,7 +85,3 @@ Scheduled observation only. No cards started.
 [2026-12-21 03:06:22 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
 
 [2026-12-21 03:05:11 +08:00] T117 read-only changed-cut diagnosis handed off at 3cadf588. PID 72880 stays diagnostic to 46 ns. Existing dispatcher continues; no new solver launched. Continuation updated to 1221-A; T114 07:00 refresh retains priority.
-
-[2026-12-21 03:04:16 +08:00] T117 replay-off, 62 native PLUTO ranks. Budget t_ns for F16/F15/switch-after/cut-before 45.49990/44.49869/39.49877/38.99958. Changed-cut is diagnostic-only. The 800 ns campaign stays held.
-T095 WSL X/F/X mC/F mC at 689/526/649/359 ns from crown.log. No imaging or benchmark workers observed. Host CPU averaged 50.1/64 normalized core equivalents over three samples.
-Monitor exit 0. Fetched ws b6312be4. Notified main thread of T117-1221A-addendum. No ready T07 card.
