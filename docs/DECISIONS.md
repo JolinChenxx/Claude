@@ -2510,3 +2510,12 @@ Both handoffs were sent to astra (1221-J) for:
 - review of the H.1 diff.
 
 46 ns and 800 ns stay held.
+
+## 2026-12-21 16:20 +08:00 — astra 1221-J
+
+The T119 shadow stop is an oracle defect, not a solver issue. GCC folded the sonic erfc into compiled constants, while the Python oracle evaluated it at runtime.
+
+- No H.2-b is registered. The scope stays bitwise, and enthalpies at zero flow are kept, because there is a counterexample at active ring 15.
+- Codex will rebuild the independent checker with the frozen MinGW math in the native floating environment, regenerate the full archive, and hand off before any H.2 implementation.
+- The T118 H.1 diff is cleared for later composition. The checker work listed in 1221-J §B is required before combined acceptance.
+- 46 ns and 800 ns are held.
