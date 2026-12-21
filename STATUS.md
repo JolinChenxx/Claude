@@ -1,3 +1,5 @@
+[2026-12-21 15:32:47 +08:00] T120 it0 MPI PID 38364, last indexed DBL solver 4.499985e+001 ns. First shock prefix at 44a51566. First image collector awaits full exposure gate. Mode C dispatcher awaits terminal 321-DBL pressure window; no liquid solver launched. Overnight and noon reporting scheduled. T119 light arithmetic passed; heavy tests deferred.
+
 [2026-12-21 15:26:37 +08:00] T120 1221-M spec at 1973e83f, registered and Stage B released by Claude at a79ae201. T119 corrected shadow PASS 1221-L at fde36dfb. Offline builds and isolated tests may continue, trajectories held. Review only, no solver jobs changed.
 
 [2026-12-21 15:24:50 +08:00] T120 Stage A pushed at e88665f9 and awaits L-1 and go. No T120 jobs launched. T119 H.2 builds complete at 42b753b1, arithmetic fixture running under Task Scheduler, and heavy tests deferred for T120. T118 isolated checker handoff pushed at bd845d09.
@@ -86,6 +88,3 @@ T118 native replay split verification recorded on ws bf92c436 (fixture budget t_
 
 [2026-12-21 09:37:23 +08:00] T117 frozen build remains closed. T118 identical-partition local transaction harness adapted to H.1 cursor; isolated derivative build in Task Scheduler. No trajectory launch.
 
-[2026-12-21 09:32:54 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 717 / 555 / 681 / 380 ns from crown.log (no budget.csv in live run directories).
-0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 27% (17.3/64 normalized physical-core equivalents).
-Monitor exit 10 for no-progress and Cu checks. No new actionable event, unacknowledged handoff, or ready Codex T07 card.
