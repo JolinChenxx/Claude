@@ -34,8 +34,8 @@ EXP_RISE = (293.3, 344.0)  # digitized OLS 130-440 ns; published
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); a = ap.parse_args(argv)
     ps.apply()
-    fig = plt.figure(figsize=(ps.DOUBLE, 70 * ps.MM))
-    axA = fig.add_axes([0.065, 0.15, 0.42, 0.72])
+    fig = plt.figure(figsize=(ps.DOUBLE, 84 * ps.MM))
+    axA = fig.add_axes([0.065, 0.30, 0.42, 0.62])
     rows = [l for l in open(REPO / "data/exp/paper/spatter_top_fig4e1.csv") if l.strip() and not l.startswith("#")][1:]
     e = np.array([[float(v) for v in r.split(",")[:2]] for r in rows]); e = e[e[:, 0] <= 800]
     for lab, (path, sc, lv) in RUNS.items():
@@ -47,28 +47,28 @@ def main(argv=None):
     axA.legend(ncol=2, loc="upper left", handlelength=2.4, columnspacing=1.0)
     for x0, x1 in ((130, 440), (480, 640)):
         axA.axvspan(x0, x1, color="0.92", zorder=0, lw=0)
-    axA.text(285, 4, "rise window", ha="center", fontsize=5.8, color="0.4")
-    axA.text(560, 4, "plateau", ha="center", fontsize=5.8, color="0.4")
+    axA.text(285, 4, "rise window", ha="center", fontsize=6, color="0.4")
+    axA.text(560, 4, "plateau", ha="center", fontsize=6, color="0.4")
     ps.panel_label(axA, "a", x=-0.13, y=1.05)
 
     names = ["rise speed\n130–440 ns (m/s)", "RMSE\n90–640 ns (µm)", "plateau slope\n480–640 ns (m/s)", "plateau residual\n(µm)"]
     x0 = 0.56; w = 0.095; gap = 0.018
     for j, nm in enumerate(names):
-        ax = fig.add_axes([x0 + j * (w + gap), 0.2, w, 0.61])
+        ax = fig.add_axes([x0 + j * (w + gap), 0.30, w, 0.55])
         for i, (lab, vals) in enumerate(MET.items()):
             sc, lv = lab.split("_")
             v = vals[j]
             y = i
             if v is None:
                 ax.text(0.5, y, "n/a", transform=ax.get_yaxis_transform(), ha="center", va="center",
-                        fontsize=5.5, color="0.55")
+                        fontsize=6, color="0.55")
                 continue
             ax.plot([v], [y], marker="o", ms=3.6, color=ps.COL[sc], mfc=ps.COL[sc] if lv == "L13" else "white", mew=0.9)
         if j == 0:
             for vexp, lsx in zip(EXP_RISE, ("-", ":")):
                 ax.axvline(vexp, color="k", lw=0.8, ls=lsx)
-            ax.text(EXP_RISE[0] - 6, -0.25, "293", fontsize=4.8, ha="right", va="center")
-            ax.text(EXP_RISE[1] + 6, -0.25, "344", fontsize=4.8, ha="left", va="center")
+            ax.text(EXP_RISE[0] - 6, -0.25, "293", fontsize=6, ha="right", va="center")
+            ax.text(EXP_RISE[1] + 6, -0.25, "344", fontsize=6, ha="left", va="center")
         if j == 3:
             ax.axvline(0, color="0.5", lw=0.6)
         ax.set_ylim(len(MET) - 0.5, -0.6)
@@ -76,12 +76,16 @@ def main(argv=None):
         pad = 0.12 * (max(vv) - min(vv)); ax.set_xlim(min(vv) - pad, max(vv) + pad)
         ax.set_yticks(range(len(MET)))
         ax.set_yticklabels([l.replace("_", " ") for l in MET] if j == 0 else [])
-        ax.set_title(nm, fontsize=5.8, pad=3)
+        ax.set_title(nm, fontsize=6, pad=3)
         ax.tick_params(axis="x", labelsize=5.8)
         if j == 0:
             ps.panel_label(ax, "b", x=-0.75, y=1.17)
-    fig.text(0.545, 0.005, "Open: L11/L12; filled: L13. n/a: registered window not covered (F L12 unstable\nat 234 ns; F L13 log ends at 344 ns). Experiment values exist only for the rise\nspeed: digitized OLS 293 m/s (solid line), published 344 m/s (dotted line).", fontsize=5.6,
-             color="0.35")
+    fig.text(0.065, 0.015,
+             "Open symbols: L11/L12; filled: L13. n/a: the registered window is not covered (F L12 became unstable at 234 ns; the archived F L13 log ends at 344 ns).\n"
+             "Vertical references apply only to the rise speed (digitised OLS 293.3 m/s, solid; published 344 m/s, dotted). RMSE uses the Fig. 4e1 heights;\n"
+             "plateau residual = mean H$_{any}$ over 480–640 ns minus 160 µm. Late X heights remain grid-sensitive (L12 vs L13); the L11 H$_{any}$ flicker\n"
+             "(fragments appearing and vanishing) is present in the log and is plotted unsmoothed. Experiment clock = solver − 28 ns.",
+             fontsize=6, color="0.3", va="bottom")
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(a.out); fig.savefig(Path(a.out).with_suffix(".png"), dpi=300)
     print("wrote", a.out)

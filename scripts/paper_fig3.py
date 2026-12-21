@@ -75,7 +75,7 @@ def panel(ax, S, r0, r1, z0, z1, qstep, um_per_100, title, outside=True):
     ax.quiver(R0[m], Z0[m], U[m], V[m], **qk)
     kx, ky = r0 + 0.05 * (r1 - r0), z1 - 0.08 * (z1 - z0)
     ax.quiver([kx], [ky], [100.0], [0.0], **qk)
-    ax.text(kx, ky + 0.025 * (z1 - z0), "100 m/s", fontsize=5.5, color="0.2")
+    ax.text(kx, ky + 0.025 * (z1 - z0), "100 m/s", fontsize=6, color="0.2")
     ax.set_xlim(r0, r1); ax.set_ylim(z0, z1); ax.set_aspect("equal")
     ax.set_title(title, fontsize=6.8, loc="left", pad=2)
     if outside:
@@ -83,7 +83,7 @@ def panel(ax, S, r0, r1, z0, z1, qstep, um_per_100, title, outside=True):
         if out:
             j = max(range(len(out)), key=lambda q: out[q][1])
             ax.text(0.97, 0.03, f"+{len(out)} outside view", transform=ax.transAxes, ha="right", va="bottom",
-                    fontsize=5, color="w", zorder=7)
+                    fontsize=6, color="w", zorder=7)
             NOTES.append(f"- {S['run']} {S['kk'] - ps.OFF:.0f} ns, view r {r0}–{r1}, z {z0}–{z1} µm: {len(out)} f > 0.5 regions "
                          f"outside the view within the export window (r ≤ {F['rwin']:.0f} µm); highest top z ≈ {out[j][1]:.1f} µm "
                          f"at r ≈ {0.5 * (out[j][2] + out[j][3]):.1f} µm")
@@ -123,16 +123,28 @@ def main(argv=None):
     ax = ax_mm(146, 12, 26, 0, 40, -8, 126)
     panel(ax, Fp, 0, 40, -8, 126, 24, 6.0, f"F, t = {Fp['kk'] - ps.OFF:.0f} ns")
     ax.set_xlabel("r (µm)", labelpad=1); ps.panel_label(ax, "c", x=-0.2, y=1.06)
+    ax.axhline(112, color="0.3", lw=0.5, ls=":", zorder=6)
+    ax.text(39, 110, "0.5 µm samples above\nthe dotted line; raster\ntop 111.8 µm, native\nH$_{any}$ 123.5 µm", fontsize=6, ha="right", va="top", color="0.2", zorder=7)
     # colour keys
-    c1 = fig.add_axes([101 * ps.MM / W, 50 * ps.MM / Hh, 34 * ps.MM / W, 2.2 * ps.MM / Hh])
-    c2 = fig.add_axes([101 * ps.MM / W, 36 * ps.MM / Hh, 34 * ps.MM / W, 2.2 * ps.MM / Hh])
+    c1 = fig.add_axes([101 * ps.MM / W, 54 * ps.MM / Hh, 34 * ps.MM / W, 2.2 * ps.MM / Hh])
+    c2 = fig.add_axes([101 * ps.MM / W, 40 * ps.MM / Hh, 34 * ps.MM / W, 2.2 * ps.MM / Hh])
     cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=VN, cmap=LCM2), cax=c1, orientation="horizontal", extend="max")
     cb.set_ticks([0, 100, 200, 300]); cb.set_ticklabels(["0", "100", "200", "≥300"]); cb.set_label("liquid |u| (m/s)", labelpad=1)
     cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=PN, cmap=GCM), cax=c2, orientation="horizontal", extend="both")
     cb.set_ticks([0.1, 0.3, 1.0]); cb.set_ticklabels(["≤0.1", "0.3", "≥1"]); cb.minorticks_off(); cb.set_label("it15 gas p (MPa)", labelpad=1)
-    fig.text(101 * ps.MM / W, 27 * ps.MM / Hh, "VOF field snapshots (0.125 µm),\nX/F L13 mode C. Gas: one-way\nit15 reference (illustrative).",
-             fontsize=5.4, va="top", color="0.2")
-    cap = ["Fig. 3 data notes (for the caption):"] + [
+    fig.text(101 * ps.MM / W, 26 * ps.MM / Hh, "VOF snapshots, X/F L13 mode C\n(shared X pool); 0.125 µm near\nsamples on a 0.0625 µm raster.\n"
+             "Gas: illustrative it15 p shifted\nby D_P (one-way reference).",
+             fontsize=6, va="top", color="0.2")
+    cap = ["Fig. 3 data notes (for the caption):",
+           "- Liquid: Basilisk full-field snapshots (near samples 0.125 µm; far samples 0.5 µm above z = 112 µm or beyond r = 128 µm), "
+           "shown on a 0.0625 µm nearest-cell raster. X and F share the X melt pool; F applies the F wall pressure (PREREG scenario).",
+           "- '+N outside view' counts connected f > 0.5 regions lying wholly outside the panel view within each export window; "
+           "they are not native piece counts.",
+           "- X 502 ns: the highest liquid inside the view is at 39.6 µm; the full sampled top is 91.2 µm near r = 122.8 µm (outside the view).",
+           "- F 302 ns: above z = 112 µm only 0.5 µm far samples exist; the raster top at f > 0.5 is 111.84 µm versus native H_any 123.53 µm, "
+           "so the jet tip is undersampled in panel c.",
+           "- Gas background: illustrative absolute it15 pressure shifted by D_P into the liquid frame; one-way (the gas does not see the liquid); "
+           "white = no gas sample (incl. it15 ring-wall stencils). The planned face-drive panel (d) is not included in this draft."] + [
         f"- {S['run']} {S['kk'] - ps.OFF:.0f} ns (solver {S['kk']}): it15 gas {S['dd']['t_ns'] - ps.OFF:.1f} ns, D_P = {S['DP']:.3f} µm"
         for S in X + [Fp]] + NOTES
     Path(a.out).with_suffix(".notes.md").write_text("\n".join(cap) + "\n", encoding="utf-8")

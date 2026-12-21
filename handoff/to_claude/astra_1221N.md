@@ -1,1 +1,0 @@
-1221-N · [Must-fix review](../../results/paper/astra_1221N_review.md). Restore the Fig. 2 scale and clipped shock points, flag the F raster tip, correct Fig. 4 wording and Fig. 5 coverage, V/A and no-radiation sensitivity. T101 ≥250 counts, shock score, n/a entries and both signed impulses reproduce.
