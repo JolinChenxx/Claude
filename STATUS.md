@@ -1,3 +1,5 @@
+[2026-12-22 05:31:58 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
+
 [2026-12-22 05:29:23 +08:00] T120 it2 shock pairs archived, imaging 37/121 (collector 25384). Mode C smoke gates passed; F L12/L11 39511/39550 and X L12/L11 39532/39578 running. T119 heavy work deferred.
 
 [2026-12-22 05:23:40 +08:00] T094/T098 read-only snapshot. T094 range: eight at 800 ns with exit 0, both F_L12 attempts at 195 ns with exit 134. T095: F_L13 at 632 ns, Rsl PID 1202, 862 u.x warning lines. The other five logged 800 ns and had no matching process. Scheduled pass scoped to progress reporting.
@@ -65,5 +67,3 @@ Monitor exit 10 for unchanged terminal T120 it2_a050. X_L13_mC completion sent t
 [2026-12-22 03:31:52 +08:00] T117 X terminal verified at 90 ns, step 69949, MPI 70180 exit 0. Frames 85/86 and terminal handoff already recorded. T120 remains priority.
 
 [2026-12-22 03:27:45 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 28 at 69.99994 ns. T119 heavy work deferred.
-
-[2026-12-22 03:25:15 +08:00] T094/T095 scheduled snapshot pushed to ws (5c64af79). T094 range remains terminal (8 exit 0, 2 exit 134). T095 F_L13 at 621 ns (Rsl / 1202, 858 warnings). X_L13 reached 800 ns (2,280 warnings), and all four L12 runs remain at 800 ns. No live process for those five runs. Scheduled scope was progress reporting only.
