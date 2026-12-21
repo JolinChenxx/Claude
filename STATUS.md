@@ -1,3 +1,7 @@
+[2026-12-21 20:34:20 +08:00] T120 diagnostic it1 alpha 1/2 hydro active at budget t_ns 56.49956. T095 four WSL crown runs at solver t_ns 773 / 591 / 756 / 415 (X / F / Mode C X / F). No T095 budget.csv found.
+Host CPU 100% at sampling (64/64 normalized physical-core equivalents). 16 PLUTO ranks, zero imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
+
 [2026-12-21 20:31:48 +08:00] T120 it0 and mode C terminal evidence current. it1 latest budget 5.499827e+001 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
 
 [2026-12-21 20:31:11 +08:00] T117 X PID 70180 terminal at 90 ns, step 69949, exit 0. Verified archived frames 85/86, terminal audit and handoffs. No new T117 work; T120 it1 monitored separately and T119 heavy work deferred for T120.
@@ -66,8 +70,3 @@ Host CPU 5% (3.2/64 normalized physical-core equivalents). Monitor exit 0. No ne
 [2026-12-21 17:46:48 +08:00] T120 MPI 38364 indexed through 612.4921 ns. Shock collector scheduled. Terminal image collector and mode C dispatcher await 800 ns hydro output.
 
 [2026-12-21 17:36:13 +08:00] T117 closed. Archived Step 3b gates and terminal evidence remain current. No tracked T117 MPI PIDs active.
-
-[2026-12-21 17:34:04 +08:00] T120 Stage B it0 at budget t_ns 529.4739. Mode C awaits terminal hydro. 16 PLUTO ranks, zero active imaging or benchmark workers observed.
-T095 four WSL crown solvers at 759 / 582 / 739 / 407 ns (X_L13 / F_L13 / X_L13_mC / F_L13_mC). Host CPU 31% (19.8/64 normalized physical-core equivalents).
-Monitor exit 10 for six calibration metrics files already handed off. No new actionable event, unacknowledged handoff, or ready T07 card.
-
