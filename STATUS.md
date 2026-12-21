@@ -1,3 +1,5 @@
+[2026-12-21 16:03:37 +08:00] T120 MPI 38364; complete DBL 37 at 92.49643 ns. Scheduled collector processing new raw exposures and shock. Mode C awaits terminal pressure. T119 heavy checks deferred.
+
 [2026-12-21 16:00:41 +08:00] T117 X completed at 90 ns, step 69949, MPI PID 70180 exit 0. Milestones and terminal handoff already archived. No jobs changed.
 
 [2026-12-21 15:47:03 +08:00] T120 MPI 38364 through complete DBL 25 at 62.49488 ns. First raw exposure and updated shock pushed. Mode C awaits complete hydro. T119 heavy checks deferred.
@@ -81,8 +83,4 @@ T095 requested WSL runs: X_L13 728 ns (PID 1201), F_L13 561 ns (PID 1202). All f
 Ready cards were outside the scope of this scheduled progress snapshot.
 
 [2026-12-21 11:05:35 +08:00] Frozen T117 closed. ws unchanged at c19f4475. T118 held after isolated handoff and T119 awaiting shadow mismatch review. No MPI jobs active.
-
-[2026-12-21 11:03:16 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 726 / 560 / 691 / 385 ns from crown.log. The four live runs have no budget.csv.
-0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 100% (64/64 normalized physical-core equivalents).
-T118/T119 handed off. No new actionable event, unacknowledged handoff, or ready Codex T07 card.
 
