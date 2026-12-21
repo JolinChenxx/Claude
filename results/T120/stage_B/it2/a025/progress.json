@@ -1,0 +1,11 @@
+{
+    "score":  null,
+    "solver_ns":  54.99988,
+    "iteration":  2,
+    "recorded_at":  "2026-12-22 03:12:44 +08:00",
+    "alpha":  0.25,
+    "last_complete_dbl":  22,
+    "dispatcher_pid":  6176,
+    "mpi_pid":  66468,
+    "status":  "running"
+}
