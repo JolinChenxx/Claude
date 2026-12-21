@@ -1,3 +1,5 @@
+[2026-12-21 16:47:00 +08:00] T120 MPI 38364 through solver 217.4851 ns. Raw gates through experiment 90 ns and updated shock pushed. Calibration and mode C pending.
+
 [2026-12-21 16:36:08 +08:00] T117 closed. Step 3b gate records reconfirmed; terminal diagnostic and balances already archived. T120 MPI 38364 active.
 
 [2026-12-21 16:33:36 +08:00] T120 Stage B it0 at budget t_ns 151.98610. 16 PLUTO ranks, four imaging workers, zero benchmark workers observed. Mode C awaits terminal pressure.
@@ -77,6 +79,4 @@ Ready cards were outside the scope of this scheduled progress snapshot.
 [2026-12-21 13:03:18 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC reached 735 / 568 / 706 / 391 ns in crown.log. No budget.csv found for the live runs.
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 0.4% (0.2/64 normalized physical-core equivalents).
 T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
-
-[2026-12-21 12:35:44 +08:00] T117 closed. ws still 52b1fce8. T118 isolated review and T119 shadow mismatch review pending. No MPI PIDs active.
 
