@@ -1,3 +1,5 @@
+[2026-12-21 20:42:15 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 24 at 5.999862e+001 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
+
 [2026-12-21 20:36:36 +08:00] T117 closed: Step 3b exact gates and 7870 stops verified; item 7 passed, changed-cut diagnostic remains FAIL at terminal 46 ns. No T117 job active. T119 heavy work deferred for T120.
 
 [2026-12-21 20:34:20 +08:00] T120 diagnostic it1 alpha 1/2 hydro active at budget t_ns 56.49956. T095 four WSL crown runs at solver t_ns 773 / 591 / 756 / 415 (X / F / Mode C X / F). No T095 budget.csv found.
@@ -68,6 +70,4 @@ Host CPU 5% (3.2/64 normalized physical-core equivalents). Monitor exit 0. No ne
 [2026-12-21 18:01:38 +08:00] T120 MPI 38364 through DBL 283, solver 707.4908 ns. Terminal plume collector PID 37376 and mode C dispatcher wait for complete hydro. No new handoff milestone.
 
 [2026-12-21 18:00:50 +08:00] T117 X terminal verified at 90 ns, step 69949, PID 70180 exit 0. Frame milestones and terminal handoff already archived.
-
-[2026-12-21 17:46:48 +08:00] T120 MPI 38364 indexed through 612.4921 ns. Shock collector scheduled. Terminal image collector and mode C dispatcher await 800 ns hydro output.
 
