@@ -1,3 +1,5 @@
+[2026-12-22 02:31:42 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and audit already archived. T119 heavy work deferred for T120.
+
 [2026-12-22 02:27:42 +08:00] T120 it1 evidence complete. it2 MPI 21776, dispatcher 77436, complete DBL 253 at 632.4846 ns. T119 heavy work deferred.
 
 [2026-12-22 02:17:18 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
@@ -64,6 +66,4 @@ No new actionable monitor event or unacknowledged handoff. No ready T07x cards.
 [2026-12-22 00:31:36 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
 
 [2026-12-22 00:28:22 +08:00] T120 it1 observables and both L11 modes terminal, handed off. L12 PIDs 6675/7021 and it2 MPI 21776 active. T119 heavy work deferred.
-
-[2026-12-22 00:17:23 +08:00] T120 it0 terminal collector at 800 ns verified, no new it0 handoff. Separate overnight it1/it2 active mpiexec 21776, python 62332, python 76228, python 77436; liquid PIDs 6675, 7021. T119 heavy work deferred.
 
