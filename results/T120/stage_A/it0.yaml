@@ -1,0 +1,17 @@
+name: T120
+pluto_exe: D:/sim_tools/pluto_lip/build_v1x9/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d_kz
+root: D:/sim_runs/T120
+numerics:
+  runs:
+    - id: low_pe2_thin_G0wr_v1x9
+      case: D:/sim_tools/T120/low_case.yaml
+      grid: G0wr
+      nec: thin
+      tstop_ns: 800
+      procs: 16
+      picard: 0
+      start_it: 0
+      src_on: 1
+      rmax_par: 1000

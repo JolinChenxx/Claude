@@ -1,0 +1,17 @@
+{
+  "laser": {
+    "energy": 0.00032,
+    "diameter_1e2": 3.1e-05,
+    "fwhm": 6e-08
+  },
+  "unchanged_spatter_speed": 344.0,
+  "hashes": {
+    "D:\\sim_runs\\T078_it12_case.yaml": "40a2a7977e8a6986348b73bdb96c99ab23c3359fdf615034c38627c5014308d0",
+    "results\\T120\\stage_A\\low_case.yaml": "7acf408e97758eaf082f21a5abb8998a40e9632f4de2eed0a685d078ac53361b",
+    "results\\T120\\stage_A\\it0.yaml": "623ce2d29f586036f0a53d2afd57a6ae736f6427d4d8a1b93c2bdbad08d026e0",
+    "D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe": "363d443afc654950ff396bac837d12f25531c019c454a60f9f31181cb3ffec0a",
+    "D:\\sim_runs\\tables\\v1d_kz\\eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+    "D:\\sim_runs\\tables\\v1d_kz\\opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+    "\\\\wsl.localhost\\Ubuntu-24.04\\home\\linuxuser\\src\\T095\\crown_mc": "e20395486b8122b4602331041d8ccaa2238bbc5279a3bb4884530edf0c4e803d"
+  }
+}

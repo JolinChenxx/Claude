@@ -1,0 +1,22 @@
+name: v1rsxgpe2_pr_low
+laser:
+  energy: '@E_pulse_low'
+  diameter_1e2: '@D_beam_low'
+  fwhm: '@tau_fwhm'
+target:
+  recondensation: true
+  model: knight_backpressure_v1k
+  back_pressure: true
+  droplets: upper
+  droplet_release: energy_limited
+  spatter_speed: '@cu_spatter_speed_high'
+  droplet_size: melt_rp
+  crater_collimation: growing
+  phase_explosion: near_critical_v2
+numerics:
+  rings: 24
+  r_max_over_w: 2.5
+  t_end_ns: 400
+  dt_ns: 0.05
+  picard_relax: 0.25
+  pwall_relax: true
