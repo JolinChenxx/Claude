@@ -94,6 +94,11 @@ def imaging(snapshot_dir,output,coverage,workers):
     command(["-m","lipsim.image",str(snapshot_dir),"--series","low","--scenarios",
              str(repo/"configs/imaging/v3_kz_C0.yaml"),"--tables",str(tables),
              "--out",str(image_dir),"--workers",str(workers),"--t-offset-ns","28","--filters","b"])
+    publish_image(output,coverage)
+
+
+def publish_image(output,coverage):
+    image_dir=output/"c0"
     summary=json.loads((image_dir/"image_summary.json").read_text())
     assert summary["settings"]["stark_match"]=="strict" and summary["settings"]["subpix"]==1
     with np.load(image_dir/"frames_b_sa.npz") as frames:
@@ -105,7 +110,7 @@ def imaging(snapshot_dir,output,coverage,workers):
     exp_ref=float(np.interp(300,bracket.t_ns,bracket.L))
     ref=t==280
     publish=output/"plume"
-    publish.mkdir()
+    publish.mkdir(exist_ok=True)
     np.savez_compressed(publish/"raw_complete_s3_gates.npz",t_exp_ns=t[ok],radiance=radiance[ok],um_per_px=um)
     gain=summary["b_sa_low"]["gain"]
     ref_signal=float(radiance[ref].sum()) if np.count_nonzero(ok&ref)==1 else None
@@ -124,7 +129,7 @@ def imaging(snapshot_dir,output,coverage,workers):
         metrics.merge(exp[["t_ns","thr_mean_gray","thr_radius_um","thr_mean_gray_ratio_280"]],
                       on="t_ns",how="left",suffixes=("_model","_exp")).to_csv(publish/"comparison.csv",index=False)
         for time,frame in zip(t[ok],radiance[ok]):
-            Image.fromarray(camera.to_8bit(frame,gain)).save(publish/f"t{int(time):04d}ns.png")
+            Image.fromarray(camera.to_8bit(frame,gain).astype(np.uint8)).save(publish/f"t{int(time):04d}ns.png")
     evidence=dict(last_solver_ns=coverage,complete_gates=t[ok].tolist(),missing_gates=t[~ok].tolist(),
                   calibrated=bool(calibrated),gain=gain if calibrated else None,
                   model_reference_exp_ns=280,experimental_L_at_300=exp_ref,
@@ -138,6 +143,7 @@ if __name__=="__main__":
     parser.add_argument("--image",action="store_true")
     parser.add_argument("--workers",type=int,default=4)
     parser.add_argument("--only-through",type=float)
+    parser.add_argument("--wait-through",type=float)
     args=parser.parse_args()
     total,busy=host_busy()
     workers=(args.workers if args.image else 1)
@@ -146,6 +152,11 @@ if __name__=="__main__":
         total,busy=host_busy()
     print(f"collector PID={os.getpid()} projected={busy+workers:.2f}/{total:.0f}",flush=True)
     valid=snapshot()
+    while args.wait_through is not None and valid[-1][1]<args.wait_through:
+        if (run/"outcome.json").exists():
+            raise RuntimeError("hydro exited before requested reporting coverage")
+        time.sleep(15)
+        valid=snapshot()
     if args.only_through is not None:
         valid=[row for row in valid if row[1]<=args.only_through]
     last=valid[-1][1]
