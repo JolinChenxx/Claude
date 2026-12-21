@@ -1,3 +1,5 @@
+[2026-12-21 21:17:04 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 8.649860e+001 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
+
 [2026-12-21 21:12:17 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 33 at 8.249639e+001 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
 [2026-12-21 21:11:07 +08:00] T114 1221-N at e68b2d73. Checked paper figures 2–5 against archived inputs and sent corrections. T120 it0 800 ns, it1_a050 82.496 ns. Assigned review only, no solver jobs changed.
@@ -67,6 +69,4 @@ Monitor exit 10 for completed hydro inactivity and image metrics. No new actiona
 [2026-12-21 19:00:55 +08:00] T117 X completed at 90 ns, step 69949, PID 70180 exit 0. Terminal and milestone handoffs already archived.
 
 [2026-12-21 18:47:34 +08:00] T120 X controls exited 0 at 800 ns. F WSL PIDs 49209/49218 active through 606/140 ns. Terminal image collector PID 37376 active. Progress archived, no new handoff.
-
-[2026-12-21 18:36:19 +08:00] T117 closed. Verified archived Step 3b gates and terminal handoff. No tracked T117 solver active.
 
