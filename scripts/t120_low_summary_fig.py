@@ -25,12 +25,15 @@ for it, d in IT.items():
     for sc, ls in (("F", "-"), ("X", "--")):
         L = np.loadtxt(d[sc], skiprows=1); t = L[:, 0] - ps.OFF; h = L[:, 2]
         w = (t >= 130) & (t <= 440); k = np.polyfit(t[w], h[w], 1)[0] * 1000 if (w.sum() == 311 and h.max() > 0) else None
-        lab = f"{it} {sc}" + (f": {k:.0f} m/s" if k else " (zero face drive at it0)")
+        lab = f"{it} {sc}" + (f": {k:.0f} m/s" if k else " (zero drive)")
         aB.plot(t, h, color=d["c"], ls=ls, lw=1.0, label=lab)
 aB.axvspan(130, 440, color="0.93", lw=0, zorder=0)
+E = np.loadtxt(R / "data/exp/paper/spatter_top_fig4d1.csv", delimiter=",", skiprows=2)
+we = (E[:, 0] >= 130) & (E[:, 0] <= 440); ke = np.polyfit(E[we, 0], E[we, 1], 1)[0] * 1000
+aB.plot(E[:, 0], E[:, 1], label=f"Fig. 4d1: {ke:.0f} m/s", **ps.exp_marker())
 aB.set_xlim(0, 800); aB.set_ylim(0, 155); aB.set_xlabel("t (ns, experiment clock)"); aB.set_ylabel(r"$H_{\rm any}$, L12 (µm)")
 aB.legend(loc="upper left", fontsize=6, ncol=2, columnspacing=0.8); ps.panel_label(aB, "b", x=-0.14)
 aB.set_title("mode C spatter top; registered 130–440 ns OLS rise in legend", fontsize=6.5, loc="left")
-aB.text(0.99, 0.03, "experiment: ≈190 m/s edge rate in the text (fit window not stated;\nFig. 4d1/S12a low curve not digitised here)", transform=aB.transAxes, ha="right", fontsize=6, color="0.3")
+aB.text(0.99, 0.30, "Fig. 4d1 digitised after the model\nresults (T121; ±10 ns, ±5 µm):\ndescriptive overlay, no registered\nscore. Text value ≈190 m/s.", transform=aB.transAxes, ha="right", va="top", fontsize=6, color="0.3")
 fig.suptitle("Low fluence (42 J/cm², 0.32 mJ): L-1 diagnostic Picard sequence it0 → it1 (α = 1/2) → it2 (α = 1/4)", fontsize=7, x=0.07, ha="left")
 out = R / "results/T120/figs/low_summary.png"; fig.savefig(out, dpi=300); fig.savefig(out.with_suffix(".pdf")); print(out)
