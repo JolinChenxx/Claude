@@ -1,0 +1,1 @@
+1221-H · [Hero v4 review](../../results/M2_1221/astra_1221H_hero_v4.md) — correct (b) before release. Rebuild both speed keys, remove the clipped vector, change ×3 to ×1.5, match the pressure bar, flag saturation and exclude finite wall fill. Field provenance, axes, units and times verified.
