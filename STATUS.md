@@ -1,3 +1,5 @@
+[2026-12-22 03:17:25 +08:00] T120 it0 evidence complete at 800 ns. it2 quarter-step active mpiexec 66468, python 6176. T119 heavy work deferred.
+
 [2026-12-22 03:12:44 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 22 at 54.99988 ns. T119 heavy work deferred.
 
 [2026-12-22 03:07:10 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
@@ -64,6 +66,4 @@ Host CPU 35.1% (22.4/64 normalized core equivalents). Monitor exit 0. No new act
 [2026-12-22 01:17:17 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
 
 [2026-12-22 01:13:06 +08:00] T120 it1 X L12 PID 7021 exited 0 at 800 ns, handed off. F L12 PID 6675 at 760 ns. it2 MPI PID 21776 complete dump 54 at 134.9822 ns. T119 heavy work deferred.
-
-[2026-12-22 01:07:07 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
 
