@@ -1,3 +1,5 @@
+[2026-12-21 10:10:49 +08:00] T118 isolated checks handed off; production native split PIDs 75112/53588 passed. T119 shadow gate stopped at a common one-ULP independent Knight enthalpy mismatch; archive and handoff on ws. No active MPI jobs in this pass and no 46/800 ns launch.
+
 [2026-12-21 10:03:01 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 720 / 557 / 683 / 381 ns from crown.log. No budget.csv in those run directories.
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 50% (32.0/64 normalized physical-core equivalents).
 T118 native replay split verification recorded on ws bf92c436 (fixture budget t_ns 42.50). Monitor exit 10 for Cu and no-progress checks. No new actionable event, unacknowledged handoff, or ready card.
@@ -87,9 +89,3 @@ Fetched ws b8eea7f1. Monitor exit 0. No ready T07 card or new handoff. Queued on
 The scheduled pass covered progress reporting only. No cards were started.
 
 [2026-12-21 05:05:42 +08:00] T117 Step 3b MPI 73108/27856 matched partial exact prefixes through 6793/6781. F observers 24704/28980 match own frozen parents through 2416/2460 and DBL 11. Restarts 72880/35200 are still active. No terminal gate or new handoff.
-
-[2026-12-21 05:05:17 +08:00] T117 Step 3b and F observers and restart comparisons running. 93 native PLUTO ranks and four T095 WSL solvers. Host CPU 30.1/64 normalized core equivalents (one Windows sample). No imaging or benchmark workers observed.
-T117 budget t_ns: F15/F16 observed 27.99917 each, after-switch 42.49913, changed-cut 41.99970, Step 3b cut15 35.49921 and cut16 35.495 from wall_epochs.log (budget pending). T095 WSL X/F/X mC/F mC crown.log 697/532/658/366 ns.
-Fetched ws 46d90235. Step 3b addendum already in execution. No ready T07 card. Monitor exit 10 flagged old Step 3 budgets only. No new actionable event or alert sent.
-
-[2026-12-21 05:04:12 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
