@@ -1,3 +1,5 @@
+[2026-12-21 10:35:33 +08:00] Frozen T117 closed and T114 trigger-c delivered. T118 handoff 077104b7, T119 admission mismatch handoff c19f4475 on ws. No MPI jobs active; waiting for shadow review before H.2 solver changes.
+
 [2026-12-21 10:33:01 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 723 / 558 / 686 / 383 ns from crown.log. Live runs have no budget.csv.
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 48% (30.7/64 normalized physical-core equivalents).
 Monitor exit 10 for T118 native split no-progress checks (fixture budget t_ns 42.50). T118/T119 already handed off. No new actionable event, unacknowledged handoff, or ready T07 card.
@@ -88,8 +90,3 @@ Fetched ws 9f9153f6. Monitor exit 0. No ready T07 card. Sent one queued-mode not
 Fetched ws b8eea7f1. Monitor exit 0. No ready T07 card or new handoff. Queued one cut16 completion alert.
 
 [2026-12-21 05:29:34 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
-
-[2026-12-21 05:23:05 +08:00] T094/T095 scheduled read-only snapshot. All 26 T094 runs have exit codes. T095 X_L13 at 698 ns (Rsl / 1201), F_L13 at 534 ns (Rsl / 1202). The other four monitored runs are at 800 ns with no matching process.
-The scheduled pass covered progress reporting only. No cards were started.
-
-[2026-12-21 05:05:42 +08:00] T117 Step 3b MPI 73108/27856 matched partial exact prefixes through 6793/6781. F observers 24704/28980 match own frozen parents through 2416/2460 and DBL 11. Restarts 72880/35200 are still active. No terminal gate or new handoff.
