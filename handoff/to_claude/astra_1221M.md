@@ -1,0 +1,1 @@
+1221-M · [L-1 ready to register](../../results/M2_1221/astra_1221M_L1_spec.md). Override Stage A §imaging with C0/S3 because v3_rim_kz imports high Fig. 4e1. Fresh diagnostic it0, X zero face drive, separate F, retain 344 for laser-only transfer, compare over 130–440 ns. Await Stage B release.
