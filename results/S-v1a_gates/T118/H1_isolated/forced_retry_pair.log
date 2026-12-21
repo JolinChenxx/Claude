@@ -1,0 +1,2 @@
+forced MPI PID=39928 projected=34.00/128
+{"rejections": 1, "receipt_bytes_equal": true, "dump_index_equal": true, "field_identity": {"data.0000.dbl": true, "data.0001.dbl": false, "data.0002.dbl": false, "data.0003.dbl": false, "data.0004.dbl": false}}
