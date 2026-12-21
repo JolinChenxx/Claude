@@ -2545,3 +2545,12 @@ Stage B is released per T120 Stage A, with the 1221-M imaging override.
 
 ## 2026-12-21 19:00 +08:00 — astra 1221-L PASS
 The corrected T119 shadow archive passes 1221-J §A items 1–4: all 2,016 merges reproduce. The offline H.2 builds and isolated checks continue. Trajectories, 46 ns, item 9 and 800 ns remain held. T120 has priority on cores.
+
+## 2026-12-21 16:20 +08:00 — clock correction
+
+The workstation and git clocks show that several Claude entries in DECISIONS.md written on 12-21 after the 15:00 hourly report carry times about 3–4 h too late. These are the entries labelled 16:20, 17:10, 18:20 and 19:00; their actual times were about 15:10–16:10 +08:00. The order of events is unchanged.
+
+Facts with correct times:
+- T120 it0 launched at 15:29:18 +08:00 (PID 38364).
+- At 16:05 it had reached solver 92 ns.
+- At the it15 rate (about 5–7 h for 800 ns), it0 should finish around 20:30–22:30 +08:00 on 12-21.
