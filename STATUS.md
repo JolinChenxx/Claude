@@ -1,3 +1,5 @@
+[2026-12-21 17:00:45 +08:00] T117 X verified complete at 90 ns, step 69949, MPI PID 70180 exit 0. Frame milestones and handoff already recorded.
+
 [2026-12-21 16:47:00 +08:00] T120 MPI 38364 through solver 217.4851 ns. Raw gates through experiment 90 ns and updated shock pushed. Calibration and mode C pending.
 
 [2026-12-21 16:36:08 +08:00] T117 closed. Step 3b gate records reconfirmed; terminal diagnostic and balances already archived. T120 MPI 38364 active.
@@ -75,8 +77,4 @@ T095 WSL: X_L13 737 ns (Rsl, PID 1201), F_L13 569 ns (Rsl, PID 1202). All four r
 Ready cards were outside the scope of this scheduled progress snapshot.
 
 [2026-12-21 13:05:43 +08:00] T117 closed. ws current at 52b1fce8. Active MPI PIDs none. No jobs launched by this pass.
-
-[2026-12-21 13:03:18 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC reached 735 / 568 / 706 / 391 ns in crown.log. No budget.csv found for the live runs.
-0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 0.4% (0.2/64 normalized physical-core equivalents).
-T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
 
