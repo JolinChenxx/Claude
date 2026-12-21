@@ -1,0 +1,13 @@
+{
+  "case": "6ce00fa78184b1e349c0ae184d086b403479d45fa733a3c2e4e54ffc9efc33e4",
+  "exe": "363d443afc654950ff396bac837d12f25531c019c454a60f9f31181cb3ffec0a",
+  "target_builder": "cf6a48320749a651b3cf05ed2dafe9f48f87dd4c83b45f5335d880f8013b12ad",
+  "merit": "d98f21f7cdd2c908c952103c5e9b70fac7dc27f3318cfa8bd6db614b4bc3aada",
+  "tables": {
+    "crater.txt": "e9c59e5df652621e6ab78679528127c7db84d9713eb5e28f0d1dd7138956bba6",
+    "crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+    "eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+    "opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+    "target_source.bin": "acc8fa633709ceffd324483bf67278bf15edcc78f2b6b7d6f4f1f1c3ac6f2749"
+  }
+}

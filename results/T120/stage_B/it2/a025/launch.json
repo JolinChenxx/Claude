@@ -1,0 +1,18 @@
+{
+  "pid": 66468,
+  "command": [
+    "C:/Program Files/Microsoft MPI/Bin/mpiexec.exe",
+    "-n",
+    "16",
+    "D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe",
+    "-dec",
+    "16",
+    "1"
+  ],
+  "projected": [
+    40.391689394487,
+    128.0
+  ],
+  "started": "2026-12-22T03:00:45.193125+08:00",
+  "preflight_sha256": "5a6671888f4f3f124b0714c807fefc9232f884ef8df1a3b63f588d618004ce7e"
+}
