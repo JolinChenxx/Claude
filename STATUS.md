@@ -1,3 +1,5 @@
+[2026-12-22 01:42:37 +08:00] T120 it1 evidence complete. it2 MPI 21776, dispatcher 77436, complete DBL 111 at 277.4899 ns. No new handoff milestone. T119 heavy work deferred.
+
 [2026-12-22 01:37:04 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
 
 [2026-12-22 01:34:37 +08:00] T120 it2 hydro t_ns=233.495 with 16 PLUTO ranks. T095 WSL Mode C X/F L13 logs at 786.900/428.929 ns. No imaging or benchmark workers observed.
@@ -64,6 +66,4 @@ Monitor exit 0, no new events or unacknowledged handoffs. No ready T07x cards.
 [2026-12-21 23:47:57 +08:00] T120 it1 collector, it1 Mode C retry and it2 half-step preparation active; Python PIDs 62332, 76228, 77436, 38460. Original preflight and wrapper failures archived. T119 heavy work deferred.
 
 [2026-12-21 23:44:07 +08:00] T120 it1 alpha 1/2 MPI 65392 exited 0 at 800 ns and passed L-1 merit and ledger checks. Mode C it1 preparation active. T119 heavy work deferred for T120.
-
-[2026-12-21 23:36:53 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
 
