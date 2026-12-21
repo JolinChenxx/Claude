@@ -1,3 +1,5 @@
+[2026-12-22 05:32:36 +08:00] T120 it0 terminal at 800 ns with full archive and Mode C results. it2 collector and Mode C dispatcher active. T119 heavy work deferred.
+
 [2026-12-22 05:31:58 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
 
 [2026-12-22 05:29:23 +08:00] T120 it2 shock pairs archived, imaging 37/121 (collector 25384). Mode C smoke gates passed; F L12/L11 39511/39550 and X L12/L11 39532/39578 running. T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 10 for unchanged terminal T120 it2_a050. X_L13_mC completion sent t
 [2026-12-22 03:32:42 +08:00] T120 it0 evidence complete: hydro 800 ns, dump 320, 22 calibrated gates and shock pairs, all four Mode C members at 800 ns. it2 quarter-step active MPI 66468, dispatcher 6176. T119 heavy work deferred.
 
 [2026-12-22 03:31:52 +08:00] T117 X terminal verified at 90 ns, step 69949, MPI 70180 exit 0. Frames 85/86 and terminal handoff already recorded. T120 remains priority.
-
-[2026-12-22 03:27:45 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 28 at 69.99994 ns. T119 heavy work deferred.
