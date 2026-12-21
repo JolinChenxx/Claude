@@ -1,3 +1,7 @@
+[2026-12-21 10:33:01 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 723 / 558 / 686 / 383 ns from crown.log. Live runs have no budget.csv.
+0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 48% (30.7/64 normalized physical-core equivalents).
+Monitor exit 10 for T118 native split no-progress checks (fixture budget t_ns 42.50). T118/T119 already handed off. No new actionable event, unacknowledged handoff, or ready T07 card.
+
 [2026-12-21 10:10:49 +08:00] T118 isolated checks handed off; production native split PIDs 75112/53588 passed. T119 shadow gate stopped at a common one-ULP independent Knight enthalpy mismatch; archive and handoff on ws. No active MPI jobs in this pass and no 46/800 ns launch.
 
 [2026-12-21 10:03:01 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 720 / 557 / 683 / 381 ns from crown.log. No budget.csv in those run directories.
