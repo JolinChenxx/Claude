@@ -1,3 +1,5 @@
+[2026-12-21 16:30:41 +08:00] T117 X terminal verified at 90 ns, step 69949, MPI PID 70180 exited 0. Milestones and handoff already archived.
+
 [2026-12-21 16:16:39 +08:00] T120 MPI 38364 through DBL 45 at 112.4915 ns. Shock collector scheduled. Mode C awaits terminal pressure; no handoff milestone. T119 heavy checks deferred.
 
 [2026-12-21 16:08:13 +08:00] T117 closed. Verified archived Step 3b gates, changed-cut diagnostic and F balances. No active T117 MPI PIDs. T120 MPI 38364 remains active.
@@ -79,6 +81,4 @@ T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable ev
 [2026-12-21 12:03:33 +08:00] T095 WSL crown solvers active. X_L13 / F_L13 / X_L13_mC / F_L13_mC reached 731 / 564 / 698 / 388 ns in crown.log. No budget.csv for the live runs.
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 48% (~30.7/64 normalized physical-core equivalents).
 T117 closed; T118 and T119 awaiting review. Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
-
-[2026-12-21 11:35:38 +08:00] T117 closed. T118 review hold and T119 shadow mismatch review remain in effect. ws current at 52b1fce8. No MPI jobs active.
 
