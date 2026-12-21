@@ -1,3 +1,7 @@
+[2026-12-21 20:07:39 +08:00] T120 it0 terminal at budget t_ns 800.00. Mode C F L12 reached 800 ns in crown.log. Continuation approved at caeb2284. T095 has four live WSL crown solvers at 771/590/754/413 ns (X/F, then Mode C X/F, from solver logs). No newer WSL budget samples observed.
+Host CPU 100% (64/64 normalized physical-core equivalents). Zero PLUTO ranks, one T120 comparison renderer, zero PlasmaPlume benchmark workers observed.
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
+
 [2026-12-21 19:36:28 +08:00] T117 closed. Verified archived Step 3b gates and terminal handoffs. No tracked T117 solver active.
 
 [2026-12-21 19:34:31 +08:00] T120 Stage B it0 budget t_ns 800. Mode C F L12 active, solver t_ns 674. T095 four crown solvers active, Mode C X/F at 751/412 ns from solver output. No newer budget samples for the WSL solvers.
@@ -69,6 +73,3 @@ T095 has 4 WSL crown solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 756 / 581 /
 Monitor exit 10 for image metrics files only. No new actionable event or unacknowledged handoff. No ready T07 card.
 
 [2026-12-21 17:01:36 +08:00] T120 MPI 38364 indexed through solver 312.4898 ns. Shock collector running; calibrated image collection waits for complete coverage through 318 ns. Mode C awaits terminal hydro.
-
-[2026-12-21 17:00:45 +08:00] T117 X verified complete at 90 ns, step 69949, MPI PID 70180 exit 0. Frame milestones and handoff already recorded.
-
