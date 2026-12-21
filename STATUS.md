@@ -1,3 +1,5 @@
+[2026-12-21 20:13:06 +08:00] T120 it0 terminal collection verified at 800 ns. F L12 ended at 800 ns. it1 alpha 1/2 MPI PID 65392 dispatched at 109.42/128 projected CPU. T119 heavy work deferred for T120.
+
 [2026-12-21 20:11:56 +08:00] T120 full S3 figure and F L12 terminal pushed (800 ns, exit 0). it1 alpha=1/2 target preparation PID 24536, dispatcher 76380. Registered dispatch gate precedes hydro. T119 heavy tests deferred for T120.
 
 [2026-12-21 20:07:39 +08:00] T120 it0 terminal at budget t_ns 800.00. Mode C F L12 reached 800 ns in crown.log. Continuation approved at caeb2284. T095 has four live WSL crown solvers at 771/590/754/413 ns (X/F, then Mode C X/F, from solver logs). No newer WSL budget samples observed.
@@ -69,8 +71,4 @@ Scheduled progress pass only. No cards started.
 [2026-12-21 17:16:36 +08:00] T120 MPI 38364 through indexed solver 412.4919 ns. Image collector at 33/60 native snapshots for DBL 128 calibration prefix. Mode C awaits terminal hydro.
 
 [2026-12-21 17:06:10 +08:00] T117 closed. Step 3b and terminal diagnostic already archived. No active T117 MPI PIDs. T120 MPI 38364 active.
-
-[2026-12-21 17:03:38 +08:00] T120 Stage B it0 at budget t_ns 329.4767. 16 PLUTO ranks, 4 imaging workers, 0 benchmark workers. Mode C awaits terminal hydro.
-T095 has 4 WSL crown solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 756 / 581 / 737 / 405 ns in crown.log. Host CPU 61% (39.0/64 normalized physical-core equivalents).
-Monitor exit 10 for image metrics files only. No new actionable event or unacknowledged handoff. No ready T07 card.
 
