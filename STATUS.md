@@ -1,3 +1,5 @@
+[2026-12-22 06:32:41 +08:00] T120 it0 terminal at 800 ns with full archive and Mode C results. T120 scheduler idle. T119 heavy work deferred.
+
 [2026-12-22 06:32:04 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
 
 [2026-12-22 06:28:30 +08:00] T120 it2 F/X L12 exited 0 at 800 ns, Linux PIDs 39511/39532. All observables and Mode C terminals handed off. T120 scheduler idle. T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 0. No new actionable event or handoff and no ready T07x card.
 [2026-12-22 04:32:28 +08:00] T120 it0 evidence complete at 800 ns, 22 shock pairs and calibrated gates, all Mode C members terminal. T119 heavy work deferred.
 
 [2026-12-22 04:31:51 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
-
-[2026-12-22 04:27:50 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 139 at 347.4983 ns. T119 heavy work deferred.
