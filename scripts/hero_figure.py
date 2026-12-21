@@ -107,6 +107,29 @@ def d_p(vof, k):
     return float(L[np.argmin(np.abs(L[:, 0] - k)), 1])
 
 
+def load_field(path):
+    """Basilisk full-field snapshot raster exported by Codex (T114): f, u.x (axial), u.y (radial), solid on (z, r)."""
+    F = np.load(path)
+    out = dict(z=F["z_um"], r=F["r_um"], f=F["f"].astype(float), solid=F["solid"].astype(float),
+               uz=F["u.x"] * float(F["velocity_m_s_per_code_unit"]), ur=F["u.y"] * float(F["velocity_m_s_per_code_unit"]),
+               k=float(F["t_solver_ns"]), native=float(F["native_spacing_um"]))
+    return out
+
+
+def mirror(Fd):
+    x = np.r_[-Fd["r"][::-1], Fd["r"]]
+    M = lambda a: np.c_[a[:, ::-1], a]
+    return x, M(Fd["f"]), M(Fd["solid"]), M(Fd["uz"]), np.c_[-Fd["ur"][:, ::-1], Fd["ur"]]
+
+
+def field_liquid(ax, Fd, color="#d9822b", lw=0.8):
+    """liquid region f >= 0.5 from the VOF field itself (true axisymmetric r-z cross-section), mirrored."""
+    x, f, sol, _, _ = mirror(Fd)
+    f = np.where(sol > 0.5, 0.0, f)
+    ax.contourf(x, Fd["z"], f, levels=[0.5, 1.01], colors=[color], zorder=3)
+    ax.contour(x, Fd["z"], f, levels=[0.5], colors="k", linewidths=lw * 0.5, zorder=3)
+
+
 def shock_front(xs, zs, pr, thr=1.3):
     th = np.linspace(0.002, np.pi - 0.002, 721)
     h = min(np.diff(xs).mean(), np.diff(zs).mean())
@@ -121,7 +144,7 @@ def shock_front(xs, zs, pr, thr=1.3):
     return th, R
 
 
-def field_panel(ax, t_exp, W, Z, h, vof=None, k=None, stream=True, labels=True):
+def field_panel(ax, t_exp, W, Z, h, vof=None, k=None, stream=True, labels=True, fld=None):
     d = snap(t_exp + OFF)
     xs, zs, f = regrid(d, W, Z, h)
     ext = [-W, W, 0, Z]
@@ -149,8 +172,10 @@ def field_panel(ax, t_exp, W, Z, h, vof=None, k=None, stream=True, labels=True):
         U = np.ma.array(f["vx1"], mask=~m); V = np.ma.array(f["vx2"], mask=~m)
         ax.streamplot(xs, zs, U, V, density=1.3, color=np.ma.array(sp, mask=~m), cmap="cool", norm=Normalize(0, 4),
                       linewidth=0.6, arrowsize=0.6)
-    if vof is not None:
-        liquid(ax, vof, k, lw=1.0, drops=True)
+    if fld is not None:
+        field_liquid(ax, fld)
+    elif vof is not None:
+        liquid(ax, vof, k, lw=1.0, drops=False)  # true VOF interface only (detached rings shown by their own facets)
     ax.set_xlim(-W, W); ax.set_ylim(0, Z)
     ax.axvline(0, color="w", lw=0.5, alpha=0.6)
     return d, im1
@@ -163,15 +188,19 @@ def main(argv=None):
     ap.add_argument("--curves", nargs="*", default=[]); ap.add_argument("--strip", default="150,210,330,500")
     ap.add_argument("--strip-vof", default=None, help="VOF dir for the strip (default --vof)")
     ap.add_argument("--ledger", default="")
+    ap.add_argument("--field", default=None, help="Basilisk field npz for (a)/(b) at its own time")
     a = ap.parse_args(argv)
     vof = Path(a.vof); svof = Path(a.strip_vof) if a.strip_vof else vof
     t = a.t; k = int(round((t + OFF) / 10.0)) * 10
+    fld = load_field(a.field) if a.field else None
+    if fld is not None:
+        k = int(fld["k"])
 
     plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 9, "font.family": "DejaVu Sans"})
     fig = plt.figure(figsize=(16, 10.4), dpi=200, facecolor="white")
     axA = fig.add_axes([0.045, 0.40, 0.50, 0.50])
     W, Z = 460, 560
-    d, im1 = field_panel(axA, t, W, Z, 2.0, vof, k)
+    d, im1 = field_panel(axA, t, W, Z, 2.0, vof, k, fld=fld)
     axA.set_title(f"(a) Plume, shock wave and spatter at nominal t = {t:.0f} ns "
                   f"(gas {d['t_ns'] - OFF:.1f} ns, liquid {k - OFF:.0f} ns, experiment clock)", loc="left", fontsize=10)
     axA.text(-W * 0.5, -0.075 * Z, "gas temperature + Cu vapour", ha="center", va="top", fontsize=7.5, transform=axA.transData)
@@ -181,14 +210,16 @@ def main(argv=None):
              color="w", fontsize=7.0, va="top")
     axA.annotate("Cu-rich gas near old\ntable limit (≈200 K)", xy=(-12, 55), xytext=(-150, 120), color="w", fontsize=6.5,
                  arrowprops=dict(arrowstyle="-", color="w", lw=0.6))
-    axA.text(W - 12, Z - 22, f"liquid: {a.vof_label}\nnative-coordinate overlay (D_P ≈ 5 µm offset not applied)",
+    axA.text(W - 12, Z - 22, f"liquid: {a.vof_label}" + (f", field snapshot {fld['native']:.3g} µm" if fld else "") +
+             "\nnative-coordinate overlay (D_P ≈ 5 µm offset not applied)",
              color="k", fontsize=7.0, ha="right", va="top",
              bbox=dict(fc="w", ec="none", alpha=0.7, pad=1.5))
-    # zoom box
-    ZZ = 70
-    ZW = 0.5 * ZZ * (0.33 * 16) / (0.235 * 10.4)  # equal physical aspect in (b)
-    axA.add_patch(Rectangle((-ZW, 0), 2 * ZW, ZZ, fill=False, ec="#ffd43b", lw=1.1, ls="-"))
-    axA.text(ZW + 4, ZZ - 4, "(b)", color="#ffd43b", fontsize=8, va="top", weight="bold")
+    # zoom boxes for (b1) / (b2): right half only (r >= 0), equal physical aspect
+    B1 = (0.60, 0.665, 0.25, 0.235); B2 = (0.875, 0.665, 0.115, 0.235)
+    b1r = 72.0; b1z0 = -8.0; b1z1 = b1z0 + b1r * (B1[3] * 10.4) / (B1[2] * 16)
+    b2r0, b2r1 = 7.0, 29.0; b2z0 = -6.0; b2z1 = b2z0 + (b2r1 - b2r0) * (B2[3] * 10.4) / (B2[2] * 16)
+    axA.add_patch(Rectangle((0, 0), b1r, b1z1, fill=False, ec="#ffd43b", lw=1.1))
+    axA.text(b1r + 4, b1z1 - 4, "(b)", color="#ffd43b", fontsize=8, va="top", weight="bold")
     # colourbars
     cax = axA.inset_axes([0.03, 0.40, 0.018, 0.28])
     cb = fig.colorbar(im1, cax=cax); cb.set_label("log10 T (K)", color="w", fontsize=7)
@@ -198,32 +229,59 @@ def main(argv=None):
     hand = [Line2D([], [], color="#3df5c3", ls="--", lw=1.4, label="shock proxy: outermost p ≥ 1.3 p_amb per ray"),
             Line2D([], [], color="#36b3ff", lw=1.0, label="Cu mass fraction 0.1 / 0.5 / 0.9"),
             Line2D([], [], color="#3fd0ff", lw=1.0, label="gas streamlines, cyan → magenta 0 → 4 km/s (saturates)"),
-            Line2D([], [], color="#d9822b", lw=2, label="liquid Cu (VOF interface, drops)")]
+            Line2D([], [], color="#d9822b", lw=2, label="liquid Cu (VOF f ≥ 0.5, r–z section)")]
     axA.legend(handles=hand, loc="upper right", bbox_to_anchor=(1.0, 0.885), fontsize=6.5, framealpha=0.8)
 
-    # (b) zoom on the liquid with mode C pressure loading
-    axB = fig.add_axes([0.60, 0.665, 0.33, 0.235])
-    dd = snap(t + OFF)
-    pf = RegularGridInterpolator((dd["z_um"], dd["r_um"]), dd["prs"], bounds_error=False, fill_value=None)
+    # (b) liquid detail from the VOF field itself (no symbols): b1 overview, b2 crown-rim magnification
+    if fld is None:
+        raise SystemExit("--field is required for panel (b)")
+    zf, rf = fld["z"], fld["r"]
+    fL = np.where(fld["solid"] > 0.5, 0.0, fld["f"]); spd = np.hypot(fld["uz"], fld["ur"])
+    dd = snap(k - 2)  # it15 gas snapshot nearest the liquid frame
     DP = d_p(vof, k)
-    pn = LogNorm(0.1, 1.0)
-    axB.set_facecolor("#eef2f6")
-    lcB = liquid(axB, vof, k, pfun=lambda zz, rr: float(pf([[zz, rr]])[0]), lw=2.4, norm=pn, cmap="plasma", arrows=True,
-                 zshift=DP, vscale=0.04)
-    axB.set_xlim(-ZW, ZW); axB.set_ylim(0, ZZ); axB.set_aspect("equal")
-    # velocity key: 100 m/s
-    axB.annotate("", xy=(ZW - 8, 8), xytext=(ZW - 8 - 100 * 0.04, 8),
-                 arrowprops=dict(arrowstyle="-|>", color="k", lw=0.8, mutation_scale=7))
-    axB.text(ZW - 9, 11, "100 m/s", fontsize=6.5, ha="right")
-    axB.set_title(f"(b) Liquid detail with reference gas pressure (liquid {k - OFF:.0f} ns)", loc="left")
-    axB.set_xlabel("x (µm)"); axB.set_ylabel("z (µm)")
-    sm = matplotlib.cm.ScalarMappable(norm=pn, cmap="plasma")
-    cb = fig.colorbar(sm, cax=fig.add_axes([0.94, 0.665, 0.008, 0.235])); cb.set_label("reference it15 p (MPa)", fontsize=7)
-    cb.ax.tick_params(labelsize=6)
-    axB.text(-ZW + 2, ZZ - 3, f"colour = absolute it15 p at facet midpoints shifted by D_P = {DP:.1f} µm into the gas frame;\n"
-             "illustrative only, not the applied mode-C load\n"
-             "discs = detached rings as equivalent spheres (radius ≥ 0.4 µm shown); arrows = mean velocity (no arrow clipped)",
-             fontsize=6.3, color="k", va="top")
+    pf = RegularGridInterpolator((dd["z_um"], dd["r_um"]), dd["prs"], bounds_error=False, fill_value=np.nan)
+    Zg, Rg = np.meshgrid(zf, rf, indexing="ij")
+    Pg = pf(np.stack([Zg + DP, Rg], -1))  # gas frame z_P = z_V + D_P
+    pn = LogNorm(0.1, 1.0); vn = Normalize(0, 300); lcm = plt.get_cmap("YlOrRd")
+    ext = [rf[0] - 0.03125, rf[-1] + 0.03125, zf[0] - 0.03125, zf[-1] + 0.03125]
+
+    def bpanel(ax, r0, r1, z0, z1, qstep, qscale, key, olw):
+        gas = np.ma.array(Pg, mask=(fL > 0.5) | (fld["solid"] > 0.5) | ~np.isfinite(Pg))
+        ax.set_facecolor("white")
+        ax.imshow(gas, origin="lower", extent=ext, cmap="Blues", norm=pn, aspect="equal", interpolation="bilinear", alpha=0.45)
+        ax.contourf(rf, zf, fld["solid"], levels=[0.5, 1.01], colors=["#9a9a9a"], zorder=2)
+        rgba = lcm(0.15 + 0.85 * vn(spd)); rgba[..., 3] = np.clip(fL, 0, 1)
+        ax.imshow(rgba, origin="lower", extent=ext, aspect="equal", interpolation="bilinear", zorder=3)
+        ax.contour(rf, zf, fL, levels=[0.5], colors="#5a1a00", linewidths=olw, zorder=4)
+        sl = (slice(None, None, qstep), slice(None, None, qstep)); m = fL[sl] > 0.9
+        ax.quiver(Rg[sl][m], Zg[sl][m], fld["ur"][sl][m], fld["uz"][sl][m], color="#0b5d4b", scale=qscale,
+                  scale_units="xy", angles="xy", width=0.0035, headwidth=3.5, headlength=4, zorder=5)
+        ax.set_xlim(r0, r1); ax.set_ylim(z0, z1); ax.set_aspect("equal")
+        ax.annotate("", xy=(key[0] + 100 / qscale, key[1]), xytext=key,
+                    arrowprops=dict(arrowstyle="-|>", color="#0b5d4b", lw=0.9, mutation_scale=6), zorder=6)
+        ax.text(key[0], key[1] + 0.025 * (z1 - z0), "100 m/s", fontsize=6, color="0.2")
+        ax.set_xlabel("r (µm)"); ax.tick_params(labelsize=6.5)
+
+    axB = fig.add_axes(B1)
+    bpanel(axB, 0, b1r, b1z0, b1z1, 24, 100 / 3.0, (b1r - 14, b1z1 - 6), 0.25)
+    axB.set_ylabel("z (µm)")
+    axB.add_patch(Rectangle((b2r0, b2z0), b2r1 - b2r0, b2z1 - b2z0, fill=False, ec="#2bb58f", lw=0.9, ls="--", zorder=6))
+    axB.set_title(f"(b) Liquid from the VOF field, r–z section (liquid {k - OFF:.0f} ns)", loc="left", fontsize=9)
+    axB2 = fig.add_axes(B2)
+    bpanel(axB2, b2r0, b2r1, b2z0, b2z1, 8, 100 / 1.5, (b2r1 - 7, b2z1 - 3), 0.35)
+    axB2.set_title("crown rim, ×3", fontsize=8, loc="left")
+    axB.text(27, b1z0 + 0.6, f"liquid: VOF f ≥ 0.5, colour = |u| (snapshot {fld['native']:.3g} µm); grey: solid\n"
+             f"blue: it15 reference p at {dd['t_ns'] - OFF:.1f} ns, shifted by D_P = {DP:.1f} µm\n"
+             "(one-way: the gas does not see the liquid). Detached pieces\n"
+             "are axisymmetric rings shown by their true r–z sections.",
+             fontsize=5.2, color="w", va="bottom", zorder=7)
+    from matplotlib.colors import ListedColormap
+    lcm2 = ListedColormap(lcm(np.linspace(0.15, 1, 256)))
+    c1 = axB.inset_axes([0.04, 0.90, 0.28, 0.035]); c2 = axB.inset_axes([0.40, 0.90, 0.28, 0.035])
+    cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=vn, cmap=lcm2), cax=c1, orientation="horizontal")
+    cb.set_label("liquid |u| (m/s)", fontsize=6, labelpad=1); cb.ax.tick_params(labelsize=5.5, pad=1)
+    cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=pn, cmap="Blues"), cax=c2, orientation="horizontal")
+    cb.set_label("gas p (MPa)", fontsize=6, labelpad=1); cb.ax.tick_params(labelsize=5.5, pad=1)
 
     # (c) height vs Fig. 4e1
     axC = fig.add_axes([0.60, 0.40, 0.345, 0.205])
@@ -283,7 +341,7 @@ def main(argv=None):
 
     fig.suptitle("ns-laser Cu ablation: spatter – plasma plume – shock wave (M2, mode C, 12-21)", fontsize=13, x=0.045, ha="left")
     fig.text(0.045, 0.945, "Gas: it15 one-way reference. Liquid: VOF mode C driven by the prescribed it15 pressure. "
-             "Liquid minimum spacing: L11 0.25, L12 0.125, L13 0.0625 µm. Drop discs drawn with radius ≥ 0.4 µm.",
+             "Liquid minimum spacing: L11 0.25, L12 0.125, L13 0.0625 µm. Liquid drawn from VOF data only (no symbols).",
              fontsize=7.5, color="0.3")
     fig.savefig(a.out, dpi=200)
     print("wrote", a.out)
