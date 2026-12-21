@@ -1,3 +1,5 @@
+[2026-12-21 21:47:04 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 1.399896e+002 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
+
 [2026-12-21 21:42:18 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 49 at 1.224936e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
 [2026-12-21 21:36:49 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
@@ -67,6 +69,4 @@ Host CPU 60.9% across three samples (39.0/64 normalized core equivalents). Zero 
 No ready T07 card or new handoff in the fetched changes.
 
 [2026-12-21 19:32:02 +08:00] T120 F L12 Linux PID 49218 active through archived solver 637 ns. Registered complete-window rise fit 205.91 m/s. Other runs complete. No new handoff milestone.
-
-[2026-12-21 19:30:59 +08:00] T117 X confirmed complete at 90 ns, step 69949; PID 70180 exited 0. Frame milestones and terminal handoff already archived.
 
