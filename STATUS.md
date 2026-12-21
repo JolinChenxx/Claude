@@ -1,3 +1,5 @@
+[2026-12-21 15:33:25 +08:00] T117 X terminal verified again. MPI PID 70180 exited 0 at 90 ns, step 69949. Frames 85/86 and terminal handoff already archived. T120 remains active; no jobs changed.
+
 [2026-12-21 15:32:47 +08:00] T120 it0 MPI PID 38364, last indexed DBL solver 4.499985e+001 ns. First shock prefix at 44a51566. First image collector awaits full exposure gate. Mode C dispatcher awaits terminal 321-DBL pressure window; no liquid solver launched. Overnight and noon reporting scheduled. T119 light arithmetic passed; heavy tests deferred.
 
 [2026-12-21 15:26:37 +08:00] T120 1221-M spec at 1973e83f, registered and Stage B released by Claude at a79ae201. T119 corrected shadow PASS 1221-L at fde36dfb. Offline builds and isolated tests may continue, trajectories held. Review only, no solver jobs changed.
@@ -85,6 +87,4 @@ Monitor exit 10 for T118 native split no-progress checks (fixture budget t_ns 42
 [2026-12-21 10:03:01 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 720 / 557 / 683 / 381 ns from crown.log. No budget.csv in those run directories.
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 50% (32.0/64 normalized physical-core equivalents).
 T118 native replay split verification recorded on ws bf92c436 (fixture budget t_ns 42.50). Monitor exit 10 for Cu and no-progress checks. No new actionable event, unacknowledged handoff, or ready card.
-
-[2026-12-21 09:37:23 +08:00] T117 frozen build remains closed. T118 identical-partition local transaction harness adapted to H.1 cursor; isolated derivative build in Task Scheduler. No trajectory launch.
 
