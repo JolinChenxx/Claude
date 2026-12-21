@@ -1,3 +1,7 @@
+[2026-12-22 04:34:39 +08:00] T120 Stage A it2 quarter-step hydro active with 16 PLUTO ranks, latest budget.csv t_ns=4.109872e+002. T119 heavy work deferred.
+Host CPU 30% (19.2/64 normalized core equivalents). No PlasmaPlume imaging or benchmark workers or WSL PLUTO ranks observed.
+Monitor exit 0. No new actionable event or handoff and no ready T07x card.
+
 [2026-12-22 04:32:28 +08:00] T120 it0 evidence complete at 800 ns, 22 shock pairs and calibrated gates, all Mode C members terminal. T119 heavy work deferred.
 
 [2026-12-22 04:31:51 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
@@ -65,5 +69,3 @@ Host CPU 57% (36.5/64 normalized core equivalents). No PlasmaPlume imaging or be
 Monitor exit 0. No new actionable events, handoffs, or ready T07x cards.
 
 [2026-12-22 02:32:17 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
-
-[2026-12-22 02:31:42 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and audit already archived. T119 heavy work deferred for T120.
