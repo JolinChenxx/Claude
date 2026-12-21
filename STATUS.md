@@ -1,3 +1,5 @@
+[2026-12-22 06:02:39 +08:00] T120 it0 terminal at 800 ns with full archive and Mode C results. it2 observables handed off, Mode C dispatcher active. T119 heavy work deferred.
+
 [2026-12-22 06:02:03 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
 
 [2026-12-22 05:58:40 +08:00] T120 it2 observables and four-row PNG handed off. F L11 PID 39550 exit 0 at 800 ns, handed off. F L12 PID 39511 and X L12 PID 39532 running. T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 0. No new handoff or ready card for this pass.
 [2026-12-22 04:02:26 +08:00] T120 it0 terminal evidence already archived: 800 ns, dump 320, 22 shock pairs and calibrated gates. T119 heavy work deferred.
 
 [2026-12-22 04:02:02 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
-
-[2026-12-22 03:57:48 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 51 at 127.4815 ns. T119 heavy work deferred.
