@@ -1,3 +1,5 @@
+[2026-12-22 03:42:53 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 34 at 84.99799 ns. T119 heavy work deferred.
+
 [2026-12-22 03:37:17 +08:00] T114 trigger-c refresh archived. T117 Step 3b gates and handoff verified, observer and replay-off tasks idle. Frozen T117 closed. T120 quarter-step MPI 66468, dispatcher 6176. T119 heavy work deferred.
 
 [2026-12-22 03:34:53 +08:00] T120 Stage A it2 quarter-step hydro at t_ns=7.699974e+001 with 16 PLUTO ranks. T095 WSL F_L13 and F_L13_mC active at 622 and 435 ns from crown.log. X_L13_mC reached 800 ns and exited.
@@ -65,6 +67,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x
 [2026-12-22 01:42:37 +08:00] T120 it1 evidence complete. it2 MPI 21776, dispatcher 77436, complete DBL 111 at 277.4899 ns. No new handoff milestone. T119 heavy work deferred.
 
 [2026-12-22 01:37:04 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
-
-[2026-12-22 01:34:37 +08:00] T120 it2 hydro t_ns=233.495 with 16 PLUTO ranks. T095 WSL Mode C X/F L13 logs at 786.900/428.929 ns. No imaging or benchmark workers observed.
-Host CPU 35.1% (22.4/64 normalized core equivalents). Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
