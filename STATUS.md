@@ -1,3 +1,5 @@
+[2026-12-22 01:47:15 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
+
 [2026-12-22 01:42:37 +08:00] T120 it1 evidence complete. it2 MPI 21776, dispatcher 77436, complete DBL 111 at 277.4899 ns. No new handoff milestone. T119 heavy work deferred.
 
 [2026-12-22 01:37:04 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
@@ -64,6 +66,4 @@ Monitor exit 0, no new events or unacknowledged handoffs. No ready T07x cards.
 [2026-12-21 23:48:53 +08:00] T120 it0 terminal collector at 800 ns, no new it0 handoff. Separate it1 observables and Mode C retry plus it2 preparation tracked under overnight continuation. Active python.exe 62332, python.exe 76228, python.exe 77436, python.exe 38460. T119 heavy work deferred.
 
 [2026-12-21 23:47:57 +08:00] T120 it1 collector, it1 Mode C retry and it2 half-step preparation active; Python PIDs 62332, 76228, 77436, 38460. Original preflight and wrapper failures archived. T119 heavy work deferred.
-
-[2026-12-21 23:44:07 +08:00] T120 it1 alpha 1/2 MPI 65392 exited 0 at 800 ns and passed L-1 merit and ledger checks. Mode C it1 preparation active. T119 heavy work deferred for T120.
 
