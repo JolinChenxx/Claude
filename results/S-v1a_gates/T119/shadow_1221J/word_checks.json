@@ -1,0 +1,93 @@
+{
+  "counts": {
+    "16": {
+      "Knight": 6678,
+      "PE": 500,
+      "merge": 1008
+    },
+    "15": {
+      "Knight": 6678,
+      "PE": 500,
+      "merge": 1008
+    }
+  },
+  "first_differences": {
+    "16 rounding forms differ": {
+      "step": 7683,
+      "ring": 13,
+      "merged_gas": [
+        "3c2e4a5fb7c4ab5a",
+        "3d86fa9402ed35c0",
+        "0000000000000000"
+      ],
+      "writer_prediction": [
+        "3c2e4a5fb7c4ab5b",
+        "3d86fa9402ed35bf",
+        "0000000000000000"
+      ]
+    },
+    "16 PE": {
+      "step": 7687,
+      "ring": 13,
+      "old": [
+        "4079e4acdcc2efb7",
+        "3f67762e54028333",
+        "41497683a2451041"
+      ],
+      "serial": [
+        "4079e4acdcc2efb8",
+        "3f67762e54028334",
+        "41497683a2451041"
+      ]
+    },
+    "16 merged gas": {
+      "step": 7690,
+      "ring": 14,
+      "old": [
+        "3c31494ce08b85b2",
+        "3d88aa0e70832cc8",
+        "0000000000000000"
+      ],
+      "serial": [
+        "3c31494ce08b85b2",
+        "3d88aa0e70832cc7",
+        "0000000000000000"
+      ]
+    },
+    "16 writer prediction": {
+      "step": 7695,
+      "ring": 14,
+      "old": [
+        "3c2f61a7053ba3fa",
+        "3d867a283517c201",
+        "0000000000000000"
+      ],
+      "serial": [
+        "3c2f61a7053ba3fa",
+        "3d867a283517c200",
+        "0000000000000000"
+      ]
+    },
+    "15 rounding forms differ": {
+      "step": 7683,
+      "ring": 13,
+      "merged_gas": [
+        "3c2e4a5fb7c4ab5a",
+        "3d86fa9402ed35c0",
+        "0000000000000000"
+      ],
+      "writer_prediction": [
+        "3c2e4a5fb7c4ab5b",
+        "3d86fa9402ed35bf",
+        "0000000000000000"
+      ]
+    },
+    "old layout reduction": {
+      "step": 7684,
+      "cut16": "3e4ff839853a9d20",
+      "cut15": "3e4ff839853a9d21",
+      "serial": "3e4ff839853a9d21"
+    }
+  },
+  "equal_serial_reductions_and_quotients": 126
+}

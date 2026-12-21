@@ -15,3 +15,11 @@ On both gated Step 3b traces, the independent checker verified the 126 source-ca
 Independent admission stops at step 7682, ring 5, on both layouts. The oracle and frozen trace agree on zero admitted Knight mass and flux. The independent Knight enthalpy word is 414af2380670d659 and the native word is 414af2380670d658. This is a one-ULP reconstruction mismatch shared by both layouts, not an observed layout difference. The library/transcendental contribution to the mismatch is unverified. The checker deliberately exits 1 after archiving the PE table and first mismatch. No independent combined-packet pass is claimed past that point.
 
 The [summary](T119/shadow/pe_shadow_summary.json) includes raw input hashes. The compressed per-call tables contain old and serial words and captured operands. Reproduce with check_pe_shadow.py, passing the gated Step 3b raw directory and an output directory. T119 is stopped at the shadow review boundary. No H.2 solver diff, build or trajectory was started.
+
+### 1221-J corrected offline oracle
+
+Both frozen layouts pass 126 calls and 23,436 terms each. The independent grid and phase-1 wall reconstruction matches all owners and eligible and excluded rings. Each layout passes 6,678 Knight admissions, 500 PE admissions and 1,008 bottom merges, including zero-flow enthalpies. The rank clocks, observed operator order and commits match. The failed archive remains in shadow/.
+
+The standalone GCC 5.1.0 helper was built with -O3 -std=c11 -fno-builtin. GCC executable SHA-256 is e94eeb97ebb8e04cfc3c0aabceeb373be1bdbd2f356f01ddce9fb25032a59fa2. Its startup x87 control word was 037f, MXCSR was 00001f80, and rounding was FE_TONEAREST. The independently derived sonic rr1 and tr1 words 3fd3b8a567355908 and 3fe56966e71a8c17 match the two frozen executable constants. Both EOS hashes match the 1221-J value. The summary includes source, executable and input hashes. The two rounding forms are stored separately, with the writer result labeled as a replay-off prediction.
+
+The corrected checker, native helper source, both compressed tables and first-difference checks are in [shadow_1221J](T119/shadow_1221J/pe_shadow_summary.json). The frozen grouping still splits at 7684 and the quotient at 7687. The canonical reductions and quotients agree across all 126 equal operand sets. No H.2 implementation or solver run was started.
