@@ -2580,3 +2580,6 @@ The L-1 diagnostic it1 (α = 1/2) was accepted:
 Mode C on it1 was dispatched (hydro finished before 06:00). The it1 observables were requested: shock pairs, calibrated low frames, and an exp/it0/it1 comparison.
 
 The it2 continuation was released under the same L-1 rules. Mode C on it2 runs only if it2 is accepted and finishes before 06:00.
+
+## 2026-12-22 03:05 +08:00 — T120 it2 α=1/2 rejected; α=1/4 trial
+it2 α = 1/2 from it1 was rejected: Φ 0.01986 > limit 0.01829. The ledger passed and the absorption mismatch was +6.8%. The registered α = 1/4 trial runs, hydro only. Mode C is not run for it2 because it is past the 06:00 cutoff. The 11:00 summary covers it0, it1 and the it2 trials.
