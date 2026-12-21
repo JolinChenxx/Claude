@@ -1,3 +1,5 @@
+[2026-12-21 09:31:37 +08:00] T114 1221-I at b48d3f12. Cleared hero v5 after checking all four panel (b) corrections. Review only, no solver jobs changed.
+
 [2026-12-21 09:26:42 +08:00] T114 1221-H review and handoff pushed at dc8b406f. Verified hero v4 source data and flagged panel (b) corrections. Review only, no solver jobs changed.
 
 [2026-12-21 09:24:28 +08:00] T094/T098 scheduled read-only snapshot pushed at 3447ca8c. All 26 T094 runs have exit codes. T095 X_L13 at 716 ns (Rsl / 1201, 2091 u.x warning lines); F_L13 at 555 ns (Rsl / 1202, 764 u.x warning lines). The other four monitored T095 runs have 800 ns final rows and no matching process.
@@ -91,5 +93,3 @@ T117 budget t_ns: F15/F16 observed 25.99933 each, 1221-A cuts 15/16 at 36.99909 
 Fetched ws 7fb6cc66. Monitor exit 10 reported an unchanged budget for completed F15. No new actionable event, handoff, or ready card.
 
 [2026-12-21 04:29:27 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
-
-[2026-12-21 04:07:14 +08:00] T117 F15/F16 parents exited 0 at 46 ns. F16/F15 balance observers running (28980/24704). Trace observer PIDs 71688/44712 matched partial prefixes through steps 7553/7625. Restarts 35200/72880 active. No new handoff.
