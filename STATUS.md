@@ -1,3 +1,5 @@
+[2026-12-21 21:06:42 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
+
 [2026-12-21 21:04:46 +08:00] T120 diagnostic it1 (alpha 1/2) hydro active, budget t_ns 7.799918e+001. It0 complete at 800 ns. T095 four WSL crown solvers live, last solver-log t_ns 774/592/760/416 (X/F and Mode C X/F). No T095 budget.csv found.
 Host CPU averaged 53.3% over three samples (34.1/64 normalized physical-core equivalents). 16 PLUTO ranks and zero imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, handoff change or ready T07 card.
@@ -70,4 +72,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 ca
 
 [2026-12-21 18:32:20 +08:00] T120 mode C smoke passed. Production Linux PIDs F 49209/49218 and X 49245/49254 active. Terminal plume collector 37376 active. No it1.
 
-[2026-12-21 18:30:53 +08:00] T117 X completed at 90 ns, step 69949, PID 70180 exit 0. Frame milestones and terminal handoff verified in archive.
