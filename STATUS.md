@@ -1,3 +1,5 @@
+[2026-12-21 20:36:36 +08:00] T117 closed: Step 3b exact gates and 7870 stops verified; item 7 passed, changed-cut diagnostic remains FAIL at terminal 46 ns. No T117 job active. T119 heavy work deferred for T120.
+
 [2026-12-21 20:34:20 +08:00] T120 diagnostic it1 alpha 1/2 hydro active at budget t_ns 56.49956. T095 four WSL crown runs at solver t_ns 773 / 591 / 756 / 415 (X / F / Mode C X / F). No T095 budget.csv found.
 Host CPU 100% at sampling (64/64 normalized physical-core equivalents). 16 PLUTO ranks, zero imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
@@ -69,4 +71,3 @@ Host CPU 5% (3.2/64 normalized physical-core equivalents). Monitor exit 0. No ne
 
 [2026-12-21 17:46:48 +08:00] T120 MPI 38364 indexed through 612.4921 ns. Shock collector scheduled. Terminal image collector and mode C dispatcher await 800 ns hydro output.
 
-[2026-12-21 17:36:13 +08:00] T117 closed. Archived Step 3b gates and terminal evidence remain current. No tracked T117 MPI PIDs active.
