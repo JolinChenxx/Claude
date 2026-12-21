@@ -1,0 +1,10 @@
+{
+  "dir": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it1_a050",
+  "returncode": 0,
+  "procs": 16,
+  "abs_diff_pct": 3.152978104245019,
+  "total_source_mass_kg": 4.362958160240487e-13,
+  "solver_E_targ_abs_J": 1.9919591127e-05,
+  "target_budget_abs_J": 1.931072809829061e-05,
+  "ini_sha256": "b478cacd10497836e88e3de5f473471be83f27cdbcbb99d5199b0237b24fd850"
+}
