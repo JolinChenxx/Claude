@@ -1,3 +1,5 @@
+[2026-12-22 03:31:52 +08:00] T117 X terminal verified at 90 ns, step 69949, MPI 70180 exit 0. Frames 85/86 and terminal handoff already recorded. T120 remains priority.
+
 [2026-12-22 03:27:45 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 28 at 69.99994 ns. T119 heavy work deferred.
 
 [2026-12-22 03:25:15 +08:00] T094/T095 scheduled snapshot pushed to ws (5c64af79). T094 range remains terminal (8 exit 0, 2 exit 134). T095 F_L13 at 621 ns (Rsl / 1202, 858 warnings). X_L13 reached 800 ns (2,280 warnings), and all four L12 runs remain at 800 ns. No live process for those five runs. Scheduled scope was progress reporting only.
@@ -64,6 +66,3 @@ Host CPU 35.1% (22.4/64 normalized core equivalents). Monitor exit 0. No new act
 [2026-12-22 01:31:37 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
 
 [2026-12-22 01:27:58 +08:00] T120 it1 Mode C terminal evidence archived. it2 MPI 21776 at DBL 81, 202.497 ns. T119 heavy work deferred.
-
-[2026-12-22 01:24:22 +08:00] T094/T095 scheduled read-only snapshot pushed to ws (91012281). T094 range jobs remain terminal (8 exit 0, 2 exit 134). T095 X_L13 at 792 ns (PID 1201, 2271 warnings), F_L13 at 608 ns (PID 1202, 856 warnings), and four L12 runs at 800 ns with no live process. Scheduled scope was progress reporting only.
-
