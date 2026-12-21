@@ -1,3 +1,7 @@
+[2026-12-21 15:03:25 +08:00] T095 WSL crown production active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 746 / 575 / 725 / 399 ns in crown.log. No budget.csv in the live run directories.
+0 PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU averaged 50.1% (32.0/64 normalized physical-core equivalents).
+T118 isolated H.1 and the T119 shadow mismatch are with astra for review. Monitor exit 0. No new actionable event or handoff and no ready T07 card.
+
 [2026-12-21 14:35:54 +08:00] T117 closed. ws 0332e588. Active MPI PIDs none. No launches on this pass.
 
 [2026-12-21 14:33:37 +08:00] T095 WSL crown production active. X_L13 / F_L13 / X_L13_mC / F_L13_mC reached 743 / 573 / 720 / 397 ns in crown.log. No budget.csv found for these runs.
@@ -86,6 +90,3 @@ This pass was scoped to the scheduled progress snapshot.
 [2026-12-21 09:02:49 +08:00] T095 four WSL crown solvers at 714/553/678/378 ns (X/F/X mC/F mC, crown.log). Zero native PLUTO ranks and no imaging or benchmark workers. Host CPU 49% (31.4/64 normalized core equivalents).
 T117 observers finished at budget t_ns 46.00000 each. T118 H1 legal straddle, no-receiver abort and fifth-call limit verified on ws 168fce02. H1 fixture budget t_ns about 42.50.
 Monitor exit 10 for no-progress and Cu checks on completed fixtures. No new actionable alert, changed handoff, or ready card.
-
-[2026-12-21 08:37:45 +08:00] T117 item 7 complete. MPI PIDs 24704 and 28980 exited 0 at 46 ns, per-arm full balances and identity pass. Item 10 sampled residence archived; full-domain heat/Cu and active condensation attribution remain gaps.
-T118 matched and shifted isolated MPI replay passed. Straddle, retry and split work remains; no 46 ns candidate launched.
