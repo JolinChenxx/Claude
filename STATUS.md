@@ -1,3 +1,7 @@
+[2026-12-21 09:32:54 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 717 / 555 / 681 / 380 ns from crown.log (no budget.csv in live run directories).
+0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 27% (17.3/64 normalized physical-core equivalents).
+Monitor exit 10 for no-progress and Cu checks. No new actionable event, unacknowledged handoff, or ready Codex T07 card.
+
 [2026-12-21 09:31:37 +08:00] T114 1221-I at b48d3f12. Cleared hero v5 after checking all four panel (b) corrections. Review only, no solver jobs changed.
 
 [2026-12-21 09:26:42 +08:00] T114 1221-H review and handoff pushed at dc8b406f. Verified hero v4 source data and flagged panel (b) corrections. Review only, no solver jobs changed.
@@ -91,5 +95,3 @@ Fetched ws 46d90235. Step 3b addendum already in execution. No ready T07 card. M
 [2026-12-21 04:32:31 +08:00] T117 observer replays and restart comparisons active. 62 native PLUTO ranks and four T095 WSL solvers. Host CPU averaged 38.2/64 normalized core equivalents over three samples. No imaging or benchmark workers observed.
 T117 budget t_ns: F15/F16 observed 25.99933 each, 1221-A cuts 15/16 at 36.99909 each, after-switch/changed-cut at 41.49887 each. T095 WSL X/F/X mC/F mC crown.log at 695/531/654/364 ns.
 Fetched ws 7fb6cc66. Monitor exit 10 reported an unchanged budget for completed F15. No new actionable event, handoff, or ready card.
-
-[2026-12-21 04:29:27 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
