@@ -1,3 +1,5 @@
+[2026-12-21 18:18:19 +08:00] T120 hydro PID 38364 exited 0 at 800 ns. Shock 22/22 archived. Terminal imagery active. Mode C projection passed after record repair and F/A smoke retry started as WSL PID 49189.
+
 [2026-12-21 18:06:16 +08:00] T117 closed. Step 3b gate and terminal evidence already archived. No tracked T117 MPI PIDs active.
 
 [2026-12-21 18:03:27 +08:00] T120 Stage B it0 running at budget t_ns 7.229801e+002. 16 Windows PLUTO ranks, no WSL PLUTO processes or active imaging/benchmark workers observed. Terminal image collector and Mode C await hydro completion.
@@ -69,6 +71,4 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 
 [2026-12-21 15:33:25 +08:00] T117 X terminal verified again. MPI PID 70180 exited 0 at 90 ns, step 69949. Frames 85/86 and terminal handoff already archived. T120 remains active; no jobs changed.
 
 [2026-12-21 15:32:47 +08:00] T120 it0 MPI PID 38364, last indexed DBL solver 4.499985e+001 ns. First shock prefix at 44a51566. First image collector awaits full exposure gate. Mode C dispatcher awaits terminal 321-DBL pressure window; no liquid solver launched. Overnight and noon reporting scheduled. T119 light arithmetic passed; heavy tests deferred.
-
-[2026-12-21 15:26:37 +08:00] T120 1221-M spec at 1973e83f, registered and Stage B released by Claude at a79ae201. T119 corrected shadow PASS 1221-L at fde36dfb. Offline builds and isolated tests may continue, trajectories held. Review only, no solver jobs changed.
 
