@@ -1,0 +1,8 @@
+{
+  "last_solver_ns": 92.49643,
+  "supported": 4,
+  "target_points": 22,
+  "log_rmse": 1.3272872541595455,
+  "missing_native_front_rows": 14,
+  "first_sample_at_1uJ_ns": 45.99892
+}

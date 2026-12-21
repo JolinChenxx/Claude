@@ -1,0 +1,1 @@
+Diagnostic it0, G0wr 16x1, MPI PID 38364. Complete DBL 37 covers solver 92.49643 ns, or experiment 64.49643 ns. The shock track supports 4 of 22 low Fig. 3d comparison points. The first saved cumulative gas absorption sample at or above 1 microjoule is at solver 45.99892 ns. The 150 ns energy, calibrated imaging and mode C pressure window are pending.
