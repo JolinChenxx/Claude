@@ -1,3 +1,5 @@
+[2026-12-22 03:47:29 +08:00] T120 it0 terminal evidence already archived. Hydro 800 ns, dump 320, 22 shock pairs and calibrated gates. Separate it2 quarter-step active (MPI 66468, dispatcher 6176). T119 heavy work deferred.
+
 [2026-12-22 03:42:53 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 34 at 84.99799 ns. T119 heavy work deferred.
 
 [2026-12-22 03:37:17 +08:00] T114 trigger-c refresh archived. T117 Step 3b gates and handoff verified, observer and replay-off tasks idle. Frozen T117 closed. T120 quarter-step MPI 66468, dispatcher 6176. T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x
 [2026-12-22 01:47:15 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
 
 [2026-12-22 01:42:37 +08:00] T120 it1 evidence complete. it2 MPI 21776, dispatcher 77436, complete DBL 111 at 277.4899 ns. No new handoff milestone. T119 heavy work deferred.
-
-[2026-12-22 01:37:04 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
