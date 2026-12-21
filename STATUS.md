@@ -1,3 +1,5 @@
+[2026-12-21 18:06:16 +08:00] T117 closed. Step 3b gate and terminal evidence already archived. No tracked T117 MPI PIDs active.
+
 [2026-12-21 18:03:27 +08:00] T120 Stage B it0 running at budget t_ns 7.229801e+002. 16 Windows PLUTO ranks, no WSL PLUTO processes or active imaging/benchmark workers observed. Terminal image collector and Mode C await hydro completion.
 Host CPU 5% (3.2/64 normalized physical-core equivalents). Monitor exit 0. No new actionable event, incoming handoff, or ready T07 card.
 
@@ -70,4 +72,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 
 
 [2026-12-21 15:26:37 +08:00] T120 1221-M spec at 1973e83f, registered and Stage B released by Claude at a79ae201. T119 corrected shadow PASS 1221-L at fde36dfb. Offline builds and isolated tests may continue, trajectories held. Review only, no solver jobs changed.
 
-[2026-12-21 15:24:50 +08:00] T120 Stage A pushed at e88665f9 and awaits L-1 and go. No T120 jobs launched. T119 H.2 builds complete at 42b753b1, arithmetic fixture running under Task Scheduler, and heavy tests deferred for T120. T118 isolated checker handoff pushed at bd845d09.
