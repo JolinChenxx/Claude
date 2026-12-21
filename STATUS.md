@@ -1,3 +1,5 @@
+[2026-12-21 21:01:14 +08:00] T117 X PID 70180 terminal 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit archived. No active T117 work; T119 heavy work deferred for T120.
+
 [2026-12-21 20:57:17 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 28 at 6.999655e+001 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
 [2026-12-21 20:47:00 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 6.449951e+001 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
@@ -67,7 +69,4 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 ca
 [2026-12-21 18:18:19 +08:00] T120 hydro PID 38364 exited 0 at 800 ns. Shock 22/22 archived. Terminal imagery active. Mode C projection passed after record repair and F/A smoke retry started as WSL PID 49189.
 
 [2026-12-21 18:06:16 +08:00] T117 closed. Step 3b gate and terminal evidence already archived. No tracked T117 MPI PIDs active.
-
-[2026-12-21 18:03:27 +08:00] T120 Stage B it0 running at budget t_ns 7.229801e+002. 16 Windows PLUTO ranks, no WSL PLUTO processes or active imaging/benchmark workers observed. Terminal image collector and Mode C await hydro completion.
-Host CPU 5% (3.2/64 normalized physical-core equivalents). Monitor exit 0. No new actionable event, incoming handoff, or ready T07 card.
 
