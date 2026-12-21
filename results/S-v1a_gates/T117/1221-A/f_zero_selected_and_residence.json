@@ -1,0 +1,121 @@
+{
+  "matched_selected": 39803,
+  "first_differences": [
+    {
+      "field": "pre_U_0",
+      "key": [
+        7804,
+        22,
+        3,
+        2
+      ],
+      "words": [
+        "0x1.1b029c11f027ep-5",
+        "0x1.1b029c11f027dp-5"
+      ],
+      "values": [
+        0.0345471428149766,
+        0.034547142814976596
+      ],
+      "clock": [
+        "37.225655333650735",
+        "37.225655333650735"
+      ],
+      "equal_pre": false
+    },
+    {
+      "field": "final_U_0",
+      "key": [
+        7804,
+        22,
+        3,
+        2
+      ],
+      "words": [
+        "0x1.1a05e969a4842p-5",
+        "0x1.1a05e969a4841p-5"
+      ],
+      "values": [
+        0.034426647075762165,
+        0.03442664707576216
+      ],
+      "clock": [
+        "37.225655333650735",
+        "37.225655333650735"
+      ],
+      "equal_pre": false
+    }
+  ],
+  "residence": {
+    "16": [
+      {
+        "region": 0,
+        "samples": 94,
+        "start": 0.0,
+        "end": 46.0,
+        "max_below_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "region": 1,
+        "samples": 94,
+        "start": 0.0,
+        "end": 46.0,
+        "max_below_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "region": 2,
+        "samples": 94,
+        "start": 0.0,
+        "end": 46.0,
+        "max_below_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "15": [
+      {
+        "region": 0,
+        "samples": 94,
+        "start": 0.0,
+        "end": 46.0,
+        "max_below_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "region": 1,
+        "samples": 94,
+        "start": 0.0,
+        "end": 46.0,
+        "max_below_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "region": 2,
+        "samples": 94,
+        "start": 0.0,
+        "end": 46.0,
+        "max_below_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+}

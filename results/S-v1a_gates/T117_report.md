@@ -480,3 +480,18 @@ After-switch matched all 13,868 paired exact rows, with zero normalized cumulati
 Changed-cut remains FAIL and diagnostic only. Its first exact epoch difference is the timestamp at step 7861, phase 1. There are 6,151 differing exact rows of 13,890 pairs. The radial and axial impulse maximum normalized differences are 7.80337e-9 and 3.90466e-9 for both cumulative and checkpoint-relative ledgers, above 1e-10. Work, swept volume, gas volume and remap volume ledger columns agree. Both terminal rows record 58 covers, 40 releases and 32 transactions, with maximum remap residual 3.691e-16 and zero forbidden epoch counters. The terminal DBLs differ. Maximum absolute terminal differences in code units include density 4.28668e-4, radial velocity 2.78275e-2, axial velocity 2.01199e-2 and pressure 1.29545e-2. The linked evidence records all ten fields over common printed dump times, retaining the step indices and terminal hashes.
 
 [Paired epochs, ledgers and field growth](T117/1221-A/restart_terminal.json) · [Raw terminal rows](T117/1221-A/restart_terminal_rows.txt) · [Read-only comparison](T117/1221-A/restart_terminal.py). This comparison measures topology through epoch counters. Cell-level mask identity and a full independent production transport/source balance are outside this restart comparison; F15/F16 balance observers remain active.
+
+### 1220-A item 7 fresh zero-start F balances
+
+Both zero-start frozen parents and full-balance observers reached exactly 46 ns and exited 0. The observer collectors covered every full step 0–13531 with no failures. Each arm matched its own frozen parent byte for byte for all 20 DBLs, the dump index, the full wall epoch history and every owner source ledger.
+
+| Layout | Parent / observer MPI PID | Max normalized step | Max normalized cumulative | Max observer remap | Forbidden solid transport |
+|---|---|---:|---:|---:|---:|
+| F15 | 4724 / 24704 | 2.657e-16 | 4.994e-16 | 0 | 0 |
+| F16 | 34192 / 28980 | 2.858e-16 | 2.497e-16 | 8.498e-17 | 0 |
+
+Both terminal wall ledgers have maximum remap residual 3.691e-16 with zero creation, failed routes, and conversion failures. The moving-face traction-floor counter is 6387 in each arm. It is a separate counter. The per-component source, RKL, step, cumulative, and remap quantities are in the [F15](T117/1221-A/balance_F_15_observed.json) and [F16](T117/1221-A/balance_F_16_observed.json) result fragments. Item 7 passes its per-arm balance and identity checks.
+
+The exact selected-cell comparison matched 39,803 committed rows across layouts. At step 7804 and 37.225655333650735 ns, cell (22,3) differs by one ULP in pre-source density and retained a one-ULP difference after source. The audited packet mass, energy and axial impulse match at all selected rows. The packet and time observations are consistent with an upstream difference outside these sites. These histories did not log the PE ring-sum terms or normalization, so the Step 3b mechanism is not independently attributed on the zero-start F arms. The full new F field identity claim is within each arm only.
+
+For item 10, both fresh F histories have 94 inventory samples per region from zero through 46 ns, with zero below-old-range mass, energy and thin-emission shares in all three regions. This extends the sampled residence result to the zero-start qualification histories. The [regional evidence](T117/1221-A/f_zero_selected_and_residence.json) does not measure full-domain heat/Cu flux or active trace-condensation fractions. Those remain reporting gaps. The thin-versus-legacy and X winner-face measurements above retain their recorded scope.
