@@ -18,7 +18,7 @@ for it, d in IT.items():
     aA.plot(st["t_ns"] - ps.OFF, st["R_axis_um"], color=d["c"], lw=1.0, label=f"{it} (log-RMSE {RMSE[it]:.3f})")
 sh = [l.strip().split(",") for l in open(R / "data/exp/curves/fig3d_shock.csv") if l.startswith("low")]
 aA.plot([float(r[1]) for r in sh], [float(r[2]) for r in sh], label="Fig. 3d low (digitized)", **ps.exp_marker())
-aA.set_xlim(0, 800); aA.set_ylim(0, 750); aA.set_xlabel("t (ns)"); aA.set_ylabel("shock radius on axis (µm)")
+aA.set_xlim(0, 800); aA.set_ylim(0, 750); aA.set_xlabel("t (ns, experiment clock = solver − 28)"); aA.set_ylabel("shock radius on axis (µm)")
 aA.legend(loc="lower right", fontsize=6); ps.panel_label(aA, "a", x=-0.14)
 aA.set_title("axial shock track (near-axis p > 1.2 p$_{out}$); 22 low points", fontsize=6.5, loc="left")
 for it, d in IT.items():
@@ -28,9 +28,9 @@ for it, d in IT.items():
         lab = f"{it} {sc}" + (f": {k:.0f} m/s" if k else " (zero face drive at it0)")
         aB.plot(t, h, color=d["c"], ls=ls, lw=1.0, label=lab)
 aB.axvspan(130, 440, color="0.93", lw=0, zorder=0)
-aB.set_xlim(0, 800); aB.set_ylim(0, 155); aB.set_xlabel("t (ns)"); aB.set_ylabel(r"$H_{\rm any}$, L12 (µm)")
+aB.set_xlim(0, 800); aB.set_ylim(0, 155); aB.set_xlabel("t (ns, experiment clock)"); aB.set_ylabel(r"$H_{\rm any}$, L12 (µm)")
 aB.legend(loc="upper left", fontsize=6, ncol=2, columnspacing=0.8); ps.panel_label(aB, "b", x=-0.14)
 aB.set_title("mode C spatter top; registered 130–440 ns OLS rise in legend", fontsize=6.5, loc="left")
-aB.text(0.99, 0.03, "experiment: ≈190 m/s edge-height rise (text value)", transform=aB.transAxes, ha="right", fontsize=6, color="0.3")
+aB.text(0.99, 0.03, "experiment: ≈190 m/s edge rate in the text (fit window not stated;\nFig. 4d1/S12a low curve not digitised here)", transform=aB.transAxes, ha="right", fontsize=6, color="0.3")
 fig.suptitle("Low fluence (42 J/cm², 0.32 mJ): L-1 diagnostic Picard sequence it0 → it1 (α = 1/2) → it2 (α = 1/4)", fontsize=7, x=0.07, ha="left")
 out = R / "results/T120/figs/low_summary.png"; fig.savefig(out, dpi=300); fig.savefig(out.with_suffix(".pdf")); print(out)
