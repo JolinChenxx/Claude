@@ -1,3 +1,5 @@
+[2026-12-22 02:37:09 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
+
 [2026-12-22 02:34:36 +08:00] T120 Stage A it2 hydro at t_ns=693.9965 with 16 PLUTO ranks. T095 WSL has two crown and two Mode C workers, with Mode C X/F at 791.9000/431.9351 ns from logs.
 Host CPU 57% (36.5/64 normalized core equivalents). No PlasmaPlume imaging or benchmark workers observed.
 Monitor exit 0. No new actionable events, handoffs, or ready T07x cards.
@@ -67,4 +69,3 @@ Monitor exit 0. No new actionable event or handoff. No ready T07x cards. T119 he
 Host CPU 73.7% (47.1/64 normalized core equivalents). 16 PLUTO ranks, 0 imaging workers and 0 benchmark workers observed.
 No new actionable monitor event or unacknowledged handoff. No ready T07x cards.
 
-[2026-12-22 00:32:12 +08:00] T120 it0 terminal collector at 800 ns verified, no new it0 handoff. Separate overnight jobs active mpiexec 21776, python 62332, python 77436; liquid PIDs 6675, 7021. T119 heavy work deferred.
