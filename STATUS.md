@@ -1,3 +1,5 @@
+[2026-12-22 01:32:11 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
+
 [2026-12-22 01:31:37 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
 
 [2026-12-22 01:27:58 +08:00] T120 it1 Mode C terminal evidence archived. it2 MPI 21776 at DBL 81, 202.497 ns. T119 heavy work deferred.
@@ -65,6 +67,4 @@ Host CPU averaged 8.7% over three samples (5.5/64 normalized physical-core equiv
 Monitor exit 0. No new handoff or ready T07 card.
 
 [2026-12-21 23:32:05 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 7.919841e+002 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
-
-[2026-12-21 23:31:29 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
 
