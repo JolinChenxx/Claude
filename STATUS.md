@@ -1,3 +1,6 @@
+[2026-12-21 08:37:45 +08:00] T117 item 7 complete. MPI PIDs 24704 and 28980 exited 0 at 46 ns, per-arm full balances and identity pass. Item 10 sampled residence archived; full-domain heat/Cu and active condensation attribution remain gaps.
+T118 matched and shifted isolated MPI replay passed. Straddle, retry and split work remains; no 46 ns candidate launched.
+
 [2026-12-21 08:33:06 +08:00] T117 F15/F16 replay-off observers finished with exit 0 at budget t_ns 46.00000 each. T118 shifted active MPI receipt check archived at 39ed6fc8.
 0 native PLUTO ranks, four T095 WSL solvers, and no imaging or benchmark workers observed. Host CPU snapshot 50% (32.0/64 normalized core equivalents). T095 X/F/X mC/F mC crown.log at 712/552/675/376 ns.
 Monitor exit 10 for T118 no-progress and Cu checks. No changed handoff or ready T07 card. Sent one T117 completion notice.
@@ -85,7 +88,3 @@ Fetched ws 7c976468. Monitor exit 10 flagged unchanged budget for completed F16.
 [2026-12-21 03:59:23 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
 
 [2026-12-21 03:35:48 +08:00] T117 observer PIDs 71688/44712 matched partial prefixes through steps 6701/6731. F16 parent 34192 exited 0 at 46 ns. F15 4724 and restart PIDs 35200/72880 running; terminal balances and full observation gate pending.
-
-[2026-12-21 03:33:59 +08:00] T117 replay-off qualification and step 3 observation replays. Snapshot: 77 native PLUTO ranks, host CPU 26.6/64 normalized core equivalents (3 samples), no imaging or benchmark workers seen.
-T117 budget t_ns: F16 46.00000 (exit 0), F15 45.49990, after-switch 40.49867, changed-cut 39.99946. Step 3 cuts 15/16 at 35.202/35.223 ns from wall_epochs.log. T095 WSL X/F/X mC/F mC crown.log at 692/527/651/361 ns.
-Monitor exit 0. Fetched ws 77dfe35e. Sent one F16 completion notice. Step 3 handoff already consumed. No ready T07 card.
