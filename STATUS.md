@@ -1,3 +1,5 @@
+[2026-12-21 23:31:29 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
+
 [2026-12-21 23:27:30 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 304 at 7.599806e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
 [2026-12-21 23:24:40 +08:00] T094/T095 scheduled read-only snapshot pushed to ws (e9523693). T094 range jobs remain terminal, with 8 exit 0 and 2 exit 134. T095 X_L13 at 784 ns (PID 1201, 2238 warnings), F_L13 at 597 ns (PID 1202, 851 warnings), and four L12 runs at 800 ns with no live process. Scheduled scope was progress reporting only.
@@ -65,6 +67,4 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 car
 [2026-12-21 21:32:01 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 9.849469e+001 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
 
 [2026-12-21 21:31:20 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
-
-[2026-12-21 21:27:20 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 37 at 9.249639e+001 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
