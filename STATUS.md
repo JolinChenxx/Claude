@@ -1,3 +1,5 @@
+[2026-12-21 20:11:56 +08:00] T120 full S3 figure and F L12 terminal pushed (800 ns, exit 0). it1 alpha=1/2 target preparation PID 24536, dispatcher 76380. Registered dispatch gate precedes hydro. T119 heavy tests deferred for T120.
+
 [2026-12-21 20:07:39 +08:00] T120 it0 terminal at budget t_ns 800.00. Mode C F L12 reached 800 ns in crown.log. Continuation approved at caeb2284. T095 has four live WSL crown solvers at 771/590/754/413 ns (X/F, then Mode C X/F, from solver logs). No newer WSL budget samples observed.
 Host CPU 100% (64/64 normalized physical-core equivalents). Zero PLUTO ranks, one T120 comparison renderer, zero PlasmaPlume benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
@@ -72,4 +74,3 @@ Scheduled progress pass only. No cards started.
 T095 has 4 WSL crown solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 756 / 581 / 737 / 405 ns in crown.log. Host CPU 61% (39.0/64 normalized physical-core equivalents).
 Monitor exit 10 for image metrics files only. No new actionable event or unacknowledged handoff. No ready T07 card.
 
-[2026-12-21 17:01:36 +08:00] T120 MPI 38364 indexed through solver 312.4898 ns. Shock collector running; calibrated image collection waits for complete coverage through 318 ns. Mode C awaits terminal hydro.
