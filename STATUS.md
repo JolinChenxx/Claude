@@ -1,3 +1,5 @@
+[2026-12-22 01:02:10 +08:00] T120 it0 evidence complete at 800 ns. Overnight Windows PIDs 21776, 62332, 77436, liquid PIDs 6675. T119 heavy work deferred.
+
 [2026-12-22 01:01:35 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
 
 [2026-12-22 00:57:42 +08:00] T120 it1 L12 F/X PIDs 6675/7021 at 568/760 ns. it2 MPI 21776 complete DBL 36 at 89.99956 ns. No new handoff milestone. T119 heavy work deferred.
@@ -65,6 +67,4 @@ Monitor exit 0. No new handoff or ready T07 card.
 [2026-12-21 23:04:35 +08:00] T120 it1 alpha 1/2 hydro active at 610.9876 ns (budget.csv), it0 complete at 800 ns. T095 four WSL crown solvers active at 783/596/774/422 ns (X/F and Mode C X/F, crown.log).
 Host CPU averaged 56.7% over three samples (36.3/64 normalized physical-core equivalents). 16 PLUTO ranks, zero PlasmaPlume imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 card.
-
-[2026-12-21 23:02:03 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 5.944997e+002 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
 
