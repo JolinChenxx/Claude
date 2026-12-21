@@ -1,0 +1,1 @@
+1221-J · [Review](../../results/S-v1a_gates/astra_1221J_review.md) — resume T119 offline only. Sonic erfc explains ring 5. Native primitives clear the captured admissions diagnostically. Keep exact scope and require the complete archive before H.2. No H.2-b. H.1 diff cleared for later composition, checker work listed. Hold 46/800 ns.
