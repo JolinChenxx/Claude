@@ -1,3 +1,7 @@
+[2026-12-21 17:03:38 +08:00] T120 Stage B it0 at budget t_ns 329.4767. 16 PLUTO ranks, 4 imaging workers, 0 benchmark workers. Mode C awaits terminal hydro.
+T095 has 4 WSL crown solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 756 / 581 / 737 / 405 ns in crown.log. Host CPU 61% (39.0/64 normalized physical-core equivalents).
+Monitor exit 10 for image metrics files only. No new actionable event or unacknowledged handoff. No ready T07 card.
+
 [2026-12-21 17:01:36 +08:00] T120 MPI 38364 indexed through solver 312.4898 ns. Shock collector running; calibrated image collection waits for complete coverage through 318 ns. Mode C awaits terminal hydro.
 
 [2026-12-21 17:00:45 +08:00] T117 X verified complete at 90 ns, step 69949, MPI PID 70180 exit 0. Frame milestones and handoff already recorded.
@@ -73,8 +77,3 @@ T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable ev
 [2026-12-21 13:33:11 +08:00] T095 WSL crown solvers active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 738 / 569 / 711 / 393 ns in crown.log. No budget.csv for these live runs.
 0 PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 51% (~32.6/64 physical-core equivalents).
 T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable event, handoff, or ready card.
-
-[2026-12-21 13:24:14 +08:00] Scheduled T094/T098 read-only snapshot pushed to ws at 0332e588. T094 range: 8 exits 0 and 2 exits 134.
-T095 WSL: X_L13 737 ns (Rsl, PID 1201), F_L13 569 ns (Rsl, PID 1202). All four requested L12 logs end at 800 ns and their processes are absent.
-Ready cards were outside the scope of this scheduled progress snapshot.
-
