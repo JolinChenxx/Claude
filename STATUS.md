@@ -1,3 +1,7 @@
+[2026-12-21 08:03:14 +08:00] T117 F15/F16 observers active with 31 native PLUTO ranks and budget t_ns 43.49991/43.99946. Four T095 WSL solvers at 709/550/671/375 ns (X/F/X mC/F mC, crown.log).
+Host CPU snapshot 13%, or 8.3/64 normalized core equivalents. No imaging or benchmark workers observed.
+Fetched ws 3a3b2f86. T118 sealed-smoke evidence archived and T119 handoff addendum implemented at 90713eb5. No ready T07 card. Monitor exit 10 flagged T117 no-progress and T118 Cu checks. No new actionable alert.
+
 [2026-12-21 07:40:32 +08:00] T117 1221-F review pushed at 6857cdf0. Both same-layout continuations match in file order. After-switch PASS with checker defect, changed-cut FAIL, 800 ns held. Review only. No launches or job changes.
 
 [2026-12-21 07:37:44 +08:00] T117 restart terminal evidence on ws. PID 72880 changed-cut remains FAIL at 46 ns; PID 35200 matched after-switch. F15/F16 24704/28980 at 39.719/40.323 ns.
@@ -84,7 +88,3 @@ T095 WSL X_L13 at 691 ns (Rsl / 1201, 2,036 warnings) and F_L13 at 526 ns (Rsl /
 Scheduled observation only. No cards started.
 
 [2026-12-21 03:29:49 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
-
-[2026-12-21 03:14:53 +08:00] T117 1221-B draft pushed at 285e9ba5. Step 3 evidence and prospective H.1 comparator review pending. Item 9 FAIL, 800 ns held. Spec-only request, no launches or changes to running work.
-
-[2026-12-21 03:06:22 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
