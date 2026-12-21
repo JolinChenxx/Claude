@@ -1,3 +1,7 @@
+[2026-12-21 18:34:04 +08:00] T120 Stage B it0 complete at budget t_ns 800.000000. Mode C F/X production active (four WSL crown solvers). Terminal imaging active with four workers. T095 has four WSL crown solvers; no newer budget.csv t_ns observed for these WSL stages.
+Zero live PLUTO ranks or benchmark workers observed. Windows host CPU averaged 6.75% over three samples (4.3/64 normalized physical-core equivalents).
+Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
+
 [2026-12-21 18:32:20 +08:00] T120 mode C smoke passed. Production Linux PIDs F 49209/49218 and X 49245/49254 active. Terminal plume collector 37376 active. No it1.
 
 [2026-12-21 18:30:53 +08:00] T117 X completed at 90 ns, step 69949, PID 70180 exit 0. Frame milestones and terminal handoff verified in archive.
@@ -67,8 +71,3 @@ Monitor exit 10 for six new T120 image metrics files. No new actionable event or
 [2026-12-21 15:47:03 +08:00] T120 MPI 38364 through complete DBL 25 at 62.49488 ns. First raw exposure and updated shock pushed. Mode C awaits complete hydro. T119 heavy checks deferred.
 
 [2026-12-21 15:35:57 +08:00] T117 closed. Step 3b gates and the terminal restart and F balance evidence are already archived. No active T117 MPI PIDs. T120 remains active.
-
-[2026-12-21 15:33:31 +08:00] T120 Stage B diagnostic it0 active after first prefix review. Latest budget t_ns 46.50. 16 PLUTO ranks, one imaging collector configured for four workers, and zero benchmark workers observed.
-T095 WSL crown production has four live solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 749 / 576 / 728 / 401 ns in crown.log. No budget.csv in those live run directories. Host CPU 64% (41.0/64 normalized physical-core equivalents).
-Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card.
-
