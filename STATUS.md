@@ -1,3 +1,5 @@
+[2026-12-21 22:02:07 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 2.104910e+002 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
+
 [2026-12-21 22:01:26 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
 
 [2026-12-21 21:57:26 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 74 at 1.849962e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
@@ -65,6 +67,4 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 ca
 [2026-12-21 20:07:39 +08:00] T120 it0 terminal at budget t_ns 800.00. Mode C F L12 reached 800 ns in crown.log. Continuation approved at caeb2284. T095 has four live WSL crown solvers at 771/590/754/413 ns (X/F, then Mode C X/F, from solver logs). No newer WSL budget samples observed.
 Host CPU 100% (64/64 normalized physical-core equivalents). Zero PLUTO ranks, one T120 comparison renderer, zero PlasmaPlume benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
-
-[2026-12-21 19:36:28 +08:00] T117 closed. Verified archived Step 3b gates and terminal handoffs. No tracked T117 solver active.
 
