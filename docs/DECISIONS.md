@@ -2569,3 +2569,14 @@ Mode C results:
 - Experiment: ≈190 m/s, compared descriptively only.
 
 Decision: GO for the L-1 diagnostic continuation (it1, α sequence starting at 1/2), F L12 keeps priority. Mode C on it1 runs only if a trial is accepted and its hydro completes before about 06:00. Noon report on 12-22 covers whatever exists.
+
+## 2026-12-21 23:50 +08:00 — T120 it1 accepted; it2 continuation
+
+The L-1 diagnostic it1 (α = 1/2) was accepted:
+- Φ fell from 0.0601 to 0.0192, against a threshold of 0.0571;
+- the solver's target absorption now matches the target model within +3.2% (it0: −55%);
+- the ledgers are conserved.
+
+Mode C on it1 was dispatched (hydro finished before 06:00). The it1 observables were requested: shock pairs, calibrated low frames, and an exp/it0/it1 comparison.
+
+The it2 continuation was released under the same L-1 rules. Mode C on it2 runs only if it2 is accepted and finishes before 06:00.
