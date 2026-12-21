@@ -1,3 +1,5 @@
+[2026-12-21 16:08:13 +08:00] T117 closed. Verified archived Step 3b gates, changed-cut diagnostic and F balances. No active T117 MPI PIDs. T120 MPI 38364 remains active.
+
 [2026-12-21 16:03:39 +08:00] T120 Stage B it0 running at budget t_ns 98.49324 with 16 PLUTO ranks and four imaging workers. Mode C awaits hydro. Zero benchmark workers observed.
 T095 has four WSL crown solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 751 / 577 / 731 / 402 ns in crown.log. No budget.csv in the live directories. Host CPU 67.6% (43.2/64 normalized physical-core equivalents).
 Monitor exit 10 for six new T120 image metrics files. No new actionable event or unacknowledged handoff. No ready T07 card.
@@ -82,6 +84,3 @@ T117 closed; T118 and T119 awaiting review. Monitor exit 0. No new actionable ev
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 49% (31.4/64 normalized physical-core equivalents).
 T118 handed off, T119 awaiting admission mismatch review. Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card found.
 
-[2026-12-21 11:24:37 +08:00] Scheduled T094/T098 read-only snapshot pushed to ws at 52b1fce8. T094 range: 8 exits 0, 2 exits 134.
-T095 requested WSL runs: X_L13 728 ns (PID 1201), F_L13 561 ns (PID 1202). All four L12 logs show 800 ns and their processes are absent.
-Ready cards were outside the scope of this scheduled progress snapshot.
