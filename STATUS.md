@@ -1,3 +1,5 @@
+[2026-12-21 23:12:30 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 263 at 6.574862e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
+
 [2026-12-21 23:10:37 +08:00] T114 1221-O at eb22048e. Checked Fig. 1 against the article, SI, PREREG and it15. T120 it0 800 ns, it1_a050 644.48 ns. Assigned review only, no solver jobs changed.
 
 [2026-12-21 23:06:57 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
@@ -66,4 +68,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 car
 
 [2026-12-21 21:12:17 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 33 at 8.249639e+001 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
-[2026-12-21 21:11:07 +08:00] T114 1221-N at e68b2d73. Checked paper figures 2–5 against archived inputs and sent corrections. T120 it0 800 ns, it1_a050 82.496 ns. Assigned review only, no solver jobs changed.
