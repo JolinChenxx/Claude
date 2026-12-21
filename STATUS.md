@@ -1,3 +1,5 @@
+[2026-12-21 21:36:49 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
+
 [2026-12-21 21:35:13 +08:00] T120 it1 alpha 1/2 hydro at 104.4928 ns (budget.csv); it0 complete at 800 ns. T095 four WSL crown solvers live at 776/593/764/418 ns (X/F and Mode C X/F, crown.log).
 Host CPU averaged 52.3% (33.5/64 normalized core equivalents). 16 PLUTO ranks, zero imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 card. T119 heavy work deferred while T120 runs.
@@ -68,4 +70,3 @@ No ready T07 card or new handoff in the fetched changes.
 
 [2026-12-21 19:24:45 +08:00] T094/T098 read-only snapshot. T094 range has eight exit 0 and two exit 134. T095 X_L13 at 767 ns (Rsl, PID 1201, 2180 warnings) and F_L13 at 587 ns (Rsl, PID 1202, 815 warnings). All four requested L12 runs ended at 800 ns with no matching WSL PID. This scheduled pass covered progress tracking only.
 
-[2026-12-21 19:17:08 +08:00] T120 F L12 Linux PID 49218 active, archived through 452 ns. All other T120 solver runs complete. No new handoff milestone.
