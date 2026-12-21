@@ -1,0 +1,1 @@
+Diagnostic it0, G0wr 16x1, MPI PID 38364. The shock record through solver 217.4851 ns supports 10/22 Fig. 3d points. First saved gas absorption at or above 1 microjoule was at solver 45.99892 ns. Interpolated cumulative gas absorption at solver 150 ns is 0.00010542587395125634 J.
