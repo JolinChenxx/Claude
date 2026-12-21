@@ -1,3 +1,5 @@
+[2026-12-21 21:31:20 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
+
 [2026-12-21 21:27:20 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 37 at 9.249639e+001 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
 [2026-12-21 21:25:40 +08:00] T094/T095 scheduled read-only snapshot pushed at 1a81214b. All T094 range jobs exited. T095 X_L13 775 ns (PID 1201), F_L13 593 ns (PID 1202); four L12 logs at 800 ns with no solver process. This pass was scoped to monitoring.
@@ -67,6 +69,4 @@ No ready T07 card or new handoff in the fetched changes.
 [2026-12-21 19:03:58 +08:00] T120 Stage B it0 complete at budget t_ns 800.00. Terminal imagery handed off. Mode C F L12 active, last archived through 261 ns. Four T095 crown solvers remain live. No newer budget.csv t_ns for the WSL solvers.
 Zero live PLUTO ranks or imaging/benchmark workers observed. Host CPU averaged 80.7% over three samples (51.6/64 normalized physical-core equivalents).
 Monitor exit 10 for completed hydro inactivity and image metrics. No new actionable event, unacknowledged handoff or ready T07 card.
-
-[2026-12-21 19:02:52 +08:00] T120 terminal milestone handed off with 22/22 shock and plume gates. F L11 and X controls exited 0. F L12 Linux PID 49218 active; archived through 261 ns.
 
