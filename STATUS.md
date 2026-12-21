@@ -1,3 +1,5 @@
+[2026-12-22 00:42:46 +08:00] T120 it1 L12 F/X PIDs 6675/7021 at 375/567 ns. it2 MPI 21776 complete DBL 32 at 79.99993 ns. No new handoff milestone. T119 heavy work deferred.
+
 [2026-12-22 00:36:58 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
 
 [2026-12-22 00:34:27 +08:00] T120 it2 hydro running at t_ns=76.00. It0/it1 hydro at 800.00 ns. It1 L12 Mode C F/X active.
@@ -65,6 +67,4 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 car
 [2026-12-21 22:57:36 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 226 at 5.649762e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
 [2026-12-21 22:47:05 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 4.964910e+002 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
-
-[2026-12-21 22:42:37 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 187 at 4.674746e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
