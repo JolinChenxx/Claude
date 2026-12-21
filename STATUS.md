@@ -1,3 +1,5 @@
+[2026-12-21 15:35:57 +08:00] T117 closed. Step 3b gates and the terminal restart and F balance evidence are already archived. No active T117 MPI PIDs. T120 remains active.
+
 [2026-12-21 15:33:31 +08:00] T120 Stage B diagnostic it0 active after first prefix review. Latest budget t_ns 46.50. 16 PLUTO ranks, one imaging collector configured for four workers, and zero benchmark workers observed.
 T095 WSL crown production has four live solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 749 / 576 / 728 / 401 ns in crown.log. No budget.csv in those live run directories. Host CPU 64% (41.0/64 normalized physical-core equivalents).
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card.
@@ -86,4 +88,3 @@ T118/T119 handed off. No new actionable event, unacknowledged handoff, or ready 
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 48% (30.7/64 normalized physical-core equivalents).
 Monitor exit 10 for T118 native split no-progress checks (fixture budget t_ns 42.50). T118/T119 already handed off. No new actionable event, unacknowledged handoff, or ready T07 card.
 
-[2026-12-21 10:10:49 +08:00] T118 isolated checks handed off; production native split PIDs 75112/53588 passed. T119 shadow gate stopped at a common one-ULP independent Knight enthalpy mismatch; archive and handoff on ws. No active MPI jobs in this pass and no 46/800 ns launch.
