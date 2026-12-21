@@ -1,3 +1,5 @@
+[2026-12-21 18:30:53 +08:00] T117 X completed at 90 ns, step 69949, PID 70180 exit 0. Frame milestones and terminal handoff verified in archive.
+
 [2026-12-21 18:18:19 +08:00] T120 hydro PID 38364 exited 0 at 800 ns. Shock 22/22 archived. Terminal imagery active. Mode C projection passed after record repair and F/A smoke retry started as WSL PID 49189.
 
 [2026-12-21 18:06:16 +08:00] T117 closed. Step 3b gate and terminal evidence already archived. No tracked T117 MPI PIDs active.
@@ -69,6 +71,4 @@ T095 WSL crown production has four live solvers. X_L13 / F_L13 / X_L13_mC / F_L1
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card.
 
 [2026-12-21 15:33:25 +08:00] T117 X terminal verified again. MPI PID 70180 exited 0 at 90 ns, step 69949. Frames 85/86 and terminal handoff already archived. T120 remains active; no jobs changed.
-
-[2026-12-21 15:32:47 +08:00] T120 it0 MPI PID 38364, last indexed DBL solver 4.499985e+001 ns. First shock prefix at 44a51566. First image collector awaits full exposure gate. Mode C dispatcher awaits terminal 321-DBL pressure window; no liquid solver launched. Overnight and noon reporting scheduled. T119 light arithmetic passed; heavy tests deferred.
 
