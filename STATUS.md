@@ -1,3 +1,5 @@
+[2026-12-21 15:04:29 +08:00] T119/T118 1221-J at 478c6b2a. Traced the sonic erfc mismatch with offline arithmetic probes and verified 78 T118 owner rows. T119 archive required before H.2. No solver jobs changed.
+
 [2026-12-21 15:03:25 +08:00] T095 WSL crown production active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 746 / 575 / 725 / 399 ns in crown.log. No budget.csv in the live run directories.
 0 PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU averaged 50.1% (32.0/64 normalized physical-core equivalents).
 T118 isolated H.1 and the T119 shadow mismatch are with astra for review. Monitor exit 0. No new actionable event or handoff and no ready T07 card.
@@ -86,7 +88,3 @@ This pass was scoped to the scheduled progress snapshot.
 [2026-12-21 09:07:06 +08:00] Frozen T117 closed under DECISIONS 09:40. Item 10 gaps transferred to T119. T118 matched active beam and parcel inventories agree; forced-retry fixture build PID 68032 completed and comparison submitted.
 
 [2026-12-21 09:06:59 +08:00] T114 1221-G at 68c33bb8. Confirmed trigger-d X L13 full-window metrics through experiment 650 ns and handed off two wording corrections. Review only, no solver jobs changed.
-
-[2026-12-21 09:02:49 +08:00] T095 four WSL crown solvers at 714/553/678/378 ns (X/F/X mC/F mC, crown.log). Zero native PLUTO ranks and no imaging or benchmark workers. Host CPU 49% (31.4/64 normalized core equivalents).
-T117 observers finished at budget t_ns 46.00000 each. T118 H1 legal straddle, no-receiver abort and fifth-call limit verified on ws 168fce02. H1 fixture budget t_ns about 42.50.
-Monitor exit 10 for no-progress and Cu checks on completed fixtures. No new actionable alert, changed handoff, or ready card.
