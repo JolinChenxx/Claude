@@ -1,3 +1,5 @@
+[2026-12-21 19:02:52 +08:00] T120 terminal milestone handed off with 22/22 shock and plume gates. F L11 and X controls exited 0. F L12 Linux PID 49218 active; archived through 261 ns.
+
 [2026-12-21 19:00:55 +08:00] T117 X completed at 90 ns, step 69949, PID 70180 exit 0. Terminal and milestone handoffs already archived.
 
 [2026-12-21 18:47:34 +08:00] T120 X controls exited 0 at 800 ns. F WSL PIDs 49209/49218 active through 606/140 ns. Terminal image collector PID 37376 active. Progress archived, no new handoff.
@@ -69,6 +71,4 @@ Monitor exit 10 for six image metrics files. No new actionable event or unacknow
 [2026-12-21 16:03:39 +08:00] T120 Stage B it0 running at budget t_ns 98.49324 with 16 PLUTO ranks and four imaging workers. Mode C awaits hydro. Zero benchmark workers observed.
 T095 has four WSL crown solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 751 / 577 / 731 / 402 ns in crown.log. No budget.csv in the live directories. Host CPU 67.6% (43.2/64 normalized physical-core equivalents).
 Monitor exit 10 for six new T120 image metrics files. No new actionable event or unacknowledged handoff. No ready T07 card.
-
-[2026-12-21 16:03:37 +08:00] T120 MPI 38364; complete DBL 37 at 92.49643 ns. Scheduled collector processing new raw exposures and shock. Mode C awaits terminal pressure. T119 heavy checks deferred.
 
