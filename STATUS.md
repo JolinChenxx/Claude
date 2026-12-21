@@ -1,3 +1,5 @@
+[2026-12-22 05:01:53 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
+
 [2026-12-22 04:57:53 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 271 at 677.4866 ns. T119 heavy work deferred.
 
 [2026-12-22 04:47:33 +08:00] T120 it0 evidence complete at 800 ns, 22 shock pairs and calibrated gates, all Mode C members terminal. T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 0. X_L13 reported to main thread. No new handoff or ready T07x card
 [2026-12-22 03:01:40 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and audit already archived. T119 heavy work deferred for T120.
 
 [2026-12-22 02:58:38 +08:00] T120 it2 half-step MPI 21776 exited 0 at 800 ns, merit rejected, ledger passed. Quarter-step preparation PIDs 6176, 13004. T119 heavy work deferred.
-
-[2026-12-22 02:47:24 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs . T119 heavy work deferred.
