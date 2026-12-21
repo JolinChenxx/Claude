@@ -1,3 +1,5 @@
+[2026-12-22 03:07:10 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
+
 [2026-12-22 03:05:21 +08:00] T120 Stage A it2 quarter-step hydro at t_ns=47.4988 with 16 PLUTO ranks. T095 WSL F_L13 and Mode C X/F active at 620/796/433 ns from crown.log. X_L13 reached 800 ns and its PID exited.
 Host CPU 46% (29.4/64 normalized core equivalents). No PlasmaPlume imaging or benchmark workers observed.
 Monitor exit 0. X_L13 reported to main thread. No new handoff or ready T07x card.
@@ -67,4 +69,3 @@ Host CPU 35.1% (22.4/64 normalized core equivalents). Monitor exit 0. No new act
 Host CPU averaged 36.5% (23.4/64 normalized core equivalents). No imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or handoff. No ready T07x cards. T119 heavy work deferred.
 
-[2026-12-22 01:02:10 +08:00] T120 it0 evidence complete at 800 ns. Overnight Windows PIDs 21776, 62332, 77436, liquid PIDs 6675. T119 heavy work deferred.
