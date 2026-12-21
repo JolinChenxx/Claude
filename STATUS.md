@@ -1,3 +1,7 @@
+[2026-12-21 13:03:18 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC reached 735 / 568 / 706 / 391 ns in crown.log. No budget.csv found for the live runs.
+0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 0.4% (0.2/64 normalized physical-core equivalents).
+T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
+
 [2026-12-21 12:35:44 +08:00] T117 closed. ws still 52b1fce8. T118 isolated review and T119 shadow mismatch review pending. No MPI PIDs active.
 
 [2026-12-21 12:32:59 +08:00] T095 WSL crown solvers active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 733 / 566 / 702 / 390 ns in crown.log. No budget.csv for the live runs.
@@ -86,7 +90,3 @@ Fetched ws 6984c24e. Monitor exit 0. No new actionable event, changed handoff, o
 This pass was scoped to the scheduled progress snapshot.
 
 [2026-12-21 07:16:21 +08:00] T114 1221-D/E pushed at b0c4f04d. Hero v3 cleared and trigger-c numbers checked. M2 text corrections handed off. Review only, no jobs launched or changed.
-
-[2026-12-21 07:02:53 +08:00] T117 observer and restart comparisons active with 62 native PLUTO ranks. Four T095 WSL solvers. Host CPU averaged 32.2/64 normalized core equivalents over three samples. No imaging or benchmark workers observed. T114 07:00 snapshot recorded. T118 rounding archived and T119 awaits H.1 gates.
-T117 budget t_ns for F15/F16 observers 34.99944/35.49928. Switch-after and changed-cut budgets show 0, with wall logs at 45.68219/45.31204 ns. T095 X/F/X mC/F mC at 705/542/667/372 ns in crown.log.
-Fetched ws c6640c9b. No ready T07 card or new handoff. Monitor exit 0.
