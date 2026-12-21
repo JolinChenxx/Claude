@@ -1,3 +1,7 @@
+[2026-12-21 23:34:40 +08:00] T120 it0 and it1_a050 budget t_ns=800.000. it1 hydro exited 0 at 23:33:07, completion sent to main thread. T095 WSL crown logs X/F 785/597 ns and Mode C X/F 777/423 ns.
+Host CPU averaged 8.7% over three samples (5.5/64 normalized physical-core equivalents). Four live crown solvers, zero PLUTO ranks and zero imaging or benchmark workers observed.
+Monitor exit 0. No new handoff or ready T07 card.
+
 [2026-12-21 23:32:05 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 7.919841e+002 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
 
 [2026-12-21 23:31:29 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
@@ -65,6 +69,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 car
 [2026-12-21 21:35:13 +08:00] T120 it1 alpha 1/2 hydro at 104.4928 ns (budget.csv); it0 complete at 800 ns. T095 four WSL crown solvers live at 776/593/764/418 ns (X/F and Mode C X/F, crown.log).
 Host CPU averaged 52.3% (33.5/64 normalized core equivalents). 16 PLUTO ranks, zero imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 card. T119 heavy work deferred while T120 runs.
-
-[2026-12-21 21:32:01 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 9.849469e+001 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
-
