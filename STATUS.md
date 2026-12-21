@@ -1,3 +1,6 @@
+[2026-12-21 08:06:18 +08:00] T117 F observers 24704 and 28980 at 44.004 and 44.552 ns. Restart and Step 3b handoffs already pushed.
+T118 active matched two-rank pair passed with 65 exact receipts; shifted pair submitted. Native and other G-6C checks remain open.
+
 [2026-12-21 08:03:14 +08:00] T117 F15/F16 observers active with 31 native PLUTO ranks and budget t_ns 43.49991/43.99946. Four T095 WSL solvers at 709/550/671/375 ns (X/F/X mC/F mC, crown.log).
 Host CPU snapshot 13%, or 8.3/64 normalized core equivalents. No imaging or benchmark workers observed.
 Fetched ws 3a3b2f86. T118 sealed-smoke evidence archived and T119 handoff addendum implemented at 90713eb5. No ready T07 card. Monitor exit 10 flagged T117 no-progress and T118 Cu checks. No new actionable alert.
@@ -86,5 +89,3 @@ Monitor exit 0. Fetched ws 77dfe35e. Sent one F16 completion notice. Step 3 hand
 [2026-12-21 03:24:17 +08:00] T094/T098 scheduled read-only snapshot. Recorded all 26 T094 crown.log rows. The range has 10 terminal jobs, with 8 exits of 0 and 2 exits of 134.
 T095 WSL X_L13 at 691 ns (Rsl / 1201, 2,036 warnings) and F_L13 at 526 ns (Rsl / 1202, 750 warnings). The four L12 runs are at 800 ns with no matching processes.
 Scheduled observation only. No cards started.
-
-[2026-12-21 03:29:49 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
