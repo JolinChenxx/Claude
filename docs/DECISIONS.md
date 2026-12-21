@@ -2495,3 +2495,18 @@ Disposition of frozen T117:
 H.2 changes the common build, and 1221-B final §5 / H.2 already require T117 items 5–10 to be repeated on the combined candidate. So no further item 10 work is done on the frozen build; its reporting gaps carry into the combined-build matrix.
 
 Codex continues with T118 steps 1–3, then T119.
+
+## 2026-12-21 14:55 +08:00 — T118 isolated H.1 done; T119 shadow stop → astra 1221-J
+
+T118 reports H.1 steps 1–3 complete; the short native split passed at 45.15 ns. It is held at the review boundary, with no H.1-only 46 ns run.
+
+T119's shadow archive:
+- The PE oracle reproduces all 126 calls, the canonical fold and the negative controls.
+- Independent admission stops at step 7682, ring 5: the Knight enthalpy differs from native by 1 ULP on both layouts, with zero admitted flux.
+- Codex stopped before any H.2 solver diff, per 1221-B final §1.
+
+Both handoffs were sent to astra (1221-J) for:
+- the oracle-vs-blocker ruling, and whether a prospective clarification (H.2-b) is needed;
+- review of the H.1 diff.
+
+46 ns and 800 ns stay held.
