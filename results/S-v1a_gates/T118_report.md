@@ -116,3 +116,11 @@ The identical-partition local transaction checks passed. Clean PID 70660 and ret
 The short active native split cases passed on two ranks. Writer split PIDs 59464/56040 and tied reader PIDs 41072/17560 restored record 2 at step 2. The split inside an active record used PIDs 61116/9520 with uninterrupted control 24060, restoring record 3 at step 2. Each matched its own continuous terminal fields, clocks, owner ledgers, receipt files and RPC2 state bitwise; the resumed writer streams were also identical. The separate registered T117 native-production split repeat remains pending.
 
 The registered short replay-off production native split repeat passed on the frozen H.1 MPI binary. Continuous and split PIDs 75112 and 53588 exited 0 at 45.15 ns. Restarting checkpoint 19, step 15260, preserved terminal evolved fields and every post-restart owner source ledger bitwise, with zero terminal epoch difference. See H1_isolated/production_native.log. The H.1 candidate remains held before the 46 ns requalification work.
+
+### 1221-J isolated owner-ledger checker
+
+The offline checker joins sealed writer packets and independent exact reader shares to both signs of the five owner-ledger components on both arms. It derives the owner ranges from the actual per-rank grid logs, checks within-arm clocks, and verifies active writer and reader destinations against the independent fixture floor. It checks the supplied manifest SHA-256 before and after reading and rechecks the sealed lane and sidecar hashes.
+
+All seven stored comparisons passed, including the matched, shifted, forced-retry, legal straddle and native checkpoint histories. Maximum ledger discrepancy was 1.74148e-16 of gross, with exact closure at zero. The checker rejected a positive but wrong writer destination, a changed owner ledger with receipts held intact, and a modified manifest.
+
+[Checker](T118/check_owner_ledgers.py) and [results](T118/H1_isolated/owner_ledger_1221J.json). The automated floor reconstruction covers the isolated fixtures. A real H parent still needs the registered phase-1 geometry and per-ring onset, streak and reset evidence. No solver changes or new trajectories were used.

@@ -1,0 +1,61 @@
+{
+  "active_pair_declared_start/matched": {
+    "owner_rows": [
+      10,
+      10
+    ],
+    "max_ledger_relative_error": 1.741479149099524e-16,
+    "seal_sha256": "0b21d2edee6c37407424063ca2ed9c40a48bd44d1d279de6fd01cce76df70a43"
+  },
+  "active_pair_declared_start/shifted": {
+    "owner_rows": [
+      10,
+      4
+    ],
+    "max_ledger_relative_error": 1.741479149099524e-16,
+    "seal_sha256": "0b21d2edee6c37407424063ca2ed9c40a48bd44d1d279de6fd01cce76df70a43"
+  },
+  "active_pair_declared_start/forced": {
+    "owner_rows": [
+      10,
+      10
+    ],
+    "max_ledger_relative_error": 1.741479149099524e-16,
+    "seal_sha256": "0b21d2edee6c37407424063ca2ed9c40a48bd44d1d279de6fd01cce76df70a43"
+  },
+  "legal_straddle/reader": {
+    "owner_rows": [
+      8,
+      4
+    ],
+    "max_ledger_relative_error": 1.741479149099524e-16,
+    "seal_sha256": "4ef43db33ff34cce025bf1d7251054040e76c575a9962e441b9000b3f9f6ad64"
+  },
+  "native_split/read_tie": {
+    "owner_rows": [
+      10,
+      10
+    ],
+    "max_ledger_relative_error": 1.741479149099524e-16,
+    "seal_sha256": "0b21d2edee6c37407424063ca2ed9c40a48bd44d1d279de6fd01cce76df70a43"
+  },
+  "active_pair_declared_start/read_partial": {
+    "owner_rows": [
+      10,
+      6
+    ],
+    "max_ledger_relative_error": 1.741479149099524e-16,
+    "seal_sha256": "0b21d2edee6c37407424063ca2ed9c40a48bd44d1d279de6fd01cce76df70a43"
+  },
+  "active_pair_declared_start/continuous_partial": {
+    "owner_rows": [
+      10,
+      6
+    ],
+    "max_ledger_relative_error": 1.741479149099524e-16,
+    "seal_sha256": "0b21d2edee6c37407424063ca2ed9c40a48bd44d1d279de6fd01cce76df70a43"
+  },
+  "negative_wrong_positive_writer_destination": "wrong active writer destination at 0, ring 3",
+  "negative_changed_ledger_intact_receipts": "ledger mismatch at step 0 gas mass: component residual 1345660023201682741/42535295865117307932921825928971026432 exceeds limit for gross 1345660023201683147/42535295865117307932921825928971026432",
+  "negative_changed_manifest": "manifest hash mismatch before read"
+}
