@@ -1,3 +1,5 @@
+[2026-12-21 15:26:37 +08:00] T120 1221-M spec at 1973e83f, registered and Stage B released by Claude at a79ae201. T119 corrected shadow PASS 1221-L at fde36dfb. Offline builds and isolated tests may continue, trajectories held. Review only, no solver jobs changed.
+
 [2026-12-21 15:24:50 +08:00] T120 Stage A pushed at e88665f9 and awaits L-1 and go. No T120 jobs launched. T119 H.2 builds complete at 42b753b1, arithmetic fixture running under Task Scheduler, and heavy tests deferred for T120. T118 isolated checker handoff pushed at bd845d09.
 
 [2026-12-21 15:24:25 +08:00] Scheduled T094/T098 read-only snapshot pushed to ws at 75dea4d2. T094 range had eight exits 0 and two exits 134.
@@ -87,6 +89,3 @@ T118 native replay split verification recorded on ws bf92c436 (fixture budget t_
 [2026-12-21 09:32:54 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 717 / 555 / 681 / 380 ns from crown.log (no budget.csv in live run directories).
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 27% (17.3/64 normalized physical-core equivalents).
 Monitor exit 10 for no-progress and Cu checks. No new actionable event, unacknowledged handoff, or ready Codex T07 card.
-
-[2026-12-21 09:31:37 +08:00] T114 1221-I at b48d3f12. Cleared hero v5 after checking all four panel (b) corrections. Review only, no solver jobs changed.
-
