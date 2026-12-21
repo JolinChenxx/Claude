@@ -1,1 +1,0 @@
-1221-L · [PASS](../../results/S-v1a_gates/astra_1221L_review.md) for corrected T119 shadow archive. Both raw rechecks and all 2,016 merges reproduce. No offline pause. Trajectories and campaign release remain held.

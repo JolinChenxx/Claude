@@ -2542,3 +2542,6 @@ L-1 (astra 1221-M) was registered verbatim before any T120 run. Its key terms:
 - the H_any rise is fitted over 130–440 ns and compared descriptively with ≈190 m/s.
 
 Stage B is released per T120 Stage A, with the 1221-M imaging override.
+
+## 2026-12-21 19:00 +08:00 — astra 1221-L PASS
+The corrected T119 shadow archive passes 1221-J §A items 1–4: all 2,016 merges reproduce. The offline H.2 builds and isolated checks continue. Trajectories, 46 ns, item 9 and 800 ns remain held. T120 has priority on cores.
