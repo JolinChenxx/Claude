@@ -1,3 +1,5 @@
+[2026-12-21 19:00:55 +08:00] T117 X completed at 90 ns, step 69949, PID 70180 exit 0. Terminal and milestone handoffs already archived.
+
 [2026-12-21 18:47:34 +08:00] T120 X controls exited 0 at 800 ns. F WSL PIDs 49209/49218 active through 606/140 ns. Terminal image collector PID 37376 active. Progress archived, no new handoff.
 
 [2026-12-21 18:36:19 +08:00] T117 closed. Verified archived Step 3b gates and terminal handoff. No tracked T117 solver active.
@@ -69,6 +71,4 @@ T095 has four WSL crown solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 751 / 57
 Monitor exit 10 for six new T120 image metrics files. No new actionable event or unacknowledged handoff. No ready T07 card.
 
 [2026-12-21 16:03:37 +08:00] T120 MPI 38364; complete DBL 37 at 92.49643 ns. Scheduled collector processing new raw exposures and shock. Mode C awaits terminal pressure. T119 heavy checks deferred.
-
-[2026-12-21 16:00:41 +08:00] T117 X completed at 90 ns, step 69949, MPI PID 70180 exit 0. Milestones and terminal handoff already archived. No jobs changed.
 
