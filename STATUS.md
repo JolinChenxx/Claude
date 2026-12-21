@@ -1,3 +1,5 @@
+[2026-12-22 04:27:50 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 139 at 347.4983 ns. T119 heavy work deferred.
+
 [2026-12-22 04:17:30 +08:00] T120 it0 terminal archive verified: 800 ns, dump 320, 22 shock pairs and calibrated gates. Mode C terminal. it2 quarter-step active MPI 66468, dispatcher 6176. T119 heavy work deferred.
 
 [2026-12-22 04:12:48 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 90 at 224.9808 ns. T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 0. No new actionable events, handoffs, or ready T07x cards.
 [2026-12-22 02:27:42 +08:00] T120 it1 evidence complete. it2 MPI 21776, dispatcher 77436, complete DBL 253 at 632.4846 ns. T119 heavy work deferred.
 
 [2026-12-22 02:17:18 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
-
-[2026-12-22 02:12:38 +08:00] T120 it1 evidence complete. it2 MPI 21776, dispatcher 77436, complete DBL 203 at 507.4902 ns. T119 heavy work deferred.
