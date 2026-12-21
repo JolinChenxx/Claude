@@ -2586,3 +2586,16 @@ it2 α = 1/2 from it1 was rejected: Φ 0.01986 > limit 0.01829. The ledger passe
 
 ## 2026-12-22 05:20 +08:00 — T120 it2 α=1/4 accepted
 it2 α = 1/4 was accepted: Φ 0.01467 ≤ 0.01877. The absorption mismatch is +5.9% and the ledger passed. Hydro finished about 05:16, before the 06:00 cutoff, so under the original rule mode C on it2 is allowed. L12 F/X runs first, L11 if capacity allows. The observables collector and a four-row frame comparison are also running.
+
+## 2026-12-22 07:40 +08:00 — automation paused at user request
+
+At the user's request, all automation is paused until they have talked with their supervisor.
+- Disabled: Claude crons (hourly report, 4 h fallback); handoff watcher not re-armed.
+- Codex PlasmaPlume scheduled tasks disabled: T117 ×2, T094/T095 progress, T120 ×2, half-hour inspection. The Windows trigger task T114-trigger-b is also disabled.
+- T119 is stopped at a clean point in step 4, with the resume point recorded in handoff/to_claude/PAUSE.md.
+- Still running and left undisturbed:
+  - F_L13 mode A, PID 1202 (640 ns, ETA ~34 h);
+  - F_L13_mC, PID 6982 (454 ns, ETA ~67 h).
+- X_L13_mC is complete (800 ns).
+- Figure package: results/FIGURE_PACKAGE_1222/ (README with ordered figures, captions and explanations).
+- Low-fluence placement (main text or SI) is pending the user's discussion with their supervisor.
