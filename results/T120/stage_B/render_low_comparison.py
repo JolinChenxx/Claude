@@ -1,4 +1,4 @@
-﻿"""T120 low S3 comparison in the two-row C0 frame layout."""
+"""T120 low S3 comparison in the two-row C0 frame layout."""
 import argparse
 import json
 from pathlib import Path
@@ -18,7 +18,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plume", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--iteration", choices=("it0", "it1"), default="it0")
+    parser.add_argument("--it0-plume", type=Path, help="Include it0 between the experiment and it1")
     args = parser.parse_args()
+    if args.it0_plume and args.iteration != "it1":
+        parser.error("--it0-plume requires --iteration it1")
     summary = json.loads((args.plume / "plume_summary.json").read_text())
     if (not summary["calibrated"] or summary["model_reference_exp_ns"] != 280
             or summary["last_solver_ns"] < 318 or not summary["gain"] > 0):
@@ -30,35 +34,49 @@ def main():
     experimental = pd.read_csv(ROOT / "data/exp/metrics_low.csv").groupby("t_ns").mean(numeric_only=True)
     model = pd.read_csv(args.plume / "comparison.csv").set_index("t_ns")
     complete = set(summary["complete_gates"])
+    model_rows = [(f"{args.iteration} C0", args.plume, model, complete)]
+    gains = f"{args.iteration} gain {summary['gain']:.4g}"
+    if args.it0_plume:
+        it0 = json.loads((args.it0_plume / "plume_summary.json").read_text())
+        if not it0["calibrated"] or it0["model_reference_exp_ns"] != 280 or it0["gain"] <= 0:
+            raise ValueError("it0 comparison requires its calibrated 280 ns reference")
+        model_rows.insert(0, ("it0 C0", args.it0_plume,
+                              pd.read_csv(args.it0_plume / "comparison.csv").set_index("t_ns"),
+                              set(it0["complete_gates"])))
+        gains = f"it0 gain {it0['gain']:.4g}, {gains}"
+    rows_per_block = 1 + len(model_rows)
     ncols = (len(times) + 1) // 2
-    fig, axes = plt.subplots(4, ncols, figsize=(1.43 * ncols, 5.7), squeeze=False)
+    fig, axes = plt.subplots(2 * rows_per_block, ncols, figsize=(1.43 * ncols, 2.85 * rows_per_block), squeeze=False)
     fig.suptitle(
-        f"T120 diagnostic it0 | Low S3 experiment and C0 model | Band b, self-absorbed, 0 µm defocus\n"
-        f"Single gain {summary['gain']:.4g} from model 280 ns / experimental L interpolated at 300 ns "
+        f"T120 diagnostic {args.iteration} | Low S3 experiment and C0 model | Band b, self-absorbed, 0 µm defocus\n"
+        f"{gains} from model 280 ns / experimental L interpolated at 300 ns "
         f"| Solver time = experiment time + 28 ns", fontsize=11)
     for block in range(2):
-        for col, top in enumerate(axes[2*block]):
-            bottom = axes[2*block+1, col]
-            for panel in (top, bottom):
+        block_axes = axes[block * rows_per_block:(block + 1) * rows_per_block]
+        for col, top in enumerate(block_axes[0]):
+            panels = block_axes[:, col]
+            for panel in panels:
                 panel.set(xticks=[], yticks=[])
             index = block*ncols+col
             if index >= len(times):
-                top.set_visible(False)
-                bottom.set_visible(False)
+                for panel in panels:
+                    panel.set_visible(False)
                 continue
             time = times[index]
             top.set_title(f"{time} ns", fontsize=9)
             experimental_frame = ROOT / "data/exp/frames/low" / files[time]
             if not experimental_frame.is_file():
                 experimental_frame = ROOT / "data/exp/frames/low" / Path(files[time]).name
-            for label, panel, path, metric in (
-                ("Experiment", top, experimental_frame, experimental),
-                ("it0 C0", bottom, args.plume / f"t{time:04d}ns.png" if time in complete else None, model),
-            ):
+            frames_at_time = [("Experiment", experimental_frame, experimental)]
+            frames_at_time.extend(
+                (label, plume / f"t{time:04d}ns.png" if time in gates else None, metrics)
+                for label, plume, metrics, gates in model_rows
+            )
+            for panel, (label, path, metric) in zip(panels, frames_at_time):
                 if col == 0:
                     panel.set_ylabel(label, fontsize=9)
                 if path is None or not path.is_file():
-                    if label == "it0 C0" and time in complete:
+                    if label != "Experiment" and path is not None:
                         raise FileNotFoundError(path)
                     panel.set_facecolor("#151515")
                     panel.text(.5, .5, "Missing frame", transform=panel.transAxes,
