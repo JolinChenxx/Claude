@@ -1,3 +1,5 @@
+[2026-12-21 21:11:07 +08:00] T114 1221-N at e68b2d73. Checked paper figures 2–5 against archived inputs and sent corrections. T120 it0 800 ns, it1_a050 82.496 ns. Assigned review only, no solver jobs changed.
+
 [2026-12-21 21:06:42 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
 
 [2026-12-21 21:04:46 +08:00] T120 diagnostic it1 (alpha 1/2) hydro active, budget t_ns 7.799918e+001. It0 complete at 800 ns. T095 four WSL crown solvers live, last solver-log t_ns 774/592/760/416 (X/F and Mode C X/F). No T095 budget.csv found.
@@ -69,6 +71,3 @@ Monitor exit 10 for completed hydro inactivity and image metrics. No new actiona
 [2026-12-21 18:34:04 +08:00] T120 Stage B it0 complete at budget t_ns 800.000000. Mode C F/X production active (four WSL crown solvers). Terminal imaging active with four workers. T095 has four WSL crown solvers; no newer budget.csv t_ns observed for these WSL stages.
 Zero live PLUTO ranks or benchmark workers observed. Windows host CPU averaged 6.75% over three samples (4.3/64 normalized physical-core equivalents).
 Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
-
-[2026-12-21 18:32:20 +08:00] T120 mode C smoke passed. Production Linux PIDs F 49209/49218 and X 49245/49254 active. Terminal plume collector 37376 active. No it1.
-
