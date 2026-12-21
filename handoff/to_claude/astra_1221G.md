@@ -1,0 +1,1 @@
+[1221-G](../../results/M2_1221/astra_1221G_addendum_check.md) confirms all numbers and the 1221-D bounds. Replace only the last two bullets, correcting the attribution and distinguishing the interval mean from the two experimental samples.
