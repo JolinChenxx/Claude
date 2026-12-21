@@ -1,3 +1,5 @@
+[2026-12-22 04:07:14 +08:00] T114 trigger-c refresh archived. T117 Step 3b gates verified, observer and replay-off tasks idle. Frozen T117 closed. T119 heavy work deferred.
+
 [2026-12-22 04:04:39 +08:00] T120 Stage A it2 quarter-step hydro t_ns=1.674944e+002 (budget.csv), 16 PLUTO ranks. T095 WSL F_L13 and F_L13_mC at 625 and 438 ns (crown.log).
 Host CPU 11.2/64 normalized core equivalents. No imaging or benchmark workers observed.
 Monitor exit 0. No new handoff or ready card for this pass.
@@ -67,5 +69,3 @@ Monitor exit 0. No new actionable events, handoffs, or ready T07x cards.
 [2026-12-22 02:04:51 +08:00] T120 Stage A it2 hydro budget t_ns=447.987 with 16 PLUTO ranks. T095 WSL has two crown and two Mode C workers. Mode C X/F L13 logs at 789.900/430.929 ns.
 Host CPU averaged 58.6% (37.5/64 normalized core equivalents). No PlasmaPlume imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x cards.
-
-[2026-12-22 02:02:12 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
