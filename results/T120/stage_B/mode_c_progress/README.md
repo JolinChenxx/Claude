@@ -1,7 +1,7 @@
 # T120 mode C progress
 
-Both zero-face-drive X controls reached solver 800 ns and exited 0. H_any and H_conn remained zero. The above-face area was zero, so invalid and far fractions are undefined.
+Both zero-face-drive X controls exited 0 at solver 800 ns. H_any and H_conn were zero, and invalid and far fractions are undefined because there was no above-face area.
 
-Driven F L11 reached 606 ns with H_any = H_conn = 0.125 um at that sample. Its complete solver 158-468 ns window gives an H_any rise fit of 84.32 m/s. Driven F L12 reached 140 ns with H_any = 23.9375 um and H_conn = 0.6875 um. Its rise window is still pending.
+Driven F L11 exited 0 at 800 ns with terminal H_any = H_conn = 0.125 um. Its registered rise fit over solver 158-468 ns is 84.32 m/s. The above-face diagnostic spans 51.9-799.9 ns with time-weighted means of 0% invalid and 23.28% far. Invalid and far are separate measures. Both early means are zero.
 
-Over solver 50-800 ns, integrating linearly only between successive samples with positive above-face area, the covered F L11 interval has 0% invalid and 1.31% far mean. F L12 has 1.58% invalid and 0% far mean over its covered interval. These are partial-window diagnostics. See each partial.json for exact support, 50-200 ns means and peaks. The registered full-window exclusion remains open.
+Driven F L12 reached solver 261 ns with H_any = 52.4375 um and H_conn = 0.5625 um. Its fit and full-window exclusion check remain pending. Above-face diagnostics through 260.9 ns show 0.765% mean invalid and zero mean far. See the per-run files for support, early means and peaks.
