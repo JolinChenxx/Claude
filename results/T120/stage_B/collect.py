@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import time
 
 import numpy as np
 
@@ -23,6 +24,9 @@ root.mkdir(exist_ok=True)
 tables=Path("D:/sim_runs/tables/v1d_kz")
 env=dict(os.environ,PYTHONPATH=str(repo/"src"))
 python=[sys.executable,"-B","-u"]
+ps=r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+sampler=Path("D:/sim_tools/T109/queue.py").read_text()
+exec(sampler[sampler.index("def host_busy():"):sampler.index("def reap():")])
 
 def snapshot():
     grid=pluto.read_grid(run/"grid.out")
@@ -135,11 +139,17 @@ if __name__=="__main__":
     parser.add_argument("--workers",type=int,default=4)
     parser.add_argument("--only-through",type=float)
     args=parser.parse_args()
+    total,busy=host_busy()
+    workers=(args.workers if args.image else 1)
+    while busy+workers>.9*total:
+        time.sleep(15)
+        total,busy=host_busy()
+    print(f"collector PID={os.getpid()} projected={busy+workers:.2f}/{total:.0f}",flush=True)
     valid=snapshot()
     if args.only_through is not None:
         valid=[row for row in valid if row[1]<=args.only_through]
     last=valid[-1][1]
-    output=root/f"snapshot_{valid[-1][0]:04d}"
+    output=root/f"snapshot_{valid[-1][0]:04d}_{'image' if args.image else 'shock'}"
     output.mkdir()
     staged=output/"dbles"
     stage(valid,staged)
