@@ -1,3 +1,5 @@
+[2026-12-22 01:27:58 +08:00] T120 it1 Mode C terminal evidence archived. it2 MPI 21776 at DBL 81, 202.497 ns. T119 heavy work deferred.
+
 [2026-12-22 01:24:22 +08:00] T094/T095 scheduled read-only snapshot pushed to ws (91012281). T094 range jobs remain terminal (8 exit 0, 2 exit 134). T095 X_L13 at 792 ns (PID 1201, 2271 warnings), F_L13 at 608 ns (PID 1202, 856 warnings), and four L12 runs at 800 ns with no live process. Scheduled scope was progress reporting only.
 
 [2026-12-22 01:17:17 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
@@ -65,6 +67,4 @@ Monitor exit 0. No new handoff or ready T07 card.
 [2026-12-21 23:31:29 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
 
 [2026-12-21 23:27:30 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 304 at 7.599806e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
-
-[2026-12-21 23:24:40 +08:00] T094/T095 scheduled read-only snapshot pushed to ws (e9523693). T094 range jobs remain terminal, with 8 exit 0 and 2 exit 134. T095 X_L13 at 784 ns (PID 1201, 2238 warnings), F_L13 at 597 ns (PID 1202, 851 warnings), and four L12 runs at 800 ns with no live process. Scheduled scope was progress reporting only.
 
