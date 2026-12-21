@@ -1,3 +1,6 @@
+[2026-12-21 09:24:28 +08:00] T094/T098 scheduled read-only snapshot pushed at 3447ca8c. All 26 T094 runs have exit codes. T095 X_L13 at 716 ns (Rsl / 1201, 2091 u.x warning lines); F_L13 at 555 ns (Rsl / 1202, 764 u.x warning lines). The other four monitored T095 runs have 800 ns final rows and no matching process.
+This pass was scoped to the scheduled progress snapshot.
+
 [2026-12-21 09:07:06 +08:00] Frozen T117 closed under DECISIONS 09:40. Item 10 gaps transferred to T119. T118 matched active beam and parcel inventories agree; forced-retry fixture build PID 68032 completed and comparison submitted.
 
 [2026-12-21 09:06:59 +08:00] T114 1221-G at 68c33bb8. Confirmed trigger-d X L13 full-window metrics through experiment 650 ns and handed off two wording corrections. Review only, no solver jobs changed.
