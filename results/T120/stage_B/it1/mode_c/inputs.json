@@ -1,0 +1,18 @@
+{
+  "parent": {
+    "stage": "hydro",
+    "pid": 65392,
+    "exit_code": 0,
+    "wall_seconds": 12050.156000000017,
+    "feedback_sha256": "60b7bf7d41ce6f7b695f97563d90f0231c08e2cbab2288aa8cb559c0b38bcf12"
+  },
+  "iteration": 1,
+  "X_pool_sha256": "97468c25a4e7efdb5e7a2745eb6d3c1218cc14a6d56b94608110d22fd0bf9809",
+  "pressure_window_sha256": "e80bf98e45b581eec0077e6f675267d508fe458220e85a56c62f051be9a8c05d",
+  "crater_sha256": "627e651c78fefe046bbd66b6c0afc09bfe353ede21ff7ac55d67a3c71466ac57",
+  "hashes": {
+    "drive_F.bin": "78bc425e78807a91387f42fbd568be654620109b1474d7b5dbb0fba74ad93cac",
+    "drive_X.bin": "e7c4b3dfd89927adcff76de2de93f39ece3019e20ed1da5637706c4213601817",
+    "gas_low_it1.bin": "ccb5654a95aca3e118ea55625c3619dee91da4216f3147553a9225554a85541d"
+  }
+}
