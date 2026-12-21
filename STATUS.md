@@ -1,3 +1,5 @@
+[2026-12-22 06:07:28 +08:00] T114 trigger-c refresh archived. T117 Step 3b gates verified, observer and replay-off tasks idle. Frozen T117 closed. T119 heavy work deferred.
+
 [2026-12-22 06:04:51 +08:00] T120 it2_a025 hydro budget t_ns=800; Mode C F_L12/X_L12 at 544/434 ns in crown.log. T095 F_L13/F_L13_mC at 635/448 ns in crown.log. T119 heavy work deferred.
 Host CPU 44.5% (28.5/64 normalized core equivalents, two samples). 0 live PLUTO ranks, 4 crown jobs, 0 PlasmaPlume imaging or benchmark workers observed.
 Monitor exit 10 (unchanged terminal budget and new metrics files). No new actionable event or handoff. No ready T07x card.
@@ -67,5 +69,3 @@ Monitor exit 0. No new actionable event or handoff and no ready T07x card.
 [2026-12-22 04:04:39 +08:00] T120 Stage A it2 quarter-step hydro t_ns=1.674944e+002 (budget.csv), 16 PLUTO ranks. T095 WSL F_L13 and F_L13_mC at 625 and 438 ns (crown.log).
 Host CPU 11.2/64 normalized core equivalents. No imaging or benchmark workers observed.
 Monitor exit 0. No new handoff or ready card for this pass.
-
-[2026-12-22 04:02:26 +08:00] T120 it0 terminal evidence already archived: 800 ns, dump 320, 22 shock pairs and calibrated gates. T119 heavy work deferred.
