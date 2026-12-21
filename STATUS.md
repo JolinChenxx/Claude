@@ -1,3 +1,5 @@
+[2026-12-22 02:58:38 +08:00] T120 it2 half-step MPI 21776 exited 0 at 800 ns, merit rejected, ledger passed. Quarter-step preparation PIDs 6176, 13004. T119 heavy work deferred.
+
 [2026-12-22 02:47:24 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs . T119 heavy work deferred.
 
 [2026-12-22 02:42:48 +08:00] T120 it2 MPI 21776, dispatcher 77436, complete DBL 310 at 774.9976 ns. T119 heavy work deferred.
@@ -64,6 +66,4 @@ Monitor exit 0. No new actionable event or handoff. No ready T07x cards. T119 he
 [2026-12-22 00:57:42 +08:00] T120 it1 L12 F/X PIDs 6675/7021 at 568/760 ns. it2 MPI 21776 complete DBL 36 at 89.99956 ns. No new handoff milestone. T119 heavy work deferred.
 
 [2026-12-22 00:47:19 +08:00] T120 it0 evidence complete at 800 ns. Overnight Windows PIDs 21776, 62332, 77436, liquid PIDs 6675, 7021. T119 heavy work deferred.
-
-[2026-12-22 00:42:46 +08:00] T120 it1 L12 F/X PIDs 6675/7021 at 375/567 ns. it2 MPI 21776 complete DBL 32 at 79.99993 ns. No new handoff milestone. T119 heavy work deferred.
 
