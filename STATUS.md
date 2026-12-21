@@ -1,3 +1,5 @@
+[2026-12-21 09:26:42 +08:00] T114 1221-H review and handoff pushed at dc8b406f. Verified hero v4 source data and flagged panel (b) corrections. Review only, no solver jobs changed.
+
 [2026-12-21 09:24:28 +08:00] T094/T098 scheduled read-only snapshot pushed at 3447ca8c. All 26 T094 runs have exit codes. T095 X_L13 at 716 ns (Rsl / 1201, 2091 u.x warning lines); F_L13 at 555 ns (Rsl / 1202, 764 u.x warning lines). The other four monitored T095 runs have 800 ns final rows and no matching process.
 This pass was scoped to the scheduled progress snapshot.
 
