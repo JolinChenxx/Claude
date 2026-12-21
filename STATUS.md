@@ -1,3 +1,5 @@
+[2026-12-21 17:30:46 +08:00] T117 X terminal verified at 90 ns, step 69949, PID 70180 exit 0. Frame milestones and terminal handoff already archived.
+
 [2026-12-21 17:23:26 +08:00] T094/T098 read-only snapshot. T094 range has eight exit 0 and two exit 134. X_L13 at 758 ns (PID 1201) and F_L13 at 581 ns (PID 1202). All four requested L12 runs ended at 800 ns with no matching WSL PIDs.
 Scheduled progress pass only. No cards started.
 
@@ -73,4 +75,3 @@ T118 isolated H.1 and the T119 shadow mismatch are with astra for review. Monito
 0 PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 23.0% (14.7/64 normalized physical-core equivalents).
 T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable event or handoff and no ready T07 card.
 
-[2026-12-21 14:05:54 +08:00] T117 closed. ws 0332e588. Active MPI PIDs none. No launches on this pass.
