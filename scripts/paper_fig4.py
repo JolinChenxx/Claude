@@ -83,8 +83,8 @@ def main(argv=None):
     fig.text(0.065, 0.015,
              "Open symbols: L11/L12; filled: L13. n/a: the registered window is not covered (F L12 became unstable at 234 ns; the archived F L13 log ends at 344 ns).\n"
              "Vertical references apply only to the rise speed (digitised OLS 293.3 m/s, solid; published 344 m/s, dotted). RMSE uses the Fig. 4e1 heights;\n"
-             "plateau residual = mean H$_{any}$ over 480–640 ns minus 160 µm. Late X heights remain grid-sensitive (L12 vs L13); the L11 H$_{any}$ flicker\n"
-             "(fragments appearing and vanishing) is present in the log and is plotted unsmoothed. Experiment clock = solver − 28 ns.",
+             "plateau residual = mean H$_{any}$ over 480–640 ns minus 160 µm. Late X heights remain grid-sensitive (L12 vs L13). H$_{any}$ = unsmoothed maximum height of\n"
+             "f > 0.5 liquid incl. detached pieces; in X L11 it switches intermittently between height branches (not proof of breakup). Experiment clock = solver − 28 ns.",
              fontsize=6, color="0.3", va="bottom")
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(a.out); fig.savefig(Path(a.out).with_suffix(".png"), dpi=300)
