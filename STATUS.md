@@ -1,3 +1,5 @@
+[2026-12-21 15:16:00 +08:00] T114 1221-K at 0874503c. Checked hero v6 against both rasters and the paper plan against archived data. Caption and provenance fixes handed off. Review only, no solver jobs changed.
+
 [2026-12-21 15:06:10 +08:00] T117 closed per the 09:40 decision. Verified archived Step 3b gates and item 7 pass, and the diagnostic changed-cut exit at 46 ns. No active T117 MPI PIDs. T118/T119 await review.
 
 [2026-12-21 15:04:29 +08:00] T119/T118 1221-J at 478c6b2a. Traced the sonic erfc mismatch with offline arithmetic probes and verified 78 T118 owner rows. T119 archive required before H.2. No solver jobs changed.
@@ -86,6 +88,3 @@ Monitor exit 10 for no-progress and Cu checks. No new actionable event, unacknow
 
 [2026-12-21 09:24:28 +08:00] T094/T098 scheduled read-only snapshot pushed at 3447ca8c. All 26 T094 runs have exit codes. T095 X_L13 at 716 ns (Rsl / 1201, 2091 u.x warning lines); F_L13 at 555 ns (Rsl / 1202, 764 u.x warning lines). The other four monitored T095 runs have 800 ns final rows and no matching process.
 This pass was scoped to the scheduled progress snapshot.
-
-[2026-12-21 09:07:06 +08:00] Frozen T117 closed under DECISIONS 09:40. Item 10 gaps transferred to T119. T118 matched active beam and parcel inventories agree; forced-retry fixture build PID 68032 completed and comparison submitted.
-
