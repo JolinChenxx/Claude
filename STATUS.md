@@ -1,3 +1,5 @@
+[2026-12-22 06:28:30 +08:00] T120 it2 F/X L12 exited 0 at 800 ns, Linux PIDs 39511/39532. All observables and Mode C terminals handed off. T120 scheduler idle. T119 heavy work deferred.
+
 [2026-12-22 06:17:44 +08:00] T120 it0 terminal at 800 ns with full archive and Mode C results. it2 observables handed off. T119 heavy work deferred.
 
 [2026-12-22 06:13:03 +08:00] T120 it2 Mode C F L12 PID 39511 at 683 ns and X L12 PID 39532 at 584 ns. L11 and observables handed off. T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 0. No new actionable event or handoff and no ready T07x card.
 [2026-12-22 04:27:50 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 139 at 347.4983 ns. T119 heavy work deferred.
 
 [2026-12-22 04:17:30 +08:00] T120 it0 terminal archive verified: 800 ns, dump 320, 22 shock pairs and calibrated gates. Mode C terminal. it2 quarter-step active MPI 66468, dispatcher 6176. T119 heavy work deferred.
-
-[2026-12-22 04:12:48 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 90 at 224.9808 ns. T119 heavy work deferred.
