@@ -10,7 +10,8 @@ R = Path(__file__).resolve().parents[1] / "results/T120/stage_B/mode_c_progress"
 ps.apply(); fig, ax = plt.subplots(figsize=(ps.SINGLE * 1.25, 62 * ps.MM)); fig.subplots_adjust(left=0.13, bottom=0.17, right=0.98, top=0.9)
 for run, sty in (("F_L11_mC", dict(color=ps.COL["F"], ls=":")), ("F_L12_mC", dict(color=ps.COL["F"], ls="--")),
                  ("X_L11_mC", dict(color=ps.COL["X"], ls=":")), ("X_L12_mC", dict(color=ps.COL["X"], ls="--"))):
-    L = np.loadtxt(R / run / "crown.log", skiprows=1); t = L[:, 0] - ps.OFF; h = L[:, 2]
+    src = R.parent / "mode_c_terminal" / run / "crown.log"
+    L = np.loadtxt(src if src.exists() else R / run / "crown.log", skiprows=1); t = L[:, 0] - ps.OFF; h = L[:, 2]
     ax.plot(t, h, lw=1.0, label=run.replace("_mC", "").replace("_", " ") + (" (control: zero face drive at it0)" if run[0] == "X" else ""), **sty)
     w = (t >= 130) & (t <= 440)
     if run[0] == "F" and w.sum() == 311:
