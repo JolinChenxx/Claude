@@ -1,3 +1,5 @@
+[2026-12-21 21:32:01 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 9.849469e+001 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
+
 [2026-12-21 21:31:20 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
 
 [2026-12-21 21:27:20 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 37 at 9.249639e+001 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
@@ -65,8 +67,4 @@ No ready T07 card or new handoff in the fetched changes.
 [2026-12-21 19:17:08 +08:00] T120 F L12 Linux PID 49218 active, archived through 452 ns. All other T120 solver runs complete. No new handoff milestone.
 
 [2026-12-21 19:06:22 +08:00] T117 closed. Archived Step 3b gates and terminal handoffs reconfirmed. No tracked T117 MPI PIDs active.
-
-[2026-12-21 19:03:58 +08:00] T120 Stage B it0 complete at budget t_ns 800.00. Terminal imagery handed off. Mode C F L12 active, last archived through 261 ns. Four T095 crown solvers remain live. No newer budget.csv t_ns for the WSL solvers.
-Zero live PLUTO ranks or imaging/benchmark workers observed. Host CPU averaged 80.7% over three samples (51.6/64 normalized physical-core equivalents).
-Monitor exit 10 for completed hydro inactivity and image metrics. No new actionable event, unacknowledged handoff or ready T07 card.
 
