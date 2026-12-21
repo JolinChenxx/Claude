@@ -1,3 +1,5 @@
+[2026-12-21 20:31:11 +08:00] T117 X PID 70180 terminal at 90 ns, step 69949, exit 0. Verified archived frames 85/86, terminal audit and handoffs. No new T117 work; T120 it1 monitored separately and T119 heavy work deferred for T120.
+
 [2026-12-21 20:27:19 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 21 at 5.249933e+001 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
 [2026-12-21 20:16:54 +08:00] T120 it0 collection complete at 800 ns (22 calibrated gates); all it0 mode C members terminal, no new handoff. Diagnostic it1 MPI 65392, dispatcher 76380, latest budget 4.599903e+001 ns. T119 heavy work deferred for T120.
@@ -68,6 +70,4 @@ T095 four WSL crown solvers at 759 / 582 / 739 / 407 ns (X_L13 / F_L13 / X_L13_m
 Monitor exit 10 for six calibration metrics files already handed off. No new actionable event, unacknowledged handoff, or ready T07 card.
 
 [2026-12-21 17:32:17 +08:00] T120 MPI 38364 through indexed solver 514.9805 ns. First calibrated comparison handed off at 0845cbe0. Mode C awaits terminal hydro.
-
-[2026-12-21 17:30:46 +08:00] T117 X terminal verified at 90 ns, step 69949, PID 70180 exit 0. Frame milestones and terminal handoff already archived.
 
