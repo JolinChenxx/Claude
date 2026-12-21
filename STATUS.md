@@ -1,3 +1,5 @@
+[2026-12-21 14:05:54 +08:00] T117 closed. ws 0332e588. Active MPI PIDs none. No launches on this pass.
+
 [2026-12-21 14:03:15 +08:00] T095 WSL crown production active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 741 / 571 / 715 / 395 ns in crown.log. No budget.csv for the live solvers.
 0 PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 50% (32/64 normalized physical-core equivalents).
 T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
@@ -88,7 +90,3 @@ Monitor exit 10 for T118 no-progress and Cu checks. No changed handoff or ready 
 
 [2026-12-21 08:06:18 +08:00] T117 F observers 24704 and 28980 at 44.004 and 44.552 ns. Restart and Step 3b handoffs already pushed.
 T118 active matched two-rank pair passed with 65 exact receipts; shifted pair submitted. Native and other G-6C checks remain open.
-
-[2026-12-21 08:03:14 +08:00] T117 F15/F16 observers active with 31 native PLUTO ranks and budget t_ns 43.49991/43.99946. Four T095 WSL solvers at 709/550/671/375 ns (X/F/X mC/F mC, crown.log).
-Host CPU snapshot 13%, or 8.3/64 normalized core equivalents. No imaging or benchmark workers observed.
-Fetched ws 3a3b2f86. T118 sealed-smoke evidence archived and T119 handoff addendum implemented at 90713eb5. No ready T07 card. Monitor exit 10 flagged T117 no-progress and T118 Cu checks. No new actionable alert.
