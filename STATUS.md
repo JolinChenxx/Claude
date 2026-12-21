@@ -1,3 +1,5 @@
+[2026-12-21 17:36:13 +08:00] T117 closed. Archived Step 3b gates and terminal evidence remain current. No tracked T117 MPI PIDs active.
+
 [2026-12-21 17:34:04 +08:00] T120 Stage B it0 at budget t_ns 529.4739. Mode C awaits terminal hydro. 16 PLUTO ranks, zero active imaging or benchmark workers observed.
 T095 four WSL crown solvers at 759 / 582 / 739 / 407 ns (X_L13 / F_L13 / X_L13_mC / F_L13_mC). Host CPU 31% (19.8/64 normalized physical-core equivalents).
 Monitor exit 10 for six calibration metrics files already handed off. No new actionable event, unacknowledged handoff, or ready T07 card.
@@ -71,6 +73,3 @@ Ready cards were outside the scope of this scheduled progress snapshot.
 
 [2026-12-21 15:04:29 +08:00] T119/T118 1221-J at 478c6b2a. Traced the sonic erfc mismatch with offline arithmetic probes and verified 78 T118 owner rows. T119 archive required before H.2. No solver jobs changed.
 
-[2026-12-21 15:03:25 +08:00] T095 WSL crown production active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 746 / 575 / 725 / 399 ns in crown.log. No budget.csv in the live run directories.
-0 PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU averaged 50.1% (32.0/64 normalized physical-core equivalents).
-T118 isolated H.1 and the T119 shadow mismatch are with astra for review. Monitor exit 0. No new actionable event or handoff and no ready T07 card.
