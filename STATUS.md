@@ -1,3 +1,5 @@
+[2026-12-21 09:37:23 +08:00] T117 frozen build remains closed. T118 identical-partition local transaction harness adapted to H.1 cursor; isolated derivative build in Task Scheduler. No trajectory launch.
+
 [2026-12-21 09:32:54 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 717 / 555 / 681 / 380 ns from crown.log (no budget.csv in live run directories).
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 27% (17.3/64 normalized physical-core equivalents).
 Monitor exit 10 for no-progress and Cu checks. No new actionable event, unacknowledged handoff, or ready Codex T07 card.
@@ -87,11 +89,3 @@ T117 budget t_ns: F15/F16 observed 27.99917 each, after-switch 42.49913, changed
 Fetched ws 46d90235. Step 3b addendum already in execution. No ready T07 card. Monitor exit 10 flagged old Step 3 budgets only. No new actionable event or alert sent.
 
 [2026-12-21 05:04:12 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
-
-[2026-12-21 04:45:47 +08:00] T117 Step 3b observer built (36460) and admitted both layouts at 68.46/128: MPI 73108 (15) and 27856 (16). Exact gates pending. Existing 28980/24704 and 72880/35200 untouched. T114 07:00 priority retained.
-
-[2026-12-21 04:36:55 +08:00] T117 trace observers 71688/44712 exited 0 and passed prefix/reproduction gates. Trace and six-digit formatter limit handed off in d027675d. F observers 28980/24704 and restarts 35200/72880 continue.
-
-[2026-12-21 04:32:31 +08:00] T117 observer replays and restart comparisons active. 62 native PLUTO ranks and four T095 WSL solvers. Host CPU averaged 38.2/64 normalized core equivalents over three samples. No imaging or benchmark workers observed.
-T117 budget t_ns: F15/F16 observed 25.99933 each, 1221-A cuts 15/16 at 36.99909 each, after-switch/changed-cut at 41.49887 each. T095 WSL X/F/X mC/F mC crown.log at 695/531/654/364 ns.
-Fetched ws 7fb6cc66. Monitor exit 10 reported an unchanged budget for completed F15. No new actionable event, handoff, or ready card.
