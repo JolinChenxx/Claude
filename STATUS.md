@@ -1,3 +1,7 @@
+[2026-12-22 06:04:51 +08:00] T120 it2_a025 hydro budget t_ns=800; Mode C F_L12/X_L12 at 544/434 ns in crown.log. T095 F_L13/F_L13_mC at 635/448 ns in crown.log. T119 heavy work deferred.
+Host CPU 44.5% (28.5/64 normalized core equivalents, two samples). 0 live PLUTO ranks, 4 crown jobs, 0 PlasmaPlume imaging or benchmark workers observed.
+Monitor exit 10 (unchanged terminal budget and new metrics files). No new actionable event or handoff. No ready T07x card.
+
 [2026-12-22 06:02:39 +08:00] T120 it0 terminal at 800 ns with full archive and Mode C results. it2 observables handed off, Mode C dispatcher active. T119 heavy work deferred.
 
 [2026-12-22 06:02:03 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
@@ -65,5 +69,3 @@ Host CPU 11.2/64 normalized core equivalents. No imaging or benchmark workers ob
 Monitor exit 0. No new handoff or ready card for this pass.
 
 [2026-12-22 04:02:26 +08:00] T120 it0 terminal evidence already archived: 800 ns, dump 320, 22 shock pairs and calibrated gates. T119 heavy work deferred.
-
-[2026-12-22 04:02:02 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
