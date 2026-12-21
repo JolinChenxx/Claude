@@ -1,3 +1,5 @@
+[2026-12-22 04:17:30 +08:00] T120 it0 terminal archive verified: 800 ns, dump 320, 22 shock pairs and calibrated gates. Mode C terminal. it2 quarter-step active MPI 66468, dispatcher 6176. T119 heavy work deferred.
+
 [2026-12-22 04:12:48 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 90 at 224.9808 ns. T119 heavy work deferred.
 
 [2026-12-22 04:07:14 +08:00] T114 trigger-c refresh archived. T117 Step 3b gates verified, observer and replay-off tasks idle. Frozen T117 closed. T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 0. No new actionable events, handoffs, or ready T07x cards.
 [2026-12-22 02:17:18 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
 
 [2026-12-22 02:12:38 +08:00] T120 it1 evidence complete. it2 MPI 21776, dispatcher 77436, complete DBL 203 at 507.4902 ns. T119 heavy work deferred.
-
-[2026-12-22 02:07:05 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
