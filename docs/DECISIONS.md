@@ -2583,3 +2583,6 @@ The it2 continuation was released under the same L-1 rules. Mode C on it2 runs o
 
 ## 2026-12-22 03:05 +08:00 — T120 it2 α=1/2 rejected; α=1/4 trial
 it2 α = 1/2 from it1 was rejected: Φ 0.01986 > limit 0.01829. The ledger passed and the absorption mismatch was +6.8%. The registered α = 1/4 trial runs, hydro only. Mode C is not run for it2 because it is past the 06:00 cutoff. The 11:00 summary covers it0, it1 and the it2 trials.
+
+## 2026-12-22 05:20 +08:00 — T120 it2 α=1/4 accepted
+it2 α = 1/4 was accepted: Φ 0.01467 ≤ 0.01877. The absorption mismatch is +5.9% and the ledger passed. Hydro finished about 05:16, before the 06:00 cutoff, so under the original rule mode C on it2 is allowed. L12 F/X runs first, L11 if capacity allows. The observables collector and a four-row frame comparison are also running.
