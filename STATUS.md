@@ -1,3 +1,7 @@
+[2026-12-21 13:24:14 +08:00] Scheduled T094/T098 read-only snapshot pushed to ws at 0332e588. T094 range: 8 exits 0 and 2 exits 134.
+T095 WSL: X_L13 737 ns (Rsl, PID 1201), F_L13 569 ns (Rsl, PID 1202). All four requested L12 logs end at 800 ns and their processes are absent.
+Ready cards were outside the scope of this scheduled progress snapshot.
+
 [2026-12-21 13:05:43 +08:00] T117 closed. ws current at 52b1fce8. Active MPI PIDs none. No jobs launched by this pass.
 
 [2026-12-21 13:03:18 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC reached 735 / 568 / 706 / 391 ns in crown.log. No budget.csv found for the live runs.
@@ -87,6 +91,3 @@ T118 short writer exited 0, sealed-reader smoke queued. No 46 ns candidate work.
 [2026-12-21 07:32:43 +08:00] T117 F15/F16 observers active at budget t_ns 38.99892/39.49896 with 31 native PLUTO ranks. T095 has four live WSL solvers at 707/549/669/374 ns from crown.log (X/F/X mC/F mC).
 Host CPU snapshot 52% (33.3/64 normalized core equivalents). No imaging or benchmark workers observed.
 Fetched ws 6984c24e. Monitor exit 0. No new actionable event, changed handoff, or ready T07 card.
-
-[2026-12-21 07:23:19 +08:00] T094/T098 scheduled read-only snapshot pushed at 6984c24e. All 26 T094 runs have exit codes. T095 X_L13 at 707 ns (Rsl / 1201), F_L13 at 547 ns (Rsl / 1202). The other four monitored T095 runs have 800 ns final rows and no matching process.
-This pass was scoped to the scheduled progress snapshot.
