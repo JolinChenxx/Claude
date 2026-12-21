@@ -1,3 +1,5 @@
+[2026-12-21 22:06:58 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
+
 [2026-12-21 22:04:25 +08:00] T120 it1 alpha 1/2 hydro active, budget t_ns 2.239890e+002, it0 complete at 800 ns. T095 four WSL crown solvers active, latest logged t_ns 778/594/768/419 (X/F and Mode C X/F).
 Host CPU averaged 59.4% over three samples earlier in the pass (38.0/64 normalized physical-core equivalents). 16 PLUTO ranks and zero imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 card.
@@ -66,4 +68,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 ca
 
 [2026-12-21 20:13:06 +08:00] T120 it0 terminal collection verified at 800 ns. F L12 ended at 800 ns. it1 alpha 1/2 MPI PID 65392 dispatched at 109.42/128 projected CPU. T119 heavy work deferred for T120.
 
-[2026-12-21 20:11:56 +08:00] T120 full S3 figure and F L12 terminal pushed (800 ns, exit 0). it1 alpha=1/2 target preparation PID 24536, dispatcher 76380. Registered dispatch gate precedes hydro. T119 heavy tests deferred for T120.
