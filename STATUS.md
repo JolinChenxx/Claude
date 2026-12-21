@@ -1,3 +1,7 @@
+[2026-12-21 14:03:15 +08:00] T095 WSL crown production active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 741 / 571 / 715 / 395 ns in crown.log. No budget.csv for the live solvers.
+0 PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 50% (32/64 normalized physical-core equivalents).
+T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 card.
+
 [2026-12-21 13:35:54 +08:00] T117 closed. ws current at 0332e588. Active MPI PIDs none. No jobs launched by this pass.
 
 [2026-12-21 13:33:11 +08:00] T095 WSL crown solvers active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 738 / 569 / 711 / 393 ns in crown.log. No budget.csv for these live runs.
@@ -88,5 +92,3 @@ T118 active matched two-rank pair passed with 65 exact receipts; shifted pair su
 [2026-12-21 08:03:14 +08:00] T117 F15/F16 observers active with 31 native PLUTO ranks and budget t_ns 43.49991/43.99946. Four T095 WSL solvers at 709/550/671/375 ns (X/F/X mC/F mC, crown.log).
 Host CPU snapshot 13%, or 8.3/64 normalized core equivalents. No imaging or benchmark workers observed.
 Fetched ws 3a3b2f86. T118 sealed-smoke evidence archived and T119 handoff addendum implemented at 90713eb5. No ready T07 card. Monitor exit 10 flagged T117 no-progress and T118 Cu checks. No new actionable alert.
-
-[2026-12-21 07:40:32 +08:00] T117 1221-F review pushed at 6857cdf0. Both same-layout continuations match in file order. After-switch PASS with checker defect, changed-cut FAIL, 800 ns held. Review only. No launches or job changes.
