@@ -1,3 +1,5 @@
+[2026-12-21 22:17:02 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 3.019939e+002 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
+
 [2026-12-21 22:12:58 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 110 at 2.749725e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
 [2026-12-21 22:06:58 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
@@ -65,6 +67,4 @@ Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07 ca
 [2026-12-21 20:27:19 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 21 at 5.249933e+001 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
 [2026-12-21 20:16:54 +08:00] T120 it0 collection complete at 800 ns (22 calibrated gates); all it0 mode C members terminal, no new handoff. Diagnostic it1 MPI 65392, dispatcher 76380, latest budget 4.599903e+001 ns. T119 heavy work deferred for T120.
-
-[2026-12-21 20:14:02 +08:00] T117 Step 3b terminal gates and handoff verified. Replay-off task terminal, item 7 archived, changed-cut remains FAIL and frozen item 10 closed. No T117 solver active. T120 it1 is monitored separately and heavy T119 work remains deferred.
 
