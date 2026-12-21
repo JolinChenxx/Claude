@@ -1,11 +1,11 @@
 {
-    "solver_ns":  774.9976,
-    "iteration":  2,
-    "recorded_at":  "2026-12-22 02:42:48 +08:00",
-    "alpha":  0.5,
-    "last_complete_dbl":  310,
-    "score":  null,
-    "mpi_pid":  21776,
-    "status":  "running",
-    "bytes_per_dump":  4060800
+  "solver_ns": 800,
+  "iteration": 2,
+  "recorded_at": "2026-12-22T02:57:48.580987+08:00",
+  "alpha": 0.5,
+  "last_complete_dbl": 320,
+  "score": 0.019855721511682724,
+  "mpi_pid": 21776,
+  "status": "rejected",
+  "bytes_per_dump": 4060800
 }

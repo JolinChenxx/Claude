@@ -1,0 +1,14 @@
+{
+  "alpha": 0.5,
+  "evaluations": 3,
+  "parent_Phi": 0.019249069311012754,
+  "threshold": 0.018286615845462116,
+  "trial_Phi": 0.019855721511682724,
+  "ledger": {
+    "Cu_closure": 5.0036258381708255e-05,
+    "pe_mass_unplaced": 0.0,
+    "pe_ekin_unplaced": 0.0,
+    "pass": true
+  },
+  "status": "rejected"
+}
