@@ -1,3 +1,7 @@
+[2026-12-21 11:33:02 +08:00] T095 WSL crown solvers active. X_L13 / F_L13 / X_L13_mC / F_L13_mC reached 728 / 562 / 696 / 386 ns in crown.log. No budget.csv for the live runs.
+0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 49% (31.4/64 normalized physical-core equivalents).
+T118 handed off, T119 awaiting admission mismatch review. Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card found.
+
 [2026-12-21 11:24:37 +08:00] Scheduled T094/T098 read-only snapshot pushed to ws at 52b1fce8. T094 range: 8 exits 0, 2 exits 134.
 T095 requested WSL runs: X_L13 728 ns (PID 1201), F_L13 561 ns (PID 1202). All four L12 logs show 800 ns and their processes are absent.
 Ready cards were outside the scope of this scheduled progress snapshot.
