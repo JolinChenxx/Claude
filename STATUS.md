@@ -1,3 +1,5 @@
+[2026-12-22 01:24:22 +08:00] T094/T095 scheduled read-only snapshot pushed to ws (91012281). T094 range jobs remain terminal (8 exit 0, 2 exit 134). T095 X_L13 at 792 ns (PID 1201, 2271 warnings), F_L13 at 608 ns (PID 1202, 856 warnings), and four L12 runs at 800 ns with no live process. Scheduled scope was progress reporting only.
+
 [2026-12-22 01:17:17 +08:00] T120 it0 evidence complete at 800 ns. Active overnight Windows PIDs 21776, 77436. T119 heavy work deferred.
 
 [2026-12-22 01:13:06 +08:00] T120 it1 X L12 PID 7021 exited 0 at 800 ns, handed off. F L12 PID 6675 at 760 ns. it2 MPI PID 21776 complete dump 54 at 134.9822 ns. T119 heavy work deferred.
@@ -65,6 +67,4 @@ Monitor exit 0. No new handoff or ready T07 card.
 [2026-12-21 23:27:30 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 304 at 7.599806e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
 [2026-12-21 23:24:40 +08:00] T094/T095 scheduled read-only snapshot pushed to ws (e9523693). T094 range jobs remain terminal, with 8 exit 0 and 2 exit 134. T095 X_L13 at 784 ns (PID 1201, 2238 warnings), F_L13 at 597 ns (PID 1202, 851 warnings), and four L12 runs at 800 ns with no live process. Scheduled scope was progress reporting only.
-
-[2026-12-21 23:17:21 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 6.894784e+002 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
 
