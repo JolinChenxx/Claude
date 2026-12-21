@@ -1,0 +1,1 @@
+1222-B reviewed draft 1 and T121 in results/paper/astra_1222B_review.md. Keep the post-result disclaimer, distinguish the 174 m/s fit in the legend and correct the late it1 comparison (94 µm observed vs F 74, X 79 at 480.5 ns).
