@@ -1,3 +1,7 @@
+[2026-12-21 15:33:31 +08:00] T120 Stage B diagnostic it0 active after first prefix review. Latest budget t_ns 46.50. 16 PLUTO ranks, one imaging collector configured for four workers, and zero benchmark workers observed.
+T095 WSL crown production has four live solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 749 / 576 / 728 / 401 ns in crown.log. No budget.csv in those live run directories. Host CPU 64% (41.0/64 normalized physical-core equivalents).
+Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card.
+
 [2026-12-21 15:33:25 +08:00] T117 X terminal verified again. MPI PID 70180 exited 0 at 90 ns, step 69949. Frames 85/86 and terminal handoff already archived. T120 remains active; no jobs changed.
 
 [2026-12-21 15:32:47 +08:00] T120 it0 MPI PID 38364, last indexed DBL solver 4.499985e+001 ns. First shock prefix at 44a51566. First image collector awaits full exposure gate. Mode C dispatcher awaits terminal 321-DBL pressure window; no liquid solver launched. Overnight and noon reporting scheduled. T119 light arithmetic passed; heavy tests deferred.
@@ -83,8 +87,3 @@ T118/T119 handed off. No new actionable event, unacknowledged handoff, or ready 
 Monitor exit 10 for T118 native split no-progress checks (fixture budget t_ns 42.50). T118/T119 already handed off. No new actionable event, unacknowledged handoff, or ready T07 card.
 
 [2026-12-21 10:10:49 +08:00] T118 isolated checks handed off; production native split PIDs 75112/53588 passed. T119 shadow gate stopped at a common one-ULP independent Knight enthalpy mismatch; archive and handoff on ws. No active MPI jobs in this pass and no 46/800 ns launch.
-
-[2026-12-21 10:03:01 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 720 / 557 / 683 / 381 ns from crown.log. No budget.csv in those run directories.
-0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 50% (32.0/64 normalized physical-core equivalents).
-T118 native replay split verification recorded on ws bf92c436 (fixture budget t_ns 42.50). Monitor exit 10 for Cu and no-progress checks. No new actionable event, unacknowledged handoff, or ready card.
-
