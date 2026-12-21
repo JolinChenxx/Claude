@@ -1,3 +1,5 @@
+[2026-12-21 09:07:06 +08:00] Frozen T117 closed under DECISIONS 09:40. Item 10 gaps transferred to T119. T118 matched active beam and parcel inventories agree; forced-retry fixture build PID 68032 completed and comparison submitted.
+
 [2026-12-21 09:06:59 +08:00] T114 1221-G at 68c33bb8. Confirmed trigger-d X L13 full-window metrics through experiment 650 ns and handed off two wording corrections. Review only, no solver jobs changed.
 
 [2026-12-21 09:02:49 +08:00] T095 four WSL crown solvers at 714/553/678/378 ns (X/F/X mC/F mC, crown.log). Zero native PLUTO ranks and no imaging or benchmark workers. Host CPU 49% (31.4/64 normalized core equivalents).
@@ -86,11 +88,3 @@ Fetched ws 7fb6cc66. Monitor exit 10 reported an unchanged budget for completed 
 [2026-12-21 04:29:27 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
 
 [2026-12-21 04:07:14 +08:00] T117 F15/F16 parents exited 0 at 46 ns. F16/F15 balance observers running (28980/24704). Trace observer PIDs 71688/44712 matched partial prefixes through steps 7553/7625. Restarts 35200/72880 active. No new handoff.
-
-[2026-12-21 04:03:03 +08:00] T117 replay-off qualification and 1221-A observer replays active. 93 native PLUTO ranks and four T095 WSL solvers. Host use averaged 34.3/64 normalized core equivalents over three samples. No imaging or benchmark workers observed.
-T117 budget t_ns: F15/F16 frozen 46/46 (exit 0); after-switch/changed-cut 40.99915/40.49867; 1221-A cuts 15/16 both 36.49853; F15/F16 observed both 11.47766. T095 WSL X/F/X mC/F mC crown.log at 694/528/653/363 ns.
-Fetched ws 7c976468. Monitor exit 10 flagged unchanged budget for completed F16. Sent one F15 completion notice. No new handoff or ready card.
-
-[2026-12-21 03:59:23 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
-
-[2026-12-21 03:35:48 +08:00] T117 observer PIDs 71688/44712 matched partial prefixes through steps 6701/6731. F16 parent 34192 exited 0 at 46 ns. F15 4724 and restart PIDs 35200/72880 running; terminal balances and full observation gate pending.
