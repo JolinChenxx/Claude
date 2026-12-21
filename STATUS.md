@@ -1,3 +1,6 @@
+[2026-12-21 18:03:27 +08:00] T120 Stage B it0 running at budget t_ns 7.229801e+002. 16 Windows PLUTO ranks, no WSL PLUTO processes or active imaging/benchmark workers observed. Terminal image collector and Mode C await hydro completion.
+Host CPU 5% (3.2/64 normalized physical-core equivalents). Monitor exit 0. No new actionable event, incoming handoff, or ready T07 card.
+
 [2026-12-21 18:01:38 +08:00] T120 MPI 38364 through DBL 283, solver 707.4908 ns. Terminal plume collector PID 37376 and mode C dispatcher wait for complete hydro. No new handoff milestone.
 
 [2026-12-21 18:00:50 +08:00] T117 X terminal verified at 90 ns, step 69949, PID 70180 exit 0. Frame milestones and terminal handoff already archived.
@@ -68,8 +71,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 
 [2026-12-21 15:26:37 +08:00] T120 1221-M spec at 1973e83f, registered and Stage B released by Claude at a79ae201. T119 corrected shadow PASS 1221-L at fde36dfb. Offline builds and isolated tests may continue, trajectories held. Review only, no solver jobs changed.
 
 [2026-12-21 15:24:50 +08:00] T120 Stage A pushed at e88665f9 and awaits L-1 and go. No T120 jobs launched. T119 H.2 builds complete at 42b753b1, arithmetic fixture running under Task Scheduler, and heavy tests deferred for T120. T118 isolated checker handoff pushed at bd845d09.
-
-[2026-12-21 15:24:25 +08:00] Scheduled T094/T098 read-only snapshot pushed to ws at 75dea4d2. T094 range had eight exits 0 and two exits 134.
-T095 WSL: X_L13 at 748 ns (Rsl, PID 1201), F_L13 at 575 ns (Rsl, PID 1202). All four requested L12 logs end at 800 ns and their processes are absent.
-Ready cards were outside the scope of this scheduled progress snapshot.
-
