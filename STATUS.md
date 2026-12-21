@@ -1,3 +1,5 @@
+[2026-12-21 18:01:38 +08:00] T120 MPI 38364 through DBL 283, solver 707.4908 ns. Terminal plume collector PID 37376 and mode C dispatcher wait for complete hydro. No new handoff milestone.
+
 [2026-12-21 18:00:50 +08:00] T117 X terminal verified at 90 ns, step 69949, PID 70180 exit 0. Frame milestones and terminal handoff already archived.
 
 [2026-12-21 17:46:48 +08:00] T120 MPI 38364 indexed through 612.4921 ns. Shock collector scheduled. Terminal image collector and mode C dispatcher await 800 ns hydro output.
@@ -70,6 +72,4 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 
 [2026-12-21 15:24:25 +08:00] Scheduled T094/T098 read-only snapshot pushed to ws at 75dea4d2. T094 range had eight exits 0 and two exits 134.
 T095 WSL: X_L13 at 748 ns (Rsl, PID 1201), F_L13 at 575 ns (Rsl, PID 1202). All four requested L12 logs end at 800 ns and their processes are absent.
 Ready cards were outside the scope of this scheduled progress snapshot.
-
-[2026-12-21 15:16:00 +08:00] T114 1221-K at 0874503c. Checked hero v6 against both rasters and the paper plan against archived data. Caption and provenance fixes handed off. Review only, no solver jobs changed.
 
