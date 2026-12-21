@@ -1,3 +1,5 @@
+[2026-12-22 05:18:08 +08:00] T120 it0 terminal at 800 ns with full archive and Mode C results. Accepted it2 quarter-step collector and Mode C dispatcher active. T119 heavy work deferred.
+
 [2026-12-22 05:13:58 +08:00] T120 it2 quarter-step accepted at 800 ns, MPI 66468 exited 0. Shock/plume collector scheduled; T119 heavy work deferred.
 
 [2026-12-22 05:07:23 +08:00] T114 trigger-c refresh archived. T117 Step 3b gates verified, observer and replay-off tasks idle. Frozen T117 closed. T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 10 for unchanged terminal T120 it2_a050. X_L13_mC completion sent t
 [2026-12-22 03:17:25 +08:00] T120 it0 evidence complete at 800 ns. it2 quarter-step active mpiexec 66468, python 6176. T119 heavy work deferred.
 
 [2026-12-22 03:12:44 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 22 at 54.99988 ns. T119 heavy work deferred.
-
-[2026-12-22 03:07:10 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
