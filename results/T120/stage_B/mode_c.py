@@ -62,7 +62,7 @@ def spawn(name,drive,level,end,mode,running):
         time.sleep(15)
         total,busy=host_busy()
     args=[wsl,"-d","Ubuntu-24.04","--cd",linux_path(directory),"--",
-          "sh","-c",'echo $$ > crown.pid; exec "$@"',"crown",
+          "sh",linux_path(tools/"exec_crown.sh"),
           "env","OMP_NUM_THREADS=8","CROWN_FIELDS=2","CROWN_POOLGEOM=2",
           f"CROWN_GAS={linux_path(root/'gas_low_it0.bin')}",
           f"CROWN_CRATER={linux_path(run/'lip_tables/crater.txt')}",crown,
@@ -133,6 +133,8 @@ def main():
     for label in ("F","X"):
         for mode in ("A","C"):
             name=f"smoke_{label}_{mode}"
+            if (root/name).exists() and "--resume-projection" in sys.argv:
+                name+="_retry"
             verify(name,spawn(name,label,10,100,mode,running),100,mode)
         for level in (11,12):
             name=f"{label}_L{level}_mC"
