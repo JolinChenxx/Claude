@@ -18,11 +18,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plume", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--iteration", choices=("it0", "it1"), default="it0")
+    parser.add_argument("--iteration", choices=("it0", "it1", "it2"), default="it0")
     parser.add_argument("--it0-plume", type=Path, help="Include it0 between the experiment and it1")
+    parser.add_argument("--it1-plume", type=Path, help="Include it1 before it2")
     args = parser.parse_args()
-    if args.it0_plume and args.iteration != "it1":
-        parser.error("--it0-plume requires --iteration it1")
+    if (args.it0_plume and args.iteration == "it0") or (args.it1_plume and args.iteration != "it2"):
+        parser.error("earlier model rows must precede the selected iteration")
     summary = json.loads((args.plume / "plume_summary.json").read_text())
     if (not summary["calibrated"] or summary["model_reference_exp_ns"] != 280
             or summary["last_solver_ns"] < 318 or not summary["gain"] > 0):
@@ -36,14 +37,16 @@ def main():
     complete = set(summary["complete_gates"])
     model_rows = [(f"{args.iteration} C0", args.plume, model, complete)]
     gains = f"{args.iteration} gain {summary['gain']:.4g}"
-    if args.it0_plume:
-        it0 = json.loads((args.it0_plume / "plume_summary.json").read_text())
-        if not it0["calibrated"] or it0["model_reference_exp_ns"] != 280 or it0["gain"] <= 0:
-            raise ValueError("it0 comparison requires its calibrated 280 ns reference")
-        model_rows.insert(0, ("it0 C0", args.it0_plume,
-                              pd.read_csv(args.it0_plume / "comparison.csv").set_index("t_ns"),
-                              set(it0["complete_gates"])))
-        gains = f"it0 gain {it0['gain']:.4g}, {gains}"
+    for iteration, plume in (("it1", args.it1_plume), ("it0", args.it0_plume)):
+        if plume is None:
+            continue
+        earlier = json.loads((plume / "plume_summary.json").read_text())
+        if not earlier["calibrated"] or earlier["model_reference_exp_ns"] != 280 or earlier["gain"] <= 0:
+            raise ValueError(f"{iteration} comparison requires its calibrated 280 ns reference")
+        model_rows.insert(0, (f"{iteration} C0", plume,
+                              pd.read_csv(plume / "comparison.csv").set_index("t_ns"),
+                              set(earlier["complete_gates"])))
+        gains = f"{iteration} gain {earlier['gain']:.4g}, {gains}"
     rows_per_block = 1 + len(model_rows)
     ncols = (len(times) + 1) // 2
     fig, axes = plt.subplots(2 * rows_per_block, ncols, figsize=(1.43 * ncols, 2.85 * rows_per_block), squeeze=False)
