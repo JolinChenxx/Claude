@@ -1,3 +1,5 @@
+[2026-12-21 11:35:38 +08:00] T117 closed. T118 review hold and T119 shadow mismatch review remain in effect. ws current at 52b1fce8. No MPI jobs active.
+
 [2026-12-21 11:33:02 +08:00] T095 WSL crown solvers active. X_L13 / F_L13 / X_L13_mC / F_L13_mC reached 728 / 562 / 696 / 386 ns in crown.log. No budget.csv for the live runs.
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 49% (31.4/64 normalized physical-core equivalents).
 T118 handed off, T119 awaiting admission mismatch review. Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card found.
@@ -90,11 +92,3 @@ T117 solver PIDs 24704, 28980, 35200 and 72880 remain active. T114 07:00 refresh
 
 ## 2026-12-21 06:27:38 +08:00
 T117 X PID 70180 exited 0 at 90 ns, frame 90, step 69949. Frames 85 and 86 and the terminal outcome are already on ws. No launch required.
-
-[2026-12-21 06:03:08 +08:00] T117 observer and restart comparisons active (62 Windows PLUTO ranks). T118 H.1 build active. Four T095 WSL solvers. Host CPU averaged 14.3/64 normalized core equivalents over three samples. No imaging or benchmark workers observed.
-T117 budget t_ns F15/F16 observed 31.99999/32.49989, switch-after/changed-cut both 0 in budget, 43.97339/43.69427 in wall_epochs.log. T095 X/F/X mC/F mC at 702/538/664/369 ns from crown.log.
-Fetched ws 9f9153f6. Monitor exit 0. No ready T07 card. Sent one queued-mode notice for the new T119 H.2 handoff.
-
-[2026-12-21 05:46:51 +08:00] T117 1221-C review and final 1221-B pushed at 09db7011. Step 3b supports prospective H.2. T118 review boundary before step 4. Item 9 FAIL, 800 ns held. Review only, no jobs launched or changed.
-
-[2026-12-21 05:37:49 +08:00] T117 Step 3b PIDs 73108/27856 exited 0 and both gates passed. Full-bit PE reduction-to-dt chain recorded and handed off. F15/F16 observers 24704/28980 at 30.239/30.491 ns; changed-cut/after-switch 72880/35200 at 42.989/43.280 ns.
