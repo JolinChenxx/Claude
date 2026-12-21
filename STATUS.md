@@ -1,3 +1,5 @@
+[2026-12-21 11:05:35 +08:00] Frozen T117 closed. ws unchanged at c19f4475. T118 held after isolated handoff and T119 awaiting shadow mismatch review. No MPI jobs active.
+
 [2026-12-21 11:03:16 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 726 / 560 / 691 / 385 ns from crown.log. The four live runs have no budget.csv.
 0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 100% (64/64 normalized physical-core equivalents).
 T118/T119 handed off. No new actionable event, unacknowledged handoff, or ready Codex T07 card.
@@ -88,9 +90,3 @@ Fetched ws 9f9153f6. Monitor exit 0. No ready T07 card. Sent one queued-mode not
 [2026-12-21 05:46:51 +08:00] T117 1221-C review and final 1221-B pushed at 09db7011. Step 3b supports prospective H.2. T118 review boundary before step 4. Item 9 FAIL, 800 ns held. Review only, no jobs launched or changed.
 
 [2026-12-21 05:37:49 +08:00] T117 Step 3b PIDs 73108/27856 exited 0 and both gates passed. Full-bit PE reduction-to-dt chain recorded and handed off. F15/F16 observers 24704/28980 at 30.239/30.491 ns; changed-cut/after-switch 72880/35200 at 42.989/43.280 ns.
-
-[2026-12-21 05:32:58 +08:00] T117 Step 3b cut16 exited 0 at step 7870 (37.332505 ns), prefix gate passed. Cut15 active at 37.294639 ns (epoch log; latest budget t_ns 0 for both cuts). F15/F16 observers at t_ns 29.99995 each; after-switch/changed-cut restarts at 42.99908/42.49913.
-77 native PLUTO ranks and four T095 WSL solvers. Host CPU 58.9/64 normalized core equivalents (92% Windows processor load snapshot). No imaging or benchmark workers observed.
-Fetched ws b8eea7f1. Monitor exit 0. No ready T07 card or new handoff. Queued one cut16 completion alert.
-
-[2026-12-21 05:29:34 +08:00] T117 X PID 70180 verified exit 0 at 90 ns, step 69949, frame 90. Milestones and outcome already on origin/ws. No solver action.
