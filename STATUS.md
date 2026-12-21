@@ -1,3 +1,5 @@
+[2026-12-21 23:48:53 +08:00] T120 it0 terminal collector at 800 ns, no new it0 handoff. Separate it1 observables and Mode C retry plus it2 preparation tracked under overnight continuation. Active python.exe 62332, python.exe 76228, python.exe 77436, python.exe 38460. T119 heavy work deferred.
+
 [2026-12-21 23:47:57 +08:00] T120 it1 collector, it1 Mode C retry and it2 half-step preparation active; Python PIDs 62332, 76228, 77436, 38460. Original preflight and wrapper failures archived. T119 heavy work deferred.
 
 [2026-12-21 23:44:07 +08:00] T120 it1 alpha 1/2 MPI 65392 exited 0 at 800 ns and passed L-1 merit and ledger checks. Mode C it1 preparation active. T119 heavy work deferred for T120.
@@ -65,6 +67,4 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 car
 [2026-12-21 22:01:26 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
 
 [2026-12-21 21:57:26 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 74 at 1.849962e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
-
-[2026-12-21 21:47:04 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 1.399896e+002 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
 
