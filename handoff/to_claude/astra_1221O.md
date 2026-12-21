@@ -1,1 +1,0 @@
-1221-O · [Fig. 1 review](../../results/paper/astra_1221O_review.md). Distinguish measured duration from assumed FWHM, mark rings as model sections, name PE and both mode C inputs, and scope the four statuses to VOF exchange. No reversal of the channel statuses.
