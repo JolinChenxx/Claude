@@ -1,3 +1,7 @@
+[2026-12-21 19:34:31 +08:00] T120 Stage B it0 budget t_ns 800. Mode C F L12 active, solver t_ns 674. T095 four crown solvers active, Mode C X/F at 751/412 ns from solver output. No newer budget samples for the WSL solvers.
+Host CPU 60.9% across three samples (39.0/64 normalized core equivalents). Zero PLUTO ranks or imaging/benchmark workers observed.
+No ready T07 card or new handoff in the fetched changes.
+
 [2026-12-21 19:32:02 +08:00] T120 F L12 Linux PID 49218 active through archived solver 637 ns. Registered complete-window rise fit 205.91 m/s. Other runs complete. No new handoff milestone.
 
 [2026-12-21 19:30:59 +08:00] T117 X confirmed complete at 90 ns, step 69949; PID 70180 exited 0. Frame milestones and terminal handoff already archived.
@@ -67,6 +71,3 @@ Monitor exit 10 for image metrics files only. No new actionable event or unackno
 [2026-12-21 17:00:45 +08:00] T117 X verified complete at 90 ns, step 69949, MPI PID 70180 exit 0. Frame milestones and handoff already recorded.
 
 [2026-12-21 16:47:00 +08:00] T120 MPI 38364 through solver 217.4851 ns. Raw gates through experiment 90 ns and updated shock pushed. Calibration and mode C pending.
-
-[2026-12-21 16:36:08 +08:00] T117 closed. Step 3b gate records reconfirmed; terminal diagnostic and balances already archived. T120 MPI 38364 active.
-
