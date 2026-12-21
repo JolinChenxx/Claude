@@ -1,3 +1,5 @@
+[2026-12-21 17:01:36 +08:00] T120 MPI 38364 indexed through solver 312.4898 ns. Shock collector running; calibrated image collection waits for complete coverage through 318 ns. Mode C awaits terminal hydro.
+
 [2026-12-21 17:00:45 +08:00] T117 X verified complete at 90 ns, step 69949, MPI PID 70180 exit 0. Frame milestones and handoff already recorded.
 
 [2026-12-21 16:47:00 +08:00] T120 MPI 38364 through solver 217.4851 ns. Raw gates through experiment 90 ns and updated shock pushed. Calibration and mode C pending.
@@ -75,6 +77,4 @@ T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable ev
 [2026-12-21 13:24:14 +08:00] Scheduled T094/T098 read-only snapshot pushed to ws at 0332e588. T094 range: 8 exits 0 and 2 exits 134.
 T095 WSL: X_L13 737 ns (Rsl, PID 1201), F_L13 569 ns (Rsl, PID 1202). All four requested L12 logs end at 800 ns and their processes are absent.
 Ready cards were outside the scope of this scheduled progress snapshot.
-
-[2026-12-21 13:05:43 +08:00] T117 closed. ws current at 52b1fce8. Active MPI PIDs none. No jobs launched by this pass.
 
