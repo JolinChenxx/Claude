@@ -1,3 +1,7 @@
+[2026-12-21 13:33:11 +08:00] T095 WSL crown solvers active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 738 / 569 / 711 / 393 ns in crown.log. No budget.csv for these live runs.
+0 PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 51% (~32.6/64 physical-core equivalents).
+T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable event, handoff, or ready card.
+
 [2026-12-21 13:24:14 +08:00] Scheduled T094/T098 read-only snapshot pushed to ws at 0332e588. T094 range: 8 exits 0 and 2 exits 134.
 T095 WSL: X_L13 737 ns (Rsl, PID 1201), F_L13 569 ns (Rsl, PID 1202). All four requested L12 logs end at 800 ns and their processes are absent.
 Ready cards were outside the scope of this scheduled progress snapshot.
@@ -87,7 +91,3 @@ Fetched ws 3a3b2f86. T118 sealed-smoke evidence archived and T119 handoff addend
 
 [2026-12-21 07:37:44 +08:00] T117 restart terminal evidence on ws. PID 72880 changed-cut remains FAIL at 46 ns; PID 35200 matched after-switch. F15/F16 24704/28980 at 39.719/40.323 ns.
 T118 short writer exited 0, sealed-reader smoke queued. No 46 ns candidate work.
-
-[2026-12-21 07:32:43 +08:00] T117 F15/F16 observers active at budget t_ns 38.99892/39.49896 with 31 native PLUTO ranks. T095 has four live WSL solvers at 707/549/669/374 ns from crown.log (X/F/X mC/F mC).
-Host CPU snapshot 52% (33.3/64 normalized core equivalents). No imaging or benchmark workers observed.
-Fetched ws 6984c24e. Monitor exit 0. No new actionable event, changed handoff, or ready T07 card.
