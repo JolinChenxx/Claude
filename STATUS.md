@@ -1,3 +1,7 @@
+[2026-12-21 10:03:01 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 720 / 557 / 683 / 381 ns from crown.log. No budget.csv in those run directories.
+0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 50% (32.0/64 normalized physical-core equivalents).
+T118 native replay split verification recorded on ws bf92c436 (fixture budget t_ns 42.50). Monitor exit 10 for Cu and no-progress checks. No new actionable event, unacknowledged handoff, or ready card.
+
 [2026-12-21 09:37:23 +08:00] T117 frozen build remains closed. T118 identical-partition local transaction harness adapted to H.1 cursor; isolated derivative build in Task Scheduler. No trajectory launch.
 
 [2026-12-21 09:32:54 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 717 / 555 / 681 / 380 ns from crown.log (no budget.csv in live run directories).
