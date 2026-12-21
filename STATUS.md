@@ -1,3 +1,5 @@
+[2026-12-21 18:32:20 +08:00] T120 mode C smoke passed. Production Linux PIDs F 49209/49218 and X 49245/49254 active. Terminal plume collector 37376 active. No it1.
+
 [2026-12-21 18:30:53 +08:00] T117 X completed at 90 ns, step 69949, PID 70180 exit 0. Frame milestones and terminal handoff verified in archive.
 
 [2026-12-21 18:18:19 +08:00] T120 hydro PID 38364 exited 0 at 800 ns. Shock 22/22 archived. Terminal imagery active. Mode C projection passed after record repair and F/A smoke retry started as WSL PID 49189.
@@ -69,6 +71,4 @@ Monitor exit 10 for six new T120 image metrics files. No new actionable event or
 [2026-12-21 15:33:31 +08:00] T120 Stage B diagnostic it0 active after first prefix review. Latest budget t_ns 46.50. 16 PLUTO ranks, one imaging collector configured for four workers, and zero benchmark workers observed.
 T095 WSL crown production has four live solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 749 / 576 / 728 / 401 ns in crown.log. No budget.csv in those live run directories. Host CPU 64% (41.0/64 normalized physical-core equivalents).
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07 card.
-
-[2026-12-21 15:33:25 +08:00] T117 X terminal verified again. MPI PID 70180 exited 0 at 90 ns, step 69949. Frames 85/86 and terminal handoff already archived. T120 remains active; no jobs changed.
 
