@@ -1,3 +1,7 @@
+[2026-12-21 11:24:37 +08:00] Scheduled T094/T098 read-only snapshot pushed to ws at 52b1fce8. T094 range: 8 exits 0, 2 exits 134.
+T095 requested WSL runs: X_L13 728 ns (PID 1201), F_L13 561 ns (PID 1202). All four L12 logs show 800 ns and their processes are absent.
+Ready cards were outside the scope of this scheduled progress snapshot.
+
 [2026-12-21 11:05:35 +08:00] Frozen T117 closed. ws unchanged at c19f4475. T118 held after isolated handoff and T119 awaiting shadow mismatch review. No MPI jobs active.
 
 [2026-12-21 11:03:16 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 726 / 560 / 691 / 385 ns from crown.log. The four live runs have no budget.csv.
