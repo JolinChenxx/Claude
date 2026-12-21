@@ -1,0 +1,2 @@
+Diagnostic it0, G0wr 16x1, MPI PID 38364. The complete shock prefix covers solver 0 to 62.49488 ns, or through experiment 34.49488 ns. It supports 2/22 Fig. 3d low comparison points. Gas absorption first reaches 1 microjoule at the saved analysis sample at solver 45.99892 ns. The 150 ns energy and liquid diagnostics are pending.
+The first uncalibrated C0 band-b SA low gate is in ../partial_0020. It covers experiment 10 ns, integrating solver 38 to 48 ns from the complete DBL prefix through 49.9975 ns. The registered 280 ns reference is still pending.
