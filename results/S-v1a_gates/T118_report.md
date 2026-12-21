@@ -100,3 +100,5 @@ The shifted active reader (two ranks, MPI PID 46244) exited 0. It consumed all f
 The two-rank legal-straddle fixture passed from the same remapped start to 42.499792 ns. MPI writer 37712 and reader 40212 exited 0. The writer sealed 52 active packets. The reader redirected three shares at global ring 9 to axial index 4. The independent checker used the reader epoch, table onset and wall mask to verify the first open receiver, the open writer and the strict one-writer-step onset condition for each share. All receipts reconciled with maximum relative error below 1.48e-16. See H1_isolated/legal_straddle.log and legal_straddle_receipts.csv.
 
 The otherwise matched covered-column control had no open receiver. MPI PID 42576 exited 1 as expected, flushed the terminal G-6C row at ring 9, and left no source or hydro commit in either receipt file.
+
+The fifth-cover control committed redirects on four consecutive calls (steps 1–4). MPI PID 44536 exited 1 at step 5, flushed the covered-packet terminal row, and recorded no rejected-call source or hydro commit on either rank. Multiple shares within step 3 counted as one redirected call.
