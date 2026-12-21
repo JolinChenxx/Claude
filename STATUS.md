@@ -1,3 +1,5 @@
+[2026-12-22 00:36:58 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
+
 [2026-12-22 00:34:27 +08:00] T120 it2 hydro running at t_ns=76.00. It0/it1 hydro at 800.00 ns. It1 L12 Mode C F/X active.
 Host CPU 73.7% (47.1/64 normalized core equivalents). 16 PLUTO ranks, 0 imaging workers and 0 benchmark workers observed.
 No new actionable monitor event or unacknowledged handoff. No ready T07x cards.
@@ -66,4 +68,3 @@ Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 car
 
 [2026-12-21 22:42:37 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 187 at 4.674746e+002 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
 
-[2026-12-21 22:36:53 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
