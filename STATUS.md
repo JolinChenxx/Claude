@@ -1,3 +1,5 @@
+[2026-12-22 02:42:48 +08:00] T120 it2 MPI 21776, dispatcher 77436, complete DBL 310 at 774.9976 ns. T119 heavy work deferred.
+
 [2026-12-22 02:37:09 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
 
 [2026-12-22 02:34:36 +08:00] T120 Stage A it2 hydro at t_ns=693.9965 with 16 PLUTO ranks. T095 WSL has two crown and two Mode C workers, with Mode C X/F at 791.9000/431.9351 ns from logs.
@@ -64,8 +66,4 @@ Monitor exit 0. No new actionable event or handoff. No ready T07x cards. T119 he
 [2026-12-22 00:42:46 +08:00] T120 it1 L12 F/X PIDs 6675/7021 at 375/567 ns. it2 MPI 21776 complete DBL 32 at 79.99993 ns. No new handoff milestone. T119 heavy work deferred.
 
 [2026-12-22 00:36:58 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
-
-[2026-12-22 00:34:27 +08:00] T120 it2 hydro running at t_ns=76.00. It0/it1 hydro at 800.00 ns. It1 L12 Mode C F/X active.
-Host CPU 73.7% (47.1/64 normalized core equivalents). 16 PLUTO ranks, 0 imaging workers and 0 benchmark workers observed.
-No new actionable monitor event or unacknowledged handoff. No ready T07x cards.
 
