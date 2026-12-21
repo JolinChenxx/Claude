@@ -1,0 +1,68 @@
+{
+  "cases": {
+    "1_0": {
+      "exit_code": 0,
+      "output": "3e4ff839853a9d21 0000000000000000 1a70000000000000 0000000000000000 0000000000000000 3ff0000000000000"
+    },
+    "16_0": {
+      "exit_code": 0,
+      "output": "3e4ff839853a9d21 0000000000000000 1a70000000000000 0000000000000000 0000000000000000 3ff0000000000000"
+    },
+    "15_0": {
+      "exit_code": 0,
+      "output": "3e4ff839853a9d21 0000000000000000 1a70000000000000 0000000000000000 0000000000000000 3ff0000000000000"
+    },
+    "16_1": {
+      "exit_code": 0,
+      "output": "3e4ff839853a9d21 0000000000000000 1a70000000000000 0000000000000000 0000000000000000 3ff0000000000000"
+    },
+    "15_1": {
+      "exit_code": 0,
+      "output": "3e4ff839853a9d21 0000000000000000 1a70000000000000 0000000000000000 0000000000000000 3ff0000000000000"
+    },
+    "2_2": {
+      "exit_code": 0,
+      "output": "3e4ff839853a9d21 0000000000000000 1a70000000000000 0000000000000000 0000000000000000 3ff0000000000000"
+    },
+    "2_3": {
+      "exit_code": 0,
+      "output": "3e4ff839853a9d21 0000000000000000 1a70000000000000 0000000000000000 0000000000000000 3ff0000000000000"
+    },
+    "2_4": {
+      "exit_code": 0,
+      "output": "3e4ff839853a9d21 0000000000000000 1a70000000000000 0000000000000000 0000000000000000 3ff0000000000000"
+    },
+    "2_5": {
+      "exit_code": 1,
+      "output": "H.2 missing key 96\nH.2 terminal: call=0 rank=1 site=physical-ownership reason=invalid plan, metadata, slot or MPI status\nH.2 missing key 96\nH.2 terminal: call=0 rank=0 site=physical-ownership reason=invalid plan, metadata, slot or MPI status\n\njob aborted:\n[ranks] message\n\n[0] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 0\n\n[1] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 1\n\n---- error analysis -----\n\n[0-1] on DESKTOP-109C162\nD:\\sim_tools\\T119\\H2\\sum_mpi.exe aborted the job. abort code 1\n\n---- error analysis -----"
+    },
+    "2_6": {
+      "exit_code": 1,
+      "output": "H.2 duplicate owner 1 key 97\nH.2 terminal: call=0 rank=0 site=physical-ownership reason=invalid plan, metadata, slot or MPI status\nH.2 duplicate owner 1 key 97\nH.2 terminal: call=0 rank=1 site=physical-ownership reason=invalid plan, metadata, slot or MPI status\n\njob aborted:\n[ranks] message\n\n[0] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 0\n\n[1] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 1\n\n---- error analysis -----\n\n[0-1] on DESKTOP-109C162\nD:\\sim_tools\\T119\\H2\\sum_mpi.exe aborted the job. abort code 1\n\n---- error analysis -----"
+    },
+    "2_7": {
+      "exit_code": 1,
+      "output": "H.2 owner 0 range -1 + 95 out of bounds\nH.2 missing key 3\nH.2 missing key 4\nH.2 missing key 5\nH.2 missing key 6\nH.2 missing key 7\nH.2 missing key 8\nH.2 missing key 9\nH.2 missing key 10\nH.2 missing key 11\nH.2 missing key 12\nH.2 missing key 13\nH.2 missing key 14\nH.2 missing key 15\nH.2 missing key 16\nH.2 missing key 17\nH.2 missing key 18\nH.2 missing key 19\nH.2 missing key 20\nH.2 missing key 21\nH.2 missing key 22\nH.2 missing key 23\nH.2 missing key 24\nH.2 missing key 25\nH.2 missing key 26\nH.2 missing key 27\nH.2 missing key 28\nH.2 missing key 29\nH.2 missing key 30\nH.2 missing key 31\nH.2 missing key 32\nH.2 missing key 33\nH.2 missing key 34\nH.2 missing key 35\nH.2 missing key 36\nH.2 missing key 37\nH.2 missing key 38\nH.2 missing key 39\nH.2 missing key 40\nH.2 missing key 41\nH.2 missing key 42\nH.2 missing key 43\nH.2 missing key 44\nH.2 missing key 45\nH.2 missing key 46\nH.2 missing key 47\nH.2 missing key 48\nH.2 missing key 49\nH.2 missing key 50\nH.2 missing key 51\nH.2 missing key 52\nH.2 missing key 53\nH.2 missing key 54\nH.2 missing key 55\nH.2 missing key 56\nH.2 missing key 57\nH.2 missing key 58\nH.2 missing key 59\nH.2 missing key 60\nH.2 missing key 61\nH.2 missing key 62\nH.2 missing key 63\nH.2 missing key 64\nH.2 missing key 65\nH.2 missing key 66\nH.2 missing key 67\nH.2 missing key 68\nH.2 missing key 69\nH.2 missing key 70\nH.2 missing key 71\nH.2 missing key 72\nH.2 missing key 73\nH.2 missing key 74\nH.2 missing key 75\nH.2 missing key 76\nH.2 missing key 77\nH.2 missing key 78\nH.2 missing key 79\nH.2 missing key 80\nH.2 missing key 81\nH.2 missing key 82\nH.2 missing key 83\nH.2 missing key 84\nH.2 missing key 85\nH.2 missing key 86\nH.2 missing key 87\nH.2 missing key 88\nH.2 missing key 89\nH.2 missing key 90\nH.2 missing key 91\nH.2 missing key 92\nH.2 missing key 93\nH.2 missing key 94\nH.2 missing key 95\nH.2 missing key 96\nH.2 terminal: call=0 rank=0 site=physical-ownership reason=invalid plan, metadata, slot or MPI status\nH.2 owner 0 range -1 + 95 out of bounds\nH.2 missing key 3\nH.2 missing key 4\nH.2 missing key 5\nH.2 missing key 6\nH.2 missing key 7\nH.2 missing key 8\nH.2 missing key 9\nH.2 missing key 10\nH.2 missing key 11\nH.2 missing key 12\nH.2 missing key 13\nH.2 missing key 14\nH.2 missing key 15\nH.2 missing key 16\nH.2 missing key 17\nH.2 missing key 18\nH.2 missing key 19\nH.2 missing key 20\nH.2 missing key 21\nH.2 missing key 22\nH.2 missing key 23\nH.2 missing key 24\nH.2 missing key 25\nH.2 missing key 26\nH.2 missing key 27\nH.2 missing key 28\nH.2 missing key 29\nH.2 missing key 30\nH.2 missing key 31\nH.2 missing key 32\nH.2 missing key 33\nH.2 missing key 34\nH.2 missing key 35\nH.2 missing key 36\nH.2 missing key 37\nH.2 missing key 38\nH.2 missing key 39\nH.2 missing key 40\nH.2 missing key 41\nH.2 missing key 42\nH.2 missing key 43\nH.2 missing key 44\nH.2 missing key 45\nH.2 missing key 46\nH.2 missing key 47\nH.2 missing key 48\nH.2 missing key 49\nH.2 missing key 50\nH.2 missing key 51\nH.2 missing key 52\nH.2 missing key 53\nH.2 missing key 54\nH.2 missing key 55\nH.2 missing key 56\nH.2 missing key 57\nH.2 missing key 58\nH.2 missing key 59\nH.2 missing key 60\nH.2 missing key 61\nH.2 missing key 62\nH.2 missing key 63\nH.2 missing key 64\nH.2 missing key 65\nH.2 missing key 66\nH.2 missing key 67\nH.2 missing key 68\nH.2 missing key 69\nH.2 missing key 70\nH.2 missing key 71\nH.2 missing key 72\nH.2 missing key 73\nH.2 missing key 74\nH.2 missing key 75\nH.2 missing key 76\nH.2 missing key 77\nH.2 missing key 78\nH.2 missing key 79\nH.2 missing key 80\nH.2 missing key 81\nH.2 missing key 82\nH.2 missing key 83\nH.2 missing key 84\nH.2 missing key 85\nH.2 missing key 86\nH.2 missing key 87\nH.2 missing key 88\nH.2 missing key 89\nH.2 missing key 90\nH.2 missing key 91\nH.2 missing key 92\nH.2 missing key 93\nH.2 missing key 94\nH.2 missing key 95\nH.2 missing key 96\nH.2 terminal: call=0 rank=1 site=physical-ownership reason=invalid plan, metadata, slot or MPI status\n\njob aborted:\n[ranks] message\n\n[0] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 0\n\n[1] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 1\n\n---- error analysis -----\n\n[0-1] on DESKTOP-109C162\nD:\\sim_tools\\T119\\H2\\sum_mpi.exe aborted the job. abort code 1\n\n---- error analysis -----"
+    },
+    "2_8": {
+      "exit_code": 1,
+      "output": "H.2 fixture-lanes duplicate local index 3 slot 1\nH.2 terminal: call=0 rank=1 site=fixture-lanes reason=invalid plan, metadata, slot or MPI status\nH.2 fixture-lanes duplicate local index 3 slot 1\nH.2 terminal: call=0 rank=0 site=fixture-lanes reason=invalid plan, metadata, slot or MPI status\n\njob aborted:\n[ranks] message\n\n[0] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 0\n\n[1] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 1\n\n---- error analysis -----\n\n[0-1] on DESKTOP-109C162\nD:\\sim_tools\\T119\\H2\\sum_mpi.exe aborted the job. abort code 1\n\n---- error analysis -----"
+    },
+    "2_9": {
+      "exit_code": 1,
+      "output": "H.2 fixture-lanes invalid local index 3 slot 3 term 1.#INF\nH.2 terminal: call=0 rank=1 site=fixture-lanes reason=invalid plan, metadata, slot or MPI status\nH.2 fixture-lanes invalid local index 3 slot 3 term 1.#INF\nH.2 terminal: call=0 rank=0 site=fixture-lanes reason=invalid plan, metadata, slot or MPI status\n\njob aborted:\n[ranks] message\n\n[0] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 0\n\n[1] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 1\n\n---- error analysis -----\n\n[0-1] on DESKTOP-109C162\nD:\\sim_tools\\T119\\H2\\sum_mpi.exe aborted the job. abort code 1\n\n---- error analysis -----"
+    },
+    "2_10": {
+      "exit_code": 1,
+      "output": "H.2 terminal: call=0 rank=1 site=fixture-metadata reason=invalid plan, metadata, slot or MPI status\nH.2 terminal: call=0 rank=0 site=fixture-metadata reason=invalid plan, metadata, slot or MPI status\n\njob aborted:\n[ranks] message\n\n[0] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 0\n\n[1] application aborted\naborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 1\n\n---- error analysis -----\n\n[0-1] on DESKTOP-109C162\nD:\\sim_tools\\T119\\H2\\sum_mpi.exe aborted the job. abort code 1\n\n---- error analysis -----"
+    }
+  },
+  "expected": [
+    "3e4ff839853a9d21",
+    "0000000000000000",
+    "1a70000000000000",
+    "0000000000000000",
+    "0000000000000000",
+    "3ff0000000000000"
+  ]
+}
