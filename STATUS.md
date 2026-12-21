@@ -1,3 +1,5 @@
+[2026-12-22 01:37:04 +08:00] T117 closed. Step 3b gates verified, item 7 PASS, changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
+
 [2026-12-22 01:34:37 +08:00] T120 it2 hydro t_ns=233.495 with 16 PLUTO ranks. T095 WSL Mode C X/F L13 logs at 786.900/428.929 ns. No imaging or benchmark workers observed.
 Host CPU 35.1% (22.4/64 normalized core equivalents). Monitor exit 0. No new actionable event, unacknowledged handoff, or ready T07x card.
 
@@ -65,6 +67,3 @@ Monitor exit 0, no new events or unacknowledged handoffs. No ready T07x cards.
 
 [2026-12-21 23:36:53 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
 
-[2026-12-21 23:34:40 +08:00] T120 it0 and it1_a050 budget t_ns=800.000. it1 hydro exited 0 at 23:33:07, completion sent to main thread. T095 WSL crown logs X/F 785/597 ns and Mode C X/F 777/423 ns.
-Host CPU averaged 8.7% over three samples (5.5/64 normalized physical-core equivalents). Four live crown solvers, zero PLUTO ranks and zero imaging or benchmark workers observed.
-Monitor exit 0. No new handoff or ready T07 card.
