@@ -113,6 +113,8 @@ def load_field(path):
     out = dict(z=F["z_um"], r=F["r_um"], f=F["f"].astype(float), solid=F["solid"].astype(float),
                uz=F["u.x"] * float(F["velocity_m_s_per_code_unit"]), ur=F["u.y"] * float(F["velocity_m_s_per_code_unit"]),
                k=float(F["t_solver_ns"]), native=float(F["native_spacing_um"]))
+    if "src" in F.files:
+        out["src"] = F["src"]
     return out
 
 
@@ -189,10 +191,12 @@ def main(argv=None):
     ap.add_argument("--strip-vof", default=None, help="VOF dir for the strip (default --vof)")
     ap.add_argument("--ledger", default="")
     ap.add_argument("--field", default=None, help="Basilisk field npz for (a)/(b) at its own time")
+    ap.add_argument("--field-late", default=None, help="later Basilisk field npz for the second (b) panel")
     a = ap.parse_args(argv)
     vof = Path(a.vof); svof = Path(a.strip_vof) if a.strip_vof else vof
     t = a.t; k = int(round((t + OFF) / 10.0)) * 10
     fld = load_field(a.field) if a.field else None
+    fld_late = load_field(a.field_late) if a.field_late else None
     if fld is not None:
         k = int(fld["k"])
 
@@ -214,10 +218,9 @@ def main(argv=None):
              "\nnative-coordinate overlay (D_P ≈ 5 µm offset not applied)",
              color="k", fontsize=7.0, ha="right", va="top",
              bbox=dict(fc="w", ec="none", alpha=0.7, pad=1.5))
-    # zoom boxes for (b1) / (b2): right half only (r >= 0), equal physical aspect
-    B1 = (0.60, 0.665, 0.25, 0.235); B2 = (0.875, 0.665, 0.115, 0.235)
-    b1r = 72.0; b1z0 = -8.0; b1z1 = b1z0 + b1r * (B1[3] * 10.4) / (B1[2] * 16)
-    b2r0, b2r1 = 7.0, 29.0; b2z0 = -6.0; b2z1 = b2z0 + (b2r1 - b2r0) * (B2[3] * 10.4) / (B2[2] * 16)
+    # (b) panels: early (b1) and late (b2) r-z half planes, equal physical aspect, shared colour scales
+    B1 = (0.60, 0.665, 0.19, 0.235); B2 = (0.80, 0.665, 0.19, 0.235)  # identical windows for a direct comparison
+    b1r = 62.0; b1z0 = -8.0; b1z1 = b1z0 + b1r * (B1[3] * 10.4) / (B1[2] * 16)
     axA.add_patch(Rectangle((0, 0), b1r, b1z1, fill=False, ec="#ffd43b", lw=1.1))
     axA.text(b1r + 4, b1z1 - 4, "(b)", color="#ffd43b", fontsize=8, va="top", weight="bold")
     # colourbars
@@ -232,39 +235,43 @@ def main(argv=None):
             Line2D([], [], color="#d9822b", lw=2, label="liquid Cu (VOF f ≥ 0.5, r–z section)")]
     axA.legend(handles=hand, loc="upper right", bbox_to_anchor=(1.0, 0.885), fontsize=6.5, framealpha=0.8)
 
-    # (b) liquid detail from the VOF field itself (no symbols): b1 overview, b2 crown-rim magnification
+    # (b) liquid from the VOF field itself (no symbols): early and later time, same encoding and scales
     if fld is None:
         raise SystemExit("--field is required for panel (b)")
-    zf, rf = fld["z"], fld["r"]
-    fL = np.where(fld["solid"] > 0.5, 0.0, fld["f"]); spd = np.hypot(fld["uz"], fld["ur"])
-    dd = snap(k - 2)  # it15 gas snapshot nearest the liquid frame
-    DP = d_p(vof, k)
-    # mask the it15 ring-wall fill (v1x3b: R <= r < R + max(D, 0.5), z_P < D; crater table at the gas time) on the
-    # native grid, and drop any destination whose bilinear stencil touches a wall cell (as in spatter_drive.gas)
-    cr = np.loadtxt(REPO / "results/T078/it15_setup/lip_tables/crater.txt")
-    Dw = float(np.interp(float(dd["t_ns"]), cr[:, 0], cr[:, 1])); Rw = float(np.interp(float(dd["t_ns"]), cr[:, 0], cr[:, 2]))
-    wl = (dd["z_um"][:, None] < Dw) & (dd["r_um"][None, :] >= Rw) & (dd["r_um"][None, :] < Rw + max(Dw, 0.5))
-    pf = RegularGridInterpolator((dd["z_um"], dd["r_um"]), dd["prs"], bounds_error=False, fill_value=np.nan)
-    vf = RegularGridInterpolator((dd["z_um"], dd["r_um"]), (~wl).astype(float), bounds_error=False, fill_value=np.nan)
-    Zg, Rg = np.meshgrid(zf, rf, indexing="ij")
-    Qg = np.stack([Zg + DP, Rg], -1)  # gas frame z_P = z_V + D_P
-    Pg = pf(Qg); Pg[~(vf(Qg) > 1 - 1e-9)] = np.nan
     pn = LogNorm(0.1, 1.0); vn = Normalize(0, 300); lcm = plt.get_cmap("YlOrRd")
     from matplotlib.colors import ListedColormap
     bl = plt.get_cmap("Blues")(np.linspace(0, 1, 256)); bl[:, :3] = 0.45 * bl[:, :3] + 0.55  # 45% over white, baked in
     gcm = ListedColormap(bl); gcm.set_bad((1, 1, 1, 0))
-    ext = [rf[0] - 0.03125, rf[-1] + 0.03125, zf[0] - 0.03125, zf[-1] + 0.03125]
+    cr = np.loadtxt(REPO / "results/T078/it15_setup/lip_tables/crater.txt")
 
-    def bpanel(ax, r0, r1, z0, z1, qstep, qscale, key, olw):
-        gas = np.ma.array(Pg, mask=(fL > 0.5) | (fld["solid"] > 0.5) | ~np.isfinite(Pg))
+    def prep(F):
+        kk = int(F["k"]); dd = snap(kk - 2)  # it15 gas snapshot nearest the liquid frame
+        DP = d_p(vof, kk)
+        # mask the it15 ring-wall fill (v1x3b: R <= r < R + max(D, 0.5), z_P < D; crater table at the gas time) on the
+        # native grid, and drop any destination whose bilinear stencil touches a wall cell (as in spatter_drive.gas)
+        Dw = float(np.interp(float(dd["t_ns"]), cr[:, 0], cr[:, 1])); Rw = float(np.interp(float(dd["t_ns"]), cr[:, 0], cr[:, 2]))
+        wl = (dd["z_um"][:, None] < Dw) & (dd["r_um"][None, :] >= Rw) & (dd["r_um"][None, :] < Rw + max(Dw, 0.5))
+        pf = RegularGridInterpolator((dd["z_um"], dd["r_um"]), dd["prs"], bounds_error=False, fill_value=np.nan)
+        vf = RegularGridInterpolator((dd["z_um"], dd["r_um"]), (~wl).astype(float), bounds_error=False, fill_value=np.nan)
+        Zg, Rg = np.meshgrid(F["z"], F["r"], indexing="ij")
+        Qg = np.stack([Zg + DP, Rg], -1)  # gas frame z_P = z_V + D_P
+        Pg = pf(Qg); Pg[~(vf(Qg) > 1 - 1e-9)] = np.nan
+        fL = np.where(F["solid"] > 0.5, 0.0, F["f"])
+        return dict(F=F, kk=kk, dd=dd, DP=DP, Zg=Zg, Rg=Rg, Pg=Pg, fL=fL, spd=np.hypot(F["uz"], F["ur"]))
+
+    def bpanel(ax, S, r0, r1, z0, z1, qstep, qscale, key, olw):
+        F, fL, Zg, Rg = S["F"], S["fL"], S["Zg"], S["Rg"]
+        dz = F["z"][1] - F["z"][0]
+        ext = [F["r"][0] - dz / 2, F["r"][-1] + dz / 2, F["z"][0] - dz / 2, F["z"][-1] + dz / 2]
+        gas = np.ma.array(S["Pg"], mask=(fL > 0.5) | (F["solid"] > 0.5) | ~np.isfinite(S["Pg"]))
         ax.set_facecolor("white")
         ax.imshow(gas, origin="lower", extent=ext, cmap=gcm, norm=pn, aspect="equal", interpolation="bilinear")
-        ax.contourf(rf, zf, fld["solid"], levels=[0.5, 1.01], colors=["#9a9a9a"], zorder=2)
-        rgba = lcm(0.15 + 0.85 * vn(spd)); rgba[..., 3] = np.clip(fL, 0, 1)
+        ax.contourf(F["r"], F["z"], F["solid"], levels=[0.5, 1.01], colors=["#9a9a9a"], zorder=2)
+        rgba = lcm(0.15 + 0.85 * vn(S["spd"])); rgba[..., 3] = np.clip(fL, 0, 1)
         ax.imshow(rgba, origin="lower", extent=ext, aspect="equal", interpolation="bilinear", zorder=3)
-        ax.contour(rf, zf, fL, levels=[0.5], colors="#5a1a00", linewidths=olw, zorder=4)
+        ax.contour(F["r"], F["z"], fL, levels=[0.5], colors="#5a1a00", linewidths=olw, zorder=4)
         sl = (slice(None, None, qstep), slice(None, None, qstep))
-        R0, Z0, U, V = Rg[sl], Zg[sl], fld["ur"][sl], fld["uz"][sl]
+        R0, Z0, U, V = Rg[sl], Zg[sl], F["ur"][sl], F["uz"][sl]
         tipr, tipz = R0 + U / qscale, Z0 + V / qscale
         m = (fL[sl] > 0.9) & (R0 >= r0) & (R0 <= r1) & (Z0 >= z0) & (Z0 <= z1) & (tipr >= r0) & (tipr <= r1) & (tipz >= z0) & (tipz <= z1)
         qk = dict(color="#0b5d4b", scale=qscale, scale_units="xy", angles="xy", width=0.0035, headwidth=3.5, headlength=4,
@@ -274,28 +281,49 @@ def main(argv=None):
         ax.quiver([key[0]], [key[1]], [100.0], [0.0], **qk)  # key drawn with the identical quiver settings
         ax.text(key[0], key[1] + 0.025 * (z1 - z0), "100 m/s", fontsize=6, color="0.2")
         ax.set_xlabel("r (µm)"); ax.tick_params(labelsize=6.5)
+        # liquid outside the window is reported, not hidden: connected f > 0.5 regions lying entirely outside
+        from scipy import ndimage
+        lab, n = ndimage.label(fL > 0.5)
+        inside = (Rg >= r0) & (Rg <= r1) & (Zg >= z0) & (Zg <= z1)
+        ids = [i for i in range(1, n + 1) if not np.any(inside[lab == i])] if n else []
+        if ids:
+            zz = [Zg[lab == i].max() for i in ids]; j = int(np.argmax(zz)); rr_ = Rg[lab == ids[j]].mean()
+            msg = (f"{len(ids)} liquid region(s) outside this view in the sampled window (r ≤ {F['r'][-1]:.0f} µm),\n"
+                   f"highest at z = {zz[j]:.0f} µm, r ≈ {rr_:.0f} µm")
+            ax.text(0.98, 0.025, msg, transform=ax.transAxes, ha="right", va="bottom", fontsize=4.8, color="w", zorder=7)
+        return len(ids)
 
+    S1 = prep(fld)
     axB = fig.add_axes(B1)
-    bpanel(axB, 0, b1r, b1z0, b1z1, 24, 100 / 3.0, (b1r - 14, b1z1 - 6), 0.25)
+    bpanel(axB, S1, 0, b1r, b1z0, b1z1, 24, 100 / 3.0, (b1r - 16, b1z1 - 6), 0.25)
     axB.set_ylabel("z (µm)")
-    axB.add_patch(Rectangle((b2r0, b2z0), b2r1 - b2r0, b2z1 - b2z0, fill=False, ec="#2bb58f", lw=0.9, ls="--", zorder=6))
-    axB.set_title(f"(b) Liquid from the VOF field, r–z section (liquid {k - OFF:.0f} ns)", loc="left", fontsize=9)
-    axB2 = fig.add_axes(B2)
-    bpanel(axB2, b2r0, b2r1, b2z0, b2z1, 8, 100 / 1.5, (b2r1 - 7, b2z1 - 3), 0.35)
-    axB2.set_title("crown rim, ×1.5", fontsize=8, loc="left")
-    axB.text(30, b1z0 + 0.5, f"Liquid opacity = f, colour = |u| (snapshot {fld['native']:.3g} µm), outline f = 0.5,\n"
-             f"arrows f > 0.9. Grey: solid. White: no gas sample. Blue: illustrative\n"
-             f"absolute it15 p at {dd['t_ns'] - OFF:.1f} ns, shifted by D_P = {DP:.2f} µm (one-way: the gas\n"
-             "does not see the liquid). Detached rings shown as sampled r–z sections.",
-             fontsize=4.8, color="w", va="bottom", zorder=7)
+    axB.set_title(f"(b) VOF liquid, r–z section: {S1['kk'] - OFF:.0f} ns", loc="left", fontsize=9)
+    if fld_late is not None:
+        S2 = prep(fld_late)
+        axB2 = fig.add_axes(B2)
+        bpanel(axB2, S2, 0, b1r, b1z0, b1z1, 24, 100 / 3.0, (b1r - 16, b1z1 - 6), 0.25)
+        axB2.set_title(f"same run and view, {S2['kk'] - OFF:.0f} ns", loc="left", fontsize=9)
+        tgt = axB2
+    else:
+        S2 = None; tgt = axB
+    late_txt = ""
+    if S2 is not None:
+        late_txt = (f"\n{S2['kk'] - OFF:.0f} ns: it15 {S2['dd']['t_ns'] - OFF:.1f} ns, D_P = {S2['DP']:.2f} µm"
+                    + ("\n(0.5 µm far samples only beyond r = 128 or z = 112 µm)" if "src" in S2["F"] else ""))
+    tgt.text(0.03, 0.80, "Liquid opacity = f, colour = |u|, outline f = 0.5, arrows f > 0.9\n"
+             f"(field snapshots, {fld['native']:.3g} µm). Grey: solid. White: no gas sample.\n"
+             "Blue: illustrative absolute it15 p shifted by D_P into the liquid frame\n"
+             "(one-way: the gas does not see the liquid). Detached rings = sampled r–z sections.\n"
+             f"{S1['kk'] - OFF:.0f} ns: it15 {S1['dd']['t_ns'] - OFF:.1f} ns, D_P = {S1['DP']:.2f} µm" + late_txt,
+             transform=tgt.transAxes, fontsize=4.6, color="0.1", va="top", zorder=7)
     lcm2 = ListedColormap(lcm(np.linspace(0.15, 1, 256)))
-    c1 = axB.inset_axes([0.04, 0.90, 0.28, 0.035]); c2 = axB.inset_axes([0.40, 0.90, 0.28, 0.035])
+    c1 = tgt.inset_axes([0.04, 0.92, 0.26, 0.025]); c2 = tgt.inset_axes([0.38, 0.92, 0.26, 0.025])
     cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=vn, cmap=lcm2), cax=c1, orientation="horizontal", extend="max")
     cb.set_ticks([0, 100, 200, 300]); cb.set_ticklabels(["0", "100", "200", "≥300"])
-    cb.set_label("liquid |u| (m/s)", fontsize=6, labelpad=1); cb.ax.tick_params(labelsize=5.5, pad=1)
+    cb.set_label("liquid |u| (m/s)", fontsize=5.5, labelpad=1); cb.ax.tick_params(labelsize=5, pad=1)
     cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=pn, cmap=gcm), cax=c2, orientation="horizontal", extend="both")
     cb.set_ticks([0.1, 0.3, 1.0]); cb.set_ticklabels(["≤0.1", "0.3", "≥1"]); cb.minorticks_off()
-    cb.set_label("gas p (MPa)", fontsize=6, labelpad=1); cb.ax.tick_params(labelsize=5.5, pad=1)
+    cb.set_label("gas p (MPa)", fontsize=5.5, labelpad=1); cb.ax.tick_params(labelsize=5, pad=1)
 
     # (c) height vs Fig. 4e1
     axC = fig.add_axes([0.60, 0.40, 0.345, 0.205])
@@ -308,6 +336,8 @@ def main(argv=None):
         L = np.loadtxt(path, skiprows=1)
         axC.plot(L[:, 0] - OFF, L[:, 2], color=cols[i % len(cols)], lw=1.4, label=lab)
     axC.axvline(t, color="0.4", ls=":", lw=1)
+    if fld_late is not None:
+        axC.axvline(fld_late["k"] - OFF, color="0.4", ls=":", lw=1)
     axC.set_xlim(0, 800); axC.set_ylim(0, 300); axC.grid(alpha=0.3)
     axC.set_xlabel("experiment time (ns)"); axC.set_ylabel("spatter top above surface (µm)")
     axC.set_title("(c) Spatter top H_any vs experiment (curves updated 21 Dec 07:00 UTC+8, no extrapolation)", loc="left")
