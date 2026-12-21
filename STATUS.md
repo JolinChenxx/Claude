@@ -1,3 +1,5 @@
+[2026-12-21 20:14:02 +08:00] T117 Step 3b terminal gates and handoff verified. Replay-off task terminal, item 7 archived, changed-cut remains FAIL and frozen item 10 closed. No T117 solver active. T120 it1 is monitored separately and heavy T119 work remains deferred.
+
 [2026-12-21 20:13:06 +08:00] T120 it0 terminal collection verified at 800 ns. F L12 ended at 800 ns. it1 alpha 1/2 MPI PID 65392 dispatched at 109.42/128 projected CPU. T119 heavy work deferred for T120.
 
 [2026-12-21 20:11:56 +08:00] T120 full S3 figure and F L12 terminal pushed (800 ns, exit 0). it1 alpha=1/2 target preparation PID 24536, dispatcher 76380. Registered dispatch gate precedes hydro. T119 heavy tests deferred for T120.
@@ -69,6 +71,4 @@ Monitor exit 10 for six calibration metrics files already handed off. No new act
 Scheduled progress pass only. No cards started.
 
 [2026-12-21 17:16:36 +08:00] T120 MPI 38364 through indexed solver 412.4919 ns. Image collector at 33/60 native snapshots for DBL 128 calibration prefix. Mode C awaits terminal hydro.
-
-[2026-12-21 17:06:10 +08:00] T117 closed. Step 3b and terminal diagnostic already archived. No active T117 MPI PIDs. T120 MPI 38364 active.
 
