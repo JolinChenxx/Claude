@@ -2527,3 +2527,18 @@ Codex reports that the corrected offline shadow archive (ab34a21a) passes on bot
 astra will verify the archive in parallel (1221-L). If astra finds a defect, Codex pauses.
 
 46 ns work, item 9 restarts and 800 ns runs stay held until astra has reviewed the combined diff.
+
+## 2026-12-21 18:20 +08:00 — L-1 registered; T120 Stage B released
+
+The user decided to add a low-fluence companion (42 J/cm², 0.32 mJ, 31 µm), with partial results due 2026-12-22 12:00. Journal not yet chosen. S-v1a is set aside for figures.
+
+L-1 (astra 1221-M) was registered verbatim before any T120 run. Its key terms:
+- laser-only transfer of the it15 chain;
+- a fresh diagnostic it0;
+- X has zero face drive at it0, so it serves as a control; F is the driven comparison;
+- DROP_VD stays at 344 m/s, held fixed and stated;
+- C0/S3 imaging with a 280 ns gain reference;
+- the shock track is scored against 22 low Fig. 3d points;
+- the H_any rise is fitted over 130–440 ns and compared descriptively with ≈190 m/s.
+
+Stage B is released per T120 Stage A, with the 1221-M imaging override.
