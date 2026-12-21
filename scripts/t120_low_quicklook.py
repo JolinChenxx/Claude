@@ -20,7 +20,7 @@ for run, sty in (("F_L11_mC", dict(color=ps.COL["F"], ls=":")), ("F_L12_mC", dic
         ax.text(440, k * 440 + b, f" {1000 * k:.0f} m/s", fontsize=5.5, va="center")
 ax.axvspan(130, 440, color="0.93", lw=0, zorder=0)
 ax.set_xlim(0, 800); ax.set_ylim(0, 150); ax.set_xlabel("t (ns)"); ax.set_ylabel(r"$H_{\rm any}$ (µm)")
-ax.set_title("Low fluence (42 J/cm²), diagnostic Picard it0, mode C", fontsize=6.5, loc="left")
+ax.set_title("Low fluence (42 J/cm²), Picard it0 (first, diagnostic), mode C", fontsize=6.5, loc="left")
 ax.legend(loc="upper left", fontsize=5.3)
 ax.text(0.99, 0.97, "experiment: ≈190 m/s edge-height rise\n(text value, no curve). H_any flickers when\nsmall fragments appear/vanish (registered, unsmoothed).", transform=ax.transAxes, ha="right", va="top", fontsize=5.3, color="0.3")
 fig.savefig(R.parent.parent / "figs/low_it0_Hany.png", dpi=300); print("ok")

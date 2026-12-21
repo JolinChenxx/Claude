@@ -86,7 +86,7 @@ def main(argv=None):
             if row == 0:
                 ax.set_title(f"{t} ns", fontsize=6, pad=1.5)
             if i == 0:
-                ax.set_ylabel("exp. S4" if row == 0 else "model C0", fontsize=6)
+                ax.set_ylabel("exp. S4" if row == 0 else "model it15", fontsize=6)
                 if row == 0:
                     ps.panel_label(ax, "b", x=-0.55, y=1.1)
             if i == len(FRAME_T) - 1 and row == 1:
@@ -97,13 +97,13 @@ def main(argv=None):
     nsat = [int(mt["n_sat"][int(np.nonzero(mt["t_ns"] == t)[0][0])]) for t in FRAME_T]
     fig.text((12 + 6 * (fw + 1.2) + 2) * ps.MM / W, (y0 + 2 * fh) * ps.MM / Hh,
              "8-bit gray levels (0–255).\nExperiment: jet-inverted\nfigure levels, not CCD counts.\n"
-             f"Model: band b, self-absorbed,\ndefocus disk R = 218 µm,\none series gain set at 300 ns,\nsolver = t + 28 ns; target surface\nat the frame bottom (the S4 crop\norigin is not stated in the paper).\nSaturated model px (T101):\n"
+             f"Model: T078 r3 it15 (Picard\niteration 15), unmasked camera,\nband b, self-absorbed,\ndefocus disk R = 218 µm,\none series gain set at 300 ns,\nsolver = t + 28 ns; target surface\nat the frame bottom (the S4 crop\norigin is not stated in the paper).\nSaturated model px (T101):\n"
              + ", ".join(f"{t}: {n}" for t, n in zip(FRAME_T, nsat)), fontsize=5, va="top", color="0.25")
 
     # (c) shock track vs Fig. 3d
     axC = mm(14, 12, 66, 44)
     st = csv(REPO / "results/T078/pe2_thin_G0wr_v1x9_r3/it15/shock_track.csv")
-    axC.plot(st["t_ns"] - ps.OFF, st["R_axis_um"], color=ps.COL["shock"], lw=1.1, label="it15 axial shock (p > 1.2 p$_{\\rm out}$)")
+    axC.plot(st["t_ns"] - ps.OFF, st["R_axis_um"], color=ps.COL["shock"], lw=1.1, label="model it15, axial shock (p > 1.2 p$_{\\rm out}$)")
     sh = [r for r in csv(REPO / "data/exp/curves/fig3d_shock.csv")["_raw"] if r[0] == "high"]
     tt = np.array([float(r[1]) for r in sh]); rr = np.array([float(r[2]) for r in sh])
     axC.plot(tt, rr, label="Fig. 3d high (digitized)", **ps.exp_marker())
@@ -116,7 +116,7 @@ def main(argv=None):
     # (d) image moments: sigma_x, sigma_z, L/L(300)
     m = csv(REPO / "results/T101/C0/metrics_b_sa_high.csv"); e = csv(REPO / "data/exp/metrics_high.csv")
     axD = mm(98, 12, 52, 44); axL = axD.twinx()
-    for src, sty, lab in ((m, dict(ls="-", marker="o", ms=2.2), "model C0"), (e, dict(ls="none", marker="s", ms=2.6), "experiment")):
+    for src, sty, lab in ((m, dict(ls="-", marker="o", ms=2.2), "model it15"), (e, dict(ls="none", marker="s", ms=2.6), "experiment")):
         axD.plot(src["t_ns"], np.sqrt(src["sigma_x2_um2"]), color="#1f6fb4", **sty)
         axD.plot(src["t_ns"], np.sqrt(src["sigma_z2_um2"]), color="#c4342d", **sty)
         L = src["L"]; l300 = np.interp(300, src["t_ns"], L)
@@ -126,7 +126,7 @@ def main(argv=None):
     from matplotlib.lines import Line2D
     axD.legend(handles=[Line2D([], [], color="#1f6fb4", label="σ$_x$"), Line2D([], [], color="#c4342d", label="σ$_z$"),
                         Line2D([], [], color="0.35", label="L/L(300)"),
-                        Line2D([], [], color="k", marker="o", ms=2.2, label="model (line)"),
+                        Line2D([], [], color="k", marker="o", ms=2.2, label="model it15 (line)"),
                         Line2D([], [], color="k", marker="s", ms=2.6, ls="none", label="experiment")],
                loc="upper right", fontsize=5.2, ncol=2)
     ps.panel_label(axD, "d", x=-0.3)
