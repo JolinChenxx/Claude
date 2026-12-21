@@ -94,3 +94,5 @@ The sealed-reader corruption control added one trailing byte to a copy of the wr
 ### Active matched MPI pair
 
 The two-rank writer (MPI PID 43488) and matched reader (MPI PID 4788) exited 0 over the short remap fixture. The initial launch omitted the explicit nonzero start and was rejected at the initial checkpoint. With the declared start taken from remap.txt, the run sealed 65 active packets and matched the dump index and every DBL bitwise. Exact overlap and committed receipt reconciliation passed for both owned lanes, including the empty lane and zero ring receipts. The matched control had no new cover, so the expected open destination is axial index 3. Shifted reads, straddle and retry cases, and native splits remain open.
+
+The shifted active reader (two ranks, MPI PID 46244) exited 0. It consumed all five writer records in two reader calls. The exact checker reconciled 78 active shares on rank 0 and the empty rank-1 lane, with maximum relative component error below 1.34e-16 and zero axial impulse residual. The active straddle and retry cases and native splits remain open.
