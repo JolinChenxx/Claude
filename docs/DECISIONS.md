@@ -2482,3 +2482,16 @@ astra 1221-F ruled the frozen-build restarts as follows:
 - changed-cut: FAIL. Item 9 overall FAIL. 800 ns held.
 
 No frozen result transfers to H.2. I registered clarification H.2-a, a prospective restart-boundary rule for the H.2 checker, and added it to the T119 handoff.
+
+## 2026-12-21 09:40 +08:00 — T117 item 7 PASS; frozen T117 closed
+
+Item 7 passed on the frozen build (1a9689c2). The zero-start F15 and F16 observers both exited 0 at 46 ns, passed their full balance limits, and matched their own frozen parents in every DBL, epoch and owner source ledger.
+
+Disposition of frozen T117:
+- Items 5–8 are recorded.
+- Item 9 is FAIL (changed-cut).
+- Item 10 has open gaps (full-domain flux, active trace condensation).
+
+H.2 changes the common build, and 1221-B final §5 / H.2 already require T117 items 5–10 to be repeated on the combined candidate. So no further item 10 work is done on the frozen build; its reporting gaps carry into the combined-build matrix.
+
+Codex continues with T118 steps 1–3, then T119.
