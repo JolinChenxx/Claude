@@ -1,3 +1,7 @@
+[2026-12-21 11:03:16 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 726 / 560 / 691 / 385 ns from crown.log. The four live runs have no budget.csv.
+0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU 100% (64/64 normalized physical-core equivalents).
+T118/T119 handed off. No new actionable event, unacknowledged handoff, or ready Codex T07 card.
+
 [2026-12-21 10:35:33 +08:00] Frozen T117 closed and T114 trigger-c delivered. T118 handoff 077104b7, T119 admission mismatch handoff c19f4475 on ws. No MPI jobs active; waiting for shadow review before H.2 solver changes.
 
 [2026-12-21 10:33:01 +08:00] T095 WSL crown runs active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 723 / 558 / 686 / 383 ns from crown.log. Live runs have no budget.csv.
