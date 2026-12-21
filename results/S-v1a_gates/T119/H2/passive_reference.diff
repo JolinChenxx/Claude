@@ -1,0 +1,76 @@
+--- a/pluto/lip/lip_glue.c
++++ b/pluto/lip/lip_glue.c
+@@ -15,6 +15,7 @@
+ #include "lip_g.h"
+ #include "lip_floor_pvte.h"
+ #include "lip_h2_sum.h"
++#include <inttypes.h>
+ #include <errno.h>
+ #ifdef _WIN32
+ #include <fcntl.h>
+@@ -861,6 +862,16 @@
+   double failure_u[NVAR] = {0.0};
+   int failure_i = IBEG, failure_j = JBEG;
+   if (rp_mode == 1) for (i = 0; i < NX1_TOT; i++) rp_m[i] = rp_E[i] = rp_pz[i] = 0.0;
++  const char *observe_option=getenv("LIP_H2_PASSIVE_PACKETS");
++  const int observe=observe_option && strcmp(observe_option,"1")==0;
++  h2_agree("passive-observer-mode", &observe, sizeof observe);
++  h2_stop("passive-observer-requires-replay-off", observe && rp_mode != 0);
++  static double (*passive)[3];
++  if (observe && !passive) passive=malloc((size_t)NX1_TOT*sizeof *passive);
++  if (observe) {
++    h2_stop("passive-observer-allocation", !passive);
++    memset(passive,0,(size_t)NX1_TOT*sizeof *passive);
++  }
+   if (rp_mode == 2) source_failure = replay_fetch(grid,dt_SI,&staged_cursor);
+   if (!source_failure) IDOM_LOOP(i) {
+     JDOM_LOOP(j) {
+@@ -1226,10 +1237,11 @@
+           if (dm > 0.0) evap_now = 1;
+           m += dm; mY += dm; E += dm * hv;
+           if (rp_mode == 1) { rp_m[i] += dm * dV; rp_E[i] += dm * hv * dV; }
++          if (observe) { passive[i][0] += dm*dV; passive[i][1] += dm*hv*dV; }
+           /* v1p (PREREG 2026-11-24): the vapour leaves the Knudsen layer with the Knight exit velocity u_v (normal to
+              the face, +z), so it carries momentum dm*u_v. hv already contains u_v^2/2, so the energy is consistent; the
+              mixing with the cell gas is inelastic and cannot make the internal energy negative. */
+-          if (g_inputParam[VMOM] > 0.5) { pz += dm * uv; injected_momentum_next[0] += dm * uv * dV; if (rp_mode == 1) rp_pz[i] += dm * uv * dV; }
++          if (g_inputParam[VMOM] > 0.5) { pz += dm * uv; injected_momentum_next[0] += dm * uv * dV; if (rp_mode == 1) rp_pz[i] += dm * uv * dV; if (observe) passive[i][2] += dm*uv*dV; }
+           budget_next[6] += dm * dV; budget_next[7] += dm * hv * dV;
+         }
+       }
+@@ -1255,6 +1267,7 @@
+             double dm = mpe / dz[0] * dt_SI;
+             m += dm; mY += dm; E += dm * hpe; evap_now = 1;
+             if (rp_mode == 1) { rp_m[i] += dm * dV; rp_E[i] += dm * hpe * dV; }
++            if (observe) { passive[i][0] += dm*dV; passive[i][1] += dm*hpe*dV; }
+             budget_next[6] += dm * dV; budget_next[7] += dm * hpe * dV; pe_next[0] += dm * dV;
+             /* v2 diagnostic only (astra 1209-C): M_pe_suppressed records the mass a live veto would have suppressed */
+             if (s_tpe >= 0 && v[PRS] * LIP_PRS_SI >= psat) pe_next[1] += dm * dV;
+@@ -1553,6 +1566,27 @@
+   LIP_SWAP(double *,trans,transmission_next);
+   LIP_SWAP(double *,pw_cell,wall_pressure_next);
+ #undef LIP_SWAP
++  if (observe) {
++    static FILE *packets;
++    if (!packets) {
++      char name[80];
++      snprintf(name,sizeof name,"h2_passive_packets_%d.log",prank);
++      packets=fopen(name,"ab");
++    }
++    int failed=!packets;
++    if (packets) {
++      IDOM_LOOP(i) {
++        uint64_t words[3];
++        memcpy(words,passive[i],sizeof words);
++        failed |= fprintf(packets,"%ld %d %d %016" PRIx64 " %016" PRIx64 " %016" PRIx64 "\n",
++                          g_stepNumber,g_intStage,grid->beg[IDIR]+i-IBEG,
++                          words[0],words[1],words[2])<0;
++      }
++      failed |= fprintf(packets,"commit %ld %d\n",g_stepNumber,g_intStage)<0;
++      failed |= fflush(packets)!=0;
++    }
++    h2_stop("passive-observer-output",failed);
++  }
+   /* PLUTO computes dt_next = cfl / invDt_hyp (code time units); fold the source constraint in */
+   if (g_stepNumber % 1000 == 0)
+     printLog("! lip vmax: step %ld [i,j=%d,%d] |v|=%.3e m/s vr=%.3e vz=%.3e rho=%.3e T=%.3e\n",
