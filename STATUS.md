@@ -1,3 +1,5 @@
+[2026-12-21 20:31:48 +08:00] T120 it0 and mode C terminal evidence current. it1 latest budget 5.499827e+001 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
+
 [2026-12-21 20:31:11 +08:00] T117 X PID 70180 terminal at 90 ns, step 69949, exit 0. Verified archived frames 85/86, terminal audit and handoffs. No new T117 work; T120 it1 monitored separately and T119 heavy work deferred for T120.
 
 [2026-12-21 20:27:19 +08:00] T120 it1 alpha 1/2 MPI 65392, dispatcher 76380, latest complete DBL 21 at 5.249933e+001 ns. Score pending terminal hydro. T119 heavy work deferred for T120.
@@ -68,6 +70,4 @@ Host CPU 5% (3.2/64 normalized physical-core equivalents). Monitor exit 0. No ne
 [2026-12-21 17:34:04 +08:00] T120 Stage B it0 at budget t_ns 529.4739. Mode C awaits terminal hydro. 16 PLUTO ranks, zero active imaging or benchmark workers observed.
 T095 four WSL crown solvers at 759 / 582 / 739 / 407 ns (X_L13 / F_L13 / X_L13_mC / F_L13_mC). Host CPU 31% (19.8/64 normalized physical-core equivalents).
 Monitor exit 10 for six calibration metrics files already handed off. No new actionable event, unacknowledged handoff, or ready T07 card.
-
-[2026-12-21 17:32:17 +08:00] T120 MPI 38364 through indexed solver 514.9805 ns. First calibrated comparison handed off at 0845cbe0. Mode C awaits terminal hydro.
 
