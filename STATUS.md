@@ -1,3 +1,5 @@
+[2026-12-21 16:36:08 +08:00] T117 closed. Step 3b gate records reconfirmed; terminal diagnostic and balances already archived. T120 MPI 38364 active.
+
 [2026-12-21 16:33:36 +08:00] T120 Stage B it0 at budget t_ns 151.98610. 16 PLUTO ranks, four imaging workers, zero benchmark workers observed. Mode C awaits terminal pressure.
 T095 has four WSL crown solvers. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 753 / 579 / 734 / 403 ns in crown.log. Host CPU 65% (41.6/64 normalized physical-core equivalents).
 Monitor exit 10 for six image metrics files. No new actionable event or unacknowledged handoff. No ready T07 card.
@@ -78,6 +80,3 @@ T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable ev
 
 [2026-12-21 12:35:44 +08:00] T117 closed. ws still 52b1fce8. T118 isolated review and T119 shadow mismatch review pending. No MPI PIDs active.
 
-[2026-12-21 12:32:59 +08:00] T095 WSL crown solvers active. X_L13 / F_L13 / X_L13_mC / F_L13_mC at 733 / 566 / 702 / 390 ns in crown.log. No budget.csv for the live runs.
-0 live PLUTO ranks, 4 crown solvers, 0 imaging or benchmark workers. Host CPU averaged 50.2% (~32.1/64 normalized physical-core equivalents).
-T117 closed. T118 and T119 awaiting review. Monitor exit 0. No new actionable event, unacknowledged handoff, or ready card.
