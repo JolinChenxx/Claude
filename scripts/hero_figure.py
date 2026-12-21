@@ -239,26 +239,39 @@ def main(argv=None):
     fL = np.where(fld["solid"] > 0.5, 0.0, fld["f"]); spd = np.hypot(fld["uz"], fld["ur"])
     dd = snap(k - 2)  # it15 gas snapshot nearest the liquid frame
     DP = d_p(vof, k)
+    # mask the it15 ring-wall fill (v1x3b: R <= r < R + max(D, 0.5), z_P < D; crater table at the gas time) on the
+    # native grid, and drop any destination whose bilinear stencil touches a wall cell (as in spatter_drive.gas)
+    cr = np.loadtxt(REPO / "results/T078/it15_setup/lip_tables/crater.txt")
+    Dw = float(np.interp(float(dd["t_ns"]), cr[:, 0], cr[:, 1])); Rw = float(np.interp(float(dd["t_ns"]), cr[:, 0], cr[:, 2]))
+    wl = (dd["z_um"][:, None] < Dw) & (dd["r_um"][None, :] >= Rw) & (dd["r_um"][None, :] < Rw + max(Dw, 0.5))
     pf = RegularGridInterpolator((dd["z_um"], dd["r_um"]), dd["prs"], bounds_error=False, fill_value=np.nan)
+    vf = RegularGridInterpolator((dd["z_um"], dd["r_um"]), (~wl).astype(float), bounds_error=False, fill_value=np.nan)
     Zg, Rg = np.meshgrid(zf, rf, indexing="ij")
-    Pg = pf(np.stack([Zg + DP, Rg], -1))  # gas frame z_P = z_V + D_P
+    Qg = np.stack([Zg + DP, Rg], -1)  # gas frame z_P = z_V + D_P
+    Pg = pf(Qg); Pg[~(vf(Qg) > 1 - 1e-9)] = np.nan
     pn = LogNorm(0.1, 1.0); vn = Normalize(0, 300); lcm = plt.get_cmap("YlOrRd")
+    from matplotlib.colors import ListedColormap
+    bl = plt.get_cmap("Blues")(np.linspace(0, 1, 256)); bl[:, :3] = 0.45 * bl[:, :3] + 0.55  # 45% over white, baked in
+    gcm = ListedColormap(bl); gcm.set_bad((1, 1, 1, 0))
     ext = [rf[0] - 0.03125, rf[-1] + 0.03125, zf[0] - 0.03125, zf[-1] + 0.03125]
 
     def bpanel(ax, r0, r1, z0, z1, qstep, qscale, key, olw):
         gas = np.ma.array(Pg, mask=(fL > 0.5) | (fld["solid"] > 0.5) | ~np.isfinite(Pg))
         ax.set_facecolor("white")
-        ax.imshow(gas, origin="lower", extent=ext, cmap="Blues", norm=pn, aspect="equal", interpolation="bilinear", alpha=0.45)
+        ax.imshow(gas, origin="lower", extent=ext, cmap=gcm, norm=pn, aspect="equal", interpolation="bilinear")
         ax.contourf(rf, zf, fld["solid"], levels=[0.5, 1.01], colors=["#9a9a9a"], zorder=2)
         rgba = lcm(0.15 + 0.85 * vn(spd)); rgba[..., 3] = np.clip(fL, 0, 1)
         ax.imshow(rgba, origin="lower", extent=ext, aspect="equal", interpolation="bilinear", zorder=3)
         ax.contour(rf, zf, fL, levels=[0.5], colors="#5a1a00", linewidths=olw, zorder=4)
-        sl = (slice(None, None, qstep), slice(None, None, qstep)); m = fL[sl] > 0.9
-        ax.quiver(Rg[sl][m], Zg[sl][m], fld["ur"][sl][m], fld["uz"][sl][m], color="#0b5d4b", scale=qscale,
-                  scale_units="xy", angles="xy", width=0.0035, headwidth=3.5, headlength=4, zorder=5)
+        sl = (slice(None, None, qstep), slice(None, None, qstep))
+        R0, Z0, U, V = Rg[sl], Zg[sl], fld["ur"][sl], fld["uz"][sl]
+        tipr, tipz = R0 + U / qscale, Z0 + V / qscale
+        m = (fL[sl] > 0.9) & (R0 >= r0) & (R0 <= r1) & (Z0 >= z0) & (Z0 <= z1) & (tipr >= r0) & (tipr <= r1) & (tipz >= z0) & (tipz <= z1)
+        qk = dict(color="#0b5d4b", scale=qscale, scale_units="xy", angles="xy", width=0.0035, headwidth=3.5, headlength=4,
+                  headaxislength=3.5, zorder=5)
+        ax.quiver(R0[m], Z0[m], U[m], V[m], **qk)
         ax.set_xlim(r0, r1); ax.set_ylim(z0, z1); ax.set_aspect("equal")
-        ax.annotate("", xy=(key[0] + 100 / qscale, key[1]), xytext=key,
-                    arrowprops=dict(arrowstyle="-|>", color="#0b5d4b", lw=0.9, mutation_scale=6), zorder=6)
+        ax.quiver([key[0]], [key[1]], [100.0], [0.0], **qk)  # key drawn with the identical quiver settings
         ax.text(key[0], key[1] + 0.025 * (z1 - z0), "100 m/s", fontsize=6, color="0.2")
         ax.set_xlabel("r (µm)"); ax.tick_params(labelsize=6.5)
 
@@ -269,18 +282,19 @@ def main(argv=None):
     axB.set_title(f"(b) Liquid from the VOF field, r–z section (liquid {k - OFF:.0f} ns)", loc="left", fontsize=9)
     axB2 = fig.add_axes(B2)
     bpanel(axB2, b2r0, b2r1, b2z0, b2z1, 8, 100 / 1.5, (b2r1 - 7, b2z1 - 3), 0.35)
-    axB2.set_title("crown rim, ×3", fontsize=8, loc="left")
-    axB.text(27, b1z0 + 0.6, f"liquid: VOF f ≥ 0.5, colour = |u| (snapshot {fld['native']:.3g} µm); grey: solid\n"
-             f"blue: it15 reference p at {dd['t_ns'] - OFF:.1f} ns, shifted by D_P = {DP:.1f} µm\n"
-             "(one-way: the gas does not see the liquid). Detached pieces\n"
-             "are axisymmetric rings shown by their true r–z sections.",
-             fontsize=5.2, color="w", va="bottom", zorder=7)
-    from matplotlib.colors import ListedColormap
+    axB2.set_title("crown rim, ×1.5", fontsize=8, loc="left")
+    axB.text(30, b1z0 + 0.5, f"Liquid opacity = f, colour = |u| (snapshot {fld['native']:.3g} µm), outline f = 0.5,\n"
+             f"arrows f > 0.9. Grey: solid. White: no gas sample. Blue: illustrative\n"
+             f"absolute it15 p at {dd['t_ns'] - OFF:.1f} ns, shifted by D_P = {DP:.2f} µm (one-way: the gas\n"
+             "does not see the liquid). Detached rings shown as sampled r–z sections.",
+             fontsize=4.8, color="w", va="bottom", zorder=7)
     lcm2 = ListedColormap(lcm(np.linspace(0.15, 1, 256)))
     c1 = axB.inset_axes([0.04, 0.90, 0.28, 0.035]); c2 = axB.inset_axes([0.40, 0.90, 0.28, 0.035])
-    cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=vn, cmap=lcm2), cax=c1, orientation="horizontal")
+    cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=vn, cmap=lcm2), cax=c1, orientation="horizontal", extend="max")
+    cb.set_ticks([0, 100, 200, 300]); cb.set_ticklabels(["0", "100", "200", "≥300"])
     cb.set_label("liquid |u| (m/s)", fontsize=6, labelpad=1); cb.ax.tick_params(labelsize=5.5, pad=1)
-    cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=pn, cmap="Blues"), cax=c2, orientation="horizontal")
+    cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=pn, cmap=gcm), cax=c2, orientation="horizontal", extend="both")
+    cb.set_ticks([0.1, 0.3, 1.0]); cb.set_ticklabels(["≤0.1", "0.3", "≥1"]); cb.minorticks_off()
     cb.set_label("gas p (MPa)", fontsize=6, labelpad=1); cb.ax.tick_params(labelsize=5.5, pad=1)
 
     # (c) height vs Fig. 4e1
