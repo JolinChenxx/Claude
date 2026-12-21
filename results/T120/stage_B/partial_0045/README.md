@@ -1,0 +1,1 @@
+Diagnostic it0, G0wr 16x1, MPI PID 38364. Complete DBL 45 covers solver 112.4915 ns (experiment 84.4915 ns). The shock track supports 4/22 low Fig. 3d comparison points. Mode C and calibrated imagery remain pending.
