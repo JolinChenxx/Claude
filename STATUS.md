@@ -1,3 +1,7 @@
+[2026-12-22 01:04:18 +08:00] T120 it2 hydro active at t_ns=105.99 with 16 PLUTO ranks. It0/it1 hydro reached 800 ns. It1 Mode C F_L12 active, latest output 655 ns.
+Host CPU averaged 36.5% (23.4/64 normalized core equivalents). No imaging or benchmark workers observed.
+Monitor exit 0. No new actionable event or handoff. No ready T07x cards. T119 heavy work deferred.
+
 [2026-12-22 01:02:10 +08:00] T120 it0 evidence complete at 800 ns. Overnight Windows PIDs 21776, 62332, 77436, liquid PIDs 6675. T119 heavy work deferred.
 
 [2026-12-22 01:01:35 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
@@ -63,8 +67,3 @@ Monitor exit 0. No new handoff or ready T07 card.
 [2026-12-21 23:10:37 +08:00] T114 1221-O at eb22048e. Checked Fig. 1 against the article, SI, PREREG and it15. T120 it0 800 ns, it1_a050 644.48 ns. Assigned review only, no solver jobs changed.
 
 [2026-12-21 23:06:57 +08:00] T117 closed: Step 3b exact gates verified; item 7 PASS and changed-cut diagnostic FAIL at 46 ns. Both T117 tasks idle. T119 heavy work deferred for T120.
-
-[2026-12-21 23:04:35 +08:00] T120 it1 alpha 1/2 hydro active at 610.9876 ns (budget.csv), it0 complete at 800 ns. T095 four WSL crown solvers active at 783/596/774/422 ns (X/F and Mode C X/F, crown.log).
-Host CPU averaged 56.7% over three samples (36.3/64 normalized physical-core equivalents). 16 PLUTO ranks, zero PlasmaPlume imaging or benchmark workers observed.
-Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 card.
-
