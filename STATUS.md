@@ -1,3 +1,5 @@
+[2026-12-21 19:06:22 +08:00] T117 closed. Archived Step 3b gates and terminal handoffs reconfirmed. No tracked T117 MPI PIDs active.
+
 [2026-12-21 19:03:58 +08:00] T120 Stage B it0 complete at budget t_ns 800.00. Terminal imagery handed off. Mode C F L12 active, last archived through 261 ns. Four T095 crown solvers remain live. No newer budget.csv t_ns for the WSL solvers.
 Zero live PLUTO ranks or imaging/benchmark workers observed. Host CPU averaged 80.7% over three samples (51.6/64 normalized physical-core equivalents).
 Monitor exit 10 for completed hydro inactivity and image metrics. No new actionable event, unacknowledged handoff or ready T07 card.
@@ -70,4 +72,3 @@ Monitor exit 10 for six image metrics files. No new actionable event or unacknow
 
 [2026-12-21 16:16:39 +08:00] T120 MPI 38364 through DBL 45 at 112.4915 ns. Shock collector scheduled. Mode C awaits terminal pressure; no handoff milestone. T119 heavy checks deferred.
 
-[2026-12-21 16:08:13 +08:00] T117 closed. Verified archived Step 3b gates, changed-cut diagnostic and F balances. No active T117 MPI PIDs. T120 MPI 38364 remains active.
