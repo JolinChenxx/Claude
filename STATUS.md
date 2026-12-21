@@ -1,3 +1,5 @@
+[2026-12-22 05:58:40 +08:00] T120 it2 observables and four-row PNG handed off. F L11 PID 39550 exit 0 at 800 ns, handed off. F L12 PID 39511 and X L12 PID 39532 running. T119 heavy work deferred.
+
 [2026-12-22 05:47:42 +08:00] T120 it0 terminal at 800 ns with full archive and Mode C results. it2 collector and Mode C dispatcher active. T119 heavy work deferred.
 
 [2026-12-22 05:43:46 +08:00] T120 it2 X L11 PID 39578 exit 0 at 800 ns, handed off. F L11/L12 39550/39511 and X L12 39532 running; imaging 71/121 (25384). T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 0. No new handoff or ready card for this pass.
 [2026-12-22 03:57:48 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 51 at 127.4815 ns. T119 heavy work deferred.
 
 [2026-12-22 03:47:29 +08:00] T120 it0 terminal evidence already archived. Hydro 800 ns, dump 320, 22 shock pairs and calibrated gates. Separate it2 quarter-step active (MPI 66468, dispatcher 6176). T119 heavy work deferred.
-
-[2026-12-22 03:42:53 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 34 at 84.99799 ns. T119 heavy work deferred.
