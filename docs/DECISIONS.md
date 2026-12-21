@@ -2554,3 +2554,18 @@ Facts with correct times:
 - T120 it0 launched at 15:29:18 +08:00 (PID 38364).
 - At 16:05 it had reached solver 92 ns.
 - At the it15 rate (about 5–7 h for 800 ns), it0 should finish around 20:30–22:30 +08:00 on 12-21.
+
+## 2026-12-21 20:10 +08:00 — T120 it0 terminal; it1 continuation GO
+
+T120 it0 exited 0 at 800 ns.
+- Shock: 22/22 points, log-RMSE 0.575; early ignition is late, and the late-time ratio to the experiment is 0.89–0.95.
+- Plume: 22/22 calibrated low gates, gain 0.0031246.
+- Same-run absorption mismatch: −55%.
+
+Mode C results:
+- X L11/L12 controls: zero face drive at it0 by construction, H = 0.
+- F L11: complete, registered rise 84 m/s; H_any flickers.
+- F L12: running, at 637 ns; registered rise 206 m/s.
+- Experiment: ≈190 m/s, compared descriptively only.
+
+Decision: GO for the L-1 diagnostic continuation (it1, α sequence starting at 1/2), F L12 keeps priority. Mode C on it1 runs only if a trial is accepted and its hydro completes before about 06:00. Noon report on 12-22 covers whatever exists.
