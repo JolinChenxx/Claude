@@ -1,3 +1,5 @@
+[2026-12-21 18:00:50 +08:00] T117 X terminal verified at 90 ns, step 69949, PID 70180 exit 0. Frame milestones and terminal handoff already archived.
+
 [2026-12-21 17:46:48 +08:00] T120 MPI 38364 indexed through 612.4921 ns. Shock collector scheduled. Terminal image collector and mode C dispatcher await 800 ns hydro output.
 
 [2026-12-21 17:36:13 +08:00] T117 closed. Archived Step 3b gates and terminal evidence remain current. No tracked T117 MPI PIDs active.
@@ -70,6 +72,4 @@ T095 WSL: X_L13 at 748 ns (Rsl, PID 1201), F_L13 at 575 ns (Rsl, PID 1202). All 
 Ready cards were outside the scope of this scheduled progress snapshot.
 
 [2026-12-21 15:16:00 +08:00] T114 1221-K at 0874503c. Checked hero v6 against both rasters and the paper plan against archived data. Caption and provenance fixes handed off. Review only, no solver jobs changed.
-
-[2026-12-21 15:06:10 +08:00] T117 closed per the 09:40 decision. Verified archived Step 3b gates and item 7 pass, and the diagnostic changed-cut exit at 46 ns. No active T117 MPI PIDs. T118/T119 await review.
 
