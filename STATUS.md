@@ -1,5 +1,5 @@
 [2026-12-21 22:04:25 +08:00] T120 it1 alpha 1/2 hydro active, budget t_ns 2.239890e+002, it0 complete at 800 ns. T095 four WSL crown solvers active, latest logged t_ns 778/594/768/419 (X/F and Mode C X/F).
-Host CPU % (/64 normalized physical-core equivalents). 16 PLUTO ranks and zero imaging or benchmark workers observed.
+Host CPU averaged 59.4% over three samples earlier in the pass (38.0/64 normalized physical-core equivalents). 16 PLUTO ranks and zero imaging or benchmark workers observed.
 Monitor exit 0. No new actionable event, unacknowledged handoff or ready T07 card.
 
 [2026-12-21 22:02:07 +08:00] T120 it0 terminal collector at 800 ns and mode C archives verified. it1 latest budget 2.104910e+002 ns, active mpiexec 65392, python 76380. No new it0 handoff. T119 heavy work deferred for T120.
