@@ -1,3 +1,5 @@
+[2026-12-21 19:17:08 +08:00] T120 F L12 Linux PID 49218 active, archived through 452 ns. All other T120 solver runs complete. No new handoff milestone.
+
 [2026-12-21 19:06:22 +08:00] T117 closed. Archived Step 3b gates and terminal handoffs reconfirmed. No tracked T117 MPI PIDs active.
 
 [2026-12-21 19:03:58 +08:00] T120 Stage B it0 complete at budget t_ns 800.00. Terminal imagery handed off. Mode C F L12 active, last archived through 261 ns. Four T095 crown solvers remain live. No newer budget.csv t_ns for the WSL solvers.
@@ -69,6 +71,4 @@ Monitor exit 10 for six image metrics files. No new actionable event or unacknow
 [2026-12-21 16:31:29 +08:00] T120 MPI 38364 through indexed DBL 56 at 139.9905 ns. Shock and pre-gain image collectors scheduled; mode C awaits terminal pressure. T119 heavy checks deferred.
 
 [2026-12-21 16:30:41 +08:00] T117 X terminal verified at 90 ns, step 69949, MPI PID 70180 exited 0. Milestones and handoff already archived.
-
-[2026-12-21 16:16:39 +08:00] T120 MPI 38364 through DBL 45 at 112.4915 ns. Shock collector scheduled. Mode C awaits terminal pressure; no handoff milestone. T119 heavy checks deferred.
 
