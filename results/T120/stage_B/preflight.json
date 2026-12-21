@@ -1,0 +1,32 @@
+{
+  "target_binary_sha256": "02e468db8a38d1f41953ce8ac2abc49bfba1b825c18829c90862f5be61ba4d70",
+  "fixed_drop_vd_m_s": 344.0,
+  "trans_used": 1.0,
+  "pwall_used_pa": 0.0,
+  "target_shape": [
+    16001,
+    24
+  ],
+  "ini_changes": [
+    "CRATER_D",
+    "CRATER_R",
+    "CROWN_W",
+    "DROP_A0",
+    "DROP_M",
+    "D_BEAM",
+    "E_PULSE"
+  ],
+  "sha256": {
+    "source/melt_history.csv": "260408daf0dd1e441fafa197350ebb07969a6093d7278eac2aa7f23d2c66fe5e",
+    "source/source_meta.json": "a82c63b54ad6c85e42810d49e64ee739caea9b6e85fdb720d409228c2d5efdc1",
+    "source/target_source.bin": "02e468db8a38d1f41953ce8ac2abc49bfba1b825c18829c90862f5be61ba4d70",
+    "source/target_source.npz": "57d56b686b8d679e350ca534e034d59335379bf5f5327e971123ad5cb4b57666",
+    "lip_tables/crater.txt": "1e2534ff9873fc276f7f3a84914beda2133155e59717a190e68eed79896cb9cc",
+    "lip_tables/crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+    "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+    "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+    "lip_tables/target_source.bin": "02e468db8a38d1f41953ce8ac2abc49bfba1b825c18829c90862f5be61ba4d70",
+    "pluto.ini": "32bf2d53d692902d5767847df890ca65d902193c654f8eb51e8e602e81ee7c90",
+    "resolved_inputs.json": "3777d56daff0e69416f7ca09c66dc4e3f41ef1f84c88c30c27dcb4212f547df3"
+  }
+}

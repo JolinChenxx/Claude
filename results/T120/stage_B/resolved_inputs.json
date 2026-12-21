@@ -1,0 +1,54 @@
+{
+  "started": "2026-12-21T15:27:03.561019+08:00",
+  "iteration": 0,
+  "parent": null,
+  "case": {
+    "name": "v1rsxgpe2_pr_low",
+    "laser": {
+      "energy": 0.00032,
+      "diameter_1e2": 3.1e-05,
+      "fwhm": 6e-08
+    },
+    "target": {
+      "recondensation": true,
+      "model": "knight_backpressure_v1k",
+      "back_pressure": true,
+      "droplets": "upper",
+      "droplet_release": "energy_limited",
+      "spatter_speed": 344.0,
+      "droplet_size": "melt_rp",
+      "crater_collimation": "growing",
+      "phase_explosion": "near_critical_v2"
+    },
+    "numerics": {
+      "rings": 24,
+      "r_max_over_w": 2.5,
+      "t_end_ns": 400,
+      "dt_ns": 0.05,
+      "picard_relax": 0.25,
+      "pwall_relax": true
+    }
+  },
+  "spec": {
+    "id": "low_pe2_thin_G0wr_v1x9",
+    "case": "D:/sim_tools/T120/low_case.yaml",
+    "grid": "G0wr",
+    "nec": "thin",
+    "tstop_ns": 800,
+    "procs": 16,
+    "picard": 0,
+    "start_it": 0,
+    "src_on": 1,
+    "rmax_par": 1000
+  },
+  "batch_sha256": "623ce2d29f586036f0a53d2afd57a6ae736f6427d4d8a1b93c2bdbad08d026e0",
+  "case_sha256": "7acf408e97758eaf082f21a5abb8998a40e9632f4de2eed0a685d078ac53361b",
+  "binary_sha256": "363d443afc654950ff396bac837d12f25531c019c454a60f9f31181cb3ffec0a",
+  "table_sha256": {
+    "exe": "363d443afc654950ff396bac837d12f25531c019c454a60f9f31181cb3ffec0a",
+    "eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+    "opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53"
+  },
+  "target_module_sha256": "cf6a48320749a651b3cf05ed2dafe9f48f87dd4c83b45f5335d880f8013b12ad",
+  "registry_sha256": "f60f0a8f5f9ffe0d8987b2691cbe2f992a47190a4a0901d2146d0035272cf2f9"
+}
