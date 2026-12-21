@@ -1,3 +1,5 @@
+[2026-12-21 09:06:59 +08:00] T114 1221-G at 68c33bb8. Confirmed trigger-d X L13 full-window metrics through experiment 650 ns and handed off two wording corrections. Review only, no solver jobs changed.
+
 [2026-12-21 09:02:49 +08:00] T095 four WSL crown solvers at 714/553/678/378 ns (X/F/X mC/F mC, crown.log). Zero native PLUTO ranks and no imaging or benchmark workers. Host CPU 49% (31.4/64 normalized core equivalents).
 T117 observers finished at budget t_ns 46.00000 each. T118 H1 legal straddle, no-receiver abort and fifth-call limit verified on ws 168fce02. H1 fixture budget t_ns about 42.50.
 Monitor exit 10 for no-progress and Cu checks on completed fixtures. No new actionable alert, changed handoff, or ready card.
