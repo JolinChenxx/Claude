@@ -1,3 +1,7 @@
+[2026-12-22 03:05:21 +08:00] T120 Stage A it2 quarter-step hydro at t_ns=47.4988 with 16 PLUTO ranks. T095 WSL F_L13 and Mode C X/F active at 620/796/433 ns from crown.log. X_L13 reached 800 ns and its PID exited.
+Host CPU 46% (29.4/64 normalized core equivalents). No PlasmaPlume imaging or benchmark workers observed.
+Monitor exit 0. X_L13 reported to main thread. No new handoff or ready T07x card.
+
 [2026-12-22 03:02:21 +08:00] T120 it0 evidence complete at 800 ns. it2 quarter-step active mpiexec 66468, python 6176. T119 heavy work deferred.
 
 [2026-12-22 03:01:40 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and audit already archived. T119 heavy work deferred for T120.
@@ -64,6 +68,3 @@ Host CPU averaged 36.5% (23.4/64 normalized core equivalents). No imaging or ben
 Monitor exit 0. No new actionable event or handoff. No ready T07x cards. T119 heavy work deferred.
 
 [2026-12-22 01:02:10 +08:00] T120 it0 evidence complete at 800 ns. Overnight Windows PIDs 21776, 62332, 77436, liquid PIDs 6675. T119 heavy work deferred.
-
-[2026-12-22 01:01:35 +08:00] T117 X PID 70180 verified terminal at 90 ns, frame 90, step 69949, exit 0. Milestones and terminal audit already archived. T119 heavy work deferred for T120.
-
