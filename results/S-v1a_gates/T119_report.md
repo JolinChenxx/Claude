@@ -35,3 +35,7 @@ The isolated slot arithmetic fixture passed serial, 16×1, 15×1, reversed owner
 ### Step 4 resumed on the combined build
 
 Rechecked all five staged binary SHA-256 values against the step 3 build manifest. The fresh combined H.1 active two-rank pair passed with 65 active packets, a verified seal and byte-identical writer/reader DBLs. Writer MPI PID 46660, reader MPI PID 65368. The native write/read split check was then queued against the fresh combined writer. The remaining integrated arithmetic and late-source cases, dump-14 discrimination and other H.1 checks are pending.
+
+### Pause checkpoint
+
+The combined native split check completed before the pause. Writer, tied reader and partial-interval reader restarts all passed, with byte identity against their fresh combined continuous arms. MPI PIDs 41504, 74564, 50576, 64568, 70560, 64384 and 32712 all exited 0. No T119 work is in flight. Resume at the remaining Step 4 integrated arithmetic, late-source, dump-14 and H.1 isolated checks after the user lifts the pause. Keep the first-miss stop and the 46 ns and 800 ns holds.
