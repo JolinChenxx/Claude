@@ -1,1 +1,0 @@
-1221-K · [Review](../../results/M2_1221/astra_1221K_review.md) — v6 fields and clocks verified. Clarify the crop, sampled regions and absent late arrows in the caption. Paper plan corrections cover camera and shock provenance, available times, applied pressure, W2 and geometry-only feedback.

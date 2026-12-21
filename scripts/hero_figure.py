@@ -288,8 +288,10 @@ def main(argv=None):
         ids = [i for i in range(1, n + 1) if not np.any(inside[lab == i])] if n else []
         if ids:
             zz = [Zg[lab == i].max() for i in ids]; j = int(np.argmax(zz)); rr_ = Rg[lab == ids[j]].mean()
-            msg = (f"{len(ids)} liquid region(s) outside this view in the sampled window (r ≤ {F['r'][-1]:.0f} µm),\n"
-                   f"highest at z = {zz[j]:.0f} µm, r ≈ {rr_:.0f} µm")
+            nb = sum(1 for i in ids if Zg[lab == i].max() < 0)
+            msg = (f"{len(ids)} sampled f > 0.5 regions lie outside this crop ({nb} below the surface);\n"
+                   f"highest at z ≈ {zz[j]:.0f} µm, r ≈ {rr_:.0f} µm.\n"
+                   "Sparse arrow grid: not every moving piece has an arrow.")
             ax.text(0.98, 0.025, msg, transform=ax.transAxes, ha="right", va="bottom", fontsize=4.8, color="w", zorder=7)
         return len(ids)
 
