@@ -1,3 +1,5 @@
+[2026-12-22 06:43:08 +08:00] T120 it2 quarter-step accepted. Observables and all Mode C terminals archived and handed off. T120 scheduler idle; 11:00 summary pending. T119 heavy work deferred.
+
 [2026-12-22 06:38:27 +08:00] T120 1222-A at fe8f5808. All four hydro evaluations and twelve mode C runs reached 800 ns. Verified trial selections, metrics and both delivery figures. Assigned review only, no jobs changed.
 
 [2026-12-22 06:37:31 +08:00] T114 trigger-c refresh archived. T117 Step 3b gates verified, observer and replay-off tasks idle. Frozen T117 closed. T119 heavy work deferred.
@@ -65,5 +67,3 @@ Monitor exit 0. No new actionable event or handoff and no ready T07x card.
 [2026-12-22 04:47:33 +08:00] T120 it0 evidence complete at 800 ns, 22 shock pairs and calibrated gates, all Mode C members terminal. T119 heavy work deferred.
 
 [2026-12-22 04:42:53 +08:00] T120 it2 quarter-step MPI 66468, dispatcher 6176, complete DBL 199 at 497.4643 ns. T119 heavy work deferred.
-
-[2026-12-22 04:37:20 +08:00] T114 trigger-c refresh archived. T117 Step 3b gates verified, observer and replay-off tasks idle. Frozen T117 closed. T119 heavy work deferred.
