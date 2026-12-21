@@ -103,18 +103,22 @@ def main():
     outcome=wait_parent()
     valid=snapshot()
     assert len(valid)==321 and valid[0][1]==0. and valid[-1][1]==800.
-    root.mkdir()
+    resume="--resume-projection" in sys.argv
+    root.mkdir(exist_ok=resume)
     assert sha(Path(r"\\wsl.localhost\Ubuntu-24.04\home\linuxuser\src\T095\crown_mc"))==(
         "e20395486b8122b4602331041d8ccaa2238bbc5279a3bb4884530edf0c4e803d")
-    command("T100_export",[str(repo/"scripts/export_it15_fields.py"),str(run),"--grid",str(run/"grid.out"),
+    if not resume:
+        command("T100_export",[str(repo/"scripts/export_it15_fields.py"),str(run),"--grid",str(run/"grid.out"),
                            "--out",str(root/"T100_low_it0")])
     window=root/"T100_low_it0/it15_p_window.npz"
     with np.load(window) as pressure:
         assert np.array_equal(pressure["t"],[v[1] for v in valid])
         assert np.isfinite(pressure["p"]).all()
     drive=str(repo/"scripts/spatter_drive.py")
-    command("gas_table",[drive,"gas","--window",str(window),"--crater",str(run/"lip_tables/crater.txt"),
+    if not resume:
+        command("gas_table",[drive,"gas","--window",str(window),"--crater",str(run/"lip_tables/crater.txt"),
                          "--out",str(root/"gas_low_it0")])
+    assert (root/"gas_low_it0.bin").stat().st_size>0
     projected=root/"F_projected.npz"
     command("projection",[str(repo/"scripts/p2sr_merit.py"),"project",str(run),"--out",str(projected)])
     for label,source,key in (("F",projected,"pwall"),("X",run/"source/target_source.npz","pwall_used")):

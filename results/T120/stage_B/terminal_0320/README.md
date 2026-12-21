@@ -1,0 +1,5 @@
+# T120 it0 terminal hydro
+
+G0wr 16x1, MPI PID 38364, reached exactly 800 ns in 321 complete dumps and exited 0. The terminal shock collector supports 22/22 observations, with log-RMSE 0.574771. Cumulative gas absorption at solver 150 ns was 105.426 microjoules. The terminal plume image collector is still running.
+
+The mode C pressure export completed. Its first projection attempt stopped because the registered P2-SR helper requires a run record. That record was reconstructed from the actual terminal budget, target metadata, saved launch, verifier hash and exit status. The unmodified projection helper then passed its strict feedback-history checks. The recorded same-run absorption mismatch is -55.11%; it is not a continuation pass. No it1 was launched. The dispatcher resumed on the existing gas table without rerunning hydro.
