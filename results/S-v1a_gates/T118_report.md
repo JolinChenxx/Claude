@@ -102,3 +102,5 @@ The two-rank legal-straddle fixture passed from the same remapped start to 42.49
 The otherwise matched covered-column control had no open receiver. MPI PID 42576 exited 1 as expected, flushed the terminal G-6C row at ring 9, and left no source or hydro commit in either receipt file.
 
 The fifth-cover control committed redirects on four consecutive calls (steps 1–4). MPI PID 44536 exited 1 at step 5, flushed the covered-packet terminal row, and recorded no rejected-call source or hydro commit on either rank. Multiple shares within step 3 counted as one redirected call.
+
+The existing matched MPI fixture also exercises the laser and an evaporating parcel. RPC2 terminal ledgers give bitwise-identical beam, gas absorption, target absorption and escape terms across writer and matched reader. The normalized beam residual was 4.626e-16 in each. The global launch and evaporation inventories agree bitwise across arms and owner copies (1.052833218540726e-14 kg launched, 1.887852763862379e-22 kg evaporated). The forced retry and native split comparisons remain pending.
