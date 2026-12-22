@@ -1,0 +1,20 @@
+{
+  "pid": 37984,
+  "command": [
+    "C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe",
+    "-n",
+    "16",
+    "D:\\sim_tools\\T119\\H2\\combined_dump14_observer\\pluto.exe",
+    "-dec",
+    "16",
+    "1",
+    "-restart",
+    "14",
+    "-maxsteps",
+    "7870"
+  ],
+  "projected": 66.8216509514047,
+  "total": 128.0,
+  "seed_sha256": "603d094f965193206cb117ae71dcb8cd7f610776833f3b903c2c8e3c4ade2ead",
+  "exe_sha256": "349ab1de3ac1a33193cf97d4ad5b33b0fa97cab1baa1663dbce9f4582d121220"
+}

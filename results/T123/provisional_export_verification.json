@@ -1,0 +1,46 @@
+{
+  "A2_provisional": {
+    "it15_snap_178.npz": {
+      "t_ns": 177.4948,
+      "dump": 71,
+      "sha256": "7d734b2b08dae2c425fcd0c99a86a642e1155e94e1fe3b39358ec9c56bd8356c"
+    },
+    "it15_snap_188.npz": {
+      "t_ns": 187.4935,
+      "dump": 75,
+      "sha256": "772bae2d96119df56492b373a5c3257c27d46e3ba1f23a3853769b9682e55682"
+    },
+    "it15_snap_208.npz": {
+      "t_ns": 207.492,
+      "dump": 83,
+      "sha256": "2e064ccad43e1362f58383642aa0df381a4d3aeb3b736b4ff1c65a93a087bff9"
+    },
+    "it15_snap_228.npz": {
+      "t_ns": 227.4886,
+      "dump": 91,
+      "sha256": "93e941901638368cae94d0f23408fc689b92ea6c8dfb3260f4ca76518fd7792b"
+    },
+    "it15_snap_238.npz": {
+      "t_ns": 237.4876,
+      "dump": 95,
+      "sha256": "3d06c7a1ce06e7fd5858e76f47622115a9ed00266edd7c8ff7e084e7f836b67d"
+    }
+  },
+  "A2b_provisional": {
+    "it15_snap_278.npz": {
+      "t_ns": 277.4821,
+      "dump": 111,
+      "sha256": "2bd67594b056f6454089fc7e72ef532881cb0ba5e00986b66fad7eb3557ae927"
+    },
+    "it15_snap_328.npz": {
+      "t_ns": 327.4829,
+      "dump": 131,
+      "sha256": "9c4d1e16c7805f98ba4b73f43f30223bc5b2682040d24fc6db2f0708792a880a"
+    },
+    "it15_snap_358.npz": {
+      "t_ns": 357.4893,
+      "dump": 143,
+      "sha256": "482bf766d56dc08c5a19ff56569999c34dd386505a4840cc7998fc5c371a84d6"
+    }
+  }
+}
