@@ -1,4 +1,9 @@
-﻿[2026-12-22 17:34:55 +08:00] T123 A1b MPI 21368 on 16 x 1, A2b provisional MPI 3208 on 32 x 1. A2b passed 328 ns; the 278 and 328 exports are on ws. T119 integrated folds and combined H.1 fixtures archived. Dump 14 combined cuts and reference 16-rank exact phase checks passed. Reference 15 MPI 72116 and combined observer 15 MPI 39260 active. 46 ns and 800 ns two-way gates held.
+## 2026-12-22 19:32 +08 | T119 / T123
+
+T119 Step 4 closure package on ws at b56a0cd1 for astra review. T123 dump-18 observer complete, pushed at 3915ca30. 46 ns and 800 ns campaign gates held.
+A1b diagnostic MPI 21368 through complete dump 28 (69.99905 ns). Cu MD MPI 67632 undisturbed.
+
+[2026-12-22 17:34:55 +08:00] T123 A1b MPI 21368 on 16 x 1, A2b provisional MPI 3208 on 32 x 1. A2b passed 328 ns; the 278 and 328 exports are on ws. T119 integrated folds and combined H.1 fixtures archived. Dump 14 combined cuts and reference 16-rank exact phase checks passed. Reference 15 MPI 72116 and combined observer 15 MPI 39260 active. 46 ns and 800 ns two-way gates held.
 
 [2026-12-22 17:03:20 +08:00] T123 A1 MPI 12284 and A2 provisional MPI 34220 active. A2 complete through 222.49 ns. Its 178 ns export passed the T100 schema check. T119 combined legal straddle, no-receiver, fifth-cover and short native split checks passed. Late-source smoke is active. No 46 ns or 800 ns two-way gates launched.
 
