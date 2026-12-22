@@ -1,0 +1,6 @@
+writer MPI PID=12984 projected=55.10/128
+Sealed active packets=52: 4ef43db33ff34cce025bf1d7251054040e76c575a9962e441b9000b3f9f6ad64
+reader MPI PID=70048 projected=54.20/128
+rank=0 max receipt residuals=[Fraction(152615923, 1035541502523930474223397), Fraction(36690589, 268498743682737416248403), Fraction(0, 1)]
+rank=1 max receipt residuals=[Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+PASS legal straddle, ring=9, onset=42.499767499999997, redirected shares=3

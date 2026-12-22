@@ -39,3 +39,7 @@ Rechecked all five staged binary SHA-256 values against the step 3 build manifes
 ### Pause checkpoint
 
 The combined native split check completed before the pause. Writer, tied reader and partial-interval reader restarts all passed, with byte identity against their fresh combined continuous arms. MPI PIDs 41504, 74564, 50576, 64568, 70560, 64384 and 32712 all exited 0. No T119 work is in flight. Resume at the remaining Step 4 integrated arithmetic, late-source, dump-14 and H.1 isolated checks after the user lifts the pause. Keep the first-miss stop and the 46 ns and 800 ns holds.
+
+### T123 combined H.1 checks
+
+The reverse shifted reader passed on both ranks. The combined legal straddle passed with three redirected shares at ring 9 (writer MPI 12984, reader 70048). The no-receiver control rejected with the expected terminal G-6C audit (MPI 77796). The short production native split passed on MPI 38872 and 41700 at 45.15 ns. Checkpoint 19, step 15260 preserved terminal fields and post-restart owner ledgers bitwise, with zero epoch difference. The remaining H.1 and H.2 Step 4 gates are still open.
