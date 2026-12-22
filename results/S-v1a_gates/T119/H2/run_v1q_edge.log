@@ -1,0 +1,27 @@
+below ranks=1 PID=76240 projected=48.52/128
+PASS below ranks=1: {'drop_W': 1, 'PE-m_gas': 1}
+PASS below ranks=1: front=0x1.ffffffffffffep-3 axial indices=[0]
+below ranks=16 PID=26132 projected=62.57/128
+PASS below ranks=16: {'drop_W': 1, 'PE-m_gas': 1}
+PASS below ranks=16: front=0x1.ffffffffffffep-3 axial indices=[0]
+below ranks=15 PID=25868 projected=63.76/128
+PASS below ranks=15: {'drop_W': 1, 'PE-m_gas': 1}
+PASS below ranks=15: front=0x1.ffffffffffffep-3 axial indices=[0]
+exact ranks=1 PID=22776 projected=47.50/128
+PASS exact ranks=1: {'drop_W': 1, 'PE-m_gas': 1}
+PASS exact ranks=1: front=0x1.0000000000000p-2 axial indices=[1]
+exact ranks=16 PID=49656 projected=66.39/128
+PASS exact ranks=16: {'drop_W': 1, 'PE-m_gas': 1}
+PASS exact ranks=16: front=0x1.0000000000000p-2 axial indices=[1]
+exact ranks=15 PID=59816 projected=61.58/128
+PASS exact ranks=15: {'drop_W': 1, 'PE-m_gas': 1}
+PASS exact ranks=15: front=0x1.0000000000000p-2 axial indices=[1]
+above ranks=1 PID=74384 projected=48.80/128
+PASS above ranks=1: {'drop_W': 1, 'PE-m_gas': 1}
+PASS above ranks=1: front=0x1.0000000000001p-2 axial indices=[1]
+above ranks=16 PID=63340 projected=64.22/128
+PASS above ranks=16: {'drop_W': 1, 'PE-m_gas': 1}
+PASS above ranks=16: front=0x1.0000000000001p-2 axial indices=[1]
+above ranks=15 PID=49780 projected=63.56/128
+PASS above ranks=15: {'drop_W': 1, 'PE-m_gas': 1}
+PASS above ranks=15: front=0x1.0000000000001p-2 axial indices=[1]

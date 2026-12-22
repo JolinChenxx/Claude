@@ -1,0 +1,18 @@
+cap_free ranks=1 PID=18124 projected=50.44/128
+PASS cap_free ranks=1: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+PASS cap_free ranks=1: 0 binding out of 20 live visits
+cap_free ranks=16 PID=47096 projected=64.70/128
+PASS cap_free ranks=16: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+PASS cap_free ranks=16: 0 binding out of 20 live visits
+cap_free ranks=15 PID=75092 projected=64.13/128
+PASS cap_free ranks=15: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+PASS cap_free ranks=15: 0 binding out of 20 live visits
+cap_binding ranks=1 PID=28184 projected=47.92/128
+PASS cap_binding ranks=1: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+PASS cap_binding ranks=1: 20 binding out of 20 live visits
+cap_binding ranks=16 PID=70504 projected=63.07/128
+PASS cap_binding ranks=16: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+PASS cap_binding ranks=16: 20 binding out of 20 live visits
+cap_binding ranks=15 PID=71024 projected=62.56/128
+PASS cap_binding ranks=15: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+PASS cap_binding ranks=15: 20 binding out of 20 live visits

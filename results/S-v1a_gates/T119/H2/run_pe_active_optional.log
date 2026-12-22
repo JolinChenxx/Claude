@@ -1,0 +1,18 @@
+absent ranks=1 PID=49432 projected=48.18/128
+PASS absent ranks=1: {'par_W': 5, 'par_ev': 5}
+PASS absent ranks=1: terminal PE credit=0 kg
+absent ranks=16 PID=19284 projected=65.54/128
+PASS absent ranks=16: {'par_W': 5, 'par_ev': 5}
+PASS absent ranks=16: terminal PE credit=0 kg
+absent ranks=15 PID=34372 projected=62.20/128
+PASS absent ranks=15: {'par_W': 5, 'par_ev': 5}
+PASS absent ranks=15: terminal PE credit=0 kg
+legacy ranks=1 PID=78128 projected=49.52/128
+PASS legacy ranks=1: {'par_W': 5, 'par_ev': 5}
+PASS legacy ranks=1: terminal PE credit=7.739084144e-22 kg
+legacy ranks=16 PID=71024 projected=61.35/128
+PASS legacy ranks=16: {'par_W': 5, 'par_ev': 5}
+PASS legacy ranks=16: terminal PE credit=7.739084144e-22 kg
+legacy ranks=15 PID=66056 projected=64.39/128
+PASS legacy ranks=15: {'par_W': 5, 'par_ev': 5}
+PASS legacy ranks=15: terminal PE credit=7.739084144e-22 kg

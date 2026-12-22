@@ -1,0 +1,24 @@
+--- fold_observer/lip_glue.c
++++ cap_observer/lip_glue.c
+@@ -1672,7 +1672,21 @@
+                                   T_pe could exceed the sonic flux); the admission decision is the target's (relaxed
+                                   p_wall), so the target debit and the gas credit stay consistent: no live gate */
+             double cap = psat * mCu / (kB * Tc) * sqrt(5.0 / 3.0 * kB * Tc / mCu);
++
++            const double fixture_pre_cap = mpe;
+             if (mpe > cap) mpe = cap;
++            if (getenv("LIP_CAP_AUDIT")) {
++              static FILE *cap_audit;
++              if (!cap_audit) {
++                char filename[64];
++                snprintf(filename,sizeof filename,"cap_audit_%d.csv",prank);
++                cap_audit=fopen(filename,"wb");
++                if (!cap_audit) QUIT_PLUTO(1);
++              }
++              fprintf(cap_audit,"%ld,%d,%.17g,%.17g,%.17g\n",g_stepNumber,
++                      grid->beg[IDIR]+i-IBEG,fixture_pre_cap,cap,mpe);
++              fflush(cap_audit);
++            }
+           }
+           if (s_tpe >= 0 || v[PRS] * LIP_PRS_SI < psat) {
+             double rs = psat * mCu / (kB * Tc), u = mpe / rs;
