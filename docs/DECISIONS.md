@@ -2622,5 +2622,6 @@ User requests: no blank or annotated region near the axis, temperature in the me
 ## 2026-12-22 19:10 +08:00: low-fluence figure after imaging (user request, "same as high")
 
 - New figure `results/FIGURE_PACKAGE_1222/08c_low_fluence_imaged_{X,F_alternate}.png` (script `scripts/low_imaged.py`, data `results/T124`, exported from T120 it2; no new simulation).
-- The registered defocus of the low series stays 0 µm. The 150 µm row (upper bound from the 10 ns experimental frame) and the 500 µm row (high-fluence setting) are illustrations added after the fact. They change no metric and are not a new calibration.
-- astra review 1222-G requested; result to be added here.
+- The registered defocus of the low series stays 0 µm. The 150 µm row (approximate value if the whole width of the 10 ns experimental frame, σx = 32.8 µm, came from defocus; limited by saturation and masking, so not a rigorous bound) and the 500 µm row (high-fluence setting) are illustrations added after the fact. They change no metric and are not a new calibration.
+- astra 1222-G: GO-WITH-FIXES, wording only; both images reproduced, no re-render. Wording applied, release cleared.
+- astra 1222-F: NO-GO for the 46 ns two-way gates. T119 Step 4 still lacks the independent late-source operand check with an active energy limiter (sent to Codex, verification only). A1b is a diagnostic, not the extended-table reference; A2 stays provisional.

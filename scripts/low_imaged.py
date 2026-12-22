@@ -4,7 +4,8 @@ python scripts/low_imaged.py --it it2 --run X_L12_mC --out results/T124/fig/low_
 
 (a) camera frames: experiment (Fig. S3) and the model through the camera at three defocus settings. The defocus is an instrument
     property fixed from the earliest experimental frames only (PREREG "S4 defocus calibration"): 0 um for the low series.
-    150 um is the largest value the 10 ns experimental frame allows (uniform disk R = 0.436 D has sigma = R / 2 <= 33 um).
+    150 um is an illustrative case: about the value if the whole width of the 10 ns experimental frame (sigma_x 33 um) came
+    from defocus (uniform disk R = 0.436 D, sigma = R / 2); saturation and masking limit this estimate.
     500 um is the high-fluence setting, shown for comparison only. One gain per setting, from the 280 ns model frame (L-1 rule).
 (b) shadowgraph (shock + liquid) and (c) the same with the in-focus emission on top, as composite_4e2.py does at high fluence.
 """
