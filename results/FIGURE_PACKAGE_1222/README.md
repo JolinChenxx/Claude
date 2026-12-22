@@ -21,6 +21,7 @@
 | 07 | `07_paper_Fig5_coupling_diagnostics.*` | 论文 Fig. 5：耦合诊断 | 12-21 |
 | 08a | `08a_low_fluence_shock_spatter.*` | 低通量补算：冲击波和飞溅 | 12-22 |
 | 08b | `08b_low_fluence_frames_exp_it0_it1_it2.png` | 低通量补算：发光帧四行对比 | 12-22 |
+| 08c | `08c_low_fluence_imaged_X.png`（主）、`08c_low_fluence_imaged_F_alternate.png` | 低通量成像图（与高通量同一成像链）：相机帧（对焦 / 150 µm / 500 µm 离焦）、合成阴影、阴影叠加发光；离焦取值依据见 `08c_low_fluence_imaged_caption.md` | 12-22 |
 
 需要 PDF 矢量版的图（03–08a）都附了 `.pdf`。生成每张图的脚本见各节末尾。
 
