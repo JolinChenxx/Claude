@@ -5,8 +5,8 @@ repo=Path(r"D:/Codex/2026-11-11/wo/outputs/Claude")
 exit_after=time.time()+8*3600
 while time.time()<exit_after:
     pending=False
-    for branch,targets in (("A2_provisional",(228,178,188,208,238)),
-                           ("A1_reference",(228,178,238,278,328,358,528,788))):
+    for branch,targets in (("A2b_provisional",(278,328,358,528,788)),
+                           ("A1b_reference",(228,178,238,278,328,358,528,788))):
         run=root/branch
         out=repo/"results/T123/gas"/branch
         if not (run/"launch.json").exists():
@@ -22,9 +22,9 @@ while time.time()<exit_after:
             pending=True
     changed=False
     for target in (228,178,188,208,238,278,328,358,528,788):
-        for branch in ("A2_provisional","A1_reference"):
+        for branch in ("A2b_provisional","A1b_reference"):
             p=Path(f"results/T123/gas/{branch}/it15_snap_{target}.npz")
-            if not (repo/p.parent/"it15_snap_228.npz").is_file() or not (repo/p).is_file():
+            if not (repo/p).is_file() or (branch=="A1b_reference" and not (repo/p.parent/"it15_snap_228.npz").is_file()):
                 continue
             tracked=subprocess.run(["git","ls-files","--error-unmatch",str(p)],cwd=repo,capture_output=True)
             if not tracked.returncode:
@@ -40,10 +40,10 @@ while time.time()<exit_after:
         continue
     marker=root/"export_push_pending"
     marker.touch()
-    fetch=subprocess.run(["git","fetch","origin","ws"],cwd=repo)
+    fetch=subprocess.run(["git","-c","http.sslBackend=openssl","fetch","origin","ws"],cwd=repo)
     pull=subprocess.run(["git","-c","maintenance.auto=false","rebase","origin/ws"],cwd=repo) if not fetch.returncode else fetch
     if not pull.returncode:
-        if subprocess.run(["git","push","origin","ws"],cwd=repo).returncode==0:
+        if subprocess.run(["git","-c","http.sslBackend=openssl","-c","http.version=HTTP/1.1","push","origin","ws"],cwd=repo).returncode==0:
             marker.unlink()
         else:
             pending=True
@@ -52,4 +52,5 @@ while time.time()<exit_after:
     if not pending:
         break
     time.sleep(60)
+
 
