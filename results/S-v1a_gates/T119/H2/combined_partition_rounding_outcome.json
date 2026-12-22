@@ -1,0 +1,58 @@
+{
+  "group": "rounding",
+  "cases": [
+    {
+      "case": "WD_0",
+      "writer_calls": 1,
+      "reader_calls": 10,
+      "overlaps_per_lane": 10,
+      "max_share_residual": [
+        9.25185853854297e-17,
+        9.25185853854297e-17,
+        0.0
+      ],
+      "pid": 76516,
+      "exit_code": 0
+    },
+    {
+      "case": "DW_0",
+      "writer_calls": 10,
+      "reader_calls": 1,
+      "overlaps_per_lane": 10,
+      "max_share_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pid": 54364,
+      "exit_code": 0
+    },
+    {
+      "case": "WT_0",
+      "writer_calls": 1,
+      "reader_calls": 2,
+      "overlaps_per_lane": 2,
+      "max_share_residual": [
+        8.635067969306774e-17,
+        3.700743415417189e-17,
+        0.0
+      ],
+      "pid": 77356,
+      "exit_code": 0
+    }
+  ],
+  "frozen_relative": 6.556693830082437e-12,
+  "direct_relative": [
+    5.569947551948778e-17,
+    3.57259870109998e-17,
+    0.0
+  ],
+  "archived_endpoint_regression": {
+    "writer_calls": 13994,
+    "reader_calls": 13994,
+    "intersections": {
+      "write_read": 27790,
+      "read_write": 27790
+    }
+  }
+}
