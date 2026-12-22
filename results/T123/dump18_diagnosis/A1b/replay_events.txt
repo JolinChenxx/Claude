@@ -1,0 +1,6 @@
+pluto.1.log: ! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 2); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]
+pluto.1.log: ! ConsToPrim: E < 0 (-4.24e-002),   @step = 16859 (stage = 3); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]
+pluto.1.log: 
+pluto.1.log: > Total allocated memory    8.09 Mb (proc #1)
+pluto.1.log: > Elapsed time              0d:0h:1m:47s
+pluto.1.log: > Average time/step        6.35e-003  (sec)

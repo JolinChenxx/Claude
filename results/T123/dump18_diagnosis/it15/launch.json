@@ -1,0 +1,18 @@
+{
+  "pid": 20632,
+  "command": [
+    "C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe",
+    "-n",
+    "16",
+    "D:\\sim_tools\\T123\\dump18_observer\\pluto.exe",
+    "-dec",
+    "16",
+    "1",
+    "-restart",
+    "18",
+    "-maxsteps",
+    "16861"
+  ],
+  "projected": 34.305849640928,
+  "started": 1797938794.1933928
+}

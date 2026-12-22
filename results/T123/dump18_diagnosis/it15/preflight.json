@@ -1,0 +1,41 @@
+{
+  "index": 18,
+  "time_ns": 44.99968,
+  "step": 16306,
+  "hashes": {
+    "pluto.ini": {
+      "old": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+      "new": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d"
+    },
+    "grid.out": {
+      "old": "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992",
+      "new": "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992"
+    },
+    "data.0018.dbl": {
+      "old": "7278f24a52e5286f3c2face975fcf8426ac58d0e11bb7c3ae762ed278a2fc46e",
+      "new": "7278f24a52e5286f3c2face975fcf8426ac58d0e11bb7c3ae762ed278a2fc46e"
+    },
+    "lip_tables/eos.bin": {
+      "old": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+      "new": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb"
+    },
+    "lip_tables/opt.bin": {
+      "old": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+      "new": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53"
+    },
+    "lip_tables/crown.txt": {
+      "old": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "new": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf"
+    },
+    "lip_tables/crater.txt": {
+      "old": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+      "new": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f"
+    },
+    "lip_tables/target_source.bin": {
+      "old": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c",
+      "new": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    }
+  },
+  "pop_sha256": null,
+  "exe_sha256": "62505449a91d2a923588bd1f48be2c45e60f3417fee98b0a16419461c24b2f85"
+}

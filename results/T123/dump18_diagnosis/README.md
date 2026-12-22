@@ -1,0 +1,25 @@
+# T123 step 16859 diagnosis
+
+The dump-18 observer reproduced the archived it15 four floor repairs and the 32-rank A1 negative-energy event at the same cell, r = 8.75 um and z = 1.375 um. In A1, the RKL recurrence drove a positive energy of 0.0577452264 at the start of the conduction update to -0.00543020439 at stage 3. The conversion then wrote nonfinite energy. The PVTE build reaches a negative-total-energy fallback whose divisor is initialized only in the ideal EOS branch. No production files were changed.
+
+## Replay and evidence
+
+Each replay used its own branch's dump 18 at step 16306 (about 44.99968 ns), matching parcel checkpoint, launch layout, INI and deployed tables. The short observer run had a maximum step of 16861 and was confined to new D: directories. The mapper object was byte-identical to production. The observer added logging in RKL and the conductive RHS. The manifests, source diff and raw traces are in this directory.
+
+The original and replay logs agree at the printed precision on the A1 negative-energy event and both end with energy NaN and MPI exit 1. The historical log prints the NaN after the stage-3 warning without identifying the fatal substage. The observer resolves its own path through stage 5. The traces are replay measurements and do not provide the historical binary64 intermediates.
+
+## Local update and conversion
+
+The target cell had rho = 1.2039140369 and zero momentum in every traced stage of step 16859. Its kinetic energy is zero, so pre-conversion internal and total energies coincide. The stage CSV includes all conservative components, pressure after conversion, flags, radial and axial RHS terms, and the current and initial RHS contributions to the recurrence. The raw CSVs preserve both faces in each direction, raw and area weighted, for energy and Cu. The energy face flux is the total assembled conduction/diffusion energy flux, including the Cu enthalpy contribution.
+
+At A1 stage 3, the radial minus/plus face fluxes were 20.1633610 and 0. The axial minus/plus fluxes were -2.2759374e-6 and -23.3082139 in solver units. The radial and axial contributions to the energy RHS were -39.1745299 and -93.2328465. The weighted previous/base state contributed 0.01211216045. The RKL current and initial RHS terms contributed -0.05264892482 and +0.03510655998, yielding the negative pre-conversion state.
+
+The negative-total-energy branch sets the conversion failure flag and evaluates `g_smallPressure/gmm1 + kin`. In the deployed mapper source, `gmm1` is assigned only under `EOS == IDEAL`, whereas this executable uses `EOS == PVTE_LAW`. Reading that uninitialized local gives undefined behavior. The A1 observer recorded positive infinity after stage 3, retained infinity through stage 4, and reached NaN before conversion at stage 5. The stage-5 recurrence combined positive and negative weighted infinite histories. The PVTE NaN check then aborted. The raw trace supplies the observed nonfinite sequence without attributing the historic run's precise NaN path to a particular value of the divisor.
+
+## Repair energy
+
+The old-table it15 observer reproduced all 14 logged repairs at step 16859, four in the target cell. Its stage-1 through stage-4 pre-conversion energies were +0.15874515, +0.15209238, +0.14432215 and +0.14058959. The EOS inversion failure branch reset internal energy at `T_CUT_RHOE`, with post-conversion energies +0.17202433, +0.17200503, +0.17196164 and +0.17190385. The direct stage additions were 9.126e-14, 1.368e-13, 1.899e-13 and 2.152e-13 J. The conversion uses the full annulus volume, pi times (9.0 squared minus 8.5 squared) times 0.25 cubic micrometres, and an energy-density unit of 1e6 J/m^3. The direct additions sum to about 6.33e-13 J across the calls. They are intermediate changes and the RKL recurrence weights their effects on the final state. The production budget has no separate conversion-repair term. The A1 failed update has no finite repair credit or completed step to book.
+
+A1b on the same extended tables returned a finite floor energy at stage 2, adding 5.870e-15 J in this cell. Stage 3 fell to -0.04239386161. Its recurrence contribution before the two RHS terms was -0.01462961490 and the RHS terms were -0.08302806557 and +0.05526381886. The observer wrote positive infinity at stage 3 and still held infinity at stage 4, the last RKL stage of this step. The next observed state, step 16860 stage 1, was finite with changed density and momentum and pre-conversion E = 2045.5707614. The intervening operators were outside the observer trace. Exit 0 at the diagnostic bound does not establish a finite repair credit at stage 3 or a valid physical continuation. A1b remains diagnostic only. A2 remains provisional.
+
+Replay MPI PIDs were 20632 (it15, exit 0), 38588 (A1, exit 1) and 73572 (A1b, exit 0). The ongoing A1b production-directory diagnostic PID 21368 was left running and had complete dump 28 at 69.99905 ns. The Cu MD MPI PID 67632 was also left alone. No 46 ns or 800 ns campaign was launched for this diagnosis.
