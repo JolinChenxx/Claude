@@ -1,0 +1,41 @@
+from pathlib import Path
+import os,subprocess,time
+root=Path("D:/sim_runs/T123")
+repo=Path(r"D:/Codex/2026-11-11/wo/outputs/Claude")
+exit_after=time.time()+8*3600
+while time.time()<exit_after:
+    pending=False
+    for branch,targets in (("A2_provisional",(228,178,188,208,238)),
+                           ("A1_reference",(228,178,238,278,328,358,528,788))):
+        run=root/branch
+        out=repo/"results/T123/gas"/branch
+        if not (run/"launch.json").exists():
+            pending=True
+            continue
+        if all((out/f"it15_snap_{t}.npz").exists() for t in targets):
+            continue
+        if not (run/"outcome.json").exists():
+            pending=True
+        result=subprocess.run([os.environ["T123_PYTHON"],"-B","results/T123/export_gas.py",branch],cwd=repo)
+        if result.returncode:
+            print(f"{branch} export returned {result.returncode}",flush=True)
+            pending=True
+    for target in (228,178,188,208,238,278,328,358,528,788):
+        for branch in ("A2_provisional","A1_reference"):
+            p=Path(f"results/T123/gas/{branch}/it15_snap_{target}.npz")
+            if not (repo/p).is_file():
+                continue
+            tracked=subprocess.run(["git","ls-files","--error-unmatch",str(p)],cwd=repo,capture_output=True)
+            if not tracked.returncode:
+                continue
+            subprocess.run(["git","add","--",str(p)],cwd=repo,check=True)
+            subprocess.run(["git","-c","maintenance.auto=false","commit","-m",
+                            f"[codex] T123: export {branch} solver {target} ns","--",str(p)],cwd=repo,check=True)
+    pull=subprocess.run(["git","-c","maintenance.auto=false","pull","--rebase","origin","ws"],cwd=repo)
+    if not pull.returncode:
+        subprocess.run(["git","push","origin","ws"],cwd=repo)
+    else:
+        pending=True
+    if not pending:
+        break
+    time.sleep(60)
