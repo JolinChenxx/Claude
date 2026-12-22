@@ -2618,3 +2618,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - **astra 1222-D: NO-GO as rendered, GO once fixed.** Fixed: false liquid ring at r = 63 um (raster interpolation below the face), bridge volume accounting, ray-march step, one-decimal time labels, wording.
 - **T123 (17:20).** A2 (provisional, dump 48, 32 ranks) reached 240 ns; its 228 ns frame is now the gas in (a, b). Against T100 at the same time: rel. L2 2 % (T), 4 % (p), 6 % (v); min T 63 K instead of the 200 K limit. (d, e) stay on the archived it15. A1 (reference, dump 11, 32 ranks) aborted at step 16859 just after 45 ns with negative energy. A1b repeats it on the original 16 x 1 layout with no numerical change; A2b extends A2 to 800 ns.
 - **astra 1222-E: release cleared** with caption wording fixes, all applied. A2 stays provisional.
+
+## 2026-12-22 19:10 +08:00: low-fluence figure after imaging (user request, "same as high")
+
+- New figure `results/FIGURE_PACKAGE_1222/08c_low_fluence_imaged_{X,F_alternate}.png` (script `scripts/low_imaged.py`, data `results/T124`, exported from T120 it2; no new simulation).
+- The registered defocus of the low series stays 0 µm. The 150 µm row (upper bound from the 10 ns experimental frame) and the 500 µm row (high-fluence setting) are illustrations added after the fact. They change no metric and are not a new calibration.
+- astra review 1222-G requested; result to be added here.
