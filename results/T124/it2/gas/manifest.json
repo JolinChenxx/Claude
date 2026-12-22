@@ -1,0 +1,48 @@
+{
+  "source": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it2_a025",
+  "wall": "zero placeholder, as in T100; fixed crater in tr2 and crater.txt",
+  "frames": [
+    {
+      "file": "it15_snap_118.npz",
+      "requested_ns": 118,
+      "solver_ns": 117.4931,
+      "dump": 47
+    },
+    {
+      "file": "it15_snap_178.npz",
+      "requested_ns": 178,
+      "solver_ns": 177.4762,
+      "dump": 71
+    },
+    {
+      "file": "it15_snap_238.npz",
+      "requested_ns": 238,
+      "solver_ns": 237.4766,
+      "dump": 95
+    },
+    {
+      "file": "it15_snap_308.npz",
+      "requested_ns": 308,
+      "solver_ns": 307.476,
+      "dump": 123
+    },
+    {
+      "file": "it15_snap_358.npz",
+      "requested_ns": 358,
+      "solver_ns": 357.4972,
+      "dump": 143
+    },
+    {
+      "file": "it15_snap_528.npz",
+      "requested_ns": 528,
+      "solver_ns": 527.4873,
+      "dump": 211
+    },
+    {
+      "file": "it15_snap_778.npz",
+      "requested_ns": 778,
+      "solver_ns": 777.4746,
+      "dump": 311
+    }
+  ]
+}
