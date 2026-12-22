@@ -37,7 +37,7 @@ def cast(f, sol, dist, spd, r0, z0, h, xs, vs, elev, ds, smax, G, dG, Rp, skip):
                 if z > -0.2 and r > 0.5 * Rp:
                     th = np.arctan2(y, x) / (2 * np.pi)
                     if th < 0: th += 1.0
-                    kk = int(th * len(G)) % len(G); wz = min(max(z, 0.0) / 4.0, 1.0); wz = wz * wz * (3 - 2 * wz)
+                    kk = int(th * len(G)) % len(G); wz = min(max(z, 0.0) / 4.0, 1.0); wz = wz * wz * (3 - 2 * wz); wr = min(max(r / Rp * 2 - 1, 0.0), 1.0); wz *= wr * wr * (3 - 2 * wr)
                     g_ = 1 + (G[kk] - 1) * wz; dg = dG[kk] * wz
                     if r > Rp: rs = Rp + (r - Rp) / g_
                     if z > 0: zs = z / g_
@@ -111,7 +111,8 @@ def split(F, cv=0.30, seed=20261222, Rp=9.565, amp=0.09, vs=0.12):
     into N = round(2 pi R / (9.02 a)) drops (fastest Rayleigh-Plateau mode), assumed complete. Total volume is conserved.
     Declared rendering choices, not computed: random phase and unequal segment lengths (gamma, coefficient of variation cv).
     Illustrative azimuthal modulation (declared, not computed): liquid outside the pool edge (r = Rp, z = 0) is stretched
-    about that edge by g(theta) = 1 + amp * noise * w(z), w rising smoothly from 0 at the face to 1 at z = 4 um; the noise is half
+    about that edge by g(theta) = 1 + amp * noise * w(z), w rising smoothly from 0 at the face to 1 at z = 4 um
+    and from 0 at r = Rp / 2 to 1 at r = Rp (the axial jet is not modulated); the noise is half
     irregular (modes 3-11), half a band below the rim's Rayleigh-Plateau mode number;
     each drop also gets an individual spread vs of its flight distance. Mean zero, fixed seed. No height, size or count may
     be read off the rendered view as a prediction.
@@ -148,7 +149,7 @@ def split(F, cv=0.30, seed=20261222, Rp=9.565, amp=0.09, vs=0.12):
         w = rng.gamma(1 / cv ** 2, size=N); w /= w.sum()
         th = 2 * np.pi * (np.cumsum(w) - 0.5 * w + rng.random())
         rad = (3 * Vr[q] * w / (4 * np.pi)) ** (1 / 3)
-        wz = float(np.clip(zc[q] / 4, 0, 1)); wz = wz * wz * (3 - 2 * wz)
+        wz = float(np.clip(zc[q] / 4, 0, 1)); wz = wz * wz * (3 - 2 * wz); wr = float(np.clip(rc[q] / Rp * 2 - 1, 0, 1)); wz *= wr * wr * (3 - 2 * wr)
         g = (1 + (gt[(th / (2 * np.pi) * len(gt)).astype(int) % len(gt)] - 1) * wz) * np.clip(1 + vs * rng.standard_normal(N), 0.5, 1.6)
         rr = np.where(rc[q] > Rp, Rp + (rc[q] - Rp) * g, rc[q]); zz = np.where(zc[q] > 0, zc[q] * g, zc[q])
         zz = np.maximum(zz, rad) if zc[q] > 0 else zz
