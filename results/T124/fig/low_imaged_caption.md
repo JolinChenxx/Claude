@@ -9,7 +9,7 @@
 - 500 µm is the high-fluence setting. The experimental frames at 10–35 ns exclude it for the low series. It is shown only for a like-for-like view with the high-fluence figure.
 
 **Other notes**
-- The target surface is at the bottom edge of the simulated frames. In the experimental frames it lies above the bottom edge, at an unpublished position.
+- The target surface is at the bottom edge of the simulated frames. In the experimental frames it lies about 109 µm above the bottom edge (surface line in Fig. 2a of the paper), so heights must not be compared from the frame edge.
 - The low-fluence iteration is not converged (T120). it2 is its last accepted iteration; it was not chosen by agreement with experiment.
 - Liquid: mode C, L12; X uses the input wall pressure, F the feedback pressure. Detached rings are drawn as Rayleigh–Plateau droplets with random phase, as in the high-fluence composite.
 - Shadowgraph contrast is normalised frame by frame.
