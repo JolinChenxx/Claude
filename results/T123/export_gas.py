@@ -8,7 +8,7 @@ from lipsim.tables.build import read_bin
 
 branch=sys.argv[1]
 run=Path("D:/sim_runs/T123")/branch
-out=Path("results/T123/gas")/branch
+out=Path("results/T123/gas")/("A2_provisional" if branch=="A2b_provisional" else branch)
 out.mkdir(parents=True,exist_ok=True)
 g=pluto.read_grid(run/"grid.out")
 axes,fields=read_bin(run/"lip_tables/eos.bin")
@@ -41,4 +41,5 @@ for target in targets:
              r_um=g.x1,z_um=g.x2,t_ns=np.asarray(t),nfile=np.asarray(n,dtype=np.int32))
     np.savez_compressed(path,**v)
     print(f"{branch} target {target}: dump {n}, {t} ns, min T {v['T'].min()}, below 200 K {(v['T']<200).sum()}")
+
 

@@ -8,7 +8,7 @@ while time.time()<exit_after:
     for branch,targets in (("A2b_provisional",(278,328,358,528,788)),
                            ("A1b_reference",(228,178,238,278,328,358,528,788))):
         run=root/branch
-        out=repo/"results/T123/gas"/branch
+        out=repo/"results/T123/gas"/("A2_provisional" if branch=="A2b_provisional" else branch)
         if not (run/"launch.json").exists():
             pending=True
             continue
@@ -23,7 +23,10 @@ while time.time()<exit_after:
     changed=False
     for target in (228,178,188,208,238,278,328,358,528,788):
         for branch in ("A2b_provisional","A1b_reference"):
-            p=Path(f"results/T123/gas/{branch}/it15_snap_{target}.npz")
+            if branch=="A2b_provisional" and target not in (278,328,358,528,788):
+                continue
+            folder="A2_provisional" if branch=="A2b_provisional" else branch
+            p=Path(f"results/T123/gas/{folder}/it15_snap_{target}.npz")
             if not (repo/p).is_file() or (branch=="A1b_reference" and not (repo/p.parent/"it15_snap_228.npz").is_file()):
                 continue
             tracked=subprocess.run(["git","ls-files","--error-unmatch",str(p)],cwd=repo,capture_output=True)
@@ -52,5 +55,6 @@ while time.time()<exit_after:
     if not pending:
         break
     time.sleep(60)
+
 
 
