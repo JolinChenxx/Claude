@@ -1,0 +1,100 @@
+{
+  "path": "D:\\sim_runs\\T122_audit\\alpha0",
+  "hashes": {
+    "pluto.ini": "791f1672893e73c744a2bb550d3271e3bfd4b8d434da5ca1f7156c49e1373168",
+    "definitions.h": null,
+    "grid.out": null,
+    "pluto.exe": null,
+    "source/melt_history.csv": "3d477579763ba3e0bad15552c4ea5308d8128c855f0a0d34d42666051e029ab8",
+    "source/source_meta.json": "03cc47efa1512dd54a5ba8b08c1a1b203fdefce8ec2bd26ddb5e1c88f06302f5",
+    "source/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c",
+    "source/target_source.npz": "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+    "lip_tables/crater.txt": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+    "lip_tables/crown.txt": "2a21dc66c9e8a6565a6a725c317bd94a177a78510b006a96838714bea43a45f8",
+    "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+    "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+    "lip_tables/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+  },
+  "tables": {
+    "crown.txt": {
+      "column_0": {
+        "max_abs": 0.0,
+        "max_rel_nonzero_base": 0.0,
+        "changed_zero_reference": 0,
+        "max_abs_at": {
+          "index": [
+            0
+          ],
+          "base": 28.0,
+          "other": 28.0,
+          "coordinates": null
+        },
+        "max_rel_at": {
+          "index": [
+            0
+          ],
+          "base": 28.0,
+          "other": 28.0,
+          "coordinates": null
+        }
+      },
+      "column_1": {
+        "max_abs": 160.0,
+        "max_rel_nonzero_base": 0.0,
+        "changed_zero_reference": 16,
+        "max_abs_at": {
+          "index": [
+            14
+          ],
+          "base": 0.0,
+          "other": 160.0,
+          "coordinates": null
+        },
+        "max_rel_at": {
+          "index": [
+            0
+          ],
+          "base": 0.0,
+          "other": 0.0,
+          "coordinates": null
+        }
+      }
+    }
+  },
+  "ini_diff": "--- it15\n+++ alpha0\n@@ -19,8 +19,8 @@\n \n CFL 0.3\n CFL_max_var 1.1\n-tstop 800\n-rmax_par 1000\n+tstop 800.0\n+rmax_par 1000.0\n first_dt 1.e-5\n \n [Solver]\n",
+  "jobs": {},
+  "source_meta": {
+    "case": "v1rsxgpe2_pr_high",
+    "picard_iteration": 16,
+    "shielding_from": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+    "budget_J": {
+      "inc": 0.00039437976941255487,
+      "abs": 3.096328520661708e-05,
+      "vap_latent": 2.3911733133155098e-06,
+      "overcap": 0.0,
+      "mass": 1.7332066751974225e-12,
+      "pe_mass": 1.2276732051518594e-12,
+      "pe_latent": 2.519452371787551e-06,
+      "pe_blocked": 7.021300358014423e-08,
+      "stored": 2.6052659521496e-05
+    },
+    "absorbed_fraction": 0.0785113426399589,
+    "overcap_fraction_of_absorbed": 0.0,
+    "U4_triggered": false,
+    "vaporised_mass_kg": 1.7332066751974225e-12,
+    "phase_explosion": "near_critical_v2",
+    "back_pressure": true,
+    "wall_pressure_from_previous_run": true,
+    "wall_pressure_relaxed": true,
+    "pwall_prev_source": "prev_npz:pwall_used",
+    "pwall_rel_l2": 0.4569867064847324,
+    "pwall_max_diff_Pa": 792736527.5359473,
+    "pe_mass_kg": 1.2276732051518594e-12,
+    "pe_latent_J": 2.519452371787551e-06,
+    "melt_depth_axis_m": 1.1584105583223157e-05,
+    "melt_depth_mean_m": 5.821794802887286e-06,
+    "melt_radius_m": 9.565217391304347e-06,
+    "registry_sha256": "f60f0a8f5f9ffe0d8987b2691cbe2f992a47190a4a0901d2146d0035272cf2f9",
+    "bin_sha256": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+  }
+}
