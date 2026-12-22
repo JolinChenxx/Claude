@@ -3,7 +3,7 @@
 python scripts/hero_v7.py --run X_L13_mC --out results/M2_1221/hero/hero_L13_v7.png
 
 Temperature (one scale for all phases)
-  gas         : PLUTO it15; the extended-table continuation in results/T123/gas is used when present, else results/T100.
+  gas         : PLUTO it15; the extended-table continuation in results/T123/gas for (a, b); archived results/T100 for (d).
   z < 0       : solid and melt from the target model of the same it15 input (results/T091/fields_x_v2.npz, one 1-D column per
                 ring), at the original depth. The VOF is isothermal, so ejected liquid (z > 0) carries no T: copper colour.
   gas frame   : z_gas = z + D_P (mode C). Cavity cells below the gas grid take the value of the first gas cell above;
@@ -29,8 +29,9 @@ REPO = Path(__file__).resolve().parents[1]
 OFF = 28.0
 RM = 9.565   # um, melt radius of the VOF pool geometry (spatter/crown.c)
 TM = 1357.77
-CM_T = LinearSegmentedColormap.from_list("coldhot", ["#2c4a8c", "#4b6fae", "#6a5aa8", "#93348f", "#c93a5e", "#ee6a35", "#fbae38", "#fdf3a8"])
-NT = LogNorm(150, 4e4)
+NT = LogNorm(60, 4e4)
+_c = ["#4b6fae", "#6a5aa8", "#93348f", "#c93a5e", "#ee6a35", "#fbae38", "#fdf3a8"]   # blue up to ambient (293 K), then warm
+CM_T = LinearSegmentedColormap.from_list("coldhot", [(0, "#2c4a8c")] + list(zip(np.linspace(float(NT(293)), 1, 7), _c)))
 CM_U = ListedColormap(plt.get_cmap("YlOrRd")(np.linspace(0.18, 1, 256)))
 NU = Normalize(0, 300)
 CU = "#c8763a"
@@ -38,16 +39,16 @@ CR = np.loadtxt(REPO / "results/T078/it15_setup/lip_tables/crater.txt")
 TH = np.load(REPO / "results/T091/fields_x_v2.npz")
 
 
-def gas_file(ts):
-    best = []
-    for pr, d in enumerate(("results/T123/gas", "results/T100")):
-        for f in (REPO / d).glob("it15*snap_*.npz"):
-            best.append((abs(int(f.stem.split("_")[-1]) - ts), pr, f))
-    return min(best)[2]
+def gas_file(ts, arch=False):
+    """(a, b): extended-table continuation if it has this time; (d) passes arch=True so that all its frames share one data set."""
+    n = f"it15_snap_{ts}.npz"
+    for d in ([] if arch else ["results/T123/gas", "results/T123/gas/A2_provisional"]) + ["results/T100"]:
+        if (REPO / d / n).exists(): return REPO / d / n
+    raise FileNotFoundError(n)
 
 
-def gas(ts):
-    d = np.load(gas_file(ts))
+def gas(ts, arch=False):
+    d = np.load(gas_file(ts, arch))
     d = {k: d[k] for k in ("r_um", "z_um", "T", "rho", "prs", "tr1", "vx1", "vx2", "t_ns")}
     t = float(d["t_ns"])
     D = np.interp(t, CR[:, 0], CR[:, 1]); R = np.interp(t, CR[:, 0], CR[:, 2])
@@ -198,7 +199,7 @@ def main():
     sm = matplotlib.cm.ScalarMappable
     def bar(rect, cm, nm, tk, tl, s, ext="neither"):
         c = fig.colorbar(sm(nm, cm), cax=fig.add_axes(rect), orientation="horizontal", extend=ext); c.set_ticks(tk); c.set_ticklabels(tl); c.minorticks_off(); c.set_label(s, fontsize=8.5, labelpad=2); c.ax.tick_params(labelsize=8)
-    bar([0.115, 0.553, 0.36, 0.010], CM_T, NT, [200, 1e3, 3e3, 1e4, 4e4], ["200", "1000", "3000", "10 000", "≥40 000"], "temperature (K): gas, melt pool and solid, panels a, b, d", "max")
+    bar([0.115, 0.553, 0.36, 0.010], CM_T, NT, [100, 300, 1e3, 3e3, 1e4, 4e4], ["100", "300", "1000", "3000", "10 000", "≥40 000"], "temperature (K): gas, melt pool and solid, panels a, b, d", "max")
     bar([0.615, 0.553, 0.16, 0.010], CM_U, NU, [0, 100, 200, 300], ["0", "100", "200", "≥300"], "liquid speed (m/s), panels b, c", "max")
     bar([0.815, 0.553, 0.16, 0.010], pc, LogNorm(0.03, 3), [0.03, 0.1, 0.3, 1, 3], ["0.03", "0.1", "0.3", "1", "3"], "gas pressure (MPa)", "both")
     # (c)
@@ -212,7 +213,7 @@ def main():
     # (d)
     for i, tt in enumerate((150, 210, 330, 500)):
         ax = fig.add_axes([0.045 + i * 0.118, 0.04, 0.114, 0.19])
-        dk = gas(tt + OFF); plume(ax, dk, None, float(np.interp(float(dk["t_ns"]), CR[:, 0], CR[:, 1])), 430, 0, 660, 2.0, False)
+        dk = gas({150: 178, 210: 238, 330: 358, 500: 528}[tt], arch=True); plume(ax, dk, None, float(np.interp(float(dk["t_ns"]), CR[:, 0], CR[:, 1])), 430, 0, 660, 2.0, False)
         ax.text(0.04, 0.96, f"{float(dk['t_ns']) - OFF:.1f} ns", transform=ax.transAxes, va="top", color="w", fontsize=10); ax.set_xticks([-300, 0, 300]); ax.tick_params(labelsize=8)
         if i: ax.set_yticklabels([])
         else: ax.set_ylabel("z (µm)"); lab(ax, "d", "Evolution of plume and shock wave")
