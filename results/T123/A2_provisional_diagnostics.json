@@ -1,0 +1,110 @@
+{
+  "branch": "A2_provisional",
+  "frames": [
+    {
+      "dump": 48,
+      "time_ns": 119.9939,
+      "min_temperature_K": 291.3363460184907,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 119.9939,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 49,
+      "time_ns": 122.4884,
+      "min_temperature_K": 292.24620142993064,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 122.4884,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 50,
+      "time_ns": 124.9964,
+      "min_temperature_K": 293.15000000000776,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 124.9964,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 51,
+      "time_ns": 127.4936,
+      "min_temperature_K": 130.9851416363569,
+      "gas_cells_below_200_K": 9,
+      "old_time_ns": 127.4936,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 52,
+      "time_ns": 129.9872,
+      "min_temperature_K": 123.53282266380265,
+      "gas_cells_below_200_K": 24,
+      "old_time_ns": 129.9872,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 53,
+      "time_ns": 132.4992,
+      "min_temperature_K": 94.812258538763,
+      "gas_cells_below_200_K": 42,
+      "old_time_ns": 132.4992,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "max_budget_abs_diff_J": {},
+  "repair_messages": {
+    "pluto.0.log": 0,
+    "pluto.1.log": 0,
+    "pluto.10.log": 0,
+    "pluto.11.log": 0,
+    "pluto.12.log": 0,
+    "pluto.13.log": 0,
+    "pluto.14.log": 0,
+    "pluto.15.log": 0,
+    "pluto.16.log": 0,
+    "pluto.17.log": 0,
+    "pluto.18.log": 0,
+    "pluto.19.log": 0,
+    "pluto.2.log": 0,
+    "pluto.20.log": 0,
+    "pluto.21.log": 0,
+    "pluto.22.log": 0,
+    "pluto.23.log": 0,
+    "pluto.24.log": 0,
+    "pluto.25.log": 0,
+    "pluto.26.log": 0,
+    "pluto.27.log": 0,
+    "pluto.28.log": 0,
+    "pluto.29.log": 0,
+    "pluto.3.log": 0,
+    "pluto.30.log": 0,
+    "pluto.31.log": 0,
+    "pluto.4.log": 0,
+    "pluto.5.log": 0,
+    "pluto.6.log": 0,
+    "pluto.7.log": 0,
+    "pluto.8.log": 0,
+    "pluto.9.log": 0
+  },
+  "max_shock_abs_diff_um": [
+    0.0,
+    0.0
+  ]
+}

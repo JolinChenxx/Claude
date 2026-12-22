@@ -1,0 +1,4 @@
+writer MPI PID=67896 projected=62.64/128
+shifted MPI PID=75016 projected=60.37/128
+PASS rank=0 writer calls=2 reader calls=5 shares=78 maxima=[Fraction(97841318, 630283883578342456915657), Fraction(869260659, 6236445106073565826418788), Fraction(0, 1)]
+PASS rank=1 writer calls=2 reader calls=5 shares=0 maxima=[Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]

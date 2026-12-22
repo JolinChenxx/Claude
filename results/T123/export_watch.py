@@ -20,10 +20,11 @@ while time.time()<exit_after:
         if result.returncode:
             print(f"{branch} export returned {result.returncode}",flush=True)
             pending=True
+    changed=False
     for target in (228,178,188,208,238,278,328,358,528,788):
         for branch in ("A2_provisional","A1_reference"):
             p=Path(f"results/T123/gas/{branch}/it15_snap_{target}.npz")
-            if not (repo/p).is_file():
+            if not (repo/p.parent/"it15_snap_228.npz").is_file() or not (repo/p).is_file():
                 continue
             tracked=subprocess.run(["git","ls-files","--error-unmatch",str(p)],cwd=repo,capture_output=True)
             if not tracked.returncode:
@@ -31,11 +32,24 @@ while time.time()<exit_after:
             subprocess.run(["git","add","--",str(p)],cwd=repo,check=True)
             subprocess.run(["git","-c","maintenance.auto=false","commit","-m",
                             f"[codex] T123: export {branch} solver {target} ns","--",str(p)],cwd=repo,check=True)
-    pull=subprocess.run(["git","-c","maintenance.auto=false","pull","--rebase","origin","ws"],cwd=repo)
+            changed=True
+    if not changed and not (root/"export_push_pending").exists():
+        if not pending:
+            break
+        time.sleep(60)
+        continue
+    marker=root/"export_push_pending"
+    marker.touch()
+    fetch=subprocess.run(["git","fetch","origin","ws"],cwd=repo)
+    pull=subprocess.run(["git","-c","maintenance.auto=false","rebase","origin/ws"],cwd=repo) if not fetch.returncode else fetch
     if not pull.returncode:
-        subprocess.run(["git","push","origin","ws"],cwd=repo)
+        if subprocess.run(["git","push","origin","ws"],cwd=repo).returncode==0:
+            marker.unlink()
+        else:
+            pending=True
     else:
         pending=True
     if not pending:
         break
     time.sleep(60)
+
