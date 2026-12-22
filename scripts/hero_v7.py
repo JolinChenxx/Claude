@@ -8,7 +8,8 @@ Temperature (one scale for all phases)
                 ring), at the original depth. The VOF is isothermal, so ejected liquid (z > 0) carries no T: copper colour.
   gas frame   : z_gas = z + D_P (mode C). Cavity cells below the gas grid take the value of the first gas cell above;
                 cells of the it15 ring wall take the nearest gas value.
-Liquid: VOF f = 0.5; (c) is that surface revolved about the axis (scripts/liquid3d.py).
+Liquid: VOF f = 0.5 in (a, b). (c) is an illustrative 3-D reconstruction from that field (scripts/liquid3d.py: bridge, split).
+Panel (d) shows gas only. All labels are actual snapshot times on the experiment clock.
 """
 import argparse
 from pathlib import Path
@@ -85,8 +86,8 @@ def phase(F, z, r):
 
 def full_T(d, F, xs, zs, DP):
     Z, X = np.meshgrid(zs, xs, indexing="ij"); R = np.abs(X)
-    ph = phase(F, Z, R)
-    T = np.where(ph == 0, sample(d, "T", Z, R, DP), T_target(Z, R, F["k"]))
+    ph = np.where(Z < 0, 2, 0) if F is None else phase(F, Z, R)
+    T = np.where(ph == 0, sample(d, "T", Z, R, DP), T_target(Z, R, float(d["t_ns"]) if F is None else F["k"]))
     T = np.where((ph == 1) & (Z > 0), np.nan, T)
     return X, Z, R, ph, T
 
@@ -95,7 +96,9 @@ def plume(ax, d, F, DP, W, z0, z1, h, stream):
     xs = np.arange(-W + h / 2, W, h); zs = np.arange(z0 + h / 2, z1, h); ext = [-W, W, z0, z1]
     X, Z, R, ph, T = full_T(d, F, xs, zs, DP)
     left = X < 0
-    ax.imshow(np.where(left | (Z < 0), np.where(np.isnan(T), 293, T), np.nan), origin="lower", extent=ext, cmap=CM_T, norm=NT, interpolation="bilinear")
+    ax.imshow(np.where(left | (Z < 0), T, np.nan), origin="lower", extent=ext, cmap=CM_T, norm=NT, interpolation="bilinear")
+    lq = np.zeros(ph.shape + (4,)); lq[..., :3] = matplotlib.colors.to_rgb(CU); lq[..., 3] = (ph == 1) & (Z > 0)
+    ax.imshow(lq, origin="lower", extent=ext, interpolation="nearest", zorder=2.5)
     rho = sample(d, "rho", Z, R, DP)
     gz, gx = np.gradient(np.log10(rho), h, h); S = np.hypot(gz, gx)
     S = np.exp(-1.5 * S / np.percentile(S[Z > 0], 98))
@@ -138,6 +141,8 @@ def zoom(ax, d, F, DP, W, z0, z1, h=0.1):
     ax.contour(xs, zs[zs < 0], np.where(left & (ph > 0), T, np.nan)[zs < 0], levels=[TM], colors="w", linewidths=1.0, linestyles="--", zorder=5)
     q = 14; sl = (slice(None, None, q),) * 2
     Rg, Zg = np.meshgrid(F["r"], F["z"]); m = (f[sl] > 0.6) & (Zg[sl] < z1) & (Rg[sl] < W)
+    xt, zt_ = Rg[sl] + F["ur"][sl] / 45, Zg[sl] + F["uz"][sl] / 45
+    m &= (xt > 0) & (xt < W) & (zt_ < z1) & (zt_ > z0)
     ax.quiver(Rg[sl][m], Zg[sl][m], F["ur"][sl][m], F["uz"][sl][m], color="#0b5d4b", scale=45, scale_units="xy", angles="xy", width=0.0028, zorder=6)
     ax.axvline(0, color="k", lw=0.5); ax.set_xlim(-W, W); ax.set_ylim(z0, z1); ax.set_aspect("equal")
     return pc
@@ -145,7 +150,7 @@ def zoom(ax, d, F, DP, W, z0, z1, h=0.1):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--run", default="X_L13_mC"); ap.add_argument("--out", required=True)
-    ap.add_argument("--times", default="230,330,530"); ap.add_argument("--dpi", type=int, default=200); a = ap.parse_args()
+    ap.add_argument("--times", default="180,230,330"); ap.add_argument("--dpi", type=int, default=200); a = ap.parse_args()
     dirs = [REPO / "results/T123/vof" / a.run, REPO / "results/T114/trigger-d/vof" / a.run, REPO / "results/T114/trigger-c/vof" / a.run]
     allf = [H.load_field(f) for d in dirs for f in sorted(d.glob("field_*.npz")) if "wide" not in f.stem]
     def fld(k):
@@ -168,18 +173,18 @@ def main():
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.linewidth": 0.8, "xtick.direction": "in", "ytick.direction": "in"})
     fig = plt.figure(figsize=(16, 13.4), facecolor="w")
     lab = lambda ax, s, t="": ax.set_title(f"$\\bf{{{s}}}$  {t}", loc="left", fontsize=10.5)
-    F = fld(230); d = gas(228); DP = DPf(230)
+    F = fld(230); d = gas(228); DP = DPf(230); print('D_P', DP, 'crater.txt', np.interp(230, CR[:, 0], CR[:, 1]))
     # (a)
     A = fig.add_axes([0.045, 0.60, 0.50, 0.375]); W, z0, z1 = 430, -25, 480
     plume(A, d, F, DP, W, z0, z1, 1.0, True)
-    lab(A, "a", "Plume and shock wave, 200 ns"); A.set_xlabel("x (µm)"); A.set_ylabel("z (µm)")
+    lab(A, "a", f"Plume and shock wave, {int(float(d['t_ns']) - OFF + 0.5)} ns"); A.set_xlabel("x (µm)"); A.set_ylabel("z (µm)")
     A.text(-W + 14, z1 - 14, "temperature", va="top", color="w", fontsize=10); A.text(W - 14, z1 - 14, "schlieren, gas streamlines", ha="right", va="top", fontsize=10)
     A.legend(handles=[Line2D([], [], color="#12b886", ls="--", lw=1.6, label="shock front"), Line2D([], [], color="0.65", lw=1.2, label="Cu vapour boundary (white)")],
              loc="upper right", bbox_to_anchor=(1, 0.945), fontsize=8, frameon=False)
     # (b)
     B = fig.add_axes([0.60, 0.625, 0.385, 0.35]); zb = max(-13.0, float(F["z"][0]) + 0.1); Wb, zt = 32, 30
     pc = zoom(B, d, F, DP, Wb, zb, zt)
-    lab(B, "b", "Melt pool and liquid crown, 200 ns"); B.set_xlabel("x (µm)"); B.set_ylabel("z (µm)")
+    lab(B, "b", f"Melt pool and liquid crown, {F['k'] - OFF:.0f} ns"); B.set_xlabel("x (µm)"); B.set_ylabel("z (µm)")
     B.text(0.02, 0.97, "temperature", transform=B.transAxes, va="top", color="w", fontsize=10); B.text(0.98, 0.97, "gas pressure, liquid speed", transform=B.transAxes, ha="right", va="top", fontsize=10)
     A.add_patch(Rectangle((-Wb, zb), 2 * Wb, zt - zb, fill=False, ec="#ffd43b", lw=1.6, zorder=9))
     for ya, yb in ((zt, zt), (zb, zb)):
@@ -187,22 +192,21 @@ def main():
     sm = matplotlib.cm.ScalarMappable
     def bar(rect, cm, nm, tk, tl, s, ext="neither"):
         c = fig.colorbar(sm(nm, cm), cax=fig.add_axes(rect), orientation="horizontal", extend=ext); c.set_ticks(tk); c.set_ticklabels(tl); c.minorticks_off(); c.set_label(s, fontsize=8.5, labelpad=2); c.ax.tick_params(labelsize=8)
-    bar([0.115, 0.553, 0.36, 0.010], CM_T, NT, [200, 1e3, 3e3, 1e4, 4e4], ["200", "1000", "3000", "10 000", "40 000"], "temperature (K): gas, melt pool and solid, panels a, b, d")
+    bar([0.115, 0.553, 0.36, 0.010], CM_T, NT, [200, 1e3, 3e3, 1e4, 4e4], ["200", "1000", "3000", "10 000", "≥40 000"], "temperature (K): gas, melt pool and solid, panels a, b, d", "max")
     bar([0.615, 0.553, 0.16, 0.010], CM_U, NU, [0, 100, 200, 300], ["0", "100", "200", "≥300"], "liquid speed (m/s), panels b, c", "max")
     bar([0.815, 0.553, 0.16, 0.010], pc, LogNorm(0.03, 3), [0.03, 0.1, 0.3, 1, 3], ["0.03", "0.1", "0.3", "1", "3"], "gas pressure (MPa)", "both")
     # (c)
     for i, k in enumerate(int(v) for v in a.times.split(",")):
         ax = fig.add_axes([0.045 + i * 0.317, 0.275, 0.306, 0.225])
-        im, e = L3.view(fld(k), (-62, 62), (-26, 50), 20, 0.13, 3, CM_U, NU, solid_rgb=(0.80, 0.81, 0.84), smax=420.0)
+        G3, bi = L3.bridge(fld(k)); G3, dr, info = L3.split(G3); print(k, bi, info)
+        im, e = L3.view(G3, (-48, 48), (-20, 39), 20, 0.10, 2, CM_U, NU, solid_rgb=(0.80, 0.81, 0.84), smax=260.0, drops=dr, rim=G3['rim'])
         ax.imshow(im, origin="lower", extent=e, aspect="equal"); ax.set_xticks([]); ax.set_yticks([])
-        lab(ax, "c" if i == 0 else "\\ ", ("Liquid surface (3-D view), " if i == 0 else "") + f"{k - OFF - 2:.0f} ns")
-        ax.plot([38, 58], [-22, -22], color="k", lw=2.5); ax.text(48, -20.5, "20 µm", ha="center", va="bottom", fontsize=8.5)
+        lab(ax, "c" if i == 0 else "\\ ", ("Ejected liquid (3-D reconstruction), " if i == 0 else "") + f"{k - OFF:.0f} ns")
+        ax.plot([25, 45], [-17, -17], color="k", lw=2.5); ax.text(35, -16, "20 µm", ha="center", va="bottom", fontsize=8.5)
     # (d)
-    for i, (tt, kk) in enumerate(((150, 180), (210, 230), (330, 330), (500, 530))):
+    for i, tt in enumerate((150, 210, 330, 500)):
         ax = fig.add_axes([0.045 + i * 0.118, 0.04, 0.114, 0.19])
-        try: Fk = fld(kk)
-        except FileNotFoundError: Fk = F
-        plume(ax, gas(tt + OFF), Fk, DPf(kk), 430, 0, 660, 2.0, False)
+        dk = gas(tt + OFF); plume(ax, dk, None, float(np.interp(float(dk["t_ns"]), CR[:, 0], CR[:, 1])), 430, 0, 660, 2.0, False)
         ax.text(0.04, 0.96, f"{tt} ns", transform=ax.transAxes, va="top", color="w", fontsize=10); ax.set_xticks([-300, 0, 300]); ax.tick_params(labelsize=8)
         if i: ax.set_yticklabels([])
         else: ax.set_ylabel("z (µm)"); lab(ax, "d", "Evolution of plume and shock wave")

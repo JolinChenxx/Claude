@@ -2608,3 +2608,11 @@ The user asked why it15 has two loads (X and F) and for a plan to converge the c
 - **Unaffected:** it15, it16, all it17 branches, T084 gains, P2-SR decisions, T089, T120. All use the zero-height table.
 - **Same-geometry sensitivity that remains valid**, in units of the it15 defect: round-off 0.02-0.05 (trans) and 0.03-0.035 (pwall); eps vs eps13 0.05 and 0.095.
 - **Proposal:** docs/CONVERGENCE_PLAN_1222.md, step-synchronous target-hydro coupling. No hydro launched; it waits for the user's approval, then PREREG and astra review. The general automation pause stays in force.
+
+## 2026-12-22 17:00 +08:00: overview figure v7; panel (c) is an illustrative 3-D reconstruction
+
+User requests: no blank or annotated region near the axis, temperature in the melt pool, spatter drawn as a continuous liquid surface that looks like molten copper.
+- **Finding.** In the L13 fields the median thickness of liquid fragments above the face is about 2 cells (0.125 um): the sheet ruptures at the grid size. The computed rupture is therefore not a physical result.
+- **Rendering (scripts/liquid3d.py).** Gaps up to 2 um are closed (adds 8-22 % of the liquid volume), detached rings become Rayleigh-Plateau droplets of equal total volume, and the crown edge gets an imposed azimuthal modulation. The azimuthal structure is not computed; title and caption say "reconstruction". No number may be read from (c).
+- **astra 1222-C on the first v7: NO-GO.** Fixed: actual snapshot times, (d) gas only, no 293 K substitute for liquid, caption wording, arrows.
+- **T123.** A1 (reference, dump 11) and A2 (provisional, dump 48) run on the extended tables. The v7 gas is still the archived T100 set, limited at 200 K.
