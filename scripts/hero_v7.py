@@ -177,7 +177,7 @@ def main():
     # (a)
     A = fig.add_axes([0.045, 0.60, 0.50, 0.375]); W, z0, z1 = 430, -25, 480
     plume(A, d, F, DP, W, z0, z1, 1.0, True)
-    lab(A, "a", f"Plume and shock wave, {int(float(d['t_ns']) - OFF + 0.5)} ns"); A.set_xlabel("x (µm)"); A.set_ylabel("z (µm)")
+    lab(A, "a", f"Plume and shock wave, {int(float(d['t_ns']) - OFF + 0.51)} ns"); A.set_xlabel("x (µm)"); A.set_ylabel("z (µm)")
     A.text(-W + 14, z1 - 14, "temperature", va="top", color="w", fontsize=10); A.text(W - 14, z1 - 14, "schlieren, gas streamlines", ha="right", va="top", fontsize=10)
     A.legend(handles=[Line2D([], [], color="#12b886", ls="--", lw=1.6, label="shock front"), Line2D([], [], color="0.65", lw=1.2, label="Cu vapour boundary (white)")],
              loc="upper right", bbox_to_anchor=(1, 0.945), fontsize=8, frameon=False)

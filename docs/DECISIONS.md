@@ -2609,7 +2609,7 @@ The user asked why it15 has two loads (X and F) and for a plan to converge the c
 - **Same-geometry sensitivity that remains valid**, in units of the it15 defect: round-off 0.02-0.05 (trans) and 0.03-0.035 (pwall); eps vs eps13 0.05 and 0.095.
 - **Proposal:** docs/CONVERGENCE_PLAN_1222.md, step-synchronous target-hydro coupling. No hydro launched; it waits for the user's approval, then PREREG and astra review. The general automation pause stays in force.
 
-## 2026-12-22 17:00 +08:00: overview figure v7; panel (c) is an illustrative 3-D reconstruction
+## 2026-12-22 16:47 +08:00: overview figure v7; panel (c) is an illustrative 3-D reconstruction
 
 User requests: no blank or annotated region near the axis, temperature in the melt pool, spatter drawn as a continuous liquid surface that looks like molten copper.
 - **Finding.** In the L13 fields the median thickness of liquid fragments above the face is about 2 cells (0.125 um): the sheet ruptures at the grid size. The computed rupture is therefore not a physical result.
