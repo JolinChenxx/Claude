@@ -2599,3 +2599,12 @@ At the user's request, all automation is paused until they have talked with thei
 - X_L13_mC is complete (800 ns).
 - Figure package: results/FIGURE_PACKAGE_1222/ (README with ordered figures, captions and explanations).
 - Low-fluence placement (main text or SI) is pending the user's discussion with their supervisor.
+
+## 2026-12-22 16:00 +08:00: T122: the T083 sensitivity result is geometry-confounded; convergence plan drafted
+
+The user asked why it15 has two loads (X and F) and for a plan to converge the coupling.
+- **Finding (results/T122).** T083 eps and eps13 were staged with a nonzero crown table (max 160 um); it15 has zero height. Dumps confirm the wall was active in eps.
+- **Withdrawn:** the 2^-10 / 2^-13 hypersensitivity reading against it15, and the T088 A8 "floor" built on it (entries of 12-12 15:20, 17:50 and 18:10).
+- **Unaffected:** it15, it16, all it17 branches, T084 gains, P2-SR decisions, T089, T120. All use the zero-height table.
+- **Same-geometry sensitivity that remains valid**, in units of the it15 defect: round-off 0.02-0.05 (trans) and 0.03-0.035 (pwall); eps vs eps13 0.05 and 0.095.
+- **Proposal:** docs/CONVERGENCE_PLAN_1222.md, step-synchronous target-hydro coupling. No hydro launched; it waits for the user's approval, then PREREG and astra review. The general automation pause stays in force.
