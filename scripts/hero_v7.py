@@ -27,6 +27,7 @@ import liquid3d as L3
 
 REPO = Path(__file__).resolve().parents[1]
 OFF = 28.0
+RM = 9.565   # um, melt radius of the VOF pool geometry (spatter/crown.c)
 TM = 1357.77
 CM_T = LinearSegmentedColormap.from_list("coldhot", ["#2c4a8c", "#4b6fae", "#6a5aa8", "#93348f", "#c93a5e", "#ee6a35", "#fbae38", "#fdf3a8"])
 NT = LogNorm(150, 4e4)
@@ -152,7 +153,12 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--run", default="X_L13_mC"); ap.add_argument("--out", required=True)
     ap.add_argument("--times", default="180,230,330"); ap.add_argument("--dpi", type=int, default=200); a = ap.parse_args()
     dirs = [REPO / "results/T123/vof" / a.run, REPO / "results/T114/trigger-d/vof" / a.run, REPO / "results/T114/trigger-c/vof" / a.run]
-    allf = [H.load_field(f) for d in dirs for f in sorted(d.glob("field_*.npz")) if "wide" not in f.stem]
+    def load(f):
+        """restore the solid below the face outside the melt radius: raster interpolation leaves a few false liquid samples there."""
+        F = H.load_field(f); bad = (F["z"][:, None] < 0) & (F["r"][None] >= RM) & (F["solid"] <= 0.5)
+        if bad.any(): print("solid restored:", f.parent.name, f.stem, int(bad.sum()), "samples, of which f > 0.5:", int((bad & (F["f"] > 0.5)).sum()))
+        F["solid"] = np.where(bad, 1.0, F["solid"]); return F
+    allf = [load(f) for d in dirs for f in sorted(d.glob("field_*.npz")) if "wide" not in f.stem]
     def fld(k):
         """field whose ACTUAL time (t_solver_ns, not the file name) is k; 0.0625 um data laid over the deeper 0.125 um raster."""
         c = [F for F in allf if abs(F["k"] - k) < 0.6]
@@ -177,7 +183,7 @@ def main():
     # (a)
     A = fig.add_axes([0.045, 0.60, 0.50, 0.375]); W, z0, z1 = 430, -25, 480
     plume(A, d, F, DP, W, z0, z1, 1.0, True)
-    lab(A, "a", f"Plume and shock wave, {int(float(d['t_ns']) - OFF + 0.51)} ns"); A.set_xlabel("x (µm)"); A.set_ylabel("z (µm)")
+    lab(A, "a", f"Plume and shock wave, {float(d['t_ns']) - OFF:.1f} ns"); A.set_xlabel("x (µm)"); A.set_ylabel("z (µm)")
     A.text(-W + 14, z1 - 14, "temperature", va="top", color="w", fontsize=10); A.text(W - 14, z1 - 14, "schlieren, gas streamlines", ha="right", va="top", fontsize=10)
     A.legend(handles=[Line2D([], [], color="#12b886", ls="--", lw=1.6, label="shock front"), Line2D([], [], color="0.65", lw=1.2, label="Cu vapour boundary (white)")],
              loc="upper right", bbox_to_anchor=(1, 0.945), fontsize=8, frameon=False)
@@ -201,13 +207,13 @@ def main():
         G3, bi = L3.bridge(fld(k)); G3, dr, info = L3.split(G3); print(k, bi, info)
         im, e = L3.view(G3, (-48, 48), (-20, 39), 20, 0.10, 2, CM_U, NU, solid_rgb=(0.80, 0.81, 0.84), smax=260.0, drops=dr, rim=G3['rim'])
         ax.imshow(im, origin="lower", extent=e, aspect="equal"); ax.set_xticks([]); ax.set_yticks([])
-        lab(ax, "c" if i == 0 else "\\ ", ("Ejected liquid (3-D reconstruction), " if i == 0 else "") + f"{k - OFF:.0f} ns")
+        lab(ax, "c" if i == 0 else "\\ ", ("Ejected liquid, illustrative 3-D reconstruction, " if i == 0 else "") + f"{k - OFF:.0f} ns")
         ax.plot([25, 45], [-17, -17], color="k", lw=2.5); ax.text(35, -16, "20 µm", ha="center", va="bottom", fontsize=8.5)
     # (d)
     for i, tt in enumerate((150, 210, 330, 500)):
         ax = fig.add_axes([0.045 + i * 0.118, 0.04, 0.114, 0.19])
         dk = gas(tt + OFF); plume(ax, dk, None, float(np.interp(float(dk["t_ns"]), CR[:, 0], CR[:, 1])), 430, 0, 660, 2.0, False)
-        ax.text(0.04, 0.96, f"{tt} ns", transform=ax.transAxes, va="top", color="w", fontsize=10); ax.set_xticks([-300, 0, 300]); ax.tick_params(labelsize=8)
+        ax.text(0.04, 0.96, f"{float(dk['t_ns']) - OFF:.1f} ns", transform=ax.transAxes, va="top", color="w", fontsize=10); ax.set_xticks([-300, 0, 300]); ax.tick_params(labelsize=8)
         if i: ax.set_yticklabels([])
         else: ax.set_ylabel("z (µm)"); lab(ax, "d", "Evolution of plume and shock wave")
         ax.set_xlabel("x (µm)")

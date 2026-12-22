@@ -10,7 +10,7 @@ from numba import njit, prange
 
 
 @njit(parallel=True, fastmath=True, cache=True)
-def cast(f, sol, dist, spd, r0, z0, h, xs, vs, elev, ds, smax, G, dG, Rp):
+def cast(f, sol, dist, spd, r0, z0, h, xs, vs, elev, ds, smax, G, dG, Rp, skip):
     nv, nx = len(vs), len(xs)
     nz, nr = f.shape
     out = np.zeros((nv, nx)); val = np.zeros((nv, nx)); sh = np.zeros((nv, nx)); sp = np.zeros((nv, nx)); dep = np.full((nv, nx), 1e9)
@@ -29,7 +29,7 @@ def cast(f, sol, dist, spd, r0, z0, h, xs, vs, elev, ds, smax, G, dG, Rp):
             while s < smax:
                 y = s * ce + v * se
                 z = -s * se + v * ce
-                s += ds
+                sh_ = s; s += ds
                 r = np.sqrt(x * x + y * y)
                 if z > ztop: s += (z - ztop) / se; continue          # above the raster (stretched)
                 if r > rtop and z > 0.5 and y < 0: s += max(0.5 * (r - rtop), 0.0); continue
@@ -45,12 +45,12 @@ def cast(f, sol, dist, spd, r0, z0, h, xs, vs, elev, ds, smax, G, dG, Rp):
                 if j < 0: j = 0
                 if i < 0 or i >= nz or j >= nr:
                     if z < 0.0 and i >= 0 and j >= nr:
-                        out[a, b] = 2; sh[a, b] = 0.38 + 0.62 * lz; dep[a, b] = s; break
+                        out[a, b] = 2; sh[a, b] = 0.38 + 0.62 * lz; dep[a, b] = sh_; break
                     if i < 0: break
                     continue
                 liq = f[i, j] > 0.5; so = sol[i, j] > 0.5
                 if not (liq or so):
-                    s += max(0.35 * dist[i, j] - 2 * ds, 0.0)   # 0.35: safety for the azimuthal stretching
+                    if skip > 0 and dist[i, j] > 1.5: s += skip * (dist[i, j] - 1.0)   # fixed fine step within 1.5 um of any liquid
                     continue
                 q = f if liq else sol
                 w = 3
@@ -74,12 +74,12 @@ def cast(f, sol, dist, spd, r0, z0, h, xs, vs, elev, ds, smax, G, dG, Rp):
                 out[a, b] = 1 if liq else 2
                 sh[a, b] = 0.38 + 0.62 * dif
                 sp[a, b] = spc ** 40
-                val[a, b] = spd[i, j]; dep[a, b] = s
+                val[a, b] = spd[i, j]; dep[a, b] = sh_
                 break
     return out, val, sh, sp, dep
 
 
-def view(F, xlim, vlim, elev_deg, px, ss=2, cmap=None, norm=None, solid_rgb=(0.72, 0.73, 0.76), bg=(1, 1, 1), smax=None, drops=None, rim=None):
+def view(F, xlim, vlim, elev_deg, px, ss=2, cmap=None, norm=None, solid_rgb=(0.72, 0.73, 0.76), bg=(1, 1, 1), smax=None, drops=None, rim=None, skip=0.1, step=0.2, raw=False):
     """F: dict with z, r, f, solid, uz, ur. Returns an RGB image (origin lower) and its extent in um."""
     h = float(F["z"][1] - F["z"][0])
     f = np.where(F["solid"] > 0.5, 0.0, F["f"]).astype(np.float64)
@@ -90,7 +90,8 @@ def view(F, xlim, vlim, elev_deg, px, ss=2, cmap=None, norm=None, solid_rgb=(0.7
     from scipy import ndimage as nd
     dist = nd.distance_transform_edt(~((f > 0.5) | (F["solid"] > 0.5))) * h
     o, val, sh, sp, dep = cast(f, F["solid"].astype(np.float64), dist, spd, float(F["r"][0]), float(F["z"][0]), h, xs, vs,
-                          np.deg2rad(elev_deg), 0.5 * h, smax, *(rim or (np.ones(8), np.zeros(8), 1e9)))
+                          np.deg2rad(elev_deg), step * h, smax, *(rim or (np.ones(8), np.zeros(8), 1e9)), skip)
+    if raw: return o, dep
     if drops is not None and len(drops):
         spheres(drops, dep, o, val, sh, sp, xs[0], vs[0], xs[1] - xs[0], np.deg2rad(elev_deg))
     img = np.ones((nv, nx, 3)) * np.array(bg)
@@ -188,10 +189,9 @@ def spheres(D, s0, out, val, sh, sp, u0, v0, px, elev):
 
 # ---- sheet reconnection -----------------------------------------------------------------------------------------
 def bridge(F, gap=2.0, thick=2):
-    """Reconnect a liquid sheet that the VOF grid has cut. Returns (field, info).
+    """Join neighbouring liquid components for visual continuity. Returns (field, info).
 
-    The computed fragments of the sheet are about two cells thick, i.e. the sheet ruptures when it reaches the grid size,
-    not at a physical thickness. Fragments are joined along the shortest links (minimum spanning tree) if the gap is at
+    Many components are only one or a few samples thick, so their rupture mechanism is not resolved. Fragments are joined along the shortest links (minimum spanning tree) if the gap is at
     most `gap` um; the link is a band `thick` cells wide with linearly interpolated velocity. Added volume is reported.
     A rendering choice: it shows the sheet as unbroken, it does not predict when the real sheet ruptures."""
     from scipy import ndimage as nd
@@ -225,6 +225,7 @@ def bridge(F, gap=2.0, thick=2):
                     if ii < g.shape[0] and jj < g.shape[1] and not sol[ii, jj] and g[ii, jj] <= 0.5:
                         dV += 2 * np.pi * F["r"][jj] * h * h * (1 - g[ii, jj]); g[ii, jj] = 1.0
                         uz[ii, jj] = (1 - t) * F["uz"][p] + t * F["uz"][q]; ur[ii, jj] = (1 - t) * F["ur"][p] + t * F["ur"][q]
-    V = float((np.where(liq, f, 0) * F["r"][None, :]).sum() * 2 * np.pi * h * h)
+    vol = lambda q: float((np.where(q > 0.5, q, 0) * F["r"][None, :]).sum() * 2 * np.pi * h * h)   # same threshold before and after
+    V = vol(f); dV = vol(g) - V
     G = dict(F); G.update(f=np.where(sol, F["f"], g), uz=uz, ur=ur)
-    return G, dict(pieces=n, links=nl, V=round(V, 1), V_added=round(float(dV), 1))
+    return G, dict(pieces=n, links=nl, V=round(V, 1), V_added=round(dV, 1), pct=round(100 * dV / V, 1))

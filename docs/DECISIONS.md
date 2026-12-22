@@ -2612,7 +2612,8 @@ The user asked why it15 has two loads (X and F) and for a plan to converge the c
 ## 2026-12-22 16:47 +08:00: overview figure v7; panel (c) is an illustrative 3-D reconstruction
 
 User requests: no blank or annotated region near the axis, temperature in the melt pool, spatter drawn as a continuous liquid surface that looks like molten copper.
-- **Finding.** In the L13 fields the median thickness of liquid fragments above the face is about 2 cells (0.125 um): the sheet ruptures at the grid size. The computed rupture is therefore not a physical result.
-- **Rendering (scripts/liquid3d.py).** Gaps up to 2 um are closed (adds 8-22 % of the liquid volume), detached rings become Rayleigh-Plateau droplets of equal total volume, and the crown edge gets an imposed azimuthal modulation. The azimuthal structure is not computed; title and caption say "reconstruction". No number may be read from (c).
+- **Resolution.** Many liquid components above the face are only one or a few samples thick, so the L13 fields do not resolve how the sheet ruptures. This does not show that the rupture is numerical (astra 1222-D).
+- **Rendering (scripts/liquid3d.py).** Gaps up to 2 um are closed (thresholded volume +8 to +23 %), detached rings become Rayleigh-Plateau droplets, and the crown edge gets an imposed azimuthal modulation. The rendered geometry is not volume-conserving. The azimuthal structure is not computed; title and caption say "illustrative". No number may be read from (c).
 - **astra 1222-C on the first v7: NO-GO.** Fixed: actual snapshot times, (d) gas only, no 293 K substitute for liquid, caption wording, arrows.
+- **astra 1222-D: NO-GO as rendered, GO once fixed.** Fixed: false liquid ring at r = 63 um (raster interpolation below the face), bridge volume accounting, ray-march step, one-decimal time labels, wording.
 - **T123.** A1 (reference, dump 11) and A2 (provisional, dump 48) run on the extended tables. The v7 gas is still the archived T100 set, limited at 200 K.
