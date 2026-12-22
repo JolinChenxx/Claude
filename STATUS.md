@@ -1,4 +1,6 @@
-﻿[2026-12-22 17:03:20 +08:00] T123 A1 MPI 12284 and A2 provisional MPI 34220 active. A2 complete through 222.49 ns. Its 178 ns export passed the T100 schema check. T119 combined legal straddle, no-receiver, fifth-cover and short native split checks passed. Late-source smoke is active. No 46 ns or 800 ns two-way gates launched.
+﻿[2026-12-22 17:34:55 +08:00] T123 A1b MPI 21368 on 16 x 1, A2b provisional MPI 3208 on 32 x 1. A2b passed 328 ns; the 278 and 328 exports are on ws. T119 integrated folds and combined H.1 fixtures archived. Dump 14 combined cuts and reference 16-rank exact phase checks passed. Reference 15 MPI 72116 and combined observer 15 MPI 39260 active. 46 ns and 800 ns two-way gates held.
+
+[2026-12-22 17:03:20 +08:00] T123 A1 MPI 12284 and A2 provisional MPI 34220 active. A2 complete through 222.49 ns. Its 178 ns export passed the T100 schema check. T119 combined legal straddle, no-receiver, fifth-cover and short native split checks passed. Late-source smoke is active. No 46 ns or 800 ns two-way gates launched.
 
 [2026-12-22 07:10:30 +08:00] T121 1222-B at 9d30e630. Checked captions and descriptive Fig. 4d1 overlay. T120 continuation paused, T119 active pair passed per latest report. Assigned review only, no jobs changed.
 
@@ -65,5 +67,3 @@ Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x
 [2026-12-22 05:31:58 +08:00] T117 X terminal verified: MPI 70180 exit 0, 90 ns at step 69949. Frames 85/86 and terminal handoff already archived.
 
 [2026-12-22 05:29:23 +08:00] T120 it2 shock pairs archived, imaging 37/121 (collector 25384). Mode C smoke gates passed; F L12/L11 39511/39550 and X L12/L11 39532/39578 running. T119 heavy work deferred.
-
-[2026-12-22 05:23:40 +08:00] T094/T098 read-only snapshot. T094 range: eight at 800 ns with exit 0, both F_L12 attempts at 195 ns with exit 134. T095: F_L13 at 632 ns, Rsl PID 1202, 862 u.x warning lines. The other five logged 800 ns and had no matching process. Scheduled pass scoped to progress reporting.
