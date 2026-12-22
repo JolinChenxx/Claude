@@ -1,0 +1,26 @@
+{
+  "r01": {
+    "counts": {
+      "PE-m_gas": 3,
+      "par_W": 3,
+      "par_ev": 3
+    },
+    "sha256": "2f10630f39ddc82f8e1b9b780672481eb8935b9d815a66be2ce8bd1c6008866b"
+  },
+  "r15": {
+    "counts": {
+      "PE-m_gas": 3,
+      "par_W": 3,
+      "par_ev": 3
+    },
+    "sha256": "2f10630f39ddc82f8e1b9b780672481eb8935b9d815a66be2ce8bd1c6008866b"
+  },
+  "r16": {
+    "counts": {
+      "PE-m_gas": 3,
+      "par_W": 3,
+      "par_ev": 3
+    },
+    "sha256": "2f10630f39ddc82f8e1b9b780672481eb8935b9d815a66be2ce8bd1c6008866b"
+  }
+}
