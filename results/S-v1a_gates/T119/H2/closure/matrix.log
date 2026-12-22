@@ -1,0 +1,24 @@
+limited_combined_1 76712 projected=20.33/128.0
+PASS limited_combined_1: active 18, unrestricted 128, inventory cap 2
+limited_combined_16 77172 projected=35.80/128.0
+PASS limited_combined_16: active 18, unrestricted 128, inventory cap 2
+limited_combined_15 19720 projected=34.95/128.0
+PASS limited_combined_15: active 18, unrestricted 128, inventory cap 2
+limited_reference_1 68836 projected=20.59/128.0
+PASS limited_reference_1: active 18, unrestricted 128, inventory cap 2
+limited_reference_16 3928 projected=33.93/128.0
+PASS limited_reference_16: active 18, unrestricted 128, inventory cap 2
+limited_reference_15 22424 projected=34.67/128.0
+PASS limited_reference_15: active 18, unrestricted 128, inventory cap 2
+free_combined_1 77232 projected=20.90/128.0
+PASS free_combined_1: active 0, unrestricted 163, inventory cap 1
+free_combined_16 76044 projected=34.89/128.0
+PASS free_combined_16: active 0, unrestricted 163, inventory cap 1
+free_combined_15 27368 projected=34.03/128.0
+PASS free_combined_15: active 0, unrestricted 163, inventory cap 1
+free_reference_1 77328 projected=19.72/128.0
+PASS free_reference_1: active 0, unrestricted 163, inventory cap 1
+free_reference_16 34140 projected=34.70/128.0
+PASS free_reference_16: active 0, unrestricted 163, inventory cap 1
+free_reference_15 10324 projected=33.75/128.0
+PASS free_reference_15: active 0, unrestricted 163, inventory cap 1

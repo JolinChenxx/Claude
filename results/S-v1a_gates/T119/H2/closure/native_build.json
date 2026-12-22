@@ -1,0 +1,7 @@
+{
+  "pid": 68352,
+  "dll_sha256": "0ad0d8642c7411b67346ca7024e0f1747acb7451c328a8ad21df0c3f86c75264",
+  "helper_sha256": "ea049f51f8411aedfd8602d289b6f211081e22f21a5005108ff3ff3eac93bd23",
+  "tables_c_sha256": "9abf9cbdfd90bdac51a0b2a2bfa99b418548c63e0af232dafa6bc8cb90779f91",
+  "compiler_sha256": "e94eeb97ebb8e04cfc3c0aabceeb373be1bdbd2f356f01ddce9fb25032a59fa2"
+}

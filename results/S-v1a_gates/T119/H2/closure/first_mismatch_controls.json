@@ -1,0 +1,42 @@
+[
+  {
+    "table": "input",
+    "key": [
+      0,
+      0,
+      0
+    ],
+    "column": 0,
+    "first_failure": "((('eligibility', (0, 'par_W', (0, 0))), 0, 1),)"
+  },
+  {
+    "table": "limit",
+    "key": [
+      0,
+      0,
+      0
+    ],
+    "column": 7,
+    "first_failure": "((('dmd', (0, 0, 0)), '0x1.62a327d0167cdp+14', '0x1.62a327d0167cep+14'),)"
+  },
+  {
+    "table": "limit",
+    "key": [
+      0,
+      0,
+      0
+    ],
+    "column": 9,
+    "first_failure": "((('ok', (0, 0, 0)), '0x1.998d20325f201p+8', '0x1.998d20325f202p+8'),)"
+  },
+  {
+    "table": "limit",
+    "key": [
+      0,
+      0,
+      0
+    ],
+    "column": 10,
+    "first_failure": "((('sc', (0, 0, 0)), '0x1.27a3f2235f1ffp-6', '0x1.27a3f2235f200p-6'),)"
+  }
+]
