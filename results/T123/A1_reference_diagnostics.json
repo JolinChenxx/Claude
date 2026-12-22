@@ -22,6 +22,72 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "dump": 13,
+      "time_ns": 32.49912,
+      "min_temperature_K": 293.1499999999454,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 32.49912,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 14,
+      "time_ns": 34.99962,
+      "min_temperature_K": 293.1499999998528,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 34.99962,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 15,
+      "time_ns": 37.49988,
+      "min_temperature_K": 293.1499999998396,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 37.49988,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 16,
+      "time_ns": 39.99903,
+      "min_temperature_K": 293.1499999998117,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 39.99903,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 17,
+      "time_ns": 42.49897,
+      "min_temperature_K": 293.1499999998021,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 42.49897,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 18,
+      "time_ns": 44.99968,
+      "min_temperature_K": 293.1499999998072,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 44.99968,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
     }
   ],
   "max_budget_abs_diff_J": {},
