@@ -1,0 +1,37 @@
+--- combined/lip_h2_sum.h
++++ fixture/lip_h2_sum.h
+@@ -136,6 +136,27 @@
+ 
+ /* Each output lane visits increasing I. For drop_W all J slots
+    contribute to the same lane, giving the required I-outer order. */
++
++static void h2_observe(const char *site, const double *sums, int lanes)
++{
++  if (prank != 0 || !getenv("LIP_H2_AUDIT")) return;
++  static FILE *trace;
++  const char *names[] = {"PE-m_gas", "drop_W", "par_W", "par_ev"};
++  int32_t id = 0;
++  while (id < 4 && strcmp(site, names[id])) ++id;
++  if (!trace) trace = fopen("h2_terms.bin", "wb");
++  int64_t step = g_stepNumber;
++  int32_t header[] = {g_intStage, id, h2.total, h2.width, lanes};
++  size_t slots = (size_t)h2.total * h2.width;
++  if (!trace || id == 4 || fwrite(&step, 8, 1, trace) != 1 ||
++      fwrite(header, 4, 5, trace) != 5 ||
++      fwrite(h2.all, H2_SLOT, slots, trace) != slots ||
++      fwrite(sums, 8, lanes, trace) != (size_t)lanes ||
++      fflush(trace)) {
++    fprintf(stderr, "H.2 observation write failed at %s step %ld\n", site, g_stepNumber);
++    QUIT_PLUTO(1);
++  }
++}
+ static void h2_fold(const char *site, double *sums, int lanes)
+ {
+   h2_stop(site,h2.bad || (lanes!=1 && lanes!=h2.width));
+@@ -168,5 +189,6 @@
+     }
+   }
+   h2_stop(site,h2.bad);
++  h2_observe(site,sums,lanes);
+ }
+ #endif
