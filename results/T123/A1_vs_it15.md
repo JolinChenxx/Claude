@@ -11,3 +11,7 @@ A1b uses the original 16 x 1 layout and the same extended tables as A1. At the 1
 ## Same-table layout control
 
 A1 (32 x 1) and A1b (16 x 1) are bitwise identical in all ten fields through dump 14, step 8191. Their first saved difference is dump 15, step 9907 (37.49988 ns). A1b has the same saved difference from archived it15 as A1 does at dump 12. Thus the early extended-table versus archived difference is already present on the original layout. The layouts separate later. These comparisons use the same v1x9 executable, identical extended tables and the same starting dump. The layout-control CSV gives the field-by-field differences for all common complete checkpoints.
+
+## A1b crossed the failure step
+
+A1b PID 21368 logged step 17000 at 45.929 ns with no abort. Its first repair was at step 16859, stage 2, rank 1, r=8.75 um and z=1.375 um. Stage 3 then logged negative energy of -4.24e-2 in the same cell. It logged a further T_CUT_RHOE repair at 16977 and kept running. A1 on 32 x 1 logged negative energy of -5.43e-3 at that same step, stage and location, then an energy NaN and exit 1. The original run on old tables logged T_CUT_RHOE repairs at the same stage and location and continued. The two extended-table layouts both encounter the negative-energy event. The progression to NaN and abort differs with layout in this controlled comparison. These logs do not identify the specific arithmetic change causing the fatal outcome.
