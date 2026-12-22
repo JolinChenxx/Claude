@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "column": 51219,
+    "face": 22302,
+    "optical": 51030,
+    "cell": 36288,
+    "halo": 9072,
+    "source": 4725,
+    "PE": 189,
+    "dt": 68,
+    "RKL": 136,
+    "hydro": 68,
+    "reduce": 68
+  },
+  "canonical_sha256": "4dec6d98ff5582de901b34405d9cb7f857500f1006fac7fec0a38e65dfd21407"
+}

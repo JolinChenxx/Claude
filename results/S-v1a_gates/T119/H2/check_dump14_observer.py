@@ -1,5 +1,6 @@
 from collections import defaultdict
 import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
 import struct
@@ -11,6 +12,8 @@ def compare(root):
         records = defaultdict(set)
         halo = defaultdict(list)
         reductions = defaultdict(dict)
+        extrema = defaultdict(list)
+        rkl = defaultdict(lambda: defaultdict(list))
         for f in sorted(dest.glob("obs_*.log")):
             for line in f.open():
                 t = line.split()
@@ -26,6 +29,13 @@ def compare(root):
                     n = 6
                 elif t[0] == "cell":
                     n = 7 if t[1] == "pre" else 6
+                elif t[0] == "RKL":
+                    rkl[tuple(t[:3])][f.name].append(tuple(t[3:]))
+                    continue
+                elif t[:2] in (["source", "winner"], ["hydro", "winner"], ["par", "winner"]):
+                    index = {"source": 6, "hydro": 5, "par": 6}[t[0]]
+                    extrema[tuple(t[:3])].append(t[index])
+                    continue
                 elif t[0] == "halo":
                     halo[tuple(t[:5])].append((t[5] == "1", tuple(t[7:])))
                     continue
@@ -34,8 +44,20 @@ def compare(root):
                     continue
                 else:
                     continue
-                records[tuple(t[:n])].add(tuple(t[n:]))
-        assert halo and reductions
+                payload = t[n:]
+                if t[0] == "face":
+                    # The first two words per field are conservative scratch
+                    # copies. Halo primitives and owned U have separate keys.
+                    payload = t[6:9] + t[11::5] + t[12::5] + t[13::5]
+                records[tuple(t[:n])].add(tuple(payload))
+        assert halo and reductions and rkl and extrema
+        for key, calls in rkl.items():
+            sequences = {tuple(rows) for rows in calls.values()}
+            assert len(sequences) == 1, (dest.name, key)
+            records[key] = sequences
+        for key, rates in extrema.items():
+            maximum = max(rates, key=lambda word: struct.unpack(">d", bytes.fromhex(word))[0])
+            records[key].add((maximum,))
         for key, copies in halo.items():
             owner = [words for owned, words in copies if owned]
             assert len(owner) == 1 and all(words == owner[0] for _, words in copies), (dest.name, key)
@@ -63,7 +85,7 @@ def compare(root):
     misses = [key for key in keys if a.get(key) != b.get(key)]
     if misses:
         def order(key):
-            idx = 2 if key[0] in ("column", "source", "PE", "reduce") or key[:2] == ("cell", "pre") else 1
+            idx = 2 if key[0] in ("column", "source", "PE", "reduce", "RKL", "hydro", "par") or key[:2] == ("cell", "pre") else 1
             return int(key[idx]), key
         key = min(misses, key=order)
         failure = dict(key=key, value16=sorted(a.get(key, ())), value15=sorted(b.get(key, ())))
@@ -72,8 +94,17 @@ def compare(root):
     counts = defaultdict(int)
     for k in keys:
         counts[k[0]] += 1
-    (root / "verified_observer.json").write_text(json.dumps(counts, indent=2))
-    print(json.dumps(counts), flush=True)
+    digest = sha256()
+    for key in sorted(keys):
+        digest.update(json.dumps([key, sorted(a[key])], separators=(",", ":")).encode("ascii"))
+        digest.update(b"\n")
+    result = dict(counts=counts, canonical_sha256=digest.hexdigest())
+    (root / "verified_observer.json").write_text(json.dumps(result, indent=2))
+    print(json.dumps(result), flush=True)
 
 if __name__ == "__main__":
     compare(Path(sys.argv[1]))
+
+
+
+
