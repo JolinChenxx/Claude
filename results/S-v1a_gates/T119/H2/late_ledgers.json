@@ -1,0 +1,184 @@
+{
+  "v1j": {
+    "r01": {
+      "owner_count": 1,
+      "committed_calls": 15,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 1.0333515883368784e-11,
+        "cu": 2.982819419629961e-12,
+        "pr": 4.560584477598179e-09,
+        "pz": 8.224713054970606e-09,
+        "energy": 1.3157630714054621e-11
+      },
+      "gas_drop_mass_kg": 1.0528332185407262e-14
+    },
+    "r15": {
+      "owner_count": 15,
+      "committed_calls": 15,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 1.0332895754591328e-11,
+        "cu": 2.9829227744262097e-12,
+        "pr": 4.560585805238473e-09,
+        "pz": 8.224714203927044e-09,
+        "energy": 1.315717447556725e-11
+      },
+      "gas_drop_mass_kg": 1.0528332185407259e-14
+    },
+    "r16": {
+      "owner_count": 16,
+      "committed_calls": 15,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 1.0333102464183815e-11,
+        "cu": 2.983129484018699e-12,
+        "pr": 4.560585639283436e-09,
+        "pz": 8.224713711517142e-09,
+        "energy": 1.3157985566211431e-11
+      },
+      "gas_drop_mass_kg": 1.0528332185407264e-14
+    }
+  },
+  "v1q": {
+    "r01": {
+      "owner_count": 1,
+      "committed_calls": 44,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 1.0753040181467022e-10,
+        "cu": 1.2336267507950418e-10,
+        "pr": 5.810503362928209e-08,
+        "pz": 1.789771536076316e-07,
+        "energy": 4.687174839714555e-10
+      },
+      "gas_drop_mass_kg": 1.0159118679070375e-14
+    },
+    "r15": {
+      "owner_count": 15,
+      "committed_calls": 44,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 1.075299269381688e-10,
+        "cu": 1.233621993813821e-10,
+        "pr": 5.8105034497788386e-08,
+        "pz": 1.7897715295865976e-07,
+        "energy": 4.68710881822691e-10
+      },
+      "gas_drop_mass_kg": 1.0159118679070375e-14
+    },
+    "r16": {
+      "owner_count": 16,
+      "committed_calls": 44,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 1.075299269381688e-10,
+        "cu": 1.233621993813821e-10,
+        "pr": 5.8105034497788386e-08,
+        "pz": 1.7897715312090273e-07,
+        "energy": 4.687116153947757e-10
+      },
+      "gas_drop_mass_kg": 1.0159118679070375e-14
+    }
+  },
+  "v1r": {
+    "r01": {
+      "owner_count": 1,
+      "committed_calls": 5,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 7.213601950861714e-12,
+        "cu": 1.1981205685492575e-12,
+        "pr": 4.037705084489112e-10,
+        "pz": 2.015867958751478e-09,
+        "energy": 7.715507663353868e-12
+      },
+      "gas_drop_mass_kg": 1.887852763862379e-22,
+      "launched_kg": 1.0528332185e-14,
+      "evaporated_kg": 1.8878527639e-22,
+      "airborne_kg": 1.0528331997e-14,
+      "evaporation_vs_gas_kg": 3.762099140145682e-33,
+      "airborne_closure_kg": -7.852763212676875e-25
+    },
+    "r15": {
+      "owner_count": 15,
+      "committed_calls": 5,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 7.213815500557561e-12,
+        "cu": 1.1978002440054873e-12,
+        "pr": 4.0377210976761093e-10,
+        "pz": 2.0158674963059942e-09,
+        "energy": 7.714994363839301e-12
+      },
+      "gas_drop_mass_kg": 1.887852763862379e-22,
+      "launched_kg": 1.0528332185e-14,
+      "evaporated_kg": 1.8878527639e-22,
+      "airborne_kg": 1.0528331997e-14,
+      "evaporation_vs_gas_kg": 3.762099140145682e-33,
+      "airborne_closure_kg": -7.852763212676875e-25
+    },
+    "r16": {
+      "owner_count": 16,
+      "committed_calls": 5,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 7.213922275405483e-12,
+        "cu": 1.1978002440054869e-12,
+        "pr": 4.037729104269607e-10,
+        "pz": 2.015867380694623e-09,
+        "energy": 7.714789044033469e-12
+      },
+      "gas_drop_mass_kg": 1.887852763862379e-22,
+      "launched_kg": 1.0528332185e-14,
+      "evaporated_kg": 1.8878527639e-22,
+      "airborne_kg": 1.0528331997e-14,
+      "evaporation_vs_gas_kg": 3.762099140145682e-33,
+      "airborne_closure_kg": -7.852763212676875e-25
+    }
+  },
+  "v1r_covered": {
+    "r01": {
+      "owner_count": 1,
+      "committed_calls": 3,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 1.3150670292838366e-12,
+        "cu": 5.263240788461967e-13,
+        "pr": 2.63914677481768e-10,
+        "pz": 4.4786578815544983e-10,
+        "energy": 5.74579095854119e-13
+      },
+      "gas_drop_mass_kg": 1.8655811391831028e-22,
+      "launched_kg": 1.0528332185e-14,
+      "evaporated_kg": 1.8655811392e-22,
+      "airborne_kg": 1.0528331999e-14,
+      "evaporation_vs_gas_kg": 1.6897261095330054e-33,
+      "airborne_closure_kg": -5.581143572784345e-25
+    },
+    "r15": {
+      "owner_count": 15,
+      "committed_calls": 3,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 1.3153631822011393e-12,
+        "cu": 5.264258823430722e-13,
+        "pr": 2.6391478859854414e-10,
+        "pz": 4.478655803958126e-10,
+        "energy": 5.767027209874369e-13
+      },
+      "gas_drop_mass_kg": 1.8655811391831023e-22,
+      "launched_kg": 1.0528332185e-14,
+      "evaporated_kg": 1.8655811392e-22,
+      "airborne_kg": 1.0528331999e-14,
+      "evaporation_vs_gas_kg": 1.6897731293070383e-33,
+      "airborne_closure_kg": -5.581143572784345e-25
+    },
+    "r16": {
+      "owner_count": 16,
+      "committed_calls": 3,
+      "max_residual_scaled_by_transfer_gross": {
+        "mass": 1.3153631822011395e-12,
+        "cu": 5.264258823430722e-13,
+        "pr": 2.639140107811106e-10,
+        "pz": 4.478647493572632e-10,
+        "energy": 5.76471892168598e-13
+      },
+      "gas_drop_mass_kg": 1.8655811391831023e-22,
+      "launched_kg": 1.0528332185e-14,
+      "evaporated_kg": 1.8655811392e-22,
+      "airborne_kg": 1.0528331999e-14,
+      "evaporation_vs_gas_kg": 1.6897731293070383e-33,
+      "airborne_closure_kg": -5.581143572784345e-25
+    }
+  }
+}
