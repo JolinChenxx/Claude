@@ -7,3 +7,7 @@ The original it15 first logged a T_CUT_RHOE repair at step 4155, stage 3, rank 1
 The 32 x 1 A1 logged no T_CUT_RHOE repairs before its exit 1. Its first explicit energy failure was rank 2, step 16859, stage 3, at r=8.75 um and z=1.375 um, with E = -5.43e-3 in solver units, followed by an energy NaN. The shared step and cell establish that the older run encountered a repair trigger there too. A1 changes both layout and tables relative to it15, so this comparison alone cannot isolate the cause of the abort.
 
 A1b uses the original 16 x 1 layout and the same extended tables as A1. At the 17:58 +08 check, its latest complete dump was 42.49897 ns, measured 22.68 ns/hour from launch to that dump. It had logged no repair or negative-energy event, and had yet to reach step 16859. A2b was at 534.9776 ns, measured 445.28 ns/hour by the same convention. Its 278, 328, 358 and 528 ns frames are in gas/A2_provisional. The 788 ns frame will use that directory too.
+
+## Same-table layout control
+
+A1 (32 x 1) and A1b (16 x 1) are bitwise identical in all ten fields through dump 14, step 8191. Their first saved difference is dump 15, step 9907 (37.49988 ns). A1b has the same saved difference from archived it15 as A1 does at dump 12. Thus the early extended-table versus archived difference is already present on the original layout. The layouts separate later. These comparisons use the same v1x9 executable, identical extended tables and the same starting dump. The layout-control CSV gives the field-by-field differences for all common complete checkpoints.

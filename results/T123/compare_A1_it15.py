@@ -46,6 +46,24 @@ for i in range(11,19):
 out=Path("results/T123")
 with (out/"A1_vs_it15_fields.csv").open("w",newline="") as f:
     writer=csv.DictWriter(f,rows[0].keys());writer.writeheader();writer.writerows(rows)
+control=trial.with_name("A1b_reference")
+c=index(control)
+layout_rows=[]
+for i in range(11,19):
+    name=f"data.{i:04d}.dbl"
+    path=control/name
+    if i not in c or not path.is_file() or path.stat().st_size!=(trial/name).stat().st_size:
+        continue
+    assert b[i][3:]==c[i][3:]
+    old,new=[np.fromfile(p/name,dtype="<f8").reshape(len(b[i][6:]),-1) for p in (trial,control)]
+    for field,x,y in zip(b[i][6:],old,new):
+        delta=y-x
+        base_norm=np.linalg.norm(x)
+        layout_rows.append(dict(dump=i,step=int(b[i][3]),time_ns=float(b[i][1]),field=field,
+            unequal_bits=int(np.count_nonzero(x.view("<u8")!=y.view("<u8"))),
+            max_abs=float(np.max(np.abs(delta))),relative_l2=float(np.linalg.norm(delta)/base_norm) if base_norm else None))
+with (out/"A1_vs_A1b_fields.csv").open("w",newline="") as f:
+    writer=csv.DictWriter(f,layout_rows[0].keys());writer.writeheader();writer.writerows(layout_rows)
 summary={"log_scope":"Each rank prefix before its step 18000 report, or to EOF for terminal A1."}
 for name,folder in (("it15",base),("A1",trial),("A1b",trial.with_name("A1b_reference"))):
     found=events(folder)
@@ -55,6 +73,7 @@ summary["first_saved_mismatch"]=next((r for r in rows if r["unequal_bits"]),None
 print(summary["first_saved_mismatch"])
 for name in ("it15","A1"):
     print(name,{k:(v["first"],len(v["near_16859"])) for k,v in summary[name].items()})
+
 
 
 
