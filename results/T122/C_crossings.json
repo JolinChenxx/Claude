@@ -1,0 +1,1871 @@
+{
+  "eps": {
+    "E_gas_abs": {
+      "0.001": {
+        "t": 28.99992,
+        "base": 1.8639465394e-06,
+        "child": 1.8658137165016885e-06,
+        "rel": 0.001001733183983615,
+        "it15_input_context": {
+          "target_row_ns": 28.950000000000003,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 50595.15372782619,
+          "Ts_min": 293.1553561642847,
+          "crater_depth_um": 0.78455514,
+          "crater_radius_um": 6.575845869999998,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 28.950000000000003,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 50632.77140276658,
+          "Ts_min": 293.1553561642847,
+          "crater_depth_um": 0.78455514,
+          "crater_radius_um": 6.575845869999998,
+          "crown_height_um": 0.24997999999999987,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 31.49902,
+        "base": 4.3987370164e-06,
+        "child": 4.455824740061317e-06,
+        "rel": 0.01297820793752262,
+        "it15_input_context": {
+          "target_row_ns": 31.450000000000006,
+          "pe_active_ring_ids": [
+            2,
+            4
+          ],
+          "pe_flux_max": 424062.75993325934,
+          "Ts_min": 293.1560916936172,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 31.450000000000006,
+          "pe_active_ring_ids": [
+            2,
+            4
+          ],
+          "pe_flux_max": 424692.3641591674,
+          "Ts_min": 293.15609169474163,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.8747550000000004,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 33.49939,
+        "base": 7.6734900476e-06,
+        "child": 8.09159125036574e-06,
+        "rel": 0.05448644621576169,
+        "it15_input_context": {
+          "target_row_ns": 33.45,
+          "pe_active_ring_ids": [
+            4
+          ],
+          "pe_flux_max": 13382.277614981225,
+          "Ts_min": 293.1566951785127,
+          "crater_depth_um": 0.9224231844999998,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 33.45,
+          "pe_active_ring_ids": [
+            4
+          ],
+          "pe_flux_max": 13597.025274191092,
+          "Ts_min": 293.1566951673277,
+          "crater_depth_um": 0.9224231844999998,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 1.3748474999999996,
+          "before_84p68_ns": true
+        }
+      }
+    },
+    "M_src": {
+      "0.001": {
+        "t": 29.49948,
+        "base": 1.0043557449e-14,
+        "child": 1.0030263175741359e-14,
+        "rel": 0.0013236617927609281,
+        "it15_input_context": {
+          "target_row_ns": 29.450000000000006,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 49580.4814871777,
+          "Ts_min": 293.1555002790324,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 29.450000000000006,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 49658.047535044534,
+          "Ts_min": 293.1555002790324,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.3748699999999996,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 29.99946,
+        "base": 1.2380292589e-14,
+        "child": 1.2021108599345589e-14,
+        "rel": 0.02901256065414391,
+        "it15_input_context": {
+          "target_row_ns": 29.950000000000006,
+          "pe_active_ring_ids": [
+            2,
+            3
+          ],
+          "pe_flux_max": 428318.247050603,
+          "Ts_min": 293.1556460560006,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 29.950000000000006,
+          "pe_active_ring_ids": [
+            2,
+            3
+          ],
+          "pe_flux_max": 429099.98556256905,
+          "Ts_min": 293.1556460560006,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.4998649999999998,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 43.49984,
+        "base": 7.4151923343e-14,
+        "child": 7.014077771754774e-14,
+        "rel": 0.05409361543999538,
+        "it15_input_context": {
+          "target_row_ns": 43.45000000000001,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1599275392185,
+          "crater_depth_um": 1.3167635359999998,
+          "crater_radius_um": 8.36956,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 43.45000000000001,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1599275343766,
+          "crater_depth_um": 1.3167635359999998,
+          "crater_radius_um": 8.36956,
+          "crown_height_um": 3.8749599999999997,
+          "before_84p68_ns": true
+        }
+      }
+    },
+    "M_Cu": {
+      "0.001": {
+        "t": 29.49948,
+        "base": 1.0042851224e-14,
+        "child": 1.002924902074136e-14,
+        "rel": 0.0013544164854433468,
+        "it15_input_context": {
+          "target_row_ns": 29.450000000000006,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 49580.4814871777,
+          "Ts_min": 293.1555002790324,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 29.450000000000006,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 49658.047535044534,
+          "Ts_min": 293.1555002790324,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.3748699999999996,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 29.99946,
+        "base": 1.2379586363e-14,
+        "child": 1.202009444434559e-14,
+        "rel": 0.029039089684681014,
+        "it15_input_context": {
+          "target_row_ns": 29.950000000000006,
+          "pe_active_ring_ids": [
+            2,
+            3
+          ],
+          "pe_flux_max": 428318.247050603,
+          "Ts_min": 293.1556460560006,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 29.950000000000006,
+          "pe_active_ring_ids": [
+            2,
+            3
+          ],
+          "pe_flux_max": 429099.98556256905,
+          "Ts_min": 293.1556460560006,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.4998649999999998,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 43.49984,
+        "base": 7.4151217118e-14,
+        "child": 7.013976356154825e-14,
+        "rel": 0.054098283377711165,
+        "it15_input_context": {
+          "target_row_ns": 43.45000000000001,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1599275392185,
+          "crater_depth_um": 1.3167635359999998,
+          "crater_radius_um": 8.36956,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 43.45000000000001,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1599275343766,
+          "crater_depth_um": 1.3167635359999998,
+          "crater_radius_um": 8.36956,
+          "crown_height_um": 3.8749599999999997,
+          "before_84p68_ns": true
+        }
+      }
+    },
+    "M_pe": {
+      "0.001": {
+        "t": 29.99946,
+        "base": 6.7621607831e-15,
+        "child": 6.390698753051095e-15,
+        "rel": 0.054932445702454064,
+        "it15_input_context": {
+          "target_row_ns": 29.950000000000006,
+          "pe_active_ring_ids": [
+            2,
+            3
+          ],
+          "pe_flux_max": 428318.247050603,
+          "Ts_min": 293.1556460560006,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 29.950000000000006,
+          "pe_active_ring_ids": [
+            2,
+            3
+          ],
+          "pe_flux_max": 429099.98556256905,
+          "Ts_min": 293.1556460560006,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.4998649999999998,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 29.99946,
+        "base": 6.7621607831e-15,
+        "child": 6.390698753051095e-15,
+        "rel": 0.054932445702454064,
+        "it15_input_context": {
+          "target_row_ns": 29.950000000000006,
+          "pe_active_ring_ids": [
+            2,
+            3
+          ],
+          "pe_flux_max": 428318.247050603,
+          "Ts_min": 293.1556460560006,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 29.950000000000006,
+          "pe_active_ring_ids": [
+            2,
+            3
+          ],
+          "pe_flux_max": 429099.98556256905,
+          "Ts_min": 293.1556460560006,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.4998649999999998,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 29.99946,
+        "base": 6.7621607831e-15,
+        "child": 6.390698753051095e-15,
+        "rel": 0.054932445702454064,
+        "it15_input_context": {
+          "target_row_ns": 29.950000000000006,
+          "pe_active_ring_ids": [
+            2,
+            3
+          ],
+          "pe_flux_max": 428318.247050603,
+          "Ts_min": 293.1556460560006,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 29.950000000000006,
+          "pe_active_ring_ids": [
+            2,
+            3
+          ],
+          "pe_flux_max": 429099.98556256905,
+          "Ts_min": 293.1556460560006,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.4998649999999998,
+          "before_84p68_ns": true
+        }
+      }
+    },
+    "M_drop_airborne": {
+      "0.001": {
+        "t": 87.49934,
+        "base": 7.1171239614e-14,
+        "child": 7.124487239692854e-14,
+        "rel": 0.0010345862082477605,
+        "it15_input_context": {
+          "target_row_ns": 87.45000000000002,
+          "pe_active_ring_ids": [
+            6
+          ],
+          "pe_flux_max": 10382.317180257887,
+          "Ts_min": 293.16492744477114,
+          "crater_depth_um": 2.8870213455,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 87.45000000000002,
+          "pe_active_ring_ids": [
+            6
+          ],
+          "pe_flux_max": 10422.177631335542,
+          "Ts_min": 293.16492745275843,
+          "crater_depth_um": 2.8870213455,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 6.2374835,
+          "before_84p68_ns": false
+        }
+      },
+      "0.01": null,
+      "0.05": null
+    },
+    "trans_inner_ring": {
+      "0.001": {
+        "t": 26.49888,
+        "base": 0.3311236,
+        "child": 0.3286943903364948,
+        "rel": 0.0073362625421602035,
+        "it15_input_context": {
+          "target_row_ns": 26.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 185754.1668148922,
+          "Ts_min": 293.15466209448084,
+          "crater_depth_um": 0.581333192,
+          "crater_radius_um": 5.97826,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 26.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 186871.37638849101,
+          "Ts_min": 293.15466209448084,
+          "crater_depth_um": 0.581333192,
+          "crater_radius_um": 5.97826,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 30.49999,
+        "base": 0.001373533,
+        "child": 0.0016230047007500168,
+        "rel": 0.1816277444735706,
+        "it15_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424748.02032128425,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 425537.61146876996,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.6249975000000001,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 30.49999,
+        "base": 0.001373533,
+        "child": 0.0016230047007500168,
+        "rel": 0.1816277444735706,
+        "it15_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424748.02032128425,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 425537.61146876996,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.6249975000000001,
+          "before_84p68_ns": true
+        }
+      }
+    },
+    "pwall_inner_ring": {
+      "0.001": {
+        "t": 26.49888,
+        "base": 590567900.0,
+        "child": 593090482.448328,
+        "rel": 0.004271452018181175,
+        "it15_input_context": {
+          "target_row_ns": 26.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 185754.1668148922,
+          "Ts_min": 293.15466209448084,
+          "crater_depth_um": 0.581333192,
+          "crater_radius_um": 5.97826,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 26.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 186871.37638849101,
+          "Ts_min": 293.15466209448084,
+          "crater_depth_um": 0.581333192,
+          "crater_radius_um": 5.97826,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 30.49999,
+        "base": 1120813000.0,
+        "child": 1082180243.7365327,
+        "rel": 0.0344685119314884,
+        "it15_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424748.02032128425,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 425537.61146876996,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.6249975000000001,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 30.998390000000004,
+        "base": 852266600.0,
+        "child": 722387180.6231517,
+        "rel": 0.15239294767253386,
+        "it15_input_context": {
+          "target_row_ns": 30.950000000000003,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 431702.46039479773,
+          "Ts_min": 293.1559423761617,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 30.950000000000003,
+          "pe_active_ring_ids": [
+            2
+          ],
+          "pe_flux_max": 430109.788819088,
+          "Ts_min": 293.15594237617825,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.749597500000001,
+          "before_84p68_ns": true
+        }
+      }
+    }
+  },
+  "eps13": {
+    "E_gas_abs": {
+      "0.001": {
+        "t": 29.49948,
+        "base": 2.1741685349e-06,
+        "child": 2.1798237174636292e-06,
+        "rel": 0.002601078284802536,
+        "it15_input_context": {
+          "target_row_ns": 29.450000000000006,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 49580.4814871777,
+          "Ts_min": 293.1555002790324,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 29.450000000000006,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 49590.17857487897,
+          "Ts_min": 293.1555002790324,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.3748699999999996,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 30.99839,
+        "base": 3.6903283395e-06,
+        "child": 3.7359479251032133e-06,
+        "rel": 0.012361931353076847,
+        "it15_input_context": {
+          "target_row_ns": 30.950000000000003,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 431702.46039479773,
+          "Ts_min": 293.1559423761617,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 30.950000000000003,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 431777.7658879935,
+          "Ts_min": 293.15594237616375,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.7495975000000001,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 32.99889,
+        "base": 6.9194940384e-06,
+        "child": 7.2677672774814644e-06,
+        "rel": 0.05033218283717118,
+        "it15_input_context": {
+          "target_row_ns": 32.95000000000001,
+          "pe_active_ring_ids": [
+            4
+          ],
+          "pe_flux_max": 31295.806450735472,
+          "Ts_min": 293.1565432847231,
+          "crater_depth_um": 0.8874251077500003,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 32.95000000000001,
+          "pe_active_ring_ids": [
+            4
+          ],
+          "pe_flux_max": 31298.234918802984,
+          "Ts_min": 293.15654328386876,
+          "crater_depth_um": 0.8874251077500003,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 1.2497225000000007,
+          "before_84p68_ns": true
+        }
+      }
+    },
+    "M_src": {
+      "0.001": {
+        "t": 29.49948,
+        "base": 1.0043557449e-14,
+        "child": 1.002938836773439e-14,
+        "rel": 0.0014107632019389619,
+        "it15_input_context": {
+          "target_row_ns": 29.450000000000006,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 49580.4814871777,
+          "Ts_min": 293.1555002790324,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 29.450000000000006,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 49590.17857487897,
+          "Ts_min": 293.1555002790324,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.3748699999999996,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 33.9992,
+        "base": 3.0222806825e-14,
+        "child": 2.991368744890886e-14,
+        "rel": 0.010228016804694711,
+        "it15_input_context": {
+          "target_row_ns": 33.95,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.15684885218957,
+          "crater_depth_um": 0.9681821200000001,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 33.95,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1568488506687,
+          "crater_depth_um": 0.9681821200000001,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 1.4998000000000005,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 49.99938,
+        "base": 1.2701778026e-13,
+        "child": 1.2049316439586975e-13,
+        "rel": 0.05136773647574875,
+        "it15_input_context": {
+          "target_row_ns": 49.95000000000001,
+          "pe_active_ring_ids": [
+            6
+          ],
+          "pe_flux_max": 136660.57950180717,
+          "Ts_min": 293.1619673306433,
+          "crater_depth_um": 1.45544,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 49.95000000000001,
+          "pe_active_ring_ids": [
+            6
+          ],
+          "pe_flux_max": 136642.95227284843,
+          "Ts_min": 293.16196733026885,
+          "crater_depth_um": 1.45544,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 5.066646,
+          "before_84p68_ns": true
+        }
+      }
+    },
+    "M_Cu": {
+      "0.001": {
+        "t": 29.49948,
+        "base": 1.0042851224e-14,
+        "child": 1.0028374199734389e-14,
+        "rel": 0.001441525314147247,
+        "it15_input_context": {
+          "target_row_ns": 29.450000000000006,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 49580.4814871777,
+          "Ts_min": 293.1555002790324,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 29.450000000000006,
+          "pe_active_ring_ids": [
+            3
+          ],
+          "pe_flux_max": 49590.17857487897,
+          "Ts_min": 293.1555002790324,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.3748699999999996,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 33.9992,
+        "base": 3.02221006e-14,
+        "child": 2.9912673280908856e-14,
+        "rel": 0.010238445142729107,
+        "it15_input_context": {
+          "target_row_ns": 33.95,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.15684885218957,
+          "crater_depth_um": 0.9681821200000001,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 33.95,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1568488506687,
+          "crater_depth_um": 0.9681821200000001,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 1.4998000000000005,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 49.99938,
+        "base": 1.2701707403e-13,
+        "child": 1.2049215022586976e-13,
+        "rel": 0.05137044648492785,
+        "it15_input_context": {
+          "target_row_ns": 49.95000000000001,
+          "pe_active_ring_ids": [
+            6
+          ],
+          "pe_flux_max": 136660.57950180717,
+          "Ts_min": 293.1619673306433,
+          "crater_depth_um": 1.45544,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 49.95000000000001,
+          "pe_active_ring_ids": [
+            6
+          ],
+          "pe_flux_max": 136642.95227284843,
+          "Ts_min": 293.16196733026885,
+          "crater_depth_um": 1.45544,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 5.066646,
+          "before_84p68_ns": true
+        }
+      }
+    },
+    "M_pe": {
+      "0.001": {
+        "t": 44.99968,
+        "base": 7.4779392811e-14,
+        "child": 7.421212384126826e-14,
+        "rel": 0.007585899649726597,
+        "it15_input_context": {
+          "target_row_ns": 44.95000000000001,
+          "pe_active_ring_ids": [
+            4
+          ],
+          "pe_flux_max": 423870.0531129465,
+          "Ts_min": 293.16041427044115,
+          "crater_depth_um": 1.411237984,
+          "crater_radius_um": 8.36956,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 44.95000000000001,
+          "pe_active_ring_ids": [
+            4
+          ],
+          "pe_flux_max": 423958.2325178847,
+          "Ts_min": 293.16041426996543,
+          "crater_depth_um": 1.411237984,
+          "crater_radius_um": 8.36956,
+          "crown_height_um": 4.2499199999999995,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": null,
+      "0.05": null
+    },
+    "M_drop_airborne": {
+      "0.001": {
+        "t": 593.9919,
+        "base": 5.4278599226e-12,
+        "child": 5.433290239232952e-12,
+        "rel": 0.0010004526112293451,
+        "it15_input_context": {
+          "target_row_ns": 593.95,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1533533199098,
+          "crater_depth_um": 5.65773,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 593.95,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.15335332004145,
+          "crater_depth_um": 5.65773,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 160.0,
+          "before_84p68_ns": false
+        }
+      },
+      "0.01": null,
+      "0.05": null
+    },
+    "trans_inner_ring": {
+      "0.001": {
+        "t": 30.49999,
+        "base": 0.001373533,
+        "child": 0.0014602516557203986,
+        "rel": 0.06313547306136709,
+        "it15_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424748.02032128425,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424846.7311826656,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.6249975000000001,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 30.49999,
+        "base": 0.001373533,
+        "child": 0.0014602516557203986,
+        "rel": 0.06313547306136709,
+        "it15_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424748.02032128425,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424846.7311826656,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.6249975000000001,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 30.49999,
+        "base": 0.001373533,
+        "child": 0.0014602516557203986,
+        "rel": 0.06313547306136709,
+        "it15_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424748.02032128425,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424846.7311826656,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.6249975000000001,
+          "before_84p68_ns": true
+        }
+      }
+    },
+    "pwall_inner_ring": {
+      "0.001": {
+        "t": 30.49999,
+        "base": 1120813000.0,
+        "child": 1112121971.807894,
+        "rel": 0.007754217868731009,
+        "it15_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424748.02032128425,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424846.7311826656,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.6249975000000001,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 34.99962,
+        "base": 299542000.0,
+        "child": 302598778.4619694,
+        "rel": 0.010204840930384974,
+        "it15_input_context": {
+          "target_row_ns": 34.95,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1571593470504,
+          "crater_depth_um": 1.0357453695,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 34.95,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.15715934563235,
+          "crater_depth_um": 1.0357453695,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 1.749905,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 37.49988,
+        "base": 412334300.0,
+        "child": 439366424.04168916,
+        "rel": 0.06555875667313914,
+        "it15_input_context": {
+          "target_row_ns": 37.45000000000001,
+          "pe_active_ring_ids": [
+            5
+          ],
+          "pe_flux_max": 51392.21821605547,
+          "Ts_min": 293.1579599830215,
+          "crater_depth_um": 1.07564,
+          "crater_radius_um": 8.36956,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 37.45000000000001,
+          "pe_active_ring_ids": [
+            5
+          ],
+          "pe_flux_max": 51404.53686661101,
+          "Ts_min": 293.1579599823265,
+          "crater_depth_um": 1.07564,
+          "crater_radius_um": 8.36956,
+          "crown_height_um": 2.3749699999999994,
+          "before_84p68_ns": true
+        }
+      }
+    }
+  },
+  "np8": {
+    "E_gas_abs": {
+      "0.001": null,
+      "0.01": null,
+      "0.05": null
+    },
+    "M_src": {
+      "0.001": {
+        "t": 306.9781,
+        "base": 1.5564499571e-12,
+        "child": 1.5548867824835345e-12,
+        "rel": 0.0010043205111316662,
+        "it15_input_context": {
+          "target_row_ns": 306.95000000000005,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1549220524193,
+          "crater_depth_um": 5.19552,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 306.95000000000005,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1549220524193,
+          "crater_depth_um": 5.19552,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      },
+      "0.01": {
+        "t": 745.48,
+        "base": 1.4746380666e-12,
+        "child": 1.4598668853030795e-12,
+        "rel": 0.01001681811386959,
+        "it15_input_context": {
+          "target_row_ns": 745.45,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.15296135801736,
+          "crater_depth_um": 5.78273,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 745.45,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.15296135801736,
+          "crater_depth_um": 5.78273,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      },
+      "0.05": null
+    },
+    "M_Cu": {
+      "0.001": {
+        "t": 306.9781,
+        "base": 1.5564401042e-12,
+        "child": 1.5548776359847208e-12,
+        "rel": 0.0010038730119217693,
+        "it15_input_context": {
+          "target_row_ns": 306.95000000000005,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1549220524193,
+          "crater_depth_um": 5.19552,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 306.95000000000005,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1549220524193,
+          "crater_depth_um": 5.19552,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      },
+      "0.01": {
+        "t": 745.48,
+        "base": 1.4746282138e-12,
+        "child": 1.4598577389030796e-12,
+        "rel": 0.010016406005726805,
+        "it15_input_context": {
+          "target_row_ns": 745.45,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.15296135801736,
+          "crater_depth_um": 5.78273,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 745.45,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.15296135801736,
+          "crater_depth_um": 5.78273,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      },
+      "0.05": null
+    },
+    "M_pe": {
+      "0.001": null,
+      "0.01": null,
+      "0.05": null
+    },
+    "M_drop_airborne": {
+      "0.001": null,
+      "0.01": null,
+      "0.05": null
+    },
+    "trans_inner_ring": {
+      "0.001": {
+        "t": 30.49999,
+        "base": 0.001373533,
+        "child": 0.0013772506917353875,
+        "rel": 0.0027066635715251035,
+        "it15_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424748.02032128425,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 30.450000000000006,
+          "pe_active_ring_ids": [
+            0,
+            1,
+            2
+          ],
+          "pe_flux_max": 424748.02032128425,
+          "Ts_min": 293.15579344497917,
+          "crater_depth_um": 0.79671,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 31.99831,
+        "base": 0.003252075,
+        "child": 0.0033225302118128296,
+        "rel": 0.021664694637371373,
+        "it15_input_context": {
+          "target_row_ns": 31.950000000000006,
+          "pe_active_ring_ids": [
+            4
+          ],
+          "pe_flux_max": 44414.19680189401,
+          "Ts_min": 293.1562417706221,
+          "crater_depth_um": 0.8123038365,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 31.950000000000006,
+          "pe_active_ring_ids": [
+            4
+          ],
+          "pe_flux_max": 44414.19680189401,
+          "Ts_min": 293.1562417706221,
+          "crater_depth_um": 0.8123038365,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 103.99889999999999,
+        "base": 0.05680571,
+        "child": 0.059723237164595586,
+        "rel": 0.05135975176783431,
+        "it15_input_context": {
+          "target_row_ns": 103.95000000000002,
+          "pe_active_ring_ids": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "pe_flux_max": 431505.5957253048,
+          "Ts_min": 293.1625756972134,
+          "crater_depth_um": 3.35198,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 103.95000000000002,
+          "pe_active_ring_ids": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "pe_flux_max": 431505.5957253048,
+          "Ts_min": 293.1625756972134,
+          "crater_depth_um": 3.35198,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      }
+    },
+    "pwall_inner_ring": {
+      "0.001": {
+        "t": 31.99831,
+        "base": 933119600.0,
+        "child": 930979919.2597041,
+        "rel": 0.002293040185090836,
+        "it15_input_context": {
+          "target_row_ns": 31.950000000000006,
+          "pe_active_ring_ids": [
+            4
+          ],
+          "pe_flux_max": 44414.19680189401,
+          "Ts_min": 293.1562417706221,
+          "crater_depth_um": 0.8123038365,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 31.950000000000006,
+          "pe_active_ring_ids": [
+            4
+          ],
+          "pe_flux_max": 44414.19680189401,
+          "Ts_min": 293.1562417706221,
+          "crater_depth_um": 0.8123038365,
+          "crater_radius_um": 7.17391,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 95.49703,
+        "base": 270625100.0,
+        "child": 273761579.0382539,
+        "rel": 0.011589756597794895,
+        "it15_input_context": {
+          "target_row_ns": 95.45000000000002,
+          "pe_active_ring_ids": [
+            4,
+            5
+          ],
+          "pe_flux_max": 431429.167659179,
+          "Ts_min": 293.1638386483674,
+          "crater_depth_um": 3.1531651612499996,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 95.45000000000002,
+          "pe_active_ring_ids": [
+            4,
+            5
+          ],
+          "pe_flux_max": 431429.167659179,
+          "Ts_min": 293.1638386483674,
+          "crater_depth_um": 3.1531651612499996,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      },
+      "0.05": {
+        "t": 125.49520000000001,
+        "base": 642990400.0,
+        "child": 683159328.8469377,
+        "rel": 0.0624720506666004,
+        "it15_input_context": {
+          "target_row_ns": 125.45000000000003,
+          "pe_active_ring_ids": [
+            0,
+            3,
+            4
+          ],
+          "pe_flux_max": 425900.1707231171,
+          "Ts_min": 293.15996119556917,
+          "crater_depth_um": 3.799226240000001,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 125.45000000000003,
+          "pe_active_ring_ids": [
+            0,
+            3,
+            4
+          ],
+          "pe_flux_max": 425900.1707231171,
+          "Ts_min": 293.15996119556917,
+          "crater_depth_um": 3.799226240000001,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      }
+    }
+  },
+  "np32": {
+    "E_gas_abs": {
+      "0.001": {
+        "t": 22.48513,
+        "base": 1.1990678191e-13,
+        "child": 1.2226838489652008e-13,
+        "rel": 0.019695324558811424,
+        "it15_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 22.48513,
+        "base": 1.1990678191e-13,
+        "child": 1.2226838489652008e-13,
+        "rel": 0.019695324558811424,
+        "it15_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": null
+    },
+    "M_src": {
+      "0.001": {
+        "t": 22.48513,
+        "base": 3.465898479e-16,
+        "child": 3.480217105121703e-16,
+        "rel": 0.004131288382640094,
+        "it15_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 69.49997,
+        "base": 3.175390959e-13,
+        "child": 3.1404163633835456e-13,
+        "rel": 0.011014264406505896,
+        "it15_input_context": {
+          "target_row_ns": 69.45000000000002,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.16567019409985,
+          "crater_depth_um": 2.27501,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 69.45000000000002,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.16567019409985,
+          "crater_depth_um": 2.27501,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": null
+    },
+    "M_Cu": {
+      "0.001": {
+        "t": 22.48513,
+        "base": 3.465898479e-16,
+        "child": 3.480255292721703e-16,
+        "rel": 0.004142306478014601,
+        "it15_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 561.4996,
+        "base": 1.5197378483e-12,
+        "child": 1.5349876414990406e-12,
+        "rel": 0.01003448931412693,
+        "it15_input_context": {
+          "target_row_ns": 561.45,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.15345974017504,
+          "crater_depth_um": 5.64838637,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 561.45,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.15345974017504,
+          "crater_depth_um": 5.64838637,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      },
+      "0.05": null
+    },
+    "M_pe": {
+      "0.001": {
+        "t": 23.48814,
+        "base": 1.6904137893e-18,
+        "child": 1.6974190938984607e-18,
+        "rel": 0.004144135975938519,
+        "it15_input_context": {
+          "target_row_ns": 23.450000000000006,
+          "pe_active_ring_ids": [
+            0
+          ],
+          "pe_flux_max": 10246.7041434066,
+          "Ts_min": 293.1538922876685,
+          "crater_depth_um": 0.48260016650000004,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 23.450000000000006,
+          "pe_active_ring_ids": [
+            0
+          ],
+          "pe_flux_max": 10246.7041434066,
+          "Ts_min": 293.1538922876685,
+          "crater_depth_um": 0.48260016650000004,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": null,
+      "0.05": null
+    },
+    "M_drop_airborne": {
+      "0.001": null,
+      "0.01": null,
+      "0.05": null
+    },
+    "trans_inner_ring": {
+      "0.001": {
+        "t": 45.99989,
+        "base": 0.3572502,
+        "child": 0.35686678451751863,
+        "rel": 0.001073240777699736,
+        "it15_input_context": {
+          "target_row_ns": 45.95,
+          "pe_active_ring_ids": [
+            5,
+            6
+          ],
+          "pe_flux_max": 427223.73536781117,
+          "Ts_min": 293.16073485165396,
+          "crater_depth_um": 1.4554351600000002,
+          "crater_radius_um": 9.564891193500001,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 45.95,
+          "pe_active_ring_ids": [
+            5,
+            6
+          ],
+          "pe_flux_max": 427223.73536781117,
+          "Ts_min": 293.16073485165396,
+          "crater_depth_um": 1.4554351600000002,
+          "crater_radius_um": 9.564891193500001,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 85.99865,
+        "base": 0.4976471,
+        "child": 0.5032445200543851,
+        "rel": 0.011247769864197192,
+        "it15_input_context": {
+          "target_row_ns": 85.95000000000002,
+          "pe_active_ring_ids": [
+            6
+          ],
+          "pe_flux_max": 45106.36870667532,
+          "Ts_min": 293.16509996990277,
+          "crater_depth_um": 2.8612982275,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 85.95000000000002,
+          "pe_active_ring_ids": [
+            6
+          ],
+          "pe_flux_max": 45106.36870667532,
+          "Ts_min": 293.16509996990277,
+          "crater_depth_um": 2.8612982275,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      },
+      "0.05": {
+        "t": 103.99889999999999,
+        "base": 0.05680571,
+        "child": 0.05997191,
+        "rel": 0.05573735457227805,
+        "it15_input_context": {
+          "target_row_ns": 103.95000000000002,
+          "pe_active_ring_ids": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "pe_flux_max": 431505.5957253048,
+          "Ts_min": 293.1625756972134,
+          "crater_depth_um": 3.35198,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 103.95000000000002,
+          "pe_active_ring_ids": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "pe_flux_max": 431505.5957253048,
+          "Ts_min": 293.1625756972134,
+          "crater_depth_um": 3.35198,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      }
+    },
+    "pwall_inner_ring": {
+      "0.001": {
+        "t": 22.48513,
+        "base": 29203850.0,
+        "child": 27955970.76845558,
+        "rel": 0.042729956205925596,
+        "it15_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.01": {
+        "t": 22.48513,
+        "base": 29203850.0,
+        "child": 27955970.76845558,
+        "rel": 0.042729956205925596,
+        "it15_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        },
+        "child_input_context": {
+          "target_row_ns": 22.450000000000003,
+          "pe_active_ring_ids": [],
+          "pe_flux_max": 0.0,
+          "Ts_min": 293.1536519028843,
+          "crater_depth_um": 0.38397985950000024,
+          "crater_radius_um": 4.78261,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": true
+        }
+      },
+      "0.05": {
+        "t": 125.49520000000001,
+        "base": 642990400.0,
+        "child": 683271812.6582434,
+        "rel": 0.0626469892213685,
+        "it15_input_context": {
+          "target_row_ns": 125.45000000000003,
+          "pe_active_ring_ids": [
+            0,
+            3,
+            4
+          ],
+          "pe_flux_max": 425900.1707231171,
+          "Ts_min": 293.15996119556917,
+          "crater_depth_um": 3.799226240000001,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        },
+        "child_input_context": {
+          "target_row_ns": 125.45000000000003,
+          "pe_active_ring_ids": [
+            0,
+            3,
+            4
+          ],
+          "pe_flux_max": 425900.1707231171,
+          "Ts_min": 293.15996119556917,
+          "crater_depth_um": 3.799226240000001,
+          "crater_radius_um": 9.56522,
+          "crown_height_um": 0.0,
+          "before_84p68_ns": false
+        }
+      }
+    }
+  }
+}
