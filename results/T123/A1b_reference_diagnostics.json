@@ -44,6 +44,28 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "dump": 15,
+      "time_ns": 37.49988,
+      "min_temperature_K": 293.149999999836,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 37.49988,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 16,
+      "time_ns": 39.99903,
+      "min_temperature_K": 293.14999999977937,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 39.99903,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
     }
   ],
   "max_budget_abs_diff_J": {},
