@@ -1,0 +1,1028 @@
+{
+ "P0": {
+  "bitwise different": {
+   "value": 0.0,
+   "limit": 0,
+   "passed": true
+  }
+ },
+ "P1 1/400": {
+  "windward p": {
+   "value": 0.03672190599432609,
+   "limit": 0.06,
+   "passed": true
+  },
+  "lee p": {
+   "value": 0.05476326920704067,
+   "limit": 0.06,
+   "passed": true
+  },
+  "mass in slab": {
+   "value": 0.015900676701543614,
+   "limit": 0.05,
+   "passed": true
+  }
+ },
+ "P1 1/800": {
+  "windward p": {
+   "value": 0.02635969250552334,
+   "limit": 0.04,
+   "passed": true
+  },
+  "lee p": {
+   "value": 0.03980655070383033,
+   "limit": 0.04,
+   "passed": true
+  },
+  "mass in slab": {
+   "value": 0.011394413500760665,
+   "limit": 0.03,
+   "passed": true
+  }
+ },
+ "P2": {
+  "velocity": {
+   "value": 0.0,
+   "limit": 1e-12,
+   "passed": true
+  },
+  "pressure": {
+   "value": 0.0,
+   "limit": 1e-12,
+   "passed": true
+  }
+ },
+ "P3 +0.2 1/400": {
+  "shock speed": {
+   "value": 0.0134701663587522,
+   "limit": 0.03,
+   "passed": true
+  },
+  "p": {
+   "value": 0.030409459632044694,
+   "limit": 0.06,
+   "passed": true
+  },
+  "v": {
+   "value": 0.027384031712766044,
+   "limit": 0.05,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.02846800166660548,
+   "limit": 0.08,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.012639933679626347,
+   "limit": 0.05,
+   "passed": true
+  },
+  "work": {
+   "value": 0.14976725867657592,
+   "limit": 0.05,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.04787568521284813,
+   "limit": 0.05,
+   "passed": true
+  },
+  "Cu": {
+   "value": 1.4988010832439613e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3 +0.2 1/800": {
+  "shock speed": {
+   "value": 0.010516747686551864,
+   "limit": 0.02,
+   "passed": true
+  },
+  "p": {
+   "value": 0.017755765619830343,
+   "limit": 0.04,
+   "passed": true
+  },
+  "v": {
+   "value": 0.015994357599353637,
+   "limit": 0.03,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.016458183347189854,
+   "limit": 0.05,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.008461497896315895,
+   "limit": 0.03,
+   "passed": true
+  },
+  "work": {
+   "value": 0.10052487850121272,
+   "limit": 0.03,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.032157130559854474,
+   "limit": 0.03,
+   "passed": false
+  },
+  "Cu": {
+   "value": 2.581268532253489e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3 -0.2 1/400": {
+  "p": {
+   "value": 0.02654704242310184,
+   "limit": 0.06,
+   "passed": true
+  },
+  "v": {
+   "value": 0.03001265223634486,
+   "limit": 0.05,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.027634390943354268,
+   "limit": 0.08,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.010927143052696264,
+   "limit": 0.05,
+   "passed": true
+  },
+  "work": {
+   "value": 0.15077948425312504,
+   "limit": 0.05,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.03603528887397012,
+   "limit": 0.05,
+   "passed": true
+  },
+  "Cu": {
+   "value": 2.9698465908722937e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3 -0.2 1/800": {
+  "p": {
+   "value": 0.015306583247880205,
+   "limit": 0.04,
+   "passed": true
+  },
+  "v": {
+   "value": 0.01732539883546036,
+   "limit": 0.03,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.015951054772683923,
+   "limit": 0.05,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.007040043271977048,
+   "limit": 0.03,
+   "passed": true
+  },
+  "work": {
+   "value": 0.0971609998465397,
+   "limit": 0.03,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.023216502898979474,
+   "limit": 0.03,
+   "passed": true
+  },
+  "Cu": {
+   "value": 7.355227538141662e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_cad +0.2 1/400": {
+  "shock speed": {
+   "value": 0.013470166358751645,
+   "limit": 0.03,
+   "passed": true
+  },
+  "p": {
+   "value": 0.030409459632042724,
+   "limit": 0.06,
+   "passed": true
+  },
+  "v": {
+   "value": 0.02738403171276449,
+   "limit": 0.05,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.02846800166660548,
+   "limit": 0.08,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.012639933679626125,
+   "limit": 0.05,
+   "passed": true
+  },
+  "work": {
+   "value": 0.14976725867657126,
+   "limit": 0.05,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.04787568521284813,
+   "limit": 0.05,
+   "passed": true
+  },
+  "Cu": {
+   "value": 1.1102230246251565e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_cad +0.2 1/800": {
+  "shock speed": {
+   "value": 0.010516747686550865,
+   "limit": 0.02,
+   "passed": true
+  },
+  "p": {
+   "value": 0.017755765619830343,
+   "limit": 0.04,
+   "passed": true
+  },
+  "v": {
+   "value": 0.015994357599353193,
+   "limit": 0.03,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.01645818334719088,
+   "limit": 0.05,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.008461497896315673,
+   "limit": 0.03,
+   "passed": true
+  },
+  "work": {
+   "value": 0.10052487850121028,
+   "limit": 0.03,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.032157130559853364,
+   "limit": 0.03,
+   "passed": false
+  },
+  "Cu": {
+   "value": 2.525757381022231e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_cad -0.2 1/400": {
+  "p": {
+   "value": 0.026547042423101217,
+   "limit": 0.06,
+   "passed": true
+  },
+  "v": {
+   "value": 0.03001265223634375,
+   "limit": 0.05,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.027634390943352464,
+   "limit": 0.08,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.010927143052696042,
+   "limit": 0.05,
+   "passed": true
+  },
+  "work": {
+   "value": 0.15077948425312504,
+   "limit": 0.05,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.03603528887397012,
+   "limit": 0.05,
+   "passed": true
+  },
+  "Cu": {
+   "value": 2.831068712794149e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_cad -0.2 1/800": {
+  "p": {
+   "value": 0.015306583247880829,
+   "limit": 0.04,
+   "passed": true
+  },
+  "v": {
+   "value": 0.01732539883546036,
+   "limit": 0.03,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.01595105477268092,
+   "limit": 0.05,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.007040043271977048,
+   "limit": 0.03,
+   "passed": true
+  },
+  "work": {
+   "value": 0.0971609998465397,
+   "limit": 0.03,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.023216502898981695,
+   "limit": 0.03,
+   "passed": true
+  },
+  "Cu": {
+   "value": 7.66053886991358e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_hi +0.2 1/400": {
+  "shock speed": {
+   "value": 0.014663963397212543,
+   "limit": 0.03,
+   "passed": true
+  },
+  "p": {
+   "value": 0.030526659539576836,
+   "limit": 0.06,
+   "passed": true
+  },
+  "v": {
+   "value": 0.0274810402642639,
+   "limit": 0.05,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.028607873860989255,
+   "limit": 0.08,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.012951287293619829,
+   "limit": 0.05,
+   "passed": true
+  },
+  "work": {
+   "value": 0.15354559750800756,
+   "limit": 0.05,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.049195488316998714,
+   "limit": 0.05,
+   "passed": true
+  },
+  "Cu": {
+   "value": 1.1657341758564144e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_hi +0.2 1/800": {
+  "shock speed": {
+   "value": 0.01103026572682786,
+   "limit": 0.02,
+   "passed": true
+  },
+  "p": {
+   "value": 0.017899738542091398,
+   "limit": 0.04,
+   "passed": true
+  },
+  "v": {
+   "value": 0.016121899661449723,
+   "limit": 0.03,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.016602936312116293,
+   "limit": 0.05,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.008657469476223256,
+   "limit": 0.03,
+   "passed": true
+  },
+  "work": {
+   "value": 0.10288281756342632,
+   "limit": 0.03,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.03296701698089488,
+   "limit": 0.03,
+   "passed": false
+  },
+  "Cu": {
+   "value": 2.9976021664879227e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_hi -0.2 1/400": {
+  "p": {
+   "value": 0.027743854240473945,
+   "limit": 0.06,
+   "passed": true
+  },
+  "v": {
+   "value": 0.031359574932087075,
+   "limit": 0.05,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.02888078362971499,
+   "limit": 0.08,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.011549456505609346,
+   "limit": 0.05,
+   "passed": true
+  },
+  "work": {
+   "value": 0.1591594195714413,
+   "limit": 0.05,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.038124362370655085,
+   "limit": 0.05,
+   "passed": true
+  },
+  "Cu": {
+   "value": 2.7200464103316335e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_hi -0.2 1/800": {
+  "p": {
+   "value": 0.01691373756505895,
+   "limit": 0.04,
+   "passed": true
+  },
+  "v": {
+   "value": 0.01914018205842094,
+   "limit": 0.03,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.017625613095343638,
+   "limit": 0.05,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.007599039208239899,
+   "limit": 0.03,
+   "passed": true
+  },
+  "work": {
+   "value": 0.10484020707215325,
+   "limit": 0.03,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.02512196246369447,
+   "limit": 0.03,
+   "passed": true
+  },
+  "Cu": {
+   "value": 5.773159728050814e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_lo +0.2 1/400": {
+  "shock speed": {
+   "value": 0.0133022940000046,
+   "limit": 0.03,
+   "passed": true
+  },
+  "p": {
+   "value": 0.030395530163990315,
+   "limit": 0.06,
+   "passed": true
+  },
+  "v": {
+   "value": 0.027376066428368873,
+   "limit": 0.05,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.028450768483576947,
+   "limit": 0.08,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.012600931623474199,
+   "limit": 0.05,
+   "passed": true
+  },
+  "work": {
+   "value": 0.14929237910039594,
+   "limit": 0.05,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.04769463162606069,
+   "limit": 0.05,
+   "passed": true
+  },
+  "Cu": {
+   "value": 1.1934897514720433e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_lo +0.2 1/800": {
+  "shock speed": {
+   "value": 0.010442221852821842,
+   "limit": 0.02,
+   "passed": true
+  },
+  "p": {
+   "value": 0.017714404037911587,
+   "limit": 0.04,
+   "passed": true
+  },
+  "v": {
+   "value": 0.01595796083639689,
+   "limit": 0.03,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.016414551262917153,
+   "limit": 0.05,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.0084382605087715,
+   "limit": 0.03,
+   "passed": true
+  },
+  "work": {
+   "value": 0.10024801464714928,
+   "limit": 0.03,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.03205302460388637,
+   "limit": 0.03,
+   "passed": false
+  },
+  "Cu": {
+   "value": 3.4416913763379853e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_lo -0.2 1/400": {
+  "p": {
+   "value": 0.02646346800377941,
+   "limit": 0.06,
+   "passed": true
+  },
+  "v": {
+   "value": 0.02992061720599748,
+   "limit": 0.05,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.027548792263481125,
+   "limit": 0.08,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.010868950027303592,
+   "limit": 0.05,
+   "passed": true
+  },
+  "work": {
+   "value": 0.1500873977407171,
+   "limit": 0.05,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.0358586137998973,
+   "limit": 0.05,
+   "passed": true
+  },
+  "Cu": {
+   "value": 3.6914915568786455e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P3_lo -0.2 1/800": {
+  "p": {
+   "value": 0.015275319375336148,
+   "limit": 0.04,
+   "passed": true
+  },
+  "v": {
+   "value": 0.01729060947771166,
+   "limit": 0.03,
+   "passed": true
+  },
+  "rho": {
+   "value": 0.015918961387639256,
+   "limit": 0.05,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.007013250790726344,
+   "limit": 0.03,
+   "passed": true
+  },
+  "work": {
+   "value": 0.0968170749673748,
+   "limit": 0.03,
+   "passed": false
+  },
+  "exterior mass": {
+   "value": 0.023126761681351304,
+   "limit": 0.03,
+   "passed": true
+  },
+  "Cu": {
+   "value": 6.5503158452884236e-15,
+   "limit": 1e-11,
+   "passed": true
+  }
+ },
+ "P4 +0.2 1/400": {
+  "plateau p": {
+   "value": 3.390212908685406e-05,
+   "limit": 0.01,
+   "passed": true
+  },
+  "impulse": {
+   "value": 0.00046813727102257285,
+   "limit": 0.01,
+   "passed": true
+  }
+ },
+ "P4 +0.2 1/800": {
+  "plateau p": {
+   "value": 2.6861362604769303e-05,
+   "limit": 0.01,
+   "passed": true
+  },
+  "impulse": {
+   "value": 4.29609206142878e-06,
+   "limit": 0.01,
+   "passed": true
+  }
+ },
+ "P4 -0.2 1/400": {
+  "plateau p": {
+   "value": 0.00020605704179445618,
+   "limit": 0.01,
+   "passed": true
+  },
+  "impulse": {
+   "value": 1.3246283095180722e-05,
+   "limit": 0.01,
+   "passed": true
+  }
+ },
+ "P4 -0.2 1/800": {
+  "plateau p": {
+   "value": 9.148444640072318e-05,
+   "limit": 0.01,
+   "passed": true
+  },
+  "impulse": {
+   "value": 1.1838160866028957e-06,
+   "limit": 0.01,
+   "passed": true
+  }
+ },
+ "P5 0.3 cell 1/400": {
+  "windward p": {
+   "value": 0.4953437307188256,
+   "limit": 0.06,
+   "passed": false
+  },
+  "lee p": {
+   "value": 0.6821648791964947,
+   "limit": 0.06,
+   "passed": false
+  },
+  "mass in slab": {
+   "value": 0.0008993003688268535,
+   "limit": 0.05,
+   "passed": true
+  }
+ },
+ "P5 0.3 cell 1/800": {
+  "windward p": {
+   "value": 0.5075214117369446,
+   "limit": 0.04,
+   "passed": false
+  },
+  "lee p": {
+   "value": 0.6930361853944058,
+   "limit": 0.04,
+   "passed": false
+  },
+  "mass in slab": {
+   "value": 0.0004347067908802793,
+   "limit": 0.03,
+   "passed": true
+  }
+ },
+ "P5 one cell 1/400": {
+  "windward p": {
+   "value": 0.49534460947964637,
+   "limit": 0.06,
+   "passed": false
+  },
+  "lee p": {
+   "value": 0.6821654244272897,
+   "limit": 0.06,
+   "passed": false
+  },
+  "mass in slab": {
+   "value": 0.0008993174556414538,
+   "limit": 0.05,
+   "passed": true
+  }
+ },
+ "P5 one cell 1/800": {
+  "windward p": {
+   "value": 0.5075213418249569,
+   "limit": 0.04,
+   "passed": false
+  },
+  "lee p": {
+   "value": 0.6930372554848958,
+   "limit": 0.04,
+   "passed": false
+  },
+  "mass in slab": {
+   "value": 0.000434711214693249,
+   "limit": 0.03,
+   "passed": true
+  }
+ },
+ "P6 ring": {
+  "z momentum": {
+   "value": 9.325873406851315e-15,
+   "limit": 1e-10,
+   "passed": true
+  },
+  "energy": {
+   "value": 3.830047390351865e-12,
+   "limit": 1e-10,
+   "passed": true
+  },
+  "mass": {
+   "value": 7.771561172376096e-16,
+   "limit": 1e-12,
+   "passed": true
+  }
+ },
+ "P6 slab": {
+  "z momentum": {
+   "value": 1.5987211554602254e-14,
+   "limit": 1e-10,
+   "passed": true
+  },
+  "energy": {
+   "value": 3.7214675785435247e-13,
+   "limit": 1e-10,
+   "passed": true
+  },
+  "mass": {
+   "value": 3.1086244689504383e-15,
+   "limit": 1e-12,
+   "passed": true
+  }
+ },
+ "runs": {
+  "P0_on": {
+   "done": true,
+   "rc": 0,
+   "steps": 127,
+   "rho_min": 0.6643449171001832,
+   "p_min": 0.4107133717025235
+  },
+  "P0_none": {
+   "done": true,
+   "rc": 0,
+   "steps": 127,
+   "rho_min": 0.6643449171001832,
+   "p_min": 0.4107133717025235
+  },
+  "P1_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 388,
+   "rho_min": 0.5306755222063667,
+   "p_min": 0.3559887888462907
+  },
+  "P5a_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 388,
+   "rho_min": 0.7557209474646236,
+   "p_min": 0.5930987584573302
+  },
+  "P5b_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 388,
+   "rho_min": 0.7557524317216415,
+   "p_min": 0.5932772830378716
+  },
+  "P3_+0.2_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 639,
+   "rho_min": 0.0005559224310683353,
+   "p_min": 0.0010276817643854502
+  },
+  "P3_lo_+0.2_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 639,
+   "rho_min": 0.0005559381214881946,
+   "p_min": 0.0010279886072580705
+  },
+  "P3_hi_+0.2_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 638,
+   "rho_min": 0.0005686718273623065,
+   "p_min": 0.0010529276415090852
+  },
+  "P3_cad_+0.2_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 639,
+   "rho_min": 0.0005559224310683338,
+   "p_min": 0.0010276817643854494
+  },
+  "P3_-0.2_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 1226,
+   "rho_min": 0.7981572259007224,
+   "p_min": 0.538491919726591
+  },
+  "P3_lo_-0.2_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 1226,
+   "rho_min": 0.7981426009303763,
+   "p_min": 0.538459357662303
+  },
+  "P3_hi_-0.2_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 1200,
+   "rho_min": 0.7989438145561949,
+   "p_min": 0.5392259014800724
+  },
+  "P3_cad_-0.2_400": {
+   "done": true,
+   "rc": 0,
+   "steps": 1226,
+   "rho_min": 0.7981572259007228,
+   "p_min": 0.5384919197265908
+  },
+  "P1_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 682,
+   "rho_min": 0.5232914075741503,
+   "p_min": 0.3520104618371704
+  },
+  "P5a_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 681,
+   "rho_min": 0.7634058842155811,
+   "p_min": 0.5978324412243029
+  },
+  "P5b_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 681,
+   "rho_min": 0.7634069724638635,
+   "p_min": 0.5978314188467817
+  },
+  "P3_+0.2_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 1512,
+   "rho_min": 3.28859515134262e-05,
+   "p_min": 0.00016750688597093558
+  },
+  "P3_lo_+0.2_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 1512,
+   "rho_min": 3.2845650855035714e-05,
+   "p_min": 0.00016722384603779793
+  },
+  "P3_hi_+0.2_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 1510,
+   "rho_min": 3.6987595754499556e-05,
+   "p_min": 0.00018953472217121778
+  },
+  "P3_cad_+0.2_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 1512,
+   "rho_min": 3.288595151342562e-05,
+   "p_min": 0.00016750688597093208
+  },
+  "P3_-0.2_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 3474,
+   "rho_min": 0.7945819427592962,
+   "p_min": 0.5377081188105817
+  },
+  "P3_lo_-0.2_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 3474,
+   "rho_min": 0.7945823521957665,
+   "p_min": 0.5376800708119314
+  },
+  "P3_hi_-0.2_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 3227,
+   "rho_min": 0.7951722559713363,
+   "p_min": 0.5383513356656048
+  },
+  "P3_cad_-0.2_800": {
+   "done": true,
+   "rc": 0,
+   "steps": 3474,
+   "rho_min": 0.7945819427592945,
+   "p_min": 0.5377081188105811
+  },
+  "P2": {
+   "done": true,
+   "rc": 0,
+   "steps": 387,
+   "rho_min": 1.0,
+   "p_min": 0.7142857142857143
+  },
+  "P6_slab": {
+   "done": true,
+   "rc": 0,
+   "steps": 338,
+   "rho_min": 0.803805927410061,
+   "p_min": 0.542082203091084
+  },
+  "P6_ring": {
+   "done": true,
+   "rc": 0,
+   "steps": 126,
+   "rho_min": 0.8780404323490156,
+   "p_min": 0.5954024223906013
+  }
+ }
+}

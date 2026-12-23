@@ -1,0 +1,42 @@
+[Grid]
+
+X1-grid   1   0.0   @NR@  u   @R@
+X2-grid   1   @Z0@  @NZ@  u   @Z1@
+X3-grid   1   0.0   1   u   1.0
+
+[Time]
+
+CFL            0.3
+CFL_max_var    1.1
+tstop          @TEND@
+first_dt       1.e-5
+
+[Solver]
+
+Solver         hllc
+
+[Boundary]
+
+X1-beg      axisymmetric
+X1-end      reflective
+X2-beg      @BCL@
+X2-end      @BCR@
+X3-beg      outflow
+X3-end      outflow
+
+[Static Grid Output]
+
+uservar    0
+dbl        @TEND@  -1   single_file
+flt       -1.0  -1   single_file
+vtk       -1.0  -1   single_file
+tab       -1.0  -1
+ppm       -1.0  -1
+png       -1.0  -1
+log        1000
+analysis   @AN@  -1
+
+[Parameters]
+
+VZ0                         @VZ@
+VR0                         @VR@

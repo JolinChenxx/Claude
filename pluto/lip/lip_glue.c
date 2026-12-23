@@ -12,6 +12,7 @@
  * Budgets (J, kg) are accumulated per rank and written by lip_analysis() to budget.csv; the surface
  * transmission I_surf/I_top(t, r) is appended to surftrans_<rank>.txt for the Picard iteration. */
 #include "lip_glue.h"
+#include "lip_penal.h"
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
@@ -453,6 +454,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         }
       }
 #endif
+      al[j - JBEG] *= lip_penal_open(i, j);   /* gas inside liquid does not absorb */
     }
     /* 2. laser */
     double I_top = laser_I(r, t_SI);
@@ -477,7 +479,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         double vv[NVAR]; int nv2;
         NVAR_LOOP(nv2) vv[nv2] = d->Vc[nv2][k][j][i];
         double rho = vv[RHO] * LIP_RHO_SI, Y = lip_Y(vv), T = T_cell[j][i];
-        Qc[j] = 4.0 * CONST_PI * lip_interp(&lip_opt, i_nec, log10(rho), log10(T), Y, 1);
+        Qc[j] = 4.0 * CONST_PI * lip_interp(&lip_opt, i_nec, log10(rho), log10(T), Y, 1) * lip_penal_open(i, j);
         Qdep[j] = 0.0;
         if (mode >= 2 && Y > 0.5) {
           double w = Qc[j] * dz[j - JBEG];
@@ -782,6 +784,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     printLog("! lip dt-limit: step %ld kind %d (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=%d,%d] rho=%.3e T=%.3e rhoe=%.3e q=%.3e dt_src=%.3e s\n",
              g_stepNumber, lim_kind, lim_i, lim_j, lim_rho, lim_T, lim_rhoe, lim_q, 1.0 / inv_src);
   Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl);
+  lip_penal_step(d, dt, grid);   /* liquid feedback (no-op without lip_tables/penal.bin) */
   lip_apply_walls(d, grid);   /* v1x crater/crown (no-op unless CROWN_ON) */
 }
 
@@ -908,6 +911,7 @@ void lip_analysis(const Data *d, Grid *grid)
   double tot[5] = {0, 0, 0, 0, 0}, glob[5], Bg[9], Bbpg[1], Bbdg[1], Bdrg[1], Bmomg[1], Bcdg[1], Bpeg[PE_COUNT], wall[NVAR];
   lip_init();
   double refill[2];
+  lip_penal_analysis(d, grid);
   DOM_LOOP(k, j, i) {
     double v[NVAR];
     int nv;
