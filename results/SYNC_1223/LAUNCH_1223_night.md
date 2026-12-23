@@ -69,3 +69,8 @@ D: had 1,668,795,932,672 bytes free against 3.3 GB estimated output. Whole-machi
 ## 03:18 UTC+8 update
 
 2026-12-24 03:23:52 +08:00 UTC+8. Running budget solver times: S1 149.0 ns, S2 127.496 ns, S0 78.499 ns, C1W_lo 399.482 ns, C1W_hi 389.490 ns, S3 29.999 ns. S3 has advanced under Task Scheduler task SYNC_1223_S3_TDM51 with the registered 83b49f23 executable and inputs. Its initial observed rate is about 150 ns/h, giving a rough 800 ns finish estimate near 08:39 UTC+8 if sustained. S4 is not launched. Whole-machine samples reached 85.36%; projecting 18 logical CPUs for the S4 solver/server gives 99.4%, above the 90% ceiling. I registered the S4 capacity-queue task, but it exited with Task Scheduler result 1 before creating a queue log; no S4 solver started. All five original members remain running.
+
+
+## 03:42 UTC+8 checkpoint
+
+2026-12-24 03:43:29 +08:00 UTC+8. The five pre-existing members remain Running. Latest solver times are S1 282.996 ns, S2 226.998 ns, S0 88.998 ns, C1W_lo 673.986 ns and C1W_hi 654.993 ns. S3 is Running at 40.499 ns under SYNC_1223_S3_TDM51. S4 is Running at 26.999 ns under SYNC_1223_S4_TDM51 (MPI PID 41268), launched after the queue observed a projected 114/128 logical CPUs, below the 115.2/128 ceiling. S4 output remains on D:. Whole-host CPU samples after both starts were 71.92% and 84.58%. S4 queue task is now Ready after launching the solver. E1 23 ns smoke has not started and awaits a 16-rank slot after S4.
