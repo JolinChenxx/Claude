@@ -143,7 +143,7 @@ if "build" in a.only:
     build("new", None, True)
 if "unit" in a.only:
     ini = INI.format(nr=12, r1=3.0, nz=12, z1=3.0, tstop=1.0, dt0=1e-4, dbl="-1.0", params=params())
-    jobs = {"operator": {}, "random": {}, "order": {}, "incell": {}, "pocket": {"WI_END": "0.006"}, "speed": {"WI_END": "0.006"}, "wall1": {}, "wall4": {}}
+    jobs = {"operator": {}, "random": {}, "order": {}, "incell": {}, "pocket": {"WI_END": "0.006"}, "speed": {"WI_END": "0.006"}, "wall1": {}, "wall4": {}, "fallback": {}}
     def one(m):
         text, files, mode = ini, {}, m
         if m.startswith("wall"):                      # a full-height ring wall at r = 1.5 um, 1 or 4 cells thick
@@ -171,6 +171,7 @@ if "full" in a.only:                                   # W0, W7, W8: complete so
     J = {"dense_base": ("base", 0.05, False, dense, False), "dense_off": ("new", 0.05, False, dense, False), "dense_on": ("new", 0.05, True, dense, False),
          "low_base": ("base", 0.2, False, low, False), "low_off": ("new", 0.2, False, low, False), "low_on": ("new", 0.2, True, low, False),
          "wall_base": ("base", 0.2, False, low, True), "wall_off": ("new", 0.2, False, low, True), "wall_on": ("new", 0.2, True, low, True)}
+    J.update(dwall_base=("base", 0.05, False, dense, True), dwall_on=("new", 0.05, True, dense, True))
     def go(k):
         exe, end, on, files, wall = J[k]
         d, e = case(f"f_{k}", exe, ini(end, wall), on, {**files, **(crown if wall else {})})
@@ -181,8 +182,11 @@ if "full" in a.only:                                   # W0, W7, W8: complete so
     with ThreadPoolExecutor(2) as ex:
         for k, t in ex.map(go, J): print(k, t, flush=True)
     F = {k: fields(W / f"f_{k}") for k in J}
-    for x, y in (("dense_base", "dense_off"), ("dense_base", "dense_on"), ("low_base", "low_off"), ("wall_base", "wall_off")):
+    for x, y in (("dense_base", "dense_off"), ("dense_base", "dense_on"), ("low_base", "low_off"), ("wall_base", "wall_off"), ("dwall_base", "dwall_on")):
         print(f"W0/W8 {x} vs {y}: files=%d different=%d" % same(F[x], F[y]))
+    for x, y in (("low_off", "low_on"), ("wall_off", "wall_on")):   # information: size of the change made by the switch at t = 0.2 ns
+        q = [np.frombuffer(F[k][sorted(F[k])[-1]], "<f8").reshape(-1, n * n) for k in (x, y)]
+        print(f"info {x} vs {y} at the end: rho %.2e p %.2e (largest relative difference)" % tuple(np.max(np.abs(q[1][v] / q[0][v] - 1)) for v in (0, 4)))
     for k in ("low_on", "wall_on", "low_off"):         # W7: restart from a middle dump, in a copy of the run
         src, d = W / f"f_{k}", W / f"r_{k}"; shutil.rmtree(d, ignore_errors=True); shutil.copytree(src, d)
         stiff = [int(l.split()[0]) for l in (src / "wall_implicit.log").read_text().splitlines()[1:]] if (src / "wall_implicit.log").exists() else []
@@ -204,8 +208,11 @@ if "piston" in a.only:                                 # W8: existing ideal-gas 
         for f in hydro[:6] + ["lip_g.h"] + ([] if source else ["lip_wi.h", "lip_wi.c"]):
             b = subprocess.run(["git", "show", f"{source}:pluto/lip/{f}"], cwd=REPO, capture_output=True).stdout if source else (REPO / "pluto/lip" / f).read_bytes()
             (src / f).write_bytes(b)
+        # the piston problem predates these two hooks of wall_move.c and no longer links without them (base included)
+        (src / "stubs.c").write_text('#include "pluto.h"\nint lip_control_solid_global(Grid *g, int i, int j, double t) { (void)g; (void)i; (void)j; (void)t; return 0; }\n'
+                                     'double lip_control_wall_time(void) { return g_time; }\n')
         r = subprocess.run([sys.executable, REPO / "scripts/build_pluto.py", "--problem", src, "--out", W / name, "--platform", "linux", "--pluto-dir", a.pluto,
-                            "--jobs", "2", "--extra-obj", "wall_move.o", *([] if source else ["lip_wi.o"])], capture_output=True, text=True)
+                            "--jobs", "2", "--extra-obj", "wall_move.o", "stubs.o", *([] if source else ["lip_wi.o"])], capture_output=True, text=True)
         print(name, r.stdout.strip()[:60], (W / name / "build.log").read_text()[-1500:] if r.returncode else ""); assert r.returncode == 0
         for o in (W / name).glob("*.o"): o.unlink()
     pbuild("pbase", BASE); pbuild("pnew", None)
@@ -215,9 +222,17 @@ if "piston" in a.only:                                 # W8: existing ideal-gas 
         t = (REPO / "pluto/tests/piston/pluto.ini.in").read_text().replace("NR", "4").replace("NZ", "500").replace("dbl       -1.0", "dbl        0.1")
         (d / "pluto.ini").write_text(t)
         if w: subprocess.run([sys.executable, REPO / "pluto/tests/piston/make_table.py", "--nz", "500", "--w", str(w), "--out", d / "lip_tables/wall.bin"], check=True, capture_output=True)
+        if name == "one_cell_sheet":                   # resting sheet, one cell thick, r < 0.02, plus the block z < 0
+            nz, dz = 500, 1.25 / 500; rc_, zc = (np.arange(4) + 0.5) * 0.01, -0.25 + (np.arange(500) + 0.5) * dz
+            m = ((zc[:, None] < 0) | ((abs(zc[:, None] - 0.30125) < 0.5 * dz) & (rc_[None] < 0.02))).astype(np.uint8)
+            zero = np.zeros(m.shape, "<f4").tobytes()
+            (d / "lip_tables/wall.bin").write_bytes(b"SV1AWAL2" + struct.pack("<4i2d", 2, 12, 4, nz, 0.0, 0.05) + rc_.astype("<f8").tobytes()
+                                                   + zc.astype("<f8").tobytes() + (m.tobytes() + zero + zero) * 12)
+            print("sheet cells", int(m[zc > 0].sum()))
         rc = run(d, exe, env=env).returncode
         return name, exe, rc, d
-    cases = [("advance", 0.2, {}), ("retreat", -0.2, {}), ("static", None, {"STATIC_WALL": "1", "STATIC_VZ": "0.2"}), ("thin_leak", None, {"STATIC_WALL": "1", "PISTON_V0": "0.1"})]
+    cases = [("advance", 0.2, {}), ("retreat", -0.2, {}), ("static", None, {"STATIC_WALL": "1", "STATIC_VZ": "0.2"}), ("static_leak", None, {"STATIC_WALL": "1", "PISTON_V0": "0.1"}),
+             ("one_cell_sheet", None, {"PISTON_V0": "0.1"})]
     out = {}
     with ThreadPoolExecutor(2) as ex:
         for name, exe, rc, d in ex.map(prun, [(e, n, w, v) for n, w, v in cases for e in ("pbase", "pnew")]): out[name, exe] = rc, d

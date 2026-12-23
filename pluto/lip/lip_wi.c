@@ -8,10 +8,10 @@
 #include <float.h>
 
 #define WI_TOL    1.0e-9
-#define WI_ITER   80
 #define WI_DEPTH  8
 
 double lip_wi_limit_scale = 1.0;
+int lip_wi_max_iter = 80;
 static double ***rate_T, ***rate_Cu;             /* receiving rates of the last ParabolicRHS at stage 1 */
 static long *stiff;                              /* sorted global keys */
 static int nstiff, refused;
@@ -235,7 +235,7 @@ static int stage(Wi *s, const double *cu0, const double *e0, double h, double *Y
 {
   int n, q;
   const double Tlo = pow(10.0, lip_eos.tab.ax[1][0]), Thi = pow(10.0, lip_eos.tab.ax[1][lip_eos.tab.n[1] - 1]);
-  for (int it = 0; it < WI_ITER; it++) {
+  for (int it = 0; it < lip_wi_max_iter; it++) {
     st->iterations++;
     for (n = 0; n < s->nc; n++) {
       double *v = s->v + (size_t)n * NVAR;

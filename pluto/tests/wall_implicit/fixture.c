@@ -238,6 +238,16 @@ int wi_fixture(Data *d, timeStep *dts, Grid *grid)
   Data_Arr ref = ARRAY_4D(NX3_TOT, NX2_TOT, NX1_TOT, NVAR, double), rhs = ARRAY_4D(NX3_TOT, NX2_TOT, NX1_TOT, NVAR, double);
   double b0[2], b1[2];
   if (!lip_wi_on()) return 1;
+  if (!strcmp(mode, "fallback")) {                                /* refused implicit part: must equal the unchanged solver */
+    int i, j, k, nv, different = 0;
+    pocket_rho = 1e-5;
+    run(d, dts, grid, pocket, 6e-3, 4, off); keep(d, ref);
+    lip_wi_max_iter = 1;
+    run(d, dts, grid, pocket, 6e-3, 4, 1.0);
+    DOM_LOOP(k, j, i) NVAR_LOOP(nv) different += d->Uc[k][j][i][nv] != ref[k][j][i][nv];
+    printf("W0 fallback different_values=%d\n", different);
+    return 0;
+  }
   if (!strcmp(mode, "wall")) return walls(d, dts, grid);
   if (!strcmp(mode, "random")) return random_pockets();
   if (!strcmp(mode, "operator")) { pocket_rho = 1e-3; operator_check(d, grid, smooth, "smooth", rhs); operator_check(d, grid, pocket, "pocket", rhs); return 0; }

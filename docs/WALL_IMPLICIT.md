@@ -60,3 +60,86 @@ before and after, fallback flag.
 | W9 | pocket with the 84 ns rates, same end time, against the capped explicit solver | as W3; speed-up reported |
 
 Only on 109C: MPI layouts (1, 2, 15, 16 ranks), dump-33 X replay to 90 ns against the archived explicit run, F rejection controls.
+
+---
+Everything above was committed before the first run (46a0e058) and is unchanged. Everything below was written afterwards.
+
+## Local results (serial, gcc 14.2, raw output `results/WALL_IMPLICIT/run_final.txt`)
+
+| Gate | Measured | Tolerance | Result |
+|---|---|---|---|
+| W0 | 0 of 14, 22 and 22 dump files differ (dense, low density, wall) with the switch off; 0 of 14 and 14 with the switch on and no stiff cell (without and with wall); forced refusal equals the unchanged solver (0 values differ) | bitwise | pass |
+| W1 | Cu 8.4e-16, energy 6.4e-16 | 1e-12 | pass |
+| W2 (a) | Cu 2.00; **energy 1.48** (32 to 64 steps, the first run), 1.75 (256 to 512) | 1.8 | **fail (energy)** |
+| W2 (b) | first run, 32 to 64 steps: energy 1.74, Cu 1.82; energy is irregular when refined further (1.76, 0.72, 3.31) | 1.5 | pass, irregular |
+| W3 stiff cell | R dt 1.02e5: T 0.11 %, Y 2e-7; error falls with dt | 2 %, 0.02 | pass |
+| W3 neighbour | **0.228** at R dt 1.02e5 (dt 6e-3 ns); 1.18e-3 at 16 times smaller dt | 1e-3 | **fail** |
+| W4 | largest Cu 9.0e-15, energy 1.7e-14 | 1e-13 | pass |
+| W5 | 2000 cases, no abort, 0 inadmissible, R dt to 1.7e8; 1 refused (explicit fallback), 1182 backward Euler intervals, 387 halvings | none aborted or inadmissible | pass |
+| W6 | 0 differ (shuffled), 0 differ (shifted) | bitwise | pass |
+| W7 | restart between two stiff steps: 0 of 6 dumps differ, without and with wall (15 and 12 later stiff steps) | bitwise | pass |
+| W8 | wall of 1 and 4 cells with stiff cells on both sides: each side keeps Cu and energy to 4.4e-18, solid cells unchanged; piston advance and retreat, static wall (two inflows), one-cell sheet: 0 of 6 dumps differ, ledgers identical | zero transfer, bitwise | pass |
+| W9 | stiff cell as W3 (pass), **neighbour 0.228 (fail)**; 3.5 s for 256 capped steps against 1.1 ms for one implicit step (parabolic part only) | as W3 | **fail (neighbour)** |
+
+W9 did not reach the 84 ns rate: density stops at the table edge (1e-5 kg/m3), which gives 1.7e7 to 2.6e7 /ns instead of 5.4e7. R dt (1.0e5)
+is close to that of 84 ns at the hydro step (5.4e7 x 2.8e-3 = 1.5e5).
+
+### Reading of the two failures (controls added after the first run; they do not change the verdicts)
+- **W3/W9 neighbour.** The unchanged explicit solver, taking the same single 6e-3 ns step, has a neighbour error of 0.189 and a stiff-cell T error of 40 %.
+  Most of the neighbour error is thus the time error of a large step across a 60000 K / 3000 K contact, not of the implicit cells. But the
+  capped production solver takes small steps and does not have this error. **With the switch on, the cells around the stiff cell are resolved
+  only as well as the hydro step allows.** Whether this matters for the plume can be decided only by the dump-33 replay.
+- **W2 energy.** Inside one cell of the property table the order is 2.00 for energy and Cu (mixed set: 1.68 to 2.23 from 64 to 512 steps). On the committed profile
+  the unchanged solver is just as irregular (0.36 to 3.63). The cause is the kinks of the piecewise linear tables.
+- **Full runs** (`accuracy.txt`, 24 x 24 cells, 0.2 ns): switching on changes density by up to 11 % and 14 % in single near-empty cells. Against a
+  reference with 10 times more steps both have the same error (density L1 8.4e-5 on, 9.3e-5 off; with wall 1.21e-4 both).
+
+### Tried and rejected
+Step doubling with an error limit of 1e-4 inside the implicit step refused 1268 of the 2000 random cases (`run2_step_doubling_rejected.txt`). The committed method was
+restored. In the first run the fixture's hot side was at 60000 K, raised from 20000 K so that R dt reaches 1e5.
+
+### Compilation
+All files of pluto/lip pass -Werror=implicit-function-declaration, incompatible-pointer-types and int-conversion (gcc 14.2, serial). lip_wi.c has no
+-Wall -Wextra warning. Its PARALLEL branch passed a syntax check against a stub mpi.h only; **it has never been run**.
+The committed piston test no longer links, also with the unmodified source, since wall_move.c needs two newer control hooks; run_gates.py adds stubs in its copy.
+
+## Expected speed-up at 84-85 ns (estimate, not measured)
+- T117 X: step 48121 at 84.1938 ns to step 64544 at 84.5000 ns, i.e. 16423 steps for 0.306 ns (1.9e-5 ns per step). At about 2.4 s per step
+  (T115: 37 steps in 88.5 s, 16 ranks) this is about 11 h.
+- Without the cap: 109 steps at 2.8e-3 ns (hydro/source limit) or 300 steps at 1.0e-3 ns (mean of T117 from 84.5 to 90 ns). **About 55 to 150 times fewer
+  steps in the stall**, i.e. about 4 to 12 minutes at the same cost per step.
+- Dump 33 to 90 ns as a whole: about 23800 steps to about 7600, **about 3 times**. After 90 ns the cap was within a factor of 2 of the hydro limit, so little is gained there.
+- This assumes that the solver does not refuse the real state, and that no other limit appears.
+
+## To run on 109C
+The object list of every build needs `lip_wi.o`. A build without it does not link.
+```
+python scripts/build_pluto.py --problem pluto/lip --out D:/sim_tools/pluto_lip/build_wi/mpi --platform windows --mpi --eos pvte --tc --jobs 8 --extra-obj lip_tables.o lip_physics.o lip_glue.o lip_g.o wall_move.o lip_wi.o
+```
+(with the makefile, compatibility files and MS-MPI import library used for T117; the T119 combined build applies H2_on_combined.diff first.)
+
+**1. MPI layouts.** Copy `f_wall_on` and `f_low_on` made by `run_gates.py --only full`; NX1 is 24, so 1, 2 and 4 ranks. For 15 and 16 ranks use step 2 cut to 200 steps.
+```
+mpiexec -n 1 D:/sim_tools/pluto_lip/build_wi/mpi/pluto.exe -dec 1 1 -maxsteps 400
+mpiexec -n 2 D:/sim_tools/pluto_lip/build_wi/mpi/pluto.exe -dec 2 1 -maxsteps 400
+mpiexec -n 4 D:/sim_tools/pluto_lip/build_wi/mpi/pluto.exe -dec 4 1 -maxsteps 400
+```
+Compare the stiff, cells and faces columns of wall_implicit.log, and the dumps. The implicit solve is layout independent for identical input; the rest of the solver has its own
+layout agreement, so run the same layouts with the switch off as control.
+
+**2. Dump-33 X replay.** Two new folders with the inputs, tables and dump 33 of `D:/sim_runs/T117/X_restart_90` (do not run in that folder); in one of them:
+```
+(echo stiff_cells 1)> lip_tables/implicit.txt
+mpiexec -n 16 D:/sim_tools/pluto_lip/build_wi/mpi/pluto.exe -dec 16 1 -restart 33
+```
+First the folder without implicit.txt, for the first 200 steps: it must equal the same source without this change bitwise. Then the switch-on run to 90 ns against the archived run
+(wall_epochs.log, budgets, dumps to 36). Read from wall_implicit.log: fallback (last column) should be 0, refused 0, and dt should follow the hydro limit.
+**The agreement required at 90 ns is not fixed yet. It has to be fixed before this run.** The W3 neighbour failure makes this the deciding test.
+
+**3. F controls.** F from dump 17, switch off and on, both layouts of T113/T115:
+```
+mpiexec -n 16 D:/sim_tools/pluto_lip/build_wi/mpi/pluto.exe -dec 16 1 -restart 17
+mpiexec -n 15 D:/sim_tools/pluto_lip/build_wi/mpi/pluto.exe -dec 15 1 -restart 17
+```
+On the T115 source both layouts stop at step 13420, stage 2, (r, z) = (9.75, 0.125) um. Switch off must reproduce the outcome of the same source without this change; switch on must not
+turn a source rejection into an accepted step or add a rejection.

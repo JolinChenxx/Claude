@@ -11,6 +11,7 @@ typedef struct { long left, right; double area, dx; } LipWiFace;      /* global 
 typedef struct { int iterations, euler, splits; } LipWiStats;
 
 extern double lip_wi_limit_scale;                /* 1; the fixture lowers it to force cells into the set */
+extern int lip_wi_max_iter;                      /* 80; the fixture lowers it to force the fallback */
 int  lip_wi_on(void);
 int  lip_wi_face(int dir, int i);                /* face between i and i+1 of the current sweep line handled implicitly */
 void lip_wi_rates(double ***thermal, double ***copper);
