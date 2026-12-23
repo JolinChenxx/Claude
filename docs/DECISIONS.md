@@ -2715,3 +2715,6 @@ User requests: no blank or annotated region near the axis, temperature in the me
 ## 2026-12-23 23:15 +08:00: final schedule set by the user
 - Friday 12-25 12:00 staged conclusion and figure plan; computing continues over the weekend; everything ends Monday 12-28 14:00. Plan: docs/PLAN_1228.md.
 - Requirement: the plume comparison figure must not be worse than it15. It is a target, judged with the fixed metrics and one imaging chain for all runs. No tuning and no selection by appearance. If the final model misses it, that is reported, and it15 can only be shown with its defects stated.
+
+## 2026-12-23 23:09 +08:00: G1 adjudicated, G3 may be opened
+- All four TDM 5.1 replays reproduce it15 byte for byte to 60 ns. Both G2 pass raw; both G1 pass after the ruling on the Windows socket ending (1223-N, PREREG). Next: score G3, then S1/S2, S0.

@@ -1867,3 +1867,10 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Record.** The first joined runs of E1 (coarse local grid, 60 ns, old surface scheme) close the first law to 4e-13 but fail the lag check: 0.0221, 0.0234, 0.0223 at 0.05, 0.025, 0.0125 ns against 0.01. The predictor used the ring-centre pressure for evaporation, the gas the pressure of each column. These members stay failed. They also carry the failed profile gate of the old scheme.
 **Rule.** Adopt results/SYNC_1223/astra_1223L_lag.md, SHA-256 8ca7c05f27ae21bec113a99250e0804ab522eab122c541c40b913f55e89fa747, on top of E1-r1: the predictor sums evaporation, wall heat, condensation and light over the same overlaps as the gas, from the preceding measured segments. One limit temperature and one phase-explosion offer per ring stay. The rollback of 3.7 stays the fallback.
 **Unchanged.** Every limit, the member order, the settlement and all physical inputs.
+
+
+#### SYNC-1, reading of "the client closed" on Windows (2026-12-23 23:09 UTC+8; registered before any G3 output was opened)
+
+**Record.** G1_661_TDM51 and G1_8341_TDM51 are raw FAIL on one item: the server recorded WinError 10054 instead of the text "client closed". All 17 other items pass. The solver leaves its socket open at exit; Windows then sends a reset (reproduced 5 of 5 on 109C). A solver that dies mid-message gives the same text, so the text alone proves nothing.
+**Rule.** The four-part conjunction in results/SYNC_1223/astra_1223N_close.md, SHA-256 982184d6660d01f5cac40c1e512c8c54b2076de47beb37ef95dcc0b4caf561b1, decides the ending item for G1, G3, S0, S1 and S2 alike. It replaces only that item. Raw verdicts stay on record, the adjudication is reported beside them. If completion cannot be shown, the run is held and repeated.
+**Applied.** Both G1 meet it (astra 1223-N). No numerical limit is changed.
