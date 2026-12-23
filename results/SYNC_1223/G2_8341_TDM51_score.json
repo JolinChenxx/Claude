@@ -1,0 +1,87 @@
+{
+ "scorer": "2126881a",
+ "run": "G2_8341_TDM51",
+ "status": "PASS",
+ "items": [
+  {
+   "run": "G2_8341_TDM51",
+   "item": "mode",
+   "value": "G2",
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_TDM51",
+   "item": "solver exit code 0",
+   "value": 0,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_TDM51",
+   "item": "build without conduction fix",
+   "value": false,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_TDM51",
+   "item": "commit / executable",
+   "value": "8341fb54/8c00e8738ab4",
+   "limit": null,
+   "pass": null,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_TDM51",
+   "item": "pluto.ini = archive but tstop",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_TDM51",
+   "item": "switches off, tables complete",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_TDM51",
+   "item": "tables = archive",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_TDM51",
+   "item": "header and archived records",
+   "value": 121,
+   "limit": null,
+   "pass": true,
+   "note": "121 required, last at 59.9989 ns"
+  },
+  {
+   "run": "G2_8341_TDM51",
+   "item": "one terminal record",
+   "value": 1,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_TDM51",
+   "item": "commit",
+   "value": "8341fb54",
+   "limit": null,
+   "pass": true,
+   "note": ""
+  }
+ ]
+}
