@@ -241,13 +241,17 @@ def test_veto_is_recorded_only(eos, tmp_path):
 
 
 def test_dark_equilibrium(eos, tmp_path):
-    """No light, no radiation, target at ambient temperature: nothing moves."""
+    """Specification, no ejection: dark, uniform, radiation off, 1,000 steps. No transfer, no heating, temperature drift below 1e-12."""
     f = packet(eos, Ts=293.15, A=0.0)
-    srv = go(tmp_path / "a", lambda n: f, tstop=10.0, radiation_off=1, deck=dict(E_PULSE=0))
+    srv = go(tmp_path / "a", lambda n: f, tstop=30.0, radiation_off=1, deck={"E_PULSE": 0, "CFL": 0.02})
     q, L = srv.q, srv.led[-1]
     others = [i for k, i in Q.items() if k not in ("open_m2s", "p_mean", "trans_mean", "W_J")]
     assert (q[:, others] == 0).all() and L["R_g_J"] == 0 and abs(q[:, Q["W_J"]]).sum() < 1e-12 * L["E_g_J"]
-    np.testing.assert_allclose([L["E_g_J"], L["M_g_kg"]], [L["E_g0_J"], L["M_g0_kg"]], rtol=1e-11)
+    rows = [x.split() for x in (tmp_path / "a/dbl.out").read_text().splitlines()]
+    first, last = (np.fromfile(tmp_path / f"a/data.{int(x[0]):04d}.dbl").reshape(len(x) - 6, -1) for x in (rows[0], rows[-1]))
+    names, drift = rows[0][6:], lambda k: abs(last[names.index(k)] / first[names.index(k)] - 1).max()
+    print("steps", rows[-1][3], "time", rows[-1][1], "drift T, rho, p", drift("T"), drift("rho"), drift("prs"))
+    assert int(rows[-1][3]) >= 1000 and max(drift("T"), drift("rho"), drift("prs")) < 1e-12
 
 
 def test_refusals(eos, tmp_path):
