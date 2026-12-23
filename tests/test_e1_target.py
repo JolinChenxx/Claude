@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import time
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -411,7 +412,7 @@ def steady(n, Hinf, pe):
         if pe:
             r = et.Ring(0.0, 1.0, 0.0, 0.0, et.NONE, Tlim, rv, h, a, Hs, False, 0.0, q, True)
             # Hdeep = 0 in the PE solve: use Hinf = 0 here
-            J = et.solve_ring(m, E.tab, E.sat, E.s, r, H, old, liq, dx, dt, Hs, et.first_cell_gain(m, dx, dt), W)[2]
+            J = et.solve_ring(m, E.tab, E.sat, E.s, r, H, old, liq, dx, dt, Hs, et.first_cell_gain(m, dx, dt), W, et.E1Target._pieces(r.S))[2]
         else:
             et.column(m, H, old, liq, dx, dt, j, q - j * b, Hinf, W)
         taken += J * dt * (h + 0.5 * (J / rv) ** 2 - E.s)
@@ -496,7 +497,7 @@ def test_steady_ablation_through_the_interface():
         rec = np.zeros((14, 2))
         rec[[R["K_kg"], R["K_J"], R["L_J"], R["open_m2s"], R["p_mean"]]] = [j * t.A * dt, j * b * t.A * dt, q * t.A * dt, t.A * dt, [1e5] * 2]
         pk = et.Packet(st.t, dt, st.n, np.stack([np.full(2, v) for v in (Tl, 0.1, Tl, rv, h, a, 0.0)]), 0.0, 0.0, 0 * rec, np.zeros(2, int),
-                       np.ones(2, bool), st.H, st.Hf, 0.0, 0.0, None, 0.0, (np.full((1, 2), t.mat.p0), np.ones((1, 2))))
+                       np.ones(2, bool), st.H, st.Hf, 0.0, 0.0, None, 0.0, (np.full((1, 2), t.mat.p0), np.ones((1, 2))), np.zeros((3, 2)), np.zeros((len(et.ROOT), 2)), [])
         st, _ = t.settle(st, rec, pk)
     check("depth", rel(st.d, lam), 1e-9)
     check("energy ledger", float(np.abs(energy(t, st) - e0).max() / (q * t.A * dt * 2 * n).max()), 1e-9)
@@ -814,9 +815,17 @@ def ring(t, **kw):
     return et.Ring(**d)
 
 
-def solve(t, r, Hold, Hfold=0.0):
-    H, W = Hold.copy(), t._work()
-    return (*et.solve_ring(t.m, t.eos.tab, t.eos.sat, t.eos.s, r, H, Hold, Hold >= t.h_sol, t.dz, DT, Hfold, t._gain(DT), W), H)
+def solve(t, r, Hold, Hfold=0.0, record=None):
+    """record: gets the record of the search, also of a failed one."""
+    H, W, B, why = Hold.copy(), t._work(), t._pieces(r.S), None
+    try:
+        return (*et.solve_ring(t.m, t.eos.tab, t.eos.sat, t.eos.s, r, H, Hold, Hold >= t.h_sol, t.dz, DT, Hfold, t._gain(DT), W, B), H)
+    except ValueError as e:
+        why = str(e)
+        raise
+    finally:
+        if record is not None:
+            record.update(json.loads(json.dumps(t.branches(0, 0, "packet", r.S, W, B, Hfold, why))))
 
 
 def oracle(t, r, Hold, n=1500):
@@ -879,10 +888,12 @@ def test_random_rings_against_brute_force(tgt):
             c = np.where(rng.random(len(w)) < 0.4, jC * w, 0.0)
             r = r._replace(S=ring(tgt, src=zip(w, q, c, c * rng.uniform(5.5e6, 9e6))).S)
         want = oracle(tgt, r, Hold)
+        d = {}
         try:
-            Tf, Hf, J, on, br, n, H = solve(tgt, r, Hold, Hold[0])
+            Tf, Hf, J, on, br, n, H = solve(tgt, r, Hold, Hold[0], d)
         except ValueError as e:
             what = str(e)
+            assert d["failure"] == what
             sides = {int((r.S[:w[1], 2] > 0).sum()) for w in want}
             assert ("exclude each other" in what and not want) or ("below T0" in what and not want) or ("both sides" in what and len(sides) > 1) \
                 or ("no unique continuation" in what and len(want) > 1) or "unresolved" in what or "three surface traces" in what, (what, want, r)
@@ -892,13 +903,200 @@ def test_random_rings_against_brute_force(tgt):
             want = [w for w in want if w[2] > 0]
             assert len(want) == (J > 0) and (not want or abs(J - want[0][2]) <= r.rv * r.a / 299 or J == want[0][2]), (J, want, r)
         else:
-            assert n == len(want), (n, want, r)
+            assert n == len(want) == d["roots"] == sum(d["holds_root"]), (n, want, r)
+            taken_root(d)
             x = J if br in (1, 2) else Hf if Hf > r.Hl else Tf - tgt.eos.T0
             assert min(abs(x - w[2]) / (r.rv * r.a if w[0] in (2, 3) and J > 0 else r.Tlim) for w in want) < 5e-3 or br == 3 or Tf == tgt.mat.Tm, (x, want, r)
         taken += 1
         seen[n] = seen.get(n, 0) + 1
     print("\n ", seen, end="")
     assert taken > 250 and seen.get(3, 0) > 5 and any('no surface' in str(x) for x in seen)   # both sides at once: next but one test
+
+
+def taken_root(d):
+    """What 1224-A asks of the root taken, from the record alone; returns its piece."""
+    i = d["taken"]
+    assert d["holds_root"][i] and d["direction"][i] == 1 and d["r_lo"][i] <= 0 <= d["r_hi"][i] and d["failure"] is None
+    assert d["kind"][i] == "fixed rate" or d["lo"][i] <= d["x"] <= d["hi"][i]
+    if d["roots"] > 1:      # from the saved trace: rising and between the same switches all the way
+        a, b = sorted((i, d["saved_piece"]))
+        assert all(x == 1 for x in d["direction"][a:b + 1]) and len({*d["switched"][a:b + 1], *d["switched_end"][a:b + 1]}) == 1
+        assert sum(d["holds_root"][a:b + 1]) == 1
+    return i
+
+
+# --- the cases named by 1224-A, section 3, each with its record
+def warm(t):
+    return float(t.eos.H_l(1300.0)) * np.exp(-t.zface[:-1] / 1e-6)
+
+
+def test_unrelated_disconnected_roots_are_accepted(tgt):
+    """A solid and a liquid root of one heating step and the falling one between them: each saved trace has one rising continuation."""
+    Hold, r, cold, hot_ = warm(tgt), ring(tgt, qI=1e13), {}, {}
+    a, b = solve(tgt, r, Hold, Hold[0], cold), solve(tgt, r, Hold, float(tgt.eos.H_l(2000.0)), hot_)
+    assert a[0] < 1357.0 and b[0] > tgt.mat.Tm and cold["roots"] == hot_["roots"] == 3 == len(oracle(tgt, r, Hold))
+    i, k = taken_root(cold), taken_root(hot_)
+    n = [q for q, x in enumerate(cold["holds_root"]) if x]
+    assert [i, k] == [n[0], n[2]] and cold["direction"][n[1]] == -1 and cold["r_saved"] < 0 < hot_["r_saved"]
+    assert {x: cold[x] for x in ("lo", "hi", "r_lo", "r_hi")} == {x: hot_[x] for x in ("lo", "hi", "r_lo", "r_hi")}    # the search does not depend on the choice
+
+
+def test_multiple_continuations_are_refused(tgt):
+    """The saved trace on the falling stretch between the two rising roots: both are reached from it."""
+    d = {}
+    with pytest.raises(ValueError, match="no unique continuation"):
+        solve(tgt, ring(tgt, qI=1e13), warm(tgt), float(tgt.eos.H_l(1357.005)), d)
+    assert d["roots"] == 3 and d["taken"] is None and d["direction"][d["saved_piece"]] == -1 and "no unique continuation" in d["failure"]
+
+
+def test_hidden_turn_is_refused(tgt):
+    """Light so weak that the residual has a smooth minimum inside the 0.01 K; wall heat moves it through zero (3 roots to 1). Where the two
+    roots can no longer be separated the search says so; next to that it counts right."""
+    Hold, q, d = warm(tgt), 1.6803e9, {}
+
+    def n(W):
+        solve(tgt, ring(tgt, qI=q, qW=W), Hold, Hold[0], d)
+        return d["roots"]
+    edge = brentq(lambda W: et._res(tgt.m, tgt.eos.tab, tgt.eos.sat, tgt.eos.s, ring(tgt, qI=q, qW=W), Hold.copy(), Hold, Hold >= tgt.h_sol, tgt.dz, DT, tgt._work(),
+                                    et.TF, 0, 1357.0 - tgt.eos.T0, True), 1e11, 1e12, xtol=1.0, rtol=1e-15)    # the solid root at the start of the stretch
+    lo, hi = edge - 4e4, edge - 1e6
+    assert n(lo) == 3 and n(hi) == 1
+    with pytest.raises(ValueError, match="turning point"):
+        for _ in range(60):
+            mid = 0.5 * (lo + hi)
+            lo, hi = (mid, hi) if n(mid) == 3 else (lo, mid)
+    assert d["taken"] is None and "turning point" in d["failure"] and d["direction"][-1] is None and 0 < d["hi"][-1] - d["lo"][-1] < 1e-8
+    assert abs(d["r_lo"][-1]) < 1e-9 * abs(d["r_lo"][0])
+
+
+def test_roots_across_a_switch_are_refused(tgt):
+    """Three ways: the continuation passes a condensation switch, roots on both sides of one, a change of sign only by the jump."""
+    d, Hold = {}, warm(tgt)
+    r = ring(tgt, qI=1e13, p=1e5, jC=1.0, BC=8e6)       # evaporation starts far above the three roots
+    solve(tgt, r, Hold, float(tgt.eos.H_l(1500.0)), d)
+    assert d["roots"] == 3 and d["switched"][taken_root(d)] == 0
+    with pytest.raises(ValueError, match="no unique continuation"):
+        solve(tgt, r, Hold, float(tgt.eos.H_l(5000.0)), d)
+    n = [i for i, x in enumerate(d["holds_root"]) if x]
+    assert len(n) == 3 and d["switched_end"][d["saved_piece"]] == 1 and all(d["switched"][i] == 0 for i in n) and d["r_saved"] > 0
+    Hold = float(tgt.eos.H_l(5000.0)) * np.exp(-tgt.zface[:-1] / 1e-6)
+    base = solve(tgt, ring(tgt, p=3e8), Hold, Hold[0])[0]
+    r = lambda p, BC: ring(tgt, p=p, jC=1e5, BC=BC, Tlim=float(tgt.eos.Tlim(tgt.eos.psat(base))))   # noqa: E731
+    with pytest.raises(ValueError, match="both sides"):
+        solve(tgt, r(tgt.eos.psat(base - 0.5), 0.0), Hold, Hold[0], d)
+    assert {d["switched"][i] for i, x in enumerate(d["holds_root"]) if x} == {0, 1} and d["taken"] is None
+    with pytest.raises(ValueError, match="exclude each other"):
+        solve(tgt, r(tgt.eos.psat(base + 1.0), 1e5 * 9e6), Hold, Hold[0], d)
+    assert d["roots"] == 0 and d["r_lo"][0] < 0 < d["r_hi"][-1] and d["taken"] is None      # below on one side, above on the other
+    # no root although the sign changes: the pieces show the jump
+    i = next(i for i in range(len(d["r_lo"]) - 1) if d["r_hi"][i] < 0 < d["r_lo"][i + 1])
+    assert d["switched_end"][i] == 0 and d["switched"][i + 1] == 1
+
+
+def test_three_traces_at_the_melting_point_are_refused(tgt):
+    """Net outflow with the first cell just below Tm; through settle(), with the record."""
+    t = make(E=0.0)
+    st = at(hot(t, float(t.eos.H_l(1300.0)), 1.0))
+    pk = t.predict(st, feedback(t, 1e5), st.t, DT)
+    j, dl = 10.0, 0.5 * t.dz[0]
+    q0 = et._kint(t.m, 1300.0 - t.eos.T0, t.mat.Tm - t.eos.T0) / dl - j * (t.h_sol + 0.5 * t.mat.Lm)     # F_0 with the plateau in the middle
+    rec = pk.prov.copy()
+    rec[R["K_kg"]], rec[R["K_J"]] = j * t.A * DT, j * 6e6 * t.A * DT
+    # the first cell warms during the interval: the wall heat that puts it back
+    def left(F):
+        H = st.H[0].copy()
+        et.column(t.m, H, st.H[0], st.H[0] >= t.h_sol, t.dz, DT, j, F, 0.0, t._work())
+        return et._kint(t.m, et._temp(t.m, H[0], et._guess(t.m, H[0]))[0], t.m.tg[t.m.im]) / dl - j * (t.h_sol + 0.5 * t.mat.Lm) - F
+    F = brentq(left, -q0, 3 * q0)
+    rec[R["W_J"]] = (F + j * (6e6 - t.eos.s)) * t.A * DT
+    with pytest.raises(et.E1Error, match="three surface traces") as e:
+        t.settle(st, rec, pk)
+    d = e.value.state["pieces"]
+    assert d["stage"] == "settlement" and "three surface traces" in d["failure"] and d["Hf_saved"] == st.Hf[0] and d["taken"] is None
+
+
+def test_falling_root_would_be_refused(tgt, monkeypatch):
+    """No input inside the gas table gives a single falling root (evaporation cannot start below about 1500 K there), so the guard is tried by hand."""
+    solve_ring = et.solve_ring
+
+    def turned(*a):
+        y = solve_ring(*a)
+        a[-1][int(a[-2][9, 3]), 4] = -1
+        return y
+    st = tgt.initial()
+    tgt.predict(st, et.Feedback(tgt.A), 0.0, DT)
+    monkeypatch.setattr(et, "solve_ring", turned)
+    with pytest.raises(et.E1Error, match="does not rise"):
+        tgt.predict(st, et.Feedback(tgt.A), 0.0, DT)
+
+
+# --- raw surface residual and its allowance
+def exact_face(t, H1, Hf, j, F0, dl):
+    """Surface residual at these doubles without rounding, and the conductivity integrals; W/m2."""
+    m = t.m
+    hg, tg, kx, ka, kg = ([Fraction(float(x)) for x in y] for y in (m.hg, m.tg, m.kx, m.ka, m.kg))
+
+    def th(H):
+        i = min(int(np.searchsorted(m.hg, H, side="right")) - 1, len(hg) - 2)
+        return tg[i] + (Fraction(float(H)) - hg[i]) * (tg[i + 1] - tg[i]) / (hg[i + 1] - hg[i])
+
+    def K(x):
+        s = Fraction(0)
+        for i in range(len(ka)):
+            y = min(x, kx[i + 1])
+            if y > kx[i]:
+                s += (y - kx[i]) * (ka[i] + kg[i] * ((kx[i] + y) / 2 - kx[i]))
+        return s
+    a, b = K(th(H1)), K(th(Hf))
+    return float((b - a) / Fraction(dl) - Fraction(float(j)) * Fraction(float(Hf)) - Fraction(float(F0))), float(a + b) / dl
+
+
+def test_allowance_covers_roundoff_only(tgt):
+    """Against exact rational arithmetic: the residual before the allowance is above 1e-9 only by roundoff, below 1 eps of the conductivity
+    integrals; an error that the 64 eps would cover, but double precision resolves, is refused."""
+    rng, dl, own, left, n, hidden = np.random.default_rng(0), 0.5 * tgt.dz[0], 0.0, 0.0, 0, 0
+    for _ in range(3000):
+        H1, j = float(tgt.eos.H_l(rng.uniform(305, 30000))), rng.choice([0, 1]) * rng.uniform(-1, 1) * 10 ** rng.uniform(-6, 3)
+        F0 = rng.uniform(-1, 1) * 10 ** rng.uniform(-6, 12) - j * H1
+        Hf = et.face(tgt.m, H1, j, F0, dl)
+        x = et.face_residual(tgt.m, H1, Hf, j, F0, abs(F0), dl)
+        ex, K = exact_face(tgt, H1, Hf, j, F0, dl)
+        terms = abs(F0) + abs(j * Hf)
+        got = x[0] * (abs(et._kint(tgt.m, et._temp(tgt.m, H1, 0)[0], et._temp(tgt.m, Hf, 0)[0]) / dl) + abs(j * Hf) + abs(F0))
+        own = max(own, abs(got - abs(ex)) / (et.EPS * (K + 4 * terms)))
+        assert et.resolved(np.array(x)[:, None]) < 1e-9 and x[1] < 1e-9
+        if x[0] > 1e-9:
+            n, left = n + 1, max(left, abs(ex) / (et.EPS * K))
+        # wrong by 6 to 60 eps of the integrals
+        e = rng.uniform(6, 60) * et.EPS * K
+        y = np.array(et.face_residual(tgt.m, H1, Hf, j, F0 + e, abs(F0), dl))
+        if e > 2e-9 * (2 * terms + e):
+            assert y[1] < 1e-9 < et.resolved(y[:, None]), (y, e)      # covered by the allowance, seen by the other limit
+            hidden += 1
+    print(f"\n  raw above 1e-9 in {n} of 3000 states, injected errors {hidden}", end="")
+    assert n > 500 and hidden > 500
+    check("rounding of the computed residual, eps", own, 1.0)
+    check("exact residual of the solver where the raw one exceeds 1e-9, eps", left, 1.0)
+    assert et.face_residual(tgt.m, 1e6, 1e6, 0.0, 0.0, 0.0, dl) == (0.0, 0.0, 0.0)      # nothing flows: exactly zero
+    a = np.array(et.face_residual(tgt.m, 1e6, 1e6 * (1 + 1e-13), 0.0, 0.0, 0.0, dl))
+    assert np.isinf(a[0]) or a[0] == 1.0
+    assert et.resolved(a[:, None]) > 1e-9
+
+
+def test_wrong_trace_is_refused_whatever_the_allowance(tgt, monkeypatch):
+    """A nearly dark interval whose trace is wrong by 5e-15 of its enthalpy: the normalised residual is zero, the member fails."""
+    t = make(E=0.0)
+    st = at(hot(t, float(t.eos.H_l(3000.0)), 1.0))
+    pk = t.predict(st, feedback(t, 5e8), st.t, DT)
+    face, seen = et.face, []
+    new, row = t.settle(st, pk.prov, pk)
+    assert row["face_raw"].shape == (2, 24) and new.peak["face_resolved"] < 1e-9
+    residual = et.face_residual
+    monkeypatch.setattr(et, "face_residual", lambda *a: seen.append(residual(*a)) or seen[-1])
+    monkeypatch.setattr(et, "face", lambda *a: face(*a) * (1 + 5e-15))
+    with pytest.raises(et.E1Error, match="before the allowance"):
+        t.settle(st, pk.prov, pk)
+    assert max(x[1] for x in seen) == 0 and max(x[0] for x in seen) > 1e-9
 
 
 def test_several_solutions_and_their_continuation(tgt):
@@ -1173,7 +1371,7 @@ def _zero(t, st):
     """A packet without exchange, in the interval of st."""
     v = np.zeros((7, len(t.r)))
     v[0], v[1], v[3] = t.eos.T0, 0.3, 200.0
-    return et.Packet(st.t, DT, st.n, v, 0.0, 0.0, np.zeros((14, len(t.r))), None, None, None, None, 0.0, 0.0, None, 0.0, ())
+    return et.Packet(st.t, DT, st.n, v, 0.0, 0.0, np.zeros((14, len(t.r))), None, None, None, None, 0.0, 0.0, None, 0.0, (), np.zeros((3, len(t.r))), np.zeros((len(et.ROOT), len(t.r))), [])
 
 
 def test_reopened_columns_and_history():

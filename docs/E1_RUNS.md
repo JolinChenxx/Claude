@@ -71,11 +71,17 @@ intervals.
 
 | | steps | segments, E1a / E1b / E1c | `e1_receipts.bin`, GB | server journal, MB | `e1_rows.bin`, MB |
 |---|---|---|---|---|---|
-| 60 ns | 29,000 to 30,000, counted in the G3 runs | 30,000 / 32,000 / 35,000 | 0.18 / 0.19 / 0.22 | 1.7 / 3.4 / 6.9 | 19 / 37 / 74 |
-| 800 ns | about 67,000, not counted | 83,000 / 99,000 / 131,000 | 0.5 / 0.7 / 1.0 | 23 / 46 / 92 | 250 / 500 / 1,000 |
+| 60 ns | 29,000 to 30,000, counted in the G3 runs | 30,000 / 32,000 / 35,000 | 0.18 / 0.19 / 0.22 | 1.7 / 3.4 / 6.9 | 22 / 44 / 88 |
+| 800 ns | about 67,000, not counted | 83,000 / 99,000 / 131,000 | 0.5 / 0.7 / 1.0 | 23 / 46 / 92 | 294 / 588 / 1,177 |
 
 The 800 ns count is the CFL limit of the stored C1 fields (100 steps per ns at 107 ns, 16 to 26 from 177 ns on). Source limits on the step are not in it. If all 800 ns
-steps of C1 had cost what its first 26 ns did, there would be 170,000, which gives 1.1 / 1.3 / 1.5 GB. `e1_served.bin` is as large as the journal; `e1_states.bin` takes 63 kB per ns.
+steps of C1 had cost what its first 26 ns did, there would be 170,000, which gives 1.1 / 1.3 / 1.5 GB. `e1_rows.bin` has 18,384 bytes per interval, 2,880 of them for the surface root and the raw residual
+of every ring (184 MB of E1c at 800 ns). `e1_roots.jsonl` takes about 1.2 kB for a search with several roots: 65 / 90 / 127 of them in the coarse 60 ns members. `e1_served.bin` is as large as the journal; `e1_states.bin` takes 63 kB per ns.
+
+**Surface root and residual (review 1224-A).** `root` in `e1_rows.bin`: for the packet of every ring and interval the saved trace, the piece of the search path that
+holds the root taken, its switches, end residuals and direction, and the root; `solutions` is their number. `face_raw` and `face_left`: surface residual before and after
+the 64 eps (packet, settlement). The limit 1e-9 applies to both; a raw value above it is excused only below 4 eps of the conductivity integrals (`face_resolved`).
+`scripts/e1_retained.py` forms the retained energy, its fluxes and the duties of cap, block and veto from these files.
 
 **Ineligible members.** If the target scheme of a member failed its own gate (`open_gates` of `source/e1_summary.json`), or the summary does not say,
 the member, every pair with it and its replay end as `ineligible - inherited PE profile FAIL`, exit code 1. All other items are still formed and

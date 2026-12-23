@@ -18,7 +18,8 @@ import pytest
 from numba import njit
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+import e1_retained  # noqa: E402
 from lipsim.target import e1_eos as ee  # noqa: E402
 from lipsim.target import e1_server as es  # noqa: E402
 from lipsim.target import e1_target as et  # noqa: E402
@@ -304,6 +305,19 @@ def test_full_run(tables, tgt, tmp_path):
     last = H[(H[:, 0] == N) & (H[:, 1] == 0)][0, 2:]
     assert es.sha(last.tobytes()) == bytes(rows["H_sha"][-1]).hex() and set(H[:, 1]) == {0, 1}
     np.testing.assert_allclose(rows["store_J"][-1], tgt.mat.rho * (last.reshape(NR, -1) * tgt.dz).sum(1) * tgt.A, rtol=1e-12)
+    # surface searches: one bracketed rising root per ring and interval in the rows, the whole search where there were several
+    B = {k: rows["root"][:, i] for i, k in enumerate(et.ROOT)}
+    assert (B["direction"] == 1).all() and (B["r_lo"] <= 0).all() and (B["r_hi"] >= 0).all() and (B["Hf_saved"][0] == 0).all() and rows["solutions"].min() == 1
+    seen = [json.loads(x) for x in (out / "e1_roots.jsonl").read_text().splitlines()]
+    assert {(d["n"], d["ring"]) for d in seen if d["stage"] == "packet"} == {(int(n), int(i)) for n, i in zip(*np.nonzero(rows["solutions"] > 1))}
+    assert all(d["failure"] is None and d["Hf_saved"] == B["Hf_saved"][d["n"], d["ring"]] and d["x"] == B["x"][d["n"], d["ring"]] for d in seen)
+    print(f"\n  several roots: {len(seen)}", end="")
+    # retained energy from the same records
+    d, hist = e1_retained.member(out, tmp_path / "run")
+    assert d["X_end_J"] == pytest.approx(s["excess_end_J"], rel=1e-12) and d["rings"]["T1_K"] == s["peak"]["T_cell"] and d["rings"]["X_peak_J_m2"] == s["peak"]["excess_J_m2"]
+    assert d["balance_defect"] < 1e-12 and 0 < d["veto_P_kg"] < T["P_kg"] and d["area_time_m2s"]["blocked"] == pytest.approx(T["blocked_m2s"], rel=1e-12)
+    F0 = T["L_J"] + T["W_J"] - T["K_J"] - T["P_J"] + T["C_J"] + tgt.eos.s * (T["K_kg"] + T["P_kg"] - T["C_kg"])
+    assert (hist["F0"].sum(0) * e1_retained.BIN_NS * 1e-9 * tgt.A).sum() == pytest.approx(F0, rel=1e-9)
     # replay from the journal; the recorded answers are what the client received
     d = es.replay(out, tables)
     assert d["passed"] and d["replies_identical"] and d["cells_differing"] == 0 and d["store_J"] == d["totals"] == 0
@@ -449,6 +463,8 @@ def test_unsolvable_interval_keeps_its_state(tables, tgt, tmp_path):
     rc, s = srv.end()
     F = es.Recorded(tmp_path / "out/e1_journal.bin").failure_record[0]
     assert h[0] == 1 and rc == 1 and "exclude each other" in s["ended"] and F["ring"] == 0 and F["settled"] == s["intervals"] == 1
+    d = json.loads((tmp_path / "out/e1_roots.jsonl").read_text().splitlines()[-1])
+    assert d == F["pieces"] and d["roots"] == 0 and d["n"] == 1 and "exclude each other" in d["failure"] and any(a < 0 < b for a, b in zip(d["r_hi"], d["r_lo"][1:]))
     assert len(F["H_saved"]) == len(F["H_trial"]) == len(tgt.dz) and F["inputs"]["S"][0][2] > 0 and F["inputs"]["p"] > 0
 
 

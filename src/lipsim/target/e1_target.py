@@ -38,6 +38,7 @@ from lipsim.target.e1_eos import E1Eos, knight_ratios, knight_state, pe_state, p
 EPS = 2.0 ** -52  # math
 TOL = 1e-11       # num (scalar roots; the registered limits are 1e-9)
 LIMIT = 1e-9      # num (registered)
+TRACE_EPS = 4.0   # num (roundoff of the surface residual in eps of its conductivity integrals: two temperatures, 2 eps each; the 64 of the allowance is wider)
 
 # condensed Cu: T - T0 and H nodes, index of the solidus node, property tables, Drude constants; tolerance and limit of the solves.
 # The kernel takes both from here, never from module constants, and is compiled afresh in every process (no disk cache: numba
@@ -54,6 +55,10 @@ NONE = np.empty((0, 5))  # num (index)
 RECEIPT = ("K_kg", "K_J", "K_kin_J", "P_kg", "P_J", "P_kin_J", "C_kg", "C_J", "C_kin_J", "W_J", "L_J", "open_m2s", "p_mean", "trans_mean")
 PACKET = ("Ts", "A", "Tlim", "rho_v", "h", "a", "J_P")
 BRANCH = ("no excess", "root", "capacity", "blocked", "sealed")   # packet.branch
+KIND = ("trace", "plateau", "PE rate", "fixed rate")   # unknown on a piece: Tf - T0, Hf, J_P, none
+# the surface root of a ring (1224-A, section 3): saved trace, piece it was found on (KIND, evaporating sources, those among them that stopped their
+# condensate, ends, residual there in W/m, direction), the unknown and the trace. Every piece is kept in Packet.pieces if there were several roots
+ROOT = ("Hf_saved", "kind", "on", "switched", "x_lo", "x_hi", "r_lo", "r_hi", "direction", "x", "Hf")
 
 
 class E1Error(RuntimeError):
@@ -61,9 +66,9 @@ class E1Error(RuntimeError):
     state: dict = {}
 
     @classmethod
-    def ring(cls, what, i, ring, Hold, H):
+    def ring(cls, what, i, ring, Hold, H, pieces):
         e = cls(what)
-        e.state = {"ring": i, "inputs": ring._asdict() if ring else None, "H_saved": Hold.copy(), "H_trial": H.copy()}
+        e.state = {"ring": i, "inputs": ring._asdict() if ring else None, "H_saved": Hold.copy(), "H_trial": H.copy(), "pieces": pieces}
         return e
 
 
@@ -339,6 +344,7 @@ def _put(P, n, a, b, fa, fb, d, kind, on, last):
     if n == len(P):
         raise ValueError("E1: unresolved branch: too many pieces")
     P[n, 0], P[n, 1], P[n, 2], P[n, 3], P[n, 4], P[n, 5], P[n, 6], P[n, 7] = a, b, fa, fb, d, kind, on, last  # num (index)
+    P[n, 8] = 0.0  # num (index; 1: holds a root)
     return n + 1
 
 
@@ -364,6 +370,7 @@ def _scan(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, kind, on, a, b, P, n):
         elif fx * fy > 0 and min(abs(fx), abs(fy)) > 2 * top * (y - x):  # num (margin)
             d = 0.0
         elif y - x <= small:
+            _put(P, n, x, y, fx, fy, np.nan, kind, on, on)   # for the record
             raise ValueError("E1: unresolved branch: turning point of the surface equation at a root")
         else:
             stack.append((0.5 * (x + y), y))
@@ -486,7 +493,7 @@ def _switches(S, on):
 @njit
 def _refine(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, p):
     """Root in one certified piece, as its unknown."""
-    x2, x1, f2, f1, _, k, sd, _ = p
+    x2, x1, f2, f1, _, k, sd = p[:7]  # num (index)
     kind, on = int(k), int(sd)
     args = (m, tab, sat, s, r, H, Hold, liq, dx, dt, W, kind, on)
     size = m.T0 + p[1] if kind == TF else r.rv * r.a
@@ -508,13 +515,15 @@ def _refine(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, p):
 
 
 @njit
-def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hfold, gain, W):
+def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hfold, gain, W, P):
     """Cell means, trace and PE rate of one interval. All pieces of the path are searched. One root is taken; several only if they lie
     between the same condensation switches and the residual rises all the way from the saved trace to the next one. Returns
-    Tf, Hf, J_P, number of evaporating sources, branch, number of roots."""
+    Tf, Hf, J_P, number of evaporating sources, branch, number of roots. For the record only: P, all pieces; W[9, 3:]: piece taken, piece and
+    residual at the saved trace (several roots), the unknown."""
     args = (m, tab, sat, s, r, H, Hold, liq, dx, dt, W)
     W[10, 0] = 0.0  # num (index)
-    P = np.empty((400 + 4 * len(r.S), 8))  # num (pieces, record)
+    P[:] = np.nan
+    W[9, 3], W[9, 4], W[9, 5], W[9, 6] = -1.0, -1.0, np.nan, np.nan  # num (index)
     cap, thl = r.rv * r.a, r.Tlim - m.T0
     if r.fixed and (r.f <= 0.0 or r.blocked or _res(*args, JP_, 0, 0.0, True) >= 0):   # measured exchange: only the PE rate is asked for
         return m.T0, 0.0, 0.0, 0, 0, 1
@@ -524,6 +533,7 @@ def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hfold, gain, W):
         fa, fb = P[i, 2], P[i, 3]  # num (index)
         if fa * fb < 0 or fb == 0 or (fa == 0 and end != 0):
             k = _switches(r.S, int(P[i, 6]))  # num (index)
+            P[i, 8] = 1.0  # num (index)
             pick, roots, least, most = i, roots + 1, min(least, k), max(most, k)
         end = fb
     if roots == 0:
@@ -539,6 +549,7 @@ def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hfold, gain, W):
         else:
             f0 = _res(*args, TF, int(P[i, 6]), min(max(th0, P[i, 0]), P[i, 1]), False)  # num (index)
         up = f0 <= 0
+        W[9, 4], W[9, 5] = i, f0  # num (index)
         while True:
             if i < 0 or i >= n or P[i, 4] <= 0 or _switches(r.S, int(P[i, 6])) != least or _switches(r.S, int(P[i, 7])) != least:  # num (index)
                 raise ValueError("E1: several surface states and no unique continuation from the saved one")
@@ -547,7 +558,9 @@ def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hfold, gain, W):
             i += 1 if up else -1
         pick = i
     kind, on = int(P[pick, 5]), int(P[pick, 6])  # num (index)
+    W[9, 3] = pick  # num (index)
     J = x = _refine(*args, P[pick]) if kind == TF or kind == JP_ else P[pick, 0]
+    W[9, 6] = x  # num (index)
     H[:] = Hold    # the end state does not depend on the search
     if kind == TF:
         J = 0.0
@@ -571,11 +584,20 @@ def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hfold, gain, W):
 
 @njit
 def face_residual(m, H1, Hf, j, F0, size, dl):
-    """|Rf| over conductive, advective and individual surface terms, after 64 eps of the conductivity integrals."""
+    """|Rf| over conductive, advective and individual surface terms: as it is, and after 64 eps of the conductivity integrals; and |Rf| in eps of
+    those integrals. The first is above the limit through roundoff alone where the terms are small."""
     a, b = _temp(m, H1, _guess(m, H1))[0], _temp(m, Hf, _guess(m, Hf))[0]
     q = _kint(m, a, b) / dl
-    R = abs(q - j * Hf - F0) - 64 * EPS * (_kint(m, 0.0, a) + _kint(m, 0.0, b)) / dl  # num (roundoff term as for the cells)
-    return R / (abs(q) + abs(j * Hf) + size) if R > 0 else 0.0
+    R, e, d = abs(q - j * Hf - F0), EPS * (_kint(m, 0.0, a) + _kint(m, 0.0, b)) / dl, abs(q) + abs(j * Hf) + size
+    if not R > 0:
+        return 0.0, 0.0, 0.0
+    left = max(R - 64 * e, 0.0)  # num (roundoff term as for the cells)
+    return R / d if d > 0 else np.inf, left / d if d > 0 else np.inf if left > 0 else 0.0, R / e if e > 0 else np.inf
+
+
+def resolved(x):
+    """x: [3, ring] of face_residual. The largest residual that roundoff does not explain: what the registered limit applies to besides the second row."""
+    return float(np.max(np.where(x[2] > TRACE_EPS, x[0], 0.0)))  # num (index)
 
 
 @njit
@@ -636,6 +658,9 @@ class Packet:
     evals: np.ndarray        # [ring, 3]: number of solutions found, Newton iterations, pieces certified by slopes
     courant: float           # largest |j| dt/(rho_t dx_min)
     history: tuple           # pressure and weight of the predictor's sources, [segment, column]
+    trace: np.ndarray        # face_residual, [3, ring]
+    root: np.ndarray         # [len(ROOT), ring]
+    pieces: list             # records of the rings with several roots
 
     def __getattr__(self, k):
         if k in PACKET:
@@ -716,7 +741,7 @@ class E1Target:
         z = np.zeros(nr)
         return State(0, 0.0, np.zeros((nr, len(self.dz))), z, z, z, np.zeros(nr, bool), 0.0, 0.0, z, z,
                      self.eos.H_l(self.eos.Tlim(np.full(nr, self.mat.p0))), {k: z for k in CUM},
-                     {"T_top": np.full(nr, self.eos.T0), "T_cell": np.full(nr, self.eos.T0), "excess_J_m2": z, "overdraw_J_kg": z, "unsat_J_kg": z, "face": 0.0, "courant": 0.0, "courant_pred": 0.0, "fv": 0.0})
+                     {"T_top": np.full(nr, self.eos.T0), "T_cell": np.full(nr, self.eos.T0), "excess_J_m2": z, "overdraw_J_kg": z, "unsat_J_kg": z, "face": 0.0, "face_raw": 0.0, "face_resolved": 0.0, "face_eps": 0.0, "courant": 0.0, "courant_pred": 0.0, "fv": 0.0})
 
     def T_of(self, H):
         return np.array([self.m.T0 + _temp(self.m, h, _guess(self.m, h))[0] for h in H])
@@ -787,6 +812,24 @@ class E1Target:
     def _work(self):
         return np.zeros((11, max(len(self.dz) + 1, 7)))  # num (index)
 
+    @staticmethod
+    def _pieces(S):
+        return np.full((400 + 4 * len(S), 9), np.nan)  # num (pieces, record)
+
+    @staticmethod
+    def branches(n, i, stage, S, W, P, Hfold, why=None):
+        """Record of a ring whose search found several roots or failed: all pieces in full precision. A sign change between two pieces is a jump, not a root;
+        a direction that is null marks the stretch where the search gave up."""
+        q = P[~np.isnan(P[:, 0])]
+        cut = np.concatenate([[0], np.cumsum(S[:, 2] > 0)])  # num (index)
+        on, last = (q[:, k].astype(int) for k in (6, 7))  # num (index)
+        w = [None if np.isnan(x) else float(x) for x in W[9, 3:7]]  # num (index)
+        d = {"n": n, "ring": i, "stage": stage, "Hf_saved": float(Hfold), "sources": len(S), "roots": int(np.nansum(q[:, 8])),  # num (index)
+             "lo": q[:, 0], "hi": q[:, 1], "r_lo": q[:, 2], "r_hi": q[:, 3], "direction": [None if np.isnan(x) else int(x) for x in q[:, 4]], "holds_root": [bool(x == 1) for x in q[:, 8]],  # num (index)
+             "kind": [KIND[int(k)] for k in q[:, 5]], "on": on, "on_end": last, "switched": cut[on], "switched_end": cut[last],  # num (index)
+             "taken": int(w[0]) if len(q) and w[0] >= 0 else None, "saved_piece": int(w[1]) if len(q) and w[1] >= 0 else None, "r_saved": w[2], "x": w[3], "failure": why}
+        return {k: v.tolist() if isinstance(v, np.ndarray) else v for k, v in d.items()}
+
     def predict(self, st: State, fb: Feedback, t, dt) -> Packet:
         """Section 3, items 3 and 4: the interval [t, t + dt] with the preceding interval's means and rates."""
         eos, A, nr = self.eos, self.A, len(self.r)
@@ -809,33 +852,40 @@ class E1Target:
         Tlim, blocked = eos.Tlim(p), p >= eos.p_b * (1 - 1e-12)  # num (existing roundoff guard)
         S, qW, qI, history = self._sources(fb, f, t, dt)   # [R3, R5]
         v, prov, H = np.zeros((len(PACKET), nr)), np.zeros((len(RECEIPT), nr)), st.H.copy()
-        branch, evals, fv, fr, cour = np.zeros(nr, int), np.zeros((nr, 3), int), 0.0, 0.0, 0.0
+        branch, evals, fv, cour = np.zeros(nr, int), np.zeros((nr, 3), int), 0.0, 0.0
+        trace, root, several = np.zeros((3, nr)), np.zeros((len(ROOT), nr)), []
         liq, Hlim, Hf, gain, dl = st.H >= self.h_sol, eos.H_l(Tlim), np.zeros(nr), self._gain(dt), 0.5 * self.dz[0]
         for i in range(nr):
-            r = None
+            r, W, B = None, self._work(), self._pieces(S[i])
             try:
                 rv, h, a = pe_state(eos.tab, eos.sat, Tlim[i])
                 r = Ring(qI[i], f[i], p[i], qW[i], S[i], Tlim[i], rv, h, a, float(Hlim[i]), bool(blocked[i]), 0.0, 0.0, False)
-                W = self._work()
                 args = (self.m, eos.tab, eos.sat, eos.s, r)
-                Tf, Hf[i], JP, on, branch[i], evals[i, 0] = solve_ring(*args, H[i], st.H[i], liq[i], self.dz, dt, st.Hf[i], gain, W)
+                Tf, Hf[i], JP, on, branch[i], evals[i, 0] = solve_ring(*args, H[i], st.H[i], liq[i], self.dz, dt, st.Hf[i], gain, W, B)
                 evals[i, 1:] = W[9, 0], W[9, 2]  # num (index)
+                b = B[int(W[9, 3])]  # num (index)
+                root[:, i] = st.Hf[i], b[5], on, _switches(r.S, on), *b[:5], W[9, 6], Hf[i]  # num (index)
+                if not (b[4] == 1 and b[2] <= 0 <= b[3]):  # num (index); 1224-A: a guard, the search cannot return this inside the gas table
+                    raise ValueError("E1: the surface residual does not rise through zero at the root taken")
+                if evals[i, 0] > 1:
+                    several.append(self.branches(st.n, i, "packet", S[i], W, B, st.Hf[i]))
                 Ts = min(Tf, Tlim[i])
                 X = exchange(eos.tab, eos.sat, eos.s, r.S, Ts, on)
                 j, F0, al, size = surface(self.m, eos.s, r, Ts, JP, X)
                 fv = max(fv, fv_residual(self.m, H[i], st.H[i], liq[i], self.dz, dt, j, F0, 0.0, W))
-                fr = max(fr, face_residual(self.m, H[i, 0], Hf[i], j, F0, size, dl))
+                trace[:, i] = face_residual(self.m, H[i, 0], Hf[i], j, F0, size, dl)
             except ValueError as e:
-                raise E1Error.ring(f"ring {i}, t = {t:g} s: {e}", i, r, st.H[i], H[i]) from None
+                raise E1Error.ring(f"ring {i}, t = {t:g} s: {e}", i, r, st.H[i], H[i], self.branches(st.n, i, "packet", S[i], W, B, st.Hf[i], str(e))) from None
             cour = max(cour, abs(j) * dt / (self.mat.rho * self.dz.min()))
             u, x = JP / rv, A[i] * dt
             v[:, i] = Ts, al, Tlim[i], rv, h, a, JP
             prov[:, i] = (X[0] * x, (X[1] + eos.s * X[0]) * x, X[2] * x, JP * f[i] * x, JP * f[i] * x * (h + 0.5 * u * u), JP * f[i] * x * 0.5 * u * u,  # num (index)
                           X[3] * x, (X[4] + eos.s * X[3]) * x, X[5] * x, r.qW * x, al * qI[i] * x, f[i] * x, p[i], tau[i])  # num (index)
         self._check_H(H, "predictor")
-        if max(fv, fr) > LIMIT:
-            raise E1Error(f"predictor residual {fv:g}, surface {fr:g}")
-        return Packet(t, dt, st.n, v, st.D, st.R, prov, branch, blocked, H, Hf, fv, fr, evals, cour, history)
+        fr = float(trace[1].max())
+        if max(fv, fr, resolved(trace)) > LIMIT:
+            raise E1Error(f"predictor residual {fv:g}, surface {fr:g}, {resolved(trace):g} before the allowance")
+        return Packet(t, dt, st.n, v, st.D, st.R, prov, branch, blocked, H, Hf, fv, fr, evals, cour, history, trace, root, several)
 
     def _receipt(self, rec, pk):
         """The refusals of docs/E1_INTERFACE.md."""
@@ -874,27 +924,32 @@ class E1Target:
         if cour.max() > 1:
             raise E1Error(f"settlement: recession {cour.max():g} of the first cell in one interval")
         H, Hx, liq = st.H.copy(), st.H.copy(), st.H >= self.h_sol   # from the saved state: no exchange leaves it exactly alone
-        Hlim, fv, fr, JL, Hf, dl, gain = eos.H_l(pk.Tlim), 0.0, 0.0, np.zeros((3, nr)), np.zeros(nr), 0.5 * self.dz[0], self._gain(dt)  # num (stages)
-        size, F32 = L_J + np.abs(W_J) + eK + eP + eC, np.zeros(nr)
+        Hlim, fv, trace, JL, Hf, dl, gain = eos.H_l(pk.Tlim), 0.0, np.zeros((3, nr)), np.zeros((3, nr)), np.zeros(nr), 0.5 * self.dz[0], self._gain(dt)  # num (stages)
+        size, F32, several = L_J + np.abs(W_J) + eK + eP + eC, np.zeros(nr), []
         for i in range(nr):
-            W, r = self._work(), None
+            W, r, B, stage = self._work(), None, self._pieces(NONE), "settlement"
             try:
                 column(self.m, H[i], st.H[i], liq[i], self.dz, dt, j[i], F0[i], 0.0, W)
                 fv = max(fv, fv_residual(self.m, H[i], st.H[i], liq[i], self.dz, dt, j[i], F0[i], 0.0, W))
                 Hf[i] = face(self.m, H[i, 0], j[i], F0[i], dl)
-                fr = max(fr, face_residual(self.m, H[i, 0], Hf[i], j[i], F0[i], size[i], dl))
+                trace[:, i] = face_residual(self.m, H[i, 0], Hf[i], j[i], F0[i], size[i], dl)
                 F32[i] = W[3, 1] + W[4, 1]  # num (index)
                 # lag diagnostic: complementarity with the recorded limit; 0: predicted exchange, 1: with the measured Knight part, 2: all measured
                 g0, fs = prov[:, i] / (A[i] * dt), pk.prov[RECEIPT.index("open_m2s"), i] / (A[i] * dt)
                 pre = g0[7] + g0[6] + g0[5]  # num (index)
                 for q_, (j0, F, f) in enumerate(((g0[0] - g0[4], pre - g0[1], fs), (kK[i] - g0[4], pre - eK[i], fs), (kK[i] - kC[i], F0[i] + eP[i], q["open_m2s"][i] / (A[i] * dt)))):  # num (index)
                     r = Ring(0.0, f, 0.0, 0.0, NONE, pk.Tlim[i], pk.rho_v[i], pk.h[i], pk.a[i], Hlim[i], bool(pk.blocked[i]), j0, F, True)
-                    JL[q_, i] = solve_ring(self.m, eos.tab, eos.sat, eos.s, r, Hx[i], st.H[i], liq[i], self.dz, dt, st.Hf[i], gain, W)[2]
+                    stage = f"lag{q_}"
+                    y = solve_ring(self.m, eos.tab, eos.sat, eos.s, r, Hx[i], st.H[i], liq[i], self.dz, dt, st.Hf[i], gain, W, B)
+                    JL[q_, i] = y[2]
+                    if y[-1] > 1:
+                        several.append(self.branches(st.n, i, stage, NONE, W, B, st.Hf[i]))
             except ValueError as e:
-                raise E1Error.ring(f"settlement, ring {i}, t = {pk.t:g} s: {e}", i, r, st.H[i], H[i]) from None
+                raise E1Error.ring(f"settlement, ring {i}, t = {pk.t:g} s: {e}", i, r, st.H[i], H[i], self.branches(st.n, i, stage, NONE, W, B, st.Hf[i], str(e))) from None
         self._check_H(H, "settlement")
-        if max(fv, fr) > LIMIT:
-            raise E1Error(f"settlement residual {fv:g}, surface {fr:g}")
+        fr = float(trace[1].max())
+        if max(fv, fr, resolved(trace)) > LIMIT:
+            raise E1Error(f"settlement residual {fv:g}, surface {fr:g}, {resolved(trace):g} before the allowance")
         # heat and mass ledgers
         store = rho * (H * self.dz).sum(1) * A
         dstore = rho * ((H - st.H) * self.dz).sum(1) * A
@@ -936,17 +991,18 @@ class E1Target:
         for c, a, b in zip(CHANNELS, prov, delta):
             add["prov_" + c], add["settled_" + c], add["abs_settled_" + c] = a, b, np.abs(b)
         cum = {k: st.cum[k] + add[k] for k in CUM}
-        pe = st.peak
+        pe, both = st.peak, np.stack([pk.trace, trace], 1)     # [face_residual, packet | settlement, ring]
         peak = {"T_top": np.maximum(pe["T_top"], Tf), "T_cell": np.maximum(pe["T_cell"], T1),
                 "overdraw_J_kg": np.maximum(pe["overdraw_J_kg"], over), "unsat_J_kg": np.maximum(pe["unsat_J_kg"], np.where(unsat, g, 0.0)),
-                "face": max(pe["face"], fr, pk.face), "excess_J_m2": np.maximum(pe["excess_J_m2"], exc),
+                "face": max(pe["face"], fr, pk.face), "face_raw": max(pe["face_raw"], float(both[0].max())), "face_resolved": max(pe["face_resolved"], resolved(both)),
+                "face_eps": max(pe["face_eps"], float(both[2].max())), "excess_J_m2": np.maximum(pe["excess_J_m2"], exc),
                 "courant": max(pe["courant"], float(cour.max())), "courant_pred": max(pe["courant_pred"], pk.courant), "fv": max(pe["fv"], fv, pk.fv)}
         new = State(st.n + 1, (st.n + 1) * dt if st.t == st.n * dt else st.t + dt, H, d, np.maximum(st.melt_max, ell), Z, molten, D, R, exc, Hf, Hlim, cum, peak)
         row = {"n": new.n, "t": new.t, "D": D, "R": R, "fv": max(fv, pk.fv), "face": max(fr, pk.face), "courant": float(cour.max()), **dict(zip(RECEIPT, rec)),
                **dict(zip(PACKET, pk.v)), "provisional": pk.prov, "settled": delta, "branch": pk.branch, "blocked": pk.blocked,
                "j": j, "d": d, "T_top": Tf, "T_top_pred": self.T_of(pk.Hf), "T_cell": T1, "g_J_kg": g, "melt": ell, "liquid": fl, "Z": Z, "excess_J_m2": exc,
                "excess_reclass_J_m2": was - st.excess, "excess_change_J_m2": moved, "F0_J_m2": F0 * dt, "F32_J_m2": F32 * dt,
-               "solutions": pk.evals[:, 0] if pk.evals is not None else 0 * pk.branch, "J_P_lag": JL, "lag_J": off, **{k: 1.0 * lag[k] for k in LAG}, "store_J": store, "residual_J": add["residual_J"]}
+               "solutions": pk.evals[:, 0] if pk.evals is not None else 0 * pk.branch, "root": pk.root, "face_raw": both[0], "face_left": both[1], "J_P_lag": JL, "lag_J": off, **{k: 1.0 * lag[k] for k in LAG}, "store_J": store, "residual_J": add["residual_J"], "pieces": several}
         return new, row
 
     def _lag(self, rec, seg, pk):
@@ -985,7 +1041,7 @@ class E1Target:
                   "target_residual_over_L": (abs(T["residual_J"]) / L if L > 0 else math.inf, 0.01),  # num (registered)
                   "target_residual_over_throughput": (abs_sum["residual_J_abs"] / T["abs_J"] if T["abs_J"] > 0 else math.inf, LIMIT),
                   "mass_identity": (abs(dM + T["K_kg"] + T["P_kg"] - T["C_kg"]) / M if M > 0 else math.inf, LIMIT),
-                  "settlement_tail": (tail, LIMIT), "courant": (st.peak["courant"], 1.0), "fv_residual": (st.peak["fv"], LIMIT), "face_residual": (st.peak["face"], LIMIT)}
+                  "settlement_tail": (tail, LIMIT), "courant": (st.peak["courant"], 1.0), "fv_residual": (st.peak["fv"], LIMIT), "face_residual": (st.peak["face"], LIMIT), "face_resolved": (st.peak["face_resolved"], LIMIT)}
         S = {"K_miss_kg": T["K_kg"], "K_miss_J": S[1].sum(), "L_miss_J": L}  # num (index)
         checks.update({k: (T[k] / x if x > 0 else 0.0 if T[k] == 0 else math.inf, LIMIT) for k, x in S.items()})   # 1223-L, check 1
         return {"intervals": st.n, "t": st.t, "D_m": st.D, "R_m": st.R, "totals": T, "abs_totals": abs_sum, "target_mass_change_kg": dM,

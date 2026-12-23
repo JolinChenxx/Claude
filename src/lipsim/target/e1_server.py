@@ -19,6 +19,9 @@ Output (--out):
   e1_rows.bin       per settled interval: receipt, packet, provisional and settled amounts, surface state, lag, hashes of both H
   e1_states.bin     f8 [n, 0 committed at t_n | 1 predicted for t_n, H(ring, cell)] every STATE_NS and at the end; the states between
                     follow from the journal (--replay) and are pinned by the hashes in e1_rows.bin
+  e1_roots.jsonl    one line for every surface search that found several roots or failed (1224-A, section 3): all pieces of the path with their
+                    ends, residuals and directions, the piece taken, the reason of a failure. e1_rows.bin has the count of roots (solutions)
+                    and the root taken with its bracket (root) for every ring and interval
   e1_target.csv     totals per interval, for monitoring
   e1_summary.json   totals, checks with limits, global balance, reason of the end
 """
@@ -50,7 +53,7 @@ PINNED = {"eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52a
 STATE_NS = 1.0   # num (interval of full states)
 KNOT = 2e-9      # num (a knot counts as reached within 1e-9 dt at either end, docs/E1_WIRE.md)
 SAME = 1e-12     # num (text and unit round trips)
-RUNNING = ("target_residual_over_throughput", "mass_identity", "settlement_tail", "courant", "fv_residual", "face_residual")   # must hold after every interval
+RUNNING = ("target_residual_over_throughput", "mass_identity", "settlement_tail", "courant", "fv_residual", "face_residual", "face_resolved")   # must hold after every interval
 CSV = ("n", "t_ns", "D_um", "R_um", "T_top_max_K", *e1_target.RECEIPT[:11], "offered_kg", "lag_defect", "residual_over_L", "courant")  # num (index)
 # e1_ledger.csv of protocol version 2 = body of the terminal message, which carries no names (pluto/lip/lip_e1.c)
 TOTALS = tuple("""t_ns E_g_J M_Cu_kg M_g_kg E_g0_J M_Cu0_kg M_g0_kg s_J_kg L_inc_J L_g_J L_esc_J R_g_J R_withheld_J D_kg D_J U_kg U_Cu U_J F_kg F_J
@@ -202,6 +205,7 @@ class Session:
         self.every = max(round(STATE_NS * 1e-9 / dt), 1)  # math (ns -> s)
         self.files = {k: open(out / k, "xb") for k in ("e1_rows.bin", "e1_states.bin")} if out else {}
         self.csv = open(out / "e1_target.csv", "x", buffering=1) if out else None
+        self.roots = open(out / "e1_roots.jsonl", "x", buffering=1) if out else None
         if out:
             self.csv.write(",".join(CSV) + "\n")
 
@@ -209,6 +213,10 @@ class Session:
         """Compiles the kernels: one interval, discarded."""
         pk = self.t.predict(self.st, e1_target.Feedback(self.t.A), 0.0, self.dt)
         self.t.finish(self.t.settle(self.st, pk.prov, pk)[0])
+
+    def note(self, records):
+        if self.roots:
+            self.roots.writelines(json.dumps(x) + "\n" for x in records)
 
     # ---- messages
     def greet(self, m, link):
@@ -236,6 +244,7 @@ class Session:
 
     def settle(self, m):
         st, row = self.t.settle(self.st, m.receipt, self.pk, m.seg)
+        self.note(row.pop("pieces"))
         self.st = st
         require(st.n == m.n + 1 and st.t == st.n * self.dt, f"interval {m.n}: target clock {st.t!r} s at {st.n}")
         self.last = m.receipt
@@ -287,6 +296,7 @@ class Session:
                 if n >= 0:
                     self.settle(m)
                 self.pk = None if n + 1 == self.N else self.t.predict(self.st, e1_target.Feedback(m.A_open, self.last, m.open_now, m.seg if n >= 0 else None), self.st.t, self.dt)
+                self.note(self.pk.pieces if self.pk else [])
                 link.packet(self.st.D, self.st.R, None if self.pk is None else self.pk.v)
             self.close_run(link.next())
             link.confirm()
@@ -294,6 +304,8 @@ class Session:
             return "complete"
         except (OSError, Refused, ValueError, e1_target.E1Error, ArithmeticError) as e:
             why = f"{type(e).__name__}: {e}"
+            if getattr(e, "state", None):
+                self.note([e.state["pieces"]])
             if hasattr(conn, "failure") and not isinstance(e, OSError):
                 conn.failure({"ended": why, "settled": self.st.n, "t_s": self.st.t, **getattr(e, "state", {})})
         except Exception as e:  # noqa: BLE001 (whatever happened, the gas must stop)
@@ -312,7 +324,7 @@ class Session:
         if self.out:
             if not self.confirmed:
                 self.keep()
-            for f in (*self.files.values(), self.csv):
+            for f in (*self.files.values(), self.csv, self.roots):
                 f.close()
             write_json(self.out / "e1_summary.json", {"complete": self.confirmed, "member_checks_passed": rc == 0, 
                        "open_gates": OPEN_GATES, "ended": why, "exit_code": rc,
