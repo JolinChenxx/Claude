@@ -1840,3 +1840,10 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 5. **Ambiguous branch.** A non-monotonic residual inside the bracket, or solutions on both sides of the condensation switch, fails the interval.
 6. **E1 off.** Compared with the 60 ns S1 configuration (G3 at 0.05 ns).
 7. **Cost.** The target solve is timed first; a compiled kernel is allowed if it agrees with the Python reference to the registered 1e-9.
+
+
+#### E1-r1: conservative surface reconstruction (2026-12-23 22:15 UTC+8; registered before any r1 code or result)
+
+**Record.** E1 (e1-target e80fa131) fails its own verification: steady ablation with phase explosion, L1 profile error 1.08% against 1% at 64 cells per thermal length (astra 1223-I). The failure stays recorded.
+**Rule.** Adopt results/SYNC_1223/astra_1223K_surface.md, SHA-256 7b3dee87b3e3875bc70dc96b0d777770a37fbfa05624be2a7fc50707f8c790f1. The limit temperature, evaporation, absorption, wall heat and condensation act at a surface trace without mass or heat capacity, joined to the first cell by exact half-cell conduction and one energy flux. It replaces only the surface closure named there.
+**Unchanged.** All limits, meshes, forcing, member order and the depth comparison of E1. No new material value. If r1 misses the same limits, E1 is not released and this is reported.
