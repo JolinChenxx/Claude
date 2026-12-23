@@ -1,3 +1,8 @@
+﻿## 2026-12-23  UTC+8
+- card: SYNC_1223 gates
+- G2 8341 valid2 is running at solver 4.349984e+01 ns. C1 is running at solver 8.699999e+01 ns. 32 PLUTO ranks are active.
+- First G2 attempt failed before solver launch because Git was absent from scheduled-task PATH and is excluded. No G1/G3 or 800 ns members started.
+
 ## 2026-12-23 16:57 +08 | P2_AUDIT
 
 Read-only inventory pushed to ws as 53879819. No Windows PlasmaPlume solver present. WSL F_L13_mC PID 6982 at 701 ns, ~5.70 ns/h, ETA ~2026-12-24 10:08 +08. WSL X_L13_mC reached 800 ns; F_L13 mode A PID 1202 ended at 648 ns with events.h assertion. T123 A1b/A2b completed 800 ns. Cu MD PID 67632 untouched.
@@ -73,3 +78,4 @@ Host CPU 71.1% (45.5/64 normalized core equivalents, two samples). 0 live PLUTO 
 Monitor exit 0. No new actionable event or unacknowledged handoff. No ready T07x card.
 
 [2026-12-22 05:32:36 +08:00] T120 it0 terminal at 800 ns with full archive and Mode C results. it2 collector and Mode C dispatcher active. T119 heavy work deferred.
+
