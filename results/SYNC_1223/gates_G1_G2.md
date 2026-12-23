@@ -13,3 +13,15 @@ C1 remains running in `D:/sim_runs/SYNC_1223/C1/run_16x1`. Latest observed `budg
 No gate has been credited yet. Earlier failed launch folders remain preserved and are excluded.
 
 Current progress: G2 8341 valid2 running at solver 3.199831e+01 ns; C1 at 7.799888e+01 ns. The prior G2_8341_VALID attempt failed before solver launch because Git was absent from the scheduled-task PATH and remains excluded.
+
+## 2026-12-23 21:13 UTC+8
+
+| Run | Terminal solver time | Mean rate over solver wall time | Budget NaN/Inf |
+|---|---:|---:|---|
+| C1 | 800 ns, completed 19:58:34 | 341 ns/h (2 h 20 m 45 s) | None |
+| G2 on 8341fb54, VALID2 | 60 ns, completed about 19:15:29, MPI rc 0 | 85.9 ns/h (2,515.4 s) | None |
+
+Whole-machine CPU sampled at 21:13 UTC+8 (four samples, 2 s apart) averaged 0.21% and peaked at 0.42%. No PLUTO ranks were active.
+
+**G2 8341 fails the independent byte-prefix check.** The budget has 121 data records through 59.99889 ns, followed by one complete finite record at 60 ns. Of the required 122 prefix lines, only the header matches. The first differing field is data record 1, column 1 (t_ns), archived 0.000000e+000 versus gate 0.000000e+00. The run is preserved at D:/sim_runs/SYNC_1223/G2_8341_VALID2.
+
