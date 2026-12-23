@@ -2698,3 +2698,7 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - **Early saturation.** Raw radiance at 80-200 ns is only 2-13% above it15. Most of the extra saturated area comes from the camera gain, 1.465 times higher, because each run is normalised at 300 ns, where C1 is already dimmer. At 200 ns 698 of 800 saturated pixels are due to the gain.
 - **Late darkness.** The core is cooler. After 400 ns C1 loses 12.3 uJ to the floor, 7.9 uJ more than it15. In a snapshot reconstruction nearly all of it goes into the 293 K floor outside the target rings, through a first cell comparable to the mean free path, where a continuum flux without temperature jump is not valid.
 - No published basis for any fitted factor. Two independent gaps are to be specified and registered before results: wall temperature jump (W) and reactive conduction (K), astra 1223-J. S1/S2 are not touched.
+
+## 2026-12-23 22:12 +08:00: E1 target gate failed, revision to be registered (astra 1223-I)
+- The profile limit applies to the PE branch: 1.08% against 1% is a FAIL and stays recorded. Likely cause: the first cell mean, not the surface, is held at the limit temperature. No E1 production until a registered surface reconstruction (E1-r1) passes the same limit.
+- With a held condensate rate the surface equation can have no solution. The member fails in that case; no silent switch.
