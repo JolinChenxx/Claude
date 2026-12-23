@@ -2672,3 +2672,7 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - E1 registered from astra 1223-G. Archived it15 implies 2.2 um of surface removal on the axis, not 0.1-0.2 um as I had assumed, so recession matters.
 - Reduced two-way verification (branch slug-loop, 953605f3): 37 of 40 checks pass. Conservation is at round-off, position and speed agree with the independent reference to about 0.1%. Failed: order in the exchange interval for X (0.54) and V (1.56) against 1.8, and interface pressure 2.85% against 2% in the expansion case. Verdicts stand.
 - wall-implicit repair paused (unfinished, untested) so that the coupling work gets the capacity until Friday.
+
+## 2026-12-23 late evening: H_any is not a sound counterpart of Fig. 4e1
+- The curve compared so far follows a single sub-micrometre object (X: a 0.15-0.24 um ring; F: one 0.1 um3 droplet on the axis). Earlier agreement or disagreement of H_any with Fig. 4e1 must not be quoted as validation until PLATEAU-1 is evaluated.
+- Exploratory: X launches its leading ring at 52 degrees from the vertical; the S14 330 ns frame shows a steeper, more central spray. This is a shape discrepancy of the liquid model.

@@ -1817,3 +1817,15 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Status.** Candidate for the final model if its gates pass, whatever its agreement with experiment. S1 is not replaced or withdrawn by it.
 
 **SYNC-1 note (same date).** To recover two lost hours, the two G3 runs may be started before G1/G2 are decided. They stay unopened until all four G1/G2 gates have passed and are void if one fails. No other order is changed.
+
+
+### PLATEAU-1: visible top of the computed liquid (2026-12-23, UTC+8; post-processing only, no new run)
+
+**Seen before registration (exploratory).** The archived frames of X_L13_mC (7) and F_L13_mC (5) and the published Fig. 4e1/S12b/S14. Not yet computed: any projected or visible height. Not yet available here: the full 10 ns series.
+- The highest liquid in X is one detached ring, tube radius 0.15-0.24 um, total speed about 300 m/s at 52 degrees from the vertical. In F, from 212 ns, it is one droplet of 0.1 um3 on the axis.
+- Fig. 4e1: scatter of the rise about its line 7.1 um, of the four plateau points 1.3 um; the reading rises 37 um between 445 and 474 ns (about 1270 m/s). One body in ballistic flight does not do this. S14 frames show about 450 um above the surface, so the frame edge does not cut the top at 160 um.
+
+**Measure.** Revolve the liquid cells (or closed facets), integrate the liquid length along the horizontal line of sight, and average over square pixels of 2.5 um (S14: 200 um bar over about 80 px). Dark fraction of a pixel = fraction of its area covered by liquid along the line of sight. Visible top H_vis(q) = highest pixel row containing a pixel with dark fraction >= q, for q = 0.05, 0.1, 0.25, 0.5. All four curves are reported beside H_any; none is chosen by agreement. Pixel 5 um is reported as a sensitivity.
+**Rings.** An axisymmetric ring stands for many droplets. Second variant: every detached ring is replaced by its Rayleigh-Plateau droplets of equal volume at random azimuth (seed 0, 20 draws, median and range).
+**Comparison.** Fig. 4e1 pixel re-digitisation, times 90-645 ns: RMSE, rise 130-446 ns, mean and slope 474-642 ns, for each q, X and F separately.
+**Hypothesis and failure.** Supported only if H_vis stops rising (|slope| < 50 m/s over 474-642 ns) at one and the same q and pixel in both X and F while H_any continues. Otherwise visibility does not explain the plateau in this model, and that is reported. Evaporation in the hot plume, which the authors propose, is not in the liquid model and cannot be excluded by this test.
