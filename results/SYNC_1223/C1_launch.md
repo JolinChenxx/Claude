@@ -14,3 +14,5 @@ Checked 2026-12-23 17:39:34 +08. The launch uses the FIX executable built from f
 The first attempted scheduled launch in the parent C1 directory omitted `-dec 16 1` and aborted at step 0 with the expected full-z-column decomposition guard. That failed attempt is preserved. The active `run_16x1` member is the corrected launch.
 
 MPI launcher PID 73828. Solver rank PIDs at this check: 10968, 13704, 17616, 19460, 22136, 23024, 31532, 63380, 65456, 69588, 72676, 72976, 75288, 77596, 78128, 79092.
+
+C1 finished at 800 ns at 19:58:34 UTC+8, averaging 341 solver ns/h. Its executable embeds GCC: (Rev7, Built by MSYS2 project) 16.2.0 and imports api-ms-win-crt-* (UCRT). The archived it15 build records TDM GCC 5.1.0 in .rdata$zzz and imports msvcrt.dll. C1 against it15 therefore includes the compiler and C runtime difference alongside the conduction include.

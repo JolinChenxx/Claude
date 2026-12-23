@@ -1,6 +1,6 @@
 ﻿# SYNC-1 G1/G2 gate status
 
-C1 remains running in `D:/sim_runs/SYNC_1223/C1/run_16x1`. Latest observed `budget.csv` solver time is 69.49969 ns.
+C1 completed at 800 ns in `D:/sim_runs/SYNC_1223/C1/run_16x1`.
 
 ## Build verification before gate credit
 
@@ -25,3 +25,21 @@ Whole-machine CPU sampled at 21:13 UTC+8 (four samples, 2 s apart) averaged 0.21
 
 **G2 8341 fails the independent byte-prefix check.** The budget has 121 data records through 59.99889 ns, followed by one complete finite record at 60 ns. Of the required 122 prefix lines, only the header matches. The first differing field is data record 1, column 1 (t_ns), archived 0.000000e+000 versus gate 0.000000e+00. The run is preserved at D:/sim_runs/SYNC_1223/G2_8341_VALID2.
 
+
+## Compiler provenance and replacement gate queue
+
+Archived it15 was built with TDM GCC 5.1.0. The archived objects under D:/sim_tools/pluto_lip/build_v1x9/mpi record GCC: (tdm64-1) 5.1.0 in .rdata$zzz. The archived executable imports msvcrt.dll and msmpi.dll. The compiler recovered from the ANSYS v261 MinGW-5.1.0 installation identifies as the same TDM release (gcc.exe SHA-256 9f2de2efbadbea1f2a17e140e7c5c1dd8c97438b72c8042e62ee2c2592a85d24).
+
+The unmodified 91561f30 control built with that compiler in D:/sim_tools/SYNC_1223_tdm51/control matches all 108 archived object files byte for byte. Linking used the existing libmsmpi.a because GCC 5.1's linker rejected the current msmpi.lib. The linked control SHA-256 is 3b40a880248268aa0a823d69085bb732446f7a5446e0b88518311681e287a71f.
+
+C1 embeds GCC: (Rev7, Built by MSYS2 project) 16.2.0 and imports api-ms-win-crt-* (UCRT). The C1?it15 comparison includes the compiler and runtime change alongside the conduction include.
+
+The original UCRT G2 verdict remains FAIL. The numeric diagnosis in G2_8341_numeric.csv covers the 121 common preterminal records. The first numeric difference is E_inc at data record 10 (4.417875 ns), with maximum relative difference 3.02e-11 in that column. M_Cu first differs at record 64, with maximum relative difference 3.55e-11. The archive has no row at exactly 60 ns for a direct numeric comparison.
+
+| Rebuild | Executable SHA-256 | Parabolic return |
+|---|---|---|
+| 8341fb54 | 8c00e8738ab4e9b1bfa8bb697fab582ff2f16378b07eda9b7b16979c76eb72e1 | eax, integer conversion |
+| 661e6a21 | a7d7fdf6a5f01b62dd3386f69142884f767f1d8501458a1681dd358f43d31013 | eax, integer conversion |
+| 83b49f23 | 4d1f83268951398d3507cda2a4cf63033ea3461f98720b847f2249c3cb864227 | xmm0, double |
+
+Build manifests in D:/sim_tools/SYNC_1223_tdm51/{old8341,old661,fix83}/build_provenance.json bind the correct source blobs, objects, executables and input hashes. The one-shot Task Scheduler queue admitted both G1/G2 pairs and both at-risk G3 jobs from 21:23:46 through 21:25:17 UTC+8, with measured peaks through 45.88% and maximum projected admission load of 98/128 logical CPUs (76.56%). G3 results remain unopened pending all four G1/G2 verdicts. Pair scoring uses 2126881a.
