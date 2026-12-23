@@ -1,0 +1,21 @@
+{
+    "exe_sha256":  "8fc9a82e43ffef7c9fad0368ccdbec80e9d249b03d23dc7ea49777f0f56574ea",
+    "parabolic_update_c_sha256":  "0c9593c4d7e443481ffd6da191304554080af32d443a5a3c8d53d34827f5a215",
+    "compiler":  "gcc.exe (Rev7, Built by MSYS2 project) 16.2.0",
+    "review_wall_air_sha256":  "69e9233ef5eb5252163535de4fd67f224423968aad39f45afdf8ffc9f763e311",
+    "w_off_ini_sha256":  "3f07a8a68908282da846ca3ec5f082d0900bae46f9c7974bfca3d398c546798d",
+    "commit":  "f7a530dd",
+    "parabolic_update_o_sha256":  "5c3ef5c2726713e6c16385fa86172082a3dd0318d7046a044d94aaaec396e243",
+    "copied_inputs":  {
+                          "pluto.ini":  "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+                          "lip_tables\\crater.txt":  "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+                          "lip_tables\\crown.txt":  "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+                          "lip_tables\\eos.bin":  "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+                          "lip_tables\\opt.bin":  "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+                          "lip_tables\\target_source.bin":  "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c",
+                          "source\\melt_history.csv":  "3d477579763ba3e0bad15552c4ea5308d8128c855f0a0d34d42666051e029ab8",
+                          "source\\source_meta.json":  "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+                          "source\\target_source.bin":  "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c",
+                          "source\\target_source.npz":  "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d"
+                      }
+}
