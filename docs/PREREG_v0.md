@@ -1890,6 +1890,16 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Unchanged.** Solver selection code, limits, members, inputs.
 
 
+#### E1, three 60 ns members at once (2026-12-24 05:09 UTC+8; registered before any E1 member of 60 ns on the 188-column grid)
+
+**Record.** In the coarse joined runs the member at 0.05 ns fails its lag limit (1.44% against 1%) and the pair 0.05/0.025 ns fails five comparison limits; 0.025/0.0125 ns passes all. These coarse failures stay recorded.
+**Rule (astra 1224-A, section 2, verbatim).**
+
+> **E1 three-member 60 ns amendment.** Run E1a (0.05 ns), E1b (0.025 ns) and E1c (0.0125 ns) from cold initial states, with identical registered physical inputs, production tables, build, mesh, 16×1 decomposition and 60 ns endpoint. All are scored independently. Preserve and report every member and comparison outcome. Keep each registered member limit, including lag <1%, all conservation/admissibility gates, and every comparison limit exactly as written. E1a/E1b and E1b/E1c comparisons are both formed. E1b/E1c is the designated decision pair. E1a and the E1a/E1b comparison remain diagnostic and cannot invalidate or rescue E1b/E1c. If E1b or E1c fails any member gate, or E1b/E1c fails any comparison gate, the 60 ns qualification fails and the registered rollback procedure applies. No member is accepted solely because its refinement comparison passes when one of its own gates fails. A passing 60 ns E1b/E1c pair authorizes planning the 800 ns E1b/E1c pair only after replay, DROP, depth-sensitivity and independent-ledger prerequisites are met; it does not authorize an 800 ns claim or waive its full gates. Register a fourth 0.00625 ns member before use if the full E1b/E1c pair invokes the existing limit/1.5 refinement trigger.
+
+**Unchanged.** Every member limit, every comparison limit, rollback as the next step after a failure of E1b, E1c or their pair.
+
+
 #### SYNC-1, finer pair S3/S4 (2026-12-24 02:13 UTC+8; registered while S1 and S2 are near 60-100 ns and before S3 or S4 exist)
 
 **Record.** At 60 ns the wall-pressure difference falls from 0.183 (0.05/0.025 ns) to 0.111 (0.025/0.0125 ns), observed order 0.82. Vapour mass and gas absorption do not fall: 0.032 to 0.052 and 0.031 to 0.048. A 60 ns run at 0.0125 ns costs about as much as one at 0.05 ns.
