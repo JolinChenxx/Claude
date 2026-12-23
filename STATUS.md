@@ -1,3 +1,8 @@
+## 2026-12-23 23:43 +08 | SYNC_1223
+- 1223-O accepts the G3 mode aliases. S1/S2 are running, W-off is above 54 ns, and the 0.0125 ns diagnostic is above 32 ns.
+- S0 is registered. W-pair admission is first and awaits the W-off terminal byte comparison.
+- Routine cards are deferred for the user-directed runs.
+
 ## 2026-12-23 23:21 +08 | SYNC_1223
 - Four TDM gates pass with the registered ending adjudication. G3 endings pass, but the frozen scorer fails both manifest modes. S1, S2 and S0 held.
 - W-off matched C1 through 39.99998 ns. W lo/hi still held pending terminal comparison.
