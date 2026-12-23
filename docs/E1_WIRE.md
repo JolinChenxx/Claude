@@ -47,6 +47,7 @@ Segment record, in time order, 8 + 17 nc + 32 no bytes:
 - `open_now` is the mask at the moment of the message, the basis of `A_open`. It can differ from the mask of the last segment, because the wall moves at
   the end of a source step. It holds for the prediction only.
 - The terminal message is sent after the last hydro and RKL update, with the state at `tstop`. A run is complete only if it was answered.
+- After that answer the gas sends nothing more, shuts down its sending side, reads until the server has closed as well, and closes the socket.
 - A status other than 0, a wrong size, index, value, hash or table stops all ranks. If the connection closes without a terminal message, the member has
   failed.
 
@@ -93,7 +94,8 @@ Every source, laser and radiation term is evaluated per segment.
 
 The first two files together are the complete exchange; the hashes of the terminal message cover them up to that message. Replay of the gas reads
 `e1_served.bin` and must reproduce `e1_receipts.bin`; replay of the target reads the receipts and must reproduce `e1_served.bin`. `e1_receipts.bin`
-grows by 8 + 17 nc + 32 no bytes per source segment: 5.8 kB on the 188 columns with 24 rings (80 overlaps), and the server journal holds the same again.
+grows by 8 + 17 nc + 32 no bytes per source segment: 5.8 kB on the 188 columns with 24 rings (80 overlaps). The server journal keeps the length and SHA-256 of each
+request and every reply in full.
 
 Columns of `e1_ledger.csv` (full 2 pi, kg and J, native gas energies, energies include kinetic energy):
 
