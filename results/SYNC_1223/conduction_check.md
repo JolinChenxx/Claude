@@ -45,3 +45,7 @@ The requested 15-line caller excerpt is above. The callee disassembly confirms `
 ## Scope status
 
 The source-level defect and existing v1x9 object behavior are confirmed. I have not modified an archived build/run or launched any production run. OLD/FIX scratch builds, paper-executable inventory, diagnostic temperature min/max, and restart budget comparison remain pending.
+
+## Callee return detail
+
+The normal `lip_T_from_prim` path calls `lip_eos_T_from_p`, then loads its local `double T` into `xmm0` and returns. It does not overwrite `eax` after the table-inversion call. `lip_eos_T_from_p` returns `invert_T`'s status. For ordinary in-range EOS inversions that status is 0, so the old call site stores `0.0` in `d->Tc`. Floor, ceiling and invalid-input statuses yield 1, 2 and 3 K respectively. The effect is a near-uniform zero-temperature conduction field over interior table cells, with small status values at exceptional cells.
