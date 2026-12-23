@@ -2676,3 +2676,8 @@ User requests: no blank or annotated region near the axis, temperature in the me
 ## 2026-12-23 late evening: H_any is not a sound counterpart of Fig. 4e1
 - The curve compared so far follows a single sub-micrometre object (X: a 0.15-0.24 um ring; F: one 0.1 um3 droplet on the axis). Earlier agreement or disagreement of H_any with Fig. 4e1 must not be quoted as validation until PLATEAU-1 is evaluated.
 - Exploratory: X launches its leading ring at 52 degrees from the vertical; the S14 330 ns frame shows a steeper, more central spray. This is a shape discrepancy of the liquid model.
+
+## 2026-12-23 21:35 +08:00: C1 frames (it15 inputs, conduction corrected, uncoupled)
+- Visual reading, scorecard outstanding: C1 agrees less well with the experiment than it15. The saturated core is larger and lasts to 200 ns (it15: to about 160 ns, experiment: a small core), and the image is too dark from about 400 ns, nearly black from 580 ns.
+- C1 keeps the target source that it15 produced without conduction, so it is an attribution run, not a prediction of the coupled S1. The compiler of C1 against it15 is still to be stated.
+- Consequence: part of it15's agreement came with the conduction defect. The defect is not put back, nothing is tuned, and no criterion changes. S1/S2 go ahead as registered.
