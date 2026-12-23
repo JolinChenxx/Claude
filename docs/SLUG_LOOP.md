@@ -60,3 +60,57 @@ p = p0 [1 - (gamma-1)/2 V/c0]^(2 gamma/(gamma-1)) (receding and, before a shock 
 `lag` runs at the same three D are reported without a gate. The twin also gives the one-way prediction, i.e. the slug driven by the pressure on a fixed wall. The
 difference from the loop is the size of the feedback in this reduced problem.
 Failures are reported as failures. No parameter, limit or window is changed after the first run.
+
+## Results (first run, 2026-12-23; nothing above this line was changed)
+**Three of 40 checks fail.** They stay failures; no limit, parameter or window was changed.
+
+| Failed check | Measured | Limit |
+|---|---|---|
+| S4 order of X, D = 1 -> 0.5 ns | 0.54 | >= 1.8 |
+| S4 order of V, D = 1 -> 0.5 ns | 1.56 | >= 1.8 |
+| S5 case E, interface pressure per interval, L1 | 2.85 % | <= 2 % |
+
+The other 37 pass (all values: results/SLUG_LOOP/gates.csv):
+
+| Gate | Measured | Limit |
+|---|---|---|
+| S0 | no file under pluto/lip changed; 0 of 20 piston files differ | 0 |
+| S1 | simple wave <= 1.4e-6; 1000 against 2000 cells <= 8.1e-6 | 1e-3 |
+| S2 gas: mass / momentum / energy | 7.8e-15 / 2.4e-14 / 5.4e-13 | 1e-12 / 1e-10 / 1e-10 |
+| S3 slug momentum | 9.6e-16 | 1e-12 |
+| S3 energy, E / C | 3.1e-5 / 9.1e-5 | 1e-3 |
+| S4 order of the energy residual R | 2.44 | >= 1.8 |
+| S5 X, E / C | 0.056 % / 0.029 % | 1 % |
+| S5 V, E / C | 0.096 % / 0.106 % | 1 % |
+| S5 interface pressure, C | 1.88 % | 2 % |
+| S6 mesh ratio, X | 0.51, 0.69 | 0.85 |
+| S6 mesh ratio, V | 0.50, 0.59 | 0.85 |
+| S7 heavy slug against prescribed velocity | 3.4e-6 | 1e-5 |
+| S7 pressure error, share of the jump, receding / advancing | 0.12 % / 0.06 % | 4 % |
+| S8 fixed wall | 2.8e-12 | 1e-10 |
+| S9 floors and failed operations / transaction residual | 0 / 8.8e-16 | 0 / 1e-12 |
+
+- **Lag residual.** R at D = 2, 1, 0.5 ns is 0.036, 0.0087, 0.0016 J/m2 with the midpoint velocity and 1.83, 0.91, 0.45 J/m2 with `lag` (order 1.0). The gas work is 52 J/m2.
+- **Size of the feedback in this problem.** Without feedback (pressure of the fixed wall) the slug ends at 208 instead of 161 m/s in case E and at -280 instead of -207 m/s in case C.
+
+Figure: results/SLUG_LOOP/slug_loop.pdf (.png). Curves: slug_E.csv, slug_C.csv, in the code units above.
+
+### Diagnosis of the failures (added after the first run; not a gate)
+`pluto/tests/slug/diagnose.py`, with three extra runs at dz = 0.025 um.
+
+- **The exchange rule itself is second order.** The same rule around the Lagrangian gas, which has no cells to cover or uncover, gives orders 1.99 and 2.1 for X and 1.99 and 2.07 for V.
+  The `lag` rule gives 1.0.
+- **Order in X and V on the solver.** The differences reach a floor: 1.3e-4 um in X (0.3 % of a cell, 2.4e-5 of the displacement) and 3.8e-6 km/s in V at D = 0.5 ns. The wall moves
+  through the mesh in whole cells, and the interval impulses carry that noise, which does not vary smoothly with D. This cause is likely but not proven: at dz = 0.025 um the X floor is not
+  lower (2.2e-4 um; orders 2.28, 1.04 for X and 2.21, 1.34 for V), so the order would fail there as well.
+- **Pressure.** The error is an alternating scatter around the reference (mean +0.008 MPa, largest 1.17 MPa in one interval), not a drift. In case E its L1 value falls with the mesh, 5.6, 2.9, 1.5 %
+  at dz = 0.1, 0.05, 0.025 um, and with the averaging window, 2.9, 1.5, 0.9, 0.3 % over 0.5, 1, 2, 4 ns. That is the pattern expected from uncovering whole cells.
+
+### Limits
+- Planar, rigid slug of constant mass, ideal gas, serial. Not tested: the table equation of state, MPI, restart, curved or thin crowns, evaporation, heat exchange, a liquid solver in the loop.
+- Slug momentum closes partly by construction, because the slug is advanced with the booked impulse. The independent tests are the gas balance with the end wall (S2) and the reference (S5).
+- Case E only uncovers cells and case C only covers them; no run reverses direction.
+- Pressure in single 0.5 ns intervals can be wrong by more than 1 MPa at this mesh. Only impulses over several intervals should be used.
+- This shows that the loop is closed correctly in a reduced verification problem. It says nothing about the size of the feedback in the plume.
+
+Repeat: `python pluto/tests/slug/run_slug.py --work DIR --pluto DIR`, then `python pluto/tests/slug/diagnose.py --work DIR --pluto DIR --run` and `python pluto/tests/slug/figure.py`.
