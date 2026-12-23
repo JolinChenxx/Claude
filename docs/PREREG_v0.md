@@ -1754,3 +1754,34 @@ T113 step 3 failed on 1676d5a9: X G-2 depth 8 at 84.066 ns, and F G-5B at step 1
 3. **Spatter.** Publish the entire supported unsmoothed H_any curve from `crown.log` and H_conn separately. Use the existing high S-v0 A1 estimator to keep the observation window independent of fluence and results. Fit H_um with an intercept on all 311 one-ns samples over 130–440 ns inclusive (solver 158–468 ns), multiplying µm/ns by 1000 for m/s. Require the complete valid window, otherwise give the curve only. Compare descriptively with ≈190 m/s as an edge-height rate. The paper's low fit window is unspecified. No individual-drop velocity inference, high Fig. 4e1 RMSE, plateau target or transferred 344 m/s acceptance band.
 
 **Reporting and release.** Register first and await explicit Stage B release. At 2026-12-22 12:00 UTC+8 report whatever exists by iteration, parent, α, status, grid, drive, clock and last supported time. Include unsuccessful trials and outstanding gates. Partial output has descriptive status only. No new pass bands, fitted parameters, gain or timing searches, agreement-based seed or member selection, extrapolation or convergence claims. Subsequent results are dated additions.
+
+
+### SYNC-1: step-synchronous target-gas coupling, high fluence (2026-12-23 ~17:50 UTC+8; registered before any synchronous run on 109C; scheme reviewed in astra 1223-B)
+
+**Record.** it15 is an unconverged iterate: wall pressure residual 0.457 (limit 0.10), energy -6.5% (limit 5%), transmission 0.027 (limit 0.05). Its executable also has a defect: parabolic_update.c lacked the prototype of lip_T_from_prim, so d->Tc held an integer status (0 in ordinary cells) and gas-gas heat conduction was effectively absent (DECISIONS 2026-12-23 17:35, results/SYNC_1223/conduction_check.md). Conduction was a registered part of the model since v1. Restoring it is a correction of the code to the registered model, not a new mechanism, and it is made whatever its effect on agreement.
+
+**Scheme.** docs/SYNC_COUPLING.md on branch sync-v1x9 (from 91561f30). Target and gas advance together with one exchange per target step. Feedback is the dt-weighted mean over completed solver steps. The lag of one interval is explicit. The solver step is never clipped. No relaxation, no iteration.
+
+**Unchanged from it15.** All physical parameters, tables, mesh, 16x1 layout, target grid, zero-height crown table, imaging configuration and clock. DROP_M and DROP_A0 stay at it15's values and are checked afterwards.
+
+**Members, 800 ns, high fluence.**
+
+| Member | Build | Exchange interval | Role |
+|---|---|---|---|
+| S1 | conduction corrected | 0.05 ns | result |
+| S2 | conduction corrected | 0.025 ns | lag and target-step check of S1 |
+| S0 | defective, as it15 | 0.05 ns | attribution only: S0 against it15 is the effect of coupling, S1 against S0 the effect of the correction. Never a paper result |
+
+**Before production.** G2 (hooks inert) and G1 (served rows from it15's recorded feedback) reproduce it15's budget prefix to 60 ns byte for byte, on the defective build. G3 (live, 60 ns, both intervals) closes the ledgers. astra reviews the code difference.
+
+**Convergence criteria, on numbers only, fixed now.**
+1. S1 against S2: absorbed energy < 5%, vapour mass < 10%, ring impulses < 10%, wall pressure < 0.10 and transmission < 0.05 with the A7 norms on common time bins. If any lies within a factor 1.5 below its limit, a third member at 0.0125 ns is run.
+2. Replaying S1's recorded source through the solver without coupling reproduces S1's gas within the same limits.
+3. Mass and energy ledgers < 1%. Target and gas absorbed laser energy differ by < 5%.
+4. DROP_M and DROP_A0 rebuilt from S1 differ from the values used by < 5%. Otherwise one rerun with the new values, once, reported as such.
+
+Failure of 1 leads to substep iteration, then 8 ns windows. No physical parameter is changed.
+
+**Comparison with experiment, reported separately and for every member.** Frames at the S14 times, 80-250 ns brightness log-RMSE, L730/L300, decay time and shock log-RMSE, with it15 alongside (values in CONVERGENCE_PLAN_1222.md section 6). The aim is no worse than it15. It is not an acceptance criterion, and no member, interval or build is chosen by it.
+
+**A2, separate variant.** As S1 with `wall_heat 1`: conductive gas-to-wall heat and condensation heat enter the target surface balance one interval later. Reported as a separate physical variant whatever its result, after S1 and S2 exist.
