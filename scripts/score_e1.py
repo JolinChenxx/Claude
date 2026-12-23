@@ -26,7 +26,7 @@ import numpy as np
 import e1_channels
 import score_sync as sc
 from lipsim import batch
-from lipsim.target.model import Material, ring_area
+from lipsim.target.model import Laser, Material, ring_area
 
 DT = {"E1a": 0.05, "E1b": 0.025, "E1c": 0.0125}   # reg: PREREG E1, ns
 HORIZONS = (60.0, 800.0)                          # reg: PREREG E1, ns
@@ -121,6 +121,13 @@ def wire(req, rep):
             "x": centres, "edges": edges, "ov": ov, "now": m["now"], "seg": lambda n: np.frombuffer(req[where[n + 1]:where[n + 1] + int(m["segments"][n + 1]) * record.itemsize].tobytes(), record),
             "m0": m[0], "m": m[1:], "q": dict(zip(RECEIPT, m["receipt"][1:].transpose(1, 0, 2))), "pk": dict(zip(PACKET, p["v"].transpose(1, 0, 2))),
             "D": np.append(p["D"], last["D"]), "R": np.append(p["R"], last["R"]), "t_end": end[5], "totals": totals}  # num (index)
+
+
+def laser(cfg):
+    """The laser parameters of pluto.ini in full precision, from the resolved case as the target server forms them."""
+    x = cfg["laser"]
+    las = Laser(x["energy"], x["diameter_1e2"], x["fwhm"], x.get("waveform"))
+    return {"E_PULSE": float(las.E), "D_BEAM": float(las.D), "FWHM": float(las.fwhm), "T_PEAK": float(las.t_peak)}
 
 
 def same_journal(f, req, rep):
@@ -340,6 +347,9 @@ def target_side(it, out, c):
     it.add("server tables registered", meta["tables_registered"] is True and all(meta["tables_sha256"][k] == man["inputs"][k] for k in PINNED))
     src_ok = {k: man["sha256"].get("src/lipsim/target/" + k) for k in meta["source_sha256"]}
     it.add("server sources = manifest", bool(src_ok) and src_ok == meta["source_sha256"], len(src_ok))
+    ini = (out / "run/pluto.ini").read_text()
+    off = {k: v for k, v in laser(meta["case"]).items() if sc.par(ini, k) != v}
+    it.add("same laser on both sides", not off, note=" ".join(f"{k} {sc.par(ini, k)!r}, target {v!r}" for k, v in off.items()))
     it.add("both journals identical", same_journal(src / "e1_journal.bin", raw(out / "run/e1_receipts.bin"), raw(out / "run/e1_served.bin")))
     z = c["rows"] = target_rows(src, meta)
     N, A = w["N"], c["A"]

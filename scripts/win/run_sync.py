@@ -182,6 +182,13 @@ def main(argv=None):
     new_ini = (a.archive / "pluto.ini").read_bytes()
     if tstop != t_arch:
         new_ini = re.sub(rb"(?m)^(tstop\s+)\S+", lambda m: m[1] + f"{tstop:g}".encode(), new_ini)
+    if e1:   # the archived file holds ten digits; the target takes the same four values from the case in full
+        for k, v in score_e1.laser(cfg).items():
+            if not abs(par(k) / v - 1) < 1e-9:  # num (ten digits)
+                raise SystemExit(f"{k}: archive {par(k)!r}, case {v!r}")
+            new_ini, n = re.subn(rb"(?m)^(%s\s+)\S+" % k.encode(), lambda m: m[1] + repr(v).encode(), new_ini)
+            if n != 1:
+                raise SystemExit(f"archived pluto.ini: {n} entries of {k}")
     (run / "pluto.ini").write_bytes(new_ini)
     man["inputs"]["pluto.ini"] = sha(run / "pluto.ini")
 

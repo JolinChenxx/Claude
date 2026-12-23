@@ -25,7 +25,9 @@ R = (np.arange(NR) + 0.5) * 1.15e-6
 A = ring_area(R)
 DZ = np.full(8, 1e-7)
 S_ = -5.18976052e6
-INI = f"X1-grid    2  0.0  40  u  20.0  24  u  32.0\ntstop   {T:g}\nDROP_M   0.0\nDROP_A0   0.0\nP_AMB 101325\nE_PULSE 1e-4\nFWHM 6e-9\nT_PEAK 2e-9\nD_BEAM 2.8e-5\n"
+CFG = P.resolve(yaml.safe_load(CASE.read_text(encoding="utf-8")))
+LASER = s1.laser(CFG)
+INI = f"X1-grid    2  0.0  40  u  20.0  24  u  32.0\ntstop   {T:g}\nDROP_M   0.0\nDROP_A0   0.0\nP_AMB 101325\n" + "".join(f"{k} {v!r}\n" for k, v in LASER.items())
 EDGES = np.arange(NC + 1) * 0.5e-6
 OV = s1.overlaps(R, EDGES)
 REC = np.dtype([("duration", "<f8"), ("p", "<f8", (NC,)), ("trans", "<f8", (NC,)), ("open", "u1", (NC,)), *((k, "<f8", (len(OV[0]),)) for k in s1.SEGMENT)])
@@ -147,8 +149,7 @@ def make(d, eos, mode="E1a", scale=1.0):
     write_wire(d, req, rep)
     # manifests
     source = {"e1_server.py": "11" * 32, "e1_target.py": "22" * 32}
-    cfg = P.resolve(yaml.safe_load(CASE.read_text(encoding="utf-8")))
-    (src / "e1_meta.json").write_text(json.dumps(dict(rows_dtype=dtype, r_m=R.tolist(), dz_m=DZ.tolist(), tables_registered=True, source_sha256=source, case=cfg,
+    (src / "e1_meta.json").write_text(json.dumps(dict(rows_dtype=dtype, r_m=R.tolist(), dz_m=DZ.tolist(), tables_registered=True, source_sha256=source, case=CFG,
                                                       tables_sha256={k: h[k] for k in s1.PINNED})))
     (src / "e1_summary.json").write_text(json.dumps(dict(complete=True, passed=True, ended="complete", failed=[], intervals=N, intervals_total=N, open_gates={}, totals={"Q_bot_J": 0.0})))
     keys = {"port": 5, "intervals": N, "dt_s": dt}
@@ -277,6 +278,15 @@ def summary(**kw):
     return lambda d: edit_json(d / "source/e1_summary.json", **kw)
 
 
+def ten_digits(d):
+    """The laser as an archived pluto.ini has it."""
+    f = d / "run/pluto.ini"
+    f.write_text(f.read_text().replace(repr(LASER["T_PEAK"]), f"{LASER['T_PEAK']:.10g}"))
+    m = json.loads((d / "run_manifest.json").read_text())
+    m["inputs"]["pluto.ini"] = sc.sha(f)
+    (d / "run_manifest.json").write_text(json.dumps(m))
+
+
 def patch(f, pos, x):
     def g(d):
         b = bytearray((d / f).read_bytes())
@@ -377,6 +387,7 @@ BAD = {
     "server reported a failure": (lambda d: relay(d, lambda req, rep: rep.__setitem__(7, rep[7][:8] + struct.pack("<i", 1) + rep[7][12:])), "solver side"),
     "interval missing": (drop_interval, "solver side"),
     "target journal truncated": (cut("source/e1_journal.bin", 5), "target record"),
+    "laser rounded": (ten_digits, "same laser on both sides"),
     "request hash differs": (patch("source/e1_journal.bin", 5 + 8, b"\1\2"), "both journals identical"),
     "request length differs": (patch("source/e1_journal.bin", 5, b"\1"), "both journals identical"),
     "reply differs": (patch("source/e1_journal.bin", 45 + 700, b"\1"), "both journals identical"),
