@@ -1,0 +1,41 @@
+gate,quantity,measured,limit,pass
+S0,"changed files under pluto/lip",0,0,1
+S0,"piston test, files that differ of 20",0,0,1
+S1,"E reference velocity against simple wave",4.98245e-10,0.001,1
+S1,"E reference impulse against simple wave",1.13381e-08,0.001,1
+S1,"E reference 1000 against 2000 cells, X",8.18144e-09,0.001,1
+S1,"E reference 1000 against 2000 cells, V",8.19689e-08,0.001,1
+S1,"C reference velocity against simple wave",6.46584e-07,0.001,1
+S1,"C reference impulse against simple wave",1.35374e-06,0.001,1
+S1,"C reference 1000 against 2000 cells, X",3.24853e-06,0.001,1
+S1,"C reference 1000 against 2000 cells, V",8.13688e-06,0.001,1
+S2,"E gas mass drift",7.77156e-15,1e-12,1
+S2,"E gas momentum against impulses",2.053e-14,1e-10,1
+S2,"E gas energy against work",5.40029e-13,1e-10,1
+S3,"E slug momentum",0,1e-12,1
+S3,"E energy: gas loss - slug - backing",3.05679e-05,0.001,1
+S2,"C gas mass drift",6.21725e-15,1e-12,1
+S2,"C gas momentum against impulses",2.3595e-14,1e-10,1
+S2,"C gas energy against work",2.74965e-13,1e-10,1
+S3,"C slug momentum",9.59642e-16,1e-12,1
+S3,"C energy: gas loss - slug - backing",9.06892e-05,0.001,1
+S4,"midpoint order, X, 1 -> 0.5 ns",0.542085,1.8,0
+S4,"midpoint order, V, 1 -> 0.5 ns",1.55998,1.8,0
+S4,"midpoint order, energy residual R, 1 -> 0.5 ns",2.44154,1.8,1
+S5,"E X against reference",0.000556763,0.01,1
+S5,"E V against reference",0.000956924,0.01,1
+S5,"E interface pressure against reference, L1",0.0285034,0.02,0
+S5,"C X against reference",0.000289166,0.01,1
+S5,"C V against reference",0.00105987,0.01,1
+S5,"C interface pressure against reference, L1",0.0187508,0.02,1
+S6,"mesh ratio X, E_coarse -> E_mid_0.5",0.507907,0.85,1
+S6,"mesh ratio V, E_coarse -> E_mid_0.5",0.498282,0.85,1
+S6,"mesh ratio X, E_mid_0.5 -> E_fine",0.685606,0.85,1
+S6,"mesh ratio V, E_mid_0.5 -> E_fine",0.590695,0.85,1
+S7,"plus heavy slug against prescribed, X, impulse, work",1.14441e-07,1e-05,1
+S7,"plus interface pressure 2-10 ns against exact 11.7850 MPa",0.00124082,0.04,1
+S7,"minus heavy slug against prescribed, X, impulse, work",3.43121e-06,1e-05,1
+S7,"minus interface pressure 2-10 ns against exact 16.5361 MPa",0.000632854,0.04,1
+S8,"fixed wall pressure",2.84239e-12,1e-10,1
+S9,"floors, created, failed routes, failed conversions, all runs",0,0,1
+S9,"largest transaction residual",8.83944e-16,1e-12,1
