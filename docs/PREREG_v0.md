@@ -1878,6 +1878,18 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **SYNC-1, third 60 ns run (23:25 UTC+8, registered before it runs).** G3 at 0.0125 ns, same build and settings, for information on the order in time. It is no gate and replaces no 800 ns member. Reason: the G3 pair (0.05/0.025 ns) differs by 0.183 in wall pressure at 60 ns, above the limit of 0.10 that applies at 800 ns.
 
 
+#### E1-r1, admissible root of the surface equation (2026-12-24 05:08 UTC+8; registered before any E1 member of 60 ns or longer on the 188-column grid)
+
+**Record.** In the coarse joined runs 65, 90 and 127 ring-intervals (0.05, 0.025, 0.0125 ns) had several disconnected solutions just below melting. Specification K excludes additional roots, read literally. The code already followed the continuation rule below in those runs; they stay diagnostic.
+**Rule (astra 1224-A, section 3, verbatim).**
+
+> On each ring and interval, enumerate roots on every admissible continuous piece of the surface equation, splitting at the solid/liquid melt plateau, property knots, pressure-dependent Knight switches, condensation switches, the zero-PE and sonic-cap endpoints. If multiple disconnected roots exist, select a root only when exactly one admissible root lies on the continuous continuation from the saved surface trace and the residual rises through zero along that continuation. The selected root must be bracketed by non-positive and non-negative residuals on its lower and upper sides. The continuation and its solving bracket must have one residual direction, with no unresolved turn, hidden root, state jump, or switch-set change. Other roots may be excluded only when the branch search has accounted for them and demonstrated that they are disconnected. Fail the interval on zero or multiple continuations, a non-rising crossing, unresolved monotonicity, a root only across a pressure/condensation switch, or a residual that changes sign by a jump. Do not select by proximity to experiment or by choosing the lowest or highest temperature. Log per ring and interval the saved trace, candidate-root count and brackets, switch set, residual endpoint values and directions, selected branch/root, and failure reason. Retain full precision. A positive-outflow plateau state with three admissible traces remains a failure unless a separate physical closure resolves it.
+
+**Roundoff.** The 64-eps allowance in the surface residual is accepted only as a cancellation bound of the conductivity primitives. Raw and normalised residuals are logged; the limit stays 1e-9.
+**Disclosure.** Retained cells above the critical temperature (43-52 kK in the coarse runs) are extrapolated enthalpy equivalents. No liquid temperature, phase or melt motion is claimed there.
+**Unchanged.** Solver selection code, limits, members, inputs.
+
+
 #### SYNC-1, finer pair S3/S4 (2026-12-24 02:13 UTC+8; registered while S1 and S2 are near 60-100 ns and before S3 or S4 exist)
 
 **Record.** At 60 ns the wall-pressure difference falls from 0.183 (0.05/0.025 ns) to 0.111 (0.025/0.0125 ns), observed order 0.82. Vapour mass and gas absorption do not fall: 0.032 to 0.052 and 0.031 to 0.048. A 60 ns run at 0.0125 ns costs about as much as one at 0.05 ns.
