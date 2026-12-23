@@ -42,6 +42,62 @@ def _pressure_grid(values, shape, name):
     return grid
 
 
+def bin_fields(pe, o):
+    """Fields of target_source.bin, in file order (legacy tables unchanged)."""
+    return ("mdot", "Tv", "rhov", "uv", "Ts", "A") + (("mdot_pe",) if pe == "near_critical" else ()) \
+        + (("mdot_pe", "T_pe") if pe == "near_critical_v2" else ()) + tuple(k for k in ("Mpe_cum", "Kpe_cum") if k in o)
+
+
+def crater_row(h, r, A):
+    """Crater depth (area mean over the molten rings) and radius (outermost molten ring) for one row of the running
+    melt depth; the caller keeps both non-decreasing in time."""
+    mo = h > 0
+    return ((h * A)[mo].sum() / A[mo].sum(), r[mo].max()) if mo.any() else (0.0, 0.0)
+
+
+def setup(cfg):
+    """Laser, ring radii, material, phase-explosion mode and back-pressure flag of a resolved case."""
+    num = cfg["numerics"]
+    las = tm.Laser(cfg["laser"]["energy"], cfg["laser"]["diameter_1e2"], cfg["laser"]["fwhm"], cfg["laser"].get("waveform"))
+    r = np.linspace(0.0, num["r_max_over_w"] * las.w, num["rings"])
+    pe_cfg = cfg.get("target", {}).get("phase_explosion", False)
+    pe = pe_cfg if pe_cfg in ("near_critical", "near_critical_v2") else bool(pe_cfg)   # P2-PE / P2-PE v2 (string)
+    return las, r, tm.Material(), pe, bool(cfg.get("target", {}).get("back_pressure", False))
+
+
+def write_outputs(out, cfg, r, o, trans_used, pwall_used, pe, bp, it, shielding_from, extra):
+    """target_source.npz/.bin, melt_history.csv and source_meta.json from a target-model result."""
+    A = tm.ring_area(r)
+    E = {k: float((v * A).sum()) for k, v in o["E_area"].items()}
+    E["stored"] = float((o["stored_area"] * A).sum())
+    out.mkdir(parents=True, exist_ok=True)
+    hm = o["melt_depth_max"]
+    molten = hm > 0
+    melt = {"melt_depth_axis_m": float(hm[0]),
+            "melt_depth_mean_m": float((hm * A)[molten].sum() / A[molten].sum()) if molten.any() else 0.0,  # area mean over molten rings
+            "melt_radius_m": float(r[molten].max()) if molten.any() else 0.0}
+    # v1x3 (review_1202 N2): melt history -> crater depth D(t) = area mean over the rings molten by t of their running
+    # deepest liquid layer, kept non-decreasing (a crater does not refill); crater radius R(t) = outermost molten ring by t
+    mh = o["melt_depth_hist"]
+    geo = np.array([crater_row(h, r, A) for h in mh])
+    Dt, Rt = np.maximum.accumulate(geo[:, 0]), np.maximum.accumulate(geo[:, 1])
+    keep = np.unique(np.linspace(0, len(o["t"]) - 1, min(len(o["t"]), 2001)).astype(int))  # num (table resolution)
+    (out / "melt_history.csv").write_text("t_ns,D_m,R_m\n" + "".join(f"{o['t'][k] * 1e9:.4f},{Dt[k]:.6e},{Rt[k]:.6e}\n" for k in keep))  # math (s -> ns)
+    fields = {k: o[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A", "I_inc", "q_abs", "q_overcap", "mdot_bp", "mdot_pe", "T_pe")}
+    cumulative = tuple(k for k in ("Mpe_cum", "Kpe_cum") if k in o)
+    fields.update({k: o[k] for k in cumulative})
+    np.savez_compressed(out / "target_source.npz", t=o["t"], r=r, trans_used=trans_used, pwall_used=pwall_used, **fields)
+    write_bin(out / "target_source.bin", {"t": o["t"], "r": r}, {k: fields[k] for k in bin_fields(pe, o)})
+    meta = {"case": cfg["name"], "picard_iteration": it, "shielding_from": shielding_from,
+            "budget_J": E, "absorbed_fraction": E["abs"] / E["inc"], "overcap_fraction_of_absorbed": E["overcap"] / E["abs"],
+            "U4_triggered": E["overcap"] / E["abs"] > 0.2,  # num: PLAN v3 §3.6 threshold
+            "vaporised_mass_kg": E["mass"], "phase_explosion": pe, "back_pressure": bp, **extra,
+            "pe_mass_kg": E.get("pe_mass", 0.0), "pe_latent_J": E.get("pe_latent", 0.0), **melt, "registry_sha256": P.registry_hash(),
+            "bin_sha256": hashlib.sha256((out / "target_source.bin").read_bytes()).hexdigest()}
+    (out / "source_meta.json").write_text(json.dumps(meta, indent=1))
+    return meta
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", type=Path, required=True)
@@ -57,8 +113,7 @@ def main(argv=None):
     num = cfg["numerics"]
     if a.t_end_ns is not None:
         num["t_end_ns"] = max(float(num["t_end_ns"]), float(a.t_end_ns))
-    las = tm.Laser(cfg["laser"]["energy"], cfg["laser"]["diameter_1e2"], cfg["laser"]["fwhm"], cfg["laser"].get("waveform"))
-    r = np.linspace(0.0, num["r_max_over_w"] * las.w, num["rings"])
+    las, r, mat, pe, bp = setup(cfg)
     it, shield, tau_grid = 0, None, None
     if a.shielding is not None:
         d = np.load(a.shielding / "surface_transmission.npz")
@@ -72,10 +127,6 @@ def main(argv=None):
         tau_grid = num["picard_relax"] * tau_new + (1 - num["picard_relax"]) * prev["trans_used"]
         interp = RegularGridInterpolator((tg, rg), tau_grid, bounds_error=False, fill_value=1.0)
         shield = lambda rr, tt: interp(np.stack([np.full_like(rr, tt), rr], -1))  # noqa: E731
-    mat = tm.Material()
-    pe_cfg = cfg.get("target", {}).get("phase_explosion", False)
-    pe = pe_cfg if pe_cfg in ("near_critical", "near_critical_v2") else bool(pe_cfg)   # P2-PE / P2-PE v2 (string)
-    bp = bool(cfg.get("target", {}).get("back_pressure", False))
     relax_pwall = bool(a.relax_pwall or num.get("pwall_relax", False))
     pwall = None
     pwall_prev_source = None
@@ -120,43 +171,9 @@ def main(argv=None):
     trans_used = np.ones_like(o["mdot"]) if shield is None else np.array([shield(r, t) for t in o["t"]])
     pwall_used = np.zeros_like(o["mdot"]) if pwall is None else np.array([pwall(r, t) for t in o["t"]])
     _pressure_grid(pwall_used, o["mdot"].shape, "final pwall_used")
-    A = tm.ring_area(r)
-    E = {k: float((v * A).sum()) for k, v in o["E_area"].items()}
-    E["stored"] = float((o["stored_area"] * A).sum())
-    a.out.mkdir(parents=True, exist_ok=True)
-    hm = o["melt_depth_max"]
-    molten = hm > 0
-    melt = {"melt_depth_axis_m": float(hm[0]),
-            "melt_depth_mean_m": float((hm * A)[molten].sum() / A[molten].sum()) if molten.any() else 0.0,  # area mean over molten rings
-            "melt_radius_m": float(r[molten].max()) if molten.any() else 0.0}
-    # v1x3 (review_1202 N2): melt history -> crater depth D(t) = area mean over the rings molten by t of their running
-    # deepest liquid layer, kept non-decreasing (a crater does not refill); crater radius R(t) = outermost molten ring by t
-    mh = o["melt_depth_hist"]
-    Dt, Rt = np.zeros(len(o["t"])), np.zeros(len(o["t"]))
-    for n in range(len(o["t"])):
-        mo = mh[n] > 0
-        if mo.any():
-            Dt[n] = (mh[n] * A)[mo].sum() / A[mo].sum()
-            Rt[n] = r[mo].max()
-    Dt, Rt = np.maximum.accumulate(Dt), np.maximum.accumulate(Rt)
-    keep = np.unique(np.linspace(0, len(o["t"]) - 1, min(len(o["t"]), 2001)).astype(int))  # num (table resolution)
-    (a.out / "melt_history.csv").write_text("t_ns,D_m,R_m\n" + "".join(f"{o['t'][k] * 1e9:.4f},{Dt[k]:.6e},{Rt[k]:.6e}\n" for k in keep))  # math (s -> ns)
-    fields = {k: o[k] for k in ("mdot", "Tv", "rhov", "uv", "Ts", "A", "I_inc", "q_abs", "q_overcap", "mdot_bp", "mdot_pe", "T_pe")}
-    cumulative = tuple(k for k in ("Mpe_cum", "Kpe_cum") if k in o)
-    fields.update({k: o[k] for k in cumulative})
-    np.savez_compressed(a.out / "target_source.npz", t=o["t"], r=r, trans_used=trans_used, pwall_used=pwall_used, **fields)
-    bin_keys = ("mdot", "Tv", "rhov", "uv", "Ts", "A") + (("mdot_pe",) if pe == "near_critical" else ()) \
-        + (("mdot_pe", "T_pe") if pe == "near_critical_v2" else ())   # legacy tables unchanged
-    write_bin(a.out / "target_source.bin", {"t": o["t"], "r": r}, {k: fields[k] for k in bin_keys + cumulative})
-    meta = {"case": cfg["name"], "picard_iteration": it, "shielding_from": str(a.shielding) if a.shielding else None,
-            "budget_J": E, "absorbed_fraction": E["abs"] / E["inc"], "overcap_fraction_of_absorbed": E["overcap"] / E["abs"],
-            "U4_triggered": E["overcap"] / E["abs"] > 0.2,  # num: PLAN v3 §3.6 threshold
-            "vaporised_mass_kg": E["mass"], "phase_explosion": pe, "back_pressure": bp,
-            "wall_pressure_from_previous_run": pwall is not None, "wall_pressure_relaxed": bool(relax_pwall and pwall is not None),
-            "pwall_prev_source": pwall_prev_source, "pwall_rel_l2": pwall_rel_l2, "pwall_max_diff_Pa": pwall_max_diff_Pa,
-            "pe_mass_kg": E.get("pe_mass", 0.0), "pe_latent_J": E.get("pe_latent", 0.0), **melt, "registry_sha256": P.registry_hash(),
-            "bin_sha256": hashlib.sha256((a.out / "target_source.bin").read_bytes()).hexdigest()}
-    (a.out / "source_meta.json").write_text(json.dumps(meta, indent=1))
+    meta = write_outputs(a.out, cfg, r, o, trans_used, pwall_used, pe, bp, it, str(a.shielding) if a.shielding else None,
+                         {"wall_pressure_from_previous_run": pwall is not None, "wall_pressure_relaxed": bool(relax_pwall and pwall is not None),
+                          "pwall_prev_source": pwall_prev_source, "pwall_rel_l2": pwall_rel_l2, "pwall_max_diff_Pa": pwall_max_diff_Pa})
     print(json.dumps({k: meta[k] for k in ("case", "picard_iteration", "absorbed_fraction", "vaporised_mass_kg", "U4_triggered")}))
 
 

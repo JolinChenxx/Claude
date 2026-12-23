@@ -73,6 +73,8 @@ def main(argv=None):
                                                     str(up.relative_to(pluto)), f.name))
                 replaced.append({"file": str(up.relative_to(pluto)), "local": f.name, "upstream_sha256": sha(up),
                                  "local_sha256": sha(f), "diff": diff})
+    if (a.problem / "lip_sync.c").exists():   # step-synchronous coupling (sockets)
+        a.extra_obj += ["lip_sync.o", "lip_sync_io.o"]
     sep = ";" if a.platform == "windows" else ":"
     if a.platform == "windows":
         win = REPO / "third_party/pluto/windows"
@@ -92,6 +94,10 @@ def main(argv=None):
     tc = "include $(SRC)/Thermal_Conduction/makefile\nOBJ += rkl.o parabolic_update.o\n" if a.tc else ""
     extra = (f"include $(SRC)/HD/makefile\ninclude $(SRC)/{eos_mk}/makefile\n{tc}"
              f"OBJ += {a.states}_states.o rk_step.o update_stage.o {' '.join(a.extra_obj)}\n")
+    if a.platform == "windows" and "lip_sync_io.o" in a.extra_obj:   # in the recipe: a local_make may reset LDFLAGS
+        if t.count("$(LDFLAGS) -o") != 1:
+            raise SystemExit("PLUTO link recipe not recognised")
+        t = t.replace("$(LDFLAGS) -o", "$(LDFLAGS) -lws2_32 -o")
     if a.platform == "windows":
         t = t.replace("$(SRC)/HD:$(SRC)/MHD", "$(SRC)/HD;$(SRC)/MHD")
     t = t.replace("pluto: $(OBJ)", extra + "\npluto: $(OBJ)")

@@ -246,44 +246,56 @@ def depth_grid(dz0=10e-9, growth=1.03, depth=40e-6):  # num
     return np.asarray(dz)
 
 
-def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, shielding=None,  # num
-        T0=None, n_inner=3, phase_explosion=False, wall_pressure=None):  # num
-    """Integrate all rings. shielding: callable (r, t) -> transmission in [0,1] (Picard input) or None.
-    wall_pressure: callable (r, t) -> gas pressure of the wall cell [Pa] (v1k Picard input) or None (sonic).
-    The recorded vapour state (Tv, rhov, uv, mdot) stays the SONIC state at T_s: the solver applies the back
-    pressure with its current wall-cell pressure. Latent cooling and the vaporised mass use the back-pressure ṁ."""
-    T0 = P.get("T_ambient") if T0 is None else T0
-    dz = depth_grid()
-    nz, nr = len(dz), len(r)
-    zc_dist = 0.5 * (dz[:-1] + dz[1:])  # centre-to-centre distances
-    T = np.full((nr, nz), T0)
-    Tg, hg = mat.h_table(T0, Tmax=(1.0e5 if phase_explosion == "near_critical_v2" else 12000.0))  # num (v2 retention)
-    H = np.zeros((nr, nz))  # volumetric enthalpy rho*(h - h(T0)), J/m^3
-    nt = int(round(t_end / dt))
-    out = {k: np.zeros((nt + 1, nr)) for k in ("Ts", "mdot", "Tv", "rhov", "uv", "I_inc", "q_abs", "q_overcap", "A", "mdot_bp", "mdot_pe", "T_pe")}
-    E = {k: np.zeros(nr) for k in ("inc", "abs", "vap_latent", "overcap", "mass", "pe_mass", "pe_latent", "pe_blocked")}
-    rho = mat.rho
-    times = np.arange(nt + 1) * dt
-    if phase_explosion in ("near_critical", "near_critical_v2"):
-        # Per donor area (kg/m^2, J/m^2). Row n includes the debit over (t[n-1], t[n]].
-        out["Mpe_cum"] = np.zeros_like(out["mdot_pe"])
-        out["Kpe_cum"] = np.zeros_like(out["mdot_pe"])
-    zface = np.concatenate([[0.0], np.cumsum(dz)])  # cell faces below the surface
-    melt_max = np.zeros(nr)  # v1r: deepest liquid layer (contiguous T >= T_m from the surface) over the run, m
-    melt_hist = np.zeros((nt + 1, nr))
+class Stepper:
+    """The target model as a stepper: step(tau_row, pw_row) advances all rings by one dt with the transmission and wall
+    pressure (rows on r, or None) of the END of that step. run() and the step-synchronous server (sync_server) share it."""
 
-    def record(n, Ts, I, tau, A, mdot, Tv, rv, uv, qo):
-        out["Ts"][n], out["mdot"][n], out["Tv"][n], out["rhov"][n], out["uv"][n] = Ts, mdot, Tv, rv, uv
-        out["I_inc"][n], out["q_abs"][n], out["q_overcap"][n], out["A"][n] = I, A * tau * I, qo, A
+    def __init__(self, laser, mat, r, t_end, dt, T0=None, n_inner=3, phase_explosion=False):  # num
+        T0 = P.get("T_ambient") if T0 is None else T0
+        dz = depth_grid()
+        nz, nr = len(dz), len(r)
+        zc_dist = 0.5 * (dz[:-1] + dz[1:])  # centre-to-centre distances
+        T = np.full((nr, nz), T0)
+        Tg, hg = mat.h_table(T0, Tmax=(1.0e5 if phase_explosion == "near_critical_v2" else 12000.0))  # num (v2 retention)
+        H = np.zeros((nr, nz))  # volumetric enthalpy rho*(h - h(T0)), J/m^3
+        nt = int(round(t_end / dt))
+        out = {k: np.zeros((nt + 1, nr)) for k in ("Ts", "mdot", "Tv", "rhov", "uv", "I_inc", "q_abs", "q_overcap", "A", "mdot_bp", "mdot_pe", "T_pe")}
+        E = {k: np.zeros(nr) for k in ("inc", "abs", "vap_latent", "overcap", "mass", "pe_mass", "pe_latent", "pe_blocked")}
+        rho = mat.rho
+        times = np.arange(nt + 1) * dt
+        if phase_explosion in ("near_critical", "near_critical_v2"):
+            # Per donor area (kg/m^2, J/m^2). Row n includes the debit over (t[n-1], t[n]].
+            out["Mpe_cum"] = np.zeros_like(out["mdot_pe"])
+            out["Kpe_cum"] = np.zeros_like(out["mdot_pe"])
+        zface = np.concatenate([[0.0], np.cumsum(dz)])  # cell faces below the surface
+        melt_max = np.zeros(nr)  # v1r: deepest liquid layer (contiguous T >= T_m from the surface) over the run, m
+        melt_hist = np.zeros((nt + 1, nr))
+        self.laser, self.mat, self.r, self.dt, self.n_inner, self.phase_explosion = laser, mat, r, dt, n_inner, phase_explosion
+        self.dz, self.zc_dist, self.zface, self.Tg, self.hg, self.rho = dz, zc_dist, zface, Tg, hg, rho
+        self.times, self.nt, self.n, self.T0 = times, nt, 0, T0
+        self.T, self.H, self.E, self.out, self.melt_max, self.melt_hist = T, H, E, out, melt_max, melt_hist
 
-    for n in range(1, nt + 1):
-        t = times[n]
+    def step(self, tau_row=None, pw_row=None, q_gas=None):
+        """q_gas: extra heat flux from the gas into the surface, W/m^2 per ring (sync option wall_heat), booked as E['gas_heat']."""
+        laser, mat, r, dt, n_inner, phase_explosion = self.laser, self.mat, self.r, self.dt, self.n_inner, self.phase_explosion
+        dz, zc_dist, zface, Tg, hg, rho = self.dz, self.zc_dist, self.zface, self.Tg, self.hg, self.rho
+        T, H, E, out, melt_max, melt_hist = self.T, self.H, self.E, self.out, self.melt_max, self.melt_hist
+        nr, nz = T.shape
+        n = self.n + 1
+        if n > self.nt:
+            raise IndexError("target model already at t_end")
+
+        def record(n, Ts, I, tau, A, mdot, Tv, rv, uv, qo):
+            out["Ts"][n], out["mdot"][n], out["Tv"][n], out["rhov"][n], out["uv"][n] = Ts, mdot, Tv, rv, uv
+            out["I_inc"][n], out["q_abs"][n], out["q_overcap"][n], out["A"][n] = I, A * tau * I, qo, A
+
+        t = self.times[n]
         I = laser.intensity(r, t)
-        tau = np.ones(nr) if shielding is None else np.clip(shielding(r, t), 0.0, 1.0)
+        tau = np.ones(nr) if tau_row is None else np.clip(tau_row, 0.0, 1.0)
         Told = T.copy()
         Tn = T.copy()
         # P2-PE v2 (PREREG_v0 'P2-PE v2'): the surface limit rises with the wall pressure; otherwise the fixed cap
-        pw_now = np.zeros(nr) if wall_pressure is None else np.broadcast_to(np.maximum(wall_pressure(r, t), 0.0), (nr,)).astype(float)
+        pw_now = np.zeros(nr) if pw_row is None else np.broadcast_to(np.maximum(pw_row, 0.0), (nr,)).astype(float)
         Tlim = mat.T_lim(pw_now) if phase_explosion == "near_critical_v2" else np.full(nr, mat.T_cap)
         for _ in range(n_inner):
             # P1 polish (PREREG 2026-12-06): fluxes and the exported vapour state are evaluated at the capped surface
@@ -291,8 +303,10 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
             Ts = np.minimum(Tn[:, 0], Tlim)
             A = mat.absorptance(Ts)
             mdot, Tv, rv, uv = mat.knight(Ts)
-            mdot_bp = mdot if wall_pressure is None else mat.knight(Ts, np.maximum(wall_pressure(r, t), 0.0))[0]
+            mdot_bp = mdot if pw_row is None else mat.knight(Ts, np.maximum(pw_row, 0.0))[0]
             q_net = A * tau * I - mdot_bp * mat.Lv
+            if q_gas is not None:
+                q_net = q_net + q_gas
             kk = mat.k(Tn)
             kf = 2 * kk[:, :-1] * kk[:, 1:] / (kk[:, :-1] + kk[:, 1:])  # math (harmonic face conductivity)
             cap = rho * mat.c_eff(Tn) * dz / dt
@@ -367,8 +381,8 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
             # state (T_cap, rho_sat, u = m_pe/rho_sat) is exported separately (mdot_pe); the Knight fields are unchanged.
             if over.any():
                 mpe = np.minimum(qo / mat.L_pe, mat.pe_capacity)
-                if wall_pressure is not None:   # no ejection against a wall pressure >= p_sat(T_cap)
-                    mpe = np.where(np.maximum(wall_pressure(r, t), 0.0) < float(mat.psat(mat.T_cap)), mpe, 0.0)
+                if pw_row is not None:   # no ejection against a wall pressure >= p_sat(T_cap)
+                    mpe = np.where(np.maximum(pw_row, 0.0) < float(mat.psat(mat.T_cap)), mpe, 0.0)
                 E["pe_mass"] += mpe * dt
                 E["pe_latent"] += mpe * mat.L_pe * dt
                 qo = qo - mpe * mat.L_pe
@@ -400,13 +414,33 @@ def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, sh
         E["vap_latent"] += mdot_bp * mat.Lv * dt   # Knight evaporation (v1k: with back pressure); the phase-explosion part is booked above
         E["overcap"] += qo * dt
         E["mass"] += (mdot_bp + mpe) * dt
+        if q_gas is not None:
+            E["gas_heat"] = E.get("gas_heat", 0.0) + q_gas * dt
         out["mdot_bp"][n] = mdot_bp
-    # stored energy per unit area (sensible + latent of fusion) for the conservation check
-    TT = np.linspace(T0, 1.0, 2)  # placeholder to keep the namespace explicit
-    del TT
-    stored = (H * dz).sum(axis=1)
-    out.update({"t": times, "r": r, "E_area": E, "stored_area": stored, "dz": dz, "T_final": T, "melt_depth_max": melt_max, "melt_depth_hist": melt_hist})
-    return out
+        self.T, self.H, self.melt_max, self.n = T, H, melt_max, n
+
+    def result(self):
+        """Output of run(); an incomplete integration returns rows 0..n only."""
+        T0, dz, H, n1 = self.T0, self.dz, self.H, self.n + 1
+        # stored energy per unit area (sensible + latent of fusion) for the conservation check
+        TT = np.linspace(T0, 1.0, 2)  # placeholder to keep the namespace explicit
+        del TT
+        stored = (H * dz).sum(axis=1)
+        out = {k: v[:n1] for k, v in self.out.items()}
+        out.update({"t": self.times[:n1], "r": self.r, "E_area": self.E, "stored_area": stored, "dz": dz, "T_final": self.T, "melt_depth_max": self.melt_max, "melt_depth_hist": self.melt_hist[:n1]})
+        return out
+
+
+def run(laser: Laser, mat: Material, r: np.ndarray, t_end=400e-9, dt=0.05e-9, shielding=None,  # num
+        T0=None, n_inner=3, phase_explosion=False, wall_pressure=None):  # num
+    """Integrate all rings. shielding: callable (r, t) -> transmission in [0,1] (Picard input) or None.
+    wall_pressure: callable (r, t) -> gas pressure of the wall cell [Pa] (v1k Picard input) or None (sonic).
+    The recorded vapour state (Tv, rhov, uv, mdot) stays the SONIC state at T_s: the solver applies the back
+    pressure with its current wall-cell pressure. Latent cooling and the vaporised mass use the back-pressure ṁ."""
+    s = Stepper(laser, mat, r, t_end, dt, T0, n_inner, phase_explosion)
+    for t in s.times[1:]:
+        s.step(None if shielding is None else shielding(r, t), None if wall_pressure is None else wall_pressure(r, t))
+    return s.result()
 
 
 def _stored(Tprof, T0, mat, dz):

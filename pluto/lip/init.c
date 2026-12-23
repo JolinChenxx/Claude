@@ -1,5 +1,5 @@
 /* init.c -- lipsim v0: ambient air at rest; physics in LipSource (split_source.c). */
-#include "lip_glue.h"
+#include "lip_sync.h"
 
 static double rho_amb = -1.0;
 
@@ -91,12 +91,14 @@ static double crater_t[4096], crater_D[4096], crater_R[4096];
 static int crater_dyn(void)
 {
   static int on = -1;
+  if (lip_sync_on()) return 1;
   if (on < 0) { FILE *fp = fopen("lip_tables/crater.txt", "r"); on = (fp != NULL); if (fp) fclose(fp); if (on) print("> v1x3: growing crater from lip_tables/crater.txt\n"); }
   return on;
 }
 
 static void crater_geom(double t_ns, double *D, double *R)
 {
+  if (lip_sync_geom(t_ns, D, R)) return;
   if (crater_n < 0) {
     crater_n = 0;
     FILE *fp = fopen("lip_tables/crater.txt", "r");

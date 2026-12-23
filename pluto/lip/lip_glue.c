@@ -12,6 +12,7 @@
  * Budgets (J, kg) are accumulated per rank and written by lip_analysis() to budget.csv; the surface
  * transmission I_surf/I_top(t, r) is appended to surftrans_<rank>.txt for the Picard iteration. */
 #include "lip_glue.h"
+#include "lip_sync.h"
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
@@ -61,7 +62,8 @@ void lip_init(void)
   i_nec = lip_table_field(&lip_opt, (g_inputParam[NEC_LIMIT] > 0.5 && g_inputParam[NEC_LIMIT] < 1.5) ? "nec_trap" : "nec_thin");  /* 2/3: v2u bracket on thin */
   i_kappa = lip_table_field(&lip_opt, "kappa");
   i_D = lip_table_field(&lip_opt, "D_cuair"); i_dh = lip_table_field(&lip_opt, "dh_dY");
-  if (lip_src_read("lip_tables/target_source.bin", &lip_src)) { printLog("! lip: cannot read target_source.bin\n"); QUIT_PLUTO(1); }
+  if (lip_sync_on()) lip_sync_init();
+  else if (lip_src_read("lip_tables/target_source.bin", &lip_src)) { printLog("! lip: cannot read target_source.bin\n"); QUIT_PLUTO(1); }
   s_mdot = lip_src_field(&lip_src, "mdot"); s_Tv = lip_src_field(&lip_src, "Tv");
   s_rhov = lip_src_field(&lip_src, "rhov"); s_uv = lip_src_field(&lip_src, "uv"); s_A = lip_src_field(&lip_src, "A"); s_Ts = lip_src_field(&lip_src, "Ts");
   s_mpe = lip_src_field(&lip_src, "mdot_pe");   /* P2-PE: present only in near-critical tables; -1 keeps v1x5 behaviour */
@@ -323,6 +325,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     Te_cell = ARRAY_2D(NX2_TOT, NX1_TOT, double);
     for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) { I_cell[j][i] = 0.0; Te_cell[j][i] = 0.0; }
   }
+  if (lip_sync_on()) lip_sync_advance(d, grid, dt);
   /* v1m (PREREG 2026-11-24): two-temperature avalanche breakdown of Cu vapour while the pulse is on */
   const double mCu_bd = 63.546 * 1.66053906660e-27, mAir_bd = 28.96 * 1.66053906660e-27;   /* registry A_Cu, amu; air */
   const double chiJ_bd = 7.72638 * 1.602176634e-19;                                          /* registry IP_Cu_I */
@@ -457,9 +460,11 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     /* 2. laser */
     double I_top = laser_I(r, t_SI);
     double A_s = lip_src_get(&lip_src, s_A, t_SI, r);
+    if (lip_sync_on() && !isfinite(A_s)) { printLog("! lip_sync: source row used before it was received\n"); QUIT_PLUTO(1); }
     double I_s, I_e;
     double absd = lip_laser_column(nz, dz, al, I_top, A_s, q, &I_s, &I_e);
     trans[i] = I_top > 0.0 ? I_s / I_top : 1.0;
+    lip_sync_book(SYNC_I_SURF, i, I_s * dt_SI); lip_sync_book(SYNC_I_TOP, i, I_top * dt_SI);
     for (j = JBEG; j <= JEND; j++)   /* local intensity for the next step's quasi-steady Te (v1m), I ~ q / alpha */
       I_cell[j][i] = al[j - JBEG] > 0.0 ? q[j - JBEG] / al[j - JBEG] : I_top;
     B[0] += I_top * ring * dt_SI; B[1] += absd * ring * dt_SI;
@@ -567,6 +572,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         dEw = fmax(dEw, -available);
         E += dEw;
         B[8] -= dEw * dV;
+        lip_sync_book(SYNC_WALL_J, i, -dEw * dV);
       }
 #endif
       int evap_now = 0;
@@ -602,6 +608,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
              mixing with the cell gas is inelastic and cannot make the internal energy negative. */
           if (g_inputParam[VMOM] > 0.5) { pz += dm * uv; B_mom[0] += dm * uv * dV; }
           B[6] += dm * dV; B[7] += dm * hv * dV;
+          lip_sync_book(SYNC_KNIGHT_KG, i, dm * dV);
         }
       }
       /* P2-PE (PREREG_v0 'P2-PE', registry phase_explosion_v2_model): near-critical ejecta at (T_cap, rho_sat(T_cap)) with
@@ -626,6 +633,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
             double dm = mpe / dz[0] * dt_SI;
             m += dm; mY += dm; E += dm * hpe; evap_now = 1;
             B[6] += dm * dV; B[7] += dm * hpe * dV; B_pe[PE_MASS] += dm * dV;
+            lip_sync_book(SYNC_PE_KG, i, dm * dV);
             /* v2 diagnostic only (astra 1209-C): M_pe_suppressed records the mass a live veto would have suppressed */
             if (s_tpe >= 0 && v[PRS] * LIP_PRS_SI >= psat) B_pe[PE_VETO] += dm * dV;
           } else {
@@ -659,6 +667,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           double vzc = pz / m, vrc = pr / m, ek = eps + 0.5 * (vrc * vrc + vzc * vzc);
           m -= dmc; mY -= dmc; pz -= dmc * vzc; pr -= dmc * vrc; E -= dmc * ek;
           B[6] -= dmc * dV; B[7] -= dmc * ek * dV; B_cd[0] += dmc * dV;
+          lip_sync_book(SYNC_COND_KG, i, dmc * dV); lip_sync_book(SYNC_COND_J, i, dmc * ek * dV);
           LIP_LIM(3, jc / (dz[0] * rc * F_M), -jc / dz[0]);
         }
       }
@@ -763,6 +772,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       T_cell[j][i] = T_new;
     }
   }
+  if (lip_sync_on()) lip_sync_sample(trans, grid, dt);
   FreeArray1D(dz); FreeArray1D(al); FreeArray1D(q);
   if (par_any) {
 #ifdef PARALLEL
@@ -814,6 +824,7 @@ static void checkpoint_values(FILE *fp, double *v, int count, int restore, int r
 void lip_checkpoint(const char *dir, int restore, Grid *grid)
 {
   char path[1024];
+  if (restore && lip_sync_on()) { printLog("! lip_sync: a synchronous run cannot be restarted (the target state is not checkpointed)\n"); QUIT_PLUTO(1); }
   snprintf(path, sizeof path, "%s/lip_restart.%ld.txt", dir, g_stepNumber);
   double applied = lip_wall_time();
   FILE *fp = NULL;

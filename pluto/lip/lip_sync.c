@@ -1,0 +1,184 @@
+/* lip_sync.c -- PLUTO/MPI side of the step-synchronous coupling. Rank 0 talks to the target server (lip_sync_io.c) and
+ * broadcasts every row; any error stops all ranks. Collective calls happen at the same step on every rank because
+ * they depend only on g_time, dt and the row counter. */
+#include "lip_sync.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static int port, rows, wall_heat, crater_table;   /* sync.txt */
+static double dt_row, p_block;
+static int have, nc, shift, averaged;   /* last received row; global columns; local -> global index; 1 once avg is a mean */
+static double *geo_D, *geo_R;           /* um, per row (full length, unlike the 4096-row crater.txt reader) */
+static double *acc = NULL, *avg, weight;   /* [SYNC_NV][nc]: sums since the last request (weight: accepted dt), last message */
+static double t_from, t_to;             /* s, span of the last message */
+static double *r_SI;                    /* m, global column centres */
+static double *pw_pre;                  /* Pa, pre-source pressure of this step (local) */
+
+static void stop_on(int code, int row)
+{
+#ifdef PARALLEL
+  MPI_Bcast(&code, 1, MPI_INT, 0, MPI_COMM_WORLD);
+#endif
+  if (code) { printLog("! lip_sync: row %d: %s\n", row, lip_sync_error(code)); QUIT_PLUTO(1); }
+}
+
+static void share(double *v, int n)
+{
+#ifdef PARALLEL
+  MPI_Bcast(v, n, MPI_DOUBLE, 0, MPI_COMM_WORLD);
+#else
+  (void)v; (void)n;
+#endif
+}
+
+static void share_row(int n, double D, double R)
+{
+  double geo[2] = {D / LIP_LEN_SI, R / LIP_LEN_SI};
+  share(geo, 2);
+  geo_D[n] = geo[0]; geo_R[n] = geo[1];
+  for (int k = 0; k < lip_src.nf; k++) share(lip_src.f[k] + (size_t)n * lip_src.nr, lip_src.nr);
+  have = n;
+}
+
+int lip_sync_on(void)
+{
+  static int on = -1;
+  if (on < 0) { FILE *fp = fopen("lip_tables/sync.txt", "r"); on = fp != NULL; if (fp) fclose(fp); }
+  return on;
+}
+
+static void read_setup(void)
+{
+  char key[32];
+  double v;
+  FILE *fp = fopen("lip_tables/sync.txt", "r");
+  while (fp && fscanf(fp, "%31s %lf", key, &v) == 2) {
+    if (!strcmp(key, "port")) port = (int)v;
+    else if (!strcmp(key, "rows")) rows = (int)v;
+    else if (!strcmp(key, "dt_s")) dt_row = v;
+    else if (!strcmp(key, "wall_heat")) wall_heat = v != 0.0;
+    else if (!strcmp(key, "crater_table")) crater_table = v != 0.0;
+    else { printLog("! lip_sync: unknown key %s in sync.txt\n", key); QUIT_PLUTO(1); }
+  }
+  if (!fp || !feof(fp) || port < 1 || port > 65535 || rows < 2 || !(dt_row > 0.0)) {
+    printLog("! lip_sync: sync.txt needs: port, rows, dt_s [wall_heat, crater_table]\n"); QUIT_PLUTO(1);
+  }
+  fclose(fp);
+  /* one geometry and one source only: a leftover table must not be mistaken for the live one */
+  if ((fp = fopen("lip_tables/target_source.bin", "r"))) { fclose(fp); printLog("! lip_sync: remove target_source.bin\n"); QUIT_PLUTO(1); }
+  fp = fopen("lip_tables/crater.txt", "r");
+  if ((fp != NULL) != crater_table) { printLog("! lip_sync: crater.txt must exist exactly when crater_table is 1\n"); QUIT_PLUTO(1); }
+  if (fp) fclose(fp);
+}
+
+void lip_sync_init(void)
+{
+  int code = 0;
+  double D = 0.0, R = 0.0;
+  read_setup();
+  if (prank == 0) code = lip_sync_hello(port, rows, dt_row, wall_heat, &lip_src, &p_block, &D, &R);
+  stop_on(code, 0);
+#ifdef PARALLEL
+  int shape[2] = {lip_src.nr, lip_src.nf};
+  MPI_Bcast(shape, 2, MPI_INT, 0, MPI_COMM_WORLD);
+  if (prank != 0) lip_sync_alloc(&lip_src, rows, shape[0], shape[1]);
+  MPI_Bcast(lip_src.name, sizeof lip_src.name, MPI_CHAR, 0, MPI_COMM_WORLD);
+#endif
+  share(&p_block, 1); share(lip_src.t, lip_src.nt); share(lip_src.r, lip_src.nr);
+  geo_D = malloc(sizeof(double) * rows); geo_R = malloc(sizeof(double) * rows);
+  share_row(0, D, R);
+  print("> lip_sync: target model on port %d, %d rows of %g ns, wall_heat %d, crater_table %d\n",
+        port, rows, dt_row * 1.0e9, wall_heat, crater_table);
+}
+
+/* Close the running sums at time t: means over the accepted steps, ledgers as sums, over all ranks. */
+static void close_interval(double t)
+{
+  int i;
+  memcpy(avg, acc, SYNC_NV * nc * sizeof(double));
+#ifdef PARALLEL
+  MPI_Allreduce(acc, avg, SYNC_NV * nc, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+#endif
+  for (i = 0; i < SYNC_I_SURF * nc; i++) avg[i] /= weight;   /* TRANS, PWALL, BLOCKED */
+  for (i = 0; i < SYNC_AREA * nc; i++) acc[i] = 0.0;         /* the areas stay */
+  t_from = t_to; t_to = t;
+  weight = 0.0; averaged = 1;
+}
+
+static void exchange(int type, int n)
+{
+  double t[3] = {lip_src.t[n], t_from, t_to}, D = 0.0, R = 0.0;
+  int code = 0;
+  if (prank == 0) code = lip_sync_send(type, n, nc, averaged, t, r_SI, avg, &lip_src, &D, &R);
+  stop_on(code, n);
+  if (type == SYNC_ROW) share_row(n, D, R);
+}
+
+void lip_sync_advance(const Data *d, Grid *grid, double dt)
+{
+  int i, j;
+  const double t0 = g_time * LIP_TIME_SI, t1 = t0 + dt * LIP_TIME_SI;   /* formed as in LipSource */
+  if (acc == NULL) {
+    nc = grid->np_int_glob[IDIR];
+    shift = grid->beg[IDIR] - grid->gbeg[IDIR] - IBEG;
+    acc = calloc(SYNC_NV * nc, sizeof(double)); avg = calloc(SYNC_NV * nc, sizeof(double));
+    r_SI = malloc(nc * sizeof(double));
+    for (i = 0; i < nc; i++) r_SI[i] = grid->x_glob[IDIR][grid->gbeg[IDIR] + i] * LIP_LEN_SI;
+    pw_pre = calloc(NX1_TOT, sizeof(double));
+    IDOM_LOOP(i) acc[SYNC_AREA * nc + i + shift] = 2.0 * CONST_PI * grid->x[IDIR][i] * grid->dx[IDIR][i] * LIP_LEN_SI * LIP_LEN_SI;
+    memcpy(avg, acc, SYNC_NV * nc * sizeof(double));
+#ifdef PARALLEL
+    MPI_Allreduce(acc, avg, SYNC_NV * nc, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+#endif
+    for (i = 0; i < nc; i++) avg[i] = 1.0;   /* no sample yet: trans = 1, pwall = 0, build.py's fill values (samples = 0) */
+    t_from = t_to = t0;
+  }
+  /* >=: a lookup at exactly t[have] also reads row have+1 (with weight 0), which would still be NaN */
+  while (have < lip_src.nt - 1 && t1 >= lip_src.t[have]) {
+    if (weight > 0.0) close_interval(t0);
+    else if (averaged) {   /* a step longer than one row: same means over an empty interval, ledgers already sent */
+      t_from = t_to;
+      for (i = SYNC_I_SURF * nc; i < SYNC_AREA * nc; i++) avg[i] = 0.0;
+    }
+    exchange(SYNC_ROW, have + 1);
+  }
+  /* pre-source pressure of the first exposed gas cell: the floor cell, or the first one above a wall */
+  IDOM_LOOP(i) {
+    for (j = JBEG; j < JEND && lip_solid_ij(grid, i, j); j++) ;
+    pw_pre[i] = d->Vc[PRS][0][j][i] * LIP_PRS_SI;
+  }
+}
+
+void lip_sync_book(int what, int i, double value)
+{
+  if (acc != NULL) acc[what * nc + i + shift] += value;
+}
+
+void lip_sync_sample(const double *trans, Grid *grid, double dt)
+{
+  int i;
+  IDOM_LOOP(i) {
+    if (!isfinite(trans[i]) || !isfinite(pw_pre[i])) { printLog("! lip_sync: non-finite feedback in column %d\n", i + shift); QUIT_PLUTO(1); }
+    lip_sync_book(SYNC_TRANS, i, trans[i] * dt);
+    lip_sync_book(SYNC_PWALL, i, pw_pre[i] * dt);
+    lip_sync_book(SYNC_BLOCKED, i, pw_pre[i] >= p_block ? dt : 0.0);
+  }
+  weight += dt;
+  double end = lip_src.t[lip_src.nt - 1], t1 = (g_time + dt) * LIP_TIME_SI;
+  if (have == lip_src.nt - 1 && t1 >= end * (1.0 - 1.0e-9)) {   /* last step: close the ledgers */
+    close_interval(t1);
+    exchange(SYNC_FINAL, have);
+  }
+}
+
+int lip_sync_geom(double t_ns, double *D, double *R)
+{
+  double w;
+  if (!lip_sync_on() || crater_table) return 0;
+  int n = lip_src_time(&lip_src, t_ns * LIP_TIME_SI, &w);
+  if (n >= have) { *D = geo_D[have]; *R = geo_R[have]; return 1; }
+  *D = geo_D[n] + w * (geo_D[n + 1] - geo_D[n]);
+  *R = geo_R[n] + w * (geo_R[n + 1] - geo_R[n]);
+  return 1;
+}
