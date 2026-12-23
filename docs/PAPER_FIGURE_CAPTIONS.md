@@ -1,71 +1,141 @@
-# Paper figure captions — draft 1 (2026-12-22)
+# Paper figure captions — draft 2 (2026-12-23)
 
-Drafted from the figure scripts, their `.notes.md` files and the astra 1221-N/O reviews. Times are on the experiment clock (solver time − 28 ns) unless stated. Every number below is taken from the archived outputs cited in docs/PAPER_FIGURE_PLAN.md; none has been re-derived for this text.
+Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/`. Run names and other internal codes appear only in the "Sources" lines, never on a figure.
 
----
+| Figure | File | Script |
+|---|---|---|
+| 1 Framework | `fig1_framework` | `scripts/paper_fig1.py` |
+| 2 Plume against experiment | `fig2_plume` | `scripts/paper_fig2.py` |
+| 3 Energy and copper paths | `fig3_attribution`, `fig3_attribution_outcomes.csv` | `scripts/paper_attribution.py` |
+| 4 Melt pool and spatter fields | `fig4_liquid_fields` | `scripts/paper_fig3.py` |
+| 5 Spatter height | `fig5_spatter_height`, `fig5_spatter_height_metrics.csv` | `scripts/paper_fig4.py` |
+| S Coupling diagnostics | `figS_coupling` | `scripts/paper_fig5.py` |
+| S Plume comparison sheet | `plume_sheet` | `scripts/paper_plume_sheet.py` |
 
-**Figure 1. Problem, computational chain and coupling channels (schematic, not to scale).**
-(a) A 1064 nm, 60 ns pump pulse (modelled as a Gaussian of 60 ns FWHM) irradiates a Cu target, forming a melt pool and crater, a Cu plasma plume, a shock wave and molten-Cu spatter. In the axisymmetric model, off-axis detached pieces are rings; the marks are schematic sections through them. The experiment records side-view plume emission with a 10 ns gate and, separately, pump–probe shadowgraphy with a 515 nm probe.
-(b) The target model (temperature-dependent absorptance, 1D conduction per ring, Knight-layer evaporation and phase explosion, melt and crater history) is iterated with PLUTO 2D r–z radiation hydrodynamics (LTE Cu–air EOS). The iteration exchanges the wall pressure and the laser transmission. The high-fluence reference used here is Picard iterate it15, for which the pressure and energy convergence criteria are not met. Two branches follow from it15:
-- synthetic imaging (band-b emission over a 10 ns gate; an Abel-projected Gladstone–Dale shadow proxy);
-- Basilisk VOF spatter simulations at three grid levels, forced in mode C.
+**Time convention, all figures.** Times are on the experiment clock, solver time − 28 ns. The 28 ns offset was fitted to the high-fluence shock radii of Fig. 3d of the experimental paper. Agreement with those radii before 150 ns is therefore not an independent test. Cumulative quantities start at the solver start, 28 ns before the origin of the axis. "Experiment" is Chen et al., Laser Photonics Rev. 2025, 19, 2400388, at 105 J/cm².
 
-In mode C, X uses the it15 input wall pressure and F its projected feedback; both use the X melt history. The selected face drive is applied below the original face, and the shifted, masked gas pressure above it. The VOF surface evolves without returning mass, energy or geometry to it15.
-
-The comparisons with ref. [Chen 2025] are: Fig. S4 tests the synthetic emission, Fig. 3d the gas shock track, Fig. 4e1 the VOF spatter top and Fig. 4e2 the composite images.
-(c) Exchange with the resolved VOF liquid:
-- pressure is the only channel applied from plume to liquid (one-way, mode C);
-- heating (W2) and the Cu evaporation capacity are diagnostics;
-- moving liquid geometry is not included, and no VOF mass, energy or geometry feeds back to it15.
+**Status of the plume run used in Figs. 2, 4 and 5.** The exchange between target and plume is not converged in this run: the relative wall-pressure residual is 0.457 (limit 0.10) and the absorbed target energy differs by −6.5% between the two models (limit 5%). Heat conduction in the gas was inactive because of a program defect. These figures are to be redrawn when the corrected, coupled run is available. Until then the captions must keep this statement.
 
 ---
 
-**Figure 2. High-fluence plume and shock wave: model fields and validation.**
-(a) it15 fields at 79.5, 149.5, 299.5, 499.5 and 759.5 ns, mirrored about the axis.
-- Left half: log₁₀T, with the colour saturating below 2.4 and above 4.6, and Cu mass-fraction contours at 0.1, 0.5 and 0.9.
-- Right half: per-frame normalised numerical schlieren.
-- Dashed curve on both halves: outermost p ≥ 1.3 p_amb along each ray, a 2D proxy for the shock.
+**Figure 1. Problem and computational framework (schematic, not to scale).**
+(a) A 1064 nm pulse of 60 ns full width at half maximum strikes a copper target and produces a melt pool, a plasma plume, a shock wave and molten spatter. The experiment records plume emission with a 10 ns gate and, separately, pump–probe shadowgraphs at 515 nm.
+(b) The target model gives the copper vapour and its energy to the plume model and receives the surface pressure and the laser light that reaches the target. The plume state gives the simulated camera images and the pressure on the liquid. The melt history comes from the target model.
+(c) Exchange between the plume and the resolved liquid. Only the pressure on the liquid is applied. Heat to the liquid and copper evaporation are evaluated afterwards. The effect of the moving liquid surface on the gas is not included.
 
-(b) Experimental Fig. S4 frames (8-bit levels recovered by inverting the published jet colour map) compared with synthetic it15 frames: band b, self-absorbed, unmasked camera, a defocus disk of radius 218 µm (500 µm defocus, set from the 0, 20 and 30 ns frames) and a single series gain fixed at 300 ns. The target surface is placed at the bottom of the frame because the crop origin of S4 is not stated. The number of model pixels at ≥250/255 is given for each shown time.
-(c) Axial shock radius (near-axis p > 1.2 p_out) compared with digitised Fig. 3d (high fluence). log-RMSE = 0.096 over the 21 of 23 points that fall within the simulated 772 ns; the 840 and 937 ns points lie after the end of the run.
-(d) Image-moment widths σx and σz and the masked 8-bit summed signal L normalised at 300 ns. Lines: model it15; symbols: measurements on the S4 frames.
-The it15 run uses an EOS table with a temperature floor near 200 K, which issued repeated threshold warnings (Methods).
+Limitations: the liquid returns no mass, energy or shape to the plume. The model is axisymmetric, so detached liquid off the axis is a ring; the spots in panel a are sections through rings.
+
+Sources: drawing only, no data.
 
 ---
 
-**Figure 3. Liquid fields from the VOF simulations (r–z sections).**
-(a) Case X at the finest grid (L13) at 202, 302 and 502 ns, all in the same view. Opacity encodes the volume fraction f; colour encodes the liquid speed |u|. The outline is the f = 0.5 contour, arrows mark f > 0.9 and grey is solid.
-- The background is the illustrative absolute it15 pressure. The liquid frames at 202, 302 and 502 ns use the gas pressure at 199.5, 299.5 and 499.5 ns, sampled at z_P = z_V + D_P with D_P = 4.83, 5.25 and 5.61 µm; the 302 ns pairing applies to both X and F. The gas does not see the liquid. White indicates no gas sample, including the it15 ring-wall stencils.
-- "+N outside view" counts connected f > 0.5 regions that lie wholly outside the view within each export window. At 502 ns the highest visible liquid is at 39.6 µm, while the full-sample top (91.2 µm, r ≈ 123 µm) lies off the panel.
+**Figure 2. Plume and shock wave against the experiment.**
+(a) Computed fields, mirrored about the axis. Left: temperature, colours saturated below 10^2.4 K and above 10^4.6 K, with contours of copper mass fraction 0.1, 0.5 and 0.9 (light to dark blue). Right: numerical schlieren, normalised in each frame. Dashed: outermost position along each ray where the pressure is at least 1.3 times ambient.
+(b) Published emission frames (top) and simulated camera frames (bottom) on the same 0–255 scale. The simulated frames integrate one emission band over 10 ns with self-absorption, then apply a defocus disk of 218 µm radius. A single gain for the whole series makes the summed signal at 300 ns equal to the experimental one. Values above 255 are clipped.
+(c) Shock radius on the axis (model: pressure above 1.2 times ambient) and digitised Fig. 3d. The root-mean-square logarithmic difference is 0.096 for the 21 points inside the computed time, 0.019 for the 15 points from 150 ns on and 0.177 for the 6 earlier ones.
+(d) Image widths σx and σz from second moments. (e) Summed camera signal relative to 300 ns.
 
-(b) Crown-rim magnification at 202 and 302 ns.
-(c) Case F at 302 ns, shown in a taller view. Above z = 112 µm only 0.5 µm far-field samples exist: the raster top at f > 0.5 is 111.8 µm, whereas the native H_any is 123.5 µm.
+Limitations:
+- The model is saturated up to 180 ns: 756 pixels at level 250 or more at 80 ns and 474 at 150 ns.
+- The computed plume is too low: σz is 93, 119 and 144 µm at 80, 300 and 730 ns, against 148, 151 and 108 µm.
+- It fades too slowly: the 730/300 ns signal ratio is 0.204 against 0.107, the decay time over 300–630 ns 257 ns against 182 ns.
+- The gain uses the 300 ns frame, so absolute brightness is not tested. The defocus was chosen from the 0, 20 and 30 ns frames.
+- The position of the target surface in the published frames is not stated; in the simulated frames it is at the bottom edge.
+- The experimental levels were recovered by inverting the published colour map.
+- The property table has a floor near 200 K that was reached often.
+- See also the run status above.
 
-The panels use Basilisk full-field snapshots with 0.125 µm near-field sampling, displayed on a 0.0625 µm nearest-cell raster. X and F share the X melt pool. Off-axis detached pieces are axisymmetric rings shown in true section.
-
----
-
-**Figure 4. Spatter top compared with the experiment.**
-(a) Spatter top H_any versus digitised Fig. 4e1 for the X and F cases at grid levels L11, L12 and L13 (dotted, dashed and solid lines).
-- F L12 became unstable at 234 ns, and the archived F L13 log ends at 344 ns.
-- H_any is the unsmoothed maximum height of liquid cells with f > 0.5, including detached pieces. In X L11 it switches intermittently between height branches; the height trace alone cannot establish physical breakup or disappearance.
-
-(b) Registered metrics:
-- rise speed, from an OLS fit over 130–440 ns;
-- RMSE, against the Fig. 4e1 heights over 90–640 ns;
-- plateau slope over 480–640 ns;
-- plateau residual, the mean H_any over 480–640 ns minus 160 µm.
-
-n/a marks a registered window that the run does not cover. The vertical references apply only to the rise speed: the digitised OLS value of 293.3 m/s and the published value of 344 m/s. The late X heights remain sensitive to the grid.
+Sources: run T078 r3 it15. Fields `results/T100/it15_snap_*.npz`; frames and metrics `results/T101/C0/`; shock `results/T078/pe2_thin_G0wr_v1x9_r3/it15/shock_track.csv`; experiment `data/exp/frames/high`, `data/exp/metrics_high.csv`, `data/exp/curves/fig3d_shock.csv`.
 
 ---
 
-**Figure 5. Coupling diagnostics.**
-The leading set comprises the valid facet midpoints above 0.5 µm and within 10.72 µm of H_any. Gas times run from 79.5 ns (VOF 82 ns); the common comparison time is gas 499.5 ns / VOF 502 ns.
-(a) Area-mean signed (p − p_amb) over the leading set (W2), shown as dots on the left axis, and its running time integral, shown as pale lines on the right axis. The integral reaches 0.0544 Pa·s for X L13 and 0.2169 Pa·s for F L11 at the comparison time. This is not the clipped load that mode C applies.
-(b) Equivalent removal depth, obtained by integrating the leading set's area-mean heat flux for the K_up, S_lo, S_up and S_up(no radiation) branches (enthalpy 4.73 MJ/kg). It is compared with the instantaneous minimum leading-set V/A proxy. The minimum can differ from the top piece and includes an assigned 0.125 µm attached-edge proxy. Heating before 80 ns and the removal of individual fragments are not resolved.
-(c) Cu evaporation capacity, obtained by integrating S_lo over the whole sampled interface above 0.5 µm and assuming that all of that energy evaporates Cu at 4.73 MJ/kg. It is compared with the it15 gas Cu inventory: 0.507 ng (33%) for X L13 and 1.744 ng (114%) for F L11 at the comparison time. These are upper bounds, not transferred masses.
-(d) Detached pieces of X L13 (pool = 0): volume-equivalent radius against the magnitude of the piece-mean velocity, one point per piece. Labels are not tracked between frames.
+**Figure 3. Where the laser energy and the copper go.**
+Each column of panels a–c is one computation. The two shown use the same prescribed copper source and differ in the heat conduction of the gas.
+(a) Cumulative incident laser energy, divided into absorption in the target, absorption in the gas and light not absorbed.
+(b) Energy supplied to the gas (absorbed laser light plus the net energy carried by copper vapour), divided into radiation, heat to the wall, kinetic energy and gain of internal energy.
+(c) Copper in the gas, the cumulative supply from phase explosion and evaporation, and the cumulative recondensation on the target. Evaporation is gross and includes the droplets assumed in the gas run.
+(d) Liquid copper above the original surface in the two spatter calculations (solid), the detached part of it (dashed), and the droplets assumed in the gas run (dotted).
+(e) Outcomes beside the experiment (vertical line): shock radius at 327 ns, the digitised point nearest 300 ns; image widths at 300 ns; ratio of the camera signal at 730 and 300 ns; decay time over 300–630 ns.
+
+At the end of the computation the run with conduction has absorbed 182.1 µJ in the gas and 28.1 µJ in the target out of 393.6 µJ, and 183.4 µJ was not absorbed. Of the 184.3 µJ supplied to its gas, 35.7 µJ were radiated, 62.4 µJ went to the wall, 9.8 µJ are kinetic and 76.5 µJ internal energy. Without conduction the gas absorbed 176.7 µJ, radiated 45.6 µJ and gave 40.6 µJ to the wall.
+
+Limitations:
+- Hatched areas are remainders: total minus archived parts. For the run without conduction the unabsorbed light, the kinetic and internal energy and the vapour energy were not available separately, so its supply line in panel b is the absorbed laser energy only.
+- Panels a and b overlap and must not be added: panel b divides the gas share of panel a.
+- "Heat to wall" is energy leaving the gas. It is not returned to the target in these runs. The fraction of the radiation that reaches the target was not recorded.
+- For the run without conduction the copper in the gas is known only at eleven saved times (dots). Its supply and recondensation histories are missing.
+- Panel d combines separate models that describe the same liquid in different ways. Its curves must not be added to each other or to panel c. The droplets (5.43 ng) are an assumed input of the gas run, with a launch speed of 344 m/s taken from the experiment.
+- The run with conduction was also built with a newer compiler, so the difference between the columns includes that change.
+- The copper source is prescribed in both runs. The response of the target to the changed pressure is not included.
+- The run with conduction is too bright early (992 saturated pixels at 150 ns, 800 at 200 ns) and fades too fast (signal ratio 0.005 against 0.107). Correcting the conduction moves the decay from too slow to too fast.
+
+Sources: it15 and C1. `results/SYNC_1223/C1/budget.csv` (C1), `results/SYNC_1223/C1/energy_time_series.csv` (it15 energies), `results/T114/w2/F_L11_mC/w2_budget.json` (it15 copper from saved fields), metrics and shock tracks of both runs, `results/SPATTER_PLATEAU/data/*/` (panel d). The C1 energy parts add up to the total within 0.003 µJ and are drawn without any remainder.
+
+---
+
+**Figure 4. Melt pool and spatter in the liquid model (radial sections).**
+(a) Drive X on the finest grid at 202, 302 and 502 ns, same view. Colour of the liquid: speed; outline: liquid fraction 0.5; arrows: velocity; grey: solid; blue background: gas pressure. (b) Enlargement of the rim (dashed boxes in a). (c) Drive F at 302 ns, taller view.
+
+The two drives represent the unconverged exchange between target and plume. X uses the surface pressure that was prescribed to the target model, F the pressure returned by the plume model. Both start from the same melt history. Neither is preferred.
+
+Limitations:
+- The gas background is for orientation. The liquid does not act on the gas. The gas times are 199.5, 299.5 and 499.5 ns. White areas have no gas sample.
+- Some liquid lies outside the views: one region at 302 ns and three at 502 ns in panel a, 18 in panel c. At 502 ns the highest liquid is at 91 µm and r = 123 µm, outside the view.
+- In panel c the samples above z = 112 µm are coarser (0.5 µm). The plotted jet ends at 112 µm; the calculation gives 123.5 µm.
+- Detached liquid off the axis is a ring in this model. Break-up into droplets around the axis is not computed.
+- See also the run status above.
+
+Sources: `results/T114/trigger-c/vof/X_L13_mC` and `F_L13_mC` (`field_*.npz`), `results/T100/it15_snap_*.npz`.
+
+---
+
+**Figure 5. Spatter height against the experiment.**
+(a) Highest point of the liquid still connected to the melt pool. (b) Highest detached liquid of any size, drawn when it lies above the connected liquid; a detached piece below that height is not recorded. (c) Top that a camera would see: highest 2.5 µm pixel row with at least the stated liquid coverage along the line of sight, on the finest grid, every 10 ns. Squares: top of spatter digitised from Fig. 4e1. Colours: drives X and F as in Fig. 4. Line styles: size of the finest cells.
+(d) Measures of the highest liquid of any size, connected or detached: rise speed from a straight-line fit, root-mean-square difference from the experimental heights, slope and mean height at late times. Vertical lines: the same measure for the digitised experiment (288 m/s, −3 m/s, 161.5 µm). Filled symbols: finest grid. No symbol: the run does not cover the time window.
+
+Limitations:
+- The plateau at 160 µm is not reproduced. On the finest grid the late slope is 155 m/s for X and 348 m/s for F.
+- Limited visibility does not explain the plateau: no single coverage threshold makes the visible top stop rising in both drives.
+- For F the visible top follows the measured heights better than the highest liquid (difference 11–15 µm for 10–50% coverage, against 52 µm). This depends on turning each ring into droplets by an assumed break-up rule, and the camera threshold is unknown.
+- The heights for X still depend on the grid. On the coarsest grid the X curve switches between a high and a low piece.
+- The F run at 0.125 µm became unstable at 234 ns. The finest F log ends at 699 ns; the finest X log is complete (772 ns).
+- The experimental paper quotes 344 m/s for the rise; the fit to the digitised points gives 288 m/s. Reading uncertainty is about ±3 ns and ±2 µm.
+- The gas run that provides the pressure contains assumed droplets launched at 344 m/s, so the speed comparison is not fully independent of the experiment.
+- Evaporation of the liquid in the hot plume, the cause proposed by the experimental authors, is not included.
+- See also the run status above.
+
+Sources: `results/SPATTER_PLATEAU/data/{X,F}_L13_mC/*.tar.gz` (newest logs), `results/T104/vof/{X_L11_mC,X_mC,F_L11_mC,F_mC_crashed}/crown.log`, `results/SPATTER_PLATEAU/visible_top.csv`, `data/exp/paper/spatter_top_fig4e1_px.csv`. The measures in panel d are those of PREREG PLATEAU-1. The table also lists the earlier registered set (S-v0 A1, older digitisation).
+
+---
+
+**Figure 6. Composite of plume, shock and spatter.** Not redrawn in this round; the data are to be replaced by those of the final run.
+
+---
+
+**Figure S-coupling. Pressure, heat and evaporation at the liquid surface.**
+The leading surface is the liquid surface above 0.5 µm and within 10.72 µm (one camera pixel) of the top. Drive X is on the finest grid, drive F on the coarsest.
+(a) Mean difference between gas and ambient pressure on the leading surface, and (b) its integral over time from the first sample. At 499.5 ns it is 0.054 Pa s for X and 0.217 Pa s for F.
+(c) Depth that the plasma heat could remove (symbols, four heat-flux estimates) and the smallest liquid thickness in the leading set (pale lines).
+(d) Copper that would evaporate if all heat under the lower sheath estimate went into evaporation (symbols), and the copper present in the gas (line). At 499.5 ns: 0.507 ng (33%) for X and 1.744 ng (114%) for F.
+(e) Detached pieces for drive X on the finest grid: volume-equivalent radius and speed, one point per piece.
+
+Limitations:
+- All quantities are evaluated from the finished one-way calculation; none is fed back. The signed pressure in a differs from the load applied to the liquid, which is cut at zero.
+- Only eleven gas times are saved, the first at 79.5 ns, so earlier heating is missing. The large first value for F strongly affects its integral.
+- The liquid is sampled up to about 2.5 ns after the gas. For X the comparison ends at 499.5 ns.
+- Panel d is an upper limit for the stated heat flux, not a transferred mass.
+- Pieces in e are rings and are not followed from frame to frame.
+
+Sources: `results/T114/w2/{X_L13_mC,F_L11_mC}/w2_budget.json`, `results/T114/trigger-c/vof/X_L13_mC/pieces_*.dat`.
+
+---
+
+**Figure S-sheet. Plume images of every computation against the experiment.**
+Top row: published emission frames. Each further row is one computation, imaged with the same procedure as Fig. 2b: same emission band, 10 ns gate, defocus disk and 0–255 colour scale. The gain of each row follows one rule, equal summed signal at 300 ns, and clipping is the same for all. Nothing is set for an individual row.
+
+Limitations: as Fig. 2b. Because each gain is fixed at 300 ns, the rows compare the change of brightness with time and the shape, not the absolute brightness. The present version contains only the run without gas conduction; the image file of the run with conduction is not yet in the repository.
+
+Sources: `frames_b_sa.npz` of each run; gain it15 0.00363797. The numbers of saturated pixels agree with the archived metrics in every frame.
 
 ---
 

@@ -1,0 +1,90 @@
+"""Where the archived outputs of each plume run live, and the wording used for it on a figure (no run codes on figures).
+
+A run is KEY or KEY=PATH[,PATH...]. PATH is a folder (standard file names below) or a CSV/NPZ file, recognised by its
+columns. A KEY without PATH is looked up in SOURCES, then in results/SYNC_1223/KEY. A run or file that does not exist is
+left out of the figure and listed on the terminal; nothing is substituted.
+"""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+REPO = Path(__file__).resolve().parents[1]
+OFF = 28.0                                      # ns, reg:t0_offset_shock
+DEFAULT = ["it15", "C1", "C1W-lo", "C1W-hi", "S0", "S1", "S2"]   # order of docs/PLAN_1228.md section 2
+LABEL = {
+    "it15": "Prescribed source,\nno gas conduction", "C1": "Prescribed source,\nwith gas conduction",
+    "C1W-lo": "Prescribed source,\nwall jump, low α", "C1W-hi": "Prescribed source,\nwall jump, high α",
+    "S0": "Step coupling,\nno gas conduction", "S1": "Step coupling,\nwith gas conduction",
+    "S2": "Step coupling,\nhalf interval",
+}
+SHORT = {"it15": "Prescribed,\nno cond.", "C1": "Prescribed,\nwith cond.", "C1W-lo": "Prescribed,\njump, low α", "C1W-hi": "Prescribed,\njump, high α",
+         "S0": "Stepwise,\nno cond.", "S1": "Stepwise,\nwith cond.", "S2": "Stepwise,\nhalf interval"}   # more than four runs side by side
+FILES = {"budget": "budget.csv", "metrics": "metrics_b_sa_high.csv", "shock": "shock_track.csv", "frames": "frames_b_sa.npz"}
+SOURCES = {"it15": {                            # archived before the one-folder-per-run layout
+    "energy": "results/SYNC_1223/C1/energy_time_series.csv",
+    "metrics": "results/T101/C0/metrics_b_sa_high.csv",
+    "shock": "results/T078/pe2_thin_G0wr_v1x9_r3/it15/shock_track.csv",
+    "frames": "results/T101/C0/frames_b_sa.npz",
+    "gas_cu": "results/T114/w2/F_L11_mC/w2_budget.json"}}
+
+
+def _kind(p):
+    if p.suffix == ".npz":
+        return "frames"
+    head = open(p).readline()
+    for kind, col in (("energy", "member"), ("budget", "E_inc"), ("metrics", "sigma_x2_um2"), ("shock", "R_axis_um")):
+        if col in head.strip().split(","):
+            return kind
+    raise ValueError(f"{p}: not a budget, energy, metrics or shock file")
+
+
+def resolve(spec):
+    """{'key', 'label', kind: Path...}; empty of files when the run does not exist."""
+    key, _, paths = spec.partition("=")
+    run = {"key": key, "label": LABEL.get(key, key), "short": SHORT.get(key, key)}
+    if paths:
+        for p in map(Path, paths.split(",")):
+            if p.is_dir():
+                run |= {k: p / f for k, f in FILES.items() if (p / f).exists()}
+            elif p.exists():
+                run[_kind(p)] = p
+            else:
+                raise FileNotFoundError(p)
+    elif key in SOURCES:
+        run |= {k: REPO / f for k, f in SOURCES[key].items() if (REPO / f).exists()}
+    else:
+        d = REPO / "results/SYNC_1223" / key
+        run |= {k: d / f for k, f in FILES.items() if (d / f).exists()}
+    return run
+
+
+def existing(specs, kinds):
+    """Runs holding at least one of `kinds`; prints what is absent."""
+    out = []
+    for s in specs:
+        r = resolve(s); miss = [FILES.get(k, k) for k in kinds if k not in r]
+        if len(miss) == len(kinds):
+            print(f"absent: {r['key']} (none of {', '.join(miss)})"); continue
+        if miss:
+            print(f"missing for {r['key']}: {', '.join(miss)}")
+        out.append(r)
+    return out
+
+
+def table(p, key=None):
+    """Numeric CSV; rows cut by a crash or an unfinished write become NaN rows and are dropped."""
+    d = pd.read_csv(p, comment="#")
+    if "member" in d:
+        d = d[d.member == key].drop(columns="member")
+    return d.apply(pd.to_numeric, errors="coerce").dropna(subset=["t_ns"]).reset_index(drop=True)
+
+
+def exp_metrics():
+    return pd.read_csv(REPO / "data/exp/metrics_high.csv").groupby("t_ns").mean(numeric_only=True)
+
+
+def exp_shock():
+    s = pd.read_csv(REPO / "data/exp/curves/fig3d_shock.csv", comment="#")
+    s = s[s.fluence == "high"].sort_values("t_ns")
+    return s.t_ns.to_numpy(float), s.R_um.to_numpy(float)

@@ -1,94 +1,124 @@
-"""Paper Fig. 4 (a, b): spatter-top H_any vs digitized Fig. 4e1, and the registered metrics (rendering only).
+"""Paper Fig. 5: spatter height against the digitised Fig. 4e1 (rendering only; no smoothing).
 
-Data (docs/PAPER_FIGURE_PLAN.md Fig. 4): L11/L12 from results/T104/vof, L13 from T114 trigger-c (F) and trigger-d (X);
-metrics from results/T114/trigger-b/metrics.md (L11, L12) and trigger-d/metrics_X_L13.md (X L13). Experiment clock.
-Usage: python scripts/paper_fig4.py --out results/paper/fig4ab.pdf
+    python scripts/paper_fig4.py [--out results/PAPER_1228/fig5_spatter_height.pdf]
+
+(a) top of the liquid still connected to the pool (H_conn_um); (b) top of the detached liquid: H_um at the rows where it
+exceeds H_conn_um (a detached piece below the connected top is not logged); (c) visible top of PREREG PLATEAU-1 (droplet
+variant, 2.5 um pixel, all four registered coverages); (d) the PLATEAU-1 measures applied to H_um of every log.
+Logs: L13 from results/SPATTER_PLATEAU (newest), L11/L12 from results/T104. Experiment clock = solver - 28 ns.
+The table next to the figure also holds the S-v0 A1 measures (scripts/spatter_metrics.py).
 """
 import argparse
+import csv
 from pathlib import Path
 
-import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.colors import to_rgb
+from matplotlib.lines import Line2D
 
 import paperstyle as ps
+from paper_attribution import VOF, crown
 
 REPO = Path(__file__).resolve().parents[1]
-RUNS = {  # label: (crown.log, scenario, level)
-    "X_L11": ("results/T104/vof/X_L11_mC/crown.log", "X", "L11"),
-    "X_L12": ("results/T104/vof/X_mC/crown.log", "X", "L12"),
-    "X_L13": ("results/T114/trigger-d/vof/X_L13_mC/crown.log", "X", "L13"),
-    "F_L11": ("results/T104/vof/F_L11_mC/crown.log", "F", "L11"),
-    "F_L12": ("results/T104/vof/F_mC_crashed/crown.log", "F", "L12"),
-    "F_L13": ("results/T114/trigger-c/vof/F_L13_mC/crown.log", "F", "L13"),
-}
-# registered metrics (rise 130-440 m/s, RMSE 90-640 um, plateau slope 480-640 m/s, plateau residual um); None = window not covered
-MET = {
-    "X_L11": (79.0, 50.8, -15.4, -113.5), "X_L12": (170.7, 34.0, 99.7, -70.0), "X_L13": (183.6, 30.7, 154.9, -59.7),
-    "F_L11": (439.3, 35.3, 343.9, 48.7), "F_L12": (None,) * 4, "F_L13": (None,) * 4,
-}
-EXP_RISE = (293.3, 344.0)  # digitized OLS 130-440 ns; published
+RUNS = {"X L11": "X_L11_mC", "X L12": "X_mC", "X L13": VOF["X"], "F L11": "F_L11_mC", "F L12": "F_mC_crashed", "F L13": VOF["F"]}
+CELL = {"L11": "0.25 µm", "L12": "0.125 µm", "L13": "0.0625 µm"}      # finest cell, PREREG S-v0 / T094
+
+
+def log(src):
+    if isinstance(src, Path):
+        return crown(src)
+    L = np.genfromtxt(REPO / f"results/T104/vof/{src}/crown.log", names=True, invalid_raise=False)
+    return L[np.isfinite(L["t_ns"])]
+
+
+def plateau1(t, h, te, he):
+    """rise 130-446, RMSE 90-645, slope and mean 474-642 ns; NaN where the log does not cover the window."""
+    r, w = (t >= 130) & (t <= 446), (t >= 474) & (t <= 642); s = (te >= 90) & (te <= 645)
+    fit = lambda m: np.polyfit(t[m], h[m], 1)[0] * 1e3
+    return (fit(r) if t.max() >= 446 else np.nan, np.sqrt(np.mean((np.interp(te[s], t, h) - he[s]) ** 2)) if t.max() >= 642 else np.nan,
+            fit(w) if t.max() >= 642 else np.nan, h[w].mean() if t.max() >= 642 else np.nan)
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); a = ap.parse_args(argv)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", type=Path, default=REPO / "results/PAPER_1228/fig5_spatter_height.pdf"); a = ap.parse_args(argv)
     ps.apply()
-    fig = plt.figure(figsize=(ps.DOUBLE, 84 * ps.MM))
-    axA = fig.add_axes([0.065, 0.30, 0.42, 0.62])
-    rows = [l for l in open(REPO / "data/exp/paper/spatter_top_fig4e1.csv") if l.strip() and not l.startswith("#")][1:]
-    e = np.array([[float(v) for v in r.split(",")[:2]] for r in rows]); e = e[e[:, 0] <= 800]
-    for lab, (path, sc, lv) in RUNS.items():
-        L = np.loadtxt(REPO / path, skiprows=1)
-        axA.plot(L[:, 0] - ps.OFF, L[:, 2], color=ps.COL[sc], ls=ps.LS[lv], lw=0.6 if lv == "L11" else 1.0, label=f"{sc} {lv}")
-    axA.plot(e[:, 0], e[:, 1], label="Fig. 4e1 (digitized)", **ps.exp_marker())
-    axA.set_xlim(0, 800); axA.set_ylim(0, 300)
-    axA.set_xlabel("t (ns)"); axA.set_ylabel(r"spatter top $H_{\rm any}$ (µm)")
-    axA.legend(ncol=2, loc="upper left", handlelength=2.4, columnspacing=1.0)
-    for x0, x1 in ((130, 440), (480, 640)):
-        axA.axvspan(x0, x1, color="0.92", zorder=0, lw=0)
-    axA.text(285, 4, "rise window", ha="center", fontsize=6, color="0.4")
-    axA.text(560, 4, "plateau", ha="center", fontsize=6, color="0.4")
-    ps.panel_label(axA, "a", x=-0.13, y=1.05)
+    te, he = np.loadtxt(REPO / "data/exp/paper/spatter_top_fig4e1_px.csv", delimiter=",", skiprows=3).T
+    W, H = 175.0, 102.0
+    fig = plt.figure(figsize=(W * ps.MM, H * ps.MM))
+    mm = lambda x, y, w, h: fig.add_axes([x / W, y / H, w / W, h / H])
+    w, h = 50.0, 47.0
+    axA, axB, axC = (mm(13 + i * (w + 4.5), H - 5 - h, w, h) for i in range(3))
+    met = {}
+    for lab, src in RUNS.items():
+        sc, lv = lab.split(); L = log(src); t = L["t_ns"] - ps.OFF
+        st = dict(color=ps.COL[sc], ls=ps.LS[lv], lw=1.1 if lv == "L13" else 0.8)
+        axA.plot(t, L["H_conn_um"], **st)
+        axB.plot(t, np.where(L["H_um"] > L["H_conn_um"], L["H_um"], np.nan), **st)
+        met[lab] = plateau1(t, L["H_um"], te, he)
+        print(f"{lab}: log ends at {t[-1]:.0f} ns; " + ", ".join(f"{v:.1f}" for v in met[lab]))
+    shade = lambda c, f: tuple(1 - f * (1 - np.array(to_rgb(c))))
+    Q = {"0.05": 0.3, "0.1": 0.5, "0.25": 0.75, "0.5": 1.0}
+    rows = [r for r in csv.DictReader(open(REPO / "results/SPATTER_PLATEAU/visible_top.csv")) if r["pixel_um"] == "2.5" and r["variant"] == "drops"]
+    for sc in "XF":
+        for q, f in Q.items():
+            t, v = np.array([(float(r["t_exp_ns"]), float(r["H_vis_um"])) for r in rows if r["run"] == sc and r["q"] == q]).T
+            axC.plot(t, v, color=shade(ps.COL[sc], f), lw=0.9)
+    for ax, ttl in zip((axA, axB, axC), ("Liquid connected to the pool", "Highest detached liquid", "Visible top")):
+        ax.plot(te, he, **ps.exp_marker())
+        ax.set(xlim=(0, 800), ylim=(0, 300)); ax.set_xlabel("Time (ns)", labelpad=1.5); ax.set_title(ttl, fontsize=6.8, pad=3)
+        if ax is not axA:
+            ax.set_yticklabels([])
+    axA.set_ylabel("Height above the surface (µm)")
+    line = lambda **k: Line2D([], [], **k)
+    axA.legend(handles=[line(color="k", marker="s", ms=3.2, ls="none", label="Experiment"), line(color=ps.COL["X"], label="Drive X"),
+                        line(color=ps.COL["F"], label="Drive F")] + [line(color="0.35", ls=ps.LS[k], label=f"{v} cells") for k, v in CELL.items()],
+               loc="upper left", ncol=1, handlelength=2.2, labelspacing=0.3)
+    axC.legend(handles=[line(color=shade("k", 0.85 * f), label=f"{100 * float(q):.0f}%") for q, f in Q.items()], loc="upper left",
+               title="Pixel coverage", title_fontsize=6.2, handlelength=1.6, labelspacing=0.3)
+    for ax, s in zip((axA, axB, axC), "abc"):
+        ps.panel_label(ax, s, x=(-11.5 if s == "a" else -2.5) / w, y=1.0)
 
-    names = ["rise speed\n130–440 ns (m/s)", "RMSE\n90–640 ns (µm)", "plateau slope\n480–640 ns (m/s)", "plateau residual\n(µm)"]
-    x0 = 0.56; w = 0.095; gap = 0.018
+    ex = (np.polyfit(te[(te >= 130) & (te <= 446)], he[(te >= 130) & (te <= 446)], 1)[0] * 1e3, None,
+          np.polyfit(te[(te >= 474) & (te <= 642)], he[(te >= 474) & (te <= 642)], 1)[0] * 1e3, he[(te >= 474) & (te <= 642)].mean())
+    print("experiment:", ex)
+    names = ("Rise speed\n130–446 ns (m/s)", "RMS difference\n90–645 ns (µm)", "Late slope\n474–642 ns (m/s)", "Late mean height\n474–642 ns (µm)")
+    x0, g, hb = 24.0, 4.0, 27.0; wb = (W - 3 - x0 - 3 * g) / 4
     for j, nm in enumerate(names):
-        ax = fig.add_axes([x0 + j * (w + gap), 0.30, w, 0.55])
-        for i, (lab, vals) in enumerate(MET.items()):
-            sc, lv = lab.split("_")
-            v = vals[j]
-            y = i
-            if v is None:
-                ax.text(0.5, y, "n/a", transform=ax.get_yaxis_transform(), ha="center", va="center",
-                        fontsize=6, color="0.55")
-                continue
-            ax.plot([v], [y], marker="o", ms=3.6, color=ps.COL[sc], mfc=ps.COL[sc] if lv == "L13" else "white", mew=0.9)
+        ax = mm(x0 + j * (wb + g), 7.5, wb, hb)
+        if ex[j] is not None:
+            ax.axvline(ex[j], color="k", lw=0.9)
+        vals = [m[j] for m in met.values()]
+        lo, hi = min([v for v in vals if np.isfinite(v)] + [0]), max([v for v in vals if np.isfinite(v)] + [ex[j] or 0]); pad = 0.1 * (hi - lo)
+        ax.set_xlim(lo - pad, hi + pad)
+        for i, (lab, v) in enumerate(zip(met, vals)):
+            sc, lv = lab.split(); ax.axhline(i, color="0.92", lw=0.5, zorder=0)
+            if np.isfinite(v):
+                ax.plot([v], [i], "o", ms=3.8, mec=ps.COL[sc], mfc=ps.COL[sc] if lv == "L13" else "w", mew=0.9, zorder=4)
+        ax.set_ylim(len(met) - 0.4, -0.6); ax.set_yticks(range(len(met))); ax.tick_params(axis="y", length=0)
+        ax.set_yticklabels([f"{k[0]}, {CELL[k[2:]]}" for k in met] if j == 0 else [], fontsize=6)
+        ax.set_title(nm, fontsize=6.3, pad=3)
         if j == 0:
-            for vexp, lsx in zip(EXP_RISE, ("-", ":")):
-                ax.axvline(vexp, color="k", lw=0.8, ls=lsx)
-            ax.text(EXP_RISE[0] - 6, -0.25, "293", fontsize=6, ha="right", va="center")
-            ax.text(EXP_RISE[1] + 6, -0.25, "344", fontsize=6, ha="left", va="center")
-        if j == 3:
-            ax.axvline(0, color="0.5", lw=0.6)
-        ax.set_ylim(len(MET) - 0.5, -0.6)
-        vv = [v[j] for v in MET.values() if v[j] is not None] + (list(EXP_RISE) if j == 0 else [])
-        pad = 0.12 * (max(vv) - min(vv)); ax.set_xlim(min(vv) - pad, max(vv) + pad)
-        ax.set_yticks(range(len(MET)))
-        ax.set_yticklabels([l.replace("_", " ") for l in MET] if j == 0 else [])
-        ax.set_title(nm, fontsize=6, pad=3)
-        ax.tick_params(axis="x", labelsize=5.8)
-        if j == 0:
-            ps.panel_label(ax, "b", x=-0.75, y=1.17)
-    fig.text(0.065, 0.015,
-             "Open symbols: L11/L12; filled: L13. n/a: the registered window is not covered (F L12 became unstable at 234 ns; the archived F L13 log ends at 344 ns).\n"
-             "Vertical references apply only to the rise speed (digitised OLS 293.3 m/s, solid; published 344 m/s, dotted). RMSE uses the Fig. 4e1 heights;\n"
-             "plateau residual = mean H$_{any}$ over 480–640 ns minus 160 µm. Late X heights remain grid-sensitive (L12 vs L13). H$_{any}$ = unsmoothed maximum height of\n"
-             "f > 0.5 liquid incl. detached pieces; in X L11 it switches intermittently between height branches (not proof of breakup). Experiment clock = solver − 28 ns.",
-             fontsize=6, color="0.3", va="bottom")
-    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(a.out); fig.savefig(Path(a.out).with_suffix(".png"), dpi=300)
-    print("wrote", a.out)
+            ps.panel_label(ax, "d", x=-22.5 / wb, y=1.06)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    from spatter_metrics import metrics
+    import tempfile, tarfile
+    with open(a.out.with_name(a.out.stem + "_metrics.csv"), "w") as f, tempfile.TemporaryDirectory() as tmp:
+        f.write("run,rise_130_446_ms,rmse_90_645_um,slope_474_642_ms,mean_474_642_um,A1_rise_130_440_ms,A1_rmse_90_640_um,A1_slope_480_640_ms,A1_plateau_minus_160_um,log_end_exp_ns\n")
+        f.write("experiment," + ",".join("" if v is None else f"{v:.1f}" for v in ex) + ",,,,,\n")
+        for lab, src in RUNS.items():
+            if isinstance(src, Path):
+                with tarfile.open(src) as tf:
+                    p = Path(tmp) / "crown.log"; p.write_bytes(tf.extractfile("crown.log").read())
+            else:
+                p = REPO / f"results/T104/vof/{src}/crown.log"
+            m = metrics(p); full = m[4] >= 640
+            A1 = [m[0] if m[4] >= 440 else np.nan] + [v if full else np.nan for v in m[1:4]]
+            f.write(f"{lab}," + ",".join("" if np.isnan(v) else f"{v:.1f}" for v in [*met[lab], *A1]) + f",{m[4]:.0f}\n")
+    fig.savefig(a.out); fig.savefig(a.out.with_suffix(".png"), dpi=300); print("wrote", a.out)
 
 
 if __name__ == "__main__":

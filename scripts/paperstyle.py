@@ -12,6 +12,10 @@ OFF = 28.0                  # experiment clock = solver - 28 ns
 
 # fixed colours: scenario hue, grid level by line style (L11 dotted, L12 dashed, L13 solid)
 COL = {"X": "#1f6fb4", "F": "#c4342d", "exp": "k", "shock": "#14b39a", "liquid": "#d9822b"}
+# energy and copper paths (attribution figure); X/F blue and red stay reserved for the two spatter drives
+COMP = {"target": COL["liquid"], "gas": "#8a4fa3", "lost": "#c9c9c9", "rad": "#e0a100", "wall": "#5a6b1f",
+        "kinetic": "#c58bd6", "internal": "#8a4fa3", "unbooked": "#f0f0f0", "pe": COL["liquid"], "evap": "#3f8fd0",
+        "recond": COL["shock"]}
 LS = {"L11": ":", "L12": "--", "L13": "-"}
 CMAP = {"T": "inferno", "schlieren": "Greys_r", "liquid_u": "YlOrRd", "gas_p": "Blues"}
 
