@@ -4,7 +4,7 @@
     python scripts/score_sync.py e1-pair   E1a E1b [--finer E1c]
     python scripts/score_sync.py e1-replay REPLAY RUN          gas replay from the served packets, receipts through the isolated target
 
-Everything is formed again from the raw records of both sides: run/e1_receipts.bin and e1_served.bin (gas), source/e1_journal.bin,
+Everything is formed again from the raw records of both sides: run/e1_receipts.bin and e1_served.bin (gas), source/e1_journal.bin (hashes of the requests, replies),
 e1_rows.bin and e1_states.bin (target), run/e1_ledger.csv and budget.csv. The verdict of the server is one item among them.
 
 Readings of the specification used here:
@@ -124,19 +124,25 @@ def wire(req, rep):
 
 
 def same_journal(f, req, rep):
-    """The server's journal holds, record by record, the bytes of the two gas files."""
-    b, k, at = raw(f), 0, {b"C": 0, b"S": 0}
-    files = {b"C": req, b"S": rep}
+    """The server's journal against the two gas files: H = length and SHA-256 of each request, S = each reply in full, nothing else."""
+    b, k, at = raw(f), 0, {b"H": 0, b"S": 0}
     while k < len(b):
         kind, n = b[k:k + 1].tobytes(), struct.unpack("<I", b[k + 1:k + 5].tobytes())[0]  # num (record header)
-        part = b[k + 5:k + 5 + n]  # num (record header)
-        if len(part) != n:
+        body = b[k + 5:k + 5 + n].tobytes()  # num (record header)
+        if len(body) != n:
             raise ValueError("truncated target journal")
-        if not np.array_equal(part, files[kind][at[kind]:at[kind] + n]):
-            return False
-        at[kind] += n
         k += 5 + n  # num (record header)
-    return at == {q: len(v) for q, v in files.items()}
+        if kind == b"H" and n == 40:  # num (u8, SHA-256)
+            m = struct.unpack("<Q", body[:8])[0]
+            same = len(req) - at[kind] >= m and hashlib.sha256(req[at[kind]:at[kind] + m]).digest() == body[8:]
+        elif kind == b"S":
+            m, same = n, rep[at[kind]:at[kind] + n].tobytes() == body
+        else:   # C and F are written by a session that failed
+            return False
+        if not same:
+            return False
+        at[kind] += m
+    return at == {b"H": len(req), b"S": len(rep)}
 
 
 def target_rows(src, meta):

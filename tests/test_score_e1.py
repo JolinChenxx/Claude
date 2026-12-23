@@ -170,7 +170,7 @@ def write_wire(d, req, rep, hashes=True):
         req[-1] = req[-1][:-64] + hashlib.sha256(b"".join(req[:-1])).digest() + hashlib.sha256(b"".join(rep[:-1])).digest()
     (d / "run/e1_receipts.bin").write_bytes(b"".join(req))
     (d / "run/e1_served.bin").write_bytes(b"".join(rep))
-    msg = [(b"C", req[0]), (b"S", rep[0])] + [m for x, y in zip(req[1:], rep[1:]) for m in ((b"C", x), (b"S", y))]
+    msg = [m for x, y in zip(req, rep) for m in ((b"H", struct.pack("<Q", len(x)) + hashlib.sha256(x).digest()), (b"S", y))]
     (d / "source/e1_journal.bin").write_bytes(b"".join(k + struct.pack("<I", len(b)) + b for k, b in msg))
 
 
@@ -377,7 +377,10 @@ BAD = {
     "server reported a failure": (lambda d: relay(d, lambda req, rep: rep.__setitem__(7, rep[7][:8] + struct.pack("<i", 1) + rep[7][12:])), "solver side"),
     "interval missing": (drop_interval, "solver side"),
     "target journal truncated": (cut("source/e1_journal.bin", 5), "target record"),
-    "journals differ": (patch("source/e1_journal.bin", 700, b"\1"), "both journals identical"),
+    "request hash differs": (patch("source/e1_journal.bin", 5 + 8, b"\1\2"), "both journals identical"),
+    "request length differs": (patch("source/e1_journal.bin", 5, b"\1"), "both journals identical"),
+    "reply differs": (patch("source/e1_journal.bin", 45 + 700, b"\1"), "both journals identical"),
+    "journal of a failed session": (patch("source/e1_journal.bin", 0, b"C"), "both journals identical"),
     "clock gap": (late_clock, "clock without gaps"),
     "segment lost": (lost_segment, "segments without gaps"),
     "negative mass": (receipt(8, "K_kg", lambda x: -x), "receipt signs"),
