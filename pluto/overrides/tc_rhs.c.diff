@@ -1,6 +1,14 @@
 --- Src/Thermal_Conduction/tc_rhs.c
 +++ tc_rhs.c
-@@ -38,6 +38,11 @@
+@@ -14,6 +14,7 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#include "lip_e1.h"
+ 
+ /* ********************************************************************* */
+ void TC_RHS (const Data *d, Data_Arr dU, double *dcoeff,
+@@ -38,6 +39,11 @@
    double dtdV, dtdx;
    static  double *fA;
    static  Sweep sweep;
@@ -12,7 +20,7 @@
  
  /* --------------------------------------------------------
     0. Allocate memory
-@@ -65,52 +70,57 @@
+@@ -65,52 +71,59 @@
     2. Multiply flux X area & compute rhs
     -------------------------------------------------------- */
  
@@ -27,6 +35,7 @@
 +      fA[i] = sweep.tc_flux[i][nv]*grid->A[IDIR][k][j][i];
      }  
      #endif
++    lip_e1_flux_heat (nv, fA, beg, end, d, grid);   /* lipsim E1 */
      for (i = beg; i <= end; i++){
        #if GEOMETRY == CARTESIAN
        dtdx = dt/grid->dx[IDIR][i];
@@ -45,6 +54,7 @@
 +      fA[j] = sweep.tc_flux[j][nv]*grid->A[JDIR][k][j][i];
      }  
      #endif
++    lip_e1_flux_heat (nv, fA, beg, end, d, grid);   /* lipsim E1 */
      for (j = beg; j <= end; j++){
        #if GEOMETRY == CARTESIAN
        dtdx = dt/grid->dx[JDIR][j];

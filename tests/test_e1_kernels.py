@@ -1,4 +1,6 @@
 """E1 gas-side kernels (pluto/lip/lip_tables.c, lip_physics.c) against an independent numpy evaluation of the same interpolant."""
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -118,3 +120,30 @@ def test_invalid_states_are_reported(run, tmp_path):
     assert code(ideal(tmp_path / "b.bin", wavy), "P 2835") == [3]
     falling = lambda rho, T: 1e8 / rho * T / 7020
     assert code(ideal(tmp_path / "c.bin", falling), "P 7020") == [4]
+
+
+def test_points_of_the_python_target(run, tmp_path):
+    """C against the points and the table excerpt of the target side (scripts/e1_points.py): 1e-9, docs/E1_INTERFACE.md section 4."""
+    data = Path(__file__).parent / "data"
+    if not (data / "e1_points.json").exists():
+        pytest.skip("tests/data/e1_points.json comes with the target side")
+    d = json.loads((data / "e1_points.json").read_text())
+    assert hashlib.sha256((data / "e1_eos_Y1.bin").read_bytes()).hexdigest() == d["table_sha256"]
+    ax, f = read_bin(data / "e1_eos_Y1.bin")
+    table = tmp_path / "eos.bin"
+    write_bin(table, ax, {**f, "ne": f["p"]})   # the C reader also wants ne, unused here
+    c = d["constants"]
+    np.testing.assert_allclose(SAT, [c[k] for k in ("p0", "Lv", "Tb", "R")], rtol=1e-12)
+    close = lambda got, want: np.testing.assert_allclose(got, want, rtol=1e-9)
+    for x, o in zip(d["lookup"], run(table, [f"L {x['rho']!r} {x['T']!r} {x['Y']!r}" for x in d["lookup"]])):
+        assert o[0] == 0
+        close(o[1:], [x["e"], x["p"], x["cs2"]])
+    for x, o in zip(d["phase_explosion"], run(table, [f"P {x['Tlim']!r}" for x in d["phase_explosion"]])):
+        assert o[0] == 0
+        close(o[1:], [x["rho_v"], x["h"], x["a"], x["p_star"]])
+    for x, o in zip(d["knight"], run(table, [f"K {x['Ts']!r} {x['p']!r}" for x in d["knight"]])):
+        code, M, T, rho, u, J, h, pv = o
+        assert code == 0
+        close([M, J], [x["M"], x["J"]])
+        if J > 0:
+            close([T, rho, u, h + u * u / 2, pv], [x["T"], x["rho"], x["u"], x["b"], x["p_ratio"]])

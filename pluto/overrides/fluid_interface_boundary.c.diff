@@ -1,15 +1,37 @@
---- /tmp/claude-0/-home-user-claude/ce8abfca-36f1-54f9-8ba5-d3e7edb31316/scratchpad/_pluto_src/PLUTO/Src/fluid_interface_boundary.c	2025-04-16 13:23:03.247546672 +0000
-+++ pluto/lip/fluid_interface_boundary.c	2026-12-02 07:05:06.702704248 +0000
-@@ -37,7 +37,7 @@
+--- Src/fluid_interface_boundary.c
++++ fluid_interface_boundary.c
+@@ -17,6 +17,7 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#include "lip_e1.h"
+ 
+ #if INTERNAL_BOUNDARY_REFLECT == YES
+ /* ********************************************************************* */
+@@ -37,8 +38,21 @@
    if (b == NULL) b = ARRAY_1D(NMAX_POINT, char);
    v  = stateC->v;
    
 -  for (i = beg-1; i <= end+1; i++){
 +  for (i = MAX(beg-ngh, 0); i <= MIN(end+ngh, NMAX_POINT-1); i++){   /* lipsim v1x4: the fill loops read b[] up to NGHOST away */
      b[i] = (sweep->flag[i] & FLAG_INTERNAL_BOUNDARY);
++  }
++
++  if (lip_e1_on()) {
++  /* lipsim E1: one mirror layer on each side of a wall is all the linear stencil reads, and i = beg-1, end+1 complete the cells
++     next to a rank boundary. With the loop below, a wall one cell away from the boundary gave the two ranks different slopes in
++     the cell they share, hence different fluxes through the same face: mass and energy were lost (test_e1_gas.py, test_ranks). */
++    for (i = beg - 1; i <= end + 1; i++) {
++      const int solid = b[i] ? i : i + 1, fluid = b[i] ? i + 1 : i;
++      if (!b[i] == !b[i + 1]) continue;
++      NVAR_LOOP(nv) v[solid][nv] = v[fluid][nv];
++      v[solid][VXn] *= -1.0;
++    }
++    return;
    }
  
-@@ -53,6 +53,7 @@
+   for (i = beg; i <= end; i++){
+@@ -53,6 +67,7 @@
        send = sbeg + ngh - 1;
        send = MIN(send, npoints);
        for (i1 = sbeg; i1 <= send; i1++){
@@ -17,7 +39,7 @@
          NVAR_LOOP(nv) v[i1][nv] = v[2*sbeg-i1-1][nv];
          v[i1][VXn] *= -1.0;
        } 
-@@ -66,8 +67,9 @@
+@@ -66,8 +81,9 @@
      if (b[i] && !b[i+1]){   /* Solid (i) |  Fluid (i+1) */
        sbeg = i;
        send = sbeg - ngh + 1;

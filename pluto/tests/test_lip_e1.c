@@ -1,5 +1,5 @@
-/* test_lip_e1.c -- E1 packet states. usage: test_lip_e1 eos.bin p0 Lv Tb R points.txt; lines "P T" or "K Ts p".
- * Output: "P code rho h a psat" or "K code M T rho u J h pvte". */
+/* test_lip_e1.c -- E1 packet states. usage: test_lip_e1 eos.bin p0 Lv Tb R points.txt; lines "P T", "K Ts p" or "L rho T Y".
+ * Output: "P code rho h a psat", "K code M T rho u J h pvte" or "L code e p cs2". */
 #include "../lip/lip_physics.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,6 +18,10 @@ int main(int argc, char **argv)
       LipPeState v = {0, 0, 0};
       int code = lip_pe_state(&eos, &s, a, &v);
       printf("P %d %.17g %.17g %.17g %.17g\n", code, v.rho, v.h, v.a, lip_psat(&s, a));
+    } else if (kind[0] == 'L') {
+      double Y;
+      if (fscanf(fp, "%lf %lf", &b, &Y) != 2) return 4;
+      printf("L %d %.17g %.17g %.17g\n", lip_eos_outside(&eos, a, b, Y, 0.0), lip_eos_e(&eos, a, b, Y), lip_eos_p(&eos, a, b, Y), lip_eos_cs2(&eos, a, b, Y));
     } else {
       LipKnightState v;
       if (fscanf(fp, "%lf", &b) != 1) return 4;

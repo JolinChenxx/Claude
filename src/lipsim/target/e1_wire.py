@@ -65,18 +65,18 @@ class Link:
         return bytes(b)
 
     def next(self):
-        magic, kind, n, count, version = struct.unpack("<8s4i", self._get(24))
+        magic, kind, n, count, version = struct.unpack("<8s4i", self._get(24))  # num (bytes)
         if magic != MAGIC or version != VERSION:
             raise ValueError(f"not an E1 version {VERSION} client: {magic!r} {version}")
         self.n = n
         if kind == HELLO:
-            return Hello(n, *struct.unpack("<5d", self._get(40)), self._get(32), self._get(32))
+            return Hello(n, *struct.unpack("<5d", self._get(40)), self._get(32), self._get(32))  # num (bytes)
         if kind == SETTLE:
-            ids, t = struct.unpack("<3q", self._get(24)), struct.unpack("<3d", self._get(24))
-            v = np.frombuffer(self._get(8 * (len(RECEIPT) + 1) * count), "<f8").reshape(-1, count)
+            ids, t = struct.unpack("<3q", self._get(24)), struct.unpack("<3d", self._get(24))  # num (bytes)
+            v = np.frombuffer(self._get(8 * (len(RECEIPT) + 1) * count), "<f8").reshape(-1, count)  # num (bytes)
             return Settle(n, *ids, *t, v[:-1], v[-1])
         if kind == TERMINAL:
-            return Terminal(n, struct.unpack("<d", self._get(8))[0], np.frombuffer(self._get(8 * count), "<f8"))
+            return Terminal(n, struct.unpack("<d", self._get(8))[0], np.frombuffer(self._get(8 * count), "<f8"))  # num (bytes)
         if kind == FAILURE:
             raise ConnectionError("the gas solver reported a failure")
         raise ValueError(f"unknown message type {kind}")

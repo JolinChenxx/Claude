@@ -1,14 +1,15 @@
---- /tmp/claude-0/-home-user-claude/ce8abfca-36f1-54f9-8ba5-d3e7edb31316/scratchpad/_pluto_src/PLUTO/Src/Thermal_Conduction/tc_flux.c	2024-02-29 20:51:45.000000000 +0000
-+++ pluto/lip/tc_flux.c	2026-12-02 07:02:28.249622706 +0000
-@@ -40,6 +40,7 @@
+--- Src/Thermal_Conduction/tc_flux.c
++++ tc_flux.c
+@@ -40,6 +40,8 @@
  */
  /* ///////////////////////////////////////////////////////////////////// */
  #include "pluto.h"
 +#include "lip_glue.h"
++#include "lip_e1.h"
  
  #ifndef TC_SATURATED_FLUX
  /*! When set to YES (default), include saturation effects when
-@@ -67,7 +68,7 @@
+@@ -67,7 +69,7 @@
  {
    int  i, j, k, nv;
    double bgradT, Bmag, Fc_mag, dT_mag;
@@ -17,7 +18,7 @@
    double x1, x2, x3;
    double dvp, dvm, dvl;
    double alpha, uL, uR, bn;
-@@ -150,7 +151,43 @@
+@@ -150,7 +152,44 @@
  
      Fc        = kpar*gradT[i][g_dir];  /* Classical thermal conduction flux */
      Fc_mag    = kpar*dT_mag;          /* Flux magnitude (include all dirs) */
@@ -56,13 +57,14 @@
 +      }
 +      sweep->tc_flux[i][TRC] = FY;
 +      Fc += dh*FY;
++      if (lip_e1_dhfy) lip_e1_dhfy[i] = dh*FY;   /* E1 ledger */
 +      dcoeff[i] = MAX(dcoeff[i], Dm);
 +    }
 +#endif
  
  #elif PHYSICS == MHD
  
-@@ -186,6 +223,14 @@
+@@ -186,6 +225,14 @@
      dcoeff[i] *= alpha;
  #endif
  
