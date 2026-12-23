@@ -20,7 +20,7 @@ Sat = namedtuple("Sat", "R p0 Tb Lv")           # p*(T) = p0 exp[(Lv/R)(1/Tb - 1
 G53 = 5.0 / 3.0  # math (monatomic)
 
 
-@njit(cache=True)
+@njit
 def _loc(ax, x):
     n = len(ax)
     eps = 1e-12 * (1.0 + abs(x))  # num (roundoff of log10 at the ends)
@@ -40,7 +40,7 @@ def _loc(ax, x):
     return lo, (x - ax[lo]) / (ax[lo + 1] - ax[lo])
 
 
-@njit(cache=True)
+@njit
 def _interp(tab, v, rho, T, Y):
     """lip_interp with log = 1 (10^ of the trilinear interpolant), arguments checked."""
     if not (rho > 0.0 and T > 0.0):
@@ -56,17 +56,17 @@ def _interp(tab, v, rho, T, Y):
     return 10.0 ** r
 
 
-@njit(cache=True)
+@njit
 def eos_e(tab, rho, T, Y):
     return _interp(tab, tab.le, rho, T, Y)
 
 
-@njit(cache=True)
+@njit
 def eos_p(tab, rho, T, Y):
     return _interp(tab, tab.lp, rho, T, Y)
 
 
-@njit(cache=True)
+@njit
 def eos_derivs(tab, rho, T, Y):
     """dp/drho|T, dp/dT|rho, de/dT|rho as lip_eos_cs2 forms them."""
     h = 1.0e-3  # num (same step as lip_eos_cs2)
@@ -75,7 +75,7 @@ def eos_derivs(tab, rho, T, Y):
             (eos_e(tab, rho, T * (1 + h), Y) - eos_e(tab, rho, T * (1 - h), Y)) / (2 * h * T))
 
 
-@njit(cache=True)
+@njit
 def eos_cs2(tab, rho, T, Y):
     """lip_eos_cs2 with its bound 1 <= rho c^2/p <= 5/3."""
     pr, pT, eT = eos_derivs(tab, rho, T, Y)
@@ -84,12 +84,12 @@ def eos_cs2(tab, rho, T, Y):
     return min(max(c2 * rho / p, 1.0), G53) * p / rho
 
 
-@njit(cache=True)
+@njit
 def psat(sat, T):
     return sat.p0 * math.exp(sat.Lv / sat.R * (1.0 / sat.Tb - 1.0 / T))
 
 
-@njit(cache=True)
+@njit
 def rho_root(tab, T, p):
     """The density with p(rho, T, 1) = p. At fixed T, log p of the interpolant is piecewise linear in log rho, so the bracketing
     segment gives the root exactly. One root only, on a branch of positive isothermal compressibility."""
@@ -111,7 +111,7 @@ def rho_root(tab, T, p):
     return 10.0 ** root
 
 
-@njit(cache=True)
+@njit
 def pe_state(tab, sat, T):
     """Phase-explosion vapour at T: rho_v, h = e + p*/rho_v, a."""
     p = psat(sat, T)
@@ -122,7 +122,7 @@ def pe_state(tab, sat, T):
     return rho, eos_e(tab, rho, T, 1.0) + p / rho, math.sqrt(eos_cs2(tab, rho, T, 1.0))
 
 
-@njit(cache=True)
+@njit
 def knight_ratios(M):
     """knight_M of lip_physics.c: T_v/T_s and rho_v/rho_sat at exit Mach M."""
     sp = math.sqrt(math.pi)
@@ -134,7 +134,7 @@ def knight_ratios(M):
     return tr, math.sqrt(1.0 / tr) * ((m * m + 0.5) * E - m / sp) + 0.5 / tr * (1.0 - sp * m * E)
 
 
-@njit(cache=True)
+@njit
 def knight_mach(x):
     """lip_knight_bp: M(x), T_v/T_s, rho_v/rho_sat for x = p_gas/p*(Ts)."""
     tr, rr = knight_ratios(1.0)
@@ -155,7 +155,7 @@ def knight_mach(x):
     return M, tr, rr
 
 
-@njit(cache=True)
+@njit
 def knight_state(tab, sat, Ts, p):
     """M, rho_K, T_K, u_K, J_K, b_K (native, with u^2/2), p_table/p_kinetic. No table call without flux."""
     ps = psat(sat, Ts)

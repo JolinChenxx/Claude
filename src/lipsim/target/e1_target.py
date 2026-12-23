@@ -34,8 +34,10 @@ EPS = 2.0 ** -52  # math
 TOL = 1e-11       # num (scalar roots; the registered limits are 1e-9)
 LIMIT = 1e-9      # num (registered)
 
-# condensed Cu: T - T0 and H nodes, index of the solidus node, property tables, Drude constants
-Mat = namedtuple("Mat", "tg hg im T0 Tm Lm rho kTs ks kTl kl rT rr wp2 om eps0 dA")
+# condensed Cu: T - T0 and H nodes, index of the solidus node, property tables, Drude constants; tolerance and limit of the solves.
+# The kernel takes both from here, never from module constants, and is compiled afresh in every process (no disk cache: numba
+# does not notice changed constants or changed functions of another file).
+Mat = namedtuple("Mat", "tg hg im T0 Tm Lm rho kTs ks kTl kl rT rr wp2 om eps0 dA tol lim")
 # one ring in one interval: laser at the surface, exposed fraction, pressure, wall heat, condensate (per ring area), PE vapour
 Ring = namedtuple("Ring", "qI f p qW jC BC Tlim rv h a blocked j0 F0 fixed")
 
@@ -49,7 +51,7 @@ class E1Error(RuntimeError):
 
 
 # ---------------------------------------------------------------------------------------------- kernel
-@njit(cache=True)
+@njit
 def _temp(m, H, i):
     """T - T0 and dT/dH at enthalpy H (first segment exact, so small excesses keep their digits); i: start of the search."""
     n = len(m.hg) - 2
@@ -61,7 +63,7 @@ def _temp(m, H, i):
     return m.tg[i] + (H - m.hg[i]) * sl, sl, i
 
 
-@njit(cache=True)
+@njit
 def _guess(m, H):
     n, im = len(m.hg), m.im
     if H < m.hg[im]:
@@ -69,7 +71,7 @@ def _guess(m, H):
     return min(im + 1 + max(int((H - m.hg[im + 1]) / (m.hg[n - 1] - m.hg[im + 1]) * (n - im - 2)), 0), n - 2)
 
 
-@njit(cache=True)
+@njit
 def _lin(x, xs, ys):
     """np.interp (constant beyond the ends) with its slope."""
     n = len(xs)
@@ -84,7 +86,7 @@ def _lin(x, xs, ys):
     return ys[i] + (x - xs[i]) * sl, sl
 
 
-@njit(cache=True)
+@njit
 def absorptance(m, T):
     """Material.absorptance."""
     n = len(m.rT) - 1
@@ -93,7 +95,7 @@ def absorptance(m, T):
     return m.dA + 1.0 - abs((q - 1.0) / (q + 1.0)) ** 2
 
 
-@njit(cache=True)
+@njit
 def _faces(m, H, liq, dx, j, Hdeep, T, sl, g, Fc, Fa, dL, dR):
     """Temperatures, conductive and advective fluxes of the faces 1..nz and the derivatives of Fc by H of its two cells."""
     nz = len(H)
@@ -116,7 +118,7 @@ def _faces(m, H, liq, dx, j, Hdeep, T, sl, g, Fc, Fa, dL, dR):
     Fa[nz] = -j * (Hdeep if j > 0 else H[nz - 1])
 
 
-@njit(cache=True)
+@njit
 def column(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
     """Backward-Euler step of one column at given net mass flux and surface flux; H holds the start value and the result.
     Newton on the piecewise linear H(T); returns the iterations. Rows are monotone, so the solution is unique at fixed k."""
@@ -156,14 +158,14 @@ def column(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
             X[i] = H[i]
             H[i] += d[i]
             worst = max(worst, abs(d[i]) / (abs(H[i]) + 1e-200))  # num (guard)
-        if worst < TOL:
+        if worst < m.tol:
             return it
         if not worst < 1e300:  # num
             break
     raise ValueError("E1: enthalpy solve did not converge")
 
 
-@njit(cache=True)
+@njit
 def fv_residual(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
     """Largest local residual over local storage change plus face contributions, after 64 eps of the stored magnitude."""
     nz, worst = len(H), 0.0
@@ -178,7 +180,7 @@ def fv_residual(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
     return worst
 
 
-@njit(cache=True)
+@njit
 def surface(m, tab, sat, s, r, Ts, JP, sup):
     """Net mass flux and surface energy flux per ring area at trial Ts and PE rate; sup: condensate off (positive PE rate).
     Returns j, F0, A, J_K, b_K, u_K, condensate on."""
@@ -195,7 +197,7 @@ def surface(m, tab, sat, s, r, Ts, JP, sup):
     return j, A * r.qI + r.qW - r.f * JK * (bK - s) - BP + (r.BC if con else 0.0), A, JK, bK, uK, con
 
 
-@njit(cache=True)
+@njit
 def _next(x1, f1, x2, f2, x3, f3):
     """Chandrupatla's step in [0, 1] from x1 to x2: inverse quadratic interpolation where it is safe, else bisection; the
     secant when only two points are known."""
@@ -207,14 +209,14 @@ def _next(x1, f1, x2, f2, x3, f3):
     return 0.5
 
 
-@njit(cache=True)
+@njit
 def _phi(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, Ts, JP, sup):
     j, F0 = surface(m, tab, sat, s, r, Ts, JP, sup)[:2]
     W[9, 0] += column(m, H, Hold, liq, dx, dt, j, F0, W[9, 1], W)  # num (index)
     return min(m.T0 + _temp(m, H[0], _guess(m, H[0]))[0], r.Tlim) - Ts
 
 
-@njit(cache=True)
+@njit
 def solve_Ts(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, JP, sup):
     """Surface temperature with Ts = min(T_top(Ts), Tlim); H is left at the solution. [R2]: walk from the saved surface
     temperature over the nodes of the resistivity table to the first change of sign, then solve in that segment."""
@@ -223,7 +225,7 @@ def solve_Ts(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, JP, sup):
         return min(m.T0 + _temp(m, H[0], _guess(m, H[0]))[0], r.Tlim)
     x1 = min(m.T0 + _temp(m, Hold[0], _guess(m, Hold[0]))[0], r.Tlim)
     f1 = _phi(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, x1, JP, sup)
-    if abs(f1) <= TOL * x1:
+    if abs(f1) <= m.tol * x1:
         return x1
     up = f1 > 0
     nodes = m.rT if up else m.rT[::-1]
@@ -245,7 +247,7 @@ def solve_Ts(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, JP, sup):
     while True:
         best, fb = (x1, f1) if abs(f1) < abs(f2) else (x2, f2)
         w = 2 * EPS * best / abs(x2 - x1)
-        if abs(fb) <= 0.1 * TOL * best or w > 0.5:  # num
+        if abs(fb) <= 0.1 * m.tol * best or w > 0.5:  # num
             break
         t = min(max(_next(x1, f1, x2, f2, x3, f3), w), 1 - w)
         x = x1 + t * (x2 - x1)
@@ -255,14 +257,14 @@ def solve_Ts(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, JP, sup):
         else:
             x3, f3, x2, f2 = x2, f2, x1, f1
         x1, f1 = x, f
-    if abs(fb) > LIMIT * best:
+    if abs(fb) > m.lim * best:
         raise ValueError("E1: no surface temperature: evaporation and predicted condensate exclude each other")   # [R4]
     if best != x1:
         _phi(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, best, JP, sup)
     return best
 
 
-@njit(cache=True)
+@njit
 def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hlim, W):
     """Phase-explosion complementarity: J_P = 0 with T_top <= Tlim, or T_top = Tlim, or J_P = rho_v a with an excess.
     g(J_P) = H_top - H_l(Tlim). Returns Ts, J_P, branch, evaluations of g."""
@@ -301,7 +303,7 @@ def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hlim, W):
         while True:
             best, fb = (x1, f1) if abs(f1) < abs(f2) else (x2, f2)
             w = 2 * EPS * best / abs(x2 - x1)
-            if abs(fb) <= TOL * Hlim or w > 0.5 or n == len(Js):
+            if abs(fb) <= m.tol * Hlim or w > 0.5 or n == len(Js):
                 break
             t = min(max(_next(x1, f1, x2, f2, x3, f3), w), 1 - w)
             x = x1 + t * (x2 - x1)
@@ -314,14 +316,14 @@ def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hlim, W):
             else:
                 x3, f3, x2, f2 = x2, f2, x1, f1
             x1, f1 = x, f
-        if abs(fb) > LIMIT * Hlim:
+        if abs(fb) > m.lim * Hlim:
             raise ValueError("E1: no phase-explosion rate at the limit temperature")
         if best != x1:
             x1 = best
             Ts = solve_Ts(*args, x1, True)
     o = np.argsort(Js[:n])
     for i in range(1, n):
-        if gs[o[i]] <= 0 if br == 2 and o[i] != 4 else br == 1 and gs[o[i]] > gs[o[i - 1]] + LIMIT * Hlim:
+        if gs[o[i]] <= 0 if br == 2 and o[i] != 4 else br == 1 and gs[o[i]] > gs[o[i - 1]] + m.lim * Hlim:
             raise ValueError("E1: excess enthalpy not monotone in the phase-explosion rate")
     return Ts, x1, br, n
 
@@ -395,7 +397,7 @@ class E1Target:
         self.zface = np.concatenate([[0.0], np.cumsum(self.dz)])
         hg = eos.hg
         self.m = Mat(eos.Tg - eos.T0, hg, int(np.argmax(eos.Tg == mat.Tm)), eos.T0, mat.Tm, mat.Lm, mat.rho, mat.Tks, mat.ks, mat.Tkl, mat.kl,
-                     mat.Tr, mat.rr, mat.wp2, mat.omega, tm.EPS0, mat.A_RT - mat.A_D_RT)
+                     mat.Tr, mat.rr, mat.wp2, mat.omega, tm.EPS0, mat.A_RT - mat.A_D_RT, TOL, LIMIT)
         self.h_sol = float(hg[self.m.im])   # solid at Tm
         e2 = np.concatenate([[0.0], 0.5 * (self.r[1:] + self.r[:-1]), [1.5 * self.r[-1] - 0.5 * self.r[-2]]]) ** 2  # math
         self.beam = -np.diff(np.exp(-2 * e2 / laser.w ** 2)) / self.A  # math (pulse fraction per m2, mean over the annulus)

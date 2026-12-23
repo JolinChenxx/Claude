@@ -664,9 +664,26 @@ def test_condensation_switch_without_solution_is_refused():
         t.predict(st, fb, 0.0, DT)
 
 
+def test_limits_are_kernel_arguments(monkeypatch):
+    """No disk cache, no module limit inside a compiled function; a limit changed from outside does not outlive its target."""
+    kernels = [f for mod in (ee, et) for f in vars(mod).values() if hasattr(f, "py_func")]
+    assert len(kernels) > 15
+    for f in kernels:
+        assert type(f._cache).__name__ == "NullCache" and not {"TOL", "LIMIT"} & set(f.py_func.__code__.co_names)
+    t = make(E=0.0)
+    st = at(hot(t, float(t.eos.H_l(5000.0))))
+    fb = feedback(t, t.eos.psat(5002.0), C_kg=1e-3 * t.A, C_J=1e-3 * 9e6 * t.A)
+    monkeypatch.setattr(et, "LIMIT", 1.0)
+    make(E=0.0).predict(st, fb, 0.0, DT)   # accepts the missing root
+    monkeypatch.undo()
+    with pytest.raises(et.E1Error, match="exclude each other"):
+        make(E=0.0).predict(st, fb, 0.0, DT)
+
+
 def test_time_per_interval(tgt, run):
     keep = run[0]
     pick = keep[1::20]
+    tgt.settle(keep[1][0], keep[1][1], tgt.predict(keep[1][0], et.Feedback(tgt.A, keep[0][1]), keep[1][0].t, DT))   # compiled
     t0 = time.perf_counter()
     for n in range(1, len(keep), 20):
         old, rec, _, _ = keep[n]
