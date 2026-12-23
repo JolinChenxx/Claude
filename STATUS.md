@@ -1,4 +1,9 @@
-﻿## 2026-12-23  UTC+8
+## 2026-12-23 21:37 +08 | SYNC_1223
+- C1 complete at 800 ns. Plume montages, scorecard, temperature, energy and feedback evidence pushed to ws. X/F L13 surface exports pushed.
+- Four TDM 60 ns controls active near 30 ns with all available budget rows byte-identical. Two G3 runs active at risk and unopened. No 800 ns starts.
+- User-directed SYNC_1223 scoring and monitoring takes precedence over routine cards.
+
+## 2026-12-23  UTC+8
 - card: SYNC_1223 gates
 - G2 8341 valid2 is running at solver 4.349984e+01 ns. C1 is running at solver 8.699999e+01 ns. 32 PLUTO ranks are active.
 - First G2 attempt failed before solver launch because Git was absent from scheduled-task PATH and is excluded. No G1/G3 or 800 ns members started.
