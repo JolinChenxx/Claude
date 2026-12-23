@@ -2702,3 +2702,7 @@ User requests: no blank or annotated region near the axis, temperature in the me
 ## 2026-12-23 22:12 +08:00: E1 target gate failed, revision to be registered (astra 1223-I)
 - The profile limit applies to the PE branch: 1.08% against 1% is a FAIL and stays recorded. Likely cause: the first cell mean, not the surface, is held at the limit temperature. No E1 production until a registered surface reconstruction (E1-r1) passes the same limit.
 - With a held condensate rate the surface equation can have no solution. The member fails in that case; no silent switch.
+
+## 2026-12-23 22:29 +08:00: first joined E1 runs, partition defect sized
+- E1 coarse joined run: first law 4e-13, lag check 0.022 against 0.01 (FAIL), coarse time refinement FAIL. Remedy registered as E1-r2 (astra 1223-L). No statement about the real grid follows from the coarse runs.
+- The partition defect of the ring wall destroyed 1.1e-5 of the net Cu supply in C1 (e1-gas docs/E1_partition_note.md). It is negligible against the 1% ledgers of S1/S2.

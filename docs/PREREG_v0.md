@@ -1860,3 +1860,10 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Reactive conduction K.** Held: no code before the collision data are complete. Estimated effort 4-8 person-weeks. It is stated as a known gap (air at 5-7 kK conducts 5-20 times too little).
 
 **W, correction of a citation (22:22 UTC+8, no W result exists).** The specification now cites Klett and Irey, Adv. Cryog. Eng. 14, 217-223 (1969), DOI 10.1007/978-1-4757-0549-2_27, and Lafferty Eqs. 1.183-1.185 for the jump. Values and equations are unchanged. New SHA-256 67f5cf52729d97dd307e3f95a4c021a71e7cb69372b9ffa9d38c583fa5855d13.
+
+
+#### E1-r2: predictor evaluated on the gas overlaps (2026-12-23 22:29 UTC+8; registered before any r2 code or result)
+
+**Record.** The first joined runs of E1 (coarse local grid, 60 ns, old surface scheme) close the first law to 4e-13 but fail the lag check: 0.0221, 0.0234, 0.0223 at 0.05, 0.025, 0.0125 ns against 0.01. The predictor used the ring-centre pressure for evaporation, the gas the pressure of each column. These members stay failed. They also carry the failed profile gate of the old scheme.
+**Rule.** Adopt results/SYNC_1223/astra_1223L_lag.md, SHA-256 8ca7c05f27ae21bec113a99250e0804ab522eab122c541c40b913f55e89fa747, on top of E1-r1: the predictor sums evaporation, wall heat, condensation and light over the same overlaps as the gas, from the preceding measured segments. One limit temperature and one phase-explosion offer per ring stay. The rollback of 3.7 stays the fallback.
+**Unchanged.** Every limit, the member order, the settlement and all physical inputs.
