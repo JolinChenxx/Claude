@@ -2681,3 +2681,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Visual reading, scorecard outstanding: C1 agrees less well with the experiment than it15. The saturated core is larger and lasts to 200 ns (it15: to about 160 ns, experiment: a small core), and the image is too dark from about 400 ns, nearly black from 580 ns.
 - C1 keeps the target source that it15 produced without conduction, so it is an attribution run, not a prediction of the coupled S1. The compiler of C1 against it15 is still to be stated.
 - Consequence: part of it15's agreement came with the conduction defect. The defect is not put back, nothing is tuned, and no criterion changes. S1/S2 go ahead as registered.
+
+## 2026-12-23 21:45 +08:00: compiler found, C1 scored, PLATEAU-1 evaluated
+- **Compiler.** it15 was built with TDM GCC 5.1.0; the unmodified 91561f30 control matches all 108 archived objects byte for byte. The failed UCRT G2 stays a FAIL (numeric differences up to 3.6e-11). G1/G2 rebuilt with the original compiler, all six short runs started 21:23-21:25.
+- **C1 against it15.** Brightness log-RMSE 80-250 ns 0.49 against 0.25; L730/L300 0.005 against 0.204 (experiment 0.107); decay time 111 against 257 ns (experiment 182); shock 0.099 against 0.096. The returned pressure differs by 3% and the transmission by 0.004, so S1 is expected to look closer to C1 than to it15. C1 also differs in compiler, at rounding level.
+- **PLATEAU-1.** Not supported (results/SPATTER_PLATEAU/README.md).
+- Gas heat conduction never acted in the v1x9 runs, so its coefficients were never tested by a result. They are to be verified against published data before S1 is interpreted (astra 1223-H). A correction needs a source and registration.
