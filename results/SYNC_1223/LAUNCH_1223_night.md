@@ -78,3 +78,16 @@ D: had 1,668,795,932,672 bytes free against 3.3 GB estimated output. Whole-machi
 ## E1 workstation checkpoint
 
 2026-12-24 05:00:27 UTC+8. E1a 16-rank smoke completed at 23 ns with solver/server rc 0, 460/460 intervals, orderly valid-client close and identical journals. Independent score has only the intended registered-end-time failure. E1-off control is already running once under `SYNC_S1` at 24.49978 ns; it is not a duplicate. S4 is running at 54.99949 ns. C1W_lo and C1W_hi are complete at 800 ns. Whole-machine CPU sample was 32%. Build/test details and hashes are in `results/SYNC_1223/E1_smoke.md`.
+
+## S1/S2 full pair and checkpoint score
+
+Checked 2026-12-24 05:45 UTC+8. Both ended at 800 ns. Pair scoring uses the registered 2126881a scorer. Its source is unchanged. The workstation NumPy L2 routine crashes at 4096-element vector length and above, so the output records the process-local Frobenius-norm compatibility calculation and the direct CLI crash.
+
+| Solver horizon | pwall L2 / 0.10 | trans RMS / 0.05 | ring impulse / 0.10 | vapour max / 0.10 (gas, target signed) | gas absorption / 0.05 signed |
+|---:|---:|---:|---:|---:|---:|
+| 60 ns | 0.182663 FAIL | 0.012466 PASS | 0.063511 PASS | 0.031819 PASS (+3.182%, +1.075%) | +3.129% PASS |
+| 200 ns | 0.206817 FAIL | 0.015570 PASS | 0.018277 PASS | 0.101712 FAIL (-8.523%, -10.171%) | +1.427% PASS |
+| 400 ns | 0.207047 FAIL | 0.011018 PASS | 0.019229 PASS | 0.108271 FAIL (-9.200%, -10.827%) | +1.427% PASS |
+| 800 ns | 0.207050 FAIL | 0.007791 PASS | 0.019310 PASS | 0.092525 PASS (-9.252%, -9.252%) | +1.427% PASS |
+
+S1's individual 800 ns DROP metrics fail at 0.081698 (limit 0.05) and 0.244205 (limit 0.05). The raw `WinError 10054` close text is adjudicated by 1223-N. S1 and S2 each have 16 ranks done, PLUTO rc 0 and one acknowledged FINAL, so the close item passes. Full itemization and runtime provenance are in `results/SYNC_1223/S1_S2_pair.json` and `S1_S2_pair_method.md`. No S1r launch has occurred.
