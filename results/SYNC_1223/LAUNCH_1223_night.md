@@ -21,3 +21,9 @@ The three prelaunch samples peaked at 0.50% host CPU.
 ## W-off progress
 
 At 23:21 UTC+8, W-off matched all 81 available budget data rows and 17 binary dumps through 39.99998 ns. The terminal comparison is pending. Both staged W variants match the ten C1 input hashes, with the registered side-table SHA-256 and alpha values 0.698 and 0.823. Neither variant has started.
+
+## 0.0125 ns diagnostic and held production tasks
+
+The 60 ns diagnostic is running from 2026-12-23T23:26:28.1486117+08:00 UTC+8 under SYNC_1223_G3_0125_TDM51, using verified 83b49f23 TDM 5.1, mode live, 16x1, knight_settle 1, wall_heat 0 and 4,801 table rows. Output is D:/sim_runs/SYNC_1223/G3_0125_TDM51. MPI PID 81516, server PID 27856, rank PIDs 6556, 16292, 17516, 23024, 30980, 38640, 53200, 58648, 77356, 78972, 79004, 79168, 79476, 79656, 80420, 81428. At admission D: had 1669491367936 bytes free. Estimated output 0.45 GB. Host samples were 12.269977, 13.09589, 12.314764 percent, projecting 27.15839% including the diagnostic. This run is informational. The 0.025/0.0125 ns measures follow when its terminal output is available.
+
+The S1, S2 and S0 one-shot tasks are registered and have never started. Their input hashes, build identities and planned folders are in G3_0125_and_S_prep.json. Launch-intent folders are staged under D:/sim_runs/SYNC_1223/pending_production. Run directories are left vacant because the frozen launcher creates them and refuses existing ones. Estimated output allowance is 3.3 GB per member. Awaiting 1223-O on ws.
