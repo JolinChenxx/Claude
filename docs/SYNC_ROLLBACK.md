@@ -98,5 +98,7 @@ equal ones, of which one hangs at 1.4e-8, just above the tolerance.
 
 Not known: the behaviour on the 188-column grid, at shorter intervals, or with droplets.
 
+**Tests.** All 10 of `tests/test_sync_rollback.py` pass, among them the restore test on three ranks (every interval three times, 32 ns, byte for byte).
+
 **Open for the launcher.** `scripts/score_sync.py` is unchanged and fails two of its structure guards on an iterated run: the hello flags, and "feedback used =
 feedback sent" (the accepted row uses the means of the trial before it, 1e-8 away or less; the guard asks for 1e-12 against the previous interval).
