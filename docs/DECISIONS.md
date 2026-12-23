@@ -2720,5 +2720,5 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - All four TDM 5.1 replays reproduce it15 byte for byte to 60 ns. Both G2 pass raw; both G1 pass after the ruling on the Windows socket ending (1223-N, PREREG). Next: score G3, then S1/S2, S0.
 
 ## 2026-12-23 23:25 +08:00: G3 scored, S1/S2 still on hold
-- Both 60 ns runs pass every ledger (largest 0.6% target absorption, limit 5%; mass and energy 1e-4 or less, limit 1%) and the ending rule. One item fails: the manifest label is S1/S2 instead of live. astra rules on it (1223-O).
+- Both 60 ns runs pass every ledger (largest 0.6% target absorption, limit 5%; mass and energy about 1e-4 or less, limit 1%) and the ending rule. One item fails: the manifest label is S1/S2 instead of live. astra rules on it (1223-O).
 - Warning, not a verdict: the pair differs by 0.183 in wall pressure at 60 ns. S1/S2 may miss the 0.10 limit at 800 ns.

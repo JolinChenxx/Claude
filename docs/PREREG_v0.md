@@ -1876,3 +1876,12 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Applied.** Both G1 meet it (astra 1223-N). No numerical limit is changed.
 
 **SYNC-1, third 60 ns run (23:25 UTC+8, registered before it runs).** G3 at 0.0125 ns, same build and settings, for information on the order in time. It is no gate and replaces no 800 ns member. Reason: the G3 pair (0.05/0.025 ns) differs by 0.183 in wall pressure at 60 ns, above the limit of 0.10 that applies at 800 ns.
+
+
+#### SYNC-1, finer pair S3/S4 (2026-12-24 02:13 UTC+8; registered while S1 and S2 are near 60-100 ns and before S3 or S4 exist)
+
+**Record.** At 60 ns the wall-pressure difference falls from 0.183 (0.05/0.025 ns) to 0.111 (0.025/0.0125 ns), observed order 0.82. Vapour mass and gas absorption do not fall: 0.032 to 0.052 and 0.031 to 0.048. A 60 ns run at 0.0125 ns costs about as much as one at 0.05 ns.
+**Members.** S3 at 0.0125 ns (the third member already registered, started before its trigger to save time) and S4 at 0.00625 ns. Everything else as S1/S2, 800 ns.
+**Rule.** All pairs S1/S2, S2/S3 and S3/S4 are scored with the same five limits, the finer member as reference, and all three are reported. The verdict of S1/S2 stands as it falls. Time convergence is claimed only at an interval whose comparison with the next finer one passes all five limits and the ledgers, with no metric at or above limit/1.5 unless a still finer passing comparison exists. For S4 no finer member is planned, so a pass of S3/S4 with a metric in that band is reported as a pass without margin, not as convergence with margin.
+**Consequence.** If S3/S4 passes, S4 (the finest) is the member used for the paper, whatever its images look like. If it fails, the coupling is reported as not converged in time and the iteration inside each interval (1223-O part B, step 3) follows.
+**Unchanged.** Limits, norms, inputs, build.
