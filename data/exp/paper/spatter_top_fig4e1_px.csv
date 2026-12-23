@@ -1,0 +1,26 @@
+# Fig. 4e1 'Top of spatter', pixel re-digitisation 2026-12-23 (scripts/redigitise_fig4e1.py). Reading uncertainty about
+# +-3 ns, +-2 um; the overlapping markers below 90 ns are less certain. Supersedes the visual reading in spatter_top_fig4e1.csv.
+t_ns,h_um
+1,0.0
+8,5.0
+28,8.2
+53,5.9
+71,6.4
+89,7.0
+123,22.2
+150,20.9
+175,52.2
+210,45.4
+225,58.5
+269,64.0
+271,74.9
+326,81.7
+369,95.7
+369,98.0
+386,93.5
+438,109.4
+445,125.7
+474,162.4
+542,159.7
+558,162.4
+642,161.5

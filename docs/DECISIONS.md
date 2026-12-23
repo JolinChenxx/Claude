@@ -2633,3 +2633,10 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - The 28 ns clock offset stays frozen. The paper must state that it was fitted to the Fig. 3d shock series; the late subset (exp ≥ 150 ns) is a robustness diagnostic (0.019 at 28 ns, 0.033 without a shift).
 - No new simulation was started. F_L13_mC continues in WSL.
 - GPT work runs on the AA account until the CJ quota resets (2026-12-27 05:58).
+
+## 2026-12-23 17:20 +08:00: user requests convergence and two-way coupling; plan to 12-25 10:00
+- User request: converge it15, add two-way coupling, plume result not worse than it15, explain the 160 um plateau, staged result by Friday 12-25 10:00 (UTC+8). This releases docs/CONVERGENCE_PLAN_1222.md. Plan: docs/PLAN_1225.md.
+- astra 1223-B: GO-WITH-FIXES for step-synchronous coupling; T119 Step 4 CLOSED (implementation only); GO for a pre-registered penalisation feasibility study; no claim of converged two-way coupling yet.
+- New finding: gas-to-wall heat (40.57 uJ in it15) is not returned to the target model (laser absorption 30.96 uJ). It becomes a separate registered variant (A2), not mixed into A1.
+- Fig. 4e1 re-digitised by pixels (data/exp/paper/spatter_top_fig4e1_px.csv): rise 288.1 m/s over 130-446 ns (n = 12), plateau mean 161.5 um (4 points). RMSE 90-645 ns with the new points: X L13 36.5 um, F L13 52.4 um. The visual CSV had missed two plateau points and contained a 1500 ns point that is not in the figure. All Fig. 4 metrics must be recomputed with the new file.
+- "Not worse than it15" is a target reported separately; it is not an acceptance criterion and nothing is tuned for it.
