@@ -2,17 +2,19 @@
  * broadcasts every row; any error stops all ranks. Collective calls happen at the same step on every rank because
  * they depend only on g_time, dt and the row counter. */
 #include "lip_sync.h"
+#include "lip_rollback.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-static int port, rows, wall_heat, knight_settle, crater_table;   /* sync.txt */
+static int port, rows, wall_heat, knight_settle, crater_table, rollback;   /* sync.txt */
 static double dt_row, p_block;
 static int have, nc, shift, averaged, steps;   /* last received row; global columns; local -> global index; 1 once avg is a mean */
 static int knots;                       /* 1: table run with crater_knots.bin */
 static double *geo_D = NULL, *geo_R;           /* um, per row (full length, unlike the 4096-row crater.txt reader) */
 static double *acc = NULL, *avg, weight;   /* [SYNC_NV][nc]: sums since the last request (weight: accepted dt), last message */
 static double t_from, t_to;             /* s, span of the last message */
+static int closed, first_row, trial;   /* rollback: avg holds an accepted interval not yet sent; first row and number of the trial */
 static double *r_SI;                    /* m, global column centres */
 
 static void stop_on(int code, int row)
@@ -60,12 +62,14 @@ static void read_setup(void)
     else if (!strcmp(key, "wall_heat")) wall_heat = v != 0.0;
     else if (!strcmp(key, "knight_settle")) knight_settle = v != 0.0;
     else if (!strcmp(key, "crater_table")) crater_table = v != 0.0;
+    else if (!strcmp(key, "rollback")) rollback = v != 0.0;
     else { printLog("! lip_sync: unknown key %s in sync.txt\n", key); QUIT_PLUTO(1); }
   }
   if (!fp || !feof(fp) || port < 1 || port > 65535 || rows < 2 || !(dt_row > 0.0)) {
-    printLog("! lip_sync: sync.txt needs: port, rows, dt_s [wall_heat, knight_settle, crater_table]\n"); QUIT_PLUTO(1);
+    printLog("! lip_sync: sync.txt needs: port, rows, dt_s [wall_heat, knight_settle, crater_table, rollback]\n"); QUIT_PLUTO(1);
   }
   fclose(fp);
+  if (rollback && (wall_heat || crater_table)) { printLog("! lip_sync: rollback excludes wall_heat and crater_table\n"); QUIT_PLUTO(1); }
   /* one geometry and one source only: a leftover table must not be mistaken for the live one */
   if ((fp = fopen("lip_tables/target_source.bin", "r"))) { fclose(fp); printLog("! lip_sync: remove target_source.bin\n"); QUIT_PLUTO(1); }
   fp = fopen("lip_tables/crater.txt", "r");
@@ -78,7 +82,7 @@ void lip_sync_init(void)
   int code = 0;
   double D = 0.0, R = 0.0;
   read_setup();
-  if (prank == 0) code = lip_sync_hello(port, rows, dt_row, wall_heat * SYNC_WALL_HEAT + knight_settle * SYNC_KNIGHT_SETTLE, &lip_src, &p_block, &D, &R);
+  if (prank == 0) code = lip_sync_hello(port, rows, dt_row, wall_heat * SYNC_WALL_HEAT + knight_settle * SYNC_KNIGHT_SETTLE + rollback * SYNC_ROLLBACK, &lip_src, &p_block, &D, &R);
   stop_on(code, 0);
 #ifdef PARALLEL
   int shape[2] = {lip_src.nr, lip_src.nf};
@@ -89,6 +93,7 @@ void lip_sync_init(void)
   share(&p_block, 1); share(lip_src.t, lip_src.nt); share(lip_src.r, lip_src.nr);
   geo_D = malloc(sizeof(double) * rows); geo_R = malloc(sizeof(double) * rows);
   share_row(0, D, R);
+  if (rollback) print("> lip_sync: every coupling interval is iterated (docs/SYNC_ROLLBACK.md)\n");
   print("> lip_sync: target model on port %d, %d rows of %g ns, wall_heat %d, knight_settle %d, crater_table %d\n",
         port, rows, dt_row * 1.0e9, wall_heat, knight_settle, crater_table);
 }
@@ -117,7 +122,7 @@ static void exchange(int type, int n, int held)
   steps = 0;
 }
 
-void lip_sync_advance(Grid *grid, double dt)
+static void fetch(Grid *grid, double dt)
 {
   int i;
   const double t0 = g_time * LIP_TIME_SI, t1 = t0 + dt * LIP_TIME_SI;   /* formed as in LipSource */
@@ -141,14 +146,80 @@ void lip_sync_advance(Grid *grid, double dt)
   }
   /* >=: a lookup at exactly t[have] also reads row have+1 (with weight 0), which would still be NaN */
   while (have < lip_src.nt - 1 && t1 >= lip_src.t[have]) {
-    int held = weight == 0.0 && averaged;
+    int held = weight == 0.0 && averaged && !closed;
     if (weight > 0.0) close_interval(t0);
     else if (held) {   /* a step longer than one row: same means over an empty interval, ledgers already sent */
       t_from = t_to;
       for (i = SYNC_I_SURF * nc; i < SYNC_AREA * nc; i++) avg[i] = 0.0;
     }
     exchange(SYNC_ROW, have + 1, held);
+    closed = 0;
   }
+}
+
+void lip_sync_advance(Grid *grid, double dt)
+{
+  if (!rollback) fetch(grid, dt);   /* otherwise main.c has asked before the step */
+}
+
+int lip_sync_rollback(void) { return lip_sync_on() && rollback; }
+
+int lip_sync_due(double dt)
+{
+  const double t0 = g_time * LIP_TIME_SI, t1 = t0 + dt * LIP_TIME_SI;
+  return have < lip_src.nt - 1 && t1 >= lip_src.t[have];
+}
+
+int lip_sync_ended(void) { return have == lip_src.nt - 1 && g_time * LIP_TIME_SI >= lip_src.t[have] * (1.0 - 1.0e-9); }
+
+void lip_sync_open(Grid *grid, double dt)
+{
+  first_row = have + 1; trial = 1;
+  fetch(grid, dt);
+}
+
+void lip_sync_final(void) { exchange(SYNC_FINAL, have, 0); closed = 0; }
+
+void lip_sync_state(int restore)
+{
+  static void *c[4];   /* the running sums are zero at the start of an interval */
+  lip_keep(&c[0], &t_from, sizeof t_from, restore); lip_keep(&c[1], &t_to, sizeof t_to, restore);
+  lip_keep(&c[2], &averaged, sizeof averaged, restore); lip_keep(&c[3], &steps, sizeof steps, restore);
+  closed = 0;
+}
+
+int lip_sync_trial(double t, int replay)
+{
+  static double *kept = NULL;   /* accepted means and sums, with the end and the number of steps */
+  static double kept_t;
+  static int kept_steps;
+  const int rows_in = have - first_row + 1;
+  const size_t size = SYNC_NV * nc * sizeof(double);
+  int again = 0, code = 0;
+  unsigned long long moves = lip_wall_moves;
+  close_interval(t);
+  closed = 1;
+  if (replay) {
+    if (memcmp(kept, avg, size) || t != kept_t || steps != kept_steps) {
+      printLog("! lip_sync: rows %d..%d: the repeated trial differs from the accepted one\n", first_row, have); QUIT_PLUTO(1);
+    }
+    return 0;
+  }
+#ifdef PARALLEL
+  MPI_Allreduce(&lip_wall_moves, &moves, 1, MPI_UNSIGNED_LONG_LONG, MPI_SUM, MPI_COMM_WORLD);
+#endif
+  double T[3] = {lip_src.t[have], t_from, t_to}, D[rows_in], R[rows_in];
+  if (prank == 0) code = lip_sync_send_trial(have, first_row, trial, moves, nc, steps, T, r_SI, avg, &lip_src, &again, D, R);
+  stop_on(code, have);
+#ifdef PARALLEL
+  MPI_Bcast(&again, 1, MPI_INT, 0, MPI_COMM_WORLD);
+#endif
+  if (again) { for (int k = 0, a = first_row; k < rows_in; k++) share_row(a + k, D[k], R[k]); trial++; }
+  else {
+    if (kept == NULL) kept = malloc(size);
+    memcpy(kept, avg, size); kept_t = t; kept_steps = steps;
+  }
+  return again;
 }
 
 void lip_sync_book(int what, int i, double value)
@@ -166,7 +237,7 @@ void lip_sync_sample(const double *trans, const double *pw, Grid *grid, double d
   }
   weight += dt; steps++;
   double end = lip_src.t[lip_src.nt - 1], t1 = (g_time + dt) * LIP_TIME_SI;
-  if (have == lip_src.nt - 1 && t1 >= end * (1.0 - 1.0e-9)) {   /* last step: close the ledgers */
+  if (!rollback && have == lip_src.nt - 1 && t1 >= end * (1.0 - 1.0e-9)) {   /* last step: close the ledgers */
     close_interval(t1);
     exchange(SYNC_FINAL, have, 0);
   }

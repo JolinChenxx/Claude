@@ -32,6 +32,7 @@ source used in a step:     linear between rows n-1 and n; PE as cumulative diffe
 - **Checks.** One invalid sample stops the run before averaging. The server verifies that intervals are contiguous and positive, row
   times, step counts, column tiling (each column has one owner) and radii. A repeated mean is marked `held`. Sends and receives time out.
 - **Failure.** Unreceived rows are NaN. Socket errors, NaN, out-of-range feedback, a wholly solid column or a wrong row stop all ranks. No restart.
+- **`rollback 1`** (off by default): the iteration inside each interval, docs/SYNC_ROLLBACK.md.
 - **Output** in `source/`: the files of build.py with the feedback actually used; `sync_ledger.csv` (per interval); `sync_rings.npz` (per
   row and ring: transfer, settlement, over-cap energy available, veto, retained energy); `sync_journal.bin` (every message);
   `crater_knots.bin`. In `run/`: `gasbins.bin`, 0.5 ns bin means of pre-source pressure and transmission per column with exact step

@@ -28,6 +28,9 @@ double lip_wall_time(void);
 void lip_restore_wall(double applied_time, Grid *grid);
 void lip_checkpoint(const char *dir, int restore, Grid *grid);
 int    lip_wall_face(int dir, int i, Grid *grid);            /* v1x4: conduction face touching a wall (tc_flux.c) */
+void lip_glue_state(int restore);      /* rollback inside a coupling interval: save, or bring back */
+void lip_wall_state(int restore);
+extern unsigned long long lip_wall_moves;                   /* signature of the wall cells turned solid or open since it was set to 0 */
 void   lip_analysis(const Data *d, Grid *grid);
 double lip_uservar(const char *name, int k, int j, int i);
 double lip_kappa_SI(double *v);                         /* W/m/K from opt.bin "kappa" */

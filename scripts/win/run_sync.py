@@ -1,7 +1,7 @@
 """Launch one step-synchronous PLUTO run, or one of its gates, from an archived run directory (docs/SYNC_COUPLING.md).
 
     python scripts/win/run_sync.py --mode S1|S2|S0|live|G1|G2|replay --archive <it15 dir> --exe <pluto.exe> --out <new dir>
-           [--procs 16] [--tstop 800] [--dt-ns 0.05] [--wall-heat] [--knight-settle] [--from <S1 dir>] [--mpiexec <path>]
+           [--procs 16] [--tstop 800] [--dt-ns 0.05] [--wall-heat] [--knight-settle] [--rollback] [--from <S1 dir>] [--mpiexec <path>]
 
 S1, S2, S0: the registered members (PREREG_v0 SYNC-1): live with knight_settle; 0.05, 0.025 and 0.05 ns; S0 on the build
 without the conduction fix.
@@ -10,6 +10,7 @@ G2:   no sync.txt, the archived source and crater tables (table-driven run).
 G1:   the server replays the archived feedback; the archived crater.txt sets the geometry.
 G1 and G2 must reproduce the archived budget.csv byte for byte: the header and every record before --tstop, then one terminal record.
 replay: the source and crater knots recorded by the live run --from, without coupling (criterion 2 of SYNC-1).
+--rollback (S1, S2, live): every coupling interval is iterated (docs/SYNC_ROLLBACK.md); a two-cycle or the trial limit ends the run.
 A live run passes on its ledgers (scripts/score_sync.py), not on its exit codes. All modes but G1 and G2 record the 0.5 ns gas bins.
 """
 from __future__ import annotations
@@ -86,11 +87,14 @@ def main(argv=None):
     ap.add_argument("--dt-ns", type=float, default=None, help="coupling interval, live only (lag study)")
     ap.add_argument("--wall-heat", action="store_true", help="live only: return wall and condensation heat to the target")
     ap.add_argument("--knight-settle", action="store_true", help="live only: settle the Knight mass on the gas transfer (always on in S0, S1, S2)")
+    ap.add_argument("--rollback", action="store_true", help="S1, S2 and live only: iterate inside each coupling interval")
     ap.add_argument("--from", dest="source_run", type=Path, help="replay only: output directory of the live run")
     ap.add_argument("--mpiexec", default="C:/Program Files/Microsoft MPI/Bin/mpiexec.exe", help="'' runs a serial executable")
     a = ap.parse_args(argv)
     if a.mode != "live" and (a.dt_ns or a.wall_heat or a.knight_settle):
         ap.error("--dt-ns, --wall-heat and --knight-settle apply to --mode live only")
+    if a.rollback and (a.mode not in ("S1", "S2", "live") or a.wall_heat):
+        ap.error("--rollback applies to S1, S2 and live, without --wall-heat")
     if (a.mode == "replay") != (a.source_run is not None):
         ap.error("--mode replay and --from go together")
     fixed = check_build(a.exe)
@@ -125,7 +129,7 @@ def main(argv=None):
     if extra:
         raise SystemExit(f"archived lip_tables holds files this launcher does not know: {extra}")
     man = {"mode": name, "conduction_fix": fixed, "archive": str(a.archive), "case": str(a.case), "tstop_ns": tstop, "procs": a.procs, "dt_ns": a.dt_ns,
-           "wall_heat": a.wall_heat, "knight_settle": a.knight_settle, "from": str(a.source_run) if a.source_run else None,
+           "wall_heat": a.wall_heat, "knight_settle": a.knight_settle, "rollback": a.rollback, "from": str(a.source_run) if a.source_run else None,
            "registry_matches_archive": meta["registry_sha256"] == P.registry_hash(),   # False also for other line endings
            "exe_sha256": sha(a.exe), "archived_ini_sha256": sha(a.archive / "pluto.ini"),
            "commit": subprocess.run([r"C:\\Users\\jun\\AppData\\Local\\CodexTaskTools\\MinGit-2.56.1\\cmd\\git.exe", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(), "inputs": {}}
@@ -168,7 +172,7 @@ def main(argv=None):
                 if srv.poll() is not None:
                     raise SystemExit(f"target server ended early (rc {srv.returncode}): see server.log")
                 time.sleep(0.2)
-            keys = {**json.loads(pf.read_text()), "wall_heat": int(a.wall_heat), "knight_settle": int(a.knight_settle), "crater_table": int(a.mode == "G1")}
+            keys = {**json.loads(pf.read_text()), "wall_heat": int(a.wall_heat), "knight_settle": int(a.knight_settle), "crater_table": int(a.mode == "G1"), **({"rollback": 1} if a.rollback else {})}
             (tab / "sync.txt").write_text("".join(f"{k} {v!r}\n" for k, v in keys.items()))
             man["inputs"]["sync.txt"] = keys
         cmd = ([a.mpiexec, "-n", str(a.procs), str(a.exe), "-dec", str(a.procs), "1"] if a.mpiexec else [str(a.exe)])

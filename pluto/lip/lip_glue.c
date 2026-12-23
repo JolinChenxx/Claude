@@ -13,6 +13,7 @@
  * transmission I_surf/I_top(t, r) is appended to surftrans_<rank>.txt for the Picard iteration. */
 #include "lip_glue.h"
 #include "lip_sync.h"
+#include "lip_rollback.h"
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
@@ -905,6 +906,27 @@ void lip_checkpoint(const char *dir, int restore, Grid *grid)
   checkpoint_values(fp, par_m0, np_par, restore, 1);
   checkpoint_values(fp, par_m, np_par, restore, 1);
   if (prank == 0 && fclose(fp)) { printLog("! closing lip checkpoint failed\n"); QUIT_PLUTO(1); }
+}
+
+void lip_glue_state(int restore)
+{
+  static void *c[24];
+  static int have_cells;
+  const size_t cells = sizeof(double) * NX2_TOT * NX1_TOT, col = sizeof(double) * NX1_TOT;
+  int n = 0;
+#define KEEP(x, size) lip_keep(&c[n++], x, size, restore)
+  KEEP(B, sizeof B); KEEP(B_bp, sizeof B_bp); KEEP(B_mom, sizeof B_mom); KEEP(B_cd, sizeof B_cd); KEEP(B_pe, sizeof B_pe);
+  KEEP(B_dr, sizeof B_dr); KEEP(B_bd, sizeof B_bd); KEEP(B_par, sizeof B_par); KEEP(&drop_done, sizeof drop_done);
+  KEEP(&np_par, sizeof np_par); KEEP(par_tL, sizeof par_tL); KEEP(par_m0, sizeof par_m0); KEEP(par_m, sizeof par_m);
+  if (!restore) have_cells = q_las != NULL;
+  if (have_cells) {   /* I_cell feeds the next step; the others are output fields of the last step */
+    KEEP(I_cell[0], cells); KEEP(Te_cell[0], cells); KEEP(T_cell[0], cells); KEEP(q_las[0], cells); KEEP(q_rad[0], cells);
+    KEEP(trans, col); KEEP(pw_cell, col);
+  } else if (q_las != NULL) {   /* back to a state before the first LipSource */
+    memset(I_cell[0], 0, cells); memset(Te_cell[0], 0, cells);
+    for (int i = 0; i < NX1_TOT; i++) pw_cell[i] = NAN;
+  }
+#undef KEEP
 }
 
 double lip_uservar(const char *name, int k, int j, int i)

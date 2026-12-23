@@ -20,4 +20,6 @@ are also regenerated automatically in every build's `build_provenance.json` (`sc
 | Src/States/plm_states.c | pluto/lip/plm_states.c | v1x4 (internal boundaries only): after reconstruction, the state on the solid side of every fluid/solid face is set to the exact mirror of the fluid-side state (normal velocity reversed), so the Riemann flux carries no mass, tracer or energy through a wall of any thickness. Without INTERNAL_BOUNDARY the file is the upstream one. |
 | Src/fluid_interface_boundary.c | pluto/lip/fluid_interface_boundary.c | v1x4: the mirror fill stops at the first fluid cell (upstream overwrote fluid cells behind walls thinner than NGHOST); the solid-left branch uses MAX(send,0) as intended (upstream MAX(sbeg,0)); the flag buffer is filled over the range the fill loops read. |
 
+| Src/main.c | pluto/lip/main.c | sync-rollback: three hooks around the step (docs/SYNC_ROLLBACK.md): bring the state back at the end of a coupling interval, hold the output of a trial, save the state. They do nothing unless `lip_tables/sync.txt` has `rollback 1`. |
+
 No file of the hydro core (Riemann solvers, time stepping, geometry, MPI) is modified. The two v1x4 reconstruction-side changes act only at internal-boundary faces.

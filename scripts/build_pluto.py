@@ -85,7 +85,7 @@ def main(argv=None):
                 replaced.append({"file": str(up.relative_to(pluto)), "local": f.name, "upstream_sha256": sha(up),
                                  "local_sha256": sha(f), "diff": diff})
     if (a.problem / "lip_sync.c").exists():   # step-synchronous coupling (sockets)
-        a.extra_obj += ["lip_sync.o", "lip_sync_io.o", "lip_gasbins.o"]
+        a.extra_obj += ["lip_sync.o", "lip_sync_io.o", "lip_gasbins.o"] + ["lip_rollback.o"] * (a.problem / "lip_rollback.c").exists()
     sep = ";" if a.platform == "windows" else ":"
     if a.platform == "windows":
         win = REPO / "third_party/pluto/windows"

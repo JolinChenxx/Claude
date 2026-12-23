@@ -26,14 +26,14 @@ typedef int sock_t;
 
 #define SYNC_TIMEOUT_S 600
 static sock_t sock = INVALID_SOCKET;
-enum { SYNC_OK, SYNC_CONNECT, SYNC_LINK, SYNC_MAGIC, SYNC_STATUS, SYNC_INDEX, SYNC_VALUE, SYNC_INPUT };
+enum { SYNC_OK, SYNC_CONNECT, SYNC_LINK, SYNC_MAGIC, SYNC_STATUS, SYNC_INDEX, SYNC_VALUE, SYNC_INPUT, SYNC_TWO_CYCLE, SYNC_TRIALS };
 
 const char *lip_sync_error(int code)
 {
   static const char *text[] = {"ok", "cannot connect to the target server", "connection lost or timed out", "bad reply header",
     "the target server reported an error (see its output)", "row index or table shape mismatch", "non-finite value in a reply",
-    "non-finite or negative feedback"};
-  return code >= 0 && code <= SYNC_INPUT ? text[code] : "unknown error";
+    "non-finite or negative feedback", "two-cycle inside the coupling interval", "trial limit reached inside the coupling interval"};
+  return code >= 0 && code <= SYNC_TRIALS ? text[code] : "unknown error";
 }
 
 static int put(const void *data, size_t n)
@@ -81,7 +81,7 @@ static int read_head(int32_t h[4])
   if (rc) return rc;
   if (memcmp(magic, "LIPSYNC1", 8)) return SYNC_MAGIC;
   if ((rc = get(h, 16))) return rc;
-  return h[0] ? SYNC_STATUS : SYNC_OK;
+  return h[0] == 2 ? SYNC_TWO_CYCLE : h[0] == 3 ? SYNC_TRIALS : h[0] ? SYNC_STATUS : SYNC_OK;
 }
 
 static int read_row(int n, LipSrcTable *s, double *D, double *R)
@@ -130,16 +130,36 @@ int lip_sync_hello(int port, int rows, double dt, int flags, LipSrcTable *s, dou
   return read_row(0, s, D, R);
 }
 
-int lip_sync_send(int type, int n, int nc, int steps, int held, const double t[3], const double *rc_, const double *v,
-                  LipSrcTable *s, double *D, double *R)
+static int put_request(int type, int n, int nc, int steps, int held, const double t[3], const double *rc_, const double *v, const LipSrcTable *s)
 {
-  int32_t m[5] = {type, n, nc, steps, held}, h[4];
+  int32_t m[5] = {type, n, nc, steps, held};
   int rc;
   if (n < 1 || n >= s->nt) return SYNC_INDEX;
   if (!finite_all(t, 3) || !finite_all(rc_, nc) || !finite_all(v, (size_t)SYNC_NV * nc)) return SYNC_INPUT;
   for (int k = 0; k < nc; k++) if (v[SYNC_TRANS * nc + k] < 0.0 || v[SYNC_PWALL * nc + k] < 0.0) return SYNC_INPUT;
-  if ((rc = put("LIPSYNC1", 8)) || (rc = put(m, sizeof m)) || (rc = put(t, 24)) || (rc = put(rc_, sizeof(double) * nc)) ||
-      (rc = put(v, sizeof(double) * SYNC_NV * nc)) || (rc = read_head(h))) return rc;
+  if ((rc = put("LIPSYNC1", 8)) || (rc = put(m, sizeof m)) || (rc = put(t, 24)) || (rc = put(rc_, sizeof(double) * nc))) return rc;
+  return put(v, sizeof(double) * SYNC_NV * nc);
+}
+
+int lip_sync_send_trial(int n, int first, int trial, unsigned long long moves, int nc, int steps, const double t[3], const double *rc_,
+                        const double *v, LipSrcTable *s, int *again, double *D, double *R)
+{
+  int32_t m[2] = {first, trial}, h[4], a;
+  int rc;
+  if ((rc = put_request(SYNC_TRIAL, n, nc, steps, 0, t, rc_, v, s)) || (rc = put(m, sizeof m)) || (rc = put(&moves, 8)) || (rc = read_head(h)) ||
+      (rc = get(&a, 4))) return rc;
+  if (h[1] != n || h[2] != s->nr || h[3] != s->nf) return SYNC_INDEX;
+  *again = a;
+  for (int k = 0; a && k <= n - first; k++) if ((rc = read_row(first + k, s, D + k, R + k))) return rc;
+  return SYNC_OK;
+}
+
+int lip_sync_send(int type, int n, int nc, int steps, int held, const double t[3], const double *rc_, const double *v,
+                  LipSrcTable *s, double *D, double *R)
+{
+  int32_t h[4];
+  int rc;
+  if ((rc = put_request(type, n, nc, steps, held, t, rc_, v, s)) || (rc = read_head(h))) return rc;
   if (h[1] != n || h[2] != s->nr || h[3] != s->nf) return SYNC_INDEX;
   return type == SYNC_FINAL ? SYNC_OK : read_row(n, s, D, R);
 }

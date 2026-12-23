@@ -2,6 +2,7 @@
  * index, t0, t1 [ns], covered time [ns], solver steps touching the bin, trans[nc], p[nc] [Pa]. The means are sums of
  * sample x overlap divided by the length of the bin; the last bin is closed at tstop. */
 #include "lip_gasbins.h"
+#include "lip_rollback.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -35,10 +36,22 @@ void lip_check_samples(const double *trans, const double *pw, Grid *grid)
   }
 }
 
+static double *acc = NULL, *sum, width, cover;   /* {trans[nc], p[nc]}: overlap sums of the open bin */
+static int nc, shift, bin, steps;
+
+void lip_gasbins_state(int restore)
+{
+  static void *c[4];
+  static int have_bins;
+  if (!restore) have_bins = acc != NULL;
+  if (have_bins) {
+    lip_keep(&c[0], acc, 2 * nc * sizeof(double), restore); lip_keep(&c[1], &cover, sizeof cover, restore);
+    lip_keep(&c[2], &bin, sizeof bin, restore); lip_keep(&c[3], &steps, sizeof steps, restore);
+  } else if (acc != NULL) { memset(acc, 0, 2 * nc * sizeof(double)); cover = 0.0; bin = steps = 0; }
+}
+
 void lip_gasbins_step(const double *trans, const double *pw, Grid *grid, double dt)
 {
-  static double *acc = NULL, *sum, width, cover;   /* {trans[nc], p[nc]}: overlap sums of the open bin */
-  static int nc, shift, bin, steps;
   int i;
   FILE *fp;
   if (acc == NULL) {
@@ -72,7 +85,8 @@ void lip_gasbins_step(const double *trans, const double *pw, Grid *grid, double 
 #ifdef PARALLEL
       MPI_Allreduce(acc, sum, 2 * nc, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
 #endif
-      if (prank == 0) {
+      if (lip_rollback_quiet()) lip_rollback_due();
+      else if (prank == 0) {
         double head[5] = {bin, bin * width, last && end < edge ? end : edge, cover, steps};
         for (i = 0; i < 2 * nc; i++) sum[i] /= head[2] - head[1];
         fp = fopen("gasbins.bin", "ab");

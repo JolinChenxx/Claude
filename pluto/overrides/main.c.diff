@@ -1,0 +1,43 @@
+--- Src/main.c
++++ main.c
+@@ -31,6 +31,7 @@
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
+ #include "globals.h"
++#include "lip_rollback.h"   /* lipsim: iteration inside a coupling interval; the hooks do nothing without it */
+ 
+ #ifndef SHOW_TIME_STEPS
+   #define SHOW_TIME_STEPS  NO  /* Show time steps due to different processes */
+@@ -161,7 +162,8 @@
+    ===================================================================== */
+ 
+   LogFileFlush();
+-  while (!last_step){
++  while (!last_step || lip_rollback_end(&data, &Dts, grd, &first_step, &last_step)){
++    int lip_write;
+ 
+     #if SHOW_TIMING
+     clock_beg = clock();
+@@ -181,6 +183,8 @@
+       last_step = 1;
+     }
+ 
++    lip_write = lip_rollback_step(&data, &Dts, &runtime, grd, &first_step, &last_step);
++
+   /* ------------------------------------------------------
+      1b. Update log file
+      ------------------------------------------------------ */
+@@ -193,10 +197,12 @@
+      1c. Check if it's time to write or perform analysis
+      ---------------------------------------------------- */
+ 
+-    if (!first_step && cmd_line.write) {
++    if (lip_write && !first_step && cmd_line.write) {
+       if (!last_step) CheckForOutput  (&data, &runtime, tbeg, grd);
+       CheckForAnalysis(&data, &runtime, grd);
+     }
++
++    lip_rollback_open(&data, &Dts, grd, &first_step, &last_step);
+ 
+   /* ----------------------------------------------------
+      1d. Advance solution array by a single time step

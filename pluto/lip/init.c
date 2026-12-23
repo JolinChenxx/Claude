@@ -1,5 +1,6 @@
 /* init.c -- lipsim v0: ambient air at rest; physics in LipSource (split_source.c). */
 #include "lip_sync.h"
+#include "lip_rollback.h"
 
 static double rho_amb = -1.0;
 
@@ -130,13 +131,14 @@ static double t_wall = -1.0;
 double lip_wall_time(void) { return t_wall < 0.0 ? g_time : t_wall; }
 int lip_solid_ij(Grid *grid, int i, int j) { return solid_w(grid->x[IDIR][i], grid->dx[IDIR][i], grid->x[JDIR][j], t_wall < 0.0 ? g_time : t_wall); }
 
+static double geom_t = -1.0e300;   /* time of the geometry cached in solid_w */
 static int solid_w(double r, double dr, double z, double t_ns)
 {
   if (g_inputParam[CROWN_ON] < 0.5) return 0;
   /* geometry at t_ns, cached (called per cell and per conduction face) */
-  static double tc = -1.0e300, D, Rc, W, H;
-  if (t_ns != tc) {
-    tc = t_ns;
+  static double D, Rc, W, H;
+  if (t_ns != geom_t) {
+    geom_t = t_ns;
     D = g_inputParam[CRATER_D]; Rc = g_inputParam[CRATER_R]; W = g_inputParam[CROWN_W];
     if (crater_dyn()) { crater_geom(t_ns, &D, &Rc); W = D; }
     H = (g_inputParam[CROWN_TB] > 0.0 && t_ns >= g_inputParam[CROWN_TB]) ? 0.0 : crown_height(t_ns);  /* v1x2 breakup */
@@ -176,9 +178,11 @@ int lip_wall_face(int dir, int i, Grid *grid)
  * A released cell keeps its ambient air. The old mask identifies transitions even if Boundary
  * and LipSource see different geometries at the same g_time. */
 static unsigned char **solid_prev = NULL;
+static int mask_known = 0;   /* 0 until solid_prev holds a mask */
 double lip_wall_pushed[3] = {0.0, 0.0, 0.0};   /* mass, Cu mass, total energy handed over (code units x 2pi-free volume) */
 
 double lip_wall_unplaced[NVAR];  /* conserved densities integrated over code volume (without 2pi) */
+unsigned long long lip_wall_moves;
 double lip_wall_refill[2];  /* ambient mass and internal energy added on release, in SI */
 
 void lip_restore_wall(double applied_time, Grid *grid)
@@ -187,15 +191,38 @@ void lip_restore_wall(double applied_time, Grid *grid)
   t_wall = applied_time;
   if (g_inputParam[CROWN_ON] < 0.5) return;
   if (solid_prev == NULL) solid_prev = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
+  mask_known = 1;
   ITOT_LOOP(i) JTOT_LOOP(j) solid_prev[j][i] = (unsigned char)lip_solid_ij(grid, i, j);
+}
+
+void lip_wall_state(int restore)
+{
+  static void *c[6];
+  lip_keep(&c[0], &t_wall, sizeof t_wall, restore);
+  lip_keep(&c[1], lip_wall_pushed, sizeof lip_wall_pushed, restore);
+  lip_keep(&c[2], lip_wall_unplaced, sizeof lip_wall_unplaced, restore);
+  lip_keep(&c[3], lip_wall_refill, sizeof lip_wall_refill, restore);
+  lip_keep(&c[4], &mask_known, sizeof mask_known, restore);
+  if (mask_known) lip_keep(&c[5], solid_prev[0], (size_t)NX2_TOT * NX1_TOT, restore);
+  lip_wall_moves = 0;
+  geom_t = -1.0e300;   /* the same time can belong to another D(t), R(t) in the next trial */
+}
+
+/* order-independent over cells and ranks */
+static unsigned long long move_key(Grid *grid, int i, int j, int solid)
+{
+  unsigned long long x = 2ULL * ((unsigned long long)(i + grid->beg[IDIR] - grid->gbeg[IDIR]) * 1000003ULL + j) + solid + 1;   /* math (splitmix64) */
+  x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL; x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+  return x ^ (x >> 31);
 }
 
 static void wall_update(const Data *d, Grid *grid)
 {
-  int first = solid_prev == NULL;
+  int first = !mask_known;
   int i, j, k = 0, nv;
   double v0[NVAR];
-  if (first) solid_prev = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
+  if (solid_prev == NULL) solid_prev = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
+  mask_known = 1;
   TOT_LOOP(k, j, i) {
     int s = lip_solid_ij(grid, i, j);
     if (s && !first && !solid_prev[j][i] && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND) {
@@ -232,6 +259,7 @@ static void wall_update(const Data *d, Grid *grid)
       lip_wall_refill[0] += mass;
       lip_wall_refill[1] += mass * lip_eos_e(&lip_eos, rho, lip_T_from_prim(v0), 0.0);
     }
+    if (!first && s != solid_prev[j][i] && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND) lip_wall_moves += move_key(grid, i, j, s);
     solid_prev[j][i] = (unsigned char)s;
     if (s) {
       d->flag[k][j][i] |= FLAG_INTERNAL_BOUNDARY;
