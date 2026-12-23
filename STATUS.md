@@ -1,3 +1,8 @@
+## 2026-12-24 01:07 +08 | SYNC_1223
+- Third G3 diagnostic finished at 60 ns and passed the FINAL check. Pressure difference 0.11089 against 0.0125 ns, observed order 0.822. Report pushed.
+- S1/S2 and W-lo/W-hi 60 ns checkpoints pushed. S0 is running at about 46 ns. All five 800 ns members continue in Task Scheduler.
+- Pending S0 at 60 ns, then 200/400 ns checkpoints and paper exports at completion. Routine cards deferred to the user-directed work.
+
 ## 2026-12-24 00:17 +08 | SYNC_1223
 - W-off passed. W-lo and W-hi are both running beyond 40 ns. S1/S2 are above 45 ns, S0 above 25 ns, and the 0.0125 ns diagnostic above 45 ns.
 - C1 paper frames, selected fields and the byte-exact it15 budget were pushed. The recent host CPU samples after S0 launch peaked at 63.05%.
