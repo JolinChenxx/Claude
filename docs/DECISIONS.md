@@ -2625,3 +2625,11 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - The registered defocus of the low series stays 0 µm. The 150 µm row (approximate value if the whole width of the 10 ns experimental frame, σx = 32.8 µm, came from defocus; limited by saturation and masking, so not a rigorous bound) and the 500 µm row (high-fluence setting) are illustrations added after the fact. They change no metric and are not a new calibration.
 - astra 1222-G: GO-WITH-FIXES, wording only; both images reproduced, no re-render. Wording applied, release cleared.
 - astra 1222-F: NO-GO for the 46 ns two-way gates. T119 Step 4 still lacks the independent late-source operand check with an active energy limiter (sent to Codex, verification only). A1b is a diagnostic, not the extended-table reference; A2 stays provisional.
+
+## 2026-12-23 16:45 +08:00: project moves to the manuscript phase; readiness audit
+
+- The user reports that the supervisor considers the present results sufficient. Next phase: organise data and physics, prepare the manuscript. The user asked for a screening of the whole project.
+- Audit: docs/PAPER_READINESS_AUDIT_1223.md; independent review astra 1223-A agrees (GO for writing, fixes before submission).
+- The 28 ns clock offset stays frozen. The paper must state that it was fitted to the Fig. 3d shock series; the late subset (exp ≥ 150 ns) is a robustness diagnostic (0.019 at 28 ns, 0.033 without a shift).
+- No new simulation was started. F_L13_mC continues in WSL.
+- GPT work runs on the AA account until the CJ quota resets (2026-12-27 05:58).
