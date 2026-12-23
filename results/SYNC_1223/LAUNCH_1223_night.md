@@ -40,3 +40,16 @@ D: had 1,669,386,461,184 bytes free before S1/S2 admission. Estimated 3.3 GB eac
 | SYNC_1223_S2_TDM51 | D:/sim_runs/SYNC_1223/S2_TDM51 | 79840 | 69932 | 2026-12-23T23:28:20, projected 2026-12-24T20:35:52 |
 
 The estimates extrapolate the respective G3 average rates of 38.96 and 37.87 ns/h. Full rank PID sets are in S1_S2_launch_1223.json.
+
+## W-off terminal verdict and W production pair
+
+W-off stopped normally at 60 ns with all 16 ranks done. It matched C1 byte-for-byte on the header and 121 pre-clipping budget records through 59.99857 ns, all 22,560 transmission records before 60 ns across 16 ranks, and all 24 common binary fields through 57.49952 ns. PLUTO used ordinal 24 for the clipped 60 ns endpoint in W-off and for the 59.99857 ns output in C1. That ordinal is outside the common binary comparison. W_preflight.json records counts, endpoints, each input and side-table hash, and the two registered alpha values.
+
+Both W members started with build f7a530dd under the one-shot tasks below. D: had 1,669,097,873,408 bytes free for the estimated 6.6 GB pair. The host CPU samples were 34%, 35% and 33%. The admission reservation including all visible PLUTO and LAMMPS ranks, sync servers and the W pair was 85.94%. S0 waits for capacity after that admission.
+
+| Task | Output | MPI PID | Start UTC+8 | Rough finish UTC+8 |
+|---|---|---:|---|---|
+| SYNC_1223_C1W_lo | D:/sim_runs/SYNC_1223/C1W_lo | 39752 | Dec 23 23:55:18 | Dec 24 10:10 |
+| SYNC_1223_C1W_hi | D:/sim_runs/SYNC_1223/C1W_hi | 58728 | Dec 23 23:55:20 | Dec 24 10:10 |
+
+The estimates use W-off's 60 ns in about 46 minutes and will change with solver rate. W_pair_launched.json records the full rank PID sets.
