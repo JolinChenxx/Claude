@@ -1,6 +1,6 @@
 # 23 December night runs
 
-S1, S2 and S0 are held after both G1 shutdown checks failed. Both G3 Task Scheduler jobs have returned to Ready. Their output files remain unopened.
+S1, S2 and S0 are held. Both G1 endings pass the registered rule. Both G3 endings also pass, and the frozen G3 scorer fails the S1/S2 manifest labels against its required live mode. See G3.md for the raw and adjudicated results.
 
 ## W-off admission
 
@@ -17,3 +17,7 @@ The first folder, D:/sim_runs/SYNC_1223/C1W_off, is preserved. A PowerShell repl
 | SYNC_1223_C1W_off_60 | D:/sim_runs/SYNC_1223/C1W_off_60 | 59052 | 31524, 38588, 38872, 39800, 42396, 42776, 43248, 44392, 49528, 50848, 68428, 70860, 71744, 72584, 79740, 80160 | 23:08:23, projected 23:12 based on C1 initial progress |
 
 The three prelaunch samples peaked at 0.50% host CPU.
+
+## W-off progress
+
+At 23:21 UTC+8, W-off matched all 81 available budget data rows and 17 binary dumps through 39.99998 ns. The terminal comparison is pending. Both staged W variants match the ten C1 input hashes, with the registered side-table SHA-256 and alpha values 0.698 and 0.823. Neither variant has started.
