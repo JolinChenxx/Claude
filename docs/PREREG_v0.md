@@ -1858,3 +1858,5 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 - The same pair on E1, only after E1 has passed its gates.
 **Limits of the claim.** A partial correction and a sensitivity study until the kinetic benchmark of the specification passes. Both members are always reported together. Neither endpoint is chosen by the images. S1/S2 are not changed by it.
 **Reactive conduction K.** Held: no code before the collision data are complete. Estimated effort 4-8 person-weeks. It is stated as a known gap (air at 5-7 kK conducts 5-20 times too little).
+
+**W, correction of a citation (22:22 UTC+8, no W result exists).** The specification now cites Klett and Irey, Adv. Cryog. Eng. 14, 217-223 (1969), DOI 10.1007/978-1-4757-0549-2_27, and Lafferty Eqs. 1.183-1.185 for the jump. Values and equations are unchanged. New SHA-256 67f5cf52729d97dd307e3f95a4c021a71e7cb69372b9ffa9d38c583fa5855d13.
