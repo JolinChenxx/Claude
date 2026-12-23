@@ -28,7 +28,7 @@ Whole-machine CPU sampled at 21:13 UTC+8 (four samples, 2 s apart) averaged 0.21
 
 ## Compiler provenance and replacement gate queue
 
-Archived it15 was built with TDM GCC 5.1.0. The archived objects under D:/sim_tools/pluto_lip/build_v1x9/mpi record GCC: (tdm64-1) 5.1.0 in .rdata$zzz. The archived executable imports msvcrt.dll and msmpi.dll. The compiler recovered from the ANSYS v261 MinGW-5.1.0 installation identifies as the same TDM release (gcc.exe SHA-256 9f2de2efbadbea1f2a17e140e7c5c1dd8c97438b72c8042e62ee2c2592a85d24).
+Archived it15 was built with TDM GCC 5.1.0. The archived objects under D:/sim_tools/pluto_lip/build_v1x9/mpi record GCC: (tdm64-1) 5.1.0 in .rdata$zzz. The archived executable contains both GCC: (tdm64-1) 5.1.0 and GCC: (tdm64-1) 4.9.2 and imports msvcrt.dll and msmpi.dll. The rebuilt control executable contains both strings too. The recovered toolchain's crt2.o, libmingw32.a and libmingwex.a contain the 4.9.2 string. All 108 rebuilt PLUTO objects contain only the 5.1.0 string. The compiler recovered from the ANSYS v261 MinGW-5.1.0 installation identifies as the same TDM release (gcc.exe SHA-256 9f2de2efbadbea1f2a17e140e7c5c1dd8c97438b72c8042e62ee2c2592a85d24).
 
 The unmodified 91561f30 control built with that compiler in D:/sim_tools/SYNC_1223_tdm51/control matches all 108 archived object files byte for byte. Linking used the existing libmsmpi.a because GCC 5.1's linker rejected the current msmpi.lib. The linked control SHA-256 is 3b40a880248268aa0a823d69085bb732446f7a5446e0b88518311681e287a71f.
 

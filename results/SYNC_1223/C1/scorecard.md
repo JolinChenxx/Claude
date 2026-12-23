@@ -12,3 +12,5 @@ Band b, self-absorbed, strict C0 v3, high defocus (500 ?m), +28 ns offset and ex
 The early and late plume montages use the 29 archived high-fluence S4 intensity frames in data/exp/frames/high. Each row uses the full 81 x 84 camera grid at 10.72 um per pixel, a fixed 0-255 inferno scale and the same panel times. Panel annotations give sigma-z in um.
 
 The core table uses saved temperature at common dump times and an arithmetic mean over cells with Y_Cu >= 0.9. C1 was built with MSYS2 GCC 16.2.0 and the archived it15 executable was built with TDM GCC 5.1.0, so the comparison includes the toolchain change alongside the conduction fix.
+
+The emission-temperature series uses the C0 EOS inversion on the saved density, pressure and Cu fraction. The emission-weighted temperature is an intrinsic optically thin band-b diagnostic, weighted by cell volume times the line and continuum emissivity inside the 700 um imaging radius. It uses the C0 population tables, level dissolution and band-centre continuum. It does not apply ray attenuation or camera gain. The sample timestamps are the actual saved dump times.
