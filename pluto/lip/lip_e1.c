@@ -7,18 +7,22 @@
 #include <string.h>
 
 #define KNOT_EPS 1.0e-9            /* num: a step end this close to a knot (in units of the interval) is the knot */
-static int port, intervals, replay, dark;
+static int port, intervals, replay, dark, frozen;
 static double width;               /* ns */
 static LipSat sat;
 static int nr, nc, shift;          /* rings; global columns; local -> global column */
-static double shift_e, p_b, *ring_r, *ring_edge, *ring_area_;
+static double shift_e, p_b, *ring_r, *ring_edge;
 static double *pk = NULL;          /* packet[E1_NF][nr] of the interval under way */
 static double *geo_D, *geo_R;      /* um, knots 0..intervals */
 static int have = -1, cur = -1, closing = 1, finished, terminal;   /* committed knots; interval under way; it is complete */
 
-typedef struct { int n, *k; double *A, ext, all; } Column;         /* rings under a column, areas; ext: outside the target */
+typedef struct { int n, first; const int *k; const double *A; double ext, all; } Column;   /* its overlaps in the map; ext: area outside the target */
 static Column *cols;
 static double *acc, *sum;          /* receipts[E1_NQ][nr], open[nr], trans[nc], pressure[nc] */
+static LipE1Map map;               /* all columns and overlaps, the same on every rank */
+static double *seg, *seg_all;      /* records of the segments of the interval under way, layout of lip_e1_settle; own columns, all */
+static int seg_room, seg_w;        /* records allocated; doubles per record */
+static double *p_frozen;           /* test builds: prescribed column pressure, Pa */
 static double *ring_total;         /* cumulative receipts, rank 0 */
 static double covered, t_from;
 static LipE1Span span;
@@ -101,12 +105,13 @@ static void read_setup(void)
     else if (!strcmp(key, "dt_s")) width = v / LIP_TIME_SI;
     else if (!strcmp(key, "replay")) replay = v != 0.0;
     else if (!strcmp(key, "radiation_off")) dark = v != 0.0;
+    else if (!strcmp(key, "frozen_pressure")) frozen = v != 0.0;
     else { printLog("! lip_e1: unknown key %s in e1.txt\n", key); QUIT_PLUTO(1); }
   }
   if (!fp || !feof(fp) || intervals < 1 || !(width > 0.0) || (!replay && (port < 1 || port > 65535))) die("e1.txt needs: port, intervals, dt_s [replay]");
   fclose(fp);
 #ifndef LIP_TEST_HOOKS
-  if (dark) die("radiation_off is a test option; this is a production build");
+  if (dark || frozen) die("radiation_off and frozen_pressure are test options; this is a production build");
 #endif
   for (int k = 0; k < (int)(sizeof foreign / sizeof *foreign); k++) {   /* one source and one geometry only */
     snprintf(path, sizeof path, "lip_tables/%s", foreign[k]);
@@ -125,11 +130,31 @@ static void read_setup(void)
 void lip_e1_init(void)
 {
   const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;   /* registry k_B, A_Cu, amu */
-  int code = 0;
-  double head[2] = {0.0, 0.0};
   read_setup();
   sat.p0 = g_inputParam[P_AMB]; sat.Lv = g_inputParam[DROP_LV]; sat.Tb = g_inputParam[COND_TB]; sat.R = kB / mCu;
-  if (prank == 0) code = lip_e1_hello(port, replay, intervals, width * LIP_TIME_SI, &sat, &nr, &ring_r, &head[0], &head[1]);
+  geo_D = calloc(intervals + 1, sizeof(double)); geo_R = calloc(intervals + 1, sizeof(double));
+  lip_e1_dhfy = calloc(NMAX_POINT, sizeof(double));
+}
+
+/* The gas columns in m, the hello, and the overlaps of columns and rings, which both sides derive with the same operations. */
+static void connect_target(Grid *grid)
+{
+  int i, code = 0;
+  double head[2] = {0.0, 0.0}, *x, *edge, *area;
+  int *col, *ring;
+  if (map.nc > 0) return;
+  nc = map.nc = grid->np_int_glob[IDIR];
+  shift = grid->beg[IDIR] - grid->gbeg[IDIR] - IBEG;
+  map.x = x = malloc(nc * sizeof(double)); map.edge = edge = malloc((nc + 1) * sizeof(double));
+  for (i = 0; i < nc; i++) { x[i] = grid->x_glob[IDIR][grid->gbeg[IDIR] + i] * LIP_LEN_SI; edge[i] = grid->xl_glob[IDIR][grid->gbeg[IDIR] + i] * LIP_LEN_SI; }
+  edge[nc] = grid->xr_glob[IDIR][grid->gend[IDIR]] * LIP_LEN_SI;
+  double own[nc], all[nc];                             /* every column has one owner */
+  memset(own, 0, sizeof own);
+  IDOM_LOOP(i) own[i + shift] = 1.0;
+  total(own, all, nc);
+  for (i = 0; i < nc; i++) if (all[i] != 1.0) die("a gas column belongs to no rank or to several");
+
+  if (prank == 0) code = lip_e1_hello(port, replay, intervals, width * LIP_TIME_SI, &sat, &map, &nr, &ring_r, &head[0], &head[1]);
   stop_on(code);
 #ifdef PARALLEL
   MPI_Bcast(&nr, 1, MPI_INT, 0, MPI_COMM_WORLD);
@@ -137,18 +162,27 @@ void lip_e1_init(void)
   if (prank != 0) ring_r = malloc(nr * sizeof(double));
   share(head, 2); share(ring_r, nr);
   shift_e = head[0]; p_b = head[1];
-  ring_edge = malloc((nr + 1) * sizeof(double)); ring_area_ = malloc(nr * sizeof(double));
+  ring_edge = malloc((nr + 1) * sizeof(double));
   ring_edge[0] = 0.0;
   for (int k = 1; k < nr; k++) ring_edge[k] = 0.5 * (ring_r[k - 1] + ring_r[k]);
-  ring_edge[nr] = 1.5 * ring_r[nr - 1] - 0.5 * ring_r[nr - 2];
-  for (int k = 0; k < nr; k++) {
-    if (!(ring_edge[k + 1] > ring_edge[k])) die("ring centres are not increasing");
-    ring_area_[k] = CONST_PI * (ring_edge[k + 1] - ring_edge[k]) * (ring_edge[k + 1] + ring_edge[k]);
+  ring_edge[nr] = ring_r[nr - 1] + 0.5 * (ring_r[nr - 1] - ring_r[nr - 2]);
+  for (int k = 0; k < nr; k++) if (!(ring_edge[k + 1] > ring_edge[k])) die("ring centres are not increasing");
+  if (edge[nc] < ring_edge[nr]) die("target rings reach beyond the gas domain");
+  map.col = col = malloc((nc + nr) * sizeof(int)); map.ring = ring = malloc((nc + nr) * sizeof(int)); map.area = area = malloc((nc + nr) * sizeof(double));
+  for (i = 0; i < nc; i++) for (int k = 0; k < nr; k++) {
+    const double lo = fmax(edge[i], ring_edge[k]), hi = fmin(edge[i + 1], ring_edge[k + 1]);
+    if (hi > lo) { col[map.no] = i; ring[map.no] = k; area[map.no++] = CONST_PI * (hi - lo) * (hi + lo); }
   }
-  geo_D = calloc(intervals + 1, sizeof(double)); geo_R = calloc(intervals + 1, sizeof(double));
-  lip_e1_dhfy = calloc(NMAX_POINT, sizeof(double));
-  print("> lip_e1: %s, %d intervals of %g ns, %d rings to %g um, s = %.8g J/kg%s\n", replay ? "replay" : "live target",
-        intervals, width, nr, ring_edge[nr] * 1.0e6, shift_e, dark ? ", RADIATION OFF (test)" : "");
+  if (prank == 0) code = lip_e1_overlaps(&map);
+  stop_on(code);
+  if (frozen) {
+    FILE *fp = fopen("lip_tables/e1_pressure.txt", "r");
+    p_frozen = malloc(nc * sizeof(double));
+    for (i = 0; i < nc; i++) if (!fp || fscanf(fp, "%lf", &p_frozen[i]) != 1 || !(p_frozen[i] > 0.0)) die("e1_pressure.txt needs one pressure per column");
+    fclose(fp);
+  }
+  print("> lip_e1: %s, %d intervals of %g ns, %d rings to %g um, %d columns, %d overlaps, s = %.8g J/kg%s%s\n", replay ? "replay" : "live target",
+        intervals, width, nr, ring_edge[nr] * 1.0e6, nc, map.no, shift_e, dark ? ", RADIATION OFF (test)" : "", frozen ? ", PRESSURE PRESCRIBED (test)" : "");
 }
 
 int lip_e1_geom(double t, double *D, double *R)
@@ -164,26 +198,24 @@ int lip_e1_geom(double t, double *D, double *R)
 static void setup_columns(Grid *grid)
 {
   int i;
-  nc = grid->np_int_glob[IDIR];
-  shift = grid->beg[IDIR] - grid->gbeg[IDIR] - IBEG;
   acc = calloc((E1_NQ + 1) * nr + 2 * nc, sizeof(double)); sum = calloc((E1_NQ + 1) * nr + 2 * nc, sizeof(double));
   ring_total = calloc(E1_NQ * nr, sizeof(double));
   pk = calloc(E1_NF * nr, sizeof(double));
   cols = calloc(NX1_TOT, sizeof(Column));
-  if (grid->xr_glob[IDIR][grid->gend[IDIR]] * LIP_LEN_SI < ring_edge[nr]) die("target rings reach beyond the gas domain");
+  seg_w = 1 + 3 * nc + E1_SEG_NQ * map.no;
   IDOM_LOOP(i) {
     Column *c = &cols[i];
-    const double l = grid->xl[IDIR][i] * LIP_LEN_SI, r = grid->xr[IDIR][i] * LIP_LEN_SI;
-    c->k = malloc(nr * sizeof(int)); c->A = malloc(nr * sizeof(double));
+    const double l = map.edge[i + shift], r = map.edge[i + shift + 1], lo = fmax(l, ring_edge[nr]);
+    while (c->first < map.no && map.col[c->first] < i + shift) c->first++;
+    while (c->first + c->n < map.no && map.col[c->first + c->n] == i + shift) c->n++;
+    c->k = map.ring + c->first; c->A = map.area + c->first;
     c->all = CONST_PI * (r - l) * (r + l);
-    for (int k = 0; k < nr; k++) {
-      const double lo = fmax(l, ring_edge[k]), hi = fmin(r, ring_edge[k + 1]);
-      if (hi > lo) { c->k[c->n] = k; c->A[c->n++] = CONST_PI * (hi - lo) * (hi + lo); }
-    }
-    const double lo = fmax(l, ring_edge[nr]);
     c->ext = r > lo ? CONST_PI * (r - lo) * (r + lo) : 0.0;
   }
 }
+
+/* Record of segment m of this interval. */
+static double *record(int m) { return seg + (size_t)m * seg_w; }
 
 /* R1 map of an intensive column mean onto the rings: linear, even at the axis. */
 static double at_ring(const double *v, const double *rc, double r)
@@ -220,23 +252,27 @@ static void exchange(Grid *grid)
   int i, k, code = 0;
   const int last = cur == intervals - 1;
   const double t = (cur + 1) * width;
-  double geo[2] = {0.0, 0.0}, *open = acc + E1_NQ * nr;
-  static double *rc = NULL;
-  IDOM_LOOP(i) if (!lip_solid_ij(grid, i, JBEG)) for (k = 0; k < cols[i].n; k++) open[cols[i].k[k]] += cols[i].A[k];
+  double geo[2] = {0.0, 0.0}, *open = acc + E1_NQ * nr, mine[nc], now_open[nc];
+  memset(mine, 0, sizeof mine);
+  IDOM_LOOP(i) if (!lip_solid_ij(grid, i, JBEG)) {
+    mine[i + shift] = 1.0;
+    for (k = 0; k < cols[i].n; k++) open[cols[i].k[k]] += cols[i].A[k];
+  }
   total(acc, sum, (E1_NQ + 1) * nr + 2 * nc);
-  if (rc == NULL) {
-    rc = malloc(nc * sizeof(double));
-    for (i = 0; i < nc; i++) rc[i] = grid->x_glob[IDIR][grid->gbeg[IDIR] + i] * LIP_LEN_SI;
+  total(mine, now_open, nc);
+  for (k = 0; k < span.count; k++) {                   /* each entry has one owner; the duration is common */
+    if (prank != 0) record(k)[0] = 0.0;
+    total(record(k), seg_all + (size_t)k * seg_w, seg_w);
   }
   if (cur >= 0) {
     if (fabs(covered / width - 1.0) > 2.0 * KNOT_EPS) die("the segments do not cover the interval");
     double *tr = sum + (E1_NQ + 1) * nr, *pw = tr + nc;
     for (i = 0; i < 2 * nc; i++) tr[i] /= covered;
-    for (k = 0; k < nr; k++) { sum[E1_PMEAN * nr + k] = at_ring(pw, rc, ring_r[k]); sum[E1_TRANS * nr + k] = at_ring(tr, rc, ring_r[k]); }
+    for (k = 0; k < nr; k++) { sum[E1_PMEAN * nr + k] = at_ring(pw, map.x, ring_r[k]); sum[E1_TRANS * nr + k] = at_ring(tr, map.x, ring_r[k]); }
     for (k = 0; k < E1_PMEAN * nr; k++) ring_total[k] += sum[k];
   }
   span.from = t_from * LIP_TIME_SI; span.to = t * LIP_TIME_SI; span.covered = covered * LIP_TIME_SI;
-  if (prank == 0) code = lip_e1_settle(cur, last, nr, &span, sum, sum + E1_NQ * nr, pk, &geo[0], &geo[1]);
+  if (prank == 0) code = lip_e1_settle(cur, last, nr, &map, &span, sum, sum + E1_NQ * nr, now_open, seg_all, pk, &geo[0], &geo[1]);
   stop_on(code);
   share(geo, 2); share(pk, E1_NF * nr);
   have = cur + 1;
@@ -254,6 +290,7 @@ int lip_e1_segment(Grid *grid, double dt, double off, double *len)
 {
   if (acc == NULL) {
     if (g_time != 0.0 || g_stepNumber != 0) die("no restart");
+    connect_target(grid);
     setup_columns(grid);
   }
   if (closing) exchange(grid);
@@ -264,6 +301,12 @@ int lip_e1_segment(Grid *grid, double dt, double off, double *len)
   closing = end >= knot - KNOT_EPS * width;
   if (!(*len > 0.0)) die("empty segment");
   if (off == 0.0 || span.count == 0) span.steps++;
+  if (span.count == seg_room) {
+    seg_room = 2 * seg_room + 16;                      /* num */
+    seg = realloc(seg, (size_t)seg_room * seg_w * sizeof(double)); seg_all = realloc(seg_all, (size_t)seg_room * seg_w * sizeof(double));
+    if (!seg || !seg_all) die("no memory for the segment records");
+  }
+  memset(record(span.count), 0, seg_w * sizeof(double));
   span.count++;
   int i;
   IDOM_LOOP(i) if (lip_solid_ij(grid, i, JBEG)) for (int n = 0; n < cols[i].n; n++) {   /* offers on covered overlaps */
@@ -277,11 +320,15 @@ int lip_e1_segment(Grid *grid, double dt, double off, double *len)
 void lip_e1_sample(const double *trans, const double *pw, Grid *grid, double len)
 {
   int i;
-  double *tr = acc + (E1_NQ + 1) * nr, *p = tr + nc;
+  double *tr = acc + (E1_NQ + 1) * nr, *p = tr + nc, *rec = record(span.count - 1);
+  rec[0] = len * LIP_TIME_SI;
   IDOM_LOOP(i) {
-    tr[i + shift] += trans[i] * len; p[i + shift] += pw[i] * len;
-    if (!lip_solid_ij(grid, i, JBEG))
-      for (int n = 0; n < cols[i].n; n++) acc[E1_OPEN * nr + cols[i].k[n]] += cols[i].A[n] * len * LIP_TIME_SI;
+    const double pi = p_frozen ? p_frozen[i + shift] : pw[i];
+    tr[i + shift] += trans[i] * len; p[i + shift] += pi * len;
+    rec[1 + i + shift] = pi; rec[1 + nc + i + shift] = trans[i];
+    if (lip_solid_ij(grid, i, JBEG)) continue;
+    rec[1 + 2 * nc + i + shift] = 1.0;
+    for (int n = 0; n < cols[i].n; n++) acc[E1_OPEN * nr + cols[i].k[n]] += cols[i].A[n] * len * LIP_TIME_SI;
   }
   covered += len;
   if (closing && cur == intervals - 1) exchange(grid);   /* the last interval is settled like any other, there is no tail */
@@ -323,8 +370,11 @@ static double wall_temperature(const LipE1Cell *c, int n, const double *G, const
   return 0.5 * (lo + hi);
 }
 
-void lip_e1_surface(const LipE1Cell *c, LipE1Cons *u, LipE1Sum *s)
+void lip_e1_surface(const LipE1Cell *cell, LipE1Cons *u, LipE1Sum *s)
 {
+  LipE1Cell state = *cell;
+  const LipE1Cell *c = &state;
+  if (p_frozen) state.p = p_frozen[c->i + shift];
   const Column *col = &cols[c->i];
   const int n = col->n;
   const double Tamb = g_inputParam[T_AMB];
@@ -338,6 +388,7 @@ void lip_e1_surface(const LipE1Cell *c, LipE1Cons *u, LipE1Sum *s)
     C[k] = 0.0;
   }
 #define RING(q, k, v) acc[(q) * nr + col->k[k]] += (v)
+#define SEG(q, k, v) record(span.count - 1)[1 + 3 * nc + (q) * map.no + col->first + (k)] = (v)
 
   /* signed wall heat, one implicit gas temperature and one energy limit per column */
   const double Tn = wall_temperature(c, n + 1, G, Ts);
@@ -350,7 +401,7 @@ void lip_e1_surface(const LipE1Cell *c, LipE1Cons *u, LipE1Sum *s)
   for (int k = 0; k <= n; k++) {
     const double W = -G[k] * (Ts[k] - Tn) * keep;      /* J, positive gas -> wall */
     u->E -= W / c->V; s->W_J += W;
-    if (k < n) { RING(E1_W_J, k, W); led[W_J] += W; } else led[X_W_J] += W;
+    if (k < n) { RING(E1_W_J, k, W); SEG(E1_SEG_W, k, W); led[W_J] += W; } else led[X_W_J] += W;
   }
 
   /* Knight evaporation and phase explosion: mass and total enthalpy, no momentum (stationary support) */
@@ -408,9 +459,11 @@ void lip_e1_surface(const LipE1Cell *c, LipE1Cons *u, LipE1Sum *s)
     s->C_kg += dm; s->C_J += dm * b;
     if (k < n) {
       RING(E1_C_KG, k, dm); RING(E1_C_J, k, dm * b); RING(E1_C_KIN, k, dm * kin);
+      SEG(E1_SEG_CKG, k, dm); SEG(E1_SEG_CJ, k, dm * b); SEG(E1_SEG_CKIN, k, dm * kin);
       led[C_kg] += dm; led[C_J] += dm * b; led[C_kin_J] += dm * kin;
     } else { led[X_C_kg] += dm; led[X_C_J] += dm * b; led[X_C_kin_J] += dm * kin; }
   }
+#undef SEG
 #undef RING
 }
 
@@ -546,6 +599,7 @@ void lip_e1_analysis(const Data *d, Grid *grid, const LipE1Own *own)
     STATE(X) OWN(X) WALLS(X) LEDGER(X) DERIVED(X);
 #undef X
   double x[NVAL], g[NVAL], tot[3] = {0.0, 0.0, 0.0}, w[3];
+  connect_target(grid);
   int i, j, k = 0, nv;
   const double vol = FULL * pow(LIP_LEN_SI, 3);
   DOM_LOOP(k, j, i) {

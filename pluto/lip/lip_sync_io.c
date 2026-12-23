@@ -153,40 +153,6 @@ int lip_sync_send(int type, int n, int nc, int steps, int held, const double t[3
 }
 
 /* ------------------------------------------------------------- E1 */
-static FILE *sent, *served;   /* records; served is the source of the replies in a replay */
-static int replaying;
-
-static int e1_put(const void *data, size_t n)
-{
-  if (fwrite(data, 1, n, sent) != n) return SYNC_FILE;
-  return replaying ? SYNC_OK : put(data, n);
-}
-
-static int e1_get(void *data, size_t n)
-{
-  int rc;
-  if (replaying) return fread(data, 1, n, served) == n ? SYNC_OK : SYNC_LINK;
-  if ((rc = get(data, n))) return rc;
-  return fwrite(data, 1, n, served) == n ? SYNC_OK : SYNC_FILE;
-}
-
-static int e1_head(int type, int n, int count)
-{
-  int32_t m[4] = {type, n, count, E1_VERSION};
-  int rc = e1_put("LIPSYNE1", 8);
-  return rc ? rc : e1_put(m, sizeof m);
-}
-
-static int e1_reply(int n, int32_t h[4])
-{
-  char magic[8];
-  int rc = fflush(sent) ? SYNC_FILE : e1_get(magic, 8);
-  if (rc) return rc;
-  if (memcmp(magic, "LIPSYNE1", 8)) return SYNC_MAGIC;
-  if ((rc = e1_get(h, 16))) return rc;
-  return h[0] ? SYNC_STATUS : h[1] != n ? SYNC_INDEX : SYNC_OK;
-}
-
 #define ROT(x, n) (((x) >> (n)) | ((x) << (32 - (n))))
 static void sha_block(uint32_t h[8], const unsigned char *p)
 {
@@ -211,28 +177,92 @@ static void sha_block(uint32_t h[8], const unsigned char *p)
   for (int i = 0; i < 8; i++) h[i] += v[i];
 }
 
+typedef struct { uint32_t h[8]; uint64_t bytes; unsigned char b[64]; } Sha;
+
+static void sha_start(Sha *s)
+{
+  static const uint32_t h[8] = {0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
+  memcpy(s->h, h, sizeof h);
+  s->bytes = 0;
+}
+
+static void sha_add(Sha *s, const void *data, size_t n)
+{
+  const unsigned char *p = data;
+  while (n > 0) {
+    size_t at = s->bytes % 64, k = 64 - at < n ? 64 - at : n;
+    memcpy(s->b + at, p, k);
+    s->bytes += k; p += k; n -= k;
+    if (at + k == 64) sha_block(s->h, s->b);
+  }
+}
+
+static void sha_end(Sha s, unsigned char out[32])   /* by value: the stream may go on */
+{
+  static const unsigned char pad[64] = {0x80};
+  unsigned char len[8];
+  const uint64_t bits = 8 * s.bytes;
+  for (int i = 0; i < 8; i++) len[7 - i] = (unsigned char)(bits >> 8 * i);
+  sha_add(&s, pad, 1 + (119 - s.bytes % 64) % 64);
+  sha_add(&s, len, 8);
+  for (int i = 0; i < 32; i++) out[i] = (unsigned char)(s.h[i / 4] >> (24 - 8 * (i % 4)));
+}
+
 static int file_sha256(const char *path, unsigned char out[32])
 {
-  uint32_t h[8] = {0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
-  unsigned char b[128];
-  uint64_t bits = 0;
+  unsigned char b[4096];
   size_t n;
+  Sha s;
   FILE *fp = fopen(path, "rb");
   if (!fp) return SYNC_FILE;
-  while ((n = fread(b, 1, 64, fp)) == 64) { sha_block(h, b); bits += 512; }
-  if (ferror(fp)) { fclose(fp); return SYNC_FILE; }
+  sha_start(&s);
+  while ((n = fread(b, 1, sizeof b, fp)) > 0) sha_add(&s, b, n);
+  const int bad = ferror(fp);
   fclose(fp);
-  bits += 8 * n;
-  size_t end = n < 56 ? 64 : 128;
-  b[n] = 0x80;
-  memset(b + n + 1, 0, end - n - 1);
-  for (int i = 0; i < 8; i++) b[end - 1 - i] = (unsigned char)(bits >> 8 * i);
-  for (size_t k = 0; k < end; k += 64) sha_block(h, b + k);
-  for (int i = 0; i < 32; i++) out[i] = (unsigned char)(h[i / 4] >> (24 - 8 * (i % 4)));
+  if (bad) return SYNC_FILE;
+  sha_end(s, out);
   return SYNC_OK;
 }
 
-int lip_e1_hello(int port, int replay, int intervals, double dt, const LipSat *sat, int *nr, double **r, double *s, double *p_b)
+static FILE *sent, *served;   /* records; served is the source of the replies in a replay */
+static int replaying;
+static Sha out_hash, in_hash;   /* of both streams, compared by the two sides at the end */
+
+static int e1_put(const void *data, size_t n)
+{
+  if (fwrite(data, 1, n, sent) != n) return SYNC_FILE;
+  sha_add(&out_hash, data, n);
+  return replaying ? SYNC_OK : put(data, n);
+}
+
+static int e1_get(void *data, size_t n)
+{
+  int rc;
+  if (replaying) { if (fread(data, 1, n, served) != n) return SYNC_LINK; }
+  else if ((rc = get(data, n))) return rc;
+  else if (fwrite(data, 1, n, served) != n) return SYNC_FILE;
+  sha_add(&in_hash, data, n);
+  return SYNC_OK;
+}
+
+static int e1_head(int type, int n, int count)
+{
+  int32_t m[4] = {type, n, count, E1_VERSION};
+  int rc = e1_put("LIPSYNE1", 8);
+  return rc ? rc : e1_put(m, sizeof m);
+}
+
+static int e1_reply(int n, int32_t h[4])
+{
+  char magic[8];
+  int rc = fflush(sent) ? SYNC_FILE : e1_get(magic, 8);
+  if (rc) return rc;
+  if (memcmp(magic, "LIPSYNE1", 8)) return SYNC_MAGIC;
+  if ((rc = e1_get(h, 16))) return rc;
+  return h[0] ? SYNC_STATUS : h[1] != n ? SYNC_INDEX : SYNC_OK;
+}
+
+int lip_e1_hello(int port, int replay, int intervals, double dt, const LipSat *sat, const LipE1Map *map, int *nr, double **r, double *s, double *p_b)
 {
   const double c[5] = {dt, sat->p0, sat->Lv, sat->Tb, sat->R};
   unsigned char sha[64], theirs[32];
@@ -241,11 +271,13 @@ int lip_e1_hello(int port, int replay, int intervals, double dt, const LipSat *s
   int rc;
   if ((rc = file_sha256("lip_tables/eos.bin", sha)) || (rc = file_sha256("lip_tables/opt.bin", sha + 32))) return rc;
   replaying = replay;
+  sha_start(&out_hash); sha_start(&in_hash);
   sent = fopen("e1_receipts.bin", "wb");
   served = replay ? fopen("lip_tables/e1_served.bin", "rb") : fopen("e1_served.bin", "wb");
   if (!sent || !served) return SYNC_FILE;
   if (!replay && (rc = open_link(port))) return rc;
-  if ((rc = e1_head(SYNC_HELLO, intervals, 0)) || (rc = e1_put(c, sizeof c)) || (rc = e1_put(sha, 64)) || (rc = e1_reply(intervals, h))) return rc;
+  if ((rc = e1_head(SYNC_HELLO, intervals, map->nc)) || (rc = e1_put(c, sizeof c)) || (rc = e1_put(sha, 64)) ||
+      (rc = e1_put(map->x, sizeof(double) * map->nc)) || (rc = e1_put(map->edge, sizeof(double) * (map->nc + 1))) || (rc = e1_reply(intervals, h))) return rc;
   if (h[2] < 2 || h[2] > 4096 || h[3] != E1_NF) return SYNC_INDEX;
   *nr = h[2];
   *r = malloc(sizeof(double) * *nr);
@@ -256,17 +288,47 @@ int lip_e1_hello(int port, int replay, int intervals, double dt, const LipSat *s
   return SYNC_OK;
 }
 
-int lip_e1_settle(int n, int last, int nr, const LipE1Span *span, const double *receipt, const double *open, double *packet,
-                  double *D, double *R)
+int lip_e1_overlaps(const LipE1Map *map)
 {
+  int64_t no;
+  int32_t col[map->no], ring[map->no];
+  double A[map->no];
+  int rc;
+  if ((rc = e1_get(&no, 8))) return rc;
+  if (no != map->no) return SYNC_INDEX;
+  if ((rc = e1_get(col, sizeof col)) || (rc = e1_get(ring, sizeof ring)) || (rc = e1_get(A, sizeof A))) return rc;
+  for (int m = 0; m < no; m++) {
+    if (col[m] != map->col[m] || ring[m] != map->ring[m]) return SYNC_INDEX;
+    const double l = map->edge[col[m]], r = map->edge[col[m] + 1];
+    if (!(fabs(A[m] - map->area[m]) <= 1.0e-12 * 3.14 * (r - l) * (r + l))) return SYNC_VALUE;   /* num: 1e-12 of the column area */
+  }
+  return SYNC_OK;
+}
+
+/* One flag per column. */
+static int e1_flags(const double *on, int nc)
+{
+  unsigned char b[nc];
+  for (int i = 0; i < nc; i++) b[i] = on[i] != 0.0;
+  return e1_put(b, nc);
+}
+
+int lip_e1_settle(int n, int last, int nr, const LipE1Map *map, const LipE1Span *span, const double *receipt, const double *open,
+                  const double *now, const double *seg, double *packet, double *D, double *R)
+{
+  const size_t nc = map->nc, width = 1 + 3 * nc + E1_SEG_NQ * (size_t)map->no;
   const int64_t id[3] = {span->first, span->count, span->steps};
   const double t[3] = {span->from, span->to, span->covered};
   double geo[2];
   int32_t h[4];
   int rc;
-  if (!finite_all(t, 3) || !finite_all(receipt, (size_t)E1_NQ * nr) || !finite_all(open, nr)) return SYNC_INPUT;
+  if (!finite_all(t, 3) || !finite_all(receipt, (size_t)E1_NQ * nr) || !finite_all(open, nr) || !finite_all(seg, span->count * width)) return SYNC_INPUT;
   if ((rc = e1_head(SYNC_ROW, n, nr)) || (rc = e1_put(id, sizeof id)) || (rc = e1_put(t, sizeof t)) ||
-      (rc = e1_put(receipt, sizeof(double) * E1_NQ * nr)) || (rc = e1_put(open, sizeof(double) * nr)) || (rc = e1_reply(n + 1, h))) return rc;
+      (rc = e1_put(receipt, sizeof(double) * E1_NQ * nr)) || (rc = e1_put(open, sizeof(double) * nr)) || (rc = e1_flags(now, map->nc))) return rc;
+  for (long long m = 0; m < span->count; m++, seg += width)
+    if ((rc = e1_put(seg, sizeof(double) * (1 + 2 * nc))) || (rc = e1_flags(seg + 1 + 2 * nc, map->nc)) ||
+        (rc = e1_put(seg + 1 + 3 * nc, sizeof(double) * E1_SEG_NQ * map->no))) return rc;
+  if ((rc = e1_reply(n + 1, h))) return rc;
   if (h[2] != nr || h[3] != (last ? 0 : E1_NF)) return SYNC_INDEX;
   if ((rc = e1_get(geo, sizeof geo))) return rc;
   if (!last && (rc = e1_get(packet, sizeof(double) * E1_NF * nr))) return rc;
@@ -278,9 +340,11 @@ int lip_e1_settle(int n, int last, int nr, const LipE1Span *span, const double *
 int lip_e1_terminal(int n, double t, int count, const double *totals)
 {
   int32_t h[4];
+  unsigned char hash[64];
   int rc;
+  sha_end(out_hash, hash); sha_end(in_hash, hash + 32);
   if (!isfinite(t) || !finite_all(totals, count)) return SYNC_INPUT;
-  if ((rc = e1_head(SYNC_FINAL, n, count)) || (rc = e1_put(&t, 8)) || (rc = e1_put(totals, sizeof(double) * count)) ||
+  if ((rc = e1_head(SYNC_FINAL, n, count)) || (rc = e1_put(&t, 8)) || (rc = e1_put(totals, sizeof(double) * count)) || (rc = e1_put(hash, sizeof hash)) ||
       (rc = e1_reply(n, h))) return rc;
   return fclose(sent) || fclose(served) ? SYNC_FILE : SYNC_OK;
 }
