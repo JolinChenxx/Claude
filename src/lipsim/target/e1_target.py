@@ -19,7 +19,6 @@ Numerical readings of the specification, marked [R1]..[R6] where they are used:
 """
 from __future__ import annotations
 
-import copy
 import math
 from collections import namedtuple
 from dataclasses import dataclass, field
@@ -32,7 +31,7 @@ from lipsim.target import model as tm
 from lipsim.target.e1_eos import E1Eos, knight_state, pe_state, psat
 
 EPS = 2.0 ** -52  # math
-TOL = 1e-11       # num (iteration; the registered limits are 1e-9)
+TOL = 1e-11       # num (scalar roots; the registered limits are 1e-9)
 LIMIT = 1e-9      # num (registered)
 
 # condensed Cu: T - T0 and H nodes, index of the solidus node, property tables, Drude constants
@@ -90,7 +89,7 @@ def absorptance(m, T):
     """Material.absorptance."""
     n = len(m.rT) - 1
     r = m.rr[n] + (m.rr[n] - m.rr[n - 1]) / (m.rT[n] - m.rT[n - 1]) * (T - m.rT[n]) if T > m.rT[n] else _lin(T, m.rT, m.rr)[0]
-    q = np.sqrt(1.0 - m.wp2 / (m.om * m.om + 1j * m.om * (m.eps0 * m.wp2 * r)))
+    q = np.sqrt(1.0 - m.wp2 / (m.om * m.om + 1j * m.om * (m.eps0 * m.wp2 * r)))  # math (Drude)
     return m.dA + 1.0 - abs((q - 1.0) / (q + 1.0)) ** 2
 
 
@@ -99,19 +98,20 @@ def _faces(m, H, liq, dx, j, Hdeep, T, sl, g, Fc, Fa, dL, dR):
     """Temperatures, conductive and advective fluxes of the faces 1..nz and the derivatives of Fc by H of its two cells."""
     nz = len(H)
     k0 = kp0 = 0.0
+    n0 = 0
     for i in range(nz):
-        T[i], sl[i], _ = _temp(m, H[i], _guess(m, H[i]))
+        T[i], sl[i], n1 = _temp(m, H[i], _guess(m, H[i]))
         k1, kp1 = _lin(T[i] + m.T0, m.kTl, m.kl) if liq[i] else _lin(T[i] + m.T0, m.kTs, m.ks)   # [R1]
         if i:
             r0, r1 = 0.5 * dx[i - 1] / k0, 0.5 * dx[i] / k1
             G = 1.0 / (r0 + r1)
-            D = T[i - 1] - T[i]
+            D = (H[i - 1] - H[i]) * sl[i] if n1 == n0 else T[i - 1] - T[i]   # same segment: no cancellation of rounded T
             g[i] = G
             Fc[i] = G * D
             dL[i] = (G + D * G * G * r0 / k0 * kp0) * sl[i - 1]
             dR[i] = (-G + D * G * G * r1 / k1 * kp1) * sl[i]
             Fa[i] = -j * (H[i] if j > 0 else H[i - 1])
-        k0, kp0 = k1, kp1
+        k0, kp0, n0 = k1, kp1, n1
     Fc[nz] = 0.0
     Fa[nz] = -j * (Hdeep if j > 0 else H[nz - 1])
 
@@ -121,7 +121,7 @@ def column(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
     """Backward-Euler step of one column at given net mass flux and surface flux; H holds the start value and the result.
     Newton on the piecewise linear H(T); returns the iterations. Rows are monotone, so the solution is unique at fixed k."""
     nz = len(H)
-    T, sl, g, Fc, Fa, dL, dR, cp, d, X = W[0], W[1], W[2], W[3], W[4], W[5], W[6], W[7], W[8], W[10]
+    T, sl, g, Fc, Fa, dL, dR, cp, d, X = W[0], W[1], W[2], W[3], W[4], W[5], W[6], W[7], W[8], W[10]  # num (index)
     step, norm0 = 1.0, np.inf
     for it in range(1, 201):  # num
         _faces(m, H, liq, dx, j, Hdeep, T, sl, g, Fc, Fa, dL, dR)
@@ -167,12 +167,12 @@ def column(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
 def fv_residual(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
     """Largest local residual over local storage change plus face contributions, after 64 eps of the stored magnitude."""
     nz, worst = len(H), 0.0
-    _faces(m, H, liq, dx, j, Hdeep, W[0], W[1], W[2], W[3], W[4], W[5], W[6])
+    _faces(m, H, liq, dx, j, Hdeep, W[0], W[1], W[2], W[3], W[4], W[5], W[6])  # num (index)
     Fc, Fa = W[3], W[4]
     for i in range(nz):
         st = m.rho * dx[i] * (H[i] - Hold[i])
         l1, l2 = (F0, 0.0) if i == 0 else (Fc[i], Fa[i])
-        R = abs(st - dt * (l1 + l2 - Fc[i + 1] - Fa[i + 1])) - 64 * EPS * m.rho * dx[i] * (abs(H[i]) + abs(Hold[i]))
+        R = abs(st - dt * (l1 + l2 - Fc[i + 1] - Fa[i + 1])) - 64 * EPS * m.rho * dx[i] * (abs(H[i]) + abs(Hold[i]))  # num (registered roundoff term)
         if R > 0.0:
             worst = max(worst, R / (abs(st) + dt * (abs(l1) + abs(l2) + abs(Fc[i + 1]) + abs(Fa[i + 1]))))
     return worst
@@ -210,7 +210,7 @@ def _next(x1, f1, x2, f2, x3, f3):
 @njit(cache=True)
 def _phi(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, Ts, JP, sup):
     j, F0 = surface(m, tab, sat, s, r, Ts, JP, sup)[:2]
-    W[9, 0] += column(m, H, Hold, liq, dx, dt, j, F0, W[9, 1], W)
+    W[9, 0] += column(m, H, Hold, liq, dx, dt, j, F0, W[9, 1], W)  # num (index)
     return min(m.T0 + _temp(m, H[0], _guess(m, H[0]))[0], r.Tlim) - Ts
 
 
@@ -245,7 +245,7 @@ def solve_Ts(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, JP, sup):
     while True:
         best, fb = (x1, f1) if abs(f1) < abs(f2) else (x2, f2)
         w = 2 * EPS * best / abs(x2 - x1)
-        if abs(fb) <= 0.1 * TOL * best or w > 0.5:
+        if abs(fb) <= 0.1 * TOL * best or w > 0.5:  # num
             break
         t = min(max(_next(x1, f1, x2, f2, x3, f3), w), 1 - w)
         x = x1 + t * (x2 - x1)
@@ -266,7 +266,7 @@ def solve_Ts(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, JP, sup):
 def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hlim, W):
     """Phase-explosion complementarity: J_P = 0 with T_top <= Tlim, or T_top = Tlim, or J_P = rho_v a with an excess.
     g(J_P) = H_top - H_l(Tlim). Returns Ts, J_P, branch, evaluations of g."""
-    Js, gs = np.empty(80), np.empty(80)
+    Js, gs = np.empty(80), np.empty(80)  # num (length of the record)
     args = (m, tab, sat, s, r, H, Hold, liq, dx, dt, W)
     Ts = solve_Ts(*args, 0.0, False)
     g0 = H[0] - Hlim
@@ -364,6 +364,7 @@ class Packet:
     H: np.ndarray            # predictor's end state
     fv: float                # largest local residual
     evals: np.ndarray        # [ring, 2]: evaluations of g, Newton iterations
+    courant: float           # largest |j| dt/(rho_t dx_min)
 
     def __getattr__(self, k):
         if k in PACKET:
@@ -371,13 +372,14 @@ class Packet:
         raise AttributeError(k)
 
 
+CHANNELS = ("K_kg", "K_Js", "P_kg", "P_Js", "C_kg", "C_Js", "W_J", "L_J")   # settled; Js: above solid at T0
 CUM = ("gross_kg_m2", "deposit_kg_m2", "Q_bot_J", "store_J", "residual_J", "abs_J", "lag_J", "lag_net_J", "overdraw_J", "overdraw_n",
-       "offered_kg", "above_Tc_m2s", "excess_out_J", "excess_unsat_J", "blocked_m2s") + RECEIPT[:12] \
-      + tuple(a + "_" + c for a in ("prov", "settled", "abs_settled") for c in ("K_kg", "K_Js", "P_kg", "P_Js", "C_kg", "C_Js", "W_J", "L_J"))
+       "offered_kg", "above_Tc_m2s", "excess_out_J", "excess_unsat_J", "blocked_m2s") + RECEIPT[:12]  # num (index)
+CUM += tuple(a + "_" + c for a in ("prov", "settled", "abs_settled") for c in CHANNELS)
 
 
 def shifted(rec, s):
-    """Settled channels of a receipt: K, P, C mass and energy above solid at T0, W and L."""
+    """CHANNELS of a receipt."""
     r = dict(zip(RECEIPT, rec))
     return np.stack([r["K_kg"], r["K_J"] - s * r["K_kg"], r["P_kg"], r["P_J"] - s * r["P_kg"],
                      r["C_kg"], r["C_J"] - s * r["C_kg"], r["W_J"], r["L_J"]])
@@ -419,7 +421,7 @@ class E1Target:
             raise E1Error(f"{what}: enthalpy outside the table ({H.min():g}..{H.max():g} J/kg)")
 
     def _work(self):
-        return np.zeros((11, len(self.dz) + 1))
+        return np.zeros((11, len(self.dz) + 1))  # num (index)
 
     def predict(self, st: State, fb: Feedback, t, dt) -> Packet:
         """Section 3, items 3 and 4: the interval [t, t + dt] with the preceding interval's means and rates."""
@@ -451,7 +453,7 @@ class E1Target:
                 W = self._work()
                 args = (self.m, eos.tab, eos.sat, eos.s, r)
                 Ts, JP, branch[i], evals[i, 0] = solve_ring(*args, H[i], st.H[i], liq[i], self.dz, dt, float(eos.H_l(Tlim[i])), W)
-                evals[i, 1] = W[9, 0]
+                evals[i, 1] = W[9, 0]  # num (index)
                 j, F0, al, JK, bK, uK, con = surface(*args, Ts, JP, JP > 0)
                 fv = max(fv, fv_residual(self.m, H[i], st.H[i], liq[i], self.dz, dt, j, F0, 0.0, W))
             except ValueError as e:
@@ -464,9 +466,7 @@ class E1Target:
         self._check_H(H, "predictor")
         if fv > LIMIT:
             raise E1Error(f"predictor residual {fv:g}")
-        pk = Packet(t, dt, st.n, v, st.D, st.R, prov, branch, blocked, H, fv, evals)
-        pk.courant = cour
-        return pk
+        return Packet(t, dt, st.n, v, st.D, st.R, prov, branch, blocked, H, fv, evals, cour)
 
     def _receipt(self, rec, pk):
         """The refusals of docs/E1_INTERFACE.md."""
@@ -476,9 +476,9 @@ class E1Target:
         q = dict(zip(RECEIPT, rec))
         op, one = q["open_m2s"], 1 + LIMIT
         bad = [n for n, x in {
-            "negative amount": [q[k] < 0 for k in RECEIPT if k not in ("W_J",)],
+            "negative amount": [q[k] < 0 for k in RECEIPT if k != "W_J"],
             "exposed area-time": [op > self.A * pk.dt * one],
-            "exchange on a sealed ring": [(op == 0) & ((q[k] != 0)) for k in ("K_kg", "P_kg", "C_kg", "W_J")],
+            "exchange on a sealed ring": [(op == 0) & (q[k] != 0) for k in ("K_kg", "P_kg", "C_kg", "W_J")],
             "energy without mass": [(q[c + "_kg"] == 0) & (q[c + "_J"] != 0) for c in "KPC"],
             "kinetic part": [q[c + "_kin_J"] > q[c + "_J"] * one for c in "KPC"],
             "phase explosion beyond the offer": [q["P_kg"] > pk.J_P * op * one],
@@ -498,7 +498,10 @@ class E1Target:
         kK, eK, kP, eP, kC, eC, W_J, L_J = G / (A * dt)
         j = kK + kP - kC
         F0 = L_J + W_J - eK - eP + eC
-        H, Hx, liq = pk.H.copy(), pk.H.copy(), st.H >= self.h_sol
+        cour = np.abs(j) * dt / (rho * self.dz.min())
+        if cour.max() > 1:
+            raise E1Error(f"settlement: recession {cour.max():g} of the first cell in one interval")
+        H, Hx, liq = st.H.copy(), st.H.copy(), st.H >= self.h_sol   # from the saved state: no exchange leaves it exactly alone
         Hlim, fv, JL = eos.H_l(pk.Tlim), 0.0, np.zeros(nr)
         for i in range(nr):
             W = self._work()
@@ -512,15 +515,14 @@ class E1Target:
             except ValueError as e:
                 raise E1Error(f"settlement, ring {i}, t = {pk.t:g} s: {e}") from None
         self._check_H(H, "settlement")
-        cour = np.abs(j) * dt / (rho * self.dz.min())
-        if fv > LIMIT or cour.max() > 1:
-            raise E1Error(f"settlement: residual {fv:g}, recession {cour.max():g} of the first cell")
+        if fv > LIMIT:
+            raise E1Error(f"settlement residual {fv:g}")
         # heat and mass ledgers
         store = rho * (H * self.dz).sum(1) * A
         dstore = rho * ((H - st.H) * self.dz).sum(1) * A
         Qbot = np.where(j < 0, -j * H[:, -1], 0.0) * dt * A
-        flux = G[7] + G[6] - G[1] - G[3] + G[5]
-        mag = np.abs(G[[1, 3, 5, 6, 7]]).sum(0)
+        flux = G[7] + G[6] - G[1] - G[3] + G[5]  # num (index)
+        mag = np.abs(G[[1, 3, 5, 6, 7]]).sum(0)  # num (index)
         d = st.d + j * dt / rho
         Ttop, exc = self.T_top(H), np.maximum(H[:, 0] - Hlim, 0.0) * rho * self.dz[0]
         over = np.where((rec[3] > 0) & (H[:, 0] < Hlim * (1 - LIMIT)), Hlim - H[:, 0], 0.0) * rho * self.dz[0]
@@ -537,16 +539,15 @@ class E1Target:
         if molten.any():
             D = max(D, float((Z * A)[molten].sum() / A[molten].sum()))
             R = max(R, float(self.r[molten].max()))
-        add = {**dict(zip(RECEIPT[:12], rec[:12])),
+        add = {**dict(zip(RECEIPT[:12], rec[:12])),  # num (index)
                "gross_kg_m2": (kK + kP) * dt, "deposit_kg_m2": kC * dt, "Q_bot_J": Qbot, "store_J": dstore, "residual_J": dstore + Qbot - flux,
                "abs_J": mag, "lag_J": np.abs(lagQ - G[3]), "lag_net_J": lagQ - G[3], "overdraw_J": over * A, "overdraw_n": over > 0,
                "offered_kg": pk.J_P * A * dt, "above_Tc_m2s": np.where(Ttop > self.mat.Tc, A * dt, 0.0),
                "excess_out_J": np.maximum(st.excess - exc, 0.0) * A, "excess_unsat_J": np.where(unsat, exc, 0.0) * A,
                "blocked_m2s": np.where(pk.blocked, q["open_m2s"], 0.0)}
         delta = G - prov
-        for k, a, b in zip(CUM[-24:-16], prov, delta):
-            c = k[5:]
-            add[k], add["settled_" + c], add["abs_settled_" + c] = a, b, np.abs(b)
+        for c, a, b in zip(CHANNELS, prov, delta):
+            add["prov_" + c], add["settled_" + c], add["abs_settled_" + c] = a, b, np.abs(b)
         cum = {k: st.cum[k] + add[k] for k in CUM}
         pe = st.peak
         peak = {"T_top": np.maximum(pe["T_top"], Ttop), "excess_J_m2": np.maximum(pe["excess_J_m2"], exc),
@@ -565,11 +566,11 @@ class E1Target:
         abs_sum = {k + "_abs": float(np.abs(v).sum()) for k, v in st.cum.items()}
         dM = -float((st.d * self.A).sum()) * self.mat.rho
         M = T["K_kg"] + T["P_kg"] + T["C_kg"]
-        S = shifted(np.stack([st.cum[k] for k in RECEIPT[:12]] + [0 * self.A] * 2), self.eos.s)
-        tail = max(float(np.abs(g - st.cum["prov_" + k[5:]] - st.cum["settled_" + k[5:]]).sum() / max(np.abs(g).sum(), 1e-300))  # num (guard)
-                   for k, g in zip(CUM[-24:-16], S))
-        checks = {"lag_defect": (T["lag_J"] / L if L > 0 else math.inf, 0.01),            # registered limits
-                  "target_residual_over_L": (abs(T["residual_J"]) / L if L > 0 else math.inf, 0.01),
+        S = shifted(np.stack([st.cum[k] for k in RECEIPT[:12]] + [0 * self.A] * 2), self.eos.s)  # num (index)
+        tail = max(float(np.abs(g - st.cum["prov_" + c] - st.cum["settled_" + c]).sum() / max(np.abs(g).sum(), 1e-300))  # num (guard)
+                   for c, g in zip(CHANNELS, S))
+        checks = {"lag_defect": (T["lag_J"] / L if L > 0 else math.inf, 0.01),            # num (registered); registered limits
+                  "target_residual_over_L": (abs(T["residual_J"]) / L if L > 0 else math.inf, 0.01),  # num (registered)
                   "target_residual_over_throughput": (abs_sum["residual_J_abs"] / T["abs_J"] if T["abs_J"] > 0 else math.inf, LIMIT),
                   "mass_identity": (abs(dM + T["K_kg"] + T["P_kg"] - T["C_kg"]) / M if M > 0 else math.inf, LIMIT),
                   "settlement_tail": (tail, LIMIT), "courant": (st.peak["courant"], 1.0), "fv_residual": (st.peak["fv"], LIMIT)}
@@ -584,7 +585,3 @@ class E1Target:
         ell = float((st.melt_max * self.A)[mo].sum() / self.A[mo].sum()) if mo.any() else 0.0
         return {"DROP_M": max(P.get("cu_removal_efficiency") * self.laser.E * self.mat.rho - M, 0.0),
                 "DROP_A0": 0.5 * P.get("rp_drop_over_jet") * ell, "melt_max_mean_m": ell}
-
-
-def copy_state(st: State) -> State:
-    return copy.deepcopy(st)

@@ -161,7 +161,7 @@ def knight_state(tab, sat, Ts, p):
     ps = psat(sat, Ts)
     M, tr, rr = knight_mach(p / ps)
     T, rho = tr * Ts, rr * ps / (sat.R * Ts)
-    u = M * math.sqrt(5.0 * sat.R * T / 3.0)
+    u = M * math.sqrt(5.0 * sat.R * T / 3.0)  # math (monatomic)
     J = rho * u
     if not J > 0.0:
         return M, rho, T, u, 0.0, 0.0, 1.0

@@ -48,14 +48,14 @@ Sums over all source segments and ranks, order fixed:
 | 9 | `W_J` | J | conductive wall heat after the limiter, **positive gas -> target**, signed |
 | 10 | `L_J` | J | laser energy absorbed by the target, `sum A_ki alpha_k I_s dt` (with the floor under the transparent rim) |
 | 11 | `open_m2s` | m2 s | exposed area-time `sum A_ki(exposed) dt_seg`, 0 .. A_ring dt |
-| 12 | `p_mean` | Pa | time mean of the pre-segment pressure, first gas cell above floor or rim, columns -> ring by the R1 linear map (even at the axis) |
+| 12 | `p_mean` | Pa | > 0, time mean of the pre-segment pressure, first gas cell above floor or rim, columns -> ring by the R1 linear map (even at the axis) |
 | 13 | `trans_mean` | 1 | time mean of the transmission I_s/I_top, same map, 0..1 |
 
 With it one more array: `A_open` [m2], exposed area per ring **at the start of the next interval** (t_n+dt).
 Before the first interval only `A_open` at t = 0 is needed (the target starts with tau = 1, p = p0, no W and no C).
 
 The target refuses: non-finite values, negative masses, K/P/C mass or wall heat with `open_m2s` = 0, `open_m2s` > A_ring dt,
-`P_kg` > `J_P open_m2s`, a PE energy per kg different from the packet (relative 1e-9), transmission outside 0..1.
+an energy without mass, a kinetic part above the total, `P_kg` > `J_P open_m2s`, a PE energy per kg different from the packet (relative 1e-9), transmission outside 0..1.
 
 Not in the receipt, kept in the gas ledger by name: exterior collector (wall heat, condensate mass and energy outside the rings),
 parcel supply, omitted directed impulse, rejected offers, contrary-pressure (would-be veto) PE mass, p_PVTE/p_kin.
