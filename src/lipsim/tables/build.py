@@ -86,6 +86,16 @@ def build_eos(cfg, workers: int) -> dict:
     return {"axes": {"log10_rho": lr, "log10_T": lt, "Y_cu": Y}, "fields": fields, "seconds": time.time() - t0}
 
 
+def set_stages(cfg):
+    stages = (cfg.get("numerics") or {}).get("eos_stages")
+    if stages:  # v1u: extended charge ladder, seen by spawned workers through the environment
+        import os
+        os.environ["LIPSIM_EOS_STAGES"] = json.dumps(stages)
+        from lipsim.eos import mixture as mx
+        mx.STAGES.update(stages)
+        mx.species.cache_clear()
+
+
 def write_bin(path: Path, axes: dict, fields: dict):
     """Format: MAGIC(8) | int32 n_axes | per axis: int32 len, char[16] name, float64[len] |
     int32 n_fields | per field: char[16] name, float64[prod(len)] in C order of the axes."""
@@ -146,13 +156,7 @@ def main(argv=None):
     if lsrc:  # P1 polish Stage C: line list for nec_thin/nec_trap, seen by spawned workers through LIPSIM_LINES
         from lipsim.optics import props as op
         op.set_line_source(lsrc)
-    stages = (cfg.get("numerics") or {}).get("eos_stages")
-    if stages:  # v1u: extended charge ladder, seen by spawned workers through the environment
-        import os
-        os.environ["LIPSIM_EOS_STAGES"] = json.dumps(stages)
-        from lipsim.eos import mixture as mx
-        mx.STAGES.update(stages)
-        mx.species.cache_clear()
+    set_stages(cfg)
     a.out.mkdir(parents=True, exist_ok=True)
     repo = Path(__file__).resolve().parents[3]
     try:

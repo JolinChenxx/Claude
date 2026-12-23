@@ -12,6 +12,7 @@ K_B = P.get("k_B")
 M_E = P.get("m_e")
 AMU = P.get("amu")
 E = P.get("e")
+MOLECULES = ("N2", "O2", "NO")
 
 
 def coulomb_log(ne, T):
@@ -43,13 +44,15 @@ def kappa(state: mx.State) -> dict:
     d = P.get("hs_diameter")
     mass = {"Cu": P.get("A_Cu") * AMU, **{k: v * AMU for k, v in P.get("atomic_weights_air").items()}}
     mass.update({"N2": 2 * mass["N"], "O2": 2 * mass["O"], "NO": mass["N"] + mass["O"]})
-    tot, kh = 0.0, 0.0
+    tot, kh, kmol = 0.0, 0.0, 0.0
     for key, nk in n.items():
         sp = key.split("+")[0]
         if sp not in d or nk <= 0:
             continue
         ks = 75.0 / 64.0 * K_B / d[sp] ** 2 * np.sqrt(K_B * T / (np.pi * mass[sp]))  # reg:kappa_h_model
         kh += nk * ks
+        if sp in MOLECULES:
+            kmol += nk * ks
         tot += nk
     k_h = kh / tot if tot > 0 else 0.0
-    return {"e": k_e, "h": k_h, "total": k_e + k_h}
+    return {"e": k_e, "h": k_h, "total": k_e + k_h, "mol": kmol / tot if tot > 0 else 0.0}   # mol: N2, O2, NO part of h
