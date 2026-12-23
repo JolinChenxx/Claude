@@ -12,31 +12,53 @@
 
 double lip_wi_limit_scale = 1.0;
 int lip_wi_max_iter = 80;
+int lip_wi_parts = 1, lip_wi_shell = 0, lip_wi_refuse_at = 0;
+void (*lip_wi_witness)(const LipWiCell *, const LipWiCell *, const LipWiFace *, double, double, double, double, double, double) = NULL;
+int (*lip_wi_pick)(long) = NULL;
 static double ***rate_T, ***rate_Cu;             /* receiving rates of the last ParabolicRHS at stage 1 */
 static long *stiff;                              /* sorted global keys */
-static int nstiff, refused;
+static int nstiff, npocket, refused, calls;
 static unsigned char **map;                      /* stiff flag on the local grid, ghosts included */
 static int last_cells, last_faces;
 static double rate_before;
 static LipWiStats total;
 
-int lip_wi_on(void)
+/* 0: no file, 1: valid settings, 2: malformed */
+static int read_settings(void)
+{
+  FILE *fp = fopen("lip_tables/implicit.txt", "r");
+  char key[32];
+  int value, on = 0, bad = 0;
+  if (!fp) return 0;
+  while (fscanf(fp, "%31s", key) == 1) {
+    if (fscanf(fp, "%d", &value) != 1) { bad = 1; break; }
+    if (!strcmp(key, "stiff_cells") && value == 1) on = 1;
+    else if (!strcmp(key, "parts") && value >= 1 && value <= 1024) lip_wi_parts = value;
+    else if (!strcmp(key, "shell") && value >= 0 && value <= 8) lip_wi_shell = value;
+    else bad = 1;
+  }
+  fclose(fp);
+  return on && !bad ? 1 : 2;
+}
+
+int lip_wi_on(void)              /* first called by all ranks in the first parabolic step */
 {
   static int on = -1;
-  if (on < 0) {
-    FILE *fp = fopen("lip_tables/implicit.txt", "r");
-    char key[32];
-    int value = 0;
-    on = 0;
-    if (fp) {
-      if (fscanf(fp, "%31s %d", key, &value) != 2 || strcmp(key, "stiff_cells") || value != 1) {
-        printLog("! lip_wi: lip_tables/implicit.txt must contain 'stiff_cells 1'\n"); QUIT_PLUTO(1);
-      }
-      fclose(fp);
-      on = 1;
-      print("> lip_wi: stiff conduction and Cu diffusion cells are treated implicitly\n");
-    }
+  if (on >= 0) return on;
+  int mine[3], lo[3], hi[3];
+  mine[0] = read_settings(); mine[1] = lip_wi_parts; mine[2] = lip_wi_shell;
+  memcpy(lo, mine, sizeof lo); memcpy(hi, mine, sizeof hi);
+#ifdef PARALLEL
+  MPI_Allreduce(mine, lo, 3, MPI_INT, MPI_MIN, MPI_COMM_WORLD);
+  MPI_Allreduce(mine, hi, 3, MPI_INT, MPI_MAX, MPI_COMM_WORLD);
+#endif
+  if (hi[0] == 2 || memcmp(lo, hi, sizeof lo)) {
+    printLog("! lip_wi: lip_tables/implicit.txt is malformed or differs between ranks (here: %d %d %d)\n", mine[0], mine[1], mine[2]);
+    print("! lip_wi: lip_tables/implicit.txt is malformed or differs between ranks; stopping\n");
+    QUIT_PLUTO(1);
   }
+  on = mine[0];
+  if (on) print("> lip_wi: stiff conduction and Cu diffusion cells are treated implicitly, parts %d, shell %d\n", lip_wi_parts, lip_wi_shell);
   return on;
 }
 
@@ -125,7 +147,29 @@ static int wall_between(int dir, int i, int j, Grid *grid)   /* face between (i,
 void lip_wi_clear(void)
 {
   if (map) for (int j = 0; j < NX2_TOT; j++) memset(map[j], 0, NX1_TOT);
-  nstiff = 0;
+  nstiff = npocket = 0;
+}
+
+/* no physical-boundary face that carries a gradient: such a face has no implicit partner cell */
+static int eligible(const Data *d, int i, int j, Grid *grid)
+{
+  const int k = KBEG;
+  for (int dir = 0; dir < 2; dir++) for (int side = -1; side <= 1; side += 2) {
+    const int ii = i + (dir == IDIR ? side : 0), jj = j + (dir == JDIR ? side : 0);
+    const int li = side < 0 ? ii : i, lj = side < 0 ? jj : j;           /* lower cell of the face */
+    if (inside(grid, ii, jj) || wall_between(dir, li, lj, grid) || grid->A[dir][k][lj][li] == 0.0) continue;
+    if (d->Tc[k][jj][ii] != d->Tc[k][j][i] || d->Vc[TRC][k][jj][ii] != d->Vc[TRC][k][j][i]) return 0;
+  }
+  return 1;
+}
+
+static void mark(Grid *grid)                     /* map from the sorted global list, ghosts included */
+{
+  qsort(stiff, nstiff, sizeof(long), cmp_key);
+  for (int n = 0; n < nstiff; n++) {
+    const long q = stiff[n] % nx(grid) - gi(grid, 0), r = stiff[n] / nx(grid) - gj(grid, 0);
+    if (q >= 0 && q < NX1_TOT && r >= 0 && r < NX2_TOT) map[r][q] = 1;
+  }
 }
 
 int lip_wi_select(const Data *d, double dt, const timeStep *Dts, Grid *grid)
@@ -136,26 +180,29 @@ int lip_wi_select(const Data *d, double dt, const timeStep *Dts, Grid *grid)
   double peak = 0.0;
   if (!map) map = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
   lip_wi_clear();
+  calls = 0;
   memset(&total, 0, sizeof total);
   mine = grow(mine, (size_t)NX1_TOT * NX2_TOT * sizeof(long));
   for (j = JBEG; j <= JEND; j++) for (i = IBEG; i <= IEND; i++) {
     const double rate = MAX(rate_T[k][j][i], rate_Cu[k][j][i]);
     peak = MAX(peak, rate);
-    if (!(rate > limit)) continue;
-    int ok = isfinite(rate);
-    for (int dir = 0; dir < 2 && ok; dir++) for (int side = -1; side <= 1; side += 2) {
-      const int ii = i + (dir == IDIR ? side : 0), jj = j + (dir == JDIR ? side : 0);
-      const int li = side < 0 ? ii : i, lj = side < 0 ? jj : j;           /* lower cell of the face */
-      if (inside(grid, ii, jj) || wall_between(dir, li, lj, grid) || grid->A[dir][k][lj][li] == 0.0) continue;
-      if (d->Tc[k][jj][ii] != d->Tc[k][j][i] || d->Vc[TRC][k][jj][ii] != d->Vc[TRC][k][j][i]) ok = 0;
-    }
-    if (ok) mine[n++] = key_of(grid, i, j); else bad++;
+    if (lip_wi_pick ? !lip_wi_pick(key_of(grid, i, j)) : !(rate > limit)) continue;
+    if (isfinite(rate) && eligible(d, i, j, grid)) mine[n++] = key_of(grid, i, j); else bad++;
   }
   stiff = gather(mine, n, sizeof(long), stiff, &nstiff);
-  qsort(stiff, nstiff, sizeof(long), cmp_key);
-  for (n = 0; n < nstiff; n++) {
-    const long q = stiff[n] % nx(grid) - gi(grid, 0), r = stiff[n] / nx(grid) - gj(grid, 0);
-    if (q >= 0 && q < NX1_TOT && r >= 0 && r < NX2_TOT) map[r][q] = 1;
+  npocket = nstiff;
+  mark(grid);
+  for (int layer = 0; layer < lip_wi_shell && nstiff > 0; layer++) {     /* open neighbours of the set, by their owners */
+    n = 0;
+    for (j = JBEG; j <= JEND; j++) for (i = IBEG; i <= IEND; i++) {
+      if (map[j][i]) { mine[n++] = key_of(grid, i, j); continue; }
+      if (lip_solid_ij(grid, i, j)) continue;
+      const int touch = (map[j][i - 1] && !wall_between(IDIR, i - 1, j, grid)) || (map[j][i + 1] && !wall_between(IDIR, i, j, grid))
+                     || (map[j - 1][i] && !wall_between(JDIR, i, j - 1, grid)) || (map[j + 1][i] && !wall_between(JDIR, i, j, grid));
+      if (touch && eligible(d, i, j, grid)) mine[n++] = key_of(grid, i, j);
+    }
+    stiff = gather(mine, n, sizeof(long), stiff, &nstiff);
+    mark(grid);
   }
 #ifdef PARALLEL
   MPI_Allreduce(MPI_IN_PLACE, &peak, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
@@ -230,6 +277,47 @@ static double energy_density(double rho, double T, double Y)
   return InternalEnergy(v, T);
 }
 
+static int temperature(const LipWiCell *c, double cu, double e, double *T)   /* G-1 conversion of the raw conserved state */
+{
+  double u[NVAR] = {0.0}, v[NVAR] = {0.0};
+  u[RHO] = c->rho; u[TRC] = cu;
+  u[MX1] = c->mom[0]; u[MX2] = c->mom[1]; u[MX3] = c->mom[2];
+  u[ENG] = e + 0.5 * (u[MX1] * u[MX1] + u[MX2] * u[MX2] + u[MX3] * u[MX3]) / c->rho;
+  return lip_g_source_status(u, v, T) == NULL;
+}
+
+/* A converged stage is accepted only if its fluxes also hold with everything recomputed from its final state: no Cu flux above the
+   one-way flux of its donor, Cu balance of each cell closed, raw conserved state admissible. The energy balance is checked by stage(). */
+static int stage_holds(Wi *s, const double *cu0, const double *e0, double h, const double *Y, const double *T, const double *FY, const double *FE)
+{
+  int n, q;
+  double T1;
+  for (n = 0; n < s->nc; n++) {
+    double *v = s->v + (size_t)n * NVAR;
+    v[TRC] = Y[n]; v[PRS] = Pressure(v, T[n]);
+    s->gain[n] = s->b[n] = 0.0;
+  }
+  for (q = 0; q < s->nf; q++) {
+    const LipWiFace *f = &s->face[q];
+    const int l = s->l[q], r = s->r[q], up = FY[q] > 0.0 ? r : l;
+    double *vu = s->v + (size_t)up * NVAR;
+    const double round = 64.0 * DBL_EPSILON * s->g[q] / h * MAX(Y[l], Y[r]);
+    const double most = f->area * 0.25 * vu[RHO] * MAX(0.0, MIN(1.0, Y[up])) * lip_cu_vth_code(vu);
+    if (!(fabs(FY[q]) <= most * (1.0 + WI_TOL) + round)) return 0;
+    s->gain[l] += h * FY[q]; s->gain[r] -= h * FY[q];
+    s->b[l] += h * round; s->b[r] += h * round;
+  }
+  for (n = 0; n < s->nc; n++) {
+    const LipWiCell *c = &s->cell[n];
+    const double want = c->vol * cu0[n] + s->gain[n], have = c->vol * c->rho * Y[n];
+    if (!(fabs(want - have) <= WI_TOL * fabs(have) + s->b[n] + 64.0 * DBL_EPSILON * c->vol * c->rho)) return 0;
+    s->gain[n] = want / c->vol; s->b[n] = c->vol * e0[n];
+  }
+  for (q = 0; q < s->nf; q++) { s->b[s->l[q]] += h * FE[q]; s->b[s->r[q]] -= h * FE[q]; }
+  for (n = 0; n < s->nc; n++) if (!temperature(&s->cell[n], s->gain[n], s->b[n] / s->cell[n].vol, &T1)) return 0;
+  return 1;
+}
+
 /* U = U0 + h div F(U): Y, T hold the guess on entry and the solution on return; FY, FE are area x flux per face */
 static int stage(Wi *s, const double *cu0, const double *e0, double h, double *Y, double *T, double *FY, double *FE, LipWiStats *st)
 {
@@ -291,16 +379,15 @@ static int stage(Wi *s, const double *cu0, const double *e0, double h, double *Y
       if (!(fabs(want - have) <= WI_TOL * fabs(have) + s->b[n])) done = 0;
     }
     memcpy(Y, s->Yn, s->nc * sizeof(double)); memcpy(T, s->Tn, s->nc * sizeof(double));
-    if (done) return 0;
+    if (done && stage_holds(s, cu0, e0, h, Y, T, FY, FE)) {
+      if (lip_wi_witness) for (q = 0; q < s->nf; q++) {
+        const int l = s->l[q], r = s->r[q];
+        lip_wi_witness(&s->cell[l], &s->cell[r], &s->face[q], Y[l], Y[r], T[l], T[r], FY[q], FE[q]);
+      }
+      return 0;
+    }
   }
   return 1;
-}
-
-static int temperature(const LipWiCell *c, double cu, double e, double *T)
-{
-  double u[NVAR] = {0.0}, v[NVAR] = {0.0};
-  u[RHO] = c->rho; u[TRC] = cu; u[ENG] = e;
-  return lip_g_source_status(u, v, T) == NULL;
 }
 
 /* advance (cu, e) over h; the face transfers are added to GY, GE only if the interval is accepted */
@@ -357,7 +444,7 @@ static int find(const LipWiCell *cell, int nc, long key)
   return c ? (int)(c - cell) : -1;
 }
 
-int lip_wi_solve(int nc, LipWiCell *cell, int nf, LipWiFace *face, double h, double *dcu, double *de, LipWiStats *st)
+int lip_wi_solve(int nc, LipWiCell *cell, int nf, LipWiFace *face, double h, int parts, double *dcu, double *de, LipWiStats *st)
 {
   Wi s = {0};
   int n, q, err = 0;
@@ -384,7 +471,7 @@ int lip_wi_solve(int nc, LipWiCell *cell, int nf, LipWiFace *face, double h, dou
   double *GY = s.dh + nf, *GE = GY + nf;
   for (n = 0; n < nc; n++) { cu[n] = cell[n].cu; e[n] = cell[n].eint; dcu[n] = de[n] = 0.0; }
   for (q = 0; q < nf; q++) GY[q] = GE[q] = 0.0;
-  err = interval(&s, cu, e, h, 0, GY, GE, st);
+  for (n = 0; n < parts && !err; n++) err = interval(&s, cu, e, h / parts, 0, GY, GE, st);
   if (!err) for (q = 0; q < nf; q++) {
     const int l = s.l[q], r = s.r[q];
     dcu[l] += GY[q] / cell[l].vol; dcu[r] -= GY[q] / cell[r].vol;
@@ -395,13 +482,14 @@ int lip_wi_solve(int nc, LipWiCell *cell, int nf, LipWiFace *face, double h, dou
 }
 
 /* ---- one implicit substep on d->Uc and d->Vc ---- */
-int lip_wi_step(const Data *d, double dt, Grid *grid)
+int lip_wi_step(const Data *d, double dt, int parts, Grid *grid)
 {
   static LipWiCell *mine, *cell;
   static LipWiFace *myf, *face;
   static double *dcu, *de;
   static unsigned char **seen;
   int k = KBEG, nc = 0, nf = 0, n, nv;
+  if (++calls == lip_wi_refuse_at) return 1;
   if (!seen) {                                      /* ARRAY_2D does not clear */
     seen = ARRAY_2D(NX2_TOT, NX1_TOT, unsigned char);
     for (n = 0; n < NX2_TOT; n++) memset(seen[n], 0, NX1_TOT);
@@ -432,14 +520,15 @@ int lip_wi_step(const Data *d, double dt, Grid *grid)
       const double *u = d->Uc[k][jj][ii];
       seen[jj][ii] = 1;
       mine[nc++] = (LipWiCell){key_of(grid, (int)ii, (int)jj), u[RHO], u[TRC],
-                               u[ENG] - 0.5 * (u[MX1] * u[MX1] + u[MX2] * u[MX2] + u[MX3] * u[MX3]) / u[RHO], grid->dV[k][jj][ii]};
+                               u[ENG] - 0.5 * (u[MX1] * u[MX1] + u[MX2] * u[MX2] + u[MX3] * u[MX3]) / u[RHO], grid->dV[k][jj][ii],
+                               {u[MX1], u[MX2], u[MX3]}};
     }
   }
   cell = gather(mine, nc, sizeof *mine, cell, &nc);
   face = gather(myf, nf, sizeof *myf, face, &nf);
   last_cells = nc; last_faces = nf;
   dcu = grow(dcu, nc * sizeof(double)); de = grow(de, nc * sizeof(double));
-  int bad = lip_wi_solve(nc, cell, nf, face, dt, dcu, de, &total);
+  int bad = lip_wi_solve(nc, cell, nf, face, dt, parts, dcu, de, &total);
   for (n = 0; n < nc && !bad; n++) {
     const long i = cell[n].key % nx(grid) - gi(grid, 0), j = cell[n].key / nx(grid) - gj(grid, 0);
     if (i < IBEG || i > IEND || j < JBEG || j > JEND) continue;
@@ -452,16 +541,16 @@ int lip_wi_step(const Data *d, double dt, Grid *grid)
   return any(bad);
 }
 
-void lip_wi_log(double dt, double after, int stages, int fallback)
+void lip_wi_log(double t, double dt, double after, int stages, int fallback)
 {
   static FILE *fp;
   if (prank != 0) return;
   if (!fp) {
     fp = fopen("wall_implicit.log", "a");
     if (!fp) { printLog("! lip_wi: cannot write wall_implicit.log\n"); QUIT_PLUTO(1); }
-    fprintf(fp, "# step t dt stiff cells faces refused iterations euler splits rate_before rate_after stages fallback\n");
+    fprintf(fp, "# step t dt stiff implicit cells faces refused iterations euler splits rate_before rate_after stages fallback (parts %d shell %d)\n", lip_wi_parts, lip_wi_shell);
   }
-  fprintf(fp, "%ld %.17g %.17g %d %d %d %d %d %d %d %.6e %.6e %d %d\n", g_stepNumber, g_time, dt, nstiff, last_cells, last_faces,
+  fprintf(fp, "%ld %.17g %.17g %d %d %d %d %d %d %d %d %.6e %.6e %d %d\n", g_stepNumber, t, dt, npocket, nstiff, last_cells, last_faces,
           refused, total.iterations, total.euler, total.splits, rate_before, after, stages, fallback);
   fflush(fp);
 }

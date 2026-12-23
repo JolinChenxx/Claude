@@ -22,6 +22,7 @@ int lip_g_convert_array(double **, double **, int, int, uint16_t *);
 int lip_g_pressure_temperature(const double *, double *);
 int lip_g_pressure_state(const double *v);
 void lip_g_summary(void);
+void lip_g_attempt(int phase);   /* 0: remember the counters, 1: move everything counted since to the discarded attempts */
 void lip_g_audit(const char *, const char *, const char *, int, int, int, const double *);
 void lip_g_plm_event(int, int, int, const char *);
 void lip_g_source_temperature(const double *, double *, int, int, Grid *);

@@ -72,6 +72,26 @@ static void reject(int i, const double *u, const char *reason)
   }
 }
 
+/* Counters of a parabolic attempt that is rolled back are not counters of the run. */
+static unsigned long tried[5], attempts;
+void lip_g_attempt(int phase)
+{
+  static unsigned long old[5], *stages;
+  static size_t slots;
+  unsigned long *now[5] = {&rejected, &edge, &below, &lip_g_retries, &lip_g_depth};
+  if (phase == 0) {
+    for (int n = 0; n < 5; n++) old[n] = *now[n];
+    slots = stage_slots[1];
+    stages = realloc(stages, (slots + 1)*sizeof *stages);
+    if (!stages) QUIT_PLUTO(1);
+    if (slots) memcpy(stages, rejected_stage[1], slots*sizeof *stages);
+    return;
+  }
+  attempts++;
+  for (int n = 0; n < 5; n++) { tried[n] = n == 4 ? MAX(tried[n], *now[n]) : tried[n] + *now[n] - old[n]; *now[n] = old[n]; }
+  for (size_t n = 0; n < stage_slots[1]; n++) rejected_stage[1][n] = n < slots ? stages[n] : 0;
+}
+
 void lip_g_summary(void)
 {
   printLog("> Amendment G rank=%d step=%ld rejected=%lu table_edge=%lu below=%lu retries=%lu depth=%lu plm=%lu/%lu/%lu",
@@ -81,6 +101,8 @@ void lip_g_summary(void)
     for (size_t j=0;j<stage_slots[op];j++)
       if (rejected_stage[op][j]) printLog(" %s[%lu]=%lu",op?"RKL":"hydro/remap",(unsigned long)j,rejected_stage[op][j]);
   printLog(" cap_hits=%lu vl_underflow_candidates=%lu\n", lip_g_cap_hits, lip_g_vl_underflow);
+  if (attempts) printLog("> implicit attempts rolled back=%lu rejected=%lu table_edge=%lu below=%lu retries=%lu depth=%lu (not in the line above)\n",
+                         attempts, tried[0], tried[1], tried[2], tried[3], tried[4]);
 }
 
 int lip_g_hydro_c2p(Data_Arr u, Data_Arr v, uint16_t ***flag, RBox *box, Grid *grid)

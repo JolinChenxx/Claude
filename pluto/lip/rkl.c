@@ -337,8 +337,9 @@ static int rkl_trial (const Data *d, double dt, timeStep *Dts, Grid *grid)
 }
 
 #if EOS == PVTE_LAW
-static void rkl_interval(const Data *d, double dt, timeStep *Dts, Grid *grid,
-                         RBox *box, unsigned depth)
+/* attempt: the caller can still restore the step, so exhaustion is returned (1) instead of stopping the run */
+static int rkl_interval(const Data *d, double dt, timeStep *Dts, Grid *grid,
+                        RBox *box, unsigned depth, int attempt)
 {
   int i,j,k,n;
   const double time=g_time;
@@ -367,6 +368,7 @@ static void rkl_interval(const Data *d, double dt, timeStep *Dts, Grid *grid,
     const double half=0.5*dt;
     if (rkl_stage_invalid(d->Uc,d,box,grid) || depth>=8 ||
         time+half<=time || time+dt<=time+half) {
+      if (attempt) { free(backup); free(flags); return 1; }
       printLog("! Amendment G-2: rejecting parabolic interval step=%ld t=%.17g dt=%.17g depth=%u\n",
                g_stepNumber,time,dt,depth);
       lip_g_summary();
@@ -374,11 +376,11 @@ static void rkl_interval(const Data *d, double dt, timeStep *Dts, Grid *grid,
     }
     free(backup);
     free(flags);
-    rkl_interval(d,half,Dts,grid,box,depth+1);
+    if (rkl_interval(d,half,Dts,grid,box,depth+1,attempt)) return 1;
     const double first_rate=Dts->invDt_par;
     const int first_stages=Dts->Nrkl;
     g_time=time+half;
-    rkl_interval(d,half,Dts,grid,box,depth+1);
+    if (rkl_interval(d,half,Dts,grid,box,depth+1,attempt)) return 1;
     Dts->invDt_par=MAX(Dts->invDt_par,first_rate);
     Dts->Nrkl=MAX(Dts->Nrkl,first_stages);
   } else {
@@ -386,19 +388,25 @@ static void rkl_interval(const Data *d, double dt, timeStep *Dts, Grid *grid,
     free(flags);
   }
   g_time=time;
+  return 0;
 }
 #endif
 
 #ifdef LIP_WI
-/* Stiff cells implicitly, everything else by RKL: implicit dt/2, RKL dt, implicit dt/2 (docs/WALL_IMPLICIT.md).
-   Returns 0 with the state untouched if there is no stiff cell or if the implicit part was refused. */
+/* Stiff cells implicitly, everything else by RKL (docs/WALL_IMPLICIT.md): N times (implicit h/2, RKL h, implicit h/2) with
+   h = dt/N and one set, or with a shell once over dt with N/2 implicit steps in each half.
+   Returns 0 with the state untouched if there is no stiff cell or if the attempt was refused. */
 static int rkl_split(const Data *d, double dt, timeStep *Dts, Grid *grid, RBox *box)
 {
   static Data_Arr scratch, saved;
-  int i,j,k,nv;
+  static uint16_t ***flags;
+  int i,j,k,nv,n,refused=0,stages=0;
+  const timeStep dts=*Dts;
+  const double time=g_time;
   if (!scratch) {
     scratch=ARRAY_4D(NX3_TOT,NX2_TOT,NX1_TOT,NVAR,double);
     saved=ARRAY_4D(NX3_TOT,NX2_TOT,NX1_TOT,NVAR,double);
+    flags=ARRAY_3D(NX3_TOT,NX2_TOT,NX1_TOT,uint16_t);
   }
   lip_wi_clear();
   g_intStage=1;
@@ -406,16 +414,27 @@ static int rkl_split(const Data *d, double dt, timeStep *Dts, Grid *grid, RBox *
   ParabolicRHS(d,scratch,box,NULL,RK_LEGENDRE,1.0,grid);
   if (!lip_wi_select(d,dt,Dts,grid)) return 0;
   DOM_LOOP(k,j,i) NVAR_LOOP(nv) saved[k][j][i][nv]=d->Uc[k][j][i][nv];
-  int refused=lip_wi_step(d,0.5*dt,grid);
-  if (!refused) {
-    rkl_interval(d,dt,Dts,grid,box,0);
-    refused=lip_wi_step(d,0.5*dt,grid);
+  TOT_LOOP(k,j,i) flags[k][j][i]=d->flag[k][j][i];
+  lip_g_attempt(0);
+  const int parts=lip_wi_shell ? 1 : lip_wi_parts, inner=lip_wi_shell ? (lip_wi_parts+1)/2 : 1;
+  const double h=dt/parts;
+  double rate=0.0;
+  for (n=0;n<parts && !refused;n++) {
+    g_time=time+n*h;
+    refused=lip_wi_step(d,0.5*h,inner,grid) || rkl_interval(d,h,Dts,grid,box,0,1) || lip_wi_step(d,0.5*h,inner,grid);
+    rate=MAX(rate,Dts->invDt_par);
+    stages+=Dts->Nrkl;
   }
-  lip_wi_log(dt,Dts->invDt_par,Dts->Nrkl,refused);
+  g_time=time;
+  Dts->invDt_par=rate;
+  lip_wi_log(time,dt,rate,stages,refused);
   lip_wi_clear();
   if (!refused) return 1;
+  *Dts=dts;
   DOM_LOOP(k,j,i) NVAR_LOOP(nv) d->Uc[k][j][i][nv]=saved[k][j][i][nv];
+  TOT_LOOP(k,j,i) d->flag[k][j][i]=flags[k][j][i];
   if (rkl_stage_invalid(d->Uc,d,box,grid)) QUIT_PLUTO(1);
+  lip_g_attempt(1);
   return 0;
 }
 #endif
@@ -437,7 +456,7 @@ void RKL(const Data *d, double dt, timeStep *Dts, Grid *grid)
     if (rkl_split(d,dt,Dts,grid,&box)) { lip_g_parabolic=0; return; }
   }
 #endif
-  rkl_interval(d,dt,Dts,grid,&box,0);
+  (void)rkl_interval(d,dt,Dts,grid,&box,0,0);
   lip_g_parabolic=0;
 #else
   (void)rkl_trial(d,dt,Dts,grid);

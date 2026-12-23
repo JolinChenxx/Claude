@@ -72,52 +72,98 @@ static double max_rate(Data *d, Grid *grid, Data_Arr rhs)
   return ParabolicRHS(d, rhs, &box, NULL, RK_LEGENDRE, 1.0, grid);
 }
 
+/* largest error of a conserved variable, relative to the reference energy (ENG) or density (tracer) of the cell */
 static double worst(const Data *d, Data_Arr ref, int nv)
 {
   int i, j, k;
   double e = 0.0;
-  DOM_LOOP(k, j, i) e = MAX(e, fabs(d->Uc[k][j][i][nv] - ref[k][j][i][nv]) / fabs(ref[k][j][i][ENG]));
+  const int by = nv == ENG ? ENG : RHO;
+  DOM_LOOP(k, j, i) e = MAX(e, fabs(d->Uc[k][j][i][nv] - ref[k][j][i][nv]) / fabs(ref[k][j][i][by]));
   return e;
 }
 
 static unsigned long long seed = 20261223ULL;
 static double rnd(void) { seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; return (double)(seed >> 11) / 9007199254740992.0; }
 
-static int random_pockets(void)
+/* R1: every accepted stage, recomputed here from the tables and constants, not with lip_wi.c functions */
+static long faces_seen, donor_bad;
+static double donor_worst, flux_worst;
+static void witness(const LipWiCell *left, const LipWiCell *right, const LipWiFace *f, double Yl, double Yr, double Tl, double Tr, double FY, double FE)
+{
+  double vl[NVAR] = {0.0}, vr[NVAR] = {0.0}, vi[NVAR], D, dh;
+  int nv;
+  vl[RHO] = left->rho; vl[TRC] = Yl; vl[PRS] = Pressure(vl, Tl);
+  vr[RHO] = right->rho; vr[TRC] = Yr; vr[PRS] = Pressure(vr, Tr);
+  NVAR_LOOP(nv) vi[nv] = 0.5 * (vl[nv] + vr[nv]);
+  lip_diff_code(vi, &D, &dh);
+  const double rho = FY > 0.0 ? right->rho : left->rho, Y = MAX(0.0, FY > 0.0 ? Yr : Yl), T = FY > 0.0 ? Tr : Tl;
+  const double oneway = f->area * 0.25 * rho * Y * sqrt(8.0 * 1.380649e-23 * T / (CONST_PI * 63.546 * 1.66053906660e-27)) / LIP_VEL_SI;
+  const double fick = f->area * vi[RHO] * D * (Yr - Yl) / f->dx, round = 64 * 2.3e-16 * f->area * vi[RHO] * D / f->dx * MAX(Yl, Yr);
+  const double now = oneway > 0.0 ? fick / (1.0 + fabs(fick) / oneway) : 0.0;
+  (void)FE;
+  faces_seen++;
+  if (fabs(FY) > oneway * (1.0 + 1e-9) + round) donor_bad++;
+  if (oneway > 0.0) donor_worst = MAX(donor_worst, (fabs(FY) - round) / oneway);
+  if (fabs(now) > 1e3 * round) flux_worst = MAX(flux_worst, fabs(FY - now) / fabs(now));
+}
+
+enum { RN = 8 };
+typedef struct { LipWiCell cell[RN * RN]; LipWiFace face[2 * RN * RN]; char stiff[RN][RN], used[RN][RN]; double T[RN][RN], v[RN][RN][NVAR], h; int nc, nf; } RandomCase;
+/* hard = 1: with trace Cu and large momentum (gate R1) */
+static void random_case(RandomCase *c, int hard)
 {
   const double dx = 0.25;
+  memset(c, 0, sizeof *c);
+  int want = 1 + (int)(12 * rnd()), a = 1 + (int)(6 * rnd()), b = 1 + (int)(6 * rnd());
+  while (want-- > 0) {                                   /* random walk: a connected or overlapping set */
+    c->stiff[b][a] = 1;
+    if (rnd() < 0.5) a += rnd() < 0.5 ? 1 : -1; else b += rnd() < 0.5 ? 1 : -1;
+    a = MAX(1, MIN(RN - 2, a)); b = MAX(1, MIN(RN - 2, b));
+  }
+  for (b = 0; b < RN; b++) for (a = 0; a < RN; a++) if (c->stiff[b][a]) {
+    const int nb[5][2] = {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    for (int q = 0; q < 5; q++) c->used[b + nb[q][1]][a + nb[q][0]] = 1;
+  }
+  for (b = 0; b < RN; b++) for (a = 0; a < RN; a++) if (c->used[b][a]) {
+    double *v = c->v[b][a];
+    const double r0 = 3.0 + a * dx, T = 300.0 * pow(200.0, rnd());
+    v[RHO] = c->stiff[b][a] ? 2e-5 * pow(5e3, rnd()) : 0.01 * pow(1e3, rnd());
+    v[TRC] = rnd() < 0.2 ? 0.0 : rnd() < 0.25 ? 1.0 : rnd();
+    c->T[b][a] = T;
+    LipWiCell *q = &c->cell[c->nc++];
+    *q = (LipWiCell){b * 188 + a, v[RHO], v[RHO] * v[TRC], InternalEnergy(v, T), (r0 + 0.5 * dx) * dx * dx, {0.0, 0.0, 0.0}};
+    if (hard) {
+      if (rnd() < 0.5) { v[TRC] = pow(10.0, -14.0 + 8.0 * rnd()); q->cu = v[RHO] * v[TRC]; q->eint = InternalEnergy(v, T); }
+      const double speed = sqrt(2.0 * q->eint / v[RHO] * pow(10.0, -2.0 + 6.0 * rnd())), angle = 2.0 * CONST_PI * rnd();
+      v[VX1] = speed * cos(angle); v[VX2] = speed * sin(angle);
+      q->mom[0] = v[RHO] * v[VX1]; q->mom[1] = v[RHO] * v[VX2];
+    }
+    if (a + 1 < RN && c->used[b][a + 1] && (c->stiff[b][a] || c->stiff[b][a + 1])) c->face[c->nf++] = (LipWiFace){b * 188 + a, b * 188 + a + 1, (r0 + dx) * dx, dx};
+    if (b + 1 < RN && c->used[b + 1][a] && (c->stiff[b][a] || c->stiff[b + 1][a])) c->face[c->nf++] = (LipWiFace){b * 188 + a, b * 188 + a + 188, (r0 + 0.5 * dx) * dx, dx};
+  }
+  c->h = 5e-5 * pow(10.0, 5.0 * rnd());
+}
+
+static int random_pockets(int hard)
+{
   int failed = 0, bad = 0, euler = 0, splits = 0, order = 0, shift = 0;
   double worst_cu = 0.0, worst_e = 0.0, top = 0.0;
   const double Tlo = pow(10.0, lip_eos.tab.ax[1][0]), Thi = pow(10.0, lip_eos.tab.ax[1][lip_eos.tab.n[1] - 1]);
   long iterations = 0;
+  lip_wi_witness = witness;
   for (int c = 0; c < 2000; c++) {
-    enum { N = 8 };
-    LipWiCell cell[N * N], copy[N * N];
-    LipWiFace face[2 * N * N], fcopy[2 * N * N];
-    char stiff[N][N] = {{0}}, used[N][N] = {{0}};
-    int nc = 0, nf = 0, want = 1 + (int)(12 * rnd()), a = 1 + (int)(6 * rnd()), b = 1 + (int)(6 * rnd());
-    while (want-- > 0) {                                   /* random walk: a connected or overlapping set */
-      stiff[b][a] = 1;
-      if (rnd() < 0.5) a += rnd() < 0.5 ? 1 : -1; else b += rnd() < 0.5 ? 1 : -1;
-      a = MAX(1, MIN(N - 2, a)); b = MAX(1, MIN(N - 2, b));
-    }
-    for (b = 0; b < N; b++) for (a = 0; a < N; a++) if (stiff[b][a]) {
-      const int nb[5][2] = {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-      for (int q = 0; q < 5; q++) used[b + nb[q][1]][a + nb[q][0]] = 1;
-    }
-    for (b = 0; b < N; b++) for (a = 0; a < N; a++) if (used[b][a]) {
-      double v[NVAR] = {0.0};
-      const double r0 = 3.0 + a * dx, T = 300.0 * pow(200.0, rnd());
-      v[RHO] = stiff[b][a] ? 2e-5 * pow(5e3, rnd()) : 0.01 * pow(1e3, rnd());
-      v[TRC] = rnd() < 0.2 ? 0.0 : rnd() < 0.25 ? 1.0 : rnd();
-      cell[nc++] = (LipWiCell){b * 188 + a, v[RHO], v[RHO] * v[TRC], InternalEnergy(v, T), (r0 + 0.5 * dx) * dx * dx};
-      if (a + 1 < N && used[b][a + 1] && (stiff[b][a] || stiff[b][a + 1])) face[nf++] = (LipWiFace){b * 188 + a, b * 188 + a + 1, (r0 + dx) * dx, dx};
-      if (b + 1 < N && used[b + 1][a] && (stiff[b][a] || stiff[b + 1][a])) face[nf++] = (LipWiFace){b * 188 + a, b * 188 + a + 188, (r0 + 0.5 * dx) * dx, dx};
-    }
+    enum { N = RN };
+    RandomCase rc;
+    LipWiCell copy[N * N];
+    LipWiFace fcopy[2 * N * N];
+    random_case(&rc, hard);
+    LipWiCell *cell = rc.cell;
+    LipWiFace *face = rc.face;
+    const int nc = rc.nc, nf = rc.nf;
+    const double h = rc.h, dx = 0.25;
     memcpy(copy, cell, sizeof copy); memcpy(fcopy, face, sizeof fcopy);
     double dcu[N * N], de[N * N], dcu2[N * N], de2[N * N];
     LipWiStats st = {0}, st2 = {0};
-    const double h = 5e-5 * pow(10.0, 5.0 * rnd());
     double cond[N * N] = {0.0};                              /* largest starting conduction number h R */
     for (int q = 0; q < nf; q++) {
       double v[2][NVAR] = {{0.0}}, T[2], u[NVAR] = {0.0}, k, g, dh;
@@ -131,33 +177,134 @@ static int random_pockets(void)
       for (int e = 0; e < 2; e++) cond[at[e]] += h * face[q].area * k / (dx * cell[at[e]].vol * cell[at[e]].rho * lip_cv_code(v[e]));
     }
     for (int n = 0; n < nc; n++) top = MAX(top, cond[n]);
-    if (lip_wi_solve(nc, cell, nf, face, h, dcu, de, &st)) { failed++; continue; }
+    if (lip_wi_solve(nc, cell, nf, face, h, 1, dcu, de, &st)) { failed++; printf("%s refused case=%d h=%.3e\n", hard ? "R1" : "W5", c, h); continue; }
     iterations += st.iterations; euler += st.euler; splits += st.splits;
     long double cu0 = 0, cu1 = 0, e0 = 0, e1 = 0;
     for (int n = 0; n < nc; n++) {
       double u[NVAR] = {0.0}, v[NVAR] = {0.0}, T;
-      u[RHO] = cell[n].rho; u[TRC] = cell[n].cu + dcu[n]; u[ENG] = cell[n].eint + de[n];
+      u[RHO] = cell[n].rho; u[TRC] = cell[n].cu + dcu[n]; u[MX1] = cell[n].mom[0]; u[MX2] = cell[n].mom[1];
+      u[ENG] = cell[n].eint + 0.5 * (u[MX1] * u[MX1] + u[MX2] * u[MX2]) / u[RHO] + de[n];
       cu0 += (long double)cell[n].cu * cell[n].vol; cu1 += (long double)u[TRC] * cell[n].vol;
-      e0 += (long double)cell[n].eint * cell[n].vol; e1 += (long double)u[ENG] * cell[n].vol;
+      e0 += (long double)cell[n].eint * cell[n].vol; e1 += (long double)(cell[n].eint + de[n]) * cell[n].vol;
       if (lip_g_source_status(u, v, &T) || T < Tlo || T > Thi) bad++;
     }
-    worst_cu = MAX(worst_cu, (double)(fabsl(cu1 - cu0) / fabsl(cu0))); worst_e = MAX(worst_e, (double)(fabsl(e1 - e0) / e0));
+    if (cu0 > 0) worst_cu = MAX(worst_cu, (double)(fabsl(cu1 - cu0) / fabsl(cu0)));
+    worst_e = MAX(worst_e, (double)(fabsl(e1 - e0) / e0));
     for (int n = nc - 1; n > 0; n--) { const int m = (int)((n + 1) * rnd()); LipWiCell t = copy[n]; copy[n] = copy[m]; copy[m] = t; }
     for (int n = nf - 1; n > 0; n--) { const int m = (int)((n + 1) * rnd()); LipWiFace t = fcopy[n]; fcopy[n] = fcopy[m]; fcopy[m] = t; }
-    lip_wi_solve(nc, copy, nf, fcopy, h, dcu2, de2, &st2);
+    lip_wi_solve(nc, copy, nf, fcopy, h, 1, dcu2, de2, &st2);
     order += memcmp(dcu, dcu2, nc * sizeof(double)) || memcmp(de, de2, nc * sizeof(double));
     for (int n = 0; n < nc; n++) copy[n].key += 5 * 188 + 3;
     for (int n = 0; n < nf; n++) { fcopy[n].left += 5 * 188 + 3; fcopy[n].right += 5 * 188 + 3; }
     st2 = (LipWiStats){0};
-    lip_wi_solve(nc, copy, nf, fcopy, h, dcu2, de2, &st2);
+    lip_wi_solve(nc, copy, nf, fcopy, h, 1, dcu2, de2, &st2);
     shift += memcmp(dcu, dcu2, nc * sizeof(double)) || memcmp(de, de2, nc * sizeof(double));
   }
-  printf("W5 cases=2000 refused=%d inadmissible=%d euler_intervals=%d splits=%d mean_iterations=%.1f max_R_dt=%.3e\n", failed, bad, euler, splits, iterations / 2000.0, top);
-  printf("W4 random cu=%.3e energy=%.3e\n", worst_cu, worst_e);
-  printf("W6 shuffled_differs=%d shifted_differs=%d\n", order, shift);
+  const char *g = hard ? "R1" : "W5";
+  printf("%s cases=2000 refused=%d inadmissible=%d euler_intervals=%d splits=%d mean_iterations=%.1f max_R_dt=%.3e\n", g, failed, bad, euler, splits, iterations / 2000.0, top);
+  printf("%s witness: accepted faces=%ld above the donor limit=%ld largest flux/limit-1=%.2e largest flux change on recomputation=%.2e\n", g, faces_seen, donor_bad, donor_worst - 1.0, flux_worst);
+  printf("W4 %s cu=%.3e energy=%.3e\n", hard ? "R1" : "random", worst_cu, worst_e);
+  printf("W6 %s shuffled_differs=%d shifted_differs=%d\n", g, order, shift);
   return 0;
 }
 
+/* R2a: the refused W5 cases on the grid of this run (8 x 8 cells, r = 3 to 5 um), through RKL() with its recovery */
+static const RandomCase *planted;
+static int pick(long key) { return planted->stiff[key / RN][key % RN]; }
+static int refused_cases(Data *d, timeStep *dts, Grid *grid, int hard)
+{
+  int i, j, k, nv;
+  for (int c = 0; c < 2000; c++) {
+    static RandomCase rc;
+    double dcu[RN * RN], de[RN * RN];
+    LipWiStats st = {0};
+    random_case(&rc, hard);
+    const int solo = lip_wi_solve(rc.nc, rc.cell, rc.nf, rc.face, rc.h, 1, dcu, de, &st);
+    for (int n = 0; n < 2 * (rc.nc - 1) + 2 * (rc.nf - 1); n++) if (!solo) rnd();       /* keep the sequence of random_pockets */
+    if (!solo) continue;
+    planted = &rc; lip_wi_pick = pick;
+    const int parts = lip_wi_parts;
+    for (int pass = 0; pass < 2; pass++) {                /* the same implicit interval (one part), then the chosen setting */
+      lip_wi_parts = pass ? parts : 1;
+      g_time = 0.0; g_stepNumber = 1;
+      DOM_LOOP(k, j, i) {
+        double v[NVAR] = {0.0};
+        v[RHO] = 1.0; v[TRC] = 0.5; v[PRS] = Pressure(v, 3000.0);
+        if (rc.used[j - JBEG][i - IBEG]) { NVAR_LOOP(nv) v[nv] = rc.v[j - JBEG][i - IBEG][nv]; v[PRS] = Pressure(v, rc.T[j - JBEG][i - IBEG]); }
+        NVAR_LOOP(nv) d->Vc[nv][k][j][i] = v[nv];
+        d->flag[k][j][i] = 0;
+      }
+      double b0[2], b1[2], T;
+      int bad = 0;
+      PrimToCons3D(d->Vc, d->Uc, &(RBox){IBEG, IEND, JBEG, JEND, KBEG, KEND, 1, 1, 1, CENTER}, grid);
+      budget(d, grid, b0);
+      RKL(d, 2.0 * rc.h, dts, grid);
+      budget(d, grid, b1);
+      DOM_LOOP(k, j, i) { double v[NVAR]; bad += lip_g_source_status(d->Uc[k][j][i], v, &T) != NULL; }
+      printf("R2a case=%d hard=%d parts=%d dt=%.3e completed, inadmissible=%d explicit stages=%d cu=%.1e energy=%.1e\n", c, hard, lip_wi_parts, 2.0 * rc.h, bad,
+             dts->Nrkl, fabs(b1[0] / b0[0] - 1.0), fabs(b1[1] / b0[1] - 1.0));
+      fflush(stdout);
+    }
+    lip_wi_parts = parts; lip_wi_pick = NULL;
+  }
+  return 0;
+}
+
+/* times at which a cell or a face state crosses a node of the T or Y axis of the EOS or property table (same axes) */
+enum { MAXCROSS = 200000 };
+static double *cross_t;
+static int ncross;
+static double position(const double *ax, int n, double x) { int m = 0; while (m < n - 2 && ax[m + 1] <= x) m++; return m + (x - ax[m]) / (ax[m + 1] - ax[m]); }
+static void note_crossings(const Data *d, Grid *grid, double t)
+{
+  static double *last, tlast;
+  int i, j, k = KBEG, nv, q = 0;
+  if (!last) { last = calloc((size_t)6 * NX1_TOT * NX2_TOT, sizeof *last); cross_t = malloc(MAXCROSS * sizeof *cross_t); }
+  (void)grid;
+  for (j = JBEG; j <= JEND; j++) for (i = IBEG; i <= IEND; i++) for (int dir = -1; dir < 2; dir++) {
+    if ((dir == IDIR && i == IEND) || (dir == JDIR && j == JEND)) { q += 2; continue; }
+    double v[NVAR];
+    NVAR_LOOP(nv) v[nv] = dir < 0 ? d->Vc[nv][k][j][i] : 0.5 * (d->Vc[nv][k][j][i] + d->Vc[nv][k][j + (dir == JDIR)][i + (dir == IDIR)]);
+    const double p[2] = {position(lip_eos.tab.ax[1], lip_eos.tab.n[1], log10(lip_T_from_prim(v))), position(lip_eos.tab.ax[2], lip_eos.tab.n[2], v[TRC])};
+    for (int m = 0; m < 2; m++, q++) {
+      if (t > 0.0 && floor(p[m]) != floor(last[q]) && ncross < MAXCROSS) {
+        const double node = MAX(floor(p[m]), floor(last[q]));
+        cross_t[ncross++] = tlast + (t - tlast) * (node - last[q]) / (p[m] - last[q]);
+      }
+      last[q] = p[m];
+    }
+  }
+  tlast = t;
+}
+static void (*crossing_hook)(const Data *, Grid *, double) = NULL;
+
+/* fourth-order Runge-Kutta reference for W2 */
+static void rk4(Data *d, Grid *grid, Profile *f, double end, int steps)
+{
+  static Data_Arr k1, u0, sum;
+  int i, j, k, m;
+  const int nv[2] = {ENG, TRC};
+  RBox box;
+  RBoxDefine(IBEG, IEND, JBEG, JEND, KBEG, KEND, CENTER, &box);
+  if (!k1) { k1 = ARRAY_4D(NX3_TOT, NX2_TOT, NX1_TOT, NVAR, double); u0 = ARRAY_4D(NX3_TOT, NX2_TOT, NX1_TOT, NVAR, double); sum = ARRAY_4D(NX3_TOT, NX2_TOT, NX1_TOT, NVAR, double); }
+  fill(d, grid, f); lip_wi_clear();
+  PrimToCons3D(d->Vc, d->Uc, &box, grid);
+  const double h = end / steps, at[4] = {0.5, 0.5, 1.0, 0.0}, w[4] = {1.0 / 6, 1.0 / 3, 1.0 / 3, 1.0 / 6};
+  for (int n = 0; n < steps; n++) {
+    DOM_LOOP(k, j, i) for (m = 0; m < 2; m++) { u0[k][j][i][m] = d->Uc[k][j][i][nv[m]]; sum[k][j][i][m] = 0.0; }
+    for (int s = 0; s < 4; s++) {
+      g_intStage = 2;
+      Boundary(d, 0, grid);
+      ParabolicRHS(d, k1, &box, NULL, RK_LEGENDRE, 1.0, grid);
+      DOM_LOOP(k, j, i) for (m = 0; m < 2; m++) {
+        sum[k][j][i][m] += w[s] * k1[k][j][i][nv[m]];
+        d->Uc[k][j][i][nv[m]] = u0[k][j][i][m] + h * (s < 3 ? at[s] * k1[k][j][i][nv[m]] : sum[k][j][i][m]);
+      }
+      if (ConsToPrim3D(d->Uc, d->Vc, d->flag, &box, grid)) { printf("! rk4 invalid\n"); exit(1); }
+    }
+    if (crossing_hook) crossing_hook(d, grid, (n + 1) * h);
+  }
+}
 static void operator_check(Data *d, Grid *grid, Profile *f, const char *name, Data_Arr rhs)
 {
   int i, j, k = KBEG;
