@@ -26,7 +26,7 @@ int lip_wall_step(const LipEOS *eos, double rho, double T, double Y, int n, cons
   }
   *Tnew = T; *scale = 1.0;
   if (a > 0.0 && hi > lo) {
-    if (!(lip_eos_e(eos, rho, hi, Y) > lip_eos_e(eos, rho, lo, Y))) return 1;
+    if (hi - lo > 1e-9 * hi && !(lip_eos_e(eos, rho, hi, Y) > lip_eos_e(eos, rho, lo, Y))) return 1;   /* num: e not resolved closer */
     for (;;) {                                 /* bisection to round-off: e rises with T, so the root is unique */
       double Tn = 0.5 * (lo + hi), f = rho * (lip_eos_e(eos, rho, Tn, Y) - e0);
       if (Tn <= lo || Tn >= hi) break;
