@@ -402,3 +402,23 @@ def test_command_line(runs, capsys, tmp_path):
     assert sc.main(["e1", str(runs[0]), "--out", str(tmp_path / "s.json")]) == 1
     out = capsys.readouterr().out
     assert "e1: FAIL" in out and "column count" in out and json.loads((tmp_path / "s.json").read_text())["status"] == "FAIL"
+
+
+def test_launcher_refuses_a_test_build(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts/win"))
+    import run_sync
+    for n in ("pluto.exe", "lip_e1.c", "parabolic_update.o", "definitions.h"):
+        (tmp_path / n).write_text(n)
+    rec = {"test_hooks": False, "problem_files": {"lip_e1.c": sc.sha(tmp_path / "lip_e1.c"), "definitions.h": "completed by the build"}}
+    prov = tmp_path / "build_provenance.json"
+    prov.write_text(json.dumps(rec))
+    h = run_sync.check_e1_build(tmp_path / "pluto.exe")
+    assert h["pluto.exe"] == sc.sha(tmp_path / "pluto.exe") and {"data/params/registry.yaml", "src/lipsim/params.py", "scripts/score_e1.py", "scripts/win/run_sync.py"} <= set(h)
+    for bad in ({**rec, "test_hooks": True}, {"problem_files": rec["problem_files"]}, {**rec, "problem_files": {"lip_e1.c": "00"}}, {**rec, "problem_files": {}}):
+        prov.write_text(json.dumps(bad))
+        with pytest.raises(SystemExit):
+            run_sync.check_e1_build(tmp_path / "pluto.exe")
+    prov.write_text(json.dumps(rec))
+    (tmp_path / "definitions.h").write_text("#define LIP_TEST_HOOKS YES")
+    with pytest.raises(SystemExit):
+        run_sync.check_e1_build(tmp_path / "pluto.exe")
