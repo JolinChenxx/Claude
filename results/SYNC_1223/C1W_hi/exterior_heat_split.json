@@ -1,0 +1,43 @@
+﻿{
+ "alpha": 0.823,
+ "t_end_ns": 800.0,
+ "target": {
+  "mol": {
+   "total_uJ": 0.11133334128449661,
+   "after_uJ": 0.11133334128449661
+  },
+  "other": {
+   "total_uJ": 36.432504915997335,
+   "after_uJ": 36.432504915997335
+  },
+  "mol_held": {
+   "total_uJ": 0.0,
+   "after_uJ": 0.0
+  },
+  "other_held": {
+   "total_uJ": 0.0,
+   "after_uJ": 0.0
+  }
+ },
+ "exterior": {
+  "mol": {
+   "total_uJ": 15.749789939664169,
+   "after_uJ": 15.749789939664169
+  },
+  "other": {
+   "total_uJ": 6.474136550701945,
+   "after_uJ": 6.474136550701945
+  },
+  "mol_held": {
+   "total_uJ": 6.600056976462041e-22,
+   "after_uJ": 6.600056976462041e-22
+  },
+  "other_held": {
+   "total_uJ": 1.1884870640752927e-23,
+   "after_uJ": 1.1884870640752927e-23
+  }
+ },
+ "sum_uJ": 58.76776474764794,
+ "budget_E_wall_uJ": 58.767764748000005,
+ "difference_over_absolute": -5.987322278384941e-12
+}
