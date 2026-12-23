@@ -747,6 +747,25 @@ def test_column_solver_on_hard_states(tgt):
     check("largest cell residual", worst, 1e-9)
 
 
+def test_first_cell_at_zero_enthalpy(tgt):
+    """Trial states of the search that take a cold column just to T0: a relative accuracy of the near-zero cell itself does not exist."""
+    rng, n, worst = np.random.default_rng(5), 0, 0.0
+    for k in range(60):
+        Hold = float(tgt.eos.H_l(rng.uniform(300, 1200))) * np.exp(-tgt.zface[:-1] / 10 ** rng.uniform(-7, -5))
+        dt, liq, W = DT * [1, 0.5, 0.25][k % 3], Hold >= tgt.h_sol, tgt._work()
+        j = rng.uniform(0, 0.5) * tgt.mat.rho * tgt.dz[0] / dt
+
+        def first(F0):
+            H = Hold.copy()
+            et.column(tgt.m, H, Hold, liq, tgt.dz, dt, j, F0, 0.0, W)
+            return H
+        F = brentq(lambda x: first(x)[0], -1e15, 1e13, xtol=1e-3, rtol=1e-15)
+        for e in (0.0, 1e-13, -1e-13, 1e-10, -1e-10, 1e-7, -1e-7, 1e-3):
+            H = first(F * (1 + e))
+            worst, n = max(worst, et.fv_residual(tgt.m, H, Hold, liq, tgt.dz, dt, j, F * (1 + e), 0.0, W)), n + 1
+    check(f"largest cell residual of {n} states", worst, 1e-9)
+
+
 def test_face_closure(tgt):
     """Half-cell conduction alone: profiles whose surface value is known, both signs, melting inside the half cell, plateau."""
     m, E, dl = tgt.m, tgt.eos, 1e-6

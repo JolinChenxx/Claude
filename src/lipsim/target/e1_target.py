@@ -158,7 +158,7 @@ def column(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
             beta = b - a * (cp[i - 1] if i else 0.0)
             cp[i] = c / beta
             d[i] = (-R - a * (d[i - 1] if i else 0.0)) / beta
-        worst, low, step = 0.0, 0.0, 1.0
+        worst, step = 0.0, 1.0
         for i in range(nz - 1, -1, -1):
             if i < nz - 1:
                 d[i] -= cp[i] * d[i + 1]
@@ -168,9 +168,9 @@ def column(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
                         step = min(step, (abs(H[i] - x) + 1e-12 * x) / abs(d[i]))  # num (just past it)
         for i in range(nz):
             H[i] += step * d[i]
-            low = min(low, H[i])
-        for i in range(nz):   # a trial state below T0 (never accepted) crosses zero at some depth: no relative accuracy there
-            worst = max(worst, abs(d[i]) / (abs(H[i]) - 1e-3 * low + 1e-200))  # num (guard)
+        for i in range(nz):   # the fluxes from the neighbours limit the accuracy of a cell that happens to be near H = 0
+            near = max(abs(H[i - 1]) if i else 0.0, abs(H[i + 1]) if i < nz - 1 else 0.0)
+            worst = max(worst, abs(d[i]) / (max(abs(H[i]), 1e-3 * near) + 1e-200))  # num (roundoff scale, guard)
         if worst < m.tol and step >= 1:
             return it
         if not worst < 1e300:  # num
