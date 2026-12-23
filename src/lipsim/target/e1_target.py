@@ -1,5 +1,5 @@
-"""E1 target, surface closure E1-r1, predictor E1-r2 (astra 1223-G with 1223-K and 1223-L; data contract docs/E1_INTERFACE.md). Per annulus, x = depth below
-the current surface, rho_t constant, cell means H_i:
+"""E1 target, surface closure E1-r1, predictor E1-r2 (astra 1223-G with 1223-K and 1223-L; data contract docs/E1_INTERFACE.md).
+Per annulus, x = depth below the current surface, rho_t constant, cell means H_i:
 
     rho_t dx_i (H_i - H_i,old) = dt (F_left - F_right),   F = -k dT/dx - j H_up,   F_0 = q_L + q_W - B_K - B_P + B_C
     [K(T_f) - K(T_1)]/(dx_1/2) - j H_f = F_0,             K = integral of k dT
