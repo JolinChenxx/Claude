@@ -70,7 +70,7 @@ to rank 0 at the exchange, so their content does not depend on the decomposition
 | W and C zero on closed columns; C >= 0; C_kin <= C_J; no C_J without C_kg | exact |
 | ring sums of W_J, C_kg, C_J, C_kin_J over overlaps and segments = receipts | 1e-12 of the sum of magnitudes in the interval |
 | `open_m2s` = sum of area x open x duration; `A_open` = sum of area x open_now | 1e-12 of ring area (x dt) |
-| `p_mean`, `trans_mean` = duration-weighted column means, linear between the column centres at r[k] and constant inside the first centre | 1e-12 of the largest column mean |
+| `p_mean`, `trans_mean` = duration-weighted column means, linear in the column centres at r[k], constant inside the first centre, extrapolated beyond the last one | 1e-12 of the largest column mean |
 
 A lost, repeated or exchanged record breaks the duration, mask, sum or mean checks. Records with equal content are exchangeable and
 harmless.
@@ -93,7 +93,7 @@ Every source, laser and radiation term is evaluated per segment.
 
 The first two files together are the complete exchange; the hashes of the terminal message cover them up to that message. Replay of the gas reads
 `e1_served.bin` and must reproduce `e1_receipts.bin`; replay of the target reads the receipts and must reproduce `e1_served.bin`. `e1_receipts.bin`
-grows by 8 + 17 nc + 32 no bytes per source segment.
+grows by 8 + 17 nc + 32 no bytes per source segment: 5.8 kB on the 188 columns with 24 rings (80 overlaps), and the server journal holds the same again.
 
 Columns of `e1_ledger.csv` (full 2 pi, kg and J, native gas energies, energies include kinetic energy):
 

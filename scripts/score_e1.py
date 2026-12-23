@@ -233,7 +233,7 @@ def segments_ok(it, w):
         worst("next mask", abs(add(A * w["now"][n + 1][col]) - m["A_open"][n]) / area)
         for k, name in (("p", "p_mean"), ("trans", "trans_mean")):
             mean = t @ g[k] / m["covered"][n]
-            worst(name, abs(np.interp(w["r"], w["x"], mean) - q[name][n]) / max(mean.max(), 1e-300))  # num (guard)
+            worst(name, abs(e1_channels.at_rings(w["r"], w["x"], mean) - q[name][n]) / max(mean.max(), 1e-300))  # num (guard)
     size = f"{nc} columns, {len(A)} overlaps"
     it.add("segment records: flags and values", bad["flags"] == bad["values"] == 0, note=size)
     it.add("segment records: nothing under the rim", bad["covered"] == 0)

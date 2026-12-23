@@ -66,6 +66,14 @@ class Vapour:
         return J, np.where(J > 0, b, 0.0), kin
 
 
+def at_rings(r, x, v):
+    """The gas's column means v at the ring centres: linear, even at the axis, extrapolated beyond the last centre."""
+    y = np.interp(r, x, v)
+    far = r > x[-1]
+    y[far] = v[-1] + (r[far] - x[-1]) * (v[-1] - v[-2]) / (x[-1] - x[-2])
+    return y
+
+
 def pulse(ini):
     """Incident intensity of the gas run, W/m^2, from its pluto.ini: Gaussian in time and radius."""
     v = {k: float(re.search(rf"(?m)^{k}\s+(\S+)", ini)[1]) for k in ("E_PULSE", "FWHM", "T_PEAK", "D_BEAM")}
@@ -118,7 +126,7 @@ def lag_split(w, vap):
         J, b, _ = vap.knight(np.broadcast_to(T, (len(g), len(T))), g["p"][:, col])
         book(n, "same", J, b, dt * A * S, ring)
         book(n, "mask", J, b, dt * A * (on[:, col] & ~S), ring, -1)
-        J, b, _ = vap.knight(np.broadcast_to(Ts, (len(g), nr)), np.array([np.interp(w["r"], w["x"], p) for p in g["p"]]))
+        J, b, _ = vap.knight(np.broadcast_to(Ts, (len(g), nr)), np.array([at_rings(w["r"], w["x"], p) for p in g["p"]]))
         book(n, "centre", J, b, dt * np.bincount(ring, A * S, nr))
         J, b, _ = vap.knight(np.broadcast_to(T, (len(hist), len(T))), hist[:, col])
         book(n, "old", J, b, w["dt"] * weight[:, col] * A * S, ring)

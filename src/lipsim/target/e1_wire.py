@@ -75,8 +75,10 @@ def overlaps(r, edges):
 
 
 def at_rings(r, centres, v):
-    """Column means on the ring centres: linear, constant inside the first column centre."""
-    return np.interp(r, centres, v)
+    """Column means on the ring centres: linear, constant inside the first column centre, extrapolated beyond the last one."""
+    i = np.clip(np.searchsorted(centres, r), 1, len(centres) - 1)
+    w = (r - centres[i - 1]) / (centres[i] - centres[i - 1])
+    return np.where(r <= centres[0], v[0], (1.0 - w) * v[i - 1] + w * v[i])
 
 
 def check_settle(m, r, centres, edges, ov):

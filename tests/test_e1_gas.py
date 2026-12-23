@@ -2,6 +2,7 @@
 LIP_E1_EXE: a serial build with --test-hooks; LIP_TABLES; optional LIP_E1_MPI (wrapper that starts several ranks), LIP_E1_PROD_EXE."""
 import os
 import socket
+import sys
 import threading
 from pathlib import Path
 
@@ -63,6 +64,9 @@ class Script(threading.Thread):
             link.confirm()
         except Exception as e:  # noqa: BLE001 (shown by the test)
             self.error = e
+            print("server:", type(e).__name__, e)
+            if not isinstance(e, OSError):
+                self.link.fail()   # otherwise the gas waits
 
 
 def go(d, fields, *, width=0.05, tstop=1.0, geo=lambda n: (0.0, 0.0), rc=0, exe="LIP_E1_EXE", spoil=None, deck=None, clean=True, **e1):
@@ -267,7 +271,8 @@ def test_refusals(eos, tmp_path):
     assert "decreases" in go(tmp_path / "geo", lambda n: f, geo=lambda n: (0.0, 1e-6 * (n % 3)), rc=1).text
     assert "tstop" in go(tmp_path / "stop", lambda n: f, width=0.03, rc=1).text
     if os.getenv("LIP_E1_PROD_EXE"):
-        assert "test option" in go(tmp_path / "prod", lambda n: f, exe="LIP_E1_PROD_EXE", radiation_off=1, rc=1).text
+        assert "test options" in go(tmp_path / "prod", lambda n: f, exe="LIP_E1_PROD_EXE", radiation_off=1, rc=1).text
+        assert "test options" in go(tmp_path / "prod2", lambda n: f, exe="LIP_E1_PROD_EXE", frozen_pressure=1, rc=1).text
 
 
 @pytest.mark.skipif(not os.getenv("LIP_E1_MPI"), reason="set LIP_E1_MPI")
@@ -282,3 +287,134 @@ def test_ranks(eos, tmp_path):
     for name in a.led.dtype.names:
         if name[:3] not in ("res", "lea", "tal"):
             np.testing.assert_allclose(b.led[-1][name], a.led[-1][name], rtol=1e-9, atol=1e-30, err_msg=name)
+    # every column has one owner: the gathered records are those of the serial run
+    (_, x, _), (_, y, _) = (recorded(tmp_path / exe) for exe in ("LIP_E1_EXE", "LIP_E1_MPI"))
+    assert (x["m"]["segments"] == y["m"]["segments"]).all() and (x["now"] == y["now"]).all() and (x["now"] == 0).any()
+    for n in range(x["N"]):
+        g, h = x["seg"](n), y["seg"](n)
+        assert (g["open"] == h["open"]).all()
+        for k in ("duration", "p", "trans", "W_J", "C_kg", "C_J", "C_kin_J"):
+            assert abs(g[k] - h[k]).sum() <= 1e-9 * abs(g[k]).sum(), (n, k)
+
+
+# ---------------------------------------------------------------- PREREG E1-r2, gas half of checks 1 and 2 (astra_1223L_lag.md)
+def recorded(d):
+    """The run read back from its two files by the scorer's own parser."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import e1_channels
+    import score_e1
+    x = score_e1.wire(*(score_e1.raw(d / f) for f in ("e1_receipts.bin", "e1_served.bin")))
+    it = score_e1.sc.Items(d.name)
+    score_e1.segments_ok(it, x)
+    assert it.passed, it.text()
+    vap = e1_channels.Vapour(Path(os.environ["LIP_TABLES"]) / "eos.bin", x["s"])
+    assert np.allclose(x["sat"], (vap.p0, vap.Lv, vap.Tb, vap.R), rtol=1e-12, atol=0)
+    return e1_channels, x, vap
+
+
+def rebuilt(d):
+    """Knight and optical receipts from the served packets and the segment records: below 1e-9 of the throughput of each channel."""
+    ch, x, vap = recorded(d)
+    for k, v in ch.rebuild(x, vap, ch.pulse((d / "pluto.ini").read_text())).items():
+        off, mag = abs(v - x["q"][k]).sum(), abs(x["q"][k]).sum()
+        print(d.name, k, off / mag if mag else off)
+        assert off <= 1e-9 * mag, k
+    return x, vap
+
+
+MESH = {"2 um": 15, "0.5 um": 60}
+PROFILE = {"uniform": (101325.0, 101325.0), "split": (350e6, 230e6), "reversed": (230e6, 350e6)}
+
+
+@pytest.mark.parametrize("profile", PROFILE)
+def test_frozen_pressure(eos, profile, tmp_path):
+    """Prescribed column pressures with a step at 8 um, on two meshes that both have an edge there. Hot rings alternate with cold ones, so that
+    columns evaporate and condense at once; a rim covers and reopens columns; the packet changes with the interval."""
+    inner, outer = PROFILE[profile]
+    cap = 2835.0 if profile == "uniform" else 7420.0      # uniform: p*(Tb) = p exactly, no flux; choked well above it
+    Ts = np.where(np.arange(NR) % 2, np.linspace(cap, 5200 if profile == "uniform" else 7100, NR), 300.0)
+    Ts[1] = Ts[3] = cap
+    J = np.where((np.arange(NR) % 6 == 5) & (profile != "uniform"), 3e4, 0.0)
+    f, g = (packet(eos, Ts=x, J=J, Tlim=np.maximum(Ts, 7100.0), A=np.linspace(0.3, 0.05, NR)) for x in (Ts, np.where(Ts > 300, Ts - 100, Ts)))
+    geo = lambda k: (0.0, 0.0) if k < 8 else (2e-6, (5 + 0.5 * (k - 8)) * 1e-6)
+    got = {}
+    for name, n in MESH.items():
+        d = tmp_path / name
+        (d / "lip_tables").mkdir(parents=True)
+        x = (np.arange(n) + 0.5) * 30e-6 / n
+        (d / "lip_tables/e1_pressure.txt").write_text("\n".join(repr(float(p)) for p in np.where(x < 8e-6, inner, outer)))
+        srv = go(d, lambda k: g if k % 5 == 4 else f, geo=geo, frozen_pressure=1, clean=False, deck={f"X{a}-grid": f"1 0 {n} u 30" for a in (1, 2)})
+        got[name], _ = rebuilt(d)
+        q, L = srv.q, srv.led[-1]
+        print(name, profile, "C", L["C_kg"], "limited", L["C_limited_n"], L["W_limited_n"], "K", L["K_kg"], "covered", L["covered_n"], L["uncovered_n"])
+        assert (q[:, Q["K_kg"], ::2] == 0).all() and q[:, Q["K_kg"]].sum() > 0 and q[:, Q["C_kg"], ::2].sum() > 0
+        assert L["covered_n"] > 0 and L["uncovered_n"] > 0
+        still = q[1:4, Q["K_kg"]]                       # same packet, pressures, mask and interval length: the same flux
+        np.testing.assert_allclose(still, np.broadcast_to(still[0], still.shape), rtol=1e-9, atol=1e-30)
+        if profile == "uniform":
+            assert (q[[0, 1, 2, 3], Q["K_kg"]][:, [1, 3]] == 0).all()   # p = p*(Ts)
+    a, b = (x["q"] for x in got.values())
+    n = 8                                               # before the rim: cutting columns of equal pressure changes nothing
+    for k in ("K_kg", "K_J", "K_kin_J", "P_kg", "open_m2s"):
+        np.testing.assert_allclose(a[k][:n], b[k][:n], rtol=1e-9, atol=1e-9 * b[k][:n].max(), err_msg=k)
+
+
+def test_free_pressure_and_shared_limits(eos, tmp_path):
+    """The solver's own pressures on both meshes. Every second ring turns cold in the last interval, with a test-only
+    sticking factor of 3e4, so that the half-available-Cu limit acts; then floor rings below the lowest gas temperature for the energy limit.
+    The records hold what was booked after the limits."""
+    J = np.where(np.arange(NR) % 4 == 1, 5e4, 0)
+    hot, cold = (packet(eos, Ts=np.where(np.arange(NR) % 2, 7100.0, T), J=J, Tlim=7100.0) for T in (7100.0, 300.0))
+    for name, n in MESH.items():
+        d = tmp_path / name
+        srv = go(d, lambda k: cold if k > 48 else hot, width=0.002, tstop=0.1, clean=False, deck={"COND_SIG": 3e4, **{f"X{a}-grid": f"1 0 {n} u 28.1" for a in (1, 2)}})
+        rebuilt(d)
+        L = srv.led[-1]
+        print("segments", srv.got[-1].first + srv.got[-1].segments)
+        print(name, "C limited", L["C_limited_n"], L["C_limited_kg"], "of", L["C_kg"])
+        assert L["C_limited_n"] > 0
+        srv = go(d / "w", lambda k: packet(eos, Ts=150.0), clean=False, deck={f"X{a}-grid": f"1 0 {n} u 30" for a in (1, 2)})
+        recorded(d / "w")
+        print(name, "W limited", srv.led[-1]["W_limited_n"], srv.led[-1]["W_limited_J"], "of", srv.led[-1]["W_J"])
+        assert srv.led[-1]["W_limited_n"] > 0
+
+
+def test_lag_split(eos, tmp_path):
+    """Space, delay and mask are told apart. Frozen pressures: no delay, so what remains is space, and the split is that of the registered example;
+    a moving rim appears as mask only. Free pressures: the one-interval-old reading is late, the present one is the receipt itself."""
+    step = np.where((np.arange(15) + 0.5) * 2e-6 < 8e-6, 350e6, 230e6)
+    (tmp_path / "still/lip_tables").mkdir(parents=True)
+    (tmp_path / "still/lip_tables/e1_pressure.txt").write_text("\n".join(map(repr, step.tolist())))
+    f, deck = packet(eos, Ts=np.full(NR, 7420.0), Tlim=7420.0), {f"X{a}-grid": "1 0 15 u 30" for a in (1, 2)}
+    go(tmp_path / "still", lambda k: f, frozen_pressure=1, clean=False, deck=deck, geo=lambda k: (0.0, 0.0) if k < 10 else (2e-6, 11e-6))
+    ch, x, vap = recorded(tmp_path / "still")
+    s = ch.lag_split(x, vap)
+    K = x["q"]["K_kg"]
+    still = np.array([(x["now"][n] == x["now"][0]).all() for n in range(x["N"] + 1)])
+    a = int(np.argmin(still)) - 1                       # last interval that begins and ends with the first mask
+    np.testing.assert_allclose(s["same_kg"][1:a], K[1:a], rtol=1e-9)
+    assert abs(s["old_kg"][1:a] - s["same_kg"][1:a]).sum() < 1e-12 * K[1:a].sum() and (s["mask_kg"][1:a] == 0).all()
+    np.testing.assert_allclose((s["centre_kg"] / (AREA * x["dt"]))[1:a], np.broadcast_to(vap.knight(np.full(NR, 7420.0), np.interp(R, x["x"], step))[0], (a - 1, NR)), rtol=1e-9, atol=1e-6)
+    assert s["same_kg"][1:a].sum() > 1.01 * s["centre_kg"][1:a].sum()
+    assert abs(s["mask_kg"][a:]).sum() > 0 and abs(s["old_kg"] - s["same_kg"])[a:].sum() < 1e-12 * K.sum()
+    g = packet(eos, Ts=3000.0)                         # p* = 0.2 MPa: not choked
+    go(tmp_path / "free", lambda k: g, clean=False, deck=deck)
+    ch, x, vap = recorded(tmp_path / "free")
+    s = ch.lag_split(x, vap)
+    np.testing.assert_allclose(s["same_kg"], x["q"]["K_kg"], rtol=1e-9, atol=1e-30)
+    assert abs(s["old_kg"] - s["same_kg"])[1:].sum() > 1e-6 * s["same_kg"].sum() and (s["mask_kg"] == 0).all()
+
+
+def test_registered_example():
+    """astra_1223L_lag.md: 350/230 MPa in the 2 um columns at 7 and 9 um. Pressure curve and kinetic law only, no table needed."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import e1_channels as ch
+    vap = ch.Vapour(Path(os.environ["LIP_TABLES"]) / "eos.bin", S0)
+    lo, hi = (k * 27.5e-6 / 23 for k in (6.5, 7.5))     # ring 7: 7.772 to 8.967 um
+    part = (hi ** 2 - 8e-6 ** 2) / (hi ** 2 - lo ** 2)
+    p = np.interp((lo + hi) / 2, [7e-6, 9e-6], [350e6, 230e6])
+    T = 1 / (1 / vap.Tb - vap.R / vap.Lv * np.log(p / vap.p0))
+    J = vap.knight(T, np.array([350e6, 230e6, p * (1 + 1e-12)]))[0]
+    print(part, p, T, J, J[1] * part)
+    assert part == pytest.approx(0.8201, abs=1e-4) and p == pytest.approx(267.83e6, rel=1e-4) and T == pytest.approx(7420, abs=1)
+    assert J[0] == J[2] == 0 and J[1] * part == pytest.approx(2.01e4, rel=3e-3)

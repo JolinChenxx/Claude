@@ -98,7 +98,7 @@ def check_e1_build(exe):
     if bad or "lip_e1.c" not in prov["problem_files"]:
         raise SystemExit(f"build sources differ from build_provenance.json: {bad or 'no lip_e1.c'}")
     files = [exe, *(exe.parent / n for n in ("build_provenance.json", "definitions.h", "parabolic_update.o")), Path(__file__)]
-    files += [Path(m.__file__) for m in (score_sync, score_e1)] + sorted((REPO / "src/lipsim").rglob("*.py")) + [REPO / "data/params/registry.yaml"]
+    files += [Path(m.__file__) for m in (score_sync, score_e1, score_e1.e1_channels)] + sorted((REPO / "src/lipsim").rglob("*.py")) + [REPO / "data/params/registry.yaml"]
     return {str(f.relative_to(REPO)).replace("\\", "/") if f.is_relative_to(REPO) else f.name: sha(f) for f in map(Path.resolve, files)}
 
 
