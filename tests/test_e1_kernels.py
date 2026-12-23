@@ -147,3 +147,6 @@ def test_points_of_the_python_target(run, tmp_path):
         close([M, J], [x["M"], x["J"]])
         if J > 0:
             close([T, rho, u, h + u * u / 2, pv], [x["T"], x["rho"], x["u"], x["b"], x["p_ratio"]])
+    for x, o in zip(d["condensate"], run(table, [f"C {x['rho']!r} {x['T']!r} {x['Y']!r} {x['v2']!r}" for x in d["condensate"]])):
+        assert o[0] == 0 and bool(o[2]) == x["trace_density"]
+        close(o[1], x["b_C"])

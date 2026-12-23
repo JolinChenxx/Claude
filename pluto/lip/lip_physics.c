@@ -299,3 +299,12 @@ int lip_knight_state(const LipEOS *eos, const LipSat *s, double Ts, double p, Li
   v->pvte = pv / (v->rho * s->R * v->T);
   return 0;
 }
+
+int lip_condensate(const LipEOS *eos, double rho, double T, double Y, double kin, double *b, int *trace)
+{
+  const double rc = fmax(rho * Y, pow(10.0, eos->tab.ax[0][0]));
+  *trace = rc > rho * Y;
+  if (lip_eos_outside(eos, rc, T, 1.0, 0.0) & ~1) return 1;
+  *b = lip_eos_e(eos, rc, T, 1.0) + 0.5 * lip_eos_p(eos, rc, T, 1.0) / rc + kin;
+  return 0;
+}

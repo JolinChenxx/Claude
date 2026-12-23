@@ -61,4 +61,7 @@ double lip_psat(const LipSat *s, double T);
 int    lip_pe_state(const LipEOS *eos, const LipSat *s, double T, LipPeState *v);
 /* Surface at Ts under the gas pressure p. J = 0 (M = 0) for p >= p_sat: no EOS lookup, h = pvte = 0. */
 int    lip_knight_state(const LipEOS *eos, const LipSat *s, double Ts, double p, LipKnightState *v);
+/* Native energy per kg taken by Cu that leaves a gas cell (rho, T, Y) with specific kinetic energy kin: e + p/(2 rho_Cu) + kin. rho_Cu = rho Y
+ * is held at the table minimum (*trace = 1 there). Returns 1 if (rho_Cu, T) is outside the table otherwise. */
+int    lip_condensate(const LipEOS *eos, double rho, double T, double Y, double kin, double *b, int *trace);
 #endif

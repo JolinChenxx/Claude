@@ -327,7 +327,7 @@ void lip_e1_surface(const LipE1Cell *c, LipE1Cons *u, LipE1Sum *s)
 {
   const Column *col = &cols[c->i];
   const int n = col->n;
-  const double Tamb = g_inputParam[T_AMB], rho_min = pow(10.0, lip_eos.tab.ax[0][0]);
+  const double Tamb = g_inputParam[T_AMB];
   double A[n + 1], Ts[n + 1], G[n + 1], C[n + 1];   /* entry n: legacy ambient wall outside the target */
   int code;
   memset(s, 0, sizeof *s);
@@ -395,11 +395,12 @@ void lip_e1_surface(const LipE1Cell *c, LipE1Cons *u, LipE1Sum *s)
   if (!(want > 0.0)) return;
   s->cond_rate = want / (col->all * c->dt);
   const double most = 0.5 * u->mY * c->V, part = want > most ? most / want : 1.0;
-  const double rc = fmax(c->rho * c->Y, rho_min), vz = u->pz / u->m, vr = u->pr / u->m, kin = 0.5 * (vr * vr + vz * vz);
-  if (lip_eos_outside(&lip_eos, rc, c->T, 1.0, 0.0) & ~1) die("condensing Cu outside the EOS table");
-  const double b = lip_eos_e(&lip_eos, rc, c->T, 1.0) + 0.5 * lip_eos_p(&lip_eos, rc, c->T, 1.0) / rc + kin;
+  const double vz = u->pz / u->m, vr = u->pr / u->m, kin = 0.5 * (vr * vr + vz * vz);
+  double b;
+  int trace;
+  if (lip_condensate(&lip_eos, c->rho, c->T, c->Y, kin, &b, &trace)) die("condensing Cu outside the EOS table");
   if (part < 1.0) { led[C_limited_n] += 1.0; led[C_limited_kg] += want * (1.0 - part); }
-  if (rc > c->rho * c->Y) led[C_trace_n] += 1.0;
+  if (trace) led[C_trace_n] += 1.0;
   for (int k = 0; k <= n; k++) {
     if (C[k] <= 0.0) continue;
     const double dm = C[k] * part, d = dm / c->V;
