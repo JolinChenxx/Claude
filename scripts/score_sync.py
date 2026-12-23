@@ -7,6 +7,7 @@ into them, and shares no verdict with the launcher.
     python scripts/score_sync.py pair   S1 S2 [--finer S3]       refinement at 800 ns; S3 is the 0.0125 ns member
     python scripts/score_sync.py replay REPLAY S1                uncoupled replay against S1 (criterion 2)
     python scripts/score_sync.py energy RUN [RUN ...]            energy gap E_gas,in - s M - Q_target per channel
+    python scripts/score_sync.py e1 | e1-pair | e1-replay ...    the energy-consistent members: scripts/score_e1.py
     options: --out score.json; --commit HASH (the commit every manifest must name)
 
 Every item prints PASS or FAIL; "info" lines are not gated. Exit code: 0 pass, 1 fail, 3 refinement pending (no failure, but a metric of the
@@ -774,7 +775,7 @@ def cmd_gates(g2, g1, archive=None, tstop=T_GATE, **_):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["gates", "g3", "member", "pair", "replay", "energy"])
+    ap.add_argument("command", choices=["gates", "g3", "member", "pair", "replay", "energy", "e1", "e1-pair", "e1-replay"])
     ap.add_argument("runs", type=Path, nargs="+")
     ap.add_argument("--archive", type=Path)
     ap.add_argument("--finer", type=Path)
@@ -782,7 +783,7 @@ def main(argv=None):
     ap.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
     runs = [d.resolve() for d in a.runs]
-    if a.command != "energy" and len(runs) != (1 if a.command == "member" else 2) or (a.command == "gates") != (a.archive is not None) or (a.finer and a.command != "pair"):
+    if a.command != "energy" and len(runs) != (1 if a.command in ("member", "e1") else 2) or (a.command == "gates") != (a.archive is not None) or (a.finer and a.command not in ("pair", "e1-pair")):
         ap.error("wrong number of runs or options for this command")
     if a.command == "energy":
         gaps = {str(d): energy_gap(d) for d in runs}
@@ -790,7 +791,12 @@ def main(argv=None):
         if a.out:
             a.out.write_text(json.dumps(gaps, indent=1))
         return 0
-    it, res, status = globals()["cmd_" + a.command](*runs, archive=a.archive, finer=a.finer.resolve() if a.finer else None)
+    cmd = globals().get("cmd_" + a.command)
+    if cmd is None:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import score_e1  # imports this module: not at the top
+        cmd = getattr(score_e1, "cmd_" + a.command.replace("-", "_"))
+    it, res, status = cmd(*runs, archive=a.archive, finer=a.finer.resolve() if a.finer else None)
     if a.commit:
         for d in runs + ([a.finer.resolve()] if a.finer else []):
             it.label = d.name

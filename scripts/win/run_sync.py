@@ -1,6 +1,6 @@
 """Launch one step-synchronous PLUTO run, or one of its gates, from an archived run directory (docs/SYNC_COUPLING.md).
 
-    python scripts/win/run_sync.py --mode S1|S2|S0|live|G1|G2|replay --archive <it15 dir> --exe <pluto.exe> --out <new dir>
+    python scripts/win/run_sync.py --mode S1|S2|S0|live|G1|G2|replay|E1a|E1b|E1c|E1replay --archive <it15 dir> --exe <pluto.exe> --out <new dir>
            [--procs 16] [--tstop 800] [--dt-ns 0.05] [--wall-heat] [--knight-settle] [--from <S1 dir>] [--mpiexec <path>]
 
 S1, S2, S0: the registered members (PREREG_v0 SYNC-1): live with knight_settle; 0.05, 0.025 and 0.05 ns; S0 on the build
@@ -10,6 +10,9 @@ G2:   no sync.txt, the archived source and crater tables (table-driven run).
 G1:   the server replays the archived feedback; the archived crater.txt sets the geometry.
 G1 and G2 must reproduce the archived budget.csv byte for byte: the header and every record before --tstop, then one terminal record.
 replay: the source and crater knots recorded by the live run --from, without coupling (criterion 2 of SYNC-1).
+E1a, E1b, E1c: energy-consistent target (PREREG E1, docs/E1_WIRE.md), 0.05, 0.025 and 0.0125 ns; --tstop 60 for the gates.
+E1replay: --from an E1 run. The gas again from the served packets without a server, and the recorded receipts through the target alone.
+E1 members need a build with build_provenance.json that says test_hooks false. They get their own cache folder; all hashes are in the manifest.
 A live run passes on its ledgers (scripts/score_sync.py), not on its exit codes. All modes but G1 and G2 record the 0.5 ns gas bins.
 """
 from __future__ import annotations
@@ -30,6 +33,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "scripts"))
 from lipsim import params as P  # noqa: E402
+import score_e1  # noqa: E402
 import score_sync  # noqa: E402
 from build_pluto import conduction_reads  # noqa: E402
 
@@ -74,9 +78,33 @@ def check_build(exe):
     return fixed
 
 
+def git(*args):
+    """The checkout's git: the one installed for the task user on 109C, else the one on the path."""
+    own = Path(r"C:\Users\jun\AppData\Local\CodexTaskTools\MinGit-2.56.1\cmd\git.exe")
+    try:
+        r = subprocess.run([str(own) if own.exists() else "git", "-C", str(REPO), *args], capture_output=True, text=True)
+    except OSError:
+        return ""
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def check_e1_build(exe):
+    """An E1 member runs a production build whose sources are the recorded ones; returns the hashes for the manifest."""
+    prov = json.loads((exe.parent / "build_provenance.json").read_text())
+    if prov.get("test_hooks") is not False or "LIP_TEST_HOOKS" in (exe.parent / "definitions.h").read_text(errors="replace"):
+        raise SystemExit("E1 needs a production build: this one has test hooks, or its record does not say")
+    # definitions.h and the makefile are completed by the build; what the executable was linked from is recorded per file
+    bad = [n for n, h in prov["problem_files"].items() if n.endswith((".c", ".h")) and n != "definitions.h" and sha(exe.parent / n) != h]
+    if bad or "lip_e1.c" not in prov["problem_files"]:
+        raise SystemExit(f"build sources differ from build_provenance.json: {bad or 'no lip_e1.c'}")
+    files = [exe, *(exe.parent / n for n in ("build_provenance.json", "definitions.h", "parabolic_update.o")), Path(__file__)]
+    files += [Path(m.__file__) for m in (score_sync, score_e1)] + sorted((REPO / "src/lipsim").rglob("*.py")) + [REPO / "data/params/registry.yaml"]
+    return {str(f.relative_to(REPO)).replace("\\", "/") if f.is_relative_to(REPO) else f.name: sha(f) for f in map(Path.resolve, files)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["S1", "S2", "S0", "live", "G1", "G2", "replay"], required=True)
+    ap.add_argument("--mode", choices=["S1", "S2", "S0", "live", "G1", "G2", "replay", *score_e1.DT, "E1replay"], required=True)
     ap.add_argument("--archive", type=Path, required=True, help="archived run directory (pluto.ini, lip_tables/, source/, budget.csv)")
     ap.add_argument("--exe", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
@@ -86,27 +114,36 @@ def main(argv=None):
     ap.add_argument("--dt-ns", type=float, default=None, help="coupling interval, live only (lag study)")
     ap.add_argument("--wall-heat", action="store_true", help="live only: return wall and condensation heat to the target")
     ap.add_argument("--knight-settle", action="store_true", help="live only: settle the Knight mass on the gas transfer (always on in S0, S1, S2)")
-    ap.add_argument("--from", dest="source_run", type=Path, help="replay only: output directory of the live run")
+    ap.add_argument("--from", dest="source_run", type=Path, help="replay and E1replay only: output directory of the live run")
+    ap.add_argument("--unregistered-tables", action="store_true", help="E1, tests only: other eos.bin and opt.bin; the scorer refuses such a run")
     ap.add_argument("--mpiexec", default="C:/Program Files/Microsoft MPI/Bin/mpiexec.exe", help="'' runs a serial executable")
     a = ap.parse_args(argv)
     if a.mode != "live" and (a.dt_ns or a.wall_heat or a.knight_settle):
         ap.error("--dt-ns, --wall-heat and --knight-settle apply to --mode live only")
-    if (a.mode == "replay") != (a.source_run is not None):
-        ap.error("--mode replay and --from go together")
+    if (a.mode in ("replay", "E1replay")) != (a.source_run is not None):
+        ap.error("--mode replay or E1replay and --from go together")
+    e1 = a.mode in score_e1.DT or a.mode == "E1replay"
     fixed = check_build(a.exe)
     first = json.loads((a.source_run / "run_manifest.json").read_text()) if a.source_run else {}
-    want = {"S1": True, "S2": True, "S0": False, "G1": False, "G2": False}.get(a.mode, first.get("conduction_fix", fixed))
+    want = {"S1": True, "S2": True, "S0": False, "G1": False, "G2": False}.get(a.mode, True if e1 else first.get("conduction_fix", fixed))
     if fixed != want:
         ap.error(f"--mode {a.mode} needs the build {'with' if want else 'without'} the conduction fix")
     name = a.mode
     if a.mode in ("S1", "S2", "S0"):
         a.mode, a.dt_ns, a.knight_settle = "live", {"S2": 0.025}.get(a.mode), True  # num (registered intervals)
+    if a.mode in score_e1.DT:
+        a.mode, a.dt_ns = "E1", score_e1.DT[a.mode]
+    built = check_e1_build(a.exe.resolve()) if e1 else None
     a.out, a.archive, a.exe = a.out.resolve(), a.archive.resolve(), a.exe.resolve()
     ini = (a.archive / "pluto.ini").read_text()
     t_arch = float(re.search(r"(?m)^tstop\s+(\S+)", ini)[1])
     tstop = a.tstop or first.get("tstop_ns", t_arch)
     if first and (tstop != first["tstop_ns"] or sha(a.exe) != first["exe_sha256"] or not first["verdict"]["structure"]["pass"]):
         ap.error("--mode replay needs the executable and the end time of a complete live run")
+    if a.mode == "E1replay":
+        if first["mode"] not in score_e1.DT:
+            ap.error("--mode E1replay --from needs an E1 run")
+        a.source_run, a.dt_ns, a.unregistered_tables = a.source_run.resolve(), first["dt_ns"], not first["tables_registered"]
     if tstop > t_arch:
         ap.error("--tstop beyond the archived run")
     meta = json.loads((a.archive / "source/source_meta.json").read_text())
@@ -128,17 +165,19 @@ def main(argv=None):
            "wall_heat": a.wall_heat, "knight_settle": a.knight_settle, "from": str(a.source_run) if a.source_run else None,
            "registry_matches_archive": meta["registry_sha256"] == P.registry_hash(),   # False also for other line endings
            "exe_sha256": sha(a.exe), "archived_ini_sha256": sha(a.archive / "pluto.ini"),
-           "commit": subprocess.run([r"C:\\Users\\jun\\AppData\\Local\\CodexTaskTools\\MinGit-2.56.1\\cmd\\git.exe", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(), "inputs": {}}
+           "commit": git("rev-parse", "HEAD"), "inputs": {}}
+    if e1:
+        man |= {"tables_registered": not a.unregistered_tables, "test_hooks": False, "sha256": built, "case_sha256": sha(a.case), "python": sys.version,
+                "changed_files": git("status", "--porcelain", "--untracked-files=no").splitlines(), "budget_archive_sha256": sha(a.archive / "budget.csv")}
     for n in names:
         (tab / n).write_bytes((a.archive / "lip_tables" / n).read_bytes())
         man["inputs"][n] = sha(tab / n)
         if man["inputs"][n] != sha(a.archive / "lip_tables" / n):
             raise SystemExit(f"copy of {n} differs")
-    if a.source_run:
-        for n in ("target_source.bin", "crater_knots.bin"):
-            (tab / n).write_bytes((a.source_run / "source" / n).read_bytes())
-            man["inputs"][n] = sha(tab / n)
-    if a.mode in ("live", "replay"):
+    for n, f in (("target_source.bin", "source"), ("crater_knots.bin", "source")) if a.mode == "replay" else (("e1_served.bin", "run"),) if e1 and a.source_run else ():
+        (tab / n).write_bytes((a.source_run / f / n).read_bytes())
+        man["inputs"][n] = sha(tab / n)
+    if a.mode in ("live", "replay") or e1:
         (tab / "gasbins.txt").write_text("0.5\n")   # reg: SYNC-1 R1 item 1, ns
     new_ini = (a.archive / "pluto.ini").read_bytes()
     if tstop != t_arch:
@@ -151,15 +190,22 @@ def main(argv=None):
 
     # started by Task Scheduler: no console, no inherited thread settings
     env = {**os.environ, **{k: "1" for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")}}
+    if e1:   # nothing shared with other members
+        for k in ("PYTHONPYCACHEPREFIX", "NUMBA_CACHE_DIR", "TMP", "TEMP", "TMPDIR"):
+            env[k] = str(a.out / "cache" / k.lower())
+            Path(env[k]).mkdir(parents=True)
+    e1_server = [sys.executable, "-m", "lipsim.target.e1_server", "--tables", str(tab)] + (["--unregistered-tables"] if a.unregistered_tables else [])
     srv = None
     try:
-        if a.mode in ("live", "G1"):
+        if a.mode in ("live", "G1", "E1"):
             pf = a.out / "port.json"
             cmd = [sys.executable, "-m", "lipsim.target.sync_server", "--case", str(a.case.resolve()), "--out", str(a.out / "source"), "--port-file", str(pf)]
             if a.mode == "G1":
                 npz = a.archive / "source/target_source.npz"
                 man["inputs"]["replay_npz"] = sha(npz)
                 cmd += ["--replay", str(npz), "--t-end-ns", repr(t_arch)]
+            elif e1:
+                cmd = [*e1_server, "--case", str(a.case.resolve()), "--out", str(a.out / "source"), "--port-file", str(pf), "--t-end-ns", repr(tstop), "--dt-ns", repr(a.dt_ns)]
             else:
                 cmd += ["--t-end-ns", repr(tstop)] + (["--dt-ns", repr(a.dt_ns)] if a.dt_ns else [])
             man["server_command"] = cmd
@@ -168,9 +214,14 @@ def main(argv=None):
                 if srv.poll() is not None:
                     raise SystemExit(f"target server ended early (rc {srv.returncode}): see server.log")
                 time.sleep(0.2)
-            keys = {**json.loads(pf.read_text()), "wall_heat": int(a.wall_heat), "knight_settle": int(a.knight_settle), "crater_table": int(a.mode == "G1")}
-            (tab / "sync.txt").write_text("".join(f"{k} {v!r}\n" for k, v in keys.items()))
-            man["inputs"]["sync.txt"] = keys
+            keys = json.loads(pf.read_text()) if e1 else {**json.loads(pf.read_text()), "wall_heat": int(a.wall_heat), "knight_settle": int(a.knight_settle), "crater_table": int(a.mode == "G1")}
+            switch = "e1.txt" if e1 else "sync.txt"
+            (tab / switch).write_text("".join(f"{k} {v!r}\n" for k, v in keys.items()))
+            man["inputs"][switch] = keys
+        elif e1:
+            keys = {**{k: v for k, v in first["inputs"]["e1.txt"].items() if k != "port"}, "replay": 1}
+            (tab / "e1.txt").write_text("".join(f"{k} {v!r}\n" for k, v in keys.items()))
+            man["inputs"]["e1.txt"] = keys
         cmd = ([a.mpiexec, "-n", str(a.procs), str(a.exe), "-dec", str(a.procs), "1"] if a.mpiexec else [str(a.exe)])
         man["pluto_command"], man["started"] = cmd, time.strftime("%Y-%m-%dT%H:%M:%S")
         save()
@@ -180,6 +231,10 @@ def main(argv=None):
         man["pluto_seconds"] = round(time.time() - t0, 1)
         if srv is not None:
             man["server_rc"] = srv.wait(600)   # it writes its outputs after PLUTO disconnects
+        if a.mode == "E1replay":
+            r = subprocess.run([*e1_server[:5], "--replay", str(a.source_run / "source")], cwd=REPO / "src", env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+            man["target_replay_rc"] = r.returncode
+            (a.out / "target_replay.json").write_text(r.stdout or json.dumps({"error": r.stderr[-2000:]}))  # num (tail of the traceback)
     finally:
         if srv is not None and srv.poll() is None:
             srv.kill()
@@ -191,6 +246,11 @@ def main(argv=None):
             res = score_sync.ledgers(a.out)
             (a.out / "ledgers.json").write_text(json.dumps(res, indent=1))
             detail = {"structure": res["structure"], "ledgers": res["ledgers"], "pass": res["pass"] and man["server_rc"] == 0}
+        elif e1:
+            save()   # the scorer reads the manifest
+            res = score_e1.cmd_e1(a.out) if a.mode == "E1" else score_e1.cmd_e1_replay(a.out, a.source_run)
+            (a.out / "score.json").write_text(json.dumps({"items": res[0].rows, "status": res[2], "detail": res[1]}, indent=1))
+            detail = {"structure": {"pass": bool(res[1].get("complete"))}, "failed": [r["item"] for r in res[0].rows if r["pass"] is False], "pass": res[2] == "PASS"}
         elif a.mode == "replay":
             res = score_sync.compare(a.out, a.source_run.resolve())
             (a.out / "score.json").write_text(json.dumps(res, indent=1))
