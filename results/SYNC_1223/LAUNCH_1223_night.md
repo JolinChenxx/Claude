@@ -27,3 +27,16 @@ At 23:21 UTC+8, W-off matched all 81 available budget data rows and 17 binary du
 The 60 ns diagnostic is running from 2026-12-23T23:26:28.1486117+08:00 UTC+8 under SYNC_1223_G3_0125_TDM51, using verified 83b49f23 TDM 5.1, mode live, 16x1, knight_settle 1, wall_heat 0 and 4,801 table rows. Output is D:/sim_runs/SYNC_1223/G3_0125_TDM51. MPI PID 81516, server PID 27856, rank PIDs 6556, 16292, 17516, 23024, 30980, 38640, 53200, 58648, 77356, 78972, 79004, 79168, 79476, 79656, 80420, 81428. At admission D: had 1669491367936 bytes free. Estimated output 0.45 GB. Host samples were 12.269977, 13.09589, 12.314764 percent, projecting 27.15839% including the diagnostic. This run is informational. The 0.025/0.0125 ns measures follow when its terminal output is available.
 
 The S1, S2 and S0 one-shot tasks are registered and have never started. Their input hashes, build identities and planned folders are in G3_0125_and_S_prep.json. Launch-intent folders are staged under D:/sim_runs/SYNC_1223/pending_production. Run directories are left vacant because the frozen launcher creates them and refuses existing ones. Estimated output allowance is 3.3 GB per member. Awaiting 1223-O on ws.
+
+## Production release under 1223-O
+
+Review 1223-O on ws accepts the S1/S2 aliases in the existing 60 ns G3 runs after verifying the live launch settings. The recorded raw mode and ending failures remain unchanged. With the registered 1223-N ending adjudications, conditions 1–4 clear production. This clearance is for ledger readiness. The 800 ns refinement verdict is pending.
+
+D: had 1,669,386,461,184 bytes free before S1/S2 admission. Estimated 3.3 GB each. Three CPU samples of 39.29%, 38.86% and 37.31% projected a peak of 67.42% with the two solver/server allocations. S0 remains registered and awaits the W-pair admission so W retains its priority.
+
+| Task | Output | MPI PID | Server PID | Launch and estimated finish (UTC+8) |
+|---|---|---:|---:|---|
+| SYNC_1223_S1_TDM51 | D:/sim_runs/SYNC_1223/S1_TDM51 | 80460 | 26708 | 2026-12-23T23:28:15, projected 2026-12-24T20:00:17 |
+| SYNC_1223_S2_TDM51 | D:/sim_runs/SYNC_1223/S2_TDM51 | 79840 | 69932 | 2026-12-23T23:28:20, projected 2026-12-24T20:35:52 |
+
+The estimates extrapolate the respective G3 average rates of 38.96 and 37.87 ns/h. Full rank PID sets are in S1_S2_launch_1223.json.
