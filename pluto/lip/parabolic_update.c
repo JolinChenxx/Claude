@@ -92,6 +92,9 @@
 */
 /* ///////////////////////////////////////////////////////////////////// */
 #include"pluto.h"
+#if EOS == PVTE_LAW
+#include "lip_glue.h"
+#endif
 #if PARABOLIC_FLUX != NO
 
 #define MAX_OP   8   /* Maximum number of diffusion operators */
