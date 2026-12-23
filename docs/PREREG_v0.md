@@ -1829,3 +1829,14 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Rings.** An axisymmetric ring stands for many droplets. Second variant: every detached ring is replaced by its Rayleigh-Plateau droplets of equal volume at random azimuth (seed 0, 20 draws, median and range).
 **Comparison.** Fig. 4e1 pixel re-digitisation, times 90-645 ns: RMSE, rise 130-446 ns, mean and slope 474-642 ns, for each q, X and F separately.
 **Hypothesis and failure.** Supported only if H_vis stops rising (|slope| < 50 m/s over 474-642 ns) at one and the same q and pixel in both X and F while H_any continues. Otherwise visibility does not explain the plateau in this model, and that is reported. Evaporation in the hot plume, which the authors propose, is not in the liquid model and cannot be excluded by this test.
+
+
+#### E1, clarifications before implementation (2026-12-23, UTC+8; no E1 code or result exists)
+
+1. **Lag check fails (spec 3.7).** The member fails. Rollback is written only then; its unit is the first complete PLUTO step touched by the interval. No member passes with a failed lag check.
+2. **Pressure sampling.** The 0.5 ns scoring bins use the pressure before the enclosing step, as in R1. The feedback uses the pressure before each source segment.
+3. **Phase explosion area.** No renormalisation onto the remaining opening and no column limiter on the gas side. Offers on covered overlaps are rejected and logged.
+4. **No-ejection test.** Limit unchanged. Radiation is switched off by a test-only option that a production build refuses.
+5. **Ambiguous branch.** A non-monotonic residual inside the bracket, or solutions on both sides of the condensation switch, fails the interval.
+6. **E1 off.** Compared with the 60 ns S1 configuration (G3 at 0.05 ns).
+7. **Cost.** The target solve is timed first; a compiled kernel is allowed if it agrees with the Python reference to the registered 1e-9.
