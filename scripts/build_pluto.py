@@ -55,6 +55,14 @@ def conduction_reads(obj: Path) -> str | None:
     return seen.pop() if len(seen) == 1 else None
 
 
+def compiler():
+    """The gcc on the path: what the makefile calls on Windows."""
+    gcc = shutil.which("gcc")
+    if not gcc:
+        return None
+    return {"path": gcc, "sha256": sha(Path(gcc)), "version": subprocess.run([gcc, "--version"], capture_output=True, text=True).stdout.split("\n")[0]}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--problem", type=Path, required=True)
@@ -68,6 +76,7 @@ def main(argv=None):
     ap.add_argument("--extra-obj", nargs="*", default=[])
     ap.add_argument("--pluto-dir", type=Path, default=None)
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--mpi-lib", type=Path, help="Windows, --mpi: import library in place of msmpi.lib, which the linker of GCC 5.1 rejects")
     a = ap.parse_args(argv)
 
     pluto = a.pluto_dir or unpack(a.out.parent / "_pluto_src")
@@ -94,7 +103,12 @@ def main(argv=None):
     if a.platform == "windows":
         win = REPO / "third_party/pluto/windows"
         arch = f"Windows.{'mpi8' if a.mpi else 'serial'}.gcc.defs"
-        shutil.copy2(win / "Config" / arch, pluto / "Config" / arch)
+        defs = (win / "Config" / arch).read_text()
+        if a.mpi_lib:
+            if not a.mpi_lib.is_file() or defs.count("msmpi.lib") != 1:
+                raise SystemExit("--mpi-lib: no such file, or nothing to replace")
+            defs = re.sub(r"\S+msmpi\.lib", lambda _: a.mpi_lib.resolve().as_posix(), defs)
+        (pluto / "Config" / arch).write_text(defs)
         shutil.copy2(win / "Src/HD/makefile", src / "HD/makefile")
         for f in ("windows_compat.c", "windows_compat.h"):
             shutil.copy2(win / f, a.out / f)
@@ -122,6 +136,7 @@ def main(argv=None):
     (a.out / "build.log").write_text(r.stdout + r.stderr)
     prov = {"tarball_sha256": TAR_SHA, "platform": a.platform, "arch": arch, "mpi": a.mpi, "eos": a.eos,
             "states": a.states, "test_hooks": a.test_hooks, "replaced_upstream_files": replaced, "make_returncode": r.returncode,
+            "compiler": compiler(), "mpi_lib_sha256": sha(a.mpi_lib) if a.mpi_lib else None,
             "problem_files": {f.name: sha(f) for f in sorted(a.problem.iterdir()) if f.is_file()}}
     exe = a.out / ("pluto.exe" if a.platform == "windows" else "pluto")
     if exe.exists():
