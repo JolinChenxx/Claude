@@ -47,7 +47,14 @@ BRANCH = ("no excess", "root", "capacity", "blocked", "sealed")   # packet.branc
 
 
 class E1Error(RuntimeError):
-    pass
+    """state: what a failed ring was solving."""
+    state: dict = {}
+
+    @classmethod
+    def ring(cls, what, i, ring, Hold, H):
+        e = cls(what)
+        e.state = {"ring": i, "inputs": ring._asdict() if ring else None, "H_saved": Hold.copy(), "H_trial": H.copy()}
+        return e
 
 
 # ---------------------------------------------------------------------------------------------- kernel
@@ -430,8 +437,9 @@ class E1Target:
         eos, A, nr = self.eos, self.A, len(self.r)
         if abs(t - st.t) > 1e-9 * dt or not dt > 0:  # num
             raise E1Error(f"predict at {t!r} s from a state at {st.t!r} s")
+        t = st.t   # one clock: the knot of the saved state
         Ao = np.asarray(fb.A_open, float)
-        if not (np.isfinite(Ao).all() and np.all(Ao >= 0) and np.all(Ao <= A * (1 + LIMIT))):
+        if not (Ao.shape == A.shape and np.isfinite(Ao).all() and np.all(Ao >= 0) and np.all(Ao <= A * (1 + LIMIT))):
             raise E1Error("exposed area outside 0..A_ring")
         f = np.minimum(Ao / A, 1.0)
         if fb.last is None:
@@ -439,6 +447,8 @@ class E1Target:
                 raise E1Error("the receipt of the preceding interval is missing")
             tau, p, rate = np.ones(nr), np.full(nr, self.mat.p0), np.zeros((3, nr))
         else:
+            if np.shape(fb.last) != (len(RECEIPT), nr) or not (np.isfinite(fb.last).all() and np.all(fb.last[RECEIPT.index("p_mean")] > 0)):
+                raise E1Error("feedback: wrong shape, non-finite value or pressure not positive")
             q = dict(zip(RECEIPT, fb.last))
             op = q["open_m2s"]
             tau, p = np.minimum(q["trans_mean"], 1.0), q["p_mean"]
@@ -449,6 +459,7 @@ class E1Target:
         branch, evals, fv, cour = np.zeros(nr, int), np.zeros((nr, 2), int), 0.0, 0.0
         liq = st.H >= self.h_sol
         for i in range(nr):
+            r = None
             try:
                 rv, h, a = pe_state(eos.tab, eos.sat, Tlim[i])
                 r = Ring(qI[i], f[i], p[i], *(rate[:, i] * f[i]), Tlim[i], rv, h, a, bool(blocked[i]), 0.0, 0.0, False)
@@ -459,7 +470,7 @@ class E1Target:
                 j, F0, al, JK, bK, uK, con = surface(*args, Ts, JP, JP > 0)
                 fv = max(fv, fv_residual(self.m, H[i], st.H[i], liq[i], self.dz, dt, j, F0, 0.0, W))
             except ValueError as e:
-                raise E1Error(f"ring {i}, t = {t:g} s: {e}") from None
+                raise E1Error.ring(f"ring {i}, t = {t:g} s: {e}", i, r, st.H[i], H[i]) from None
             cour = max(cour, abs(j) * dt / (self.mat.rho * self.dz.min()))
             u, k, c, x = JP / rv, JK * f[i], r.jC if con else 0.0, A[i] * dt
             v[:, i] = Ts, al, Tlim[i], rv, h, a, JP
@@ -476,15 +487,17 @@ class E1Target:
         if rec.shape != pk.prov.shape or not np.isfinite(rec).all():
             raise E1Error("receipt: wrong shape or non-finite value")
         q = dict(zip(RECEIPT, rec))
-        op, one = q["open_m2s"], 1 + LIMIT
+        op, one, kin = q["open_m2s"], 1 + LIMIT, 0.5 * (pk.J_P / pk.rho_v) ** 2
         bad = [n for n, x in {
             "negative amount": [q[k] < 0 for k in RECEIPT if k != "W_J"],
             "exposed area-time": [op > self.A * pk.dt * one],
             "exchange on a sealed ring": [(op == 0) & (q[k] != 0) for k in ("K_kg", "P_kg", "C_kg", "W_J")],
             "energy without mass": [(q[c + "_kg"] == 0) & (q[c + "_J"] != 0) for c in "KPC"],
             "kinetic part": [q[c + "_kin_J"] > q[c + "_J"] * one for c in "KPC"],
-            "phase explosion beyond the offer": [q["P_kg"] > pk.J_P * op * one],
-            "phase-explosion energy": [abs(q["P_J"] - q["P_kg"] * (pk.h + 0.5 * (pk.J_P / pk.rho_v) ** 2)) > LIMIT * q["P_J"]],
+            "pressure not positive": [q["p_mean"] <= 0],
+            "phase explosion differs from the offer": [abs(q["P_kg"] - pk.J_P * op) > LIMIT * pk.J_P * op],   # every open overlap takes it
+            "phase-explosion energy": [abs(q["P_J"] - q["P_kg"] * (pk.h + kin)) > LIMIT * q["P_J"]],
+            "phase-explosion kinetic part": [abs(q["P_kin_J"] - q["P_kg"] * kin) > LIMIT * q["P_kin_J"]],
             "transmission": [q["trans_mean"] > one]}.items() if np.any(x)]
         if bad:
             raise E1Error("receipt: " + ", ".join(bad))
@@ -506,7 +519,7 @@ class E1Target:
         H, Hx, liq = st.H.copy(), st.H.copy(), st.H >= self.h_sol   # from the saved state: no exchange leaves it exactly alone
         Hlim, fv, JL = eos.H_l(pk.Tlim), 0.0, np.zeros(nr)
         for i in range(nr):
-            W = self._work()
+            W, r = self._work(), None
             try:
                 column(self.m, H[i], st.H[i], liq[i], self.dz, dt, j[i], F0[i], 0.0, W)
                 fv = max(fv, fv_residual(self.m, H[i], st.H[i], liq[i], self.dz, dt, j[i], F0[i], 0.0, W))
@@ -515,7 +528,7 @@ class E1Target:
                          kK[i] - kC[i], F0[i] + eP[i], True)
                 JL[i] = solve_ring(self.m, eos.tab, eos.sat, eos.s, r, Hx[i], st.H[i], liq[i], self.dz, dt, Hlim[i], W)[1]
             except ValueError as e:
-                raise E1Error(f"settlement, ring {i}, t = {pk.t:g} s: {e}") from None
+                raise E1Error.ring(f"settlement, ring {i}, t = {pk.t:g} s: {e}", i, r, st.H[i], H[i]) from None
         self._check_H(H, "settlement")
         if fv > LIMIT:
             raise E1Error(f"settlement residual {fv:g}")
@@ -554,7 +567,7 @@ class E1Target:
         pe = st.peak
         peak = {"T_top": np.maximum(pe["T_top"], Ttop), "excess_J_m2": np.maximum(pe["excess_J_m2"], exc),
                 "courant": max(pe["courant"], float(cour.max())), "courant_pred": max(pe["courant_pred"], pk.courant), "fv": max(pe["fv"], fv, pk.fv)}
-        new = State(st.n + 1, pk.t + dt, H, d, np.maximum(st.melt_max, ell), Z, molten, D, R, exc, cum, peak)
+        new = State(st.n + 1, (st.n + 1) * dt if st.t == st.n * dt else st.t + dt, H, d, np.maximum(st.melt_max, ell), Z, molten, D, R, exc, cum, peak)
         row = {"n": new.n, "t": new.t, "D": D, "R": R, "fv": max(fv, pk.fv), "courant": float(cour.max()), **dict(zip(RECEIPT, rec)),
                **dict(zip(PACKET, pk.v)), "provisional": pk.prov, "settled": delta, "branch": pk.branch, "blocked": pk.blocked,
                "j": j, "d": d, "T_top": Ttop, "T_top_pred": self.T_top(pk.H), "melt": ell, "liquid": fl, "Z": Z, "excess_J_m2": exc,

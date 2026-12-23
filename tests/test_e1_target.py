@@ -420,7 +420,7 @@ def test_steady_ablation(name, Hinf, pe):
         check(f"{name}: L1 profile error, finest", e[2, 0], 0.01)
 
 
-@pytest.mark.xfail(strict=True, reason="misses the profile limit if that limit is read to hold for the PE branch too: 1.08% against 1%. "
+@pytest.mark.xfail(strict=True, reason="REGISTERED FAILURE, 1.08% against 1% (review 1223-I): E1 is not released; e1_server.OPEN_GATES. "
                    "The registered condition holds the first cell mean, not the surface, at Tlim: half a cell, dx/(2 lambda) = 0.78%")
 def test_steady_ablation_pe_profile():
     check("PE branch: L1 profile error, finest", steady(64, 0.0, True)[0], 0.01)
@@ -587,7 +587,7 @@ def test_blocked_excess_is_kept_and_released():
 
 
 def test_simultaneous_channels_lag_and_records():
-    """The gas takes half of the PE offer, more Knight mass, and condenses at the same time; ledgers, overdraw and lag check."""
+    """The gas takes half of the PE offer (half the exposure), more Knight mass, and condenses at the same time; ledgers, overdraw and lag check."""
     t = make(E=0.0)
     Hl = float(t.eos.H_l(t.mat.T_cap))
     st = at(hot(t, 1.01 * Hl))
@@ -599,6 +599,7 @@ def test_simultaneous_channels_lag_and_records():
     def mod(sP, sK, W=-2.0):
         r = pk.prov.copy()
         r[3:6] *= sP
+        r[R["open_m2s"]] *= sP   # the offer stands per exposed area: less is taken only where less is exposed
         r[0:3] *= sK
         r[6], r[7] = 1e-5 * t.A, 30.0 * t.A
         r[R["W_J"]] = W * t.A
@@ -637,12 +638,16 @@ def test_final_interval_and_clock(tgt):
 
 def test_refused_receipts(tgt, run):
     old, rec, pk, _ = next(k for k in run[0] if k[2].branch[0] == 1)
-    for match, k, f in (("negative", "K_kg", -1), ("beyond the offer", "P_kg", 1.001), ("phase-explosion energy", "P_J", 1.0001), ("wrong shape", "L_J", np.nan),
+    for match, k, f in (("negative", "K_kg", -1), ("differs from the offer", "P_kg", 1.001), ("differs from the offer", "P_kg", 0.999),
+                        ("phase-explosion kinetic", "P_kin_J", 0.5), ("pressure", "p_mean", 0.0), ("phase-explosion energy", "P_J", 1.0001), ("wrong shape", "L_J", np.nan),
                         ("area-time", "open_m2s", 1.01), ("kinetic", "K_kin_J", 1e6), ("transmission", "trans_mean", 3.0)):
         bad = rec.copy()
         bad[R[k]] *= f
         with pytest.raises(et.E1Error, match=match):
             tgt.settle(old, bad, pk)
+    for fb in (et.Feedback(tgt.A[:5], rec), et.Feedback(tgt.A, rec[:, :5]), et.Feedback(tgt.A, np.where(np.arange(14)[:, None] == R["p_mean"], 0.0, rec))):
+        with pytest.raises(et.E1Error, match="exposed area|feedback"):
+            tgt.predict(old, fb, old.t, DT)
     with pytest.raises(et.E1Error, match="recession"):
         big = rec.copy()
         big[0:3] += np.array([1.0, 2e6, 0.0])[:, None] * tgt.A

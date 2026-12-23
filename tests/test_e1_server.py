@@ -244,7 +244,7 @@ def test_full_run(tables, tgt, tmp_path):
     c.c.close()
     rc, s = srv.end()
     print("\n  s per interval", (time.time() - t0) / N, {k: "%.3g / %g" % tuple(v) for k, v in s["checks"].items()}, s["balance"])
-    assert rc == 0 and s["passed"] and s["complete"] and s["ended"] == "complete" and s["intervals"] == N and s["segments"] == 2 * N, s["failed"]
+    assert rc == 0 and s["member_checks_passed"] and s["complete"] and not s["releasable"] and all(x["verdict"] == "FAIL" for x in s["open_gates"].values()) and s["ended"] == "complete" and s["intervals"] == N and s["segments"] == 2 * N, s["failed"]
     T, out = s["totals"], tmp_path / "out"
     assert min(T[k] for k in ("K_kg", "P_kg", "C_kg", "L_J")) > 0 and T["P_J"] > 0.05 * T["L_J"]
     rows = es.read_rows(out)
@@ -326,9 +326,11 @@ def test_refusals(name, tables, tgt, tmp_path):
         c.get(1)
     rc, s = srv.end()
     done = {"hello": 0, -1: 0, 1: 2, 2: 2, 4: 4}[where]     # "tables of the area" is found when the next packet is predicted
-    assert rc == 1 and not s["complete"] and not s["passed"] and text in s["ended"] and s["intervals"] == done, s["ended"]
+    assert rc == 1 and not s["complete"] and not s["member_checks_passed"] and text in s["ended"] and s["intervals"] == done, s["ended"]
     assert len(es.read_rows(tmp_path / "out")) == done and es.Recorded(tmp_path / "out/e1_journal.bin").s == c.got
     H = np.fromfile(tmp_path / "out/e1_states.bin").reshape(-1, 2 + NR * len(tgt.dz))
+    F = es.Recorded(tmp_path / "out/e1_journal.bin").failure_record
+    assert len(F) == 1 and F[0]["ended"] == s["ended"] and F[0]["settled"] == done
     assert (H[-2:, 0].max() if len(H) > 1 else H[-1, 0]) >= done
 
 
@@ -374,13 +376,30 @@ def test_exchange_in_the_final_interval_only(N, tables, tgt, tmp_path):
     assert rc == 0 and s["checks"]["settlement_tail"][0] < 1e-9 and max(s["checks"][k][0] for k in ("R_E_over_L", "Cu_mass", "packet_totals")) < 1e-6, s["failed"]
 
 
+def test_unsolvable_interval_keeps_its_state(tables, tgt, tmp_path):
+    """No surface temperature because the predicted condensate and evaporation exclude each other (R4): the member fails and the
+    record holds what the ring was solving."""
+    def heat(n, rec, pk):   # hot deposit, and a pressure at which evaporation starts at the temperature just reached
+        rec[Q["C_kg"]], rec[Q["C_J"]] = 8e-5 * tgt.A, 8e-5 * 9e6 * tgt.A
+        st = tgt.initial()
+        rec[Q["p_mean"]] = tgt.eos.psat(tgt.settle(st, rec, tgt.predict(st, et.Feedback(tgt.A), 0.0, DT))[1]["T_top"][0])
+    srv = Server(tmp_path, tables, tgt, 4)
+    c, h = play(srv, Quiet(tgt, heat))
+    rc, s = srv.end()
+    F = es.Recorded(tmp_path / "out/e1_journal.bin").failure_record[0]
+    assert h[0] == 1 and rc == 1 and "exclude each other" in s["ended"] and F["ring"] == 0 and F["settled"] == s["intervals"] == 1
+    assert len(F["H_saved"]) == len(F["H_trial"]) == len(tgt.dz) and F["inputs"]["jC"] > 0 and F["inputs"]["p"] > 0
+
+
 def test_failed_check_is_not_a_pass(tables, tgt, tmp_path):
-    """A complete run without any exchange: undefined denominators cannot pass. Exit code 2."""
+    """A complete run without any exchange: every transfer and state exactly zero, but undefined denominators cannot pass."""
     srv = Server(tmp_path, tables, tgt, 2)
     c, h = play(srv, Quiet(tgt))
     c.c.close()
     rc, s = srv.end()
-    assert h[0] == 0 and rc == 2 and s["complete"] and not s["passed"] and "lag_defect" in s["failed"] and "R_E_over_L" in s["failed"]
+    rows = es.read_rows(tmp_path / "out")
+    assert all((rows[k] == 0).all() for k in (*et.RECEIPT[:11], "d", "store_J", "excess_J_m2", "residual_J", "lag_J", "D")) and (rows["T_top"] == tgt.eos.T0).all()
+    assert h[0] == 0 and rc == 2 and s["complete"] and not s["member_checks_passed"] and "lag_defect" in s["failed"] and "R_E_over_L" in s["failed"]
 
 
 def test_command_line(tables, tgt, tmp_path):

@@ -7,12 +7,14 @@
 One PLUTO run on 127.0.0.1. Each receipt settles its interval, the ledgers are checked, then the next packet is predicted and
 served; the last interval is settled in the same way and has no successor. The terminal message, sent by the gas after its last
 hydro and RKL update, closes the global balance (section 4 of the E1 specification). Any failed interval is answered with a
-nonzero status, which stops all ranks. Exit code: 0 passed, 1 session failed, 2 complete but a registered check failed.
+nonzero status, which stops all ranks. Exit code: 0 member checks passed (see also
+releasable and open_gates in the summary), 1 session failed, 2 complete but a registered check failed.
 The gas exit code is not on the wire: the launcher must confirm it.
 
 Output (--out):
   e1_meta.json      case, hashes, versions, grid, layout of e1_rows.bin; written before PLUTO is accepted
-  e1_journal.bin    records kind (b"C" gas, b"S" server), u4 length, bytes as on the wire; the S bytes together are e1_served.bin
+  e1_journal.bin    records kind (b"C" gas, b"S" server), u4 length, bytes as on the wire; the S bytes together are e1_served.bin.
+                    A failed interval leaves a record b"F" (JSON): reason, ring, its inputs, saved and trial enthalpy
   e1_rows.bin       per settled interval: receipt, packet, provisional and settled amounts, surface state, lag, hashes of both H
   e1_states.bin     f8 [n, 0 committed at t_n | 1 predicted for t_n, H(ring, cell)] every STATE_NS and at the end; the states between
                     follow from the journal (--replay) and are pinned by the hashes in e1_rows.bin
@@ -28,7 +30,6 @@ import os
 import platform
 import socket
 import struct
-from dataclasses import replace
 from pathlib import Path
 
 import numba
@@ -41,6 +42,9 @@ from lipsim.target import build as tb
 from lipsim.target import e1_eos, e1_target, e1_wire
 from lipsim.target import model as tm
 
+# gates of the numerical verification that the solver itself does not pass: no run with it may be released, whatever its own checks say
+OPEN_GATES = {"steady ablation with phase explosion, L1 profile error at 64 cells per thermal length":
+              {"value": 0.0108, "limit": 0.01, "verdict": "FAIL", "test": "test_e1_target.py::test_steady_ablation_pe_profile"}}  # num (measured, registered)
 PINNED = {"eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",   # specification, section 6
           "opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53"}
 STATE_NS = 1.0   # num (interval of full states)
@@ -90,6 +94,10 @@ class Tape:
             self.j.write(kind + struct.pack("<I", len(b)) + b)
             self.j.flush()
 
+    def failure(self, d):
+        self.flush()
+        self.record(b"F", json.dumps(d, default=lambda x: np.asarray(x).tolist()).encode())
+
     def flush(self):
         self.record(b"C", self.buf)
         self.buf = b""
@@ -103,16 +111,15 @@ class Tape:
 class Recorded:
     """A journal in place of the connection: gives the recorded requests, compares the replies."""
     def __init__(self, path):
-        self.c, self.s, self.sent = b"", b"", bytearray()
+        parts, self.sent = {b"C": [], b"S": [], b"F": []}, bytearray()
         raw, k = Path(path).read_bytes(), 0
         while k < len(raw):
-            require(k + 5 <= len(raw) and raw[k:k + 1] in (b"C", b"S"), "damaged journal")  # num (record header)
+            require(k + 5 <= len(raw) and raw[k:k + 1] in parts, "damaged journal")  # num (record header)
             n = struct.unpack_from("<I", raw, k + 1)[0]
             require(k + 5 + n <= len(raw), "truncated journal")  # num
-            part = raw[k + 5:k + 5 + n]  # num
-            self.c, self.s = (self.c + part, self.s) if raw[k:k + 1] == b"C" else (self.c, self.s + part)
+            parts[raw[k:k + 1]].append(raw[k + 5:k + 5 + n])  # num
             k += 5 + n  # num
-        self.k = 0
+        self.c, self.s, self.failure_record, self.k = b"".join(parts[b"C"]), b"".join(parts[b"S"]), [json.loads(x) for x in parts[b"F"]], 0
 
     def recv(self, n):
         b = self.c[self.k:self.k + n]
@@ -154,7 +161,8 @@ def balance(tgt, st, G):
               "unexplained_offer": (abs(T["offered_kg"] - g["P_kg"] - g["rejected_P_kg"]) / T["offered_kg"] if T["offered_kg"] > 0 else 0.0, e1_target.LIMIT),
               "gas_tally": (g["tally_defect"] if g["tally_defect"] >= 0 else float("inf"), e1_target.LIMIT)}
     # admissibility: exactly zero
-    zero = {k: g[k] for k in ("clamp_n", "repair_n", "rho_outside_n", "U_kg", "U_Cu", "U_J")}
+    zero = {k: g[k] for k in ("clamp_n", "repair_n", "rho_outside_n", "U_kg", "U_Cu")}
+    zero["U_J"] = g["U_J"] if abs(g["U_J"]) > 64 * e1_target.EPS * abs(g["E_g_J"]) else 0.0  # num (registered roundoff; the term itself is in R_E)
     terms = {"dE_t": dEt, "dE_g_shifted": dE - s * dCu, "Q_bot": T["Q_bot_J"], "R_E": R_E, "R_Cu_kg": R_Cu, "R_M_kg": R_M,
              "gas_native_J": native, "gas_shifted_J": shifted}
     return checks, zero, terms, g
@@ -204,7 +212,8 @@ class Session:
 
     def settle(self, m):
         st, row = self.t.settle(self.st, m.receipt, self.pk)
-        self.st = replace(st, t=st.n * self.dt)     # knots n dt, no accumulated roundoff
+        self.st = st
+        require(st.n == m.n + 1 and st.t == st.n * self.dt, f"interval {m.n}: target clock {st.t!r} s at {st.n}")
         self.last = m.receipt
         self.verdict = v = self.t.finish(self.st)
         row = self.row = {**row, "t": self.st.t, "segments": m.segments, "steps": m.steps, "covered": m.covered, "A_open_next": m.A_open,
@@ -261,6 +270,8 @@ class Session:
             return "complete"
         except (OSError, Refused, ValueError, e1_target.E1Error, ArithmeticError) as e:
             why = f"{type(e).__name__}: {e}"
+            if hasattr(conn, "failure") and not isinstance(e, OSError):
+                conn.failure({"ended": why, "settled": self.st.n, "t_s": self.st.t, **getattr(e, "state", {})})
         except Exception as e:  # noqa: BLE001 (whatever happened, the gas must stop)
             why = f"unexpected {type(e).__name__}: {e}"
         try:
@@ -279,7 +290,8 @@ class Session:
                 self.keep()
             for f in (*self.files.values(), self.csv):
                 f.close()
-            write_json(self.out / "e1_summary.json", {"complete": self.confirmed, "passed": rc == 0, "ended": why, "exit_code": rc,
+            write_json(self.out / "e1_summary.json", {"complete": self.confirmed, "member_checks_passed": rc == 0, "releasable": rc == 0 and not OPEN_GATES,
+                       "open_gates": OPEN_GATES, "ended": why, "exit_code": rc,
                        "intervals": self.st.n, "intervals_total": self.N, "segments": self.next_segment,
                        "gas_exit_code": "not known here; the launcher must confirm it", **v})
         return rc
