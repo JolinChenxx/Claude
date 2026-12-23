@@ -2706,3 +2706,8 @@ User requests: no blank or annotated region near the axis, temperature in the me
 ## 2026-12-23 22:29 +08:00: first joined E1 runs, partition defect sized
 - E1 coarse joined run: first law 4e-13, lag check 0.022 against 0.01 (FAIL), coarse time refinement FAIL. Remedy registered as E1-r2 (astra 1223-L). No statement about the real grid follows from the coarse runs.
 - The partition defect of the ring wall destroyed 1.1e-5 of the net Cu supply in C1 (e1-gas docs/E1_partition_note.md). It is negligible against the 1% ledgers of S1/S2.
+
+## 2026-12-23 23:01 +08:00: release chain for the night, variant W
+- S1/S2 (then S0) start at 800 ns without a further question once all four TDM 5.1 gates and the G3 pair pass with scorer 2126881a and conditions 1-4 of 1223-F are documented. Any failure stops the chain.
+- C1W-lo/hi (wall-jump f7a530dd) released by astra 1223-M for attribution at C1's spacing only, after a byte-identical W-off check to 60 ns. Molecular air carries 97.7% of the late exterior heat in C1; frozen estimate 13.1 -> 3.7/4.3 uJ. The partial law has no grid limit of its own, so no grid-independent claim.
+- E1 gas side of wire v2 done (e1-gas 8d97e31a); the target side still has to finish r1 and r2. No joined v2 run exists.
