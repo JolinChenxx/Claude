@@ -32,4 +32,10 @@ int    lip_eos_T_from_e(const LipEOS *eos, double rho, double e, double Y, doubl
 int    lip_eos_T_from_p(const LipEOS *eos, double rho, double p, double Y, double *T);
 /* squared equilibrium sound speed from table derivatives, c^2 = (dp/drho)_s */
 double lip_eos_cs2(const LipEOS *eos, double rho, double T, double Y);
+/* E1: the lookups above clamp silently at the table ends. 0 if (rho, T, Y) is inside, else the sum of 1 rho, 2 T, 4 Y (or NaN).
+ * margin: relative width around rho and T that must be inside too (lip_eos_cs2 needs 1e-3). */
+int    lip_eos_outside(const LipEOS *eos, double rho, double T, double Y, double margin);
+/* E1: density with p(rho, T, 1) = p, exact for the interpolant (piecewise linear in log rho). 0 on success, 1 T outside the
+ * table, 2 no root in the table, 3 more than one root, 4 the root has dp/drho <= 0. */
+int    lip_eos_rho_from_p(const LipEOS *eos, double T, double p, double *rho);
 #endif

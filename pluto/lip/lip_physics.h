@@ -51,4 +51,14 @@ int    lip_src_read(const char *path, LipSrcTable *s);
 int    lip_src_time(const LipSrcTable *s, double t, double *weight);
 double lip_src_get(const LipSrcTable *s, int k, double t, double r);
 int    lip_src_field(const LipSrcTable *s, const char *name);
+
+/* ---- E1 (PREREG 2026-12-23, results/SYNC_1223/astra_1223G_energy_spec.md): pure-Cu packets on the PVTE table, SI units */
+typedef struct { double p0, Lv, Tb, R; } LipSat;             /* empirical curve p0 exp[(Lv/R)(1/Tb - 1/T)], R = k_B/m_Cu */
+typedef struct { double rho, h, a; } LipPeState;             /* density, enthalpy e + p/rho, sound speed */
+typedef struct { double M, T, rho, u, J, h, pvte; } LipKnightState;   /* h = e + p/rho without u^2/2; pvte = p(rho,T,1)/(rho R T) */
+double lip_psat(const LipSat *s, double T);
+/* Both return 0, otherwise 1-4 as lip_eos_rho_from_p, 5 state outside the EOS table, 6 heat capacity <= 0, 7 bad input. */
+int    lip_pe_state(const LipEOS *eos, const LipSat *s, double T, LipPeState *v);
+/* Surface at Ts under the gas pressure p. J = 0 (M = 0) for p >= p_sat: no EOS lookup, h = pvte = 0. */
+int    lip_knight_state(const LipEOS *eos, const LipSat *s, double Ts, double p, LipKnightState *v);
 #endif

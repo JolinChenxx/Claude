@@ -261,3 +261,41 @@ double lip_drop_dm(double m, double m0, double a0, double rho_l, double qfm, dou
   double dm = dt * N * 4.0 * 3.14159265358979323846 * a * a * lip_drop_q(qfm, K, a) / Lv;
   return dm < m ? dm : m;
 }
+
+/* ------------------------------------------------------------- E1 packets */
+double lip_psat(const LipSat *s, double T) { return s->p0 * exp(s->Lv / s->R * (1.0 / s->Tb - 1.0 / T)); }
+
+int lip_pe_state(const LipEOS *eos, const LipSat *s, double T, LipPeState *v)
+{
+  const double h = 1.0e-3;                       /* num: step of the derivatives in lip_eos_cs2 */
+  int code;
+  if (!(T > 0.0 && isfinite(T))) return 7;
+  double p = lip_psat(s, T);
+  if ((code = lip_eos_rho_from_p(eos, T, p, &v->rho))) return code;
+  if (lip_eos_outside(eos, v->rho, T, 1.0, h)) return 5;
+  if (!(lip_eos_e(eos, v->rho, T * (1.0 + h), 1.0) > lip_eos_e(eos, v->rho, T * (1.0 - h), 1.0))) return 6;
+  v->h = lip_eos_e(eos, v->rho, T, 1.0) + p / v->rho;
+  v->a = sqrt(lip_eos_cs2(eos, v->rho, T, 1.0));
+  return 0;
+}
+
+int lip_knight_state(const LipEOS *eos, const LipSat *s, double Ts, double p, LipKnightState *v)
+{
+  double tr, rr;
+  memset(v, 0, sizeof *v);
+  if (!(Ts > 0.0 && isfinite(Ts) && p > 0.0 && isfinite(p))) return 7;
+  const double ps = lip_psat(s, Ts);
+  v->T = Ts;
+  if (!(p < ps)) return 0;
+  lip_knight_bp(p / ps, &v->M, &tr, &rr);
+  v->T = tr * Ts;
+  v->rho = rr * ps / (s->R * Ts);
+  v->u = v->M * sqrt(5.0 / 3.0 * s->R * v->T);
+  v->J = v->rho * v->u;
+  if (!(v->J > 0.0)) return 0;
+  if (lip_eos_outside(eos, v->rho, v->T, 1.0, 0.0)) return 5;
+  const double pv = lip_eos_p(eos, v->rho, v->T, 1.0);
+  v->h = lip_eos_e(eos, v->rho, v->T, 1.0) + pv / v->rho;
+  v->pvte = pv / (v->rho * s->R * v->T);
+  return 0;
+}

@@ -162,3 +162,38 @@ double lip_eos_cs2(const LipEOS *eos, double rho, double T, double Y)
   }
   return c2 > 0 ? c2 : dp_drho;
 }
+
+int lip_eos_outside(const LipEOS *eos, double rho, double T, double Y, double margin)
+{
+  const LipTable *t = &eos->tab;
+  int out = 0;
+  if (!(log10(rho * (1.0 - margin)) >= t->ax[0][0] && log10(rho * (1.0 + margin)) <= t->ax[0][t->n[0] - 1])) out |= 1;
+  if (!(log10(T * (1.0 - margin)) >= t->ax[1][0] && log10(T * (1.0 + margin)) <= t->ax[1][t->n[1] - 1])) out |= 2;
+  if (!(Y >= t->ax[2][0] && Y <= t->ax[2][t->n[2] - 1])) out |= 4;
+  return out;
+}
+
+int lip_eos_rho_from_p(const LipEOS *eos, double T, double p, double *rho)
+{
+  const LipTable *t = &eos->tab;
+  const double lT = log10(T), lp = log10(p);
+  double prev = 0.0;
+  int roots = 0, stable = 0;
+  if (!(lT >= t->ax[1][0] && lT <= t->ax[1][t->n[1] - 1])) return 1;
+  for (int i = 0; i < t->n[0]; i++) {
+    double w, wc, y;
+    int j = locate(t->ax[1], t->n[1], lT, &w), k = locate(t->ax[2], t->n[2], 1.0, &wc);
+    const double *v = t->lf[eos->ip];
+    y = (1.0 - w) * ((1.0 - wc) * v[IDX(t, i, j, k)] + wc * v[IDX(t, i, j, k + 1)])
+      + w * ((1.0 - wc) * v[IDX(t, i, j + 1, k)] + wc * v[IDX(t, i, j + 1, k + 1)]);
+    const int last = i == t->n[0] - 1 && y == lp;
+    if (i > 0 && ((prev <= lp && lp < y) || (prev >= lp && lp > y) || (last && prev != lp))) {
+      const double *a = t->ax[0];
+      *rho = pow(10.0, a[i - 1] + (lp - prev) / (y - prev) * (a[i] - a[i - 1]));
+      stable = y > prev;
+      roots++;
+    }
+    prev = y;
+  }
+  return roots == 0 ? 2 : roots > 1 ? 3 : stable ? 0 : 4;
+}
