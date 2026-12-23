@@ -1,3 +1,8 @@
+## 2026-12-23 23:21 +08 | SYNC_1223
+- Four TDM gates pass with the registered ending adjudication. G3 endings pass, but the frozen scorer fails both manifest modes. S1, S2 and S0 held.
+- W-off matched C1 through 39.99998 ns. W lo/hi still held pending terminal comparison.
+- User-directed SYNC_1223 work takes precedence over routine cards.
+
 ## 2026-12-23 21:37 +08 | SYNC_1223
 - C1 complete at 800 ns. Plume montages, scorecard, temperature, energy and feedback evidence pushed to ws. X/F L13 surface exports pushed.
 - Four TDM 60 ns controls active near 30 ns with all available budget rows byte-identical. Two G3 runs active at risk and unopened. No 800 ns starts.
