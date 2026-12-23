@@ -1847,3 +1847,14 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Record.** E1 (e1-target e80fa131) fails its own verification: steady ablation with phase explosion, L1 profile error 1.08% against 1% at 64 cells per thermal length (astra 1223-I). The failure stays recorded.
 **Rule.** Adopt results/SYNC_1223/astra_1223K_surface.md, SHA-256 7b3dee87b3e3875bc70dc96b0d777770a37fbfa05624be2a7fc50707f8c790f1. The limit temperature, evaporation, absorption, wall heat and condensation act at a surface trace without mass or heat capacity, joined to the first cell by exact half-cell conduction and one energy flux. It replaces only the surface closure named there.
 **Unchanged.** All limits, meshes, forcing, member order and the depth comparison of E1. No new material value. If r1 misses the same limits, E1 is not released and this is reported.
+
+
+### W: temperature jump at the floor for molecular air (2026-12-23 22:25 UTC+8; registered before any W code or result; astra 1223-J)
+
+**Record.** In C1 the late gas loses 12.3 uJ to the floor after 400 ns, almost all to the 293 K surface outside the target rings, over a first half cell comparable to the mean free path. A continuum flux without temperature jump is not valid there (astra 1223-H).
+**Rule.** Section W of results/SYNC_1223/astra_1223J_transport_spec.md, SHA-256 83f1669c72bcd80cc15581acb35cc03527b1788c52536fb70f7c967d728e307a. Two published accommodation coefficients of air on commercial copper, run as a pair: W-lo 0.698 and W-hi 0.823. Only the share of the conductivity carried by N2, O2 and NO gets the jump; copper vapour, atoms and electrons keep the present wall law, because no transferable coefficient was found. Verification and limits as given there.
+**Members.**
+- C1W-lo, C1W-hi: C1 (it15 drive, fixed conduction, uncoupled) with the W wall law, 800 ns. Attribution only: what this one gap does to heat loss and image. W off must reproduce the parent code bitwise.
+- The same pair on E1, only after E1 has passed its gates.
+**Limits of the claim.** A partial correction and a sensitivity study until the kinetic benchmark of the specification passes. Both members are always reported together. Neither endpoint is chosen by the images. S1/S2 are not changed by it.
+**Reactive conduction K.** Held: no code before the collision data are complete. Estimated effort 4-8 person-weeks. It is stated as a known gap (air at 5-7 kK conducts 5-20 times too little).
