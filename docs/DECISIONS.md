@@ -2735,3 +2735,8 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - E1 preflight: E1 off equals the corrected G3 run byte for byte; the new target code gives the same 23 ns budget byte for byte; 105 tests pass on Windows, 1 skipped. 1 against 16 ranks: two columns exceed a relative 1e-9, E_wall_unplaced (1.2e-26 J absolute) and E_rad_limited (1.6e-96 J). The 1e-9 check was an ad hoc instruction of this morning, not a registered limit. Both columns are zero up to roundoff, all other budget columns are identical. The raw outcome stays recorded; E1b, E1c and E1a are released.
 - Iteration inside the interval (sync-rollback 58b0d077) does not converge on the coarse grid: 30% of the intervals to 60 ns fail, mostly two-cycles of the blocking switch. If S3/S4 miss the pressure limit, the registered binary switch is not continued at 800 ns (astra 1224-C, section 1). The box form at the threshold is under review; no code, no registration yet.
 - Order under 90% CPU: E1b, E1c, E1a, S4W-lo, S4W-hi, S1r.
+
+## 2026-12-24 07:50 +08:00: threshold form of the phase-explosion switch deferred
+- The entry registered at 07:33 was wrong (threshold and pressure variable contradict P2-PE v2 of 2026-12-09) and was withdrawn at 07:46 before any code. astra 1224-D confirms and advises to defer the whole line until after 28 December. Adopted.
+- Consequence: time convergence by 28 December rests on S3/S4 alone. If they miss the wall-pressure limit, the paper states that the refinement test did not pass, with the measured values and the wording of 1224-C section 4.
+- New registrations that build on an older rule are checked against the original entry before they are written.
