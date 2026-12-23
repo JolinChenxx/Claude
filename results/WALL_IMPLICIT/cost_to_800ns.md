@@ -5,8 +5,8 @@ Read-only estimate from logs on ws (4a9c9aed) plus a short local serial profile.
 ## 1. Evidence
 | Run | Gas conduction | Steps | Seconds per step (16 ranks) |
 |---|---|---|---|
-| it15, fixed wall, v1x9 | defective (off) | not in the repository; about 86000 (**G**, from T107 and T123) | 0.21 (D, 17817 s) |
-| T107 dryX_pc, moving wall, c59136f3 | defective (off) | 85517 to 800 ns (M) | 0.32 (M, 7 h 34 min) |
+| it15, fixed wall, v1x9 | Fourier flux missing, rate limit active | not in the repository; about 86000 (**G**, from T107 and T123) | 0.21 (D, 17817 s) |
+| T107 dryX_pc, moving wall, c59136f3 | Fourier flux missing, rate limit active | 85517 to 800 ns (M) | 0.32 (M, 7 h 34 min) |
 | T112 dryX_mC_G, moving wall, T110 build | works | 36000 to 82.5 ns, about 67000 to 98.5 ns, then abort | 0.6-0.8 to 82.5 ns, 1.2-2.0 in the stall, about 1.3 from 89 to 98.5 ns (M, coarse) |
 | T115 X | works | 37-step sample in the stall | 2.4 (M) |
 | T117 X, dump 33 to 90 ns | works | 23843 | 2.62 (M) |
@@ -41,12 +41,16 @@ Local serial profile: solver of this branch, production 188 x 270 mesh, syntheti
 - T107 source: 0.049 s per stage. The present code costs about 1.1 times more per stage. Wall epochs, per-rank ledgers and flushes under MPI are not measured.
 
 **Why T117 takes 2.6 s and it15 took 0.21 s per step (factor 12.6):**
-1. *Conduction was off in it15.* Without it dt and stages are set by Cu diffusion only: 7 to 22 stages logged in T107, against 63-66. Factor 3.3-4.3 (D, at 10-15 stages).
+1. *Fewer RKL stages in the old builds:* 7 to 22 logged in T107, against 63-66. Factor 3.3-4.3 (D, at 10-15 stages; no it15 stage log in the repository).
+   The stability limit itself was **not** missing: the diffusion number uses kappa from the pressure-based temperature, not `d->Tc`, so it stayed active (astra 1223-C). Only the heat flux was wrong.
+   Two differences remain, and the logs do not separate them: (a) the temperature and density fields differ, since heat was not conducted; (b) 75983b61 also changed the rate that sets stages and cap,
+   from the diffusivity of the arithmetic face state to the receiving-cell rate (face conductivity over the cell's own density and heat capacity). In a near-empty cell beside a dense one (b) alone raises
+   the rate by about the density ratio.
 2. Code per stage: 1.1 (D).
 3. The remaining factor of about 2.7-3.5 is **not explained by the logs**. Candidates (**G**): one global reduction per stage for the state check, host load (T117 shared the host
    with T115 X and fixtures; T107 ran three jobs and was 1.5 times slower per step than it15), compiler. A stage-timed run on 109C would settle it.
 
-So the 4.95 h of it15 are not a valid target: that run did not conduct heat in the gas. The corrected fixed-wall run C1 is the fair comparison.
+So the 4.95 h of it15 are not a valid target: that run had other fields and an older rate estimate. The corrected fixed-wall run C1 is the fair comparison.
 
 ## 4. A step limit that is stricter than documented
 `lip_glue.c` folds the source limit in as `invDt_hyp = max(invDt_hyp, inv_src/cfl)`. PLUTO then takes `dt = cfl/invDt_hyp`, so the limit becomes **cfl^2/inv_src = 0.09** of the
@@ -75,3 +79,5 @@ about 6 h) and the 5.5 h: **about 18 to 62 h per run**, X and F separately.
 - 200 ns from dump 33 needs about 9 to 17 h of solver time, but only after the repaired scheme passes its gates and the dump-33 replay.
 - What could still prevent it is robustness, not speed: new pockets after 90 ns (unknown), the T112 abort at 98.5 ns, the T107 rejection at 487.5 ns, and F, which has not been run past 64 ns with working conduction.
 - **C is worth doing, after B and not as a Friday item.** The log of C1 (steps, Nrkl, seconds per step to 800 ns with working conduction) would replace most guesses here and should be read first.
+
+Corrected 2026-12-23: section 3 first said that without conduction dt and stages were set by Cu diffusion only. That was wrong. The numbers are unchanged.

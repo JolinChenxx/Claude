@@ -143,3 +143,21 @@ mpiexec -n 15 D:/sim_tools/pluto_lip/build_wi/mpi/pluto.exe -dec 15 1 -restart 1
 ```
 On the T115 source both layouts stop at step 13420, stage 2, (r, z) = (9.75, 0.125) um. Switch off must reproduce the outcome of the same source without this change; switch on must not
 turn a source rejection into an accepted step or add a rejection.
+
+## Separate finding: the source time-step limit is applied with the CFL number twice (not changed here)
+
+- `pluto/lip/lip_glue.c:1982`: `Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl)`. `inv_src` is already the inverse of the full allowed step (0.2 of the internal energy, 0.5 of
+  the density, signal speed; lines 1250-1252 and 1811-1817).
+- `pluto/lip/main.c:587,590`: `dt_hyp = 1/invDt_hyp`, then `dt_hyp *= runtime->cfl`. So the source limit becomes cfl^2 / inv_src: **0.09** of the documented step at cfl 0.3.
+- `pluto/lip/update_stage.c` (first stage, `invDt_hyp /= INCLUDE_IDIR + INCLUDE_JDIR + INCLUDE_KDIR`) divides `invDt_hyp` by 2. `main.c:464-470` runs the source before hydro on odd steps and after it on even
+  steps, so on odd steps the source rate is halved as well: **0.18**.
+
+| Record | documented source step (ns) | step limit used (ns) | ratio |
+|---|---|---|---|
+| T117 X step 69934 (even) | 0.0265017 | 0.00238515 | 0.0900 |
+| T117 X step 69935 (odd) | 0.0264804 | 0.00476647 | 0.1800 |
+| T117 X step 69936 (even) | 0.0265078 | 0.00238570 | 0.0900 |
+| T117 X step 64544 (even) | 0.0314302 | 0.00282872 | 0.0900 |
+
+(`source` and `combined` in `results/S-v1a_gates/T117/X/{terminal,frame85}_rkl.log`.) The same lip_glue.c lines are in 91561f30 (it15). The limit is stricter than documented, never looser.
+Not changed. A later change needs its own registration with a step-halving test; it would alter the step sequence of every run.
