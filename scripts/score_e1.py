@@ -223,6 +223,8 @@ def target_side(it, out, c):
     meta, summ = (json.loads((src / f).read_text()) for f in ("e1_meta.json", "e1_summary.json"))
     c["meta"], c["sum"] = meta, summ
     it.add("server exit code 0", man.get("server_rc") == 0, man.get("server_rc"), note=f"{summ['ended']}; failed: {' '.join(summ.get('failed', [])) or 'none'}")
+    for k, g in summ.get("open_gates", {}).items():
+        it.info("open gate of the target: " + k, g.get("value"), f"limit {g.get('limit')}, {g.get('verdict')}; not a property of this run")
     it.add("server session complete", summ["complete"] is True and summ["intervals"] == summ["intervals_total"] == w["N"], summ["intervals"])
     it.add("server tables registered", meta["tables_registered"] is True and all(meta["tables_sha256"][k] == man["inputs"][k] for k in PINNED))
     src_ok = {k: man["sha256"].get("src/lipsim/target/" + k) for k in meta["source_sha256"]}

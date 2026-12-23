@@ -129,7 +129,7 @@ def make(d, mode="E1a", scale=1.0):
     cfg = P.resolve(yaml.safe_load(CASE.read_text(encoding="utf-8")))
     (src / "e1_meta.json").write_text(json.dumps(dict(rows_dtype=dtype, r_m=R.tolist(), dz_m=DZ.tolist(), tables_registered=True, source_sha256=source, case=cfg,
                                                       tables_sha256={k: h[k] for k in s1.PINNED})))
-    (src / "e1_summary.json").write_text(json.dumps(dict(complete=True, passed=True, ended="complete", failed=[], intervals=N, intervals_total=N, totals={"Q_bot_J": 0.0})))
+    (src / "e1_summary.json").write_text(json.dumps(dict(complete=True, passed=True, ended="complete", failed=[], intervals=N, intervals_total=N, open_gates={"profile": {"value": 0.0108, "limit": 0.01, "verdict": "FAIL"}}, totals={"Q_bot_J": 0.0})))
     keys = {"port": 5, "intervals": N, "dt_s": dt}
     (tab / "e1.txt").write_text("".join(f"{k} {v!r}\n" for k, v in keys.items()))
     exe = "ab" * 32
@@ -186,6 +186,7 @@ def test_sound_member_pair_and_replay(runs):
         assert max(abs(res["terms"][k]) for k in ("R_E", "target_J", "gas_native_J", "gas_shifted_J")) < 1e-17
     it, res, status = s1.cmd_e1_pair(a, b, **KW)
     assert status == "PASS", it.text()
+    assert sum(r["item"] == "open gate of the target: profile" for r in it.rows) == 2
     assert set(res["comparison"]["gates"]) == set(s1.LIMITS)
     it, _, status = s1.cmd_e1_replay(r, a, **KW)
     assert status == "PASS", it.text()
