@@ -1,6 +1,6 @@
 # 23 December night runs
 
-S1 and S2 are running after clearance under 1223-N and 1223-O. S0 is cleared for attribution and waits for CPU admission. See G3.md for the raw and adjudicated results.
+S1, S2 and S0 are running after clearance under 1223-N and 1223-O. See G3.md for the raw and adjudicated results.
 
 ## W-off admission
 
@@ -53,3 +53,9 @@ Both W members started with build f7a530dd under the one-shot tasks below. D: ha
 | SYNC_1223_C1W_hi | D:/sim_runs/SYNC_1223/C1W_hi | 58728 | Dec 23 23:55:20 | Dec 24 10:10 |
 
 The estimates use W-off's 60 ns in about 46 minutes and will change with solver rate. W_pair_launched.json records the full rank PID sets.
+
+## S0 attribution launch
+
+S0 started Dec 24 at 00:13:03 UTC+8 under task SYNC_1223_S0_TDM51, with MPI PID 75672, server PID 76380, and output D:/sim_runs/SYNC_1223/S0_TDM51. S0_launched.json records 16 rank PIDs. It uses 661e6a21 TDM 5.1, 0.05 ns, and the registered inputs, to 800 ns. The initial projected finish is Dec 24 at 21:40 UTC+8, extrapolating the 37.3 ns/h short-control rate. S0 contributes to attribution only.
+
+D: had 1,668,795,932,672 bytes free against 3.3 GB estimated output. Whole-machine CPU sampling across both processor groups peaked at 48.17% immediately before launch. Adding 18 logical CPUs for solver and server projected 62.23%. W had already been admitted.
