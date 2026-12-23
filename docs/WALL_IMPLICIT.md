@@ -161,3 +161,41 @@ turn a source rejection into an accepted step or add a rejection.
 
 (`source` and `combined` in `results/S-v1a_gates/T117/X/{terminal,frame85}_rkl.log`.) The same lip_glue.c lines are in 91561f30 (it15). The limit is stricter than documented, never looser.
 Not changed. A later change needs its own registration with a step-halving test; it would alter the step sequence of every run.
+
+# Repair after astra 1223-E (registered before any code or run of this part)
+
+Gates W0-W9 and their tolerances above stay as they are. Nothing below replaces them.
+
+## Method
+`lip_tables/implicit.txt` keeps `stiff_cells 1` and may add `parts N` (default 1) and `shell L` (default 0). N and L are numerical controls.
+
+- **Global version (reference): `parts 32` or `parts 64`, `shell 0`.** The stiff set is chosen once, with the unmasked rates and the macro step dt, as before. The whole split operator (implicit h/2, RKL h, implicit
+  h/2) is then repeated N times with h = dt/N and the same set.
+- **Local version: `shell L` >= 1.** The implicit set is the stiff cells plus L layers of open neighbours, so all open faces of the pocket and of its direct neighbours leave the RKL pass. Each implicit half
+  interval is divided into N/2 steps. RKL takes the other faces once over dt. A neighbour with a physical-boundary face that carries a gradient stays explicit.
+- **Stage checks.** An implicit stage is accepted only if, with coefficients recomputed from its own final state, (1) no Cu flux exceeds the one-way flux of its donor (relative 1e-9 plus roundoff), (2) the Cu and
+  energy balance of every cell closes to 1e-9 plus roundoff, (3) the raw conserved state with its momentum passes the G-1 conversion. This includes the first SDIRK stage.
+- **Recovery.** A refusal at any point of the macro step restores U, V, flags, g_time, the timeStep record and the G counters, books the attempt separately, and runs the unchanged explicit RKL on the whole step.
+  An RKL failure at depth 8 inside the attempt is a refusal, no longer an abort.
+- **Switch.** All ranks must read the same settings; otherwise every rank stops at start-up.
+
+## Additional gates (fixed before the first run)
+
+| Gate | Test | Tolerance |
+|---|---|---|
+| R1 | every accepted stage of W5, recomputed by an independent function in the fixture; W5 states extended by trace Cu (1e-14 to 1e-6), and kinetic energy up to 1e4 times the internal energy | donor bound 1e-9 relative + roundoff; balances 1e-9 + roundoff; raw state admissible |
+| R2a | the W5 cases refused by the solver, planted in a grid with the same cells, faces and implicit interval, run through RKL() | completes with admissible state, or the failure is reported |
+| R2b | refusal forced at the first and second half of the first, a middle and the last part | U, V, flags, clock, timeStep record, G counters bitwise equal to switch off |
+| R3 | settings visible to one rank only, or different between ranks | all ranks stop, no hang |
+| R4 | 1, 2 and 3 ranks, stiff cells on either side of a cut and on both; wall present | same set, cells and faces; W4 1e-13; difference between layouts with the switch on not above 1e-10 relative, and the switch-off difference reported beside it |
+| R5 | W7 with steps s-1 and s both stiff for a dump written before step s; the same with a moving wall and a mask change next to the dump | bitwise fields, clocks, wall epoch records and source ledgers |
+| R6 | W2 with the reference refined until its own change is below 1 % of the smallest scored error, tracer error divided by the reference density | as W2 |
+| R7 | W9 in the T117 geometry: r = 12.75 um, dr 0.5, dz 0.25, pocket closed on the left and top and open on the right and below, density 2.81e-7 kg/m3, T 24114 K, lower neighbour at the logged internal energy density (0.0064554) and energy flux (2.916); macro step 2.83e-3 ns; reference by capped explicit steps with the cap re-evaluated each step, and by half and quarter of these steps | as W3 |
+
+Controls for W2, reported beside the gate and not in its place: tables whose logarithms are linear in log density, log temperature and Y (the interpolation has no kink); count of table-node crossings of
+cells and faces; steps placed on these crossings.
+
+The T117 tables are only on 109C. Locally the low-resolution tables are used; for R7 the same builder with the density axis continued to 1e-8 kg/m3 at 0.5 dex.
+
+**Decision rule.** The smaller of 32 and 64 that passes W3, W9 and R7 is the reference. The local version is accepted if it passes the same gates and its neighbour and shell energies differ from the
+global reference by no more than 1e-3. W2 is scored with the chosen setting.
