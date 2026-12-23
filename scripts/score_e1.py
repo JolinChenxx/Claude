@@ -23,6 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
+import e1_channels
 import score_sync as sc
 from lipsim import batch
 from lipsim.target.model import Material, ring_area
@@ -34,9 +35,12 @@ PINNED = {"eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52a
 LIMITS = {**sc.LIMITS, "target_absorption": 0.05, "target_energy_end": 0.05, "wall_heat_abs": 0.05, "recession_depth": 0.10}  # reg: section 5, item 4
 LAG = 0.01               # reg: section 3.7
 Y_TOL = 1e-12            # num (roundoff of the tracer)
-MAGIC, VERSION = b"LIPSYNE1", 1
+TOL = 1e-12              # num (docs/E1_WIRE.md, checks of a settle message)
+MAGIC, VERSION = b"LIPSYNE1", 2
+INELIGIBLE = "ineligible - inherited PE profile FAIL"   # PREREG E1-r2, disposition of members whose target scheme failed its own gate
 RECEIPT = ("K_kg", "K_J", "K_kin_J", "P_kg", "P_J", "P_kin_J", "C_kg", "C_J", "C_kin_J", "W_J", "L_J", "open_m2s", "p_mean", "trans_mean")
 PACKET = ("Ts", "A", "Tlim", "rho_v", "h", "a", "J_P")
+SEGMENT = ("W_J", "C_kg", "C_J", "C_kin_J")   # per overlap
 SETTLE = [("magic", "S8"), ("type", "<i4"), ("n", "<i4"), ("count", "<i4"), ("version", "<i4"), ("first", "<i8"), ("segments", "<i8"), ("steps", "<i8"),
           ("t_from", "<f8"), ("t_to", "<f8"), ("covered", "<f8")]
 REPLY = [("magic", "S8"), ("status", "<i4"), ("n", "<i4"), ("nr", "<i4"), ("nf", "<i4"), ("D", "<f8"), ("R", "<f8")]
@@ -47,53 +51,92 @@ LIMITERS = ("R_withheld_J", "W_limited_n", "W_limited_J", "C_limited_n", "C_limi
 
 
 # ---------------------------------------------------------------- raw records
+def overlaps(r, x):
+    """Column, ring and area of every overlap, as docs/E1_WIRE.md defines them."""
+    e = np.concatenate([[0], (r[:-1] + r[1:]) / 2, [r[-1] + (r[-1] - r[-2]) / 2]])
+    out = [(i, k, math.pi * (hi - lo) * (hi + lo)) for i in range(len(x) - 1) for k in range(len(r)) for lo, hi in [(max(x[i], e[k]), min(x[i + 1], e[k + 1]))] if hi > lo]
+    return tuple(np.array(v) for v in zip(*out))
+
+
+def raw(f):
+    return np.memmap(f, "u1", "r")
+
+
 def wire(req, rep):
-    """Both byte streams of one complete run. Any other length, order or header is an error."""
-    hello = struct.unpack_from("<8s4i5d32s32s", req)
+    """Both byte streams of one complete run (docs/E1_WIRE.md, version 2). Any other length, order, header, overlap list or hash is an error.
+    The segment records stay in the file: w["seg"](n) gives those of interval n."""
+    at = lambda b, fmt, k: struct.unpack(fmt, b[k:k + struct.calcsize(fmt)].tobytes())  # noqa: E731
+    f8 = lambda b, n, k: np.frombuffer(b[k:k + 8 * n].tobytes(), "<f8")  # noqa: E731  # num (bytes)
+    hello = at(req, "<8s4i5d32s32s", 0)
     k = struct.calcsize("<8s4i5d32s32s")
-    N = hello[2]
-    head = struct.unpack_from("<8s4i2d", rep)
+    N, nc = hello[2:4]  # num (index)
+    head = at(rep, "<8s4i2d", 0)
     nr = head[3]
-    if hello[:2] + (hello[4],) != (MAGIC, 0, VERSION) or head[:3] != (MAGIC, 0, N) or head[4] != len(PACKET) or not 0 < nr < 10000 or N < 1:  # num (sanity)
-        raise ValueError("not an E1 record")
-    m = np.frombuffer(req, SETTLE + [("receipt", "<f8", (len(RECEIPT), nr)), ("A_open", "<f8", (nr,))], N + 1, k)
-    k += m.nbytes
-    end = struct.unpack_from("<8s4id", req, k)
-    totals = np.frombuffer(req, "<f8", offset=k + struct.calcsize("<8s4id"))
-    if end[:3] != (MAGIC, 2, N) or end[3] != len(totals) or end[4] != VERSION:
-        raise ValueError("no terminal message after the last interval")
-    if not (np.all(m["magic"] == MAGIC) and np.all(m["type"] == 1) and np.all(m["count"] == nr) and np.all(m["version"] == VERSION) and np.array_equal(m["n"], np.arange(-1, N))):
-        raise ValueError("requests out of order")
+    if hello[:2] + (hello[4],) != (MAGIC, 0, VERSION) or head[:3] != (MAGIC, 0, N) or head[4] != len(PACKET) or not 0 < nr < 10000 or N < 1 or nc < 2:  # num (sanity)
+        raise ValueError("not an E1 version 2 record")
+    centres, edges = f8(req, nc, k), f8(req, nc + 1, k + 8 * nc)  # num (bytes)
+    k += 8 * (2 * nc + 1)  # num (bytes)
     j = struct.calcsize("<8s4i2d")
-    r = np.frombuffer(rep, "<f8", nr, j)
+    r = f8(rep, nr, j)
     j += 8 * nr  # num (bytes)
-    sha = rep[j:j + 32]  # num (bytes)
-    j += 32  # num (bytes)
-    p = np.frombuffer(rep, REPLY + [("v", "<f8", (len(PACKET), nr))], N, j)
+    sha = rep[j:j + 32].tobytes()  # num (bytes)
+    ov = overlaps(r, edges)
+    no, = at(rep, "<q", j + 32)  # num (bytes)
+    j += 40  # num (bytes)
+    theirs = [np.frombuffer(rep[j:j + 4 * no].tobytes(), "<i4"), np.frombuffer(rep[j + 4 * no:j + 8 * no].tobytes(), "<i4"), f8(rep, no, j + 8 * no)]  # num (bytes)
+    if no != len(ov[0]) or any(np.any(a != b) for a, b in zip(ov[:2], theirs)) or not np.allclose(ov[2], theirs[2], rtol=0, atol=1e-12 * ov[2].max()):  # num
+        raise ValueError("the overlaps of columns and rings differ")
+    j += 16 * no  # num (bytes)
+    settle = np.dtype(SETTLE + [("receipt", "<f8", (len(RECEIPT), nr)), ("A_open", "<f8", (nr,)), ("now", "u1", (nc,))])
+    record = np.dtype([("duration", "<f8"), ("p", "<f8", (nc,)), ("trans", "<f8", (nc,)), ("open", "u1", (nc,)), *((q, "<f8", (no,)) for q in SEGMENT)])
+    m, where = np.zeros(N + 1, settle), []
+    for n in range(N + 1):
+        if k + settle.itemsize > len(req):
+            raise ValueError(f"the request record ends before interval {n - 1}")
+        m[n] = np.frombuffer(req[k:k + settle.itemsize].tobytes(), settle)[0]
+        k += settle.itemsize
+        if m["magic"][n] != MAGIC or not 0 <= m["segments"][n] <= (len(req) - k) // record.itemsize:
+            raise ValueError(f"no complete settle message for interval {n - 1}")
+        where.append(k)
+        k += int(m["segments"][n]) * record.itemsize
+    end, hashes = at(req, "<8s4id", k), (hashlib.sha256(req[:k]).digest(),)
+    totals = f8(req, end[3], k + struct.calcsize("<8s4id"))  # num (index)
+    if end[:3] != (MAGIC, 2, N) or end[4] != VERSION or len(req) != k + struct.calcsize("<8s4id") + 8 * end[3] + 64:  # num (index, bytes)
+        raise ValueError("no terminal message after the last interval")
+    if not (np.all(m["type"] == 1) and np.all(m["count"] == nr) and np.all(m["version"] == VERSION) and np.array_equal(m["n"], np.arange(-1, N))):
+        raise ValueError("requests out of order")
+    reply = np.dtype(REPLY + [("v", "<f8", (len(PACKET), nr))])
+    p = np.frombuffer(rep[j:j + N * reply.itemsize].tobytes(), reply, N)
     j += p.nbytes
-    last = np.frombuffer(rep, REPLY, 1, j)[0]
+    last = np.frombuffer(rep[j:].tobytes(), REPLY, 1)[0]
     j += last.nbytes
-    if len(rep) != j + 24 or struct.unpack_from("<8s4i", rep, j) != (MAGIC, 0, N, 0, 0):  # num (bytes)
+    if len(rep) != j + 24 or at(rep, "<8s4i", j) != (MAGIC, 0, N, 0, 0):  # num (bytes)
         raise ValueError("the served record does not end with the confirmation")
     if not (np.all(p["magic"] == MAGIC) and np.all(p["status"] == 0) and np.all(p["nr"] == nr) and np.all(p["nf"] == len(PACKET)) and np.array_equal(p["n"], np.arange(N))
             and tuple(last)[:5] == (MAGIC, 0, N, nr, 0)):  # num (index)
         raise ValueError("replies out of order")
-    return {"N": N, "nr": nr, "dt": hello[5], "eos": hello[10].hex(), "opt": hello[11].hex(), "s": head[5], "p_b": head[6], "r": r, "eos_served": sha.hex(),  # num (index)
+    if req[-64:].tobytes() != hashes[0] + hashlib.sha256(rep[:j]).digest():  # num (bytes)
+        raise ValueError("the hashes of the terminal message are not those of the two records")
+    return {"N": N, "nr": nr, "dt": hello[5], "sat": hello[6:10], "eos": hello[10].hex(), "opt": hello[11].hex(), "s": head[5], "p_b": head[6], "r": r, "eos_served": sha.hex(),  # num (index)
+            "x": centres, "edges": edges, "ov": ov, "now": m["now"], "seg": lambda n: np.frombuffer(req[where[n + 1]:where[n + 1] + int(m["segments"][n + 1]) * record.itemsize].tobytes(), record),
             "m0": m[0], "m": m[1:], "q": dict(zip(RECEIPT, m["receipt"][1:].transpose(1, 0, 2))), "pk": dict(zip(PACKET, p["v"].transpose(1, 0, 2))),
             "D": np.append(p["D"], last["D"]), "R": np.append(p["R"], last["R"]), "t_end": end[5], "totals": totals}  # num (index)
 
 
-def streams(f):
-    """The server's journal: what was received and what was sent."""
-    raw, k, out = Path(f).read_bytes(), 0, {b"C": [], b"S": []}
-    while k < len(raw):
-        n = struct.unpack_from("<I", raw, k + 1)[0]
-        part = raw[k + 5:k + 5 + n]  # num (record header)
+def same_journal(f, req, rep):
+    """The server's journal holds, record by record, the bytes of the two gas files."""
+    b, k, at = raw(f), 0, {b"C": 0, b"S": 0}
+    files = {b"C": req, b"S": rep}
+    while k < len(b):
+        kind, n = b[k:k + 1].tobytes(), struct.unpack("<I", b[k + 1:k + 5].tobytes())[0]  # num (record header)
+        part = b[k + 5:k + 5 + n]  # num (record header)
         if len(part) != n:
             raise ValueError("truncated target journal")
-        out[raw[k:k + 1]].append(part)
+        if not np.array_equal(part, files[kind][at[kind]:at[kind] + n]):
+            return False
+        at[kind] += n
         k += 5 + n  # num (record header)
-    return b"".join(out[b"C"]), b"".join(out[b"S"])
+    return at == {q: len(v) for q, v in files.items()}
 
 
 def target_rows(src, meta):
@@ -119,10 +162,12 @@ def solver_side(it, out, tstop, ncol, tables):
     it.add("registered tables", all(man["inputs"].get(k) == h for k, h in PINNED.items()) and man.get("tables_registered") is True)
     it.add("commit recorded", len(man.get("commit", "")) == 40, man.get("commit", "")[:8], note=f"{len(man['changed_files'])} changed files")  # num (hex digits)
     served = "lip_tables/e1_served.bin" if "e1_served.bin" in tables else "e1_served.bin"   # a replay reads the record and writes none
-    w = c["w"] = wire((run / "e1_receipts.bin").read_bytes(), (run / served).read_bytes())
+    w = c["w"] = wire(raw(run / "e1_receipts.bin"), raw(run / served))
     L = c["led"] = sc.table(run / "e1_ledger.csv")
     it.add("terminal state = last ledger row", np.array_equal(np.array([L[k][-1] for k in L.dtype.names]), w["totals"]), len(w["totals"]))
     receipts_ok(it, c)
+    segments_ok(it, w)
+    it.form("channels", channels, it, c, run)
     gas_ledger(it, c)
     it.form("wall applied", walls, it, run, w)
     it.form("field files", fields, it, run)
@@ -160,6 +205,62 @@ def receipts_ok(it, c):
     it.below("phase explosion = offer x exposure", 0.0 if not offer.any() and not total else sc.ratio(np.abs(q["P_kg"] - offer).sum(), total), tol)
     it.below("phase explosion energy", 0.0 if not total else sc.ratio(np.abs(q["P_J"] - q["P_kg"] * b).sum(), float(q["P_J"].sum())), tol, "enthalpy and u^2/2 of the packet")
     c["offered"] = float((pk["J_P"] * A * dt).sum())
+
+
+def segments_ok(it, w):
+    """The segment records against the receipts: durations, masks, sums and means."""
+    (col, ring, A), m, q, N, nr, nc, dt = w["ov"], w["m"], w["q"], w["N"], w["nr"], len(w["x"]), w["dt"]
+    area = ring_area(w["r"])
+    add = lambda v: np.bincount(ring, v, nr)  # noqa: E731
+    bad = dict.fromkeys(("durations", "flags", "values", "covered", "sums", "exposure", "p_mean", "trans_mean", "next mask"), 0.0)
+
+    def worst(k, x):
+        bad[k] = max(bad[k], float(np.max(x))) if np.all(np.isfinite(x)) else math.inf
+    worst("next mask", abs(add(A * w["now"][0][col]) - w["m0"]["A_open"]) / area)
+    for n in range(N):
+        g = w["seg"](n)
+        t, on = g["duration"], g["open"][:, col] != 0
+        worst("flags", max(g["open"].max(), w["now"][n + 1].max()) > 1)
+        worst("values", not (all(np.isfinite(g[k]).all() for k in ("duration", "p", "trans", *SEGMENT)) and (t > 0).all() and (g["p"] > 0).all() and (g["trans"] >= 0).all()
+                             and (g["trans"] <= 1 + 1e-12).all() and (g["C_kg"] >= 0).all() and (g["C_kin_J"] >= 0).all() and (g["C_kin_J"] <= g["C_J"]).all()  # num
+                             and not g["C_J"][g["C_kg"] == 0].any()))
+        worst("durations", abs(t.sum() - m["covered"][n]) / dt)
+        worst("covered", any(g[k][~on].any() for k in SEGMENT))
+        for k in SEGMENT:
+            x, mag = add(g[k].sum(0)) - q[k][n], add(np.abs(g[k]).sum(0))
+            worst("sums", np.where(mag > 0, abs(x) / np.where(mag > 0, mag, 1), np.where(x != 0, math.inf, 0.0)))
+        worst("exposure", abs(add(A * (t @ on)) - q["open_m2s"][n]) / (area * dt))
+        worst("next mask", abs(add(A * w["now"][n + 1][col]) - m["A_open"][n]) / area)
+        for k, name in (("p", "p_mean"), ("trans", "trans_mean")):
+            mean = t @ g[k] / m["covered"][n]
+            worst(name, abs(np.interp(w["r"], w["x"], mean) - q[name][n]) / max(mean.max(), 1e-300))  # num (guard)
+    size = f"{nc} columns, {len(A)} overlaps"
+    it.add("segment records: flags and values", bad["flags"] == bad["values"] == 0, note=size)
+    it.add("segment records: nothing under the rim", bad["covered"] == 0)
+    for k, text in (("durations", "add up to the interval"), ("sums", "= receipts of W and C"), ("exposure", "= exposure"), ("p_mean", "= mean pressure"),
+                    ("trans_mean", "= mean transmission"), ("next mask", "= announced area")):
+        it.below("segment records " + text, bad[k], TOL)
+
+
+def channels(it, c, run):
+    """Knight evaporation and absorbed light once more, from the served packets and the records alone (PREREG E1-r2, check 1)."""
+    w = c["w"]
+    vap = c["vap"] = e1_channels.Vapour(run / "lip_tables/eos.bin", w["s"], w["sat"])
+    x = e1_channels.rebuild(w, vap, e1_channels.pulse(c["ini"]))
+    for k, name in (("K_kg", "Knight mass"), ("K_J", "Knight energy"), ("K_kin_J", "Knight kinetic energy"), ("L_J", "absorbed light")):
+        d, mag = float(np.abs(x[k] - w["q"][k]).sum()), float(np.abs(w["q"][k]).sum())
+        it.below(name + " rebuilt overlap by overlap", 0.0 if d == mag == 0 else sc.ratio(d, mag), sc.EXACT)
+
+
+def lag_report(c):
+    """Gas half of check 2: Knight by ring at the served Ts, per reading, on emitting and on all rings. Not gated."""
+    w, L = c["w"], c["G"]["L_t_J"]
+    x, on = e1_channels.lag_split(w, c["vap"]), w["pk"]["J_P"] > 0
+    tot = lambda a, b, where: float(((x[a] - (x[b] if b else 0)) * where).sum())  # noqa: E731
+    out = {name: {"space_J": tot("same_J", "centre_J", where), "delay_J": tot("old_J", "same_J", where), "mask_J": tot("mask_J", None, where),
+                  "abs_space_over_L_t": float(np.abs((x["same_J"] - x["centre_J"]) * where).sum()) / L, "abs_delay_over_L_t": float(np.abs((x["old_J"] - x["same_J"]) * where).sum()) / L}
+           for name, where in (("emitting", on), ("all", np.ones_like(on)))}
+    return out | {"by_ring_emitting_J": {k: (x[k] * on).sum(0).tolist() for k in ("centre_J", "same_J", "old_J", "mask_J")}}
 
 
 def gas_ledger(it, c):
@@ -223,14 +324,17 @@ def target_side(it, out, c):
     meta, summ = (json.loads((src / f).read_text()) for f in ("e1_meta.json", "e1_summary.json"))
     c["meta"], c["sum"] = meta, summ
     it.add("server exit code 0", man.get("server_rc") == 0, man.get("server_rc"), note=f"{summ['ended']}; failed: {' '.join(summ.get('failed', [])) or 'none'}")
-    for k, g in summ.get("open_gates", {}).items():
-        it.info("open gate of the target: " + k, g.get("value"), f"limit {g.get('limit')}, {g.get('verdict')}; not a property of this run")
+    gates = summ.get("open_gates")
+    if gates is None:
+        c["ineligible"] = not it.add("target scheme states its own gates", False, note="a scheme from before E1-r1")
+    for k, g in (gates or {}).items():
+        c["ineligible"] = c.get("ineligible", False) or g.get("verdict") != "PASS"
+        it.add("target scheme: " + k, g.get("verdict") == "PASS", g.get("value"), g.get("limit"), f"{g.get('verdict')} in {g.get('test')}")
     it.add("server session complete", summ["complete"] is True and summ["intervals"] == summ["intervals_total"] == w["N"], summ["intervals"])
     it.add("server tables registered", meta["tables_registered"] is True and all(meta["tables_sha256"][k] == man["inputs"][k] for k in PINNED))
     src_ok = {k: man["sha256"].get("src/lipsim/target/" + k) for k in meta["source_sha256"]}
     it.add("server sources = manifest", bool(src_ok) and src_ok == meta["source_sha256"], len(src_ok))
-    got, sent = streams(src / "e1_journal.bin")
-    it.add("both journals identical", got == (out / "run/e1_receipts.bin").read_bytes() and sent == (out / "run/e1_served.bin").read_bytes())
+    it.add("both journals identical", same_journal(src / "e1_journal.bin", raw(out / "run/e1_receipts.bin"), raw(out / "run/e1_served.bin")))
     z = c["rows"] = target_rows(src, meta)
     N, A = w["N"], c["A"]
     it.add("target row per interval", len(z) == N and np.array_equal(z["n"], np.arange(1, N + 1)), len(z))
@@ -339,19 +443,25 @@ def member(out, it, shape=sc.SHAPE, horizons=HORIZONS):
         it.add("ring count", c["w"]["nr"] == shape[1], c["w"]["nr"], note=f"expected {shape[1]}")
     n = len(it.rows)
     it.form("target record", target_side, it, out, c)
-    if all(r["pass"] is not False or r["limit"] is not None or r["item"].startswith("server") for r in it.rows[n:]) and "E_t" in c:
+    if all(r["pass"] is not False or r["limit"] is not None or r["item"].startswith(("server", "target scheme")) for r in it.rows[n:]) and "E_t" in c:
         it.form("balances", balances, it, c)
         it.form("parcel inputs", drops, it, c)
         c["report"] = it.form("ring report", ring_report, c)
+        c["lag"] = it.form("lag report", lag_report, c)
         c["complete"] = "terms" in c
     return c
 
 
 def detail(c):
-    return {} if c is None else {"complete": c.get("complete", False), "terms": c.get("terms"), "totals": c.get("G"), "report": c.get("report")}
+    return {} if c is None else {"complete": c.get("complete", False), "terms": c.get("terms"), "totals": c.get("G"), "report": c.get("report"), "lag": c.get("lag")}
 
 
 # ---------------------------------------------------------------- comparisons
+def verdict(members, status):
+    """A member whose target scheme failed its own gate cannot qualify, whatever its items say."""
+    return INELIGIBLE if any(c and c.get("ineligible") for c in members) else status
+
+
 def compare(a, b, dirs, target=True):
     """Run a against the reference b: the R1 metrics, and for two live runs those of section 5, item 4. Returns gates and report."""
     if not (np.array_equal(a["w"]["r"], b["w"]["r"]) and a["tstop"] == b["tstop"] and all(x.shape == y.shape for x, y in zip(a["bins"][1:], b["bins"][1:]))
@@ -382,7 +492,7 @@ def gate(it, v):
 def cmd_e1(d, shape=sc.SHAPE, horizons=HORIZONS, **_):
     it = sc.Items(d.name)
     c = it.form("run folder", member, d, it, shape, horizons)
-    return it, detail(c), "PASS" if it.passed and c and c.get("complete") else "FAIL"
+    return it, detail(c), verdict([c], "PASS" if it.passed and c and c.get("complete") else "FAIL")
 
 
 def cmd_e1_pair(a, b, finer=None, shape=sc.SHAPE, horizons=HORIZONS, **_):
@@ -410,7 +520,7 @@ def cmd_e1_pair(a, b, finer=None, shape=sc.SHAPE, horizons=HORIZONS, **_):
         it.add("comparison", False, note="a member is not complete")
     if pending and not finer:
         it.info("refinement pending", " ".join(pending), "at or above limit / 1.5: E1c is required")
-    return it, res, "FAIL" if not it.passed else "REFINEMENT PENDING" if pending and not finer else "PASS"
+    return it, res, verdict(cs, "FAIL" if not it.passed else "REFINEMENT PENDING" if pending and not finer else "PASS")
 
 
 def cmd_e1_replay(d, run, shape=sc.SHAPE, horizons=HORIZONS, **_):
@@ -422,7 +532,7 @@ def cmd_e1_replay(d, run, shape=sc.SHAPE, horizons=HORIZONS, **_):
     res = {run.name: detail(live)}
     if not (c and live and live.get("complete")):
         it.add("comparison", False, note="replay or live run is not complete")
-        return it, res, "FAIL"
+        return it, res, verdict([live], "FAIL")
     man, ref = c["man"], live["man"]
     it.add("replay of this run", man["mode"] == "E1replay" and all(man[k] == ref[k] for k in ("exe_sha256", "commit", "tstop_ns", "dt_ns", "procs", "sha256"))
            and all(man["inputs"][k] == ref["inputs"][k] for k in (*PINNED, "crown.txt", "pluto.ini")))
@@ -431,7 +541,7 @@ def cmd_e1_replay(d, run, shape=sc.SHAPE, horizons=HORIZONS, **_):
     q, p = c["w"]["q"], live["w"]["q"]
     x = {k: abs(float(q[k].sum() - p[k].sum())) / max(float(np.abs(p[k]).sum()), 1e-300) for k in RECEIPT[:11]}  # num (guard, extensive amounts)
     it.below("integrated packet totals", max(x.values()), sc.EXACT, f"largest: {max(x, key=x.get)}")
-    it.info("receipts byte for byte", (d / "run/e1_receipts.bin").read_bytes() == (run / "run/e1_receipts.bin").read_bytes())
+    it.info("receipts byte for byte", sc.sha(d / "run/e1_receipts.bin") == sc.sha(run / "run/e1_receipts.bin"))
     t = it.form("target replay", lambda: json.loads((d / "target_replay.json").read_text()))
     if t is not None:
         it.add("target replay exit code 0", man.get("target_replay_rc") == 0 and t.get("passed") is True, man.get("target_replay_rc"), note=str(t.get("error", ""))[-200:])  # num (text)
@@ -442,4 +552,4 @@ def cmd_e1_replay(d, run, shape=sc.SHAPE, horizons=HORIZONS, **_):
         gate(it, got[0])
         res["comparison"] = {"gates": got[0], "report": got[1]}
     res["complete"] = got is not None
-    return it, res, "PASS" if it.passed else "FAIL"
+    return it, res, verdict([live], "PASS" if it.passed else "FAIL")

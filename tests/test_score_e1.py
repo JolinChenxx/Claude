@@ -10,9 +10,11 @@ import numpy as np
 import pytest
 import yaml
 
+from test_e1_kernels import SAT, ideal
 from test_score_sync import CASE, NC, RC, ROOT, edit_json, failed, write_budget
 
 sys.path.insert(0, str(ROOT / "scripts"))
+import e1_channels  # noqa: E402
 import score_e1 as s1  # noqa: E402
 import score_sync as sc  # noqa: E402
 from lipsim import params as P  # noqa: E402
@@ -23,7 +25,11 @@ R = (np.arange(NR) + 0.5) * 1.15e-6
 A = ring_area(R)
 DZ = np.full(8, 1e-7)
 S_ = -5.18976052e6
-INI = f"X1-grid    2  0.0  40  u  20.0  24  u  32.0\ntstop   {T:g}\nDROP_M   0.0\nDROP_A0   0.0\nP_AMB 101325\n"
+INI = f"X1-grid    2  0.0  40  u  20.0  24  u  32.0\ntstop   {T:g}\nDROP_M   0.0\nDROP_A0   0.0\nP_AMB 101325\nE_PULSE 1e-4\nFWHM 6e-9\nT_PEAK 2e-9\nD_BEAM 2.8e-5\n"
+EDGES = np.arange(NC + 1) * 0.5e-6
+OV = s1.overlaps(R, EDGES)
+REC = np.dtype([("duration", "<f8"), ("p", "<f8", (NC,)), ("trans", "<f8", (NC,)), ("open", "u1", (NC,)), *((k, "<f8", (len(OV[0]),)) for k in s1.SEGMENT)])
+FIXED = 72 + 8 * 15 * NR + NC
 Q = {k: i for i, k in enumerate(s1.RECEIPT)}
 LED = ("t_ns E_g_J M_Cu_kg M_g_kg E_g0_J M_Cu0_kg M_g0_kg s_J_kg L_inc_J L_g_J L_esc_J R_g_J R_withheld_J D_kg D_J U_kg U_Cu U_J F_kg F_J covered_n uncovered_n "
        "K_kg K_J K_kin_J P_kg P_J P_kin_J C_kg C_J C_kin_J W_J L_t_J X_W_J X_C_kg X_C_J rejected_P_kg rejected_P_J veto_P_kg over_capacity_kg W_limited_J W_limited_n "
@@ -32,10 +38,10 @@ LED = ("t_ns E_g_J M_Cu_kg M_g_kg E_g0_J M_Cu0_kg M_g0_kg s_J_kg L_inc_J L_g_J L
 
 
 def head(kind, n, count):
-    return struct.pack("<8s4i", s1.MAGIC, kind, n, count, 1)
+    return struct.pack("<8s4i", s1.MAGIC, kind, n, count, 2)
 
 
-def make(d, mode="E1a", scale=1.0):
+def make(d, eos, mode="E1a", scale=1.0):
     """One complete run folder: 2 ns, constant exchange from interval 5 on, ring 23 sealed in the last five intervals."""
     dt_ns = s1.DT[mode]
     N, dt = round(T / dt_ns), dt_ns * 1e-9
@@ -45,22 +51,37 @@ def make(d, mode="E1a", scale=1.0):
     tab.mkdir(parents=True)
     on = np.arange(N) * dt_ns >= 0.25 - 1e-9
     pk = np.zeros((N, 7, NR))
-    for i, x in enumerate((4000.0, 0.1, 7100.0, 200.0, 3e6, 1000.0, 0.0)):
+    for i, x in enumerate((4000.0, 0.1 * scale, 7100.0, 200.0, 3e6, 1000.0, 0.0)):
         pk[:, i] = x
     pk[:, 6, :5] = 1e4 * scale * on[:, None]
+    # two segments per interval; Knight below 11 um, where the pressure is low; condensation elsewhere; the rim shuts ring 23 at the end
+    col, ring, Aov = OV
+    low = RC < 11e-6
+    seg = np.zeros((N, 2), REC)
+    seg["duration"] = dt / 2
+    seg["p"], seg["trans"], seg["open"] = np.where(low, 2e6, 8e6) * scale, 0.6, 1
+    seg["p"][:, 1] *= 1.01
+    seg["open"][-5:, :, np.unique(col[ring == NR - 1])] = 0
+    on = seg["open"][:, :, col] * Aov * dt / 2
+    seg["W_J"] = np.where(ring < 12, -1e9, 2e9) * on
+    seg["C_kg"] = np.where(low[col], 0, 50.0) * on
+    seg["C_J"], seg["C_kin_J"] = 1e6 * seg["C_kg"], 1e4 * seg["C_kg"]
+    now = np.concatenate([seg["open"][:, 0], seg["open"][-1:, 0]])
+    add = lambda v: np.stack([np.bincount(ring, x, NR) for x in v.sum(1)])
     q = np.zeros((N, 14, NR))
-    op = np.tile(A * dt, (N, 1))
-    op[-5:, -1] = 0.0
-    q[:, Q["open_m2s"]], q[:, Q["p_mean"]], q[:, Q["trans_mean"]] = op, 2e6 * scale, 0.6
+    op = add(on)
+    q[:, Q["open_m2s"]] = op
+    for k, f in (("p_mean", "p"), ("trans_mean", "trans")):
+        q[:, Q[k]] = [np.interp(R, RC, x) for x in seg[f].mean(1)]
     q[:, Q["P_kg"]] = pk[:, 6] * op
     u2 = 0.5 * (pk[:, 6] / 200.0) ** 2
     q[:, Q["P_J"]], q[:, Q["P_kin_J"]] = q[:, Q["P_kg"]] * (3e6 + u2), q[:, Q["P_kg"]] * u2
-    q[:, Q["K_kg"], :12] = 1e3 * op[:, :12]
-    q[:, Q["K_J"]], q[:, Q["K_kin_J"]] = 1.5e6 * q[:, Q["K_kg"]], 2e5 * q[:, Q["K_kg"]]
-    q[:, Q["C_kg"], 12:] = 50.0 * op[:, 12:]
-    q[:, Q["C_J"]], q[:, Q["C_kin_J"]] = 1e6 * q[:, Q["C_kg"]], 1e4 * q[:, Q["C_kg"]]
-    q[:, Q["W_J"]] = np.where(np.arange(NR) < 12, -1e9, 2e9) * op
-    q[:, Q["L_J"]] = 4e11 * scale * A * dt
+    for k in s1.SEGMENT:
+        q[:, Q[k]] = add(seg[k])
+    w = {"N": N, "nr": NR, "ov": OV, "x": RC, "pk": dict(zip(s1.PACKET, pk.transpose(1, 0, 2))), "m": {"t_from": np.arange(N) * dt}, "seg": lambda n: seg[n]}
+    for k, x in e1_channels.rebuild(w, e1_channels.Vapour(eos, S_), e1_channels.pulse(INI)).items():
+        q[:, Q[k]] = x
+    assert q[:, Q["K_kg"], :8].min() > 0 and q[:, Q["L_J"]].min() > 0
     # target: all heat in the first cell, no bottom flux
     rho, e = Material().rho, {k: q[:, Q[k + "_J"]] - S_ * q[:, Q[k + "_kg"]] for k in "KPC"}
     store = np.cumsum(q[:, Q["L_J"]] + q[:, Q["W_J"]] - e["K"] - e["P"] + e["C"], axis=0)
@@ -79,7 +100,7 @@ def make(d, mode="E1a", scale=1.0):
     rows.tofile(src / "e1_rows.bin")
     np.concatenate([np.zeros(2 + H[0].size), [N, 0], H[-1].ravel(), [N, 1], H[-1].ravel()]).tofile(src / "e1_states.bin")
     # gas: totals at 0, half time and end
-    (tab / "eos.bin").write_bytes(b"eos")
+    shutil.copy(eos, tab / "eos.bin")
     (tab / "opt.bin").write_bytes(b"opt")
     (tab / "crown.txt").write_text("0 0\n1000 0\n")
     (tab / "gasbins.txt").write_text("0.5\n")
@@ -111,17 +132,17 @@ def make(d, mode="E1a", scale=1.0):
     (run / "dbl.out").write_text("".join(f"{n} {n * T} 0.01 {n * 80} single_file little {' '.join(cell)}\n" for n in (0, 1)))
     # wire
     h = {f: sc.sha(tab / f) for f in ("eos.bin", "opt.bin", "crown.txt")}
-    eos, opt = (bytes.fromhex(h[f]) for f in ("eos.bin", "opt.bin"))
+    eos_h, opt_h = (bytes.fromhex(h[f]) for f in ("eos.bin", "opt.bin"))
     f8 = lambda *x: np.asarray(np.concatenate([np.ravel(y) for y in x]), "<f8").tobytes()
-    open_ = np.where(op > 0, A, 0.0)
-    req = [head(0, N, 0) + struct.pack("<5d", dt, 101325.0, 4.73e6, 2835.0, 130.84) + eos + opt, head(1, -1, NR) + bytes(48) + f8(np.zeros(14 * NR), A)]
-    rep = [head(0, N, NR)[:-4] + struct.pack("<i", 7) + f8([S_, 3.38e8], R) + eos]
+    A_now = np.stack([np.bincount(ring, Aov * x[col], NR) for x in now])
+    req = [head(0, N, NC) + struct.pack("<5d", dt, *SAT) + eos_h + opt_h + f8(RC, EDGES), head(1, -1, NR) + bytes(48) + f8(np.zeros(14 * NR), A_now[0]) + now[0].tobytes()]
+    rep = [head(0, N, NR)[:-4] + struct.pack("<i", 7) + f8([S_, 3.38e8], R) + eos_h + struct.pack("<q", len(Aov)) + col.astype("<i4").tobytes() + ring.astype("<i4").tobytes() + f8(Aov)]
     for n in range(N + 1):
         rep.append(struct.pack("<8s4i", s1.MAGIC, 0, n, NR, 7 * (n < N)) + f8([D[n], Rm[n]], pk[n] if n < N else []))
         if n < N:
             t = [n * dt, (n + 1) * dt]
-            req.append(head(1, n, NR) + struct.pack("<3q3d", 2 * n, 2, 2, *t, dt) + f8(q[n], open_[min(n + 1, N - 1)]))
-    req.append(head(2, N, len(LED)) + f8([N * dt], [led[-1][k] for k in LED]))
+            req.append(head(1, n, NR) + struct.pack("<3q3d", 2 * n, 2, 2, *t, dt) + f8(q[n], A_now[n + 1]) + now[n + 1].tobytes() + seg[n].tobytes())
+    req.append(head(2, N, len(LED)) + f8([N * dt], [led[-1][k] for k in LED]) + bytes(64))
     rep.append(struct.pack("<8s4i", s1.MAGIC, 0, N, 0, 0))
     write_wire(d, req, rep)
     # manifests
@@ -129,7 +150,7 @@ def make(d, mode="E1a", scale=1.0):
     cfg = P.resolve(yaml.safe_load(CASE.read_text(encoding="utf-8")))
     (src / "e1_meta.json").write_text(json.dumps(dict(rows_dtype=dtype, r_m=R.tolist(), dz_m=DZ.tolist(), tables_registered=True, source_sha256=source, case=cfg,
                                                       tables_sha256={k: h[k] for k in s1.PINNED})))
-    (src / "e1_summary.json").write_text(json.dumps(dict(complete=True, passed=True, ended="complete", failed=[], intervals=N, intervals_total=N, open_gates={"profile": {"value": 0.0108, "limit": 0.01, "verdict": "FAIL"}}, totals={"Q_bot_J": 0.0})))
+    (src / "e1_summary.json").write_text(json.dumps(dict(complete=True, passed=True, ended="complete", failed=[], intervals=N, intervals_total=N, open_gates={}, totals={"Q_bot_J": 0.0})))
     keys = {"port": 5, "intervals": N, "dt_s": dt}
     (tab / "e1.txt").write_text("".join(f"{k} {v!r}\n" for k, v in keys.items()))
     exe = "ab" * 32
@@ -144,7 +165,9 @@ def write_ledger(d, led):
     (d / "run/e1_ledger.csv").write_text("\n".join([",".join(LED)] + [",".join(f"{g[k]:.17g}" for k in LED) for g in led]) + "\n")
 
 
-def write_wire(d, req, rep):
+def write_wire(d, req, rep, hashes=True):
+    if hashes:   # the damage is in the content, not in the transport
+        req[-1] = req[-1][:-64] + hashlib.sha256(b"".join(req[:-1])).digest() + hashlib.sha256(b"".join(rep[:-1])).digest()
     (d / "run/e1_receipts.bin").write_bytes(b"".join(req))
     (d / "run/e1_served.bin").write_bytes(b"".join(rep))
     msg = [(b"C", req[0]), (b"S", rep[0])] + [m for x, y in zip(req[1:], rep[1:]) for m in ((b"C", x), (b"S", y))]
@@ -154,7 +177,8 @@ def write_wire(d, req, rep):
 @pytest.fixture(scope="module")
 def runs(tmp_path_factory):
     d = tmp_path_factory.mktemp("e1")
-    a, b = make(d / "a", scale=1.004), make(d / "b", "E1b")
+    eos = ideal(d / "eos.bin")
+    a, b = make(d / "a", eos, scale=1.004), make(d / "b", eos, "E1b")
     r = d / "r"   # a perfect replay
     shutil.copytree(a / "run", r / "run")
     shutil.move(r / "run/e1_served.bin", r / "run/lip_tables/e1_served.bin")
@@ -167,8 +191,8 @@ def runs(tmp_path_factory):
 
 
 @pytest.fixture(autouse=True)
-def tables(monkeypatch):
-    monkeypatch.setattr(s1, "PINNED", {"eos.bin": hashlib.sha256(b"eos").hexdigest(), "opt.bin": hashlib.sha256(b"opt").hexdigest()})
+def tables(monkeypatch, runs):
+    monkeypatch.setattr(s1, "PINNED", {"eos.bin": sc.sha(runs[0].parent / "eos.bin"), "opt.bin": hashlib.sha256(b"opt").hexdigest()})
 
 
 @pytest.fixture
@@ -186,7 +210,6 @@ def test_sound_member_pair_and_replay(runs):
         assert max(abs(res["terms"][k]) for k in ("R_E", "target_J", "gas_native_J", "gas_shifted_J")) < 1e-17
     it, res, status = s1.cmd_e1_pair(a, b, **KW)
     assert status == "PASS", it.text()
-    assert sum(r["item"] == "open gate of the target: profile" for r in it.rows) == 2
     assert set(res["comparison"]["gates"]) == set(s1.LIMITS)
     it, _, status = s1.cmd_e1_replay(r, a, **KW)
     assert status == "PASS", it.text()
@@ -201,7 +224,7 @@ def led(k, f, row=-1):
         x[row][k] = f(x[row][k])
         write_ledger(d, x)
         if row == -1:
-            relay(d, lambda req, rep: req.__setitem__(-1, req[-1][:32] + np.array([x[-1][n] for n in LED], "<f8").tobytes()))
+            relay(d, lambda req, rep: req.__setitem__(-1, req[-1][:32] + np.array([x[-1][n] for n in LED], "<f8").tobytes() + bytes(64)))
     return g
 
 
@@ -209,9 +232,13 @@ def relay(d, change):
     """Edit the messages; both journals follow."""
     N = json.loads((d / "source/e1_summary.json").read_text())["intervals_total"]
     q, p = (d / "run/e1_receipts.bin").read_bytes(), (d / "run/e1_served.bin").read_bytes()
-    m, k = 72 + 8 * 15 * NR, 40 + 8 * 7 * NR
-    h, w = 128, 40 + 8 * NR + 32
-    req = [q[:h]] + [q[h + i * m:h + (i + 1) * m] for i in range(N + 1)] + [q[h + (N + 1) * m:]]
+    k, h, w = 40 + 8 * 7 * NR, 128 + 8 * (2 * NC + 1), 40 + 8 * NR + 32 + 8 + 16 * len(OV[0])
+    req, at = [q[:h]], h
+    for i in range(N + 1):
+        n = FIXED + REC.itemsize * struct.unpack_from("<q", q, at + 32)[0]
+        req.append(q[at:at + n])
+        at += n
+    req.append(q[at:])
     rep = [p[:w]] + [p[w + i * k:w + (i + 1) * k] for i in range(N)] + [p[w + N * k:-24], p[-24:]]
     change(req, rep)
     write_wire(d, req, rep)
@@ -278,6 +305,38 @@ def lost_segment(d):
     relay(d, change)
 
 
+def record(n, change, count=None):
+    """Change the segment records of interval n; count(records) returns another array of them, and the message states its length."""
+    def g(d):
+        def f(req, rep):
+            b = bytearray(req[n + 2])
+            x = np.frombuffer(bytes(b[FIXED:]), REC).copy()
+            x = change(x)
+            struct.pack_into("<q", b, 32, len(x))
+            req[n + 2] = bytes(b[:FIXED]) + x.tobytes()
+        relay(d, f)
+    return g
+
+
+def put(k, at, f):
+    def g(x):
+        x[k][at] = f(x[k][at])
+        return x
+    return g
+
+
+def flip_next_mask(d):
+    def f(req, rep):
+        b = bytearray(req[10])
+        b[FIXED - 1 - (NC - 3)] ^= 1
+        req[10] = bytes(b)
+    relay(d, f)
+
+
+def other_overlaps(d):
+    relay(d, lambda req, rep: rep.__setitem__(0, rep[0][:-8] + struct.pack("<d", 1.0001 * struct.unpack("<d", rep[0][-8:])[0])))
+
+
 def field(k, x):
     def g(d):
         f = d / "run/data.0001.dbl"
@@ -288,6 +347,21 @@ def field(k, x):
 
 
 BAD = {
+    "other overlaps": (other_overlaps, "solver side"),
+    "hashes": (patch("run/e1_receipts.bin", -1, b"\1"), "solver side"),
+    "record lost": (record(8, lambda x: x[:1]), "segment records add up to the interval"),
+    "record repeated": (record(8, lambda x: x[[0, 0, 1]]), "segment records add up to the interval"),
+    "record replaced by its neighbour": (record(8, lambda x: x[[0, 0]]), "segment records = mean pressure"),
+    "duration": (record(8, put("duration", 0, lambda v: 1.001 * v)), "segment records = exposure"),
+    "pressure of one column": (record(8, put("p", (0, 5), lambda v: 1.001 * v)), "Knight mass rebuilt overlap by overlap"),
+    "transmission of one column": (record(8, put("trans", (0, 5), lambda v: 0.999 * v)), "absorbed light rebuilt overlap by overlap"),
+    "column under the rim": (record(8, put("open", (0, 5), lambda v: 0)), "segment records: nothing under the rim"),
+    "column reopened": (record(39, put("open", (0, NC - 9), lambda v: 1)), "segment records = exposure"),
+    "flag": (record(8, put("open", (0, 5), lambda v: 2)), "segment records: flags and values"),
+    "wall heat of one overlap": (record(8, put("W_J", (0, 5), lambda v: 1.001 * v)), "segment records = receipts of W and C"),
+    "wall heat moved to a neighbour ring": (record(8, lambda x: (x["W_J"].__setitem__((0, slice(None)), np.roll(x["W_J"][0], 1)), x)[1]), "segment records = receipts of W and C"),
+    "condensate energy alone": (record(8, put("C_J", (0, 0), lambda v: 1e-12)), "segment records: flags and values"),
+    "next mask": (flip_next_mask, "segment records = announced area"),
     "solver died": (man(pluto_rc=1), "solver exit code 0"),
     "server refused": (man(server_rc=2), "server exit code 0"),
     "test build": (man(test_hooks=True), "production build"),
@@ -357,18 +431,36 @@ def test_damage(name, a):
     assert status == "FAIL" and item in failed(it), it.text()
 
 
+def test_ineligible_scheme(runs, tmp_path, monkeypatch, capsys):
+    """A target scheme that failed its own gate: every item stays visible, no member, pair or replay qualifies, exit as failure."""
+    _, b, r = runs
+    gate = {"profile": {"value": 0.0108, "limit": 0.01, "verdict": "FAIL", "test": "t.py::x"}}
+    for name, change in (("open", dict(open_gates=gate)), ("old", None)):
+        a = Path(shutil.copytree(runs[0], tmp_path / name / "a"))
+        f = a / "source/e1_summary.json"
+        s = json.loads(f.read_text())
+        s.pop("open_gates")
+        f.write_text(json.dumps(s | (change or {})))
+        it, res, status = s1.cmd_e1(a, **KW)
+        assert status == "ineligible - inherited PE profile FAIL" and len(failed(it)) == 1, it.text()
+        assert res["complete"] and any(x["item"] == "first law / all absorbed light" and x["pass"] for x in it.rows)
+        assert s1.cmd_e1_pair(a, b, **KW)[2] == s1.cmd_e1_replay(r, a, **KW)[2] == status
+    monkeypatch.setattr(s1, "cmd_e1", lambda d, **_: (it, res, status))
+    assert sc.main(["e1", str(a)]) == 1 and "e1: ineligible - inherited PE profile FAIL" in capsys.readouterr().out
+
+
 def test_unregistered_horizon(a):
     assert "registered end time" in failed(s1.cmd_e1(a, shape=KW["shape"])[0])
 
 
 @pytest.mark.parametrize("scale,status,item", [(1.04, "REFINEMENT PENDING", "gas_absorbed"), (1.12, "FAIL", "pwall_rel_l2")])
 def test_pair_limits(scale, status, item, runs, tmp_path):
-    a = make(tmp_path / "x", scale=scale)
+    a = make(tmp_path / "x", runs[0].parent / "eos.bin", scale=scale)
     it, res, got = s1.cmd_e1_pair(a, runs[1], **KW)
     assert got == status, it.text()
     assert item in ([r["value"] for r in it.rows if r["item"] == "refinement pending"] or [""])[0].split() + list(failed(it))
     if status != "FAIL":
-        c = make(tmp_path / "c", "E1c")
+        c = make(tmp_path / "c", runs[0].parent / "eos.bin", "E1c")
         assert s1.cmd_e1_pair(a, runs[1], finer=c, **KW)[2] == "PASS"
 
 
@@ -395,7 +487,7 @@ def test_replay_damage(runs, tmp_path):
     check(lambda d: (d / "target_replay.json").write_text(json.dumps({"error": "x"})), "target replay exit code 0")
     check(lambda d: (d / "target_replay.json").unlink(), "target replay")
     check(man(exe_sha256="99" * 32), "replay of this run")
-    check(patch("run/lip_tables/e1_served.bin", 1000, b"\1"), "served packets are the recorded ones")
+    check(patch("run/lip_tables/e1_served.bin", 1000, b"\1"), "solver side")
 
 
 def test_command_line(runs, capsys, tmp_path):

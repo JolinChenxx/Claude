@@ -803,7 +803,7 @@ def main(argv=None):
             m = it.form("commit", lambda d=d: json.loads((d / "run_manifest.json").read_text())["commit"])
             if m is not None and not it.add("commit", m.startswith(a.commit), m[:8]):
                 status = "FAIL"
-        status = "FAIL" if not it.passed else status
+        status = "FAIL" if not it.passed and not status.startswith("ineligible") else status
     print(it.text())
     if a.command in ("g3", "member", "pair", "replay"):
         for d in runs + ([a.finer.resolve()] if a.finer else []):
@@ -813,7 +813,7 @@ def main(argv=None):
     print(f"{a.command}: {status}")
     if a.out:
         a.out.write_text(json.dumps({"command": a.command, "runs": [str(d) for d in runs], "status": status, "items": it.rows, "detail": res}, indent=1))
-    return {"PASS": 0, "FAIL": 1}.get(status, 3)  # num (exit codes)
+    return 1 if status.startswith("ineligible") else {"PASS": 0, "FAIL": 1}.get(status, 3)  # num (exit codes)
 
 
 if __name__ == "__main__":
