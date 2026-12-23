@@ -2660,3 +2660,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - **Implicit wall (wall-implicit, 9402abd7).** Fails two fixed gates (W2 energy order 1.48 against 1.8; W3/W9 neighbour energy 0.228 against 1e-3). astra 1223-E: NO-GO for production; repair by subcycling including the neighbours; limits for the dump-33 X replay are fixed in results/WALL_IMPLICIT/astra_1223E_review.md section 3 and adopted here before any such run.
 - **Throughput.** Even with the stall removed, dump 33 to 90 ns is estimated at about 5.5 h. Whether 800 ns is reachable at all is being estimated first.
 - **Two-way for Friday:** a reduced, verified closed loop (planar liquid slug on the explicit sharp wall). It is a verification problem and will not be presented as a plume result.
+
+## 2026-12-23 18:35 +08:00: astra 1223-F; the frozen model does not conserve energy at the target surface
+- **Release.** Conditional GO for S0/S1/S2 at 800 ns once conditions 1-4 of results/SYNC_1223/astra_1223F_review.md are met. Converged coupling may then be claimed; conservative coupling may not.
+- **Energy gap, real.** On a common reference (solid Cu at T0) archived it15 gives the gas 8.71 uJ more through phase explosion than the target pays, 28.1% of the energy the target absorbs (1.35 uJ, 7.4% at 60 ns). 4.53 uJ is the heat of the removed liquid, which stays in the non-receding grid; 4.18 uJ comes from inconsistent enthalpies of the ideal vapour table, the liquid and Watson's latent heat. Total gas energy at 800 ns is about 180 uJ.
+- **Decision.** S1/S2 go ahead unchanged as the convergence test. A separate variant E1 with one energy-conserving interface flux is specified by astra (1223-G) and registered before any E1 run. E1, not S1, is the candidate for the final model.
+- First OLDb build on 109C contained the fixed source by mistake (found by astra); rebuilt before any gate counts.
