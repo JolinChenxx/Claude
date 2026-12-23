@@ -1878,7 +1878,7 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **SYNC-1, third 60 ns run (23:25 UTC+8, registered before it runs).** G3 at 0.0125 ns, same build and settings, for information on the order in time. It is no gate and replaces no 800 ns member. Reason: the G3 pair (0.05/0.025 ns) differs by 0.183 in wall pressure at 60 ns, above the limit of 0.10 that applies at 800 ns.
 
 
-#### E1-r1, admissible root of the surface equation (2026-12-24 05:08 UTC+8; registered before any E1 member of 60 ns or longer on the 188-column grid)
+#### E1-r1, admissible root of the surface equation (2026-12-24 05:06 UTC+8; registered before any E1 member of 60 ns or longer on the 188-column grid)
 
 **Record.** In the coarse joined runs 65, 90 and 127 ring-intervals (0.05, 0.025, 0.0125 ns) had several disconnected solutions just below melting. Specification K excludes additional roots, read literally. The code already followed the continuation rule below in those runs; they stay diagnostic.
 **Rule (astra 1224-A, section 3, verbatim).**
