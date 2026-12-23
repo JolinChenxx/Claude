@@ -11,18 +11,19 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
 OFF = 28.0                                      # ns, reg:t0_offset_shock
-DEFAULT = ["it15", "C1", "C1W-lo", "C1W-hi", "S0", "S1", "S2"]   # order of docs/PLAN_1228.md section 2
+DEFAULT = ["it15", "C1", "C1W-lo", "C1W-hi", "S0", "S1", "S2", "S3", "S4"]   # order of docs/PLAN_1228.md section 2
 LABEL = {
     "it15": "Prescribed source,\nno gas conduction", "C1": "Prescribed source,\nwith gas conduction",
     "C1W-lo": "Prescribed source,\nwall jump, low α", "C1W-hi": "Prescribed source,\nwall jump, high α",
     "S0": "Step coupling,\nno gas conduction", "S1": "Step coupling,\nwith gas conduction",
-    "S2": "Step coupling,\nhalf interval",
+    "S2": "Step coupling,\n1/2 interval", "S3": "Step coupling,\n1/4 interval", "S4": "Step coupling,\n1/8 interval",
 }
 SHORT = {"it15": "Prescribed,\nno cond.", "C1": "Prescribed,\nwith cond.", "C1W-lo": "Prescribed,\njump, low α", "C1W-hi": "Prescribed,\njump, high α",
-         "S0": "Stepwise,\nno cond.", "S1": "Stepwise,\nwith cond.", "S2": "Stepwise,\nhalf interval"}   # more than four runs side by side
+         "S0": "Stepwise,\nno cond.", "S1": "Stepwise,\nwith cond.", "S2": "Stepwise,\n1/2 interval",
+         "S3": "Stepwise,\n1/4 interval", "S4": "Stepwise,\n1/8 interval"}   # more than four runs side by side
 FILES = {"budget": "budget.csv", "metrics": "metrics_b_sa_high.csv", "shock": "shock_track.csv", "frames": "frames_b_sa.npz"}
 SOURCES = {"it15": {                            # archived before the one-folder-per-run layout
-    "energy": "results/SYNC_1223/C1/energy_time_series.csv",
+    "budget": "results/T078/pe2_thin_G0wr_v1x9_r3/it15/budget.csv",
     "metrics": "results/T101/C0/metrics_b_sa_high.csv",
     "shock": "results/T078/pe2_thin_G0wr_v1x9_r3/it15/shock_track.csv",
     "frames": "results/T101/C0/frames_b_sa.npz",
@@ -54,7 +55,7 @@ def resolve(spec):
     elif key in SOURCES:
         run |= {k: REPO / f for k, f in SOURCES[key].items() if (REPO / f).exists()}
     else:
-        d = REPO / "results/SYNC_1223" / key
+        d = REPO / "results/SYNC_1223" / key.replace("-", "_")   # C1W-lo is stored as C1W_lo
         run |= {k: d / f for k, f in FILES.items() if (d / f).exists()}
     return run
 
