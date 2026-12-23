@@ -1,3 +1,8 @@
+## 2026-12-24 00:17 +08 | SYNC_1223
+- W-off passed. W-lo and W-hi are both running beyond 40 ns. S1/S2 are above 45 ns, S0 above 25 ns, and the 0.0125 ns diagnostic above 45 ns.
+- C1 paper frames, selected fields and the byte-exact it15 budget were pushed. The recent host CPU samples after S0 launch peaked at 63.05%.
+- User-directed SYNC_1223 runs take precedence over routine cards.
+
 ## 2026-12-23 23:43 +08 | SYNC_1223
 - 1223-O accepts the G3 mode aliases. S1/S2 are running, W-off is above 54 ns, and the 0.0125 ns diagnostic is above 32 ns.
 - S0 is registered. W-pair admission is first and awaits the W-off terminal byte comparison.
