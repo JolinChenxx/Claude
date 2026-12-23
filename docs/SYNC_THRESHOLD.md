@@ -25,6 +25,9 @@ makes the cell pressure a function `P(m)` alone:
 - `P` must rise strictly on the bracket, else the run stops. Checked with the solver's own table routines on 1072 recorded wall-cell states and offers (206 real
   offers, 866 at the sonic cap; cells of 6 to 88 kK): it rises everywhere (400 points each). One real offer raises the pressure by 0.33% (median), 5.8% at most.
 
+- Limits of that check: vetoed rows record no offer, so they were tested at the sonic cap only. No real offer crossed 337.91 MPa within one step, and 8 of the 866 sonic-cap
+  cases did. So B would mostly give full or zero release step by step, with the partial value appearing only as the average over the steps of an interval.
+
 **This is not the registered text.** Keep the two apart:
 
 | | A. Interval solve (registered) | B. In-step release |
