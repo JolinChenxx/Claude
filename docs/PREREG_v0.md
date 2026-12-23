@@ -1890,6 +1890,14 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Unchanged.** Solver selection code, limits, members, inputs.
 
 
+#### E1-r1, two further refusals (2026-12-24 05:26 UTC+8; registered before any E1 member of 60 ns on the 188-column grid)
+
+**Reason.** 1224-A asks that the 64-eps allowance never hides a resolved error above 1e-9. The allowance alone cannot guarantee that where the surface terms are small.
+**Rule.** (1) The raw surface residual, before the allowance, must be at most 1e-9 as well, unless it is below 4 eps of the conductivity integrals (two temperatures, 2 eps each; largest value measured 0.62 eps). (2) The residual must rise through zero at the root taken, also when there is only one root. A miss of either stops the member. Neither can change a number: three recorded coarse members replay bitwise identical.
+**Code.** e1-records 457c75cc (from e1-deploy 98099384; no change to the C sources).
+**Known limit of the 60 ns runs.** In the coarse members the retained energy is still at its maximum at 60 ns, so its later release is not seen there.
+
+
 #### E1, three 60 ns members at once (2026-12-24 05:08 UTC+8; registered before any E1 member of 60 ns on the 188-column grid)
 
 **Record.** In the coarse joined runs the member at 0.05 ns fails its lag limit (1.44% against 1%) and the pair 0.05/0.025 ns fails five comparison limits; 0.025/0.0125 ns passes all. These coarse failures stay recorded.
