@@ -43,3 +43,4 @@ The original UCRT G2 verdict remains FAIL. The numeric diagnosis in G2_8341_nume
 | 83b49f23 | 4d1f83268951398d3507cda2a4cf63033ea3461f98720b847f2249c3cb864227 | xmm0, double |
 
 Build manifests in D:/sim_tools/SYNC_1223_tdm51/{old8341,old661,fix83}/build_provenance.json bind the correct source blobs, objects, executables and input hashes. The one-shot Task Scheduler queue admitted both G1/G2 pairs and both at-risk G3 jobs from 21:23:46 through 21:25:17 UTC+8, with measured peaks through 45.88% and maximum projected admission load of 98/128 logical CPUs (76.56%). G3 results remain unopened pending all four G1/G2 verdicts. Pair scoring uses 2126881a.
+- 23:00:25 UTC+8: **G2_661_TDM51 PASS**. Independent budget/replay summary: `{"name":"G2_661_TDM51","commit":"661e6a21438a13a0ee679b5b7e4f25d07ab39e83","rc":0,"latest":60.0,"matching_prefix_lines":122,"first_difference":null,"terminal":true}`. Scorer output: results/SYNC_1223/G2_661_TDM51_score.json.
