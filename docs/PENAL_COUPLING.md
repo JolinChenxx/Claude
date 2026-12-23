@@ -37,3 +37,19 @@ Ideal gas γ = 1.4, ρ0 = c0 = 1, real PLUTO 4.4-p4, same solver settings as gat
 
 ## 4. What may be claimed
 With the VOF rerun on the new gas pressure: "iterated pressure feedback of the liquid on the plume (mechanical blocking only)". Convergence needs successive geometry, load and work histories to agree. No claim of full two-way coupling, evaporation feedback or shielding.
+
+## 5. Results (2026-12-23, real PLUTO, serial, ideal gas; limits above unchanged): **FAIL, not fit for the it15 grid**
+| gate | result |
+|---|---|
+| P0, P2, P4, P6 | pass (bitwise; 0; plateau p ≤ 2.1e-4, impulse ≤ 4.7e-4; closure ≤ 3.9e-12) |
+| P1, 40 / 80 cells thick | pass (windward 3.7% / 2.6%, lee 5.5% / 4.0%) |
+| P3 | **fail**: work 15% / 10% (limit 5% / 3%), both directions; advancing exterior mass 3.2% at 1/800 (limit 3%). Shock speed, p, v, ρ, impulse, Cu pass |
+| P5 | **fail**: a one-cell sheet misses 50% of the windward and 69% of the lee pressure jump |
+
+- **Cause.** Each step the Riemann solver moves mass through faces between covered cells before the velocity is reset, so a sheet of N cells passes about 1/N of the jump: 50, 31, 16, 8, 4% for N = 1, 2, 4, 8, 16. Smaller η does not help. The leaked enthalpy is the missing work.
+- **Consequence.** On the it15 grid, T104 X_mC liquid is mostly 1-2 cells thick (cells with α ≥ 0.05: 65-85% of the volume in 5 of 7 frames checked, 80-480 ns; 43-58% in the other two). The crown would leak at order one.
+- **Interior gas.** The estimate in section 1 (errors of order ρ_gas V_liq) was wrong. Where liquid emerges the base cell empties (ρ 3e-5 at 1/800). Where it retracts the gas is crushed (p 280 against 0.71) and steps per unit time rise 5.4-fold. This is the stiffness of S-v1a in another form.
+- **Table.** Archives carry no liquid velocity field and only 10 ns cadence. Facets are not closed everywhere: W1 fails on them (`results/PENAL/table_T104_*.txt`). A VOF rerun needs `spatter/crown_liqcells.patch` and CROWN_POOLGEOM=3 (all liquid cells, 1 ns).
+- **What would fix it.** Zero mass flux relative to the liquid at covered faces (face apertures or the S-v1a wall-frame mirror), not a different η.
+
+**Not tested:** the table-EOS branch (compiles and links, no eos.bin here), MPI, W0-W4. Restart does not restore the ledger. Builds need `--extra-obj ... lip_penal.o`. Repeat: `python pluto/tests/penal/run_gates.py WORK --pluto-dir PLUTO`; gcc ≥ 14 also needs `-D_DEFAULT_SOURCE -Wno-implicit-function-declaration -Wno-incompatible-pointer-types`.

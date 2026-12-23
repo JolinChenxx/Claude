@@ -1,0 +1,12 @@
+400 1 cells windward p 0.495 lee p 0.682 mass in slab 0.001
+400 2 cells windward p 0.308 lee p 0.489 mass in slab 0.002
+400 4 cells windward p 0.159 lee p 0.289 mass in slab 0.003
+400 8 cells windward p 0.076 lee p 0.156 mass in slab 0.001
+400 16 cells windward p 0.041 lee p 0.066 mass in slab 0.011
+400 40 cells windward p 0.037 lee p 0.055 mass in slab 0.016
+800 1 cells windward p 0.508 lee p 0.693 mass in slab 0.000
+800 2 cells windward p 0.317 lee p 0.500 mass in slab 0.001
+800 4 cells windward p 0.166 lee p 0.301 mass in slab 0.001
+800 8 cells windward p 0.082 lee p 0.165 mass in slab 0.001
+800 16 cells windward p 0.039 lee p 0.077 mass in slab 0.002
+800 40 cells windward p 0.026 lee p 0.040 mass in slab 0.011

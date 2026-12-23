@@ -1,0 +1,30 @@
+P0                     PASS bitwise different 0/0
+P1 1/400               PASS windward p 0.0367/0.06; lee p 0.0548/0.06; mass in slab 0.0159/0.05
+P1 1/800               PASS windward p 0.0264/0.04; lee p 0.0398/0.04; mass in slab 0.0114/0.03
+P2                     PASS velocity 0/1e-12; pressure 0/1e-12
+P3 +0.2 1/400          FAIL shock speed 0.0135/0.03; p 0.0304/0.06; v 0.0274/0.05; rho 0.0285/0.08; impulse 0.0126/0.05; work 0.15/0.05 X; exterior mass 0.0479/0.05; Cu 1.5e-15/1e-11
+P3 +0.2 1/800          FAIL shock speed 0.0105/0.02; p 0.0178/0.04; v 0.016/0.03; rho 0.0165/0.05; impulse 0.00846/0.03; work 0.101/0.03 X; exterior mass 0.0322/0.03 X; Cu 2.58e-15/1e-11
+P3 -0.2 1/400          FAIL p 0.0265/0.06; v 0.03/0.05; rho 0.0276/0.08; impulse 0.0109/0.05; work 0.151/0.05 X; exterior mass 0.036/0.05; Cu 2.97e-15/1e-11
+P3 -0.2 1/800          FAIL p 0.0153/0.04; v 0.0173/0.03; rho 0.016/0.05; impulse 0.00704/0.03; work 0.0972/0.03 X; exterior mass 0.0232/0.03; Cu 7.36e-15/1e-11
+P3_cad +0.2 1/400      FAIL shock speed 0.0135/0.03; p 0.0304/0.06; v 0.0274/0.05; rho 0.0285/0.08; impulse 0.0126/0.05; work 0.15/0.05 X; exterior mass 0.0479/0.05; Cu 1.11e-15/1e-11
+P3_cad +0.2 1/800      FAIL shock speed 0.0105/0.02; p 0.0178/0.04; v 0.016/0.03; rho 0.0165/0.05; impulse 0.00846/0.03; work 0.101/0.03 X; exterior mass 0.0322/0.03 X; Cu 2.53e-15/1e-11
+P3_cad -0.2 1/400      FAIL p 0.0265/0.06; v 0.03/0.05; rho 0.0276/0.08; impulse 0.0109/0.05; work 0.151/0.05 X; exterior mass 0.036/0.05; Cu 2.83e-15/1e-11
+P3_cad -0.2 1/800      FAIL p 0.0153/0.04; v 0.0173/0.03; rho 0.016/0.05; impulse 0.00704/0.03; work 0.0972/0.03 X; exterior mass 0.0232/0.03; Cu 7.66e-15/1e-11
+P3_hi +0.2 1/400       FAIL shock speed 0.0147/0.03; p 0.0305/0.06; v 0.0275/0.05; rho 0.0286/0.08; impulse 0.013/0.05; work 0.154/0.05 X; exterior mass 0.0492/0.05; Cu 1.17e-15/1e-11
+P3_hi +0.2 1/800       FAIL shock speed 0.011/0.02; p 0.0179/0.04; v 0.0161/0.03; rho 0.0166/0.05; impulse 0.00866/0.03; work 0.103/0.03 X; exterior mass 0.033/0.03 X; Cu 3e-15/1e-11
+P3_hi -0.2 1/400       FAIL p 0.0277/0.06; v 0.0314/0.05; rho 0.0289/0.08; impulse 0.0115/0.05; work 0.159/0.05 X; exterior mass 0.0381/0.05; Cu 2.72e-15/1e-11
+P3_hi -0.2 1/800       FAIL p 0.0169/0.04; v 0.0191/0.03; rho 0.0176/0.05; impulse 0.0076/0.03; work 0.105/0.03 X; exterior mass 0.0251/0.03; Cu 5.77e-15/1e-11
+P3_lo +0.2 1/400       FAIL shock speed 0.0133/0.03; p 0.0304/0.06; v 0.0274/0.05; rho 0.0285/0.08; impulse 0.0126/0.05; work 0.149/0.05 X; exterior mass 0.0477/0.05; Cu 1.19e-15/1e-11
+P3_lo +0.2 1/800       FAIL shock speed 0.0104/0.02; p 0.0177/0.04; v 0.016/0.03; rho 0.0164/0.05; impulse 0.00844/0.03; work 0.1/0.03 X; exterior mass 0.0321/0.03 X; Cu 3.44e-15/1e-11
+P3_lo -0.2 1/400       FAIL p 0.0265/0.06; v 0.0299/0.05; rho 0.0275/0.08; impulse 0.0109/0.05; work 0.15/0.05 X; exterior mass 0.0359/0.05; Cu 3.69e-15/1e-11
+P3_lo -0.2 1/800       FAIL p 0.0153/0.04; v 0.0173/0.03; rho 0.0159/0.05; impulse 0.00701/0.03; work 0.0968/0.03 X; exterior mass 0.0231/0.03; Cu 6.55e-15/1e-11
+P4 +0.2 1/400          PASS plateau p 3.39e-05/0.01; impulse 0.000468/0.01
+P4 +0.2 1/800          PASS plateau p 2.69e-05/0.01; impulse 4.3e-06/0.01
+P4 -0.2 1/400          PASS plateau p 0.000206/0.01; impulse 1.32e-05/0.01
+P4 -0.2 1/800          PASS plateau p 9.15e-05/0.01; impulse 1.18e-06/0.01
+P5 0.3 cell 1/400      FAIL windward p 0.495/0.06 X; lee p 0.682/0.06 X; mass in slab 0.000899/0.05
+P5 0.3 cell 1/800      FAIL windward p 0.508/0.04 X; lee p 0.693/0.04 X; mass in slab 0.000435/0.03
+P5 one cell 1/400      FAIL windward p 0.495/0.06 X; lee p 0.682/0.06 X; mass in slab 0.000899/0.05
+P5 one cell 1/800      FAIL windward p 0.508/0.04 X; lee p 0.693/0.04 X; mass in slab 0.000435/0.03
+P6 ring                PASS z momentum 9.33e-15/1e-10; energy 3.83e-12/1e-10; mass 7.77e-16/1e-12
+P6 slab                PASS z momentum 1.6e-14/1e-10; energy 3.72e-13/1e-10; mass 3.11e-15/1e-12
