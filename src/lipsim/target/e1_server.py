@@ -13,8 +13,9 @@ The gas exit code is not on the wire: the launcher must confirm it.
 
 Output (--out):
   e1_meta.json      case, hashes, versions, grid, layout of e1_rows.bin; written before PLUTO is accepted
-  e1_journal.bin    records kind (b"C" gas, b"S" server), u4 length, bytes as on the wire; the S bytes together are e1_served.bin.
-                    A failed interval leaves a record b"F" (JSON): reason, ring, its inputs, saved and trial enthalpy
+  e1_journal.bin    records kind, u4 length, body. b"H": length (u8) and SHA-256 of a request, whose bytes are in e1_receipts.bin of the
+                    gas; b"S": a reply, as on the wire (together e1_served.bin); after a failure b"C": the last request in full, and b"F"
+                    (JSON): reason, ring, its inputs, saved and trial enthalpy
   e1_rows.bin       per settled interval: receipt, packet, provisional and settled amounts, surface state, lag, hashes of both H
   e1_states.bin     f8 [n, 0 committed at t_n | 1 predicted for t_n, H(ring, cell)] every STATE_NS and at the end; the states between
                     follow from the journal (--replay) and are pinned by the hashes in e1_rows.bin
@@ -51,7 +52,7 @@ KNOT = 2e-9      # num (a knot counts as reached within 1e-9 dt at either end, d
 SAME = 1e-12     # num (text and unit round trips)
 RUNNING = ("target_residual_over_throughput", "mass_identity", "settlement_tail", "courant", "fv_residual", "face_residual")   # must hold after every interval
 CSV = ("n", "t_ns", "D_um", "R_um", "T_top_max_K", *e1_target.RECEIPT[:11], "offered_kg", "lag_defect", "residual_over_L", "courant")  # num (index)
-# e1_ledger.csv of protocol version 1 = body of the terminal message, which carries no names (pluto/lip/lip_e1.c)
+# e1_ledger.csv of protocol version 2 = body of the terminal message, which carries no names (pluto/lip/lip_e1.c)
 TOTALS = tuple("""t_ns E_g_J M_Cu_kg M_g_kg E_g0_J M_Cu0_kg M_g0_kg s_J_kg L_inc_J L_g_J L_esc_J R_g_J R_withheld_J D_kg D_J U_kg U_Cu U_J F_kg F_J
     pushed_kg pushed_Cu pushed_J covered_n uncovered_n K_kg K_J K_kin_J P_kg P_J P_kin_J C_kg C_J C_kin_J W_J L_t_J X_W_J X_C_kg X_C_J X_C_kin_J
     rejected_P_kg rejected_P_J veto_P_kg K_impulse P_impulse over_capacity_kg W_limited_J W_limited_n C_limited_kg C_limited_n C_trace_n
@@ -78,9 +79,9 @@ def require(ok, what):
 
 
 class Tape:
-    """The connection as e1_wire.Link sees it: what was received and sent goes to the journal before the reply leaves."""
+    """The connection as e1_wire.Link sees it: hashes of what was received and all that is sent go to the journal before the reply leaves."""
     def __init__(self, conn, journal, largest):
-        self.c, self.j, self.max, self.buf = conn, journal, largest, b""
+        self.c, self.j, self.max, self.buf = conn, journal, largest, bytearray()
 
     def recv(self, n):
         require(n <= self.max, "message larger than any legal one")
@@ -94,12 +95,13 @@ class Tape:
             self.j.flush()
 
     def failure(self, d):
-        self.flush()
+        self.flush(True)
         self.record(b"F", json.dumps(d, default=lambda x: np.asarray(x).tolist()).encode())
 
-    def flush(self):
-        self.record(b"C", self.buf)
-        self.buf = b""
+    def flush(self, full=False):
+        if self.buf:
+            self.record(*((b"C", self.buf) if full else (b"H", struct.pack("<Q", len(self.buf)) + hashlib.sha256(self.buf).digest())))
+        self.buf = bytearray()
 
     def sendall(self, b):
         self.flush()
@@ -108,25 +110,47 @@ class Tape:
 
 
 class Recorded:
-    """A journal in place of the connection: gives the recorded requests, compares the replies."""
-    def __init__(self, path):
-        parts, self.sent = {b"C": [], b"S": [], b"F": []}, bytearray()
-        raw, k = Path(path).read_bytes(), 0
+    """A journal in place of the connection: gives the recorded requests, compares the replies. receipts: the gas's file of all requests."""
+    def __init__(self, path, receipts=None):
+        self.s, self.sent, self.failure_record, self.k = bytearray(), bytearray(), [], 0
+        raw, k, n = Path(path).read_bytes(), 0, 0
+        self.c = memoryview(np.memmap(receipts, "u1", "r")) if receipts else None
         while k < len(raw):
-            require(k + 5 <= len(raw) and raw[k:k + 1] in parts, "damaged journal")  # num (record header)
-            n = struct.unpack_from("<I", raw, k + 1)[0]
-            require(k + 5 + n <= len(raw), "truncated journal")  # num
-            parts[raw[k:k + 1]].append(raw[k + 5:k + 5 + n])  # num
-            k += 5 + n  # num
-        self.c, self.s, self.failure_record, self.k = b"".join(parts[b"C"]), b"".join(parts[b"S"]), [json.loads(x) for x in parts[b"F"]], 0
+            require(k + 5 <= len(raw) and raw[k:k + 1] in (b"H", b"C", b"S", b"F"), "damaged journal")  # num (record header)
+            kind, size = raw[k:k + 1], struct.unpack_from("<I", raw, k + 1)[0]
+            b = raw[k + 5:k + 5 + size]  # num
+            require(len(b) == size, "truncated journal")
+            k += 5 + size  # num
+            if kind == b"S":
+                self.s += b
+            elif kind == b"F":
+                self.failure_record.append(json.loads(b))
+            else:
+                m = struct.unpack_from("<Q", b)[0] if kind == b"H" else size
+                if receipts:
+                    x = self.c[n:n + m]
+                    require(len(x) == m and (hashlib.sha256(x).digest() == b[8:] if kind == b"H" else x == b), "the requests differ from the journal")  # num (bytes)
+                n += m
+        if receipts:
+            self.c = self.c[:n]
 
     def recv(self, n):
-        b = self.c[self.k:self.k + n]
+        b = bytes(self.c[self.k:self.k + n])
         self.k += len(b)
         return b
 
     def sendall(self, b):
         self.sent += b
+
+    def link(self):
+        """The hashes of the terminal message cover the recorded replies; whether the new ones are the same is reported, not required."""
+        k = e1_wire.Link(self)
+
+        def put(b):
+            k.sent.update(self.s[len(self.sent):len(self.sent) + len(b)])
+            self.sendall(b)
+        k._put = put
+        return k
 
 
 def balance(tgt, st, G):
@@ -195,10 +219,11 @@ class Session:
             require(near(a, b), f"{k} differs: gas {a!r}, target {b!r}")
         for k, a, b in (("eos.bin", m.eos_sha, self.eos_sha), ("opt.bin", m.opt_sha, self.opt_sha)):
             require(a == b, f"{k} differs: gas {a.hex()}, target {b.hex()}")
+        self.t.columns(m.centres, m.edges)
         link.welcome(self.t.eos.s, self.t.eos.p_b, self.t.r, self.eos_sha)
 
     def check(self, m, n):
-        """Order, clock and segment coverage of the receipt of interval n (-1: only the exposed areas)."""
+        """Order, clock and segment coverage of the receipt of interval n (-1: only the exposed areas). Link has checked the segment records.."""
         require(isinstance(m, e1_wire.Settle) and m.n == n, f"receipt {n} expected, got {type(m).__name__} {getattr(m, 'n', '')}")
         require(m.receipt.shape[1] == len(self.t.r), f"interval {n}: {m.receipt.shape[1]} rings")
         if n < 0:
@@ -210,7 +235,7 @@ class Session:
         self.next_segment, self.t_to = m.first + m.segments, m.t_to
 
     def settle(self, m):
-        st, row = self.t.settle(self.st, m.receipt, self.pk)
+        st, row = self.t.settle(self.st, m.receipt, self.pk, m.seg)
         self.st = st
         require(st.n == m.n + 1 and st.t == st.n * self.dt, f"interval {m.n}: target clock {st.t!r} s at {st.n}")
         self.last = m.receipt
@@ -253,7 +278,7 @@ class Session:
 
     def serve(self, conn):
         """The whole protocol; returns the reason of the end, "complete" if the terminal state was confirmed."""
-        link = e1_wire.Link(conn)
+        link = conn.link() if hasattr(conn, "link") else e1_wire.Link(conn)
         try:
             self.greet(link.next(), link)
             for n in range(-1, self.N):
@@ -261,7 +286,7 @@ class Session:
                 self.check(m, n)
                 if n >= 0:
                     self.settle(m)
-                self.pk = None if n + 1 == self.N else self.t.predict(self.st, e1_target.Feedback(m.A_open, self.last), self.st.t, self.dt)
+                self.pk = None if n + 1 == self.N else self.t.predict(self.st, e1_target.Feedback(m.A_open, self.last, m.open_now, m.seg if n >= 0 else None), self.st.t, self.dt)
                 link.packet(self.st.D, self.st.R, None if self.pk is None else self.pk.v)
             self.close_run(link.next())
             link.confirm()
@@ -333,7 +358,7 @@ def describe(ses, cfg, hashes, pinned):
     src = {f.name: sha(f.read_bytes()) for f in map(Path, (__file__, e1_target.__file__, e1_eos.__file__, e1_wire.__file__, tm.__file__, tb.__file__))}
     probe = Session(ses.t, 1, ses.dt, b"", b"")
     probe.pk = pk = ses.t.predict(probe.st, e1_target.Feedback(ses.t.A), 0.0, ses.dt)
-    probe.settle(e1_wire.Settle(0, 0, 1, 1, 0.0, ses.dt, ses.dt, pk.prov, ses.t.A))
+    probe.settle(e1_wire.Settle(0, 0, 1, 1, 0.0, ses.dt, ses.dt, pk.prov, ses.t.A, None, None))
     d = dtype(probe.row)
     return {"protocol": [e1_wire.MAGIC.decode(), e1_wire.VERSION], "intervals": ses.N, "dt_s": ses.dt, "case": cfg, "tables_sha256": hashes,
             "tables_registered": pinned, "source_sha256": src, "registry_sha256": sha((root / "data/params/registry.yaml").read_bytes()),
@@ -342,13 +367,13 @@ def describe(ses, cfg, hashes, pinned):
             "rows_dtype": [(k, d[k].base.str, list(d[k].shape)) for k in d.names]}
 
 
-def replay(out, tables):
-    """Measured receipts of a complete run through a fresh target. Largest relative differences against the record (limit 1e-9)."""
+def replay(out, tables, receipts=None):
+    """Measured receipts of a run through a fresh target. receipts: default as the launcher places it, ../run/e1_receipts.bin. Largest relative differences against the record (limit 1e-9)."""
     meta, old = json.loads((out / "e1_meta.json").read_text()), json.loads((out / "e1_summary.json").read_text())
     require(meta["protocol"] == [e1_wire.MAGIC.decode(), e1_wire.VERSION], f"protocol {meta['protocol']}")
     h = table_hashes(tables, False)
     require(h == meta["tables_sha256"], "tables differ from the recorded ones")
-    tgt, rec, rows = target(meta["case"], tables / "eos.bin"), Recorded(out / "e1_journal.bin"), read_rows(out)
+    tgt, rec, rows = target(meta["case"], tables / "eos.bin"), Recorded(out / "e1_journal.bin", receipts or out.parent / "run/e1_receipts.bin"), read_rows(out)
     ses = Session(tgt, meta["intervals"], meta["dt_s"], *(bytes.fromhex(h[k]) for k in PINNED))
     diff = {"store_J": 0.0, "cells_differing": 0}
 
@@ -364,7 +389,7 @@ def replay(out, tables):
     require(why == old["ended"] and ses.st.n == old["intervals"] == len(rows), f"replay ended with {why!r} after {ses.st.n}, record {old['ended']!r} after {old['intervals']}")
     a, b = ses.verdict["totals"], old["totals"]
     diff["totals"] = max(abs(a[k] - b[k]) / max(old["abs_totals"][k + "_abs"], 1e-300) for k in (*e1_target.RECEIPT[:12], "Q_bot_J"))  # num (guard, index)
-    diff["replies_identical"] = bytes(rec.sent) == rec.s
+    diff["replies_identical"] = rec.sent == rec.s
     diff["passed"] = max(diff["store_J"], diff["totals"]) < e1_target.LIMIT
     return diff
 
@@ -381,9 +406,10 @@ def main(argv=None):
     ap.add_argument("--unregistered-tables", action="store_true", help="tests: accept tables other than the archived ones")
     ap.add_argument("--accept-timeout", type=float, default=600.0)  # num
     ap.add_argument("--replay", type=Path, help="output directory of an earlier run")
+    ap.add_argument("--receipts", type=Path, help="replay: e1_receipts.bin of the gas; default ../run/e1_receipts.bin beside the output directory")
     a = ap.parse_args(argv)
     if a.replay:
-        d = replay(a.replay, a.tables)
+        d = replay(a.replay, a.tables, a.receipts)
         print(json.dumps(d))
         return 0 if d["passed"] else 1
     if None in (a.case, a.out, a.t_end_ns, a.port_file):
@@ -412,11 +438,11 @@ def main(argv=None):
             with c:
                 c.settimeout(3600.0)  # num (s; a stalled client ends the session)
                 c.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-                tape = Tape(c, journal, 8 * max((len(e1_target.RECEIPT) + 1) * len(ses.t.r), len(TOTALS)))  # num (bytes)
+                tape = Tape(c, journal, 1 << 28)  # num (bytes)
                 why = ses.serve(tape)
                 if why == "complete":
                     why = after(c)
-                tape.flush()
+                tape.flush(True)
     rc = ses.finish(why)
     print(json.dumps({"complete": ses.confirmed, "intervals": ses.st.n, "intervals_total": N, "ended": why,
                       "failed": (ses.verdict or {}).get("failed"), "exit_code": rc}))

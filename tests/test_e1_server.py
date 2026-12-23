@@ -1,5 +1,6 @@
 """E1 target server against a scripted client. The gas is one closed cell per ring with a leak: no plume physics, but every amount
 it books is an exchange that happened, so the global balance of the specification must close."""
+import hashlib
 import json
 import math
 import os
@@ -29,12 +30,13 @@ P0 = 101325.0
 
 
 @njit
-def cell_step(tab, sat, M, U, A, pk, dt, ns, rec, out, V, leak, heat, kap):
-    """ns substeps of all cells (M kg/m2, U J/m2, height V). heat: laser absorbed, W/m2. out: leaked kg, J; absorbed J."""
+def cell_step(tab, sat, M, U, A, pk, dt, ns, rec, out, V, leak, heat, kap, P, X):
+    """ns substeps of all cells (M kg/m2, U J/m2, height V). heat: laser absorbed, W/m2. out: leaked kg, J; absorbed J.
+    P, X: pressures and wall heat, condensate (kg, J, kinetic) of every substep."""
     h = dt / ns
     for i in range(len(M)):
         Ts, rv, b, JP = pk[0, i], pk[3, i], pk[4, i], pk[6, i]
-        for _ in range(ns):
+        for m in range(ns):
             rho, lo, hi = M[i] / V, 1050.0, 19800.0
             for _ in range(45):
                 T = 0.5 * (lo + hi)
@@ -44,6 +46,7 @@ def cell_step(tab, sat, M, U, A, pk, dt, ns, rec, out, V, leak, heat, kap):
                     hi = T
             p = ee.eos_p(tab, rho, T, 1.0)
             rec[12, i] += p / ns
+            P[m, i] = p
             if JP > 0:
                 u = JP / rv
                 for q, x in ((3, JP), (4, JP * (b + 0.5 * u * u)), (5, JP * 0.5 * u * u)):
@@ -64,10 +67,12 @@ def cell_step(tab, sat, M, U, A, pk, dt, ns, rec, out, V, leak, heat, kap):
                     U[i] -= dm * bc
                     rec[6, i] += dm * A[i]
                     rec[7, i] += dm * bc * A[i]
+                    X[1, m, i], X[2, m, i] = dm * A[i], dm * bc * A[i]
             if T > 2500:
                 q = min(kap * (T - Ts) / (0.5 * V) * h, 0.05 * U[i])
                 U[i] -= q
                 rec[9, i] += q * A[i]
+                X[0, m, i] = q * A[i]
             if p > P0:
                 f = min(leak * math.sqrt(p / rho) * (1 - P0 / p) * h / V, 0.2)
                 out[0] += f * M[i] * A[i]
@@ -75,11 +80,37 @@ def cell_step(tab, sat, M, U, A, pk, dt, ns, rec, out, V, leak, heat, kap):
                 M[i] *= 1 - f
                 U[i] -= f * (U[i] + p * V)
             if T < 12000:
-                U[i] += heat[i] * h
-                out[2] += heat[i] * h * A[i]
+                U[i] += heat[m, i] * h
+                out[2] += heat[m, i] * h * A[i]
+
+
+def light(t, x):
+    """Incident intensity at the column centres."""
+    sg, w = t.laser.fwhm / (2 * math.sqrt(2 * math.log(2))), t.laser.w
+    return t.laser.E / (sg * math.sqrt(2 * math.pi)) * math.exp(-0.5 * ((x - t.laser.t_peak) / sg) ** 2) * 2 / (math.pi * w * w) * np.exp(-2 * centres(t.r) ** 2 / (w * w))
+
+
+def centres(r):
+    return np.concatenate([[0.25 * r[1]], r[1:]])     # inside the first column
+
+
+def records(dur, p, tau, X, on=1):
+    """Segment records of the message, one column per ring."""
+    b = b""
+    for m in range(len(dur)):
+        b += struct.pack("<d", dur[m]) + p[m].astype("<f8").tobytes() + np.full(NR, tau, "<f8").tobytes() + np.full(NR, on, "u1").tobytes() + X[:, m].astype("<f8").tobytes()
+    return b
+
+
+def halves(rec):
+    """Two equal segments of a receipt."""
+    X = np.stack([rec[Q[k]] for k in ("W_J", "C_kg", "C_J", "C_kin_J")])[:, None].repeat(2, 1) / 2
+    return records([DT / 2] * 2, rec[[Q["p_mean"]] * 2], rec[Q["trans_mean"], 0], X)
 
 
 class OneCell:
+    seg = None
+
     def __init__(self, tgt, tau=0.8, V=2e-5):
         self.t, self.tau, self.V, e = tgt, tau, V, tgt.eos
         rho = e.root(3000.0, P0)
@@ -89,9 +120,12 @@ class OneCell:
         self.sums, self.L_inc = np.zeros(NQ), 0.0
 
     def receipt(self, n, pk):
-        rec, t = np.zeros((NQ, NR)), self.t
-        top = t.pulse_mean(n * DT, DT)
-        cell_step(t.eos.tab, t.eos.sat, self.M, self.U, t.A, pk, DT, 5, rec, self.out, self.V, 1.0, 0.5 * (1 - self.tau) * top, 1.0)
+        rec, t, ns = np.zeros((NQ, NR)), self.t, 5
+        top = np.array([light(t, (n + m / ns) * DT) for m in range(ns)])     # at the segment starts, column centres
+        P, X = np.zeros((ns, NR)), np.zeros((4, ns, NR))
+        cell_step(t.eos.tab, t.eos.sat, self.M, self.U, t.A, pk, DT, ns, rec, self.out, self.V, 1.0, 0.5 * (1 - self.tau) * top, 1.0, P, X)
+        self.seg = records(np.full(ns, DT / ns), P, self.tau, X)
+        top = top.mean(0)
         rec[Q["L_J"]] = pk[1] * self.tau * top * t.A * DT
         rec[Q["open_m2s"]], rec[Q["trans_mean"]] = t.A * DT, self.tau
         self.L_inc += float((top * t.A).sum() * DT)
@@ -111,6 +145,8 @@ class OneCell:
 
 class Quiet:
     """No exchange but the given one: change(n, rec, pk). The gas inventory pays for it."""
+    seg = None
+
     def __init__(self, tgt, change=lambda n, rec, pk: None):
         self.t, self.change, self.sums = tgt, change, np.zeros(NQ)
 
@@ -131,7 +167,7 @@ class Quiet:
         return np.array([g[k] for k in es.TOTALS])
 
 
-def head(kind, n, count, magic=b"LIPSYNE1", version=1):
+def head(kind, n, count, magic=b"LIPSYNE1", version=2):
     return struct.pack("<8s4i", magic, kind, n, count, version)
 
 
@@ -139,6 +175,7 @@ class Client:
     """Bytes as in docs/E1_WIRE.md, written without the server's codec."""
     def __init__(self, port):
         self.c, self.got = socket.create_connection(("127.0.0.1", port), timeout=60), b""
+        self.said = b""
 
     def get(self, n):
         b = b""
@@ -150,8 +187,12 @@ class Client:
         self.got += b
         return b
 
-    def ask(self, b):
+    def push(self, b):
         self.c.sendall(b)
+        self.said += b
+
+    def ask(self, b):
+        self.push(b)
         magic, *h = struct.unpack("<8s4i", self.get(24))
         assert magic == b"LIPSYNE1"
         return h
@@ -161,16 +202,17 @@ class Client:
 
 
 def hello(srv, N, dt=DT, eos=None, opt=None, **sat):
-    s = {**srv.sat, **sat}
-    return head(0, N, 0) + struct.pack("<5d", dt, s["p0"], s["Lv"], s["Tb"], s["R"]) + (eos or srv.sha["eos.bin"]) + (opt or srv.sha["opt.bin"])
+    s, e = {**srv.sat, **sat}, np.concatenate([[0.0], 0.5 * (srv.r[1:] + srv.r[:-1]), [1.5 * srv.r[-1] - 0.5 * srv.r[-2]]])
+    return head(0, N, NR) + struct.pack("<5d", dt, s["p0"], s["Lv"], s["Tb"], s["R"]) + (eos or srv.sha["eos.bin"]) + (opt or srv.sha["opt.bin"]) + centres(srv.r).astype("<f8").tobytes() + e.astype("<f8").tobytes()
 
 
-def settle(n, rec, A, first=None, segments=2, steps=2, t=None, covered=DT, count=NR):
+def settle(n, rec, A, first=None, segments=2, steps=2, t=None, covered=DT, count=NR, seg=None):
     if n < 0:
         ids, clock = (0, 0, 0), (0.0, 0.0, 0.0)
     else:
-        ids, clock = (2 * n if first is None else first, segments, steps), (*(t or (n * DT, (n + 1) * DT)), covered)
-    return head(1, n, count) + struct.pack("<3q3d", *ids, *clock) + rec.astype("<f8").tobytes() + A.astype("<f8").tobytes()
+        ids, clock = (segments * n if first is None else first, segments, steps), (*(t or (n * DT, (n + 1) * DT)), covered)
+    return head(1, n, count) + struct.pack("<3q3d", *ids, *clock) + rec.astype("<f8").tobytes() + A.astype("<f8").tobytes() + bytes([1]) * NR \
+        + (b"" if n < 0 else seg or halves(rec))
 
 
 class Server(threading.Thread):
@@ -178,7 +220,7 @@ class Server(threading.Thread):
     def __init__(self, d, tables, tgt, N):
         super().__init__(daemon=True)
         self.d, self.N, self.rc = d, N, None
-        self.sat = tgt.eos.sat._asdict()
+        self.sat, self.r = tgt.eos.sat._asdict(), tgt.r
         self.sha = {k: bytes.fromhex(es.sha((tables / k).read_bytes())) for k in es.PINNED}
         self.args = ["--case", CASE, "--tables", tables, "--unregistered-tables", "--out", d / "out", "--t-end-ns", N * 0.05, "--port-file", d / "port.json"]
         self.start()
@@ -195,6 +237,8 @@ class Server(threading.Thread):
     def end(self):
         self.join(30)
         assert not self.is_alive()
+        (self.d / "run").mkdir()
+        (self.d / "run/e1_receipts.bin").write_bytes(self.client.said)
         return self.rc, json.loads((self.d / "out/e1_summary.json").read_text())
 
 
@@ -214,15 +258,18 @@ def tgt(tables):
 def play(srv, gas, tamper=lambda n, b: b, stop=None):
     """The gas side of a run: tamper(n, message) may change what is sent (n = N: terminal). Returns client and last status."""
     c, N, A = Client(srv.port["port"]), srv.N, gas.t.A
+    srv.client = c
     c.hello = c.ask(tamper("hello", hello(srv, N)))
     if c.hello[0]:
         return c, c.hello
     c.floats(2 + NR)
     assert c.get(32) == srv.sha["eos.bin"]
+    assert struct.unpack("<q", c.get(8)) == (NR,)
+    assert np.array_equal(np.frombuffer(c.get(8 * NR), "<i4"), np.tile(np.arange(NR), 2)) and np.allclose(c.floats(NR), gas.t.A, rtol=1e-12, atol=0)
     pk, c.geo = None, []
     for n in range(-1, N):
         rec = np.zeros((NQ, NR)) if n < 0 else gas.receipt(n, pk)
-        h = c.ask(tamper(n, settle(n, rec, A)))
+        h = c.ask(tamper(n, settle(n, rec, A, seg=gas.seg, segments=5 if gas.seg else 2)))
         if h[0]:
             return c, h
         assert h == [0, n + 1, NR, 7 if n < N - 1 else 0]
@@ -231,7 +278,8 @@ def play(srv, gas, tamper=lambda n, b: b, stop=None):
             pk = c.floats(7 * NR).reshape(7, NR)
         if n == stop:
             return c, h
-    return c, c.ask(tamper(N, head(2, N, len(es.TOTALS)) + struct.pack("<d", N * DT) + gas.totals(N).astype("<f8").tobytes()))
+    return c, c.ask(tamper(N, head(2, N, len(es.TOTALS)) + struct.pack("<d", N * DT) + gas.totals(N).astype("<f8").tobytes()
+                          + hashlib.sha256(c.said).digest() + hashlib.sha256(c.got).digest()))
 
 
 def test_full_run(tables, tgt, tmp_path):
@@ -244,7 +292,7 @@ def test_full_run(tables, tgt, tmp_path):
     c.c.close()
     rc, s = srv.end()
     print("\n  s per interval", (time.time() - t0) / N, {k: "%.3g / %g" % tuple(v) for k, v in s["checks"].items()}, s["balance"])
-    assert rc == 0 and s["member_checks_passed"] and s["complete"] and s["open_gates"] == es.OPEN_GATES and s["ended"] == "complete" and s["intervals"] == N and s["segments"] == 2 * N, s["failed"]
+    assert rc == 0 and s["member_checks_passed"] and s["complete"] and s["open_gates"] == es.OPEN_GATES and s["ended"] == "complete" and s["intervals"] == N and s["segments"] == 5 * N, s["failed"]
     T, out = s["totals"], tmp_path / "out"
     assert min(T[k] for k in ("K_kg", "P_kg", "C_kg", "L_J")) > 0 and T["P_J"] > 0.05 * T["L_J"]
     rows = es.read_rows(out)
@@ -259,8 +307,15 @@ def test_full_run(tables, tgt, tmp_path):
     # replay from the journal; the recorded answers are what the client received
     d = es.replay(out, tables)
     assert d["passed"] and d["replies_identical"] and d["cells_differing"] == 0 and d["store_J"] == d["totals"] == 0
-    rec = es.Recorded(out / "e1_journal.bin")
-    assert rec.s == c.got
+    rec = es.Recorded(out / "e1_journal.bin", tmp_path / "run/e1_receipts.bin")
+    assert rec.s == c.got and bytes(rec.c) == c.said and (out / "e1_journal.bin").stat().st_size < 0.2 * len(c.said)
+    bad = bytearray(c.said)
+    bad[len(bad) // 2] ^= 1
+    (tmp_path / "bad.bin").write_bytes(bad)
+    for f in ("bad.bin", "short.bin"):
+        (tmp_path / "short.bin").write_bytes(c.said[:-1])
+        with pytest.raises(es.Refused, match="requests differ"):
+            es.replay(out, tables, tmp_path / f)
     assert es.main(["--replay", str(out), "--tables", str(tables)]) == 0
     # sensitivity of the balance: 2% of the absorbed energy, one lost packet, wrong mass, a repaired cell
     ses = es.Session(tgt, N, DT, *srv.sha.values())
@@ -281,11 +336,12 @@ def swap(b, at, fmt, x):
 
 
 RECEIPTS = 24 + 48                                # header, ids and clock
+SEG = RECEIPTS + 8 * 15 * NR + NR                 # first segment record
 field = lambda k, ring=0: RECEIPTS + 8 * (Q[k] * NR + ring)   # noqa: E731
 BAD = {
     "R1 client": ("hello", lambda b: b"LIPSYNC1" + struct.pack("<3id", 0, 5, 0, DT), "not an E1"),
-    "other version": ("hello", lambda b: swap(b, 20, "<i", 2), "not an E1"),
-    "no hello": ("hello", lambda b: head(2, 4, 0) + struct.pack("<d", 0.0), "first message"),
+    "other version": ("hello", lambda b: swap(b, 20, "<i", 1), "not an E1"),
+    "no hello": ("hello", lambda b: head(2, 4, 0) + bytes(72), "same record"),
     "intervals": ("hello", lambda b: swap(b, 12, "<i", 5), "clock differs"),
     "interval length": ("hello", lambda b: swap(b, 24, "<d", DT * (1 + 1e-9)), "clock differs"),
     "latent heat": ("hello", lambda b: swap(b, 40, "<d", 4.8e6), "Lv differs"),
@@ -294,24 +350,28 @@ BAD = {
     "exchange before the start": (-1, lambda b: swap(b, field("W_J"), "<d", 1e-9), "before the first interval"),
     "repeated interval": (2, lambda b: swap(b, 12, "<i", 1), "receipt 2 expected"),
     "skipped interval": (2, lambda b: swap(b, 12, "<i", 3), "receipt 2 expected"),
-    "early terminal": (2, lambda b: head(2, 4, 0) + struct.pack("<d", 0.0), "receipt 2 expected"),
-    "second hello": (2, lambda b: head(0, 4, 0) + bytes(104), "receipt 2 expected"),
+    "early terminal": (2, lambda b: head(2, 4, 0) + bytes(72), "same record"),
+    "second hello": (2, lambda b: head(0, 4, 2) + bytes(104) + struct.pack("<5d", 1, 2, 0, 1.5, 3), "receipt 2 expected"),
     "unknown type": (2, lambda b: swap(b, 8, "<i", 9), "unknown message type"),
     "damaged header": (2, lambda b: b"X" + b[1:], "not an E1"),
     "fewer rings": (2, lambda b: swap(b, 16, "<i", 23)[:RECEIPTS + 8 * 15 * 23], "23 rings"),
-    "absurd size": (2, lambda b: swap(b, 16, "<i", 2 ** 30), "larger than any legal"),
-    "negative size": (2, lambda b: swap(b, 16, "<i", -1)[:RECEIPTS], ""),
+    "absurd size": (2, lambda b: swap(b, 16, "<i", 2 ** 30), "rings"),
+    "negative size": (2, lambda b: swap(b, 16, "<i", -1)[:RECEIPTS], "rings"),
     "missing segment": (2, lambda b: swap(b, 24, "<q", 5), "segments 5"),
     "clock gap": (2, lambda b: swap(b, 48, "<d", 2.1 * DT), "clock"),
     "uncovered time": (2, lambda b: swap(b, 64, "<d", DT * (1 - 1e-6)), "covered"),
     "not finite": (2, lambda b: swap(b, field("K_J"), "<d", math.nan), "non-finite"),
-    "exposed area": (2, lambda b: swap(b, field("open_m2s", 15), "<d", 1.0), "exposed area"),
+    "exposed area": (2, lambda b: swap(b, field("open_m2s", 15), "<d", 1.0), "open_m2s"),
     "energy without mass": (2, lambda b: swap(b, field("P_J"), "<d", 1e-9), "energy without mass"),
     "failed interval": (2, lambda b: swap(swap(b, field("K_kg"), "<d", 1e-12), field("K_J"), "<d", 1e-6), "recession"),
-    "tables of the area": (1, lambda b: swap(b, len(b) - 8, "<d", 1.0), "exposed area outside"),
+    "exposed areas": (2, lambda b: swap(b, SEG - NR - 8, "<d", 1.0), "A_open"),
+    "mask": (2, lambda b: swap(b, SEG - NR, "<B", 0), "A_open"),
+    "wall heat of a segment": (2, lambda b: swap(b, SEG + 8 + 17 * NR, "<d", 1e-9), "W_J differs"),
+    "lost segment": (2, lambda b: swap(b, 32, "<q", 1)[:SEG + 8 + 49 * NR], "durations"),
+    "columns too narrow": ("hello", lambda b: b[:-8 * (2 * NR + 1)] + (np.arange(NR) * 1e-7 + 5e-8).tobytes() + (np.arange(NR + 1) * 1e-7).tobytes(), "do not cover"),
     "terminal clock": (4, lambda b: swap(b, 24, "<d", 3 * DT), "terminal state at"),
-    "terminal columns": (4, lambda b: swap(b, 16, "<i", 83)[:-8], "83 totals"),
-    "receipt instead of terminal": (4, lambda b: settle(4, np.zeros((NQ, NR)), np.ones(NR)), "terminal state expected"),
+    "terminal columns": (4, lambda b: swap(b, 16, "<i", 83)[:-72] + b[-64:], "83 totals"),
+    "hello instead of terminal": (4, lambda b: head(0, 4, 2) + bytes(104) + struct.pack("<5d", 1, 2, 0, 1.5, 3), "terminal state expected"),
 }
 
 
@@ -325,7 +385,7 @@ def test_refusals(name, tables, tgt, tmp_path):
     with pytest.raises(ConnectionError):
         c.get(1)
     rc, s = srv.end()
-    done = {"hello": 0, -1: 0, 1: 2, 2: 2, 4: 4}[where]     # "tables of the area" is found when the next packet is predicted
+    done = {"hello": 0, -1: 0, 2: 2, 4: 4}[where]
     assert rc == 1 and not s["complete"] and not s["member_checks_passed"] and text in s["ended"] and s["intervals"] == done, s["ended"]
     assert len(es.read_rows(tmp_path / "out")) == done and es.Recorded(tmp_path / "out/e1_journal.bin").s == c.got
     H = np.fromfile(tmp_path / "out/e1_states.bin").reshape(-1, 2 + NR * len(tgt.dz))
@@ -340,13 +400,13 @@ def test_lost_gas(how, tables, tgt, tmp_path):
     if how == "message after the end":
         c, h = play(srv, Quiet(tgt))
         assert h == [0, 4, 0, 0]
-        c.c.sendall(head(3, 0, 0))
+        c.push(head(3, 0, 0))
     else:
         c, h = play(srv, Quiet(tgt), stop=3 if "terminal" in how else 1)
         if how == "inside a message":
-            c.c.sendall(settle(2, np.zeros((NQ, NR)), tgt.A)[:500])
+            c.push(settle(2, np.zeros((NQ, NR)), tgt.A)[:500])
         if how == "failure message":
-            c.c.sendall(head(3, 0, 0))
+            c.push(head(3, 0, 0))
     c.c.close()
     rc, s = srv.end()
     assert rc == 1 and not s["complete"] and s["intervals"] == (4 if "terminal" in how or "end" in how else 2)
@@ -373,7 +433,7 @@ def test_exchange_in_the_final_interval_only(N, tables, tgt, tmp_path):
     assert s["complete"] and len(rows) == N and (rows["d"][:-1] == 0).all() and (rows["store_J"][:-1] == 0).all()
     np.testing.assert_allclose(rows["d"][-1], 3e-6 / tgt.mat.rho, rtol=1e-12)
     np.testing.assert_allclose(rows["store_J"][-1].sum(), T["W_J"] + T["L_J"] + T["C_J"] - T["K_J"] + tgt.eos.s * (T["K_kg"] - T["C_kg"]), rtol=1e-9)
-    assert rc == 0 and s["checks"]["settlement_tail"][0] < 1e-9 and max(s["checks"][k][0] for k in ("R_E_over_L", "Cu_mass", "packet_totals")) < 1e-6, s["failed"]
+    assert set(s["failed"]) == {"K_miss_kg", "K_miss_J", "L_miss_J"} and s["checks"]["settlement_tail"][0] < 1e-9 and max(s["checks"][k][0] for k in ("R_E_over_L", "Cu_mass", "packet_totals")) < 1e-6, s["failed"]
 
 
 def test_unsolvable_interval_keeps_its_state(tables, tgt, tmp_path):
@@ -381,6 +441,7 @@ def test_unsolvable_interval_keeps_its_state(tables, tgt, tmp_path):
     record holds what the ring was solving."""
     def heat(n, rec, pk):   # hot deposit, and a pressure at which evaporation starts at the temperature just reached
         rec[Q["C_kg"]], rec[Q["C_J"]] = 8e-5 * tgt.A, 8e-5 * 9e6 * tgt.A
+        tgt.columns(tgt.r, es.e1_wire.ring_edges(tgt.r))
         st = tgt.initial()
         rec[Q["p_mean"]] = tgt.eos.psat(tgt.settle(st, rec, tgt.predict(st, et.Feedback(tgt.A), 0.0, DT))[1]["T_top"][0])
     srv = Server(tmp_path, tables, tgt, 4)
@@ -388,7 +449,7 @@ def test_unsolvable_interval_keeps_its_state(tables, tgt, tmp_path):
     rc, s = srv.end()
     F = es.Recorded(tmp_path / "out/e1_journal.bin").failure_record[0]
     assert h[0] == 1 and rc == 1 and "exclude each other" in s["ended"] and F["ring"] == 0 and F["settled"] == s["intervals"] == 1
-    assert len(F["H_saved"]) == len(F["H_trial"]) == len(tgt.dz) and F["inputs"]["jC"] > 0 and F["inputs"]["p"] > 0
+    assert len(F["H_saved"]) == len(F["H_trial"]) == len(tgt.dz) and F["inputs"]["S"][0][2] > 0 and F["inputs"]["p"] > 0
 
 
 def test_failed_check_is_not_a_pass(tables, tgt, tmp_path):

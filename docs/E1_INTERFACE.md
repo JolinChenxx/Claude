@@ -1,6 +1,7 @@
 # E1: data contract between target (Python) and gas (PLUTO)
 
-Data only; the wire format is decided after both sides agree. Specification: `astra_1223G_energy_spec.md` (section numbers below).
+Data only; transport: `docs/E1_WIRE.md` (version 2). Specification: `astra_1223G_energy_spec.md` (section numbers below), surface `astra_1223K_surface.md`
+(E1-r1), predictor `astra_1223L_lag.md` (E1-r2).
 SI, `f8`. `nr` = 24 rings, centres `r[k]`, edges = midpoints, axis 0, last edge `r[-1] + (r[-1]-r[-2])/2` = 28.0978 um (`model.ring_area`).
 Every array is per ring and covers the **full 2 pi annulus**. Interval n is the half-open `[t_n, t_n+dt)`, one row per interval.
 
@@ -51,6 +52,9 @@ Sums over all source segments and ranks, order fixed:
 | 12 | `p_mean` | Pa | > 0, time mean of the pre-segment pressure, first gas cell above floor or rim, columns -> ring by the R1 linear map (even at the axis) |
 | 13 | `trans_mean` | 1 | time mean of the transmission I_s/I_top, same map, 0..1 |
 
+Also the segment records of the interval and the exposed columns at its end (`docs/E1_WIRE.md`). The predictor forms its evaporation, condensate, wall
+heat and light from them (E1-r2); the settlement uses the 14 receipts alone.
+
 With it one more array: `A_open` [m2], exposed area per ring **at the start of the next interval** (t_n+dt).
 Before the first interval only `A_open` at t = 0 is needed (the target starts with tau = 1, p = p0, no W and no C).
 
@@ -64,11 +68,14 @@ parcel supply, omitted directed impulse, rejected offers, contrary-pressure (wou
 
 ```
 tgt = E1Target(mat, laser, r, eos)          state = tgt.initial()
-packet = tgt.predict(state, feedback, t_n, dt)      feedback = Feedback(A_open, last receipt or None)
+tgt.columns(centres, edges)                 gas columns; default: one column per ring
+packet = tgt.predict(state, feedback, t_n, dt)      feedback = Feedback(A_open, last receipt or None, open columns, segment records)
 ... gas advances from t_n to t_n+dt with this packet ...
-state, row = tgt.settle(state, receipt, packet)     both start from the same saved state
+state, row = tgt.settle(state, receipt, packet, segment records)     both start from the same saved state
 ```
-After the last interval: `settle` as always, then `tgt.finish(state)` gives the totals and the lag check. There is no tail.
+After the last interval: `settle` as always, then `tgt.finish(state)` gives the totals and the checks. There is no tail. `K_miss_*`, `L_miss_J`: Knight
+and light formed again from the segment records against the receipts, limit 1e-9 of the absolute sum. `K_space/delay/mask_J`, `lag0_J`, `lag1_J`,
+`lag_switch_*`: parts of the lag, information only (meaning: `LAG` in `e1_target.py`).
 Any violation raises `E1Error`; the session must then stop all ranks.
 
 ## 4. Comparison points

@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from lipsim import params as P  # noqa: E402
 from lipsim.target import e1_eos as ee  # noqa: E402
 from lipsim.target import e1_target as et  # noqa: E402
+from lipsim.target import e1_wire as ew  # noqa: E402
 from lipsim.target import model as tm  # noqa: E402
 
 TAB = ROOT / "tests/data/e1_eos_Y1.bin"
@@ -244,7 +245,7 @@ def reference(t, st, rec, Tlim, i):
 
     def trial(Ts, JP, Hf):
         k = E.knight(Ts, q["p_mean"])
-        evap = q["p_mean"] < E.psat(Ts) * (1 - 1e-12)
+        evap = q["p_mean"] < E.psat(Ts)
         JK, bK = (k["J"], k["b"]) if evap else (0.0, 0.0)
         c = JP == 0 and not evap
         F0 = float(mat.absorptance(Ts)) * qI + qW - JK * (bK - E.s) - JP * (h + 0.5 * (JP / rv) ** 2 - E.s) + c * BC
@@ -408,7 +409,7 @@ def steady(n, Hinf, pe):
         old = H.copy()
         J = j
         if pe:
-            r = et.Ring(0.0, 1.0, 0.0, 0.0, 0.0, 0.0, Tlim, rv, h, a, Hs, False, 0.0, q, True)
+            r = et.Ring(0.0, 1.0, 0.0, 0.0, et.NONE, Tlim, rv, h, a, Hs, False, 0.0, q, True)
             # Hdeep = 0 in the PE solve: use Hinf = 0 here
             J = et.solve_ring(m, E.tab, E.sat, E.s, r, H, old, liq, dx, dt, Hs, et.first_cell_gain(m, dx, dt), W)[2]
         else:
@@ -495,7 +496,7 @@ def test_steady_ablation_through_the_interface():
         rec = np.zeros((14, 2))
         rec[[R["K_kg"], R["K_J"], R["L_J"], R["open_m2s"], R["p_mean"]]] = [j * t.A * dt, j * b * t.A * dt, q * t.A * dt, t.A * dt, [1e5] * 2]
         pk = et.Packet(st.t, dt, st.n, np.stack([np.full(2, v) for v in (Tl, 0.1, Tl, rv, h, a, 0.0)]), 0.0, 0.0, 0 * rec, np.zeros(2, int),
-                       np.ones(2, bool), st.H, st.Hf, 0.0, 0.0, None, 0.0)
+                       np.ones(2, bool), st.H, st.Hf, 0.0, 0.0, None, 0.0, (np.full((1, 2), t.mat.p0), np.ones((1, 2))))
         st, _ = t.settle(st, rec, pk)
     check("depth", rel(st.d, lam), 1e-9)
     check("energy ledger", float(np.abs(energy(t, st) - e0).max() / (q * t.A * dt * 2 * n).max()), 1e-9)
@@ -780,12 +781,18 @@ def test_face_closure(tgt):
 
 
 def ring(t, **kw):
-    """Inputs of a ring for the kernel: a limit from the pressure unless given."""
+    """Inputs of a ring for the kernel: a limit from the pressure unless given. src: rows weight, pressure, condensate, its energy;
+    otherwise one source at p with jC and BC."""
+    jC, BC, src = kw.pop("jC", 0.0), kw.pop("BC", 0.0), kw.pop("src", None)
     p = kw.pop("p", 1e5)
     Tl = kw.pop("Tlim", float(t.eos.Tlim(p)))
     rv, h, a = t.eos.pe_state(Tl)
-    d = dict(qI=0.0, f=1.0, p=p, qW=0.0, jC=0.0, BC=0.0, Tlim=Tl, rv=rv, h=h, a=a, Hl=float(t.eos.H_l(Tl)), blocked=p >= t.eos.p_b, j0=0.0, F0=0.0, fixed=False)
-    return et.Ring(**{**d, **kw})
+    d = dict(qI=0.0, f=1.0, p=p, qW=0.0, S=None, Tlim=Tl, rv=rv, h=h, a=a, Hl=float(t.eos.H_l(Tl)), blocked=p >= t.eos.p_b, j0=0.0, F0=0.0, fixed=False)
+    d.update(kw)
+    if src is None:
+        src = [] if d["fixed"] else [(d["f"], p, jC, BC)]
+    d["S"] = np.array(sorted([(*map(float, x), 0.0) for x in src], key=lambda x: x[1])).reshape(-1, 5)
+    return et.Ring(**d)
 
 
 def solve(t, r, Hold, Hfold=0.0):
@@ -794,32 +801,35 @@ def solve(t, r, Hold, Hfold=0.0):
 
 
 def oracle(t, r, Hold, n=1500):
-    """All sign changes of the residual along the path by brute force: (kind, side, unknown). Jumps at the condensation switch are none."""
+    """All sign changes of the residual along the path by brute force: (kind, number of sources that evaporate, unknown). Jumps are none."""
     H, W, liq, thl, cap = Hold.copy(), t._work(), Hold >= t.h_sol, r.Tlim - t.eos.T0, r.rv * r.a
-    f = lambda kind, side, x, up=True: et._res(t.m, t.eos.tab, t.eos.sat, t.eos.s, r, H, Hold, liq, t.dz, DT, W, kind, side, x, up)   # noqa: E731
-    out, thm = [], t.mat.Tm - t.eos.T0
+
+    def f(kind, on, x, up=True):
+        W[10, 0] = 0
+        return et._res(t.m, t.eos.tab, t.eos.sat, t.eos.s, r, H, Hold, liq, t.dz, DT, W, kind, on, x, up)
+    out, thm, ps = [], t.mat.Tm - t.eos.T0, r.S[:, 1]
+    count = lambda th: int((ps < t.eos.psat(t.eos.T0 + th)).sum())   # noqa: E731
     if not r.fixed:
-        knots = np.unique(np.concatenate([np.linspace(0, thl, n), np.linspace(1356.9, 1357.1, 101) - t.eos.T0, [thm]]))
-        evap = np.array([r.p < t.eos.psat(t.eos.T0 + x) * (1 - 1e-12) for x in knots])
-        for side in ((0, 1) if r.jC > 0 else (1,)):
-            x = knots[evap == bool(side)] if r.jC > 0 else knots
+        starts = [1 / (1 / t.eos.sat.Tb - t.eos.sat.R / t.eos.sat.Lv * np.log(x / t.eos.sat.p0)) - t.eos.T0 for x in ps]
+        knots = np.unique(np.concatenate([np.linspace(0, thl, n), np.linspace(1356.9, 1357.1, 101) - t.eos.T0, [thm],
+                                          [x + e for x in starts for e in (-1e-7, 1e-7) if 0 < x + e < thl]]))
+        evap = np.array([count(x) for x in knots])
+        for on in sorted(set(evap)):
             prev = None
-            for y in x:
+            for y in knots[evap == on]:
                 for up in (False, True) if y == thm else (True,):
-                    v = f(et.TF, side, y, up)
+                    v = f(et.TF, on, y, up)
                     if prev is not None and prev[1] * v < 0:
-                        out.append((et.MELT if y == thm and up else et.TF, side, 0.5 * (prev[0] + y)))
+                        out.append((et.MELT if y == thm and up else et.TF, on, 0.5 * (prev[0] + y)))
                     prev = (y, v)
     if r.f > 0 and not r.blocked:
         x = np.linspace(0, cap, 300)
-        v = [f(et.JP_, 1, y) for y in x]
-        out += [(et.JP_, 1, 0.5 * (x[i] + x[i + 1])) for i in range(len(x) - 1) if v[i] * v[i + 1] < 0]
+        v = [f(et.JP_, len(ps), y) for y in x]
+        out += [(et.JP_, len(ps), 0.5 * (x[i] + x[i + 1])) for i in range(len(x) - 1) if v[i] * v[i + 1] < 0]
         if v[-1] < 0:
-            out.append((et.HOT, 1, cap))
-    else:
-        side = 0 if r.jC > 0 and r.p >= t.eos.psat(r.Tlim) * (1 - 1e-12) else 1
-        if f(et.JP_, side, 0.0) < 0:
-            out.append((et.HOT, side, 0.0))
+            out.append((et.HOT, len(ps), cap))
+    elif f(et.JP_, count(thl), 0.0) < 0:
+        out.append((et.HOT, count(thl), 0.0))
     return out
 
 
@@ -833,7 +843,7 @@ def profile(t, rng):
 def test_random_rings_against_brute_force(tgt):
     """The number of solutions, the condensation switch and the solution taken, for inputs far beyond the runs."""
     rng, seen, taken = np.random.default_rng(1), {}, 0
-    for k in range(400):
+    for k in range(600):
         Hold = profile(tgt, rng)
         p = 10 ** rng.uniform(4.5, 8.75)
         jC = 10 ** rng.uniform(-1, 3) if rng.random() < 0.4 else 0.0
@@ -844,13 +854,18 @@ def test_random_rings_against_brute_force(tgt):
         fixed = rng.random() < 0.2
         r = ring(tgt, p=p, qI=0.0 if rng.random() < 0.1 else 10 ** rng.uniform(12, 14) if k % 4 == 1 else 10 ** rng.uniform(10, 14), qW=rng.uniform(-1, 1) * 10 ** rng.uniform(8, 12.5), jC=0.0 if fixed else jC,
                  BC=0.0 if fixed else jC * rng.uniform(0 if k % 8 == 2 else 5.5e6, 9e6), f=rng.choice([1.0, 0.3]), fixed=bool(fixed), F0=rng.uniform(-1, 5) * 1e12 if fixed else 0.0)
+        if k >= 400 and not fixed:     # several columns and segments: a spread of pressures, some with condensate
+            w = rng.dirichlet(np.ones(rng.integers(2, 9))) * r.f
+            q = np.minimum(p * np.exp(rng.normal(0, rng.choice([1e-3, 0.3]), len(w))), 5.8e8)
+            c = np.where(rng.random(len(w)) < 0.4, jC * w, 0.0)
+            r = r._replace(S=ring(tgt, src=zip(w, q, c, c * rng.uniform(5.5e6, 9e6))).S)
         want = oracle(tgt, r, Hold)
         try:
-            Tf, Hf, J, side, br, n, H = solve(tgt, r, Hold, Hold[0])
+            Tf, Hf, J, on, br, n, H = solve(tgt, r, Hold, Hold[0])
         except ValueError as e:
             what = str(e)
-            sides = {w[1] for w in want}
-            assert ("exclude each other" in what and not want) or ("below T0" in what and not want) or ("both sides" in what and sides == {0, 1}) \
+            sides = {int((r.S[:w[1], 2] > 0).sum()) for w in want}
+            assert ("exclude each other" in what and not want) or ("below T0" in what and not want) or ("both sides" in what and len(sides) > 1) \
                 or ("no unique continuation" in what and len(want) > 1) or "unresolved" in what or "three surface traces" in what, (what, want, r)
             seen[what[4:30]] = seen.get(what[4:30], 0) + 1
             continue
@@ -902,7 +917,7 @@ def test_equality_and_capacity(tgt):
     H, W, liq = Hold.copy(), tgt._work(), Hold >= tgt.h_sol
 
     def f(q, J):
-        return et._res(tgt.m, tgt.eos.tab, tgt.eos.sat, tgt.eos.s, r0._replace(qW=q), H, Hold, liq, tgt.dz, DT, W, et.JP_, 1, J, True)
+        return et._res(tgt.m, tgt.eos.tab, tgt.eos.sat, tgt.eos.s, r0._replace(qW=q), H, Hold, liq, tgt.dz, DT, tgt._work(), et.JP_, 1, J, True)
     cap = r0.rv * r0.a
     for J, lower, upper in ((0.0, 0, 1), (cap, 1, 2)):
         q = brentq(lambda x: f(x, J), -1e14, 1e14, xtol=1e-3, rtol=1e-15)
@@ -921,11 +936,11 @@ def test_switch_with_two_or_no_solutions(tgt):
     """Condensation and evaporation exclude each other: a condensate that heats leaves a gap, one that cools gives two answers."""
     Hold = float(tgt.eos.H_l(5000.0)) * np.exp(-tgt.zface[:-1] / 1e-6)
     base = solve(tgt, ring(tgt, p=3e8), Hold, Hold[0])[0]
-    r = ring(tgt, p=tgt.eos.psat(base), qW=0.0)
+    r = lambda p, BC: ring(tgt, p=p, jC=1e5, BC=BC, Tlim=float(tgt.eos.Tlim(tgt.eos.psat(base))))   # noqa: E731
     with pytest.raises(ValueError, match="exclude each other"):
-        solve(tgt, r._replace(p=tgt.eos.psat(base + 1.0), jC=1e5, BC=1e5 * 9e6), Hold, Hold[0])
+        solve(tgt, r(tgt.eos.psat(base + 1.0), 1e5 * 9e6), Hold, Hold[0])
     with pytest.raises(ValueError, match="both sides"):
-        solve(tgt, r._replace(p=tgt.eos.psat(base - 0.5), jC=1e5, BC=0.0), Hold, Hold[0])
+        solve(tgt, r(tgt.eos.psat(base - 0.5), 0.0), Hold, Hold[0])
 
 
 def test_blocked_storage_reopening_during_condensation(tgt):
@@ -979,6 +994,218 @@ def test_phase_lag_is_first_order():
     e = np.array([np.abs((h - H[3][0]) * t.dz).sum() / np.abs(H[3][0] * t.dz).sum() for h, _ in H[:3]])
     print(f"\n  L1 error of the stored energy at 0.1, 0.05, 0.025 ns: {e}, orders {np.log2(e[:-1] / e[1:])}", end="")
     check("0.7 - order of the last halving", 0.7 - np.log2(e[1] / e[2]), 1e-12)
+
+
+# ------------------------------------------------------------------------------------- E1-r2: the gas columns
+class Columns:
+    """Gas on its own columns with prescribed pressures and masks. It exchanges as the solver does: Knight from the served Ts and the
+    pressure of each segment, condensate and wall heat where given, light sampled at the segment start. Built without the target's sums."""
+    def __init__(self, t, edges, centres=None):
+        self.x, self.e = 0.5 * (edges[1:] + edges[:-1]) if centres is None else centres, edges
+        t.columns(self.x, edges)
+        self.t, self.ov = t, ew.overlaps(t.r, edges)
+
+    def interval(self, pk, p, on, tau, dur, W=0.0, C=0.0, bC=3e6, now=None):
+        """p, on, tau: [segment, column]; W, C per area and second; bC native. Returns receipt, segment records and exposed areas."""
+        t, (col, ring, A), E = self.t, self.ov, self.t.eos
+        p, on, tau = (np.broadcast_to(np.asarray(x, float), (len(dur), len(self.x))) for x in (p, on, tau))
+        g, rec = np.zeros(len(dur), ew.segment_dtype(len(self.x), len(A))), np.zeros((len(et.RECEIPT), len(t.r)))
+        g["duration"], g["p"], g["trans"], g["open"] = dur, p, tau, on
+        W, C = (np.broadcast_to(np.asarray(x, float), p.shape) for x in (W, C))
+        sg, w, tm_ = t.laser.fwhm / (2 * np.sqrt(2 * np.log(2))), t.laser.w, pk.t
+        for m, d in enumerate(dur):
+            peak = t.laser.E / (sg * np.sqrt(2 * np.pi)) * np.exp(-0.5 * ((tm_ - t.laser.t_peak) / sg) ** 2) * 2 / (np.pi * w * w)
+            for q, (i, k, a) in enumerate(zip(col, ring, A)):
+                rec[R["L_J"], k] += pk.A[k] * a * d * tau[m, i] * peak * np.exp(-2 * self.x[i] ** 2 / w ** 2)
+                if not on[m, i]:
+                    continue
+                rec[R["open_m2s"], k] += a * d
+                kn, J = E.knight(pk.Ts[k], p[m, i]) if p[m, i] < E.psat(pk.Ts[k]) else dict(J=0.0, b=0.0, u=0.0), pk.J_P[k]
+                u = J / pk.rho_v[k]
+                rec[:6, k] += a * d * np.array([kn["J"], kn["J"] * kn["b"], kn["J"] * 0.5 * kn["u"] ** 2, J, J * (pk.h[k] + 0.5 * u * u), J * 0.5 * u * u])
+                g["W_J"][m, q] = W[m, i] * a * d
+                if kn["J"] == 0 and J == 0 and C[m, i] > 0:
+                    g["C_kg"][m, q], g["C_J"][m, q], g["C_kin_J"][m, q] = C[m, i] * a * d * np.array([1.0, bC, 0.01 * bC])
+            tm_ += d
+        for c in ew.OVERLAP:
+            rec[R[c]] = np.bincount(ring, g[c].sum(0), len(t.r))
+        for c, v in (("p_mean", p), ("trans_mean", tau)):
+            rec[R[c]] = ew.at_rings(t.r, self.x, dur @ v / dur.sum())
+        now = on[-1] if now is None else now
+        Ao = np.bincount(ring, A * now[col], len(t.r))
+        n = pk.n
+        ew.check_settle(ew.Settle(n, 0, len(dur), 1, pk.t, pk.t + dur.sum(), dur.sum(), rec, Ao, now.astype("u1"), g), t.r, self.x, self.e, self.ov)
+        return rec, g, et.Feedback(Ao, rec, now, g)
+
+
+def grid(h, n=None):
+    return np.arange(int(30e-6 / h) + 1) * h if n is None else np.linspace(0, 30e-6, n + 1)
+
+
+def test_frozen_two_column_example():
+    """1223-L: 350 and 230 MPa at 7 and 9 um, both open. The ring pressure gives no evaporation at the limit, the outer column does."""
+    t = make()
+    gas = Columns(t, grid(2e-6))
+    k = 7   # 7.772 to 8.967 um
+    e = ew.ring_edges(t.r)
+    i = [q for q in range(len(gas.ov[0])) if gas.ov[1][q] == k]
+    share = gas.ov[2][i] / t.A[k]
+    p = np.where(gas.x < 8e-6, 3.5e8, 2.3e8)
+    pr = np.interp(t.r, gas.x, p)
+    Tl = float(t.eos.Tlim(pr[k]))
+    X = t.knight(np.full(24, Tl), p[None], np.ones((1, len(p)))) * gas.ov[2]
+    J = t.sum(X[0])[k] / t.A[k]
+    print(f"\n  ring {e[k] * 1e6:.3f}-{e[k + 1] * 1e6:.3f} um, p {pr[k] / 1e6:.2f} MPa, Tlim {Tl:.1f} K, outer share {share[1]:.4f}, J {J:.4g}", end="")
+    check("ring edges", max(abs(e[k] * 1e6 - 7.772), abs(e[k + 1] * 1e6 - 8.967)), 1e-3)
+    check("ring pressure (MPa)", abs(pr[k] / 1e6 - 267.83), 0.01)
+    check("Tlim (K)", abs(Tl - 7420), 1.0)
+    check("outer share", abs(share[1] - 0.8201), 1e-4)
+    check("Mach number of the outer column", abs(t.eos.knight(Tl, 2.3e8)["M"] - 0.07984), 1e-5)
+    check("evaporation of the ring against 2.01e4", abs(J / 2.01e4 - 1), 3e-3)
+    assert t.eos.knight(Tl, float(t.eos.psat(Tl)))["J"] == 0
+
+
+CASES = {   # pressures per column, mask, condensate, wall heat; three segments
+    "uniform": lambda x: (np.full((3, len(x)), 2.5e8), None, 0.0, 3e11),
+    "split": lambda x: (np.tile(np.where(x < 8e-6, 3.5e8, 2.3e8), (3, 1)), None, 0.0, 3e11),
+    "reversed": lambda x: (np.tile(np.where(x < 8e-6, 2.3e8, 3.5e8), (3, 1)), None, 0.0, -1e11),
+    "changing in time": lambda x: (np.array([1.0, 1.1, 0.8])[:, None] * np.where(x < 8e-6, 3e8, 2e8), None, 0.0, 1e11),
+    "choked": lambda x: (np.full((3, len(x)), 1e5), None, 0.0, 0.0),
+    "rim": lambda x: (np.tile(np.where(x < 8e-6, 3e8, 2e8), (3, 1)), x < 11e-6, 0.0, 2e11),
+    "mixed condensation": lambda x: (np.tile(np.where(x < 8e-6, 5.5e8, 1e8), (3, 1)), None, np.where(x < 8e-6, 200.0, 0.0), 1e11),
+    "blocked": lambda x: (np.full((3, len(x)), 5.9e8), None, 300.0, 1e11),
+}
+
+
+@pytest.mark.parametrize("h", [2e-6, 0.5e-6])
+@pytest.mark.parametrize("name", CASES)
+def test_same_quadrature_as_the_gas(name, h):
+    """Repeated frozen forcing: the predictor's Knight, condensate and wall heat are those of the gas, on aligned and split columns."""
+    t = make(E=0.0)
+    gas = Columns(t, grid(h))
+    p, on, C, W = CASES[name](gas.x)
+    on, dur = np.ones(len(gas.x)) if on is None else on * 1.0, DT * np.array([0.2, 0.5, 0.3])
+    st, fb, worst = at(hot(t, 1.3 * float(t.eos.H_l(7300.0)))), None, np.zeros(4)
+    used = np.zeros(8)
+    for n in range(4):
+        if fb is None:
+            fb = gas.interval(t.predict(t.initial(), et.Feedback(t.A), 0.0, DT), p, on, 1.0, dur, W, C)[2]
+            fb.last[R["P_kg"]:R["P_kin_J"] + 1] = 0
+        try:
+            pk = t.predict(st, fb, st.t, DT)
+        except et.E1Error as e:
+            assert "exclude" in str(e) and name == "mixed condensation"
+            pytest.skip("R4: " + str(e))
+        rec, seg, fb = gas.interval(pk, p, on, 1.0, dur, W, C)
+        a, b = et.shifted(rec, t.eos.s), et.shifted(pk.prov, t.eos.s)
+        used = np.maximum(used, a.sum(1))
+        for q, c in enumerate(((0, 1), (2, 3), (4, 5), (6,))):
+            size = max(np.abs(a[list(c)]).sum(1).max() if len(c) == 1 else np.abs(a[c[1]]).sum(), 1e-300)
+            worst[q] = max(worst[q], np.abs(a[c[-1]] - b[c[-1]]).sum() / size if np.any(a[c[-1]]) or np.any(b[c[-1]]) else 0.0)
+        assert np.all((a == 0) == (b == 0)), "inactive exchange is exactly zero on both sides"
+        st, row = t.settle(st, rec, pk, seg)
+        check("staged lag", max(row[k].sum() for k in ("lag0_J", "lag1_J", "lag_J")) / max(np.abs(a[[1, 3, 5, 6]]).sum(), 1e-300), 1e-9)
+    print(f"\n  {name}: exchanged K {used[1]:.3g} P {used[3]:.3g} C {used[5]:.3g} W {used[6]:.3g} J", end="")
+    assert used[1] > 0 or used[3] > 0 or used[5] > 0
+    f = t.finish(st)
+    for q, c in enumerate(("Knight energy", "phase explosion", "condensate", "wall heat")):
+        check(c, worst[q], 1e-9)
+    check("rebuilt Knight mass, energy", max(f["checks"][k][0] for k in ("K_miss_kg", "K_miss_J")), 1e-9)
+    if name == "reversed" or name == "split" and h > 1e-6:    # fine columns: the limit is that of the low side, the high side gives nothing
+        assert st.cum["K_space_J"].sum() > 0.01 * st.cum["K_same_J"].sum() and st.cum["K_delay_J"].sum() < 1e-9 * st.cum["K_same_J"].sum()
+
+
+def test_split_columns_change_nothing():
+    """The same pressures on columns cut in halves: one ring result."""
+    got = []
+    for n in (15, 30):
+        t = make(E=0.0)
+        gas = Columns(t, grid(None, n))
+        p = np.where(gas.x < 8e-6, 3.5e8, 2.3e8)
+        pc = np.interp(t.r, gas.x, p)
+        fb = gas.interval(t.predict(t.initial(), et.Feedback(t.A), 0.0, DT), p[None], 1.0, 1.0, np.array([DT]), 1e11)[2]
+        fb.last[R["p_mean"]] = 2.6e8 if n else pc     # the cap is held fixed
+        got.append(t.predict(at(hot(t, float(t.eos.H_l(7300.0)))), fb, 0.0, DT))
+    check("packet", float(np.abs(got[0].v - got[1].v).max(1).max() / 1e4), 1e-9)
+    check("receipts", float((np.abs(got[0].prov - got[1].prov).sum(1) / np.maximum(np.abs(got[0].prov).sum(1), 1e-300)).max()), 1e-9)
+
+
+def test_light_of_the_columns():
+    """Absorbed light: all overlaps, covered ones too, at the column centres, with the segments' transmission on the interval ahead."""
+    t = make()
+    gas = Columns(t, grid(2e-6))
+    n = round(t.laser.t_peak / DT) - 100
+    st = at(t.initial())
+    st.n, st.t = n, n * DT
+    dur, tau = DT * np.array([0.5, 0.2, 0.3]), np.array([0.9, 0.5, 0.1])[:, None] * np.linspace(1, 0.5, len(gas.x))
+    pk = t.predict(st, gas.interval(_zero(t, st), 1e5, 1.0, tau, dur)[2], st.t, DT)
+    sg = t.laser.fwhm / (2 * np.sqrt(2 * np.log(2)))
+    P = lambda x: t.laser.E / (sg * np.sqrt(2 * np.pi)) * np.exp(-0.5 * ((x - t.laser.t_peak) / sg) ** 2)   # noqa: E731
+    z, wz = np.polynomial.legendre.leggauss(20)
+    a = st.t + np.concatenate([[0], np.cumsum(dur)])
+    I = sum(tau[m] * 0.5 * dur[m] * (wz @ P(a[m] + 0.5 * dur[m] * (1 + z))) for m in range(3)) * 2 / (np.pi * t.laser.w ** 2) * np.exp(-2 * gas.x ** 2 / t.laser.w ** 2)
+    want = np.bincount(gas.ov[1], gas.ov[2] * I[gas.ov[0]], 24) * pk.A
+    check("light of the interval ahead", rel(pk.prov[R["L_J"]], want), 1e-9)
+    cov = gas.interval(_zero(t, st), 1e5, (gas.x < 9e-6) * 1.0, tau, dur)[2]
+    check("the rim does not shade the target", rel(t.predict(st, cov, st.t, DT).prov[R["L_J"]], pk.prov[R["L_J"]]), 1e-12)
+
+
+def _zero(t, st):
+    """A packet without exchange, in the interval of st."""
+    v = np.zeros((7, len(t.r)))
+    v[0], v[1], v[3] = t.eos.T0, 0.3, 200.0
+    return et.Packet(st.t, DT, st.n, v, 0.0, 0.0, np.zeros((14, len(t.r))), None, None, None, None, 0.0, 0.0, None, 0.0, ())
+
+
+def test_reopened_columns_and_history():
+    """Weights: exposed segments of a column alone; a column that was covered all the time enters with its pressures and nothing else;
+    a mask that changed at the end of the interval counts for the prediction."""
+    t = make(E=0.0)
+    gas = Columns(t, grid(2e-6))
+    st, nc, dur = at(hot(t, 1.0 * float(t.eos.H_l(7300.0)))), len(gas.x), DT * np.array([0.25, 0.75])
+    p = np.where(gas.x < 6e-6, 1.0, 1.3) * np.array([[2.0e8], [3.0e8]])
+    on = np.array([gas.x < 8e-6, gas.x < 12e-6]) * 1.0
+    now = (gas.x < 20e-6) * 1.0
+    fb = gas.interval(_zero(t, st), p, on, 1.0, dur, 2e11, 0.0, now=now)[2]
+    S, W, qI, (ph, w) = t._sources(fb, np.minimum(fb.A_open / t.A, 1), 0.0, DT)
+    check("weights add up", float(np.abs(w.sum(0) - 1).max()), 1e-14)
+    for x, want in ((3e-6, [0.25, 0.75]), (9e-6, [0.0, 1.0]), (15e-6, [0.25, 0.75]), (25e-6, [0.25, 0.75])):
+        np.testing.assert_allclose(w[:, np.argmin(abs(gas.x - x))], want, atol=1e-15)
+    check("sources cover the exposed area", float(np.abs([q[:, 0].sum() for q in S] - fb.A_open / t.A).max()), 1e-12)
+    once = np.bincount(gas.ov[1], gas.ov[2] * ((gas.x < 12e-6) * now)[gas.ov[0]], 24) / t.A
+    check("wall heat per exposed time, none on fresh columns", float(np.abs(W - 2e11 * once).max() / 2e11), 1e-12)
+    with pytest.raises(et.E1Error, match="exposed columns"):
+        t.predict(st, et.Feedback(fb.A_open, fb.last, np.ones(nc), fb.seg), 0.0, DT)
+    with pytest.raises(et.E1Error, match="missing"):
+        t.predict(st, et.Feedback(fb.A_open, fb.last, now), 0.0, DT)
+    with pytest.raises(et.E1Error, match="cover the rings"):
+        t.columns(gas.x[:5], gas.e[:6])
+
+
+def test_lag_of_a_moving_pressure_is_first_order():
+    """Smooth moving pressures on 2 um columns with phase explosion: what is left of the lag halves with the interval, and nearly none is spatial."""
+    def run_(m):
+        t = make()
+        gas, dt, fb, st = Columns(t, grid(2e-6)), DT / m, None, hot(t, float(t.eos.H_l(7020.0)))
+        t.laser.E *= 0.02
+        for n in range(20 * m):
+            tn = n * dt
+            dur = np.full(4, dt / 4)
+            tt = tn + np.arange(4) * dt / 4
+            p = np.array([np.where(gas.x < 8e-6, 3.0e8, 2.0e8) * (1 + 0.2 * np.sin(2 * np.pi * x / 1e-9)) for x in tt])
+            pk = t.predict(st, et.Feedback(t.A) if fb is None else fb, st.t, dt)
+            rec, seg, fb = gas.interval(pk, p, 1.0, 0.8, dur, 4e11 * (1 + 0.3 * np.sin(2 * np.pi * tt / 1e-9))[:, None])
+            st, row = t.settle(st, rec, pk, seg)
+            if n == m - 1:      # the first DT starts without history
+                first = st.cum
+        c = {k: st.cum[k] - first[k] for k in st.cum}
+        return {k: float(c[k].sum()) for k in ("lag_J", "lag_switch_J", "lag_switch_n", "lag0_J", "lag1_J", "K_space_J", "K_delay_J", "K_same_J", "P_J")}
+    a, b, c = run_(1), run_(2), run_(4)
+    print("\n ", *(str({k: f"{v:.3g}" for k, v in x.items()}) for x in (a, b, c)), sep="\n  ", end="")
+    assert a["P_J"] > 0
+    check("0.7 - order of the lag, last halving", 0.7 - np.log2(b["lag_J"] / c["lag_J"]), 1e-12)
+    check("0.7 - order of the pressure delay", 0.7 - np.log2(b["K_delay_J"] / c["K_delay_J"]), 1e-12)
+    check("spatial part unchanged by the interval", abs(b["K_space_J"] / c["K_space_J"] - 1), 0.2)
 
 
 def test_limits_are_kernel_arguments(monkeypatch):
