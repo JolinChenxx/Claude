@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import struct
 from pathlib import Path
 
@@ -165,6 +166,19 @@ def last_state(src, meta):
 
 
 # ---------------------------------------------------------------- one run
+def endings(it, out, man, live):
+    """How the solver ended: every rank after its last output, and the connection closed by both sides with the byte counts of the two files.
+    mpiexec returns one code for all ranks, hence the rank logs."""
+    logs = [out / f"run/pluto.{k}.log" for k in range(man["procs"])] if "-n" in man["pluto_command"] else [out / "pluto.log"]
+    text = [f.read_text(errors="replace") for f in logs]
+    bad = [k for k, x in enumerate(text) if "> lip_e1: terminal state confirmed" not in x or x.rstrip().splitlines()[-1] != "> Done"]
+    it.add("every rank finished", not bad, len(text), note=f"not: {bad}" if bad else "")
+    if live:
+        size = [str((out / "run" / f).stat().st_size) for f in ("e1_receipts.bin", "e1_served.bin")]
+        got = re.findall(r"(?m)^> lip_e1: connection closed (.+), (\d+) bytes sent, (\d+) received", text[0])
+        it.add("connection closed by both sides", got == [("by both sides", *size)], note=" ".join(map(str, got)) or "no such line")
+
+
 def solver_side(it, out, tstop, ncol, tables):
     """What the gas side must show in a live run and in a replay."""
     c = sc.gas_guard(it, out, tstop, ncol, tables)
@@ -174,6 +188,7 @@ def solver_side(it, out, tstop, ncol, tables):
     it.add("executable hash recorded", len(man["exe_sha256"]) == 64 and man["exe_sha256"] in man["sha256"].values(), man["exe_sha256"][:12])  # num (hex digits)
     it.add("registered tables", all(man["inputs"].get(k) == h for k, h in PINNED.items()) and man.get("tables_registered") is True)
     it.add("commit recorded", len(man.get("commit", "")) == 40, man.get("commit", "")[:8], note=f"{len(man['changed_files'])} changed files")  # num (hex digits)
+    it.form("ending", endings, it, out, man, "e1_served.bin" not in tables)
     served = "lip_tables/e1_served.bin" if "e1_served.bin" in tables else "e1_served.bin"   # a replay reads the record and writes none
     w = c["w"] = wire(raw(run / "e1_receipts.bin"), raw(run / served))
     L = c["led"] = sc.table(run / "e1_ledger.csv")

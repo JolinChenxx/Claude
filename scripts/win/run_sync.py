@@ -257,7 +257,7 @@ def main(argv=None):
             save()   # the scorer reads the manifest
             res = score_e1.cmd_e1(a.out) if a.mode == "E1" else score_e1.cmd_e1_replay(a.out, a.source_run)
             (a.out / "score.json").write_text(json.dumps({"items": res[0].rows, "status": res[2], "detail": res[1]}, indent=1))
-            detail = {"structure": {"pass": bool(res[1].get("complete"))}, "failed": [r["item"] for r in res[0].rows if r["pass"] is False], "pass": res[2] == "PASS"}
+            detail = {"gas_exit_code": man["pluto_rc"], "structure": {"pass": bool(res[1].get("complete")) and man["pluto_rc"] == 0}, "failed": [r["item"] for r in res[0].rows if r["pass"] is False], "pass": res[2] == "PASS"}
         elif a.mode == "replay":
             res = score_sync.compare(a.out, a.source_run.resolve())
             (a.out / "score.json").write_text(json.dumps(res, indent=1))

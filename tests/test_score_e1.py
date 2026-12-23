@@ -157,7 +157,7 @@ def make(d, eos, mode="E1a", scale=1.0):
     exe = "ab" * 32
     (d / "run_manifest.json").write_text(json.dumps(dict(
         mode=mode, conduction_fix=True, tstop_ns=T, dt_ns=dt_ns, wall_heat=False, knight_settle=False, procs=16, tables_registered=True, test_hooks=False, commit="8" * 40, exe_sha256=exe,
-        archived_ini_sha256="cd", case_sha256="ef", changed_files=[], pluto_command=["mpiexec", "pluto.exe"], pluto_rc=0, server_rc=0,
+        archived_ini_sha256="cd", case_sha256="ef", changed_files=[], pluto_command=["mpiexec", "-n", "16", "pluto.exe"], pluto_rc=0, server_rc=0,
         sha256={"pluto.exe": exe, **{"src/lipsim/target/" + k: v for k, v in source.items()}}, inputs={**h, "pluto.ini": sc.sha(run / "pluto.ini"), "e1.txt": keys})))
     return d
 
@@ -173,6 +173,9 @@ def write_wire(d, req, rep, hashes=True):
     (d / "run/e1_served.bin").write_bytes(b"".join(rep))
     msg = [m for x, y in zip(req, rep) for m in ((b"H", struct.pack("<Q", len(x)) + hashlib.sha256(x).digest()), (b"S", y))]
     (d / "source/e1_journal.bin").write_bytes(b"".join(k + struct.pack("<I", len(b)) + b for k, b in msg))
+    for k in range(16):
+        close = f"> lip_e1: connection closed by both sides, {sum(map(len, req))} bytes sent, {sum(map(len, rep))} received\n" * (k == 0)
+        (d / f"run/pluto.{k}.log").write_text(f"> lip_e1: terminal state confirmed, 40 intervals, 80 source segments\n{close}> Done\n")
 
 
 @pytest.fixture(scope="module")
@@ -278,6 +281,11 @@ def summary(**kw):
     return lambda d: edit_json(d / "source/e1_summary.json", **kw)
 
 
+def relog(d, a, b):
+    f = d / "run/pluto.0.log"
+    f.write_text(f.read_text().replace(a, b))
+
+
 def ten_digits(d):
     """The laser as an archived pluto.ini has it."""
     f = d / "run/pluto.ini"
@@ -373,6 +381,11 @@ BAD = {
     "condensate energy alone": (record(8, put("C_J", (0, 0), lambda v: 1e-12)), "segment records: flags and values"),
     "next mask": (flip_next_mask, "segment records = announced area"),
     "solver died": (man(pluto_rc=1), "solver exit code 0"),
+    "solver died after the terminal state": (man(pluto_rc=3221225477), "solver exit code 0"),
+    "a rank did not finish": (cut("run/pluto.7.log", 5), "every rank finished"),
+    "a rank log is missing": (lambda d: (d / "run/pluto.15.log").unlink(), "ending"),
+    "connection reset": (lambda d: relog(d, "by both sides", "WITHOUT an answer"), "connection closed by both sides"),
+    "bytes lost": (lambda d: relog(d, " bytes sent", "0 bytes sent"), "connection closed by both sides"),
     "server refused": (man(server_rc=2), "server exit code 0"),
     "test build": (man(test_hooks=True), "production build"),
     "no build record": (man(test_hooks=None), "production build"),
