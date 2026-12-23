@@ -128,7 +128,7 @@ def main(argv=None):
            "wall_heat": a.wall_heat, "knight_settle": a.knight_settle, "from": str(a.source_run) if a.source_run else None,
            "registry_matches_archive": meta["registry_sha256"] == P.registry_hash(),   # False also for other line endings
            "exe_sha256": sha(a.exe), "archived_ini_sha256": sha(a.archive / "pluto.ini"),
-           "commit": subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(), "inputs": {}}
+           "commit": subprocess.run([r"C:\\Users\\jun\\AppData\\Local\\CodexTaskTools\\MinGit-2.56.1\\cmd\\git.exe", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(), "inputs": {}}
     for n in names:
         (tab / n).write_bytes((a.archive / "lip_tables" / n).read_bytes())
         man["inputs"][n] = sha(tab / n)
