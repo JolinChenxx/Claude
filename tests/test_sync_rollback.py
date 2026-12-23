@@ -181,7 +181,7 @@ class SameServer(tc.Server):
             tc.subprocess.Popen = real
 
 
-T_RB = 32.0   # ns: phase explosion since 24.6 ns, crater open, droplets from 20 ns
+T_RB = 32.0   # ns: past the start of phase explosion, droplets from 20 ns
 DROPS = {"DROP_M": 2e-12, "DROP_T0": 20e-9, "DROP_T1": 28e-9, "DROP_A0": 0.3e-6}
 
 
@@ -214,9 +214,10 @@ def test_restore_is_bitwise(exe, short_case, drops, tmp_path):
     if not os.getenv(exe):
         pytest.skip(f"set {exe}")
     out = []
-    for name, srv, extra in (("plain", tc.Server(short_case, tmp_path / "a", t_end=T_RB) if (tmp_path / "a").mkdir() is None else None, {}),
-                             ("same", SameServer(short_case, tmp_path / "b", 3, T_RB), {"rollback": 1})):
-        run = tmp_path / name
+    for name, extra in (("plain", {}), ("same", {"rollback": 1})):
+        run, d = tmp_path / name, tmp_path / f"{name}_target"
+        d.mkdir()   # each server starts right before its solver: it waits 600 s for the connection
+        srv = SameServer(short_case, d, 3, T_RB) if extra else tc.Server(short_case, d, t_end=T_RB)
         tc.pluto_run(run, sync={**srv.info, "knight_settle": 1, **extra}, bins=True, tstop=T_RB, exe=exe)
         assert srv.p.wait(60) == 0
         out.append(books(srv, run))

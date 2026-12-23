@@ -65,3 +65,38 @@ books what the accepted intervals before it left open, fixed during the iteratio
 
 At least two trials per interval, plus one pass for intervals with output (0.5 ns records: 1 in 10 at 0.05 ns, 1 in 80 at 0.00625 ns). The parent's time is
 multiplied by the mean number of trials. Copying the state is one array copy of `Vc` per trial. Measured numbers: section Results.
+
+## Results on the coarse local grid (30 x 30 uniform cells of 1 um, 0.05 ns, `knight_settle 1`, no droplets, serial, 2026-12-23)
+
+**The iteration does not converge.** The member stops in row 533 (26.599 to 26.647 ns). The 196 intervals before it are accepted, with 3.65 trials
+on average and 16 at most. The first phase-explosion row is at 23.4 ns.
+
+**First two-cycle: the interval length, not a veto.** The members of row 533 have 16 and 15 solver steps and no flipped decision. The interval ends on a
+completed step, so its end jumps by one step when the supplies change dt slightly. Wall pressure differs by 1.2e-3, phase-explosion mass by 7e-2.
+**First veto two-cycle: row 541 (27.000 ns), ring 0 (axis).** Both members have 15 steps. The ring pressure is 0.05% above the block pressure in one and
+0.81% below it in the other; only the veto of ring 0 flips.
+
+**After the first stop** (`--survey`, a diagnostic and never a member: an unaccepted interval is recorded, its first, explicit trial is kept, the run goes on.
+What follows an unaccepted interval therefore belongs to a mixed history):
+
+| ns | intervals | accepted | mean trials of the accepted | most |
+|---|---|---|---|---|
+| 0-20 | 65 | 100% | 2.02 | 3 |
+| 20-25 | 100 | 100% | 3.18 | 8 |
+| 25-30 | 100 | 78% | 13.00 | 21 |
+| 30-35 | 100 | 62% | 13.68 | 29 |
+| 35-40 | 100 | 56% | 7.70 | 15 |
+| 40-45 | 100 | 56% | 6.18 | 15 |
+| 45-50 | 100 | 61% | 8.74 | 16 |
+| 50-55 | 100 | 65% | 8.97 | 26 |
+| 55-60 | 99 | 59% | 4.53 | 12 |
+| all | 864 | 69.6% (601) | 7.43 | 29 |
+
+From row 533 on, 60.6% of 668 are accepted. Of the 263 others 230 are two-cycles and 33 reach 32 trials. In 255 a veto flips, in rings 0 to 6; in 58 of those both
+members have the same number of steps, so the veto alone suffices. Eight have no flip: two with different step counts, and six at the trial limit with
+equal ones, of which one hangs at 1.4e-8, just above the tolerance.
+
+Not known: the behaviour on the 188-column grid, at shorter intervals, or with droplets.
+
+**Open for the launcher.** `scripts/score_sync.py` is unchanged and fails two of its structure guards on an iterated run: the hello flags, and "feedback used =
+feedback sent" (the accepted row uses the means of the trial before it, 1e-8 away or less; the guard asks for 1e-12 against the previous interval).
