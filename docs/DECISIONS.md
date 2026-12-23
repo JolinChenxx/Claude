@@ -2666,3 +2666,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - **Energy gap, real.** On a common reference (solid Cu at T0) archived it15 gives the gas 8.71 uJ more through phase explosion than the target pays, 28.1% of the energy the target absorbs (1.35 uJ, 7.4% at 60 ns). 4.53 uJ is the heat of the removed liquid, which stays in the non-receding grid; 4.18 uJ comes from inconsistent enthalpies of the ideal vapour table, the liquid and Watson's latent heat. Total gas energy at 800 ns is about 180 uJ.
 - **Decision.** S1/S2 go ahead unchanged as the convergence test. A separate variant E1 with one energy-conserving interface flux is specified by astra (1223-G) and registered before any E1 run. E1, not S1, is the candidate for the final model.
 - First OLDb build on 109C contained the fixed source by mistake (found by astra); rebuilt before any gate counts.
+
+## 2026-12-23 21:30 +08:00: E1 registered; work resumed after an interruption
+- Work stopped from about 18:52 to 21:10 (usage limit here, and the workstation thread ended its turn). C1 kept running. G3 may start at risk (PREREG E1, SYNC-1 note).
+- E1 registered from astra 1223-G. Archived it15 implies 2.2 um of surface removal on the axis, not 0.1-0.2 um as I had assumed, so recession matters.
+- Reduced two-way verification (branch slug-loop, 953605f3): 37 of 40 checks pass. Conservation is at round-off, position and speed agree with the independent reference to about 0.1%. Failed: order in the exchange interval for X (0.54) and V (1.56) against 1.8, and interface pressure 2.85% against 2% in the expansion case. Verdicts stand.
+- wall-implicit repair paused (unfinished, untested) so that the coupling work gets the capacity until Friday.

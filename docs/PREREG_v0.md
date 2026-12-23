@@ -1798,3 +1798,22 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 6. **If chatter makes S1 against S2 fail:** within-interval iteration with rollback of gas and target; if that two-cycles, the registered 8 ns windows. No hysteresis, no damping constant, no averaged open fraction multiplied into the phase-explosion rate.
 7. **Order.** G2 and G1 on 8341fb54 (archive reproduced, including its mass mismatch), repeated on the final commit with the new switches off. G3 at both intervals is diagnostic until scored. The 800 ns members start only after G1-G3 pass and astra clears them.
 8. **Scope.** Restart is refused by design; the restart test of CONVERGENCE_PLAN_1222.md section 4 is dropped for these runs.
+
+
+### E1: energy-consistent target surface, high fluence (2026-12-23 ~21:30 UTC+8; registered before any E1 code or result; astra 1223-G)
+
+**Record.** The frozen target model does not conserve energy at the surface: archived it15 supplies the gas with 8.71 uJ more through phase explosion than the target pays, 28.1% of the energy the target absorbs (astra 1223-F). S0/S1/S2 keep that model on purpose, as the convergence test.
+
+**Rule.** Adopt results/SYNC_1223/astra_1223G_energy_spec.md in full, SHA-256 75c334df64e5af95e9bca5c01982b4ae8a7de14e87bcd7abed1ee045b174dda9. In short:
+- one energy reference (solid Cu at T0) and one interface flux, booked with opposite signs on both sides;
+- the target surface recedes, so removed liquid takes its own enthalpy;
+- phase-explosion vapour is the state of the gas table at the registered saturation pressure, and the target pays its full enthalpy. The proposal to give the gas the Watson enthalpy was rejected on thermodynamic grounds (it implies 1861 K gas at 7020 K and no state at all near the critical point);
+- Knight state from kinetic theory, target pays the matching energy; actual mass and energy are settled in every interval, including the last;
+- conductive wall heat and condensation heat return to the target;
+- droplet parcels stay an external supply, so the claim is a first-law balance of the modelled target and gas with named external terms.
+
+**Members, gates and limits.** Sections 4 and 5 of the specification, among them combined first law < 1% against total and against target absorption, and the R1 refinement limits. E1a 0.05 ns, E1b 0.025 ns. No fitted constant and no new material input. A2 stays a separate attribution run.
+
+**Status.** Candidate for the final model if its gates pass, whatever its agreement with experiment. S1 is not replaced or withdrawn by it.
+
+**SYNC-1 note (same date).** To recover two lost hours, the two G3 runs may be started before G1/G2 are decided. They stay unopened until all four G1/G2 gates have passed and are void if one fails. No other order is changed.
