@@ -275,8 +275,10 @@ class Stepper:
         self.times, self.nt, self.n, self.T0 = times, nt, 0, T0
         self.T, self.H, self.E, self.out, self.melt_max, self.melt_hist = T, H, E, out, melt_max, melt_hist
 
-    def step(self, tau_row=None, pw_row=None, q_gas=None):
-        """q_gas: extra heat flux from the gas into the surface, W/m^2 per ring (sync option wall_heat), booked as E['gas_heat']."""
+    def step(self, tau_row=None, pw_row=None, q_gas=None, settle=None):
+        """Options of the synchronous coupling, per ring: q_gas, heat flux from the gas into the surface, W/m^2 (E['gas_heat']);
+        settle, evaporated mass owed from earlier steps, kg/m^2 of either sign, which costs Lv (E['settle_mass'], also in mass
+        and vap_latent)."""
         laser, mat, r, dt, n_inner, phase_explosion = self.laser, self.mat, self.r, self.dt, self.n_inner, self.phase_explosion
         dz, zc_dist, zface, Tg, hg, rho = self.dz, self.zc_dist, self.zface, self.Tg, self.hg, self.rho
         T, H, E, out, melt_max, melt_hist = self.T, self.H, self.E, self.out, self.melt_max, self.melt_hist
@@ -307,6 +309,8 @@ class Stepper:
             q_net = A * tau * I - mdot_bp * mat.Lv
             if q_gas is not None:
                 q_net = q_net + q_gas
+            if settle is not None:
+                q_net = q_net - settle * mat.Lv / dt
             kk = mat.k(Tn)
             kf = 2 * kk[:, :-1] * kk[:, 1:] / (kk[:, :-1] + kk[:, 1:])  # math (harmonic face conductivity)
             cap = rho * mat.c_eff(Tn) * dz / dt
@@ -338,6 +342,8 @@ class Stepper:
         nliq = np.where(liq.all(axis=1), nz, np.argmin(liq, axis=1))  # contiguous liquid cells from the surface
         melt_max = np.maximum(melt_max, zface[nliq])
         melt_hist[n] = melt_max  # v1x3 (review_1202 N2): running deepest liquid layer per ring at each step
+        # the target's own decisions in this step: over-cap energy available, ejection vetoed, energy retained (J/m^2)
+        self.over, self.veto, self.retained = over, np.zeros(nr, bool), np.zeros(nr)
         mpe = np.zeros(nr)
         if phase_explosion == "near_critical_v2":
             # P2-PE v2: over-cap flux at the pressure-dependent limit T_lim removes liquid as saturated vapour at T_lim,
@@ -360,6 +366,7 @@ class Stepper:
                 # above the saturation pressure of the upper bound (critical-point regularisation) blocks ejection
                 blocked = pw_now >= float(mat.psat(mat.T_lim_max)) * (1.0 - 1e-12)  # num (roundoff margin)
                 mpe = np.where(blocked, 0.0, mpe)
+                self.veto = over & blocked
                 E["pe_mass"] += mpe * dt
                 E["pe_latent"] += mpe * Lw * dt
                 qo = qo - mpe * Lw
@@ -371,6 +378,7 @@ class Stepper:
                     H[keep, 0] += qo[keep] * dt / dz[0]
                     inv = np.where(keep, qo * dt, 0.0)          # standing retained inventory (J/m^2), not cumulative
                     E["pe_blocked"] = np.maximum(E["pe_blocked"], inv)   # peak retained inventory per ring
+                    self.retained = inv
                     T[keep, 0] = np.interp(H[keep, 0] / rho, hg, Tg)
                     qo = np.zeros(nr)
             out["mdot_pe"][n] = mpe
@@ -416,6 +424,10 @@ class Stepper:
         E["mass"] += (mdot_bp + mpe) * dt
         if q_gas is not None:
             E["gas_heat"] = E.get("gas_heat", 0.0) + q_gas * dt
+        if settle is not None:
+            E["settle_mass"] = E.get("settle_mass", 0.0) + settle
+            E["mass"] += settle
+            E["vap_latent"] += settle * mat.Lv
         out["mdot_bp"][n] = mdot_bp
         self.T, self.H, self.melt_max, self.n = T, H, melt_max, n
 

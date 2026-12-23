@@ -90,8 +90,9 @@ static double crater_t[4096], crater_D[4096], crater_R[4096];
 /* v1x3 is on when lip_tables/crater.txt exists (PLUTO allows at most 32 user parameters, so no new ini parameter) */
 static int crater_dyn(void)
 {
+  double D, R;
   static int on = -1;
-  if (lip_sync_on()) return 1;
+  if (lip_sync_geom(0.0, &D, &R)) return 1;
   if (on < 0) { FILE *fp = fopen("lip_tables/crater.txt", "r"); on = (fp != NULL); if (fp) fclose(fp); if (on) print("> v1x3: growing crater from lip_tables/crater.txt\n"); }
   return on;
 }

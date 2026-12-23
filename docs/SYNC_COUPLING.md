@@ -25,23 +25,37 @@ source used in a step:     linear between rows n-1 and n; PE as cumulative diffe
 - **`wall_heat 1`** (off by default; a separate variant): conductive gas-to-wall heat plus condensation heat, conservatively
   mapped to the rings, enters the surface balance one interval later (`E["gas_heat"]`). Condensed Cu is taken as liquid at T_boil:
   heat = energy removed from the gas - m (5/2 k T_b/m_Cu - L_v). Heat falling beyond the last ring is lost (ledger).
-- **Failure.** Unreceived rows are NaN. Socket errors, NaN, negative feedback or a wrong row stop all ranks. No restart.
-- **Output** in `source/`: the files of build.py with the feedback actually used, `sync_ledger.csv` (per interval: Knight and PE mass
-  given to the gas and debited from the target, wall heat, condensation, fluence-weighted transmission, blocked time
-  fraction), and `sync_journal.bin` (every message, with the per-column values).
+- **`knight_settle 1`** (S0, S1, S2; off by default). Gas and target evaluate the same back-pressure law on different samples, so their
+  Knight masses differ. The gas transfer is authoritative. Step n+1 adds, per ring, the gas transfer up to `t_to` minus the predicted debit
+  at the same time minus what was settled before: mass to `E["mass"]`, its L_v to `E["vap_latent"]` and out of the surface balance.
+  The last interval cannot be settled; it is listed (`knight_outstanding_kg`), as is mass beyond the last ring.
+- **Checks.** One invalid sample stops the run before averaging. The server verifies that intervals are contiguous and positive, row
+  times, step counts, column tiling (each column has one owner) and radii. A repeated mean is marked `held`. Sends and receives time out.
+- **Failure.** Unreceived rows are NaN. Socket errors, NaN, out-of-range feedback, a wholly solid column or a wrong row stop all ranks. No restart.
+- **Output** in `source/`: the files of build.py with the feedback actually used; `sync_ledger.csv` (per interval); `sync_rings.npz` (per
+  row and ring: transfer, settlement, over-cap energy available, veto, retained energy); `sync_journal.bin` (every message);
+  `crater_knots.bin`. In `run/`: `gasbins.bin`, 0.5 ns bin means of pre-source pressure and transmission per column with exact step
+  overlap. It is written whenever `lip_tables/gasbins.txt` exists, also without coupling.
 
-## Gates (`python scripts/win/run_sync.py --archive <it15 dir> --exe <pluto.exe> --out <new dir> --mode ...`)
+**Energy references.** Gas energies count from atomic Cu gas at rest; the target counts from solid Cu at T_0. Liquid at T_b is
+h_c = 5/2 k T_b/m - L_v on the first scale and H(T_b) on the second, so solid Cu at T_0 is s = h_c - H(T_b) = -5.19 MJ/kg on the gas
+scale (the cohesive enthalpy). A mass m given to the gas with energy e per kg gains e - s on the target's scale, while the target
+pays only its latent debit q. The rest, E_ref = m (e - s) - q, is what the frozen target model does not debit: the sensible heat of
+the removed liquid (H(T_b) = 1.39 MJ/kg; the 1D grid does not recede), superheat and flow energy. It is booked as `reference_J`
+(Knight, phase explosion; condensation: energy removed above solid at T_0), never added to the debit. In the coarse test at 45 ns
+the phase-explosion term is 9% of the energy the target absorbs.
 
-| gate | command | what it checks |
-|---|---|---|
-| G2 | `--mode G2 --tstop 60` | no sync.txt, archived tables: budget.csv equals it15's prefix byte for byte (hooks inert) |
-| G1 | `--mode G1 --tstop 60` | rows served live from it15's recorded feedback, archived crater.txt: same prefix, `replay_max_abs_diff` 0 (transport, timing, target code) |
-| G3 | `--mode live --tstop 60`, again with `--dt-ns 0.025` | live coupling at both intervals: ledgers close, lag effect measured |
+## Runs (`python scripts/win/run_sync.py --archive <it15 dir> --exe <pluto.exe> --out <new dir> --mode ...`)
 
-Members of PREREG_v0 SYNC-1: `--mode S1` (0.05 ns), `S2` (0.025 ns), `S0` (0.05 ns, defective build), tstop from the archive. Each run
-has its own port, server and folder. On 109C: `.\scripts\win\start_sync.ps1 -Mode S1 -Archive ... -Exe ... -Out ...` (one-shot
-task SYNC_S1).
+| mode | what must hold |
+|---|---|
+| `G2 --tstop 60` | no sync.txt, archived tables: header and all 121 records before 60 ns byte for byte, then one terminal record |
+| `G1 --tstop 60` | rows served from it15's feedback, archived crater.txt: same prefix; every replayed field identical |
+| `live --tstop 60`, also `--dt-ns 0.025` | G3: ledgers of `scripts/score_sync.py` (add `--knight-settle` as in the members) |
+| `S1`, `S2`, `S0` | 0.05, 0.025, 0.05 ns (S0 on the defective build), knight_settle on, tstop of the archive; same ledgers |
+| `replay --from <S1 dir>` | S1's recorded source and crater knots without coupling: same gas (criterion 2) |
 
-it15 was made without the prototype of `lip_T_from_prim` in parabolic_update.c. G1, G2 and S0 need the build of the commit before
-the tip (it keeps that file as it was), S1 and S2 the build of the tip. The launcher reads this from the source next to the
-executable and refuses the wrong one.
+`python scripts/score_sync.py <S1 dir> <S2 dir>` gives the R1 comparison. On 109C: `.\scripts\win\start_sync.ps1 -Mode S1 -Archive ... -Exe
+... -Out ...` (one-shot task). it15 was made without the prototype of `lip_T_from_prim` in parabolic_update.c: G1, G2 and S0 need the
+build of the commit before the tip, S1 and S2 that of the tip, each in a new `--out` folder. `build_pluto.py` records how the object file
+reads the function (int or double); the launcher checks this record and the hashes, and refuses the wrong build.

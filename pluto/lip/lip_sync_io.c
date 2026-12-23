@@ -99,10 +99,10 @@ static int read_row(int n, LipSrcTable *s, double *D, double *R)
   return SYNC_OK;
 }
 
-int lip_sync_hello(int port, int rows, double dt, int wall_heat, LipSrcTable *s, double *p_block, double *D, double *R)
+int lip_sync_hello(int port, int rows, double dt, int flags, LipSrcTable *s, double *p_block, double *D, double *R)
 {
   struct sockaddr_in addr;
-  int32_t m[3] = {SYNC_HELLO, rows, wall_heat}, h[4];
+  int32_t m[3] = {SYNC_HELLO, rows, flags}, h[4];
   int one = 1, rc;
 #ifdef _WIN32
   WSADATA wsa;
@@ -118,6 +118,7 @@ int lip_sync_hello(int port, int rows, double dt, int wall_heat, LipSrcTable *s,
   if (connect(sock, (struct sockaddr *)&addr, sizeof addr)) return SYNC_CONNECT;
   setsockopt(sock, IPPROTO_TCP, TCP_NODELAY, (const char *)&one, sizeof one);
   setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, (const char *)&wait, sizeof wait);
+  setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, (const char *)&wait, sizeof wait);
   if ((rc = put("LIPSYNC1", 8)) || (rc = put(m, sizeof m)) || (rc = put(&dt, 8)) || (rc = read_head(h))) return rc;
   if (h[1] != rows || h[2] < 2 || h[3] < 1 || h[3] > 16) return SYNC_INDEX;
   if ((rc = get(p_block, 8))) return rc;
@@ -129,10 +130,10 @@ int lip_sync_hello(int port, int rows, double dt, int wall_heat, LipSrcTable *s,
   return read_row(0, s, D, R);
 }
 
-int lip_sync_send(int type, int n, int nc, int samples, const double t[3], const double *rc_, const double *v,
+int lip_sync_send(int type, int n, int nc, int steps, int held, const double t[3], const double *rc_, const double *v,
                   LipSrcTable *s, double *D, double *R)
 {
-  int32_t m[4] = {type, n, nc, samples}, h[4];
+  int32_t m[5] = {type, n, nc, steps, held}, h[4];
   int rc;
   if (n < 1 || n >= s->nt) return SYNC_INDEX;
   if (!finite_all(t, 3) || !finite_all(rc_, nc) || !finite_all(v, (size_t)SYNC_NV * nc)) return SYNC_INPUT;

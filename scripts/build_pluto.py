@@ -44,6 +44,17 @@ def unpack(dest: Path) -> Path:
     return root
 
 
+def conduction_reads(obj: Path) -> str | None:
+    """'double' or 'int': how the compiled parabolic update takes the value of lip_T_from_prim (int without a prototype)."""
+    if not (obj.exists() and shutil.which("objdump")):
+        return None
+    asm = subprocess.run(["objdump", "-dr", str(obj)], capture_output=True, text=True).stdout.splitlines()
+    seen = set()
+    for k in (k for k, x in enumerate(asm) if re.search(r"\b(callq?|bl)\b", x) and "lip_T_from_prim" in "".join(asm[k:k + 2])):
+        seen.add("int" if re.search(r"cvtsi2sd|cvtdq2pd|scvtf", "".join(asm[k:k + 6])) else "double")  # num (next instructions)
+    return seen.pop() if len(seen) == 1 else None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--problem", type=Path, required=True)
@@ -74,7 +85,7 @@ def main(argv=None):
                 replaced.append({"file": str(up.relative_to(pluto)), "local": f.name, "upstream_sha256": sha(up),
                                  "local_sha256": sha(f), "diff": diff})
     if (a.problem / "lip_sync.c").exists():   # step-synchronous coupling (sockets)
-        a.extra_obj += ["lip_sync.o", "lip_sync_io.o"]
+        a.extra_obj += ["lip_sync.o", "lip_sync_io.o", "lip_gasbins.o"]
     sep = ";" if a.platform == "windows" else ":"
     if a.platform == "windows":
         win = REPO / "third_party/pluto/windows"
@@ -111,6 +122,9 @@ def main(argv=None):
     exe = a.out / ("pluto.exe" if a.platform == "windows" else "pluto")
     if exe.exists():
         prov["executable_sha256"] = sha(exe)
+    obj = a.out / "parabolic_update.o"
+    if obj.exists() and (a.problem / "lip_glue.h").exists():
+        prov |= {"parabolic_update_o_sha256": sha(obj), "lip_T_from_prim_read_as": conduction_reads(obj)}
     (a.out / "build_provenance.json").write_text(json.dumps(prov, indent=1))
     print(f"make rc={r.returncode}; replaced upstream files: {[x['file'] for x in replaced]}")
     if r.returncode:
