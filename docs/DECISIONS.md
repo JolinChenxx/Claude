@@ -2729,3 +2729,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - E1 (e1-deploy 98099384): coarse joined triple has lag 1.44 / 0.61 / 0.28% at 0.05 / 0.025 / 0.0125 ns (limit 1%), first law 5e-13. Retained cells reach 43-52 kK without an EOS for them: energy equivalent, not liquid temperature. No E1 member of 60 or 800 ns before the root rule is registered.
 - The paper's main result is prepared on the S members. E1 is added only if it passes.
 - The GPT threads lost their connection twice (02:25, 03:43). Runs are independent of them (Task Scheduler). Regular checks were added.
+
+## 2026-12-24 07:30 +08:00: E1 60 ns members released, S1/S2 verdict, order of runs
+- S1/S2 at 800 ns: FAIL on wall pressure (0.207, limit 0.10). Vapour 0.0925 (limit 0.10), the rest passes. S1 fails its droplet inputs (8.2% and 24.4%, limit 5%), one rerun S1r as registered.
+- E1 preflight: E1 off equals the corrected G3 run byte for byte; the new target code gives the same 23 ns budget byte for byte; 105 tests pass on Windows, 1 skipped. 1 against 16 ranks: two columns exceed a relative 1e-9, E_wall_unplaced (1.2e-26 J absolute) and E_rad_limited (1.6e-96 J). The 1e-9 check was an ad hoc instruction of this morning, not a registered limit. Both columns are zero up to roundoff, all other budget columns are identical. The raw outcome stays recorded; E1b, E1c and E1a are released.
+- Iteration inside the interval (sync-rollback 58b0d077) does not converge on the coarse grid: 30% of the intervals to 60 ns fail, mostly two-cycles of the blocking switch. If S3/S4 miss the pressure limit, the registered binary switch is not continued at 800 ns (astra 1224-C, section 1). The box form at the threshold is under review; no code, no registration yet.
+- Order under 90% CPU: E1b, E1c, E1a, S4W-lo, S4W-hi, S1r.
