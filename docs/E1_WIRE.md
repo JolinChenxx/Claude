@@ -46,7 +46,7 @@ Every source, laser and radiation term is evaluated per segment.
 | file | content |
 |---|---|
 | `e1_receipts.bin` | every request, byte for byte |
-| `e1_served.bin` | every answer, byte for byte (input of `replay`) |
+| `e1_served.bin` | every answer, byte for byte (input of `replay`; a replay does not write it) |
 | `e1_ledger.csv` | cumulative totals at every analysis output |
 | `e1_walls.csv` | wall actually applied: step, time, knot, D, R, solid cells, covered columns |
 

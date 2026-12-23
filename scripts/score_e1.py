@@ -118,7 +118,8 @@ def solver_side(it, out, tstop, ncol, tables):
     it.add("executable hash recorded", len(man["exe_sha256"]) == 64 and man["exe_sha256"] in man["sha256"].values(), man["exe_sha256"][:12])  # num (hex digits)
     it.add("registered tables", all(man["inputs"].get(k) == h for k, h in PINNED.items()) and man.get("tables_registered") is True)
     it.add("commit recorded", len(man.get("commit", "")) == 40, man.get("commit", "")[:8], note=f"{len(man['changed_files'])} changed files")  # num (hex digits)
-    w = c["w"] = wire((run / "e1_receipts.bin").read_bytes(), (run / "e1_served.bin").read_bytes())
+    served = "lip_tables/e1_served.bin" if "e1_served.bin" in tables else "e1_served.bin"   # a replay reads the record and writes none
+    w = c["w"] = wire((run / "e1_receipts.bin").read_bytes(), (run / served).read_bytes())
     L = c["led"] = sc.table(run / "e1_ledger.csv")
     it.add("terminal state = last ledger row", np.array_equal(np.array([L[k][-1] for k in L.dtype.names]), w["totals"]), len(w["totals"]))
     receipts_ok(it, c)
@@ -219,8 +220,8 @@ def fields(it, run):
 def target_side(it, out, c):
     """The target's own record against the gas journal, and its state rebuilt from the enthalpy field."""
     src, man, w = out / "source", c["man"], c["w"]
-    meta, summ = c["meta"], c["sum"] = (json.loads((src / f).read_text()) for f in ("e1_meta.json", "e1_summary.json"))
-    c["meta"] = meta
+    meta, summ = (json.loads((src / f).read_text()) for f in ("e1_meta.json", "e1_summary.json"))
+    c["meta"], c["sum"] = meta, summ
     it.add("server exit code 0", man.get("server_rc") == 0, man.get("server_rc"), note=f"{summ['ended']}; failed: {' '.join(summ.get('failed', [])) or 'none'}")
     it.add("server session complete", summ["complete"] is True and summ["intervals"] == summ["intervals_total"] == w["N"], summ["intervals"])
     it.add("server tables registered", meta["tables_registered"] is True and all(meta["tables_sha256"][k] == man["inputs"][k] for k in PINNED))
@@ -423,7 +424,7 @@ def cmd_e1_replay(d, run, shape=sc.SHAPE, horizons=HORIZONS, **_):
     man, ref = c["man"], live["man"]
     it.add("replay of this run", man["mode"] == "E1replay" and all(man[k] == ref[k] for k in ("exe_sha256", "commit", "tstop_ns", "dt_ns", "procs", "sha256"))
            and all(man["inputs"][k] == ref["inputs"][k] for k in (*PINNED, "crown.txt", "pluto.ini")))
-    served = [sc.sha(f) for f in (run / "run/e1_served.bin", d / "run/lip_tables/e1_served.bin", d / "run/e1_served.bin")]
+    served = [sc.sha(f) for f in (run / "run/e1_served.bin", d / "run/lip_tables/e1_served.bin")]
     it.add("served packets are the recorded ones", len(set(served)) == 1 and float(man["inputs"]["e1.txt"].get("replay", 0)) == 1, served[0][:12])
     q, p = c["w"]["q"], live["w"]["q"]
     x = {k: abs(float(q[k].sum() - p[k].sum())) / max(float(np.abs(p[k]).sum()), 1e-300) for k in RECEIPT[:11]}  # num (guard, extensive amounts)
