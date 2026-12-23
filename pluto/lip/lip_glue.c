@@ -13,6 +13,7 @@
  * transmission I_surf/I_top(t, r) is appended to surftrans_<rank>.txt for the Picard iteration. */
 #include "lip_glue.h"
 #include "lip_sync.h"
+#include "lip_e1.h"
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
@@ -62,9 +63,10 @@ void lip_init(void)
   i_nec = lip_table_field(&lip_opt, (g_inputParam[NEC_LIMIT] > 0.5 && g_inputParam[NEC_LIMIT] < 1.5) ? "nec_trap" : "nec_thin");  /* 2/3: v2u bracket on thin */
   i_kappa = lip_table_field(&lip_opt, "kappa");
   i_D = lip_table_field(&lip_opt, "D_cuair"); i_dh = lip_table_field(&lip_opt, "dh_dY");
-  if (lip_sync_on()) lip_sync_init();
+  if (lip_e1_on()) lip_e1_init();
+  else if (lip_sync_on()) lip_sync_init();
   else if (lip_src_read("lip_tables/target_source.bin", &lip_src)) { printLog("! lip: cannot read target_source.bin\n"); QUIT_PLUTO(1); }
-  if (!lip_sync_on()) lip_knots_init();
+  if (!lip_sync_on() && !lip_e1_on()) lip_knots_init();
   s_mdot = lip_src_field(&lip_src, "mdot"); s_Tv = lip_src_field(&lip_src, "Tv");
   s_rhov = lip_src_field(&lip_src, "rhov"); s_uv = lip_src_field(&lip_src, "uv"); s_A = lip_src_field(&lip_src, "A"); s_Ts = lip_src_field(&lip_src, "Ts");
   s_mpe = lip_src_field(&lip_src, "mdot_pe");   /* P2-PE: present only in near-critical tables; -1 keeps v1x5 behaviour */
@@ -78,9 +80,9 @@ void lip_init(void)
     QUIT_PLUTO(1);
   }
   if (s_mpe >= 0) printLog("> lip: P2-PE near-critical ablation source present in target_source.bin\n");
-  if (s_mdot < 0 || s_Tv < 0 || s_rhov < 0 || s_uv < 0 || s_A < 0) { printLog("! lip: source table fields missing\n"); QUIT_PLUTO(1); }
+  if (!lip_e1_on() && (s_mdot < 0 || s_Tv < 0 || s_rhov < 0 || s_uv < 0 || s_A < 0)) { printLog("! lip: source table fields missing\n"); QUIT_PLUTO(1); }
 #if THERMAL_CONDUCTION != NO
-  if (i_kappa < 0 || s_Ts < 0 || i_D < 0 || i_dh < 0) { printLog("! lip: conduction build needs opt.bin fields kappa, D_cuair, dh_dY and source field Ts (v1 step-2 tables)\n"); QUIT_PLUTO(1); }
+  if (i_kappa < 0 || (s_Ts < 0 && !lip_e1_on()) || i_D < 0 || i_dh < 0) { printLog("! lip: conduction build needs opt.bin fields kappa, D_cuair, dh_dY and source field Ts (v1 step-2 tables)\n"); QUIT_PLUTO(1); }
 #endif
   if (g_inputParam[DROP_A0] > 0.0 && (g_inputParam[DROP_VD] <= 0.0 || g_inputParam[DROP_TPL] > 0.0 || g_inputParam[DROP_TB] <= 0.0
                                        || g_inputParam[DROP_RL] <= 0.0 || i_kappa < 0)) {
@@ -299,21 +301,22 @@ static void remap_pe(Grid *grid, double t, double dt, double **pe)
   }
 }
 
-void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
+/* tightest over the segments of one LipSource call */
+static double inv_src;   /* source-term time-step constraint (1/s), N-grade stability limits */
+/* diagnostic (T016e high_trap it3 stall): which cell and which source term sets inv_src */
+static int lim_kind, lim_i, lim_j; static double lim_rho, lim_T, lim_rhoe, lim_q;
+static double vmax, vmax_rho, vmax_T, vmax_vr, vmax_vz; static int vmax_i, vmax_j;
+static LipE1Own e1_own;
+
+/* All sources over [t0, t0 + dt] (code time), starting from the state in d->Vc: the whole step, or with E1 one segment of it. */
+static void source_segment(Data *d, double t0, double dt, Grid *grid)
 {
   int i, j, k = 0;
-  double ***V = (double ***)d->Vc[0];
-  double t_SI = g_time * LIP_TIME_SI, dt_SI = dt * LIP_TIME_SI;
-  double inv_src = 0.0;   /* source-term time-step constraint (1/s), N-grade stability limits */
-  /* diagnostic (T016e high_trap it3 stall): which cell and which source term sets inv_src */
-  int lim_kind = 0, lim_i = -1, lim_j = -1; double lim_rho = 0, lim_T = 0, lim_rhoe = 0, lim_q = 0;
-  double vmax = 0.0, vmax_rho = 0, vmax_T = 0, vmax_vr = 0, vmax_vz = 0; int vmax_i = -1, vmax_j = -1;
+  double t_SI = t0 * LIP_TIME_SI, dt_SI = dt * LIP_TIME_SI;
+  const int e1 = lip_e1_on();
 #define LIP_LIM(kind, val, q_) do { double _v = (val); if (_v > inv_src) { inv_src = _v; lim_kind = (kind); lim_i = i; lim_j = j; \
       lim_rho = rho; lim_T = T; lim_rhoe = rhoe; lim_q = (q_); } } while (0)
   const double F_E = 0.2, F_M = 0.5;
-  (void)V;
-  lip_init();
-  if (grid->nproc[JDIR] != 1) { printLog("! LipSource: run with -dec N 1 (full z columns per rank)\n"); QUIT_PLUTO(1); }
   int nz = grid->np_int[JDIR];
   if (q_las == NULL) {
     q_las = ARRAY_2D(NX2_TOT, NX1_TOT, double);
@@ -326,8 +329,6 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     Te_cell = ARRAY_2D(NX2_TOT, NX1_TOT, double);
     for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) { I_cell[j][i] = 0.0; Te_cell[j][i] = 0.0; }
   }
-  const double *pw_pre = lip_sync_on() || lip_gasbins_on() ? lip_pre_pressure(d, grid) : NULL;
-  if (lip_sync_on()) lip_sync_advance(grid, dt);
   /* v1m (PREREG 2026-11-24): two-temperature avalanche breakdown of Cu vapour while the pulse is on */
   const double mCu_bd = 63.546 * 1.66053906660e-27, mAir_bd = 28.96 * 1.66053906660e-27;   /* registry A_Cu, amu; air */
   const double chiJ_bd = 7.72638 * 1.602176634e-19;                                          /* registry IP_Cu_I */
@@ -461,11 +462,12 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
     }
     /* 2. laser */
     double I_top = laser_I(r, t_SI);
-    double A_s = lip_src_get(&lip_src, s_A, t_SI, r);
+    double A_s = e1 ? lip_e1_absorptance(i) : lip_src_get(&lip_src, s_A, t_SI, r);
     if (lip_sync_on() && !isfinite(A_s)) { printLog("! lip_sync: source row used before it was received\n"); QUIT_PLUTO(1); }
     double I_s, I_e;
     double absd = lip_laser_column(nz, dz, al, I_top, A_s, q, &I_s, &I_e);
     trans[i] = I_top > 0.0 ? I_s / I_top : 1.0;
+    if (e1) lip_e1_laser(i, I_s, dt_SI);
     lip_sync_book(SYNC_I_SURF, i, I_s * dt_SI); lip_sync_book(SYNC_I_TOP, i, I_top * dt_SI);
     for (j = JBEG; j <= JEND; j++)   /* local intensity for the next step's quasi-steady Te (v1m), I ~ q / alpha */
       I_cell[j][i] = al[j - JBEG] > 0.0 ? q[j - JBEG] / al[j - JBEG] : I_top;
@@ -486,6 +488,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         double rho = vv[RHO] * LIP_RHO_SI, Y = lip_Y(vv), T = T_cell[j][i];
         Qc[j] = 4.0 * CONST_PI * lip_interp(&lip_opt, i_nec, log10(rho), log10(T), Y, 1);
         Qdep[j] = 0.0;
+        if (e1 && lip_e1_dark()) Qc[j] = 0.0;
         if (mode >= 2 && Y > 0.5) {
           double w = Qc[j] * dz[j - JBEG];
           Lth += w; WT += w * T; Wz += w * grid->x[JDIR][j];
@@ -544,6 +547,18 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       q_las[j][i] = ql; q_rad[j][i] = dE_rad / dt_SI;
       double m = rho, mY = rho * Y, pz = rho * vz, pr = rho * vr;   /* P1 polish: radial momentum tracked too */
       double E = rhoe + 0.5 * rho * (vr * vr + vz * vz) + (ql * dt_SI - dE_rad);
+      if (e1 && j == JBEG) {   /* overlap by overlap: wall heat, Knight, phase explosion, condensation; replaces the four blocks below */
+        LipE1Cell c = {i, dt_SI, rho, T, Y, v[PRS] * LIP_PRS_SI, 0.0, dz[0], dV, fmax(0.0, (rhoe - rhoe_floor) + (ql * dt_SI - dE_rad))};
+        LipE1Cons u = {m, mY, pr, pz, E};
+        LipE1Sum x;
+        c.kappa = lip_interp(&lip_opt, i_kappa, log10(rho), log10(T), Y, 1);
+        pw_cell[i] = c.p;
+        lip_e1_surface(&c, &u, &x);
+        m = u.m; mY = u.mY; pr = u.pr; pz = u.pz; E = u.E;
+        B[6] += x.K_kg + x.P_kg - x.C_kg; B[7] += x.K_J + x.P_J - x.C_J; B[8] += x.W_J;
+        B_cd[0] += x.C_kg; B_pe[PE_MASS] += x.P_kg; B_pe[PE_KIN] += x.P_kin; B_pe[PE_VETO] += x.veto_kg;
+        if (x.cond_rate > 0.0) LIP_LIM(3, x.cond_rate / (dz[0] * rho * Y * F_M), -x.cond_rate / dz[0]);
+      }
 #if THERMAL_CONDUCTION != NO
       /* v1: conductive exchange between the first gas cell and the target surface at T_s(t,r) (one-way):
          q = kappa (T_s - T_1) / (dz/2); energy enters/leaves the gas, booked as B[8] (positive = gas -> target).
@@ -578,7 +593,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       }
 #endif
       int evap_now = 0;
-      if (j == JBEG && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
+      if (!e1 && j == JBEG && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
         double mdot = lip_src_get(&lip_src, s_mdot, t_SI, r);
         pw_cell[i] = v[PRS] * LIP_PRS_SI;          /* wall-cell gas pressure, Picard input of the target model */
         if (mdot > 0.0) {
@@ -701,6 +716,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         }
         m += dmd; mY += dmd; E += dmd * einj;
         B[6] += dmd * dV; B[7] += dmd * einj * dV;
+        e1_own.D_kg += dmd * dV; e1_own.D_J += dmd * einj * dV;
       }
       if (par_any && row_head[j] >= 0 && Y > 0.5 && qfm_c[j][i] > 0.0) {
         /* v1r: each parcel in this row evaporates C_p * rho*Y * q(a_p) kg/m^3; the sum is energy-limited (T_boil) and the
@@ -715,6 +731,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
             par_ev[p] += sc * par_C[p] * rho * Y * lip_drop_q(qfm_c[j][i], K_c[j][i], par_a[p]) * dV;
           m += ok; mY += ok; E += ok * einj;
           B[6] += ok * dV; B[7] += ok * einj * dV;
+          e1_own.D_kg += ok * dV; e1_own.D_J += ok * einj * dV;
         }
       }
       /* stability limits for the next step: |Δ(rhoe)| ≤ F_E·rhoe, injected mass ≤ F_M·ρ, vapour signal speed */
@@ -734,7 +751,8 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       (void)m_pre_drop;
       double rhoe_new = E - 0.5 * m * (vr_new * vr_new + vz_new * vz_new);
       double Y_new = mY / m, T_new;
-      lip_eos_T_from_e(&lip_eos, m, rhoe_new / m, Y_new, &T_new);
+      int outside = lip_eos_T_from_e(&lip_eos, m, rhoe_new / m, Y_new, &T_new);
+      if (e1) lip_e1_clamp(outside, outside ? (rhoe_new - m * lip_eos_e(&lip_eos, m, T_new, Y_new)) * dV : 0.0);
 #if NTRACER > 1
       if (g_inputParam[BD_ON] > 0.5) {
         /* v1m: tracer 2 is the EXCESS electron number per Cu-atom mass above LTE, x = (n_e - n_e,LTE) m_Cu / rho, and it
@@ -774,9 +792,6 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       T_cell[j][i] = T_new;
     }
   }
-  if (pw_pre) lip_check_samples(trans, pw_pre, grid);
-  if (lip_gasbins_on()) lip_gasbins_step(trans, pw_pre, grid, dt);
-  if (lip_sync_on()) lip_sync_sample(trans, pw_pre, grid, dt);
   FreeArray1D(dz); FreeArray1D(al); FreeArray1D(q);
   if (par_any) {
 #ifdef PARALLEL
@@ -788,6 +803,38 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
       par_m[p] -= e; B_par[1] += e;
     }
   }
+}
+
+void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
+{
+  lip_init();
+  if (grid->nproc[JDIR] != 1) { printLog("! LipSource: run with -dec N 1 (full z columns per rank)\n"); QUIT_PLUTO(1); }
+  inv_src = vmax = 0.0;
+  lim_kind = 0; lim_i = lim_j = vmax_i = vmax_j = -1;
+  lim_rho = lim_T = lim_rhoe = lim_q = vmax_rho = vmax_T = vmax_vr = vmax_vz = 0.0;
+  if (lip_e1_on()) {   /* the scorer's bins keep the pressure before the enclosing step, the target gets the one before each segment */
+    static double *pw_step = NULL;
+    double off = 0.0, len;
+    int last;
+    if (pw_step == NULL) pw_step = ARRAY_1D(NX1_TOT, double);
+    memcpy(pw_step, lip_pre_pressure(d, grid), NX1_TOT * sizeof(double));
+    do {
+      last = lip_e1_segment(grid, dt, off, &len);
+      const double *pw = lip_pre_pressure(d, grid);
+      source_segment(d, g_time + off, len, grid);
+      lip_check_samples(trans, pw, grid);
+      if (lip_gasbins_on()) lip_gasbins_step(trans, pw_step, grid, g_time + off, len);
+      lip_e1_sample(trans, pw, grid, len);
+      off += len;
+    } while (!last);
+  } else {
+    const double *pw_pre = lip_sync_on() || lip_gasbins_on() ? lip_pre_pressure(d, grid) : NULL;
+    if (lip_sync_on()) lip_sync_advance(grid, dt);
+    source_segment(d, g_time, dt, grid);
+    if (pw_pre) lip_check_samples(trans, pw_pre, grid);
+    if (lip_gasbins_on()) lip_gasbins_step(trans, pw_pre, grid, g_time, dt);
+    if (lip_sync_on()) lip_sync_sample(trans, pw_pre, grid, dt);
+  }
   /* PLUTO computes dt_next = cfl / invDt_hyp (code time units); fold the source constraint in */
   if (g_stepNumber % 1000 == 0)
     printLog("! lip vmax: step %ld [i,j=%d,%d] |v|=%.3e m/s vr=%.3e vz=%.3e rho=%.3e T=%.3e\n",
@@ -797,6 +844,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
              g_stepNumber, lim_kind, lim_i, lim_j, lim_rho, lim_T, lim_rhoe, lim_q, 1.0 / inv_src);
   Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl);
   lip_apply_walls(d, grid);   /* v1x crater/crown (no-op unless CROWN_ON) */
+  if (lip_e1_on()) lip_e1_walls(grid);
 }
 
 /* Local ledgers are summed once at output and restored on rank zero. Replicated parcel
@@ -828,7 +876,7 @@ static void checkpoint_values(FILE *fp, double *v, int count, int restore, int r
 void lip_checkpoint(const char *dir, int restore, Grid *grid)
 {
   char path[1024];
-  if (restore && lip_sync_on()) { printLog("! lip_sync: a synchronous run cannot be restarted (the target state is not checkpointed)\n"); QUIT_PLUTO(1); }
+  if (restore && (lip_sync_on() || lip_e1_on())) { printLog("! lip_sync: a synchronous run cannot be restarted (the target state is not checkpointed)\n"); QUIT_PLUTO(1); }
   snprintf(path, sizeof path, "%s/lip_restart.%ld.txt", dir, g_stepNumber);
   double applied = lip_wall_time();
   FILE *fp = NULL;
@@ -989,6 +1037,10 @@ void lip_analysis(const Data *d, Grid *grid)
       fprintf(fd, "%.6e,%d,%.10e,%.10e,%.10e,%.6e,%.6e\n", g_time, np_par, B_par[0], B_par[1], B_par[0] - B_par[1], ztop * 1e6, zfr * 1e6);
       fclose(fd);
     }
+  }
+  if (lip_e1_on()) {
+    e1_own.L_inc = B[0]; e1_own.L_g = B[1]; e1_own.L_esc = B[3]; e1_own.R_g = B[4]; e1_own.R_withheld = B[5];
+    lip_e1_analysis(d, grid, &e1_own);
   }
   if (trans != NULL && grid->lbound[JDIR] != 0) {
     char fn[64];

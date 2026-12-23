@@ -35,7 +35,7 @@ void lip_check_samples(const double *trans, const double *pw, Grid *grid)
   }
 }
 
-void lip_gasbins_step(const double *trans, const double *pw, Grid *grid, double dt)
+void lip_gasbins_step(const double *trans, const double *pw, Grid *grid, double t0, double dt)
 {
   static double *acc = NULL, *sum, width, cover;   /* {trans[nc], p[nc]}: overlap sums of the open bin */
   static int nc, shift, bin, steps;
@@ -45,7 +45,7 @@ void lip_gasbins_step(const double *trans, const double *pw, Grid *grid, double 
     fp = fopen("lip_tables/gasbins.txt", "r");
     if (!fp || fscanf(fp, "%lf", &width) != 1 || !(width > 0.0)) { printLog("! gasbins.txt needs the bin width in ns\n"); QUIT_PLUTO(1); }
     fclose(fp);
-    if (g_time != 0.0) { printLog("! gasbins: the record must start at t = 0 (no restart)\n"); QUIT_PLUTO(1); }
+    if (t0 != 0.0) { printLog("! gasbins: the record must start at t = 0 (no restart)\n"); QUIT_PLUTO(1); }
     nc = grid->np_int_glob[IDIR];
     shift = grid->beg[IDIR] - grid->gbeg[IDIR] - IBEG;
     acc = calloc(2 * nc, sizeof(double)); sum = calloc(2 * nc, sizeof(double));
@@ -57,9 +57,9 @@ void lip_gasbins_step(const double *trans, const double *pw, Grid *grid, double 
       fclose(fp);
     }
   }
-  const double end = g_time + dt, tstop = RuntimeGet()->tstop;
+  const double end = t0 + dt, tstop = RuntimeGet()->tstop;
   const int last = end >= tstop * (1.0 - 1.0e-9);
-  double t = g_time;
+  double t = t0;
   int counted = -1;
   while (t < end) {
     double edge = (bin + 1) * width, stop = end < edge ? end : edge, ov = stop - t;

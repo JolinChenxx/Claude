@@ -246,11 +246,11 @@ def test_server_death_stops_client(client, feedback, short_case, tmp_path):
 T_PL = 45.0   # ns
 
 
-def pluto_run(d, sync=None, source=None, crater=None, knots=None, bins=False, tstop=T_PL, rc=0, exe="LIP_SERIAL_EXE", box=20):
+def pluto_run(d, sync=None, source=None, crater=None, knots=None, bins=False, tstop=T_PL, rc=0, exe="LIP_SERIAL_EXE", box=20, e1=None, deck=None):
     if not (os.getenv(exe) and os.getenv("LIP_TABLES")):
         pytest.skip(f"set {exe} and LIP_TABLES for the PLUTO runs")
     tab = d / "lip_tables"
-    tab.mkdir(parents=True)
+    tab.mkdir(parents=True, exist_ok=e1 is not None)
     for n in ("eos.bin", "opt.bin"):
         shutil.copyfile(Path(os.environ["LIP_TABLES"]) / n, tab / n)
     (tab / "crown.txt").write_text("0 0\n1000 0\n")
@@ -263,8 +263,10 @@ def pluto_run(d, sync=None, source=None, crater=None, knots=None, bins=False, ts
         (tab / "gasbins.txt").write_text("0.5\n")
     if sync:
         (tab / "sync.txt").write_text("".join(f"{k} {v}\n" for k, v in sync.items()))
+    if e1:
+        (tab / "e1.txt").write_text("".join(f"{k} {v!r}\n" for k, v in e1.items()))
     ini = make_ini(P.resolve(yaml.safe_load(CASE.read_text())), "G0wr", "thin", tstop, 1, 1000, 0, 5.8e-6, 9.6e-6)
-    for key, value in {"X1-grid": f"1 0 {box} u {2 * box}", "X2-grid": f"1 0 {box} u {2 * box}", "CROWN_ON": 1, "DROP_M": 0}.items():
+    for key, value in {"X1-grid": f"1 0 {box} u {2 * box}", "X2-grid": f"1 0 {box} u {2 * box}", "CROWN_ON": 1, "DROP_M": 0, **(deck or {})}.items():
         ini = re.sub(rf"(?m)^{key}\s+[^\n]+", f"{key} {value}", ini)
     (d / "pluto.ini").write_text(ini)
     p = subprocess.run([os.environ[exe]], cwd=d, capture_output=True, text=True)

@@ -14,6 +14,7 @@
 */
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
+#include "lip_e1.h"
 
 /* ********************************************************************* */
 void TC_RHS (const Data *d, Data_Arr dU, double *dcoeff,
@@ -80,6 +81,7 @@ void TC_RHS (const Data *d, Data_Arr dU, double *dcoeff,
       fA[i] = sweep.tc_flux[i][nv]*grid->A[IDIR][k][j][i];
     }  
     #endif
+    lip_e1_flux_heat (nv, fA, beg, end, d, grid);   /* lipsim E1 */
     for (i = beg; i <= end; i++){
       #if GEOMETRY == CARTESIAN
       dtdx = dt/grid->dx[IDIR][i];
@@ -95,6 +97,7 @@ void TC_RHS (const Data *d, Data_Arr dU, double *dcoeff,
       fA[j] = sweep.tc_flux[j][nv]*grid->A[JDIR][k][j][i];
     }  
     #endif
+    lip_e1_flux_heat (nv, fA, beg, end, d, grid);   /* lipsim E1 */
     for (j = beg; j <= end; j++){
       #if GEOMETRY == CARTESIAN
       dtdx = dt/grid->dx[JDIR][j];

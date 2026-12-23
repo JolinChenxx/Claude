@@ -72,6 +72,7 @@
 */
 /* /////////////////////////////////////////////////////////////// */
 #include "pluto.h"
+#include "lip_e1.h"
 
 #ifndef RKL_ORDER
  #define RKL_ORDER 2
@@ -216,6 +217,7 @@ void RKL (const Data *d, double dt, timeStep *Dts, Grid *grid)
     } 
   }
  
+  lip_e1_flux_rkl(1, 0.0, 0.0, mu_tilde_j*tau, 0.0);   /* lipsim E1: stage weights of the boundary fluxes */
   ConsToPrim3D(Y_jm1, d->Vc, d->flag, &box, grid);
   /* s loop */
   s = 1;
@@ -267,6 +269,7 @@ void RKL (const Data *d, double dt, timeStep *Dts, Grid *grid)
         #endif                  
       }                                              
     } /* END DOM_LOOP  */
+    lip_e1_flux_rkl(s, mu_j, nu_j, tau*mu_tilde_j, gamma_j*tau);
 
   /* -- Update staggered magnetic field -- */
 
@@ -289,6 +292,7 @@ void RKL (const Data *d, double dt, timeStep *Dts, Grid *grid)
   }/* s loop */
 
   DOM_LOOP (k,j,i) NVAR_LOOP(nv) d->Uc[k][j][i][nv] = Y_jm1[k][j][i][nv];
+  lip_e1_flux_rkl(0, 0.0, 0.0, 0.0, 0.0);
    
   g_time = t0;
 }

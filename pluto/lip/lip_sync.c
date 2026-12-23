@@ -2,6 +2,7 @@
  * broadcasts every row; any error stops all ranks. Collective calls happen at the same step on every rank because
  * they depend only on g_time, dt and the row counter. */
 #include "lip_sync.h"
+#include "lip_e1.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -194,6 +195,7 @@ void lip_knots_init(void)
 int lip_sync_geom(double t_ns, double *D, double *R)
 {
   double w;
+  if (lip_e1_geom(t_ns, D, R)) return 1;
   if (!knots && (!lip_sync_on() || crater_table)) return 0;
   int n = lip_src_time(&lip_src, t_ns * LIP_TIME_SI, &w);
   if (n >= have) { *D = geo_D[have]; *R = geo_R[have]; return 1; }

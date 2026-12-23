@@ -41,6 +41,7 @@
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
 #include "lip_glue.h"
+#include "lip_e1.h"
 
 #ifndef TC_SATURATED_FLUX
 /*! When set to YES (default), include saturation effects when
@@ -185,6 +186,7 @@ void TC_Flux (double ***T, const Sweep *sweep,
       }
       sweep->tc_flux[i][TRC] = FY;
       Fc += dh*FY;
+      if (lip_e1_dhfy) lip_e1_dhfy[i] = dh*FY;   /* E1 ledger */
       dcoeff[i] = MAX(dcoeff[i], Dm);
     }
 #endif

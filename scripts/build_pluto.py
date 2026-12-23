@@ -64,6 +64,7 @@ def main(argv=None):
     ap.add_argument("--eos", choices=["ideal", "pvte"], default="ideal")
     ap.add_argument("--states", default="plm")
     ap.add_argument("--tc", action="store_true", help="thermal conduction module + RKL parabolic update")
+    ap.add_argument("--test-hooks", action="store_true", help="accept the test-only options of lip_e1.c; never for production")
     ap.add_argument("--extra-obj", nargs="*", default=[])
     ap.add_argument("--pluto-dir", type=Path, default=None)
     ap.add_argument("--jobs", type=int, default=8)
@@ -84,8 +85,11 @@ def main(argv=None):
                                                     str(up.relative_to(pluto)), f.name))
                 replaced.append({"file": str(up.relative_to(pluto)), "local": f.name, "upstream_sha256": sha(up),
                                  "local_sha256": sha(f), "diff": diff})
+    if a.test_hooks:
+        with open(a.out / "definitions.h", "a") as f:
+            f.write("\n#define LIP_TEST_HOOKS\n")
     if (a.problem / "lip_sync.c").exists():   # step-synchronous coupling (sockets)
-        a.extra_obj += ["lip_sync.o", "lip_sync_io.o", "lip_gasbins.o"]
+        a.extra_obj += ["lip_sync.o", "lip_sync_io.o", "lip_gasbins.o"] + ["lip_e1.o"] * (a.problem / "lip_e1.c").exists()
     sep = ";" if a.platform == "windows" else ":"
     if a.platform == "windows":
         win = REPO / "third_party/pluto/windows"
@@ -117,7 +121,7 @@ def main(argv=None):
     r = subprocess.run([make, "-j", str(a.jobs)], cwd=a.out, capture_output=True, text=True)
     (a.out / "build.log").write_text(r.stdout + r.stderr)
     prov = {"tarball_sha256": TAR_SHA, "platform": a.platform, "arch": arch, "mpi": a.mpi, "eos": a.eos,
-            "states": a.states, "replaced_upstream_files": replaced, "make_returncode": r.returncode,
+            "states": a.states, "test_hooks": a.test_hooks, "replaced_upstream_files": replaced, "make_returncode": r.returncode,
             "problem_files": {f.name: sha(f) for f in sorted(a.problem.iterdir()) if f.is_file()}}
     exe = a.out / ("pluto.exe" if a.platform == "windows" else "pluto")
     if exe.exists():

@@ -180,6 +180,7 @@ double lip_wall_pushed[3] = {0.0, 0.0, 0.0};   /* mass, Cu mass, total energy ha
 
 double lip_wall_unplaced[NVAR];  /* conserved densities integrated over code volume (without 2pi) */
 double lip_wall_refill[2];  /* ambient mass and internal energy added on release, in SI */
+double lip_wall_count[2];   /* cells covered, cells released */
 
 void lip_restore_wall(double applied_time, Grid *grid)
 {
@@ -200,6 +201,7 @@ static void wall_update(const Data *d, Grid *grid)
     int s = lip_solid_ij(grid, i, j);
     if (s && !first && !solid_prev[j][i] && i >= IBEG && i <= IEND && j >= JBEG && j <= JEND) {
       int jj = j + 1;
+      lip_wall_count[0] += 1.0;
       while (jj <= JEND && lip_solid_ij(grid, i, jj)) jj++;
       static double **vp = NULL, **up = NULL;
       uint16_t fl[2] = {0, 0};
@@ -229,6 +231,7 @@ static void wall_update(const Data *d, Grid *grid)
       NVAR_LOOP(nv) d->Vc[nv][k][j][i] = v0[nv];
       double rho = v0[RHO] * LIP_RHO_SI;
       double mass = rho * grid->dV[k][j][i] * 2.0 * CONST_PI * pow(LIP_LEN_SI, 3);
+      lip_wall_count[1] += 1.0;
       lip_wall_refill[0] += mass;
       lip_wall_refill[1] += mass * lip_eos_e(&lip_eos, rho, lip_T_from_prim(v0), 0.0);
     }

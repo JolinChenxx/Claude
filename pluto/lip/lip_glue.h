@@ -23,7 +23,7 @@ void   LipSource(Data *d, double dt, timeStep *Dts, Grid *grid);
 int    lip_is_solid(double r_um, double z_um, double t_ns);   /* v1x crater/crown solid (init.c); 0 unless CROWN_ON */
 int    lip_solid_ij(Grid *grid, int i, int j);              /* v1x4: solid test of cell (i,j) at g_time, rim >= one cell wide */
 void   lip_apply_walls(Data *d, Grid *grid);               /* v1x4: conservative wall update (init.c), end of LipSource */
-extern double lip_wall_pushed[3], lip_wall_unplaced[NVAR], lip_wall_refill[2];
+extern double lip_wall_pushed[3], lip_wall_unplaced[NVAR], lip_wall_refill[2], lip_wall_count[2];
 double lip_wall_time(void);
 void lip_restore_wall(double applied_time, Grid *grid);
 void lip_checkpoint(const char *dir, int restore, Grid *grid);

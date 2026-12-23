@@ -2,6 +2,7 @@
  * Reason: as thermal_eos.c -- rhoe(rho,T,Y) and T(rho,rhoe,Y) from the lipsim LTE table with Y = v[TRC];
  * the sound speed uses Gamma1() from pvte_law.c (equilibrium c^2 from table derivatives). */
 #include "lip_glue.h"
+#include "lip_e1.h"
 
 void MakeInternalEnergyTable(void) { lip_init(); }
 void MakeEV_TemperatureTable(void) { lip_init(); }
@@ -15,10 +16,11 @@ double InternalEnergy(double *v, double T)
 
 int GetEV_Temperature(double rhoe, double *v, double *T)
 {
-  if (rhoe < 0.0) return 1;
   lip_init();
+  if (rhoe < 0.0) { if (lip_e1_on()) lip_e1_repair(3, v[RHO] * LIP_RHO_SI); return 1; }
   double rho = v[RHO] * LIP_RHO_SI;
   int s = lip_eos_T_from_e(&lip_eos, rho, rhoe * LIP_PRS_SI / rho, lip_Y(v), T);
+  if (lip_e1_on()) lip_e1_repair(s, rho);
   return (s == 1 || s == 3 || *T < T_CUT_RHOE) ? 1 : 0;
 }
 
