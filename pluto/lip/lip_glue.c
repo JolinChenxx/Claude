@@ -13,6 +13,7 @@
  * transmission I_surf/I_top(t, r) is appended to surftrans_<rank>.txt for the Picard iteration. */
 #include "lip_glue.h"
 #include "lip_sync.h"
+#include "lip_wall_io.h"
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
@@ -559,6 +560,12 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
         double a = kap * dt_SI / (0.5 * dz[0] * dz[0]);       /* J/m^3/K */
         double lo = T < Ts ? T : Ts, hi = T < Ts ? Ts : T, Tn = T;
         double e0 = lip_eos_e(&lip_eos, rho, T, Y);
+        /* Intentional compatibility exception: legacy wall cooling could spend energy already taken by NEC. */
+        double available = fmax(0.0, (rhoe - rhoe_floor) + (ql * dt_SI - dE_rad));
+        double dEw;
+        if (lip_wall_on() && lip_wall_share(rho, T, Y) > 0.0) {   /* temperature jump for molecular air (docs/WALL_JUMP.md) */
+          dEw = lip_wall_cell(i, rho, T, Y, vz, kap, Ts, dt_SI, dz[0], dV, available);
+        } else {
         if (a > 0.0 && hi > lo) {
           int it;
           for (it = 0; it < 60 && hi - lo > 1e-9 * hi; it++) {
@@ -568,10 +575,11 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
           }
           Tn = 0.5 * (lo + hi);
         }
-        double dEw = a * (Ts - Tn);                           /* J/m^3 (= flux at T_n times dt / dz) */
-        /* Intentional compatibility exception: legacy wall cooling could spend energy already taken by NEC. */
-        double available = fmax(0.0, (rhoe - rhoe_floor) + (ql * dt_SI - dE_rad));
+        dEw = a * (Ts - Tn);                                  /* J/m^3 (= flux at T_n times dt / dz) */
+        double trial = dEw;
         dEw = fmax(dEw, -available);
+        if (lip_wall_on()) lip_wall_book_other(i, T, Ts, -dEw * dV, (dEw - trial) * dV);
+        }
         E += dEw;
         B[8] -= dEw * dV;
         lip_sync_book(SYNC_WALL_J, i, -dEw * dV);
@@ -777,6 +785,7 @@ void LipSource(Data *d, double dt, timeStep *Dts, Grid *grid)
   if (pw_pre) lip_check_samples(trans, pw_pre, grid);
   if (lip_gasbins_on()) lip_gasbins_step(trans, pw_pre, grid, dt);
   if (lip_sync_on()) lip_sync_sample(trans, pw_pre, grid, dt);
+  if (lip_wall_on()) lip_wall_bins(grid, dt);
   FreeArray1D(dz); FreeArray1D(al); FreeArray1D(q);
   if (par_any) {
 #ifdef PARALLEL
@@ -829,6 +838,7 @@ void lip_checkpoint(const char *dir, int restore, Grid *grid)
 {
   char path[1024];
   if (restore && lip_sync_on()) { printLog("! lip_sync: a synchronous run cannot be restarted (the target state is not checkpointed)\n"); QUIT_PLUTO(1); }
+  if (restore && lip_wall_on()) { printLog("! lip wall jump: no restart (the heat record is not checkpointed)\n"); QUIT_PLUTO(1); }
   snprintf(path, sizeof path, "%s/lip_restart.%ld.txt", dir, g_stepNumber);
   double applied = lip_wall_time();
   FILE *fp = NULL;

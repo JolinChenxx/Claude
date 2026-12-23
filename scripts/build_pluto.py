@@ -86,6 +86,8 @@ def main(argv=None):
                                  "local_sha256": sha(f), "diff": diff})
     if (a.problem / "lip_sync.c").exists():   # step-synchronous coupling (sockets)
         a.extra_obj += ["lip_sync.o", "lip_sync_io.o", "lip_gasbins.o"]
+    if (a.problem / "lip_wall.c").exists():   # floor temperature jump
+        a.extra_obj += ["lip_wall.o", "lip_wall_io.o"]
     sep = ";" if a.platform == "windows" else ":"
     if a.platform == "windows":
         win = REPO / "third_party/pluto/windows"
