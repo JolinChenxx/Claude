@@ -2687,3 +2687,8 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - **C1 against it15.** Brightness log-RMSE 80-250 ns 0.49 against 0.25; L730/L300 0.005 against 0.204 (experiment 0.107); decay time 111 against 257 ns (experiment 182); shock 0.099 against 0.096. The returned pressure differs by 3% and the transmission by 0.004, so S1 is expected to look closer to C1 than to it15. C1 also differs in compiler, at rounding level.
 - **PLATEAU-1.** Not supported (results/SPATTER_PLATEAU/README.md).
 - Gas heat conduction never acted in the v1x9 runs, so its coefficients were never tested by a result. They are to be verified against published data before S1 is interpreted (astra 1223-H). A correction needs a source and registration.
+
+## 2026-12-23 22:05 +08:00: E1 code in two halves; an old partition defect
+- Target side: branch e1-target (e80fa131), 28 tests pass, one expected failure (PE-branch profile 1.08% against 1%, ruling asked in 1223-I). Depth bisection with a crude one-cell gas misses 5% in one of four settings (PE mass -5.9%): a warning for the registered depth check.
+- Gas side: branch e1-gas (4be5d7e1). With E1 off, three cases stay bitwise equal to 2126881a. Not yet run against the real target server.
+- **Old defect, found by the E1 tests.** When the ring wall lies one cell from an MPI partition boundary, the two ranks compute different fluxes for the shared face, so mass is not conserved there (about 8e-7 of the gas mass in 1.2 ns in a small 3-rank case). It is fixed under E1 only. v1x9, C1 and S0/S1/S2 keep it, since E1-off must stay bitwise equal. The registered mass and energy ledgers (<1%) apply to S1/S2 and must be read with this in mind; the size at 16x1 and 800 ns is to be measured from the archived budgets.
