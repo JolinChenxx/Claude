@@ -7,8 +7,8 @@
 One PLUTO run on 127.0.0.1. Each receipt settles its interval, the ledgers are checked, then the next packet is predicted and
 served; the last interval is settled in the same way and has no successor. The terminal message, sent by the gas after its last
 hydro and RKL update, closes the global balance (section 4 of the E1 specification). Any failed interval is answered with a
-nonzero status, which stops all ranks. Exit code: 0 member checks passed (see also
-releasable and open_gates in the summary), 1 session failed, 2 complete but a registered check failed.
+nonzero status, which stops all ranks. Exit code: 0 member checks passed (gates
+outside one run: open_gates in the summary), 1 session failed, 2 complete but a registered check failed.
 The gas exit code is not on the wire: the launcher must confirm it.
 
 Output (--out):
@@ -42,15 +42,14 @@ from lipsim.target import build as tb
 from lipsim.target import e1_eos, e1_target, e1_wire
 from lipsim.target import model as tm
 
-# gates of the numerical verification that the solver itself does not pass: no run with it may be released, whatever its own checks say
-OPEN_GATES = {"steady ablation with phase explosion, L1 profile error at 64 cells per thermal length":
-              {"value": 0.0108, "limit": 0.01, "verdict": "FAIL", "test": "test_e1_target.py::test_steady_ablation_pe_profile"}}  # num (measured, registered)
+# registered gates outside a single run that are open: no run may be released while one stands, whatever its own checks say
+OPEN_GATES = {}
 PINNED = {"eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",   # specification, section 6
           "opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53"}
 STATE_NS = 1.0   # num (interval of full states)
 KNOT = 2e-9      # num (a knot counts as reached within 1e-9 dt at either end, docs/E1_WIRE.md)
 SAME = 1e-12     # num (text and unit round trips)
-RUNNING = ("target_residual_over_throughput", "mass_identity", "settlement_tail", "courant", "fv_residual")   # must hold after every interval
+RUNNING = ("target_residual_over_throughput", "mass_identity", "settlement_tail", "courant", "fv_residual", "face_residual")   # must hold after every interval
 CSV = ("n", "t_ns", "D_um", "R_um", "T_top_max_K", *e1_target.RECEIPT[:11], "offered_kg", "lag_defect", "residual_over_L", "courant")  # num (index)
 # e1_ledger.csv of protocol version 1 = body of the terminal message, which carries no names (pluto/lip/lip_e1.c)
 TOTALS = tuple("""t_ns E_g_J M_Cu_kg M_g_kg E_g0_J M_Cu0_kg M_g0_kg s_J_kg L_inc_J L_g_J L_esc_J R_g_J R_withheld_J D_kg D_J U_kg U_Cu U_J F_kg F_J
@@ -290,7 +289,7 @@ class Session:
                 self.keep()
             for f in (*self.files.values(), self.csv):
                 f.close()
-            write_json(self.out / "e1_summary.json", {"complete": self.confirmed, "member_checks_passed": rc == 0, "releasable": rc == 0 and not OPEN_GATES,
+            write_json(self.out / "e1_summary.json", {"complete": self.confirmed, "member_checks_passed": rc == 0, 
                        "open_gates": OPEN_GATES, "ended": why, "exit_code": rc,
                        "intervals": self.st.n, "intervals_total": self.N, "segments": self.next_segment,
                        "gas_exit_code": "not known here; the launcher must confirm it", **v})

@@ -244,7 +244,7 @@ def test_full_run(tables, tgt, tmp_path):
     c.c.close()
     rc, s = srv.end()
     print("\n  s per interval", (time.time() - t0) / N, {k: "%.3g / %g" % tuple(v) for k, v in s["checks"].items()}, s["balance"])
-    assert rc == 0 and s["member_checks_passed"] and s["complete"] and not s["releasable"] and all(x["verdict"] == "FAIL" for x in s["open_gates"].values()) and s["ended"] == "complete" and s["intervals"] == N and s["segments"] == 2 * N, s["failed"]
+    assert rc == 0 and s["member_checks_passed"] and s["complete"] and s["open_gates"] == es.OPEN_GATES and s["ended"] == "complete" and s["intervals"] == N and s["segments"] == 2 * N, s["failed"]
     T, out = s["totals"], tmp_path / "out"
     assert min(T[k] for k in ("K_kg", "P_kg", "C_kg", "L_J")) > 0 and T["P_J"] > 0.05 * T["L_J"]
     rows = es.read_rows(out)

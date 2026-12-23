@@ -17,7 +17,7 @@ Table files on both sides must have the same SHA256. `R = k_B/m_Cu`, `p*(T) = p0
 
 | # | field | unit | use on the gas side |
 |---|---|---|---|
-| 0 | `Ts` | K | surface temperature, min(T_top, Tlim) >= T0: Knight, condensation, wall heat |
+| 0 | `Ts` | K | temperature of the surface trace (E1-r1: exact conduction through half a cell), min(T_f, Tlim) >= T0: Knight, condensation, wall heat |
 | 1 | `A` | 1 | absorptance (alpha_k), reflection weighted by overlap area |
 | 2 | `Tlim` | K | boiling limit, thermal state of the PE vapour |
 | 3 | `rho_v` | kg/m3 | table density at p*(Tlim), Y = 1 |

@@ -172,9 +172,9 @@ def test_points_file_and_anchor(tgt):
     # T(H) of the target against the table, plateau included
     T = np.array([300.0, 1000.0, 1357.0, 1400.0, 5000.0, 60000.0])
     H = np.interp(T, E.Tg, E.hg)
-    check("H -> T inversion", rel([tgt.T_top(np.full((1, 1), h))[0] for h in H], T), 1e-9)
+    check("H -> T inversion", rel(tgt.T_of(H), T), 1e-9)
     for h in (tgt.h_sol, tgt.h_sol + 0.5 * E.mat.Lm):
-        assert tgt.T_top(np.full((1, 1), h))[0] == E.mat.Tm
+        assert tgt.T_of([h])[0] == E.mat.Tm
 
 
 def test_out_of_table_is_refused(tgt):
@@ -234,42 +234,51 @@ def reference(t, st, rec, Tlim, i):
                 return H
         raise RuntimeError("reference did not converge")
 
-    def trial(Ts, JP, sup):
-        K = E.knight(Ts, q["p_mean"])
-        JK, bK = (K["J"], K["b"]) if q["p_mean"] < E.psat(Ts) * (1 - 1e-12) else (0.0, 0.0)
-        c = JP == 0 and JK == 0 and not sup
+    kT = np.unique(np.concatenate([[E.T0], mat.Tks, mat.Tkl, [mat.Tm, 1e5]]))
+    kT = kT[kT >= E.T0]
+
+    def K(T):   # integral of k from T0, straight from the tables
+        e = np.append(kT[kT < T], T)
+        mid, w = 0.5 * (e[1:] + e[:-1]), np.diff(e)
+        return float(np.sum(w * np.where(mid < mat.Tm, np.interp(mid, mat.Tks, mat.ks), np.interp(mid, mat.Tkl, mat.kl))))
+
+    def trial(Ts, JP, Hf):
+        k = E.knight(Ts, q["p_mean"])
+        evap = q["p_mean"] < E.psat(Ts) * (1 - 1e-12)
+        JK, bK = (k["J"], k["b"]) if evap else (0.0, 0.0)
+        c = JP == 0 and not evap
         F0 = float(mat.absorptance(Ts)) * qI + qW - JK * (bK - E.s) - JP * (h + 0.5 * (JP / rv) ** 2 - E.s) + c * BC
-        return col(JK + JP - c * jC, F0)
+        j = JK + JP - c * jC
+        H = col(j, F0)
+        return K(np.interp(Hf, E.hg, E.Tg)) - K(np.interp(H[0], E.hg, E.Tg)) - 0.5 * dx[0] * (j * Hf + F0)
 
-    def surf(JP, sup):
-        def phi(Ts):
-            return min(np.interp(trial(Ts, JP, sup)[0], E.hg, E.Tg), Tlim) - Ts
-        T0 = min(float(np.interp(Hold[0], E.hg, E.Tg)), Tlim)
-        f0 = phi(T0)
-        if f0 == 0:
-            return T0
-        nodes = [x for x in mat.Tr if x > T0 and x < Tlim] + [Tlim] if f0 > 0 else [x for x in mat.Tr[::-1] if x < T0] + [E.T0]
-        lo = T0
-        for hi in nodes:
-            fh = phi(hi)
-            if fh == 0:
-                return hi
-            if (fh < 0) == (f0 > 0):
-                return brentq(phi, lo, hi, xtol=1e-11, rtol=1e-14)
-            lo = hi
-        raise RuntimeError("no surface temperature")
-
-    def g(JP, sup=True):
-        Ts = surf(JP, sup)
-        return trial(Ts, JP, sup)[0] - Hlim, Ts
-    g0, Ts = g(0.0, False)
-    if q["p_mean"] >= E.p_b * (1 - 1e-12) or g0 <= 0:
-        return Ts, 0.0, warm[0]
-    gc, Ts = g(rv * a)
-    if gc >= 0:
-        return Ts, rv * a, warm[0]
-    JP = brentq(lambda x: g(x)[0], 0.0, rv * a, xtol=1e-9, rtol=1e-14)
-    return g(JP)[1], JP, warm[0]
+    def up(Hf):
+        return trial(min(np.interp(Hf, E.hg, E.Tg), Tlim), 0.0, Hf)
+    H0, hi = st.Hf[i], None
+    f0 = up(H0) if H0 < Hlim else 1.0
+    knots = sorted({float(E.H_l(x)) for x in mat.Tr if E.T0 < x < Tlim} | {t.h_sol, t.h_sol + mat.Lm, 0.0, Hlim})
+    if f0 != 0:   # nearest solution seen from the saved trace, J_P = 0
+        way = [x for x in knots if x > H0] if f0 < 0 else [x for x in knots[::-1] if x < min(H0, Hlim)]
+        lo = min(H0, Hlim)
+        if f0 > 0 and H0 >= Hlim and up(Hlim) < 0:
+            way = []
+        for x in way:
+            if (up(x) >= 0) == (f0 < 0):
+                H0 = hi = brentq(up, lo, x, xtol=1e-9, rtol=1e-15)
+                break
+            lo = x
+    if f0 == 0 or hi is not None:
+        up(H0)
+        return min(np.interp(H0, E.hg, E.Tg), Tlim), 0.0, warm[0], H0
+    J = 0.0
+    if q["p_mean"] < E.p_b * (1 - 1e-12):
+        J = rv * a
+        if trial(Tlim, J, Hlim) > 0:
+            J = brentq(lambda x: trial(Tlim, x, Hlim), 1e-300, J, xtol=1e-9, rtol=1e-14)
+            trial(Tlim, J, Hlim)
+            return Tlim, J, warm[0], Hlim
+    H0 = brentq(lambda x: trial(Tlim, J, x), Hlim, 1e8, xtol=1e-9, rtol=1e-15)
+    return Tlim, J, warm[0], H0
 
 
 def test_kernel_against_plain_python(tgt, run):
@@ -281,28 +290,32 @@ def test_kernel_against_plain_python(tgt, run):
             want[b].append((n, i))
     pick = [(n, i) for v in want.values() for n, i in v[:: max(len(v) // 9, 1)][:9]]
     pick += [(n, i) for i in (0, 4, 9) for n in range(1, len(keep)) if (keep[n][0].H[i, 0] < tgt.h_sol) != (keep[n][2].H[i, 0] < tgt.h_sol)][:6]  # melting, condensate on
-    eT = eJ = eH = 0.0
+    pick += [(n, i) for i in (0, 4, 7) for n in range(1, len(keep)) if keep[n][2].evals[i, 0] > 1][::3]   # several solutions, one continuation
+    eT = eJ = eH = eF = 0.0
     for n, i in pick:
         old, _, pk, _ = keep[n]
-        Ts, JP, H = reference(tgt, old, keep[n - 1][1], float(pk.Tlim[i]), i)
+        Ts, JP, H, Hf = reference(tgt, old, keep[n - 1][1], float(pk.Tlim[i]), i)
         eT, eH = max(eT, abs(Ts / pk.Ts[i] - 1)), max(eH, float(np.abs(H - pk.H[i]).max() / H.max()))
+        eF = max(eF, abs(Hf / pk.Hf[i] - 1))
         eJ = max(eJ, abs(JP - pk.J_P[i]) / (pk.rho_v[i] * pk.a[i]))
     print(f"\n  branches {[len(v) for v in want.values()]}, compared {len(pick)}", end="")
     assert all(want[b] for b in range(4)) and any(keep[n][2].prov[R["C_kg"], i] > 0 for n, i in pick)
     check("kernel against plain Python, Ts", eT, 1e-9)
     check("kernel against plain Python, J_P / capacity", eJ, 1e-9)
     check("kernel against plain Python, H", eH, 1e-9)
+    check("kernel against plain Python, trace", eF, 1e-9)
 
 
 def test_residuals_roots_and_ledger(tgt, run):
     keep, rows, st = run
     check("largest local FV residual, predictor and settlement", st.peak["fv"], 1e-9)
+    check("largest surface residual, predictor and settlement", st.peak["face"], 1e-9)
     root = 0.0
     for old, rec, pk, new in keep:
         on = pk.branch == 1
         if on.any():
             Hl = tgt.eos.H_l(pk.Tlim)
-            root = max(root, float((np.abs(pk.H[:, 0] - Hl) / Hl)[on].max()))
+            root = max(root, float((np.abs(pk.Hf - Hl) / Hl)[on].max()))
             assert np.all((pk.J_P[on] > 0) & (pk.J_P[on] < (pk.rho_v * pk.a)[on]))
     check("active PE root / H_l(Tlim)", root, 1e-9)
     f = tgt.finish(st)
@@ -327,6 +340,7 @@ def test_settle_starts_from_the_saved_state(tgt, run):
     b, row = tgt.settle(old, rec, pk)
     assert np.array_equal(a.H, b.H) and np.array_equal(a.H, new.H) and np.array_equal(old.H, H)
     check("settled with the offer against the predictor, H", float(np.abs(a.H - pk.H).max() / a.H.max()), 1e-9)
+    check("settled with the offer against the predictor, trace", rel(a.Hf, pk.Hf), 1e-9)
     check("settled amounts beyond the offer / offer", float(np.abs(row["settled"]).sum() / np.abs(pk.prov[:11]).sum()), 1e-10)
 
 
@@ -410,20 +424,53 @@ def steady(n, Hinf, pe):
 def test_steady_ablation(name, Hinf, pe):
     e = np.array([steady(n, Hinf, pe) for n in (16, 32, 64)])
     order = np.log2(e[1, 0] / e[2, 0])
-    print(f"\n  {name}: L1 profile errors {e[:, 0]}, depth/mass errors {e[:, 1]}", end="")
+    print(f"\n  {name}: L1 profile errors {e[:, 0]}, depth/mass errors {e[:, 1]}, order {order:.3f}", end="")
     check(f"{name}: energy ledger", e[:, 2].max(), 1e-9)
     check(f"{name}: 0.9 - observed order", 0.9 - order, 1e-12)
-    if pe:   # the specification names the integrated mass for this branch; its profile error: next test
+    check(f"{name}: L1 profile error, finest", e[2, 0], 0.01)
+    if pe:
         check(f"{name}: integrated mass, finest", e[2, 1], 0.01)
     else:
         check(f"{name}: depth", e[:, 1].max(), 1e-9)
-        check(f"{name}: L1 profile error, finest", e[2, 0], 0.01)
 
 
-@pytest.mark.xfail(strict=True, reason="REGISTERED FAILURE, 1.08% against 1% (review 1223-I): E1 is not released; e1_server.OPEN_GATES. "
-                   "The registered condition holds the first cell mean, not the surface, at Tlim: half a cell, dx/(2 lambda) = 0.78%")
-def test_steady_ablation_pe_profile():
-    check("PE branch: L1 profile error, finest", steady(64, 0.0, True)[0], 0.01)
+def through(n):
+    """PE branch through predict and settle: absorbed light alone drives it, Knight and deposition are off at p = p*(Tlim)."""
+    t0 = make(ConstMat(), nr=2)
+    E, Tl = t0.eos, t0.mat.T_cap
+    rv, h, a = E.pe_state(Tl)
+    j = 0.3 * rv * a
+    lam, b = 200.0 / (j * 495.0), h + 0.5 * (j / rv) ** 2 - E.s
+    t = make(ConstMat(), nr=2, dz=np.full(10 * n, lam / n))
+    dt = 0.5 * t.mat.rho * t.dz[0] / j
+    x = np.concatenate([[0], np.cumsum(t.dz)]) / lam
+    Hs = float(E.H_l(Tl))
+    exact = Hs * (np.exp(-x[:-1]) - np.exp(-x[1:])) * n
+    st = t.initial()
+    st.H, st.Hf, st.n, st.t = np.tile(exact, (2, 1)), np.full(2, Hs), 1, 0.0
+    q = j * b
+    t.pulse_mean = lambda *_: np.full(2, q / float(t.mat.absorptance(Tl)))
+    e0, last = energy(t, st), np.zeros((14, 2))
+    last[[R["open_m2s"], R["p_mean"], R["trans_mean"]]] = [t.A * dt, [E.psat(Tl)] * 2, [1.0] * 2]
+    for _ in range(2 * n):
+        pk = t.predict(st, et.Feedback(t.A, last), st.t, dt)
+        assert np.all(pk.branch == 1) and np.all(pk.prov[[R["K_kg"], R["C_kg"]]] == 0) and np.allclose(pk.Tlim, Tl, rtol=1e-12)
+        last = pk.prov.copy()
+        st, _ = t.settle(st, last, pk)
+    paid = st.cum["P_J"] - E.s * st.cum["P_kg"]
+    led = np.abs(energy(t, st) - e0 + paid - st.cum["L_J"]).max() / st.cum["L_J"].max()
+    return np.abs(st.H - exact).sum() / (2 * exact.sum()), rel(st.cum["P_kg"], j * t.A * dt * 2 * n), led, rel(st.cum["L_J"], q * t.A * dt * 2 * n)
+
+
+def test_steady_ablation_with_solved_rate_through_the_interface():
+    e = np.array([through(n) for n in (16, 32, 64)])
+    order = np.log2(e[1, 0] / e[2, 0])
+    print(f"\n  through predict and settle: L1 {e[:, 0]}, mass {e[:, 1]}, order {order:.3f}", end="")
+    check("forcing as prescribed", e[:, 3].max(), 1e-9)
+    check("energy ledger", e[:, 2].max(), 1e-9)
+    check("0.9 - observed order", 0.9 - order, 1e-12)
+    check("L1 profile error, finest", e[2, 0], 0.01)
+    check("integrated mass, finest", e[2, 1], 0.01)
 
 
 def test_steady_ablation_through_the_interface():
@@ -448,7 +495,7 @@ def test_steady_ablation_through_the_interface():
         rec = np.zeros((14, 2))
         rec[[R["K_kg"], R["K_J"], R["L_J"], R["open_m2s"], R["p_mean"]]] = [j * t.A * dt, j * b * t.A * dt, q * t.A * dt, t.A * dt, [1e5] * 2]
         pk = et.Packet(st.t, dt, st.n, np.stack([np.full(2, v) for v in (Tl, 0.1, Tl, rv, h, a, 0.0)]), 0.0, 0.0, 0 * rec, np.zeros(2, int),
-                       np.ones(2, bool), st.H, 0.0, None, 0.0)
+                       np.ones(2, bool), st.H, st.Hf, 0.0, 0.0, None, 0.0)
         st, _ = t.settle(st, rec, pk)
     check("depth", rel(st.d, lam), 1e-9)
     check("energy ledger", float(np.abs(energy(t, st) - e0).max() / (q * t.A * dt * 2 * n).max()), 1e-9)
@@ -501,6 +548,7 @@ def hot(t, H0, depth=1e-6):
     """A state of the full target with a uniform hot surface layer."""
     st = t.initial()
     st.H = np.where(t.zface[:-1] < depth, H0, 0.0) * np.ones((24, 1))
+    st.Hf = st.H[:, 0].copy()
     return st
 
 
@@ -524,10 +572,10 @@ def test_cap_veto_sealed_and_partial():
     st = at(hot(t, 1.01 * Hl))
     pk = t.predict(st, feedback(t, 1.5e8), 0.0, DT)
     assert np.all(pk.branch == 1) and np.all(pk.J_P > 0)
-    check("open: T_top at the limit", float(np.abs(pk.H[:, 0] / Hl - 1).max()), 1e-9)
+    check("open: surface at the limit", float(np.abs(pk.Hf / Hl - 1).max()), 1e-9)
     # sonic cap
     big = t.predict(at(hot(t, 2 * Hl)), feedback(t, 1.5e8), 0.0, DT)
-    assert np.all(big.branch == 2) and np.all(big.H[:, 0] > Hl) and np.all(big.Ts == E.mat.T_cap)
+    assert np.all(big.branch == 2) and np.all(big.Hf > Hl) and np.all(big.Ts == E.mat.T_cap)
     check("sonic cap", rel(big.J_P, big.rho_v * big.a), 1e-15)
     # veto at p_b, not just below it; equality p = p*(Tlim) below p_b is no veto
     Hb = float(E.H_l(E.mat.T_lim_max))
@@ -594,7 +642,7 @@ def test_simultaneous_channels_lag_and_records():
     pk = t.predict(st, feedback(t, 1.5e8), 0.0, DT)
     same, _ = t.settle(st, pk.prov, pk)
     check("lag check with the offer taken", float(same.cum["lag_J"].sum() / same.cum["P_J"].sum()), 1e-9)
-    assert np.all(same.cum["overdraw_J"] == 0)
+    assert np.all(same.cum["overdraw_m2s"] == 0)
 
     def mod(sP, sK, W=-2.0):
         r = pk.prov.copy()
@@ -610,9 +658,9 @@ def test_simultaneous_channels_lag_and_records():
     into = r[10] + r[9] - (r[1] - s * r[0]) - (r[4] - s * r[3]) + r[7] - s * r[6]
     check("three channels: energy", rel(energy(t, half) - energy(t, st), into), 1e-9)
     check("three channels: mass", rel(half.d * t.mat.rho * t.A, r[0] + r[3] - r[6]), 1e-9)
-    assert np.all(half.excess > 0) and np.all(half.cum["excess_unsat_J"] > 0) and np.all(half.cum["lag_J"] > 0)
+    assert np.all(half.excess > 0) and np.all(half.cum["unsat_m2s"] > 0) and np.all(half.cum["lag_J"] > 0)
     over, _ = t.settle(st, mod(1.0, 1.0, -100.0), pk)
-    assert np.all(over.cum["overdraw_J"] > 0)
+    assert np.all(over.cum["overdraw_m2s"] > 0)
     f = t.finish(half)
     assert "lag_defect" in f["failed"]   # a failed lag check fails the member
 
@@ -665,24 +713,288 @@ def test_condensation_switch_without_solution_is_refused():
     Tl = 7300.0
     st = at(hot(t, float(t.eos.H_l(Tl - 1.0))))
     fb = feedback(t, t.eos.psat(Tl), C_kg=1e-3 * t.A, C_J=1e-3 * 9e6 * t.A)
-    with pytest.raises(et.E1Error, match="condensation switch"):
+    with pytest.raises(et.E1Error, match="exclude each other"):
         t.predict(st, fb, 0.0, DT)
 
 
+# ------------------------------------------------------------------------------------- surface trace and branch guards
+def test_column_solver_on_hard_states(tgt):
+    """Random melting profiles, both signs of the mass flux up to 0.9 cell per step, any start: converged, or an error with more than
+    5000 K between two cells, where the slope of k makes the equations lose their monotony."""
+    rng, worst, its, far = np.random.default_rng(3), 0.0, [], []
+    for k in range(3000):
+        dz = np.repeat(tgt.dz / 2, 2) if k % 2 else tgt.dz
+        x = np.cumsum(dz) - dz
+        Hold = float(tgt.eos.H_l(rng.uniform(1300, 6000))) * np.exp(-x / 10 ** rng.uniform(-7, -5))
+        if k % 3 == 0:
+            Hold = np.clip(Hold + rng.normal(0, 3e4, len(x)), 0, None)     # rough
+        dt = DT * 10 ** rng.uniform(-1, 1)
+        j = rng.uniform(-0.9, 0.9) * tgt.mat.rho * dz[0] / dt
+        F0 = rng.uniform(-1, 1) * 10 ** rng.uniform(9, 13) - j * Hold[0]
+        W = np.zeros((11, len(dz) + 1))
+        start = Hold.copy() if k % 4 else rng.uniform(0, 3e6, len(x))
+        H = start.copy()
+        try:
+            its.append(et.column(tgt.m, H, Hold, Hold >= tgt.h_sol, dz, dt, j, F0, 0.0, W))
+        except ValueError:
+            far.append(np.abs(np.diff(W[0, :len(dz)])).max())
+            continue
+        if H.min() >= 0:
+            worst = max(worst, et.fv_residual(tgt.m, H, Hold, Hold >= tgt.h_sol, dz, dt, j, F0, 0.0, W))
+    print(f"\n  iterations: mean {np.mean(its):.1f}, max {max(its)}; not converged {len(far)} of 3000, jumps from {min(far, default=0):.0f} K", end="")
+    assert min(far, default=9e9) > 5000 and len(far) < 30
+    check("largest cell residual", worst, 1e-9)
+
+
+def test_face_closure(tgt):
+    """Half-cell conduction alone: profiles whose surface value is known, both signs, melting inside the half cell, plateau."""
+    m, E, dl = tgt.m, tgt.eos, 1e-6
+    ks = lambda T: np.interp(T, tgt.mat.Tks, tgt.mat.ks)   # noqa: E731
+    con = make(ConstMat())
+    for q in (3e7, -3e7):   # linear profile, k = 200: T_f = T_1 + q dl / k
+        Hf = et.face(con.m, float(con.eos.H_l(1000.0)), 0.0, q, dl)
+        check("constant k, linear profile", rel(np.interp(Hf, con.eos.hg, con.eos.Tg), 1000.0 + q * dl / 200.0), 1e-12)
+    Tm, T1, Tf = tgt.mat.Tm, 1250.0, 1700.0   # solid and liquid in series
+    z = np.linspace(T1, 1357.0, 100001)
+    solid = np.trapezoid(ks(z), z) + 330.0 * (Tm - 1357.0)
+    kl = lambda T: np.interp(T, tgt.mat.Tkl, tgt.mat.kl)   # noqa: E731
+    q = (solid + 0.5 * (kl(Tm) + kl(Tf)) * (Tf - Tm)) / dl
+    check("series profile through the melting point", rel(np.interp(et.face(m, float(E.H_l(T1)), 0.0, q, dl), E.hg, E.Tg), Tf), 1e-9)
+    check("the same with the opposite sign", rel(np.interp(et.face(m, float(E.H_l(Tf)), 0.0, -q, dl), E.hg, E.Tg), T1), 1e-9)
+    # plateau: a deposit fixes the molten fraction of the trace; without mass flux it is a label taken from the cell
+    hs, Lm, H1 = tgt.h_sol, tgt.mat.Lm, float(E.H_l(1300.0))
+    q0 = et._kint(m, 1300.0 - E.T0, Tm - E.T0) / dl
+    for fr in (0.0, 0.25, 1.0):
+        check("plateau with deposit", rel(et.face(m, H1, -10.0, q0 + 10.0 * (hs + fr * Lm), dl), hs + fr * Lm), 1e-9)
+    H1 = hs + 0.3 * Lm
+    assert et.face(m, H1, 0.0, 0.0, dl) == H1 and et.face(m, hs, 0.0, 0.0, dl) == hs
+    with pytest.raises(ValueError, match="three surface traces"):
+        et.face(m, float(E.H_l(1300.0)), 10.0, q0 - 10.0 * (hs + 0.5 * Lm), dl)
+    for j in (30.0, -30.0):   # uniform state carried through the surface
+        for H0 in (2e5, hs + 0.4 * Lm if j < 0 else 3e5, 2e6):
+            check("uniform advection: trace = cell", rel(et.face(m, H0, j, -j * H0, dl), H0), 1e-9)
+    with pytest.raises(ValueError, match="below T0"):
+        et.face(m, 1e3, 0.0, -1e10, dl)
+    with pytest.raises(ValueError, match="not unique"):
+        et.face(m, 1e6, 1e6, 0.0, 1e-6)
+
+
+def ring(t, **kw):
+    """Inputs of a ring for the kernel: a limit from the pressure unless given."""
+    p = kw.pop("p", 1e5)
+    Tl = kw.pop("Tlim", float(t.eos.Tlim(p)))
+    rv, h, a = t.eos.pe_state(Tl)
+    d = dict(qI=0.0, f=1.0, p=p, qW=0.0, jC=0.0, BC=0.0, Tlim=Tl, rv=rv, h=h, a=a, Hl=float(t.eos.H_l(Tl)), blocked=p >= t.eos.p_b, j0=0.0, F0=0.0, fixed=False)
+    return et.Ring(**{**d, **kw})
+
+
+def solve(t, r, Hold, Hfold=0.0):
+    H, W = Hold.copy(), t._work()
+    return (*et.solve_ring(t.m, t.eos.tab, t.eos.sat, t.eos.s, r, H, Hold, Hold >= t.h_sol, t.dz, DT, Hfold, t._gain(DT), W), H)
+
+
+def oracle(t, r, Hold, n=1500):
+    """All sign changes of the residual along the path by brute force: (kind, side, unknown). Jumps at the condensation switch are none."""
+    H, W, liq, thl, cap = Hold.copy(), t._work(), Hold >= t.h_sol, r.Tlim - t.eos.T0, r.rv * r.a
+    f = lambda kind, side, x, up=True: et._res(t.m, t.eos.tab, t.eos.sat, t.eos.s, r, H, Hold, liq, t.dz, DT, W, kind, side, x, up)   # noqa: E731
+    out, thm = [], t.mat.Tm - t.eos.T0
+    if not r.fixed:
+        knots = np.unique(np.concatenate([np.linspace(0, thl, n), np.linspace(1356.9, 1357.1, 101) - t.eos.T0, [thm]]))
+        evap = np.array([r.p < t.eos.psat(t.eos.T0 + x) * (1 - 1e-12) for x in knots])
+        for side in ((0, 1) if r.jC > 0 else (1,)):
+            x = knots[evap == bool(side)] if r.jC > 0 else knots
+            prev = None
+            for y in x:
+                for up in (False, True) if y == thm else (True,):
+                    v = f(et.TF, side, y, up)
+                    if prev is not None and prev[1] * v < 0:
+                        out.append((et.MELT if y == thm and up else et.TF, side, 0.5 * (prev[0] + y)))
+                    prev = (y, v)
+    if r.f > 0 and not r.blocked:
+        x = np.linspace(0, cap, 300)
+        v = [f(et.JP_, 1, y) for y in x]
+        out += [(et.JP_, 1, 0.5 * (x[i] + x[i + 1])) for i in range(len(x) - 1) if v[i] * v[i + 1] < 0]
+        if v[-1] < 0:
+            out.append((et.HOT, 1, cap))
+    else:
+        side = 0 if r.jC > 0 and r.p >= t.eos.psat(r.Tlim) * (1 - 1e-12) else 1
+        if f(et.JP_, side, 0.0) < 0:
+            out.append((et.HOT, side, 0.0))
+    return out
+
+
+def profile(t, rng):
+    """Random saved cell means: diffusive, uniform, or superheated below the surface."""
+    x = t.zface[:-1]
+    H = float(t.eos.H_l(rng.choice([400.0, 1340.0, 1356.0, 1358.5, 3000.0, 7000.0, 9000.0]))) * np.exp(-x / 10 ** rng.uniform(-7, -5.5))
+    return H + (10 ** rng.uniform(5.5, 7.3) * np.exp(-((x - 1e-7) / 1e-7) ** 2) if rng.random() < 0.25 else 0.0)
+
+
+def test_random_rings_against_brute_force(tgt):
+    """The number of solutions, the condensation switch and the solution taken, for inputs far beyond the runs."""
+    rng, seen, taken = np.random.default_rng(1), {}, 0
+    for k in range(400):
+        Hold = profile(tgt, rng)
+        p = 10 ** rng.uniform(4.5, 8.75)
+        jC = 10 ** rng.uniform(-1, 3) if rng.random() < 0.4 else 0.0
+        if k % 4 == 1:      # close to melting under light
+            Hold, p, jC = float(tgt.eos.H_l(rng.uniform(1000, 1360))) * np.exp(-tgt.zface[:-1] / 1e-6), 1e5, jC if rng.random() < 0.2 else 0.0
+        elif k % 4 == 2:    # evaporation starts near the present temperature, strong condensate
+            p, jC = min(max(tgt.eos.psat(float(tgt.T_of(Hold[:1])[0]) + rng.uniform(-300, 100)), 3e4), 5.6e8), 10 ** rng.uniform(4, 6)
+        fixed = rng.random() < 0.2
+        r = ring(tgt, p=p, qI=0.0 if rng.random() < 0.1 else 10 ** rng.uniform(12, 14) if k % 4 == 1 else 10 ** rng.uniform(10, 14), qW=rng.uniform(-1, 1) * 10 ** rng.uniform(8, 12.5), jC=0.0 if fixed else jC,
+                 BC=0.0 if fixed else jC * rng.uniform(0 if k % 8 == 2 else 5.5e6, 9e6), f=rng.choice([1.0, 0.3]), fixed=bool(fixed), F0=rng.uniform(-1, 5) * 1e12 if fixed else 0.0)
+        want = oracle(tgt, r, Hold)
+        try:
+            Tf, Hf, J, side, br, n, H = solve(tgt, r, Hold, Hold[0])
+        except ValueError as e:
+            what = str(e)
+            sides = {w[1] for w in want}
+            assert ("exclude each other" in what and not want) or ("below T0" in what and not want) or ("both sides" in what and sides == {0, 1}) \
+                or ("no unique continuation" in what and len(want) > 1) or "unresolved" in what or "three surface traces" in what, (what, want, r)
+            seen[what[4:30]] = seen.get(what[4:30], 0) + 1
+            continue
+        if r.fixed:
+            want = [w for w in want if w[2] > 0]
+            assert len(want) == (J > 0) and (not want or abs(J - want[0][2]) <= r.rv * r.a / 299 or J == want[0][2]), (J, want, r)
+        else:
+            assert n == len(want), (n, want, r)
+            x = J if br in (1, 2) else Hf if Hf > r.Hl else Tf - tgt.eos.T0
+            assert min(abs(x - w[2]) / (r.rv * r.a if w[0] in (2, 3) and J > 0 else r.Tlim) for w in want) < 5e-3 or br == 3 or Tf == tgt.mat.Tm, (x, want, r)
+        taken += 1
+        seen[n] = seen.get(n, 0) + 1
+    print("\n ", seen, end="")
+    assert taken > 250 and seen.get(3, 0) > 5 and any('no surface' in str(x) for x in seen)   # both sides at once: next but one test
+
+
+def test_several_solutions_and_their_continuation(tgt):
+    """The absorptance rises 0.01 K wide below Tm: solid and liquid solutions of one step, and the unstable one between them."""
+    Hold = float(tgt.eos.H_l(1300.0)) * np.exp(-tgt.zface[:-1] / 1e-6)
+    count = lambda q: len(oracle(tgt, ring(tgt, qI=q), Hold, 300))   # noqa: E731
+    q = np.geomspace(1e12, 1e14, 60)
+    n = [count(x) for x in q]
+    three = [x for x, k in zip(q, n) if k == 3]
+    assert set(n) == {1, 3} and three
+    r = ring(tgt, qI=three[len(three) // 2])
+    cold, hot_ = solve(tgt, r, Hold, Hold[0]), solve(tgt, r, Hold, float(tgt.eos.H_l(2500.0)))
+    assert cold[5] == hot_[5] == 3 and cold[0] < 1357.0 and hot_[0] > tgt.mat.Tm
+    with pytest.raises(ValueError, match="no unique continuation"):   # saved trace inside the reversed stretch
+        solve(tgt, r, Hold, float(tgt.eos.H_l(1357.005)))
+    # turning point: the number of solutions changes from 3 to 1; next to it the solution is right or refused, never another one
+    lo, hi = three[-1], q[list(q).index(three[-1]) + 1]
+    for _ in range(45):
+        mid = 0.5 * (lo + hi)
+        try:
+            k = solve(tgt, ring(tgt, qI=mid), Hold, Hold[0])
+        except ValueError:
+            break
+        lo, hi = (mid, hi) if k[0] < 1357.0 else (lo, mid)
+    for x in (lo * (1 - 1e-7), hi * (1 + 1e-7)):
+        got, w = solve(tgt, ring(tgt, qI=x), Hold, Hold[0]), oracle(tgt, ring(tgt, qI=x), Hold)
+        assert (got[0] < 1357.0) == (x < lo) and got[5] in (len(w), 3)
+    check("turning point located", hi / lo - 1, 1e-6)
+
+
+def test_equality_and_capacity(tgt):
+    """A limit reached exactly at zero rate, and exactly at capacity, is one solution; above capacity no interior one is reported."""
+    Hold = 1.001 * float(tgt.eos.H_l(7300.0)) * np.exp(-tgt.zface[:-1] / 1e-6)
+    r0 = ring(tgt, p=2.5e8, f=1.0)
+    H, W, liq = Hold.copy(), tgt._work(), Hold >= tgt.h_sol
+
+    def f(q, J):
+        return et._res(tgt.m, tgt.eos.tab, tgt.eos.sat, tgt.eos.s, r0._replace(qW=q), H, Hold, liq, tgt.dz, DT, W, et.JP_, 1, J, True)
+    cap = r0.rv * r0.a
+    for J, lower, upper in ((0.0, 0, 1), (cap, 1, 2)):
+        q = brentq(lambda x: f(x, J), -1e14, 1e14, xtol=1e-3, rtol=1e-15)
+        for e, br in ((-1e-8, lower), (0.0, None), (1e-8, upper)):
+            got = solve(tgt, r0._replace(qW=q + e * 1e13), Hold, Hold[0])
+            assert got[5] == 1 and (br is None or got[4] == br), (J, e, got[:6])
+            check("surface at the limit", abs(got[1] / r0.Hl - 1), 1e-6)
+            check("rate next to the end of its range", abs(got[2] - J) / cap, 1e-5)
+    # the limit pressure itself: p = p*(Tlim) below p_b, a condensate is on up to Tlim and off for any positive rate
+    r = ring(tgt, p=2.5e8, jC=50.0, BC=50.0 * 8e6, qW=2e12)
+    got = solve(tgt, r, Hold, Hold[0])
+    assert got[4] == 1 and got[3] == 1 and got[5] == 1
+
+
+def test_switch_with_two_or_no_solutions(tgt):
+    """Condensation and evaporation exclude each other: a condensate that heats leaves a gap, one that cools gives two answers."""
+    Hold = float(tgt.eos.H_l(5000.0)) * np.exp(-tgt.zface[:-1] / 1e-6)
+    base = solve(tgt, ring(tgt, p=3e8), Hold, Hold[0])[0]
+    r = ring(tgt, p=tgt.eos.psat(base), qW=0.0)
+    with pytest.raises(ValueError, match="exclude each other"):
+        solve(tgt, r._replace(p=tgt.eos.psat(base + 1.0), jC=1e5, BC=1e5 * 9e6), Hold, Hold[0])
+    with pytest.raises(ValueError, match="both sides"):
+        solve(tgt, r._replace(p=tgt.eos.psat(base - 0.5), jC=1e5, BC=0.0), Hold, Hold[0])
+
+
+def test_blocked_storage_reopening_during_condensation(tgt):
+    """Energy stored under a pressure block, then a drop of the pressure while condensate and a reversed wall heat are predicted: a
+    solution of one side or a refusal; what is stored is never paid twice."""
+    t, seen = make(), {}
+
+    def heat(rec, pk):
+        rec[R["L_J"]] = 80.0 * t.A
+        return rec
+    hold, _ = drive(t, 500, 4e8, change=heat)
+    assert np.all(hold.excess > 0) and np.all(hold.Hf > hold.Hlim)
+    for p in (3.99e8, 3e8, 2e8, 1e8, 1e7, 1e5):
+        for m, W in ((1e-7, 5.0), (1e-6, -5.0), (1e-5, -100.0), (1e-5, 100.0)):
+            fb = feedback(t, p, C_kg=m * t.A, C_J=m * 3e6 * t.A, W_J=W * t.A)
+            try:
+                pk = t.predict(hold, fb, hold.t, DT)
+            except et.E1Error as e:
+                seen["refused"] = seen.get("refused", 0) + 1
+                assert e.state["ring"] == 0 and len(e.state["H_saved"]) == len(t.dz)
+                continue
+            assert np.all((pk.prov[R["C_kg"]] == 0) | ((pk.prov[R["K_kg"]] == 0) & (pk.prov[R["P_kg"]] == 0)))
+            st, row = t.settle(hold, pk.prov, pk)
+            G = et.shifted(pk.prov, t.eos.s)
+            check("energy", rel(energy(t, st) - energy(t, hold), G[7] + G[6] - G[1] - G[3] + G[5]), 1e-8)
+            check("excess: threshold and storage add up", float(np.abs(row["excess_reclass_J_m2"] + row["excess_change_J_m2"] - (st.excess - hold.excess)).max() / hold.excess.max()), 1e-12)
+            assert np.all(row["excess_reclass_J_m2"] >= 0) and (p > 3.9e8 or np.any(row["excess_reclass_J_m2"] > 0) or np.all(pk.Tlim == hold.Hlim))
+            check("first cell: storage = F_0 - F_3/2", rel(row["F0_J_m2"] - row["F32_J_m2"], t.mat.rho * t.dz[0] * (st.H[:, 0] - hold.H[:, 0])), 1e-6)
+            for b in pk.branch:
+                seen[int(b)] = seen.get(int(b), 0) + 1
+    print("\n ", seen, end="")
+    assert seen.get(1, 0) + seen.get(2, 0) > 0
+
+
+def test_phase_lag_is_first_order():
+    """R1: the interior conductivity table follows the saved phase. Through both ends of the plateau, up and down, the error falls with dt."""
+    t = make()
+
+    def end(n):
+        T, H, Hf, W, liq = 20e-9, np.zeros(len(t.dz)), [], t._work(), None
+        dt, crossed = T / n, set()
+        for i in range(n):
+            q = 6e11 if (i + 0.5) * dt < 0.5 * T else -1.5e11
+            old = H.copy()
+            liq = old >= t.h_sol
+            crossed |= {(bool(liq[0]), bool(old[0] >= t.h_sol + t.mat.Lm))}
+            et.column(t.m, H, old, liq, t.dz, dt, 0.0, q, 0.0, W)
+        return H, crossed
+    H = [end(n) for n in (200, 400, 800, 6400)]
+    assert H[2][1] == {(False, False), (True, False), (True, True)} and H[2][0][0] < t.h_sol
+    e = np.array([np.abs((h - H[3][0]) * t.dz).sum() / np.abs(H[3][0] * t.dz).sum() for h, _ in H[:3]])
+    print(f"\n  L1 error of the stored energy at 0.1, 0.05, 0.025 ns: {e}, orders {np.log2(e[:-1] / e[1:])}", end="")
+    check("0.7 - order of the last halving", 0.7 - np.log2(e[1] / e[2]), 1e-12)
+
+
 def test_limits_are_kernel_arguments(monkeypatch):
-    """No disk cache, no module limit inside a compiled function; a limit changed from outside does not outlive its target."""
+    """No disk cache, no module limit inside a compiled function; a tolerance changed from outside does not outlive its target."""
     kernels = [f for mod in (ee, et) for f in vars(mod).values() if hasattr(f, "py_func")]
     assert len(kernels) > 15
     for f in kernels:
         assert type(f._cache).__name__ == "NullCache" and not {"TOL", "LIMIT"} & set(f.py_func.__code__.co_names)
     t = make(E=0.0)
-    st = at(hot(t, float(t.eos.H_l(5000.0))))
-    fb = feedback(t, t.eos.psat(5002.0), C_kg=1e-3 * t.A, C_J=1e-3 * 9e6 * t.A)
-    monkeypatch.setattr(et, "LIMIT", 1.0)
-    make(E=0.0).predict(st, fb, 0.0, DT)   # accepts the missing root
-    monkeypatch.undo()
-    with pytest.raises(et.E1Error, match="exclude each other"):
+    st, fb = at(hot(t, 1.01 * float(t.eos.H_l(t.mat.T_cap)))), feedback(t, 1.5e8)
+    J = t.predict(st, fb, 0.0, DT).J_P
+    monkeypatch.setattr(et, "TOL", 1e-4)
+    with pytest.raises(et.E1Error, match="no solution|residual"):   # a coarse root is caught by the registered limit
         make(E=0.0).predict(st, fb, 0.0, DT)
+    monkeypatch.undo()
+    assert np.array_equal(make(E=0.0).predict(st, fb, 0.0, DT).J_P, J)
 
 
 def test_time_per_interval(tgt, run):

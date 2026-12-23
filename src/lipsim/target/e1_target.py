@@ -133,20 +133,10 @@ def _faces(m, H, liq, dx, j, Hdeep, T, sl, g, Fc, Fa, dL, dR):
 def column(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
     """Backward-Euler step of one column at given net mass flux and surface flux; H holds the start value and the result.
     Newton on the piecewise linear H(T); returns the iterations. Rows are monotone, so the solution is unique at fixed k."""
-    nz = len(H)
-    T, sl, g, Fc, Fa, dL, dR, cp, d, X = W[0], W[1], W[2], W[3], W[4], W[5], W[6], W[7], W[8], W[10]  # num (index)
-    step, norm0 = 1.0, np.inf
-    for it in range(1, 201):  # num
+    nz, hs, hl = len(H), m.hg[m.im], m.hg[m.im + 1]
+    T, sl, g, Fc, Fa, dL, dR, cp, d = W[0], W[1], W[2], W[3], W[4], W[5], W[6], W[7], W[8]  # num (index)
+    for it in range(1, 201 + 4 * nz):  # num
         _faces(m, H, liq, dx, j, Hdeep, T, sl, g, Fc, Fa, dL, dR)
-        norm = 0.0
-        for i in range(nz):
-            norm += abs(m.rho * dx[i] * (H[i] - Hold[i]) - dt * ((F0 if i == 0 else Fc[i] + Fa[i]) - Fc[i + 1] - Fa[i + 1]))
-        if it > 8 and norm > norm0 * (1.0 - 1e-4 * step) and step > 1e-6:  # num: halve the last step until sum |R| falls
-            step *= 0.5
-            for i in range(nz):
-                H[i] = X[i] + step * d[i]
-            continue
-        step, norm0 = 1.0, norm
         for i in range(nz):
             Fl = F0 if i == 0 else Fc[i] + Fa[i]
             R = m.rho * dx[i] * (H[i] - Hold[i]) - dt * (Fl - Fc[i + 1] - Fa[i + 1])
@@ -162,14 +152,20 @@ def column(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
             beta = b - a * (cp[i - 1] if i else 0.0)
             cp[i] = c / beta
             d[i] = (-R - a * (d[i - 1] if i else 0.0)) / beta
-        worst = 0.0
+        worst, low, step = 0.0, 0.0, 1.0
         for i in range(nz - 1, -1, -1):
             if i < nz - 1:
                 d[i] -= cp[i] * d[i + 1]
-            X[i] = H[i]
-            H[i] += d[i]
-            worst = max(worst, abs(d[i]) / (abs(H[i]) + 1e-200))  # num (guard)
-        if worst < m.tol:
+            if it > 8:   # num: from here only to the first end of the plateau reached by a cell, where the slope changes (Katzenelson)
+                for x in (hs, hl):
+                    if (H[i] < x) != (H[i] + d[i] < x):
+                        step = min(step, (abs(H[i] - x) + 1e-12 * x) / abs(d[i]))  # num (just past it)
+        for i in range(nz):
+            H[i] += step * d[i]
+            low = min(low, H[i])
+        for i in range(nz):   # a trial state below T0 (never accepted) crosses zero at some depth: no relative accuracy there
+            worst = max(worst, abs(d[i]) / (abs(H[i]) - 1e-3 * low + 1e-200))  # num (guard)
+        if worst < m.tol and step >= 1:
             return it
         if not worst < 1e300:  # num
             break
@@ -252,7 +248,8 @@ def face(m, H1, j, F0, dl):
             hi = H
         else:
             lo = H
-        new = H - P / (_k(m, th) * sl - dl * j)
+        sl = _k(m, th) * sl - dl * j
+        new = H - P / sl if sl > 0 else lo - 1.0
         if not lo <= new <= hi:
             new = 0.5 * (lo + hi)
         if abs(new - H) <= 2 * EPS * H or P == 0:
@@ -354,7 +351,9 @@ def _path(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, gain, cap, P):
     Hmax = 1.1 * Hold.max()  # num (margin)
     shut = r.f <= 0.0 or r.blocked
     con = r.jC > 0.0 and not r.fixed
-    thK = 1.0 / (1.0 / sat.Tb - sat.R / sat.Lv * np.log(r.p / sat.p0)) - m.T0 if r.f > 0.0 and not r.fixed else np.inf   # evaporation starts
+    thK = np.inf   # evaporation starts
+    if r.f > 0.0 and not r.fixed and r.p < psat(sat, m.T0 + m.tg[len(m.tg) - 1]):
+        thK = 1.0 / (1.0 / sat.Tb - sat.R / sat.Lv * np.log(r.p / sat.p0)) - m.T0
     ends = [thl]
     if con and thK < thl:
         ends = [max(thK, 0.0), thl]
@@ -386,10 +385,12 @@ def _path(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, gain, cap, P):
         lo, side = end, 1
     if shut:
         x, side = 0.0, 0 if con and not thK < thl else 1
-        f = _res(*args, JP_, side, x, True)
+        f = P[n - 1, 3] if n else 0.0  # num (index)
     else:
-        b0 = r.h - s
+        b0, first = r.h - s, n
         n = _scan(*args, JP_, 1, 0.0, cap, b0 - r.Hl > gain * max(Hmax - b0, 0.0), P, n)
+        if first and P[first - 1, 6] == 1:  # num (index)
+            P[first, 2] = P[first - 1, 3]   # num (index); the same state: T_lim at zero rate
         x, side, f = cap, 1, P[n - 1, 3]  # num (index)
     if f < 0:
         P[n] = np.array([x, x, f, np.inf, 1.0, float(HOT), float(side)])
@@ -403,12 +404,13 @@ def _refine(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, p):
     x2, x1, f2, f1, _, k, sd = p
     kind, side = int(k), int(sd)
     args = (m, tab, sat, s, r, H, Hold, liq, dx, dt, W, kind, side)
-    off = m.T0 if kind == TF else 0.0
+    size = m.T0 + p[1] if kind == TF else r.rv * r.a
     x3, f3 = x2, f2
     while f1 != 0 and f2 != 0:
-        w = 0.05 * m.tol * (off + max(abs(x1), abs(x2))) / abs(x2 - x1)  # num
-        if w > 0.5:
+        w = 0.05 * m.tol * size  # num
+        if abs(x2 - x1) <= 2 * w:
             break
+        w /= abs(x2 - x1)
         t = min(max(_next(x1, f1, x2, f2, x3, f3), w), 1 - w)
         x = x1 + t * (x2 - x1)
         f = _res(*args, x, True)
@@ -458,16 +460,17 @@ def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hfold, gain, W):
             i += 1 if up else -1
         pick = i
     kind, side = int(P[pick, 5]), int(P[pick, 6])  # num (index)
-    J = 0.0
+    J = x = _refine(*args, P[pick]) if kind == TF or kind == JP_ else P[pick, 0]
+    H[:] = Hold    # the end state does not depend on the search
     if kind == TF:
-        x = _refine(*args, P[pick])
+        J = 0.0
         _res(*args, TF, side, x, True)
         Ts = m.T0 + x
     elif kind == MELT:
-        Ts = m.T0 + m.tg[m.im]
+        J, Ts = 0.0, m.T0 + m.tg[m.im]
         _res(*args, TF, side, m.tg[m.im], True)
     else:
-        J, Ts = _refine(*args, P[pick]) if kind == JP_ else P[pick, 0], r.Tlim
+        Ts = r.Tlim
         _res(*args, JP_, side, J, True)
     j, F0 = surface(m, tab, sat, s, r, Ts, J, side)[:2]
     Hf = face(m, H[0], j, F0, 0.5 * dx[0])
