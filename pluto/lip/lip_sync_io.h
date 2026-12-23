@@ -35,5 +35,9 @@ int  lip_e1_overlaps(const LipE1Map *map);   /* rest of that answer: the server'
 int  lip_e1_settle(int n, int last, int nr, const LipE1Map *map, const LipE1Span *span, const double *receipt, const double *open,
                    const double *now, const double *seg, double *packet, double *D, double *R);
 int  lip_e1_terminal(int n, double t, int count, const double *totals);   /* after the last hydro and RKL update */
-void lip_e1_send_failure(void);
+void lip_e1_send_failure(void);   /* and closes the connection */
+/* After the confirmed terminal message: stop sending, wait (if asked) until the server has closed too, close.
+ * 1: the server closed in turn; -1: anything else; 0: there was no connection (replay). */
+int  lip_e1_close(int wait);
+const char *lip_e1_phase(int *receiving, long long bytes[2]);   /* where the exchange stands; bytes sent and received so far */
 #endif

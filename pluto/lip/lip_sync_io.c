@@ -227,6 +227,14 @@ static int file_sha256(const char *path, unsigned char out[32])
 static FILE *sent, *served;   /* records; served is the source of the replies in a replay */
 static int replaying;
 static Sha out_hash, in_hash;   /* of both streams, compared by the two sides at the end */
+static const char *phase = "before the hello";
+static int receiving;
+
+const char *lip_e1_phase(int *in, long long bytes[2])
+{
+  *in = receiving; bytes[0] = (long long)out_hash.bytes; bytes[1] = (long long)in_hash.bytes;
+  return phase;
+}
 
 static int e1_put(const void *data, size_t n)
 {
@@ -248,14 +256,19 @@ static int e1_get(void *data, size_t n)
 static int e1_head(int type, int n, int count)
 {
   int32_t m[4] = {type, n, count, E1_VERSION};
-  int rc = e1_put("LIPSYNE1", 8);
+  static const char *text[] = {"hello", "settle", "terminal", "failure"};
+  int rc;
+  phase = text[type]; receiving = 0;
+  rc = e1_put("LIPSYNE1", 8);
   return rc ? rc : e1_put(m, sizeof m);
 }
 
 static int e1_reply(int n, int32_t h[4])
 {
   char magic[8];
-  int rc = fflush(sent) ? SYNC_FILE : e1_get(magic, 8);
+  int rc;
+  receiving = 1;
+  rc = fflush(sent) ? SYNC_FILE : e1_get(magic, 8);
   if (rc) return rc;
   if (memcmp(magic, "LIPSYNE1", 8)) return SYNC_MAGIC;
   if ((rc = e1_get(h, 16))) return rc;
@@ -351,5 +364,24 @@ int lip_e1_terminal(int n, double t, int count, const double *totals)
 
 void lip_e1_send_failure(void)
 {
-  if (sent && !replaying && sock != INVALID_SOCKET) (void)e1_head(3, 0, 0);
+  if (sent && !replaying && sock != INVALID_SOCKET) { (void)e1_head(3, 0, 0); (void)lip_e1_close(0); }
+}
+
+/* A process that ends with the socket open resets the connection on Windows, and a reset looks like a crash. */
+int lip_e1_close(int wait)
+{
+  char c;
+  int rc;
+  if (!sent || replaying || sock == INVALID_SOCKET) return 0;
+  phase = "closing"; receiving = 1;
+#ifdef _WIN32
+  rc = shutdown(sock, SD_SEND) == 0 && wait && recv(sock, &c, 1, 0) == 0 ? 1 : -1;
+  if (closesocket(sock)) rc = -1;
+  WSACleanup();
+#else
+  rc = shutdown(sock, SHUT_WR) == 0 && wait && recv(sock, &c, 1, 0) == 0 ? 1 : -1;
+  if (close(sock)) rc = -1;
+#endif
+  sock = INVALID_SOCKET;
+  return rc;
 }

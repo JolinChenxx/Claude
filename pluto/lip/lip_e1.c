@@ -45,7 +45,13 @@ double *lip_e1_dhfy = NULL;
 static void die(const char *what)
 {
   printLog("! lip_e1: t = %.9g ns, interval %d: %s\n", g_time, cur, what);
-  if (prank == 0) lip_e1_send_failure();
+  if (prank == 0) {
+    int in;
+    long long b[2];
+    const char *phase = lip_e1_phase(&in, b);
+    printLog("! lip_e1: exchange: %s, %s, %lld bytes sent, %lld received\n", phase, in ? "receiving" : "sending", b[0], b[1]);
+    lip_e1_send_failure();
+  }
   QUIT_PLUTO(1);
 }
 
@@ -664,5 +670,12 @@ void lip_e1_analysis(const Data *d, Grid *grid, const LipE1Own *own)
     stop_on(code);
     terminal = 1;
     print("> lip_e1: terminal state confirmed, %d intervals, %lld source segments\n", intervals, (long long)span.first);
+    if (prank == 0) {   /* the records are complete and closed: a bad ending is reported and fails the member in the scorer, not here */
+      int in;
+      long long b[2];
+      const int rc = lip_e1_close(1);
+      lip_e1_phase(&in, b);
+      if (rc) print("> lip_e1: connection closed %s, %lld bytes sent, %lld received\n", rc > 0 ? "by both sides" : "WITHOUT an answer", b[0], b[1]);
+    }
   }
 }

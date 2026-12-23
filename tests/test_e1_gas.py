@@ -2,8 +2,10 @@
 LIP_E1_EXE: a serial build with --test-hooks; LIP_TABLES; optional LIP_E1_MPI (wrapper that starts several ranks), LIP_E1_PROD_EXE."""
 import os
 import socket
+import struct
 import sys
 import threading
+import time
 from pathlib import Path
 
 import numpy as np
@@ -38,9 +40,9 @@ def packet(eos, Ts=300.0, A=0.1, J=0.0, Tlim=7100.0):
 
 class Script(threading.Thread):
     """Serves packet(n), D(n), R(n) [m] and keeps every request."""
-    def __init__(self, fields, geo=lambda n: (0.0, 0.0), spoil=None):
+    def __init__(self, fields, geo=lambda n: (0.0, 0.0), spoil=None, reset=False):
         super().__init__(daemon=True)
-        self.fields, self.geo, self.spoil, self.got, self.error = fields, geo, spoil, [], None
+        self.fields, self.geo, self.spoil, self.reset, self.got, self.error = fields, geo, spoil, reset, [], None
         self.s = socket.create_server(("127.0.0.1", 0))
         self.port = self.s.getsockname()[1]
         self.start()
@@ -62,6 +64,12 @@ class Script(threading.Thread):
                 link.packet(*self.geo(n), None if n == hello.intervals else self.fields(n))
             self.end = link.next()
             link.confirm()
+            if self.reset:
+                time.sleep(0.5)
+                c.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+            else:   # as e1_server: until the gas is gone
+                self.tail = c.recv(1)
+            c.close()
         except Exception as e:  # noqa: BLE001 (shown by the test)
             self.error = e
             print("server:", type(e).__name__, e)
@@ -69,8 +77,8 @@ class Script(threading.Thread):
                 self.link.fail()   # otherwise the gas waits
 
 
-def go(d, fields, *, width=0.05, tstop=1.0, geo=lambda n: (0.0, 0.0), rc=0, exe="LIP_E1_EXE", spoil=None, deck=None, clean=True, **e1):
-    srv = Script(fields, geo, spoil)
+def go(d, fields, *, width=0.05, tstop=1.0, geo=lambda n: (0.0, 0.0), rc=0, exe="LIP_E1_EXE", spoil=None, deck=None, clean=True, reset=False, **e1):
+    srv = Script(fields, geo, spoil, reset)
     d.mkdir(parents=True, exist_ok=True)
     text = pluto_run(d, e1=dict(port=srv.port, intervals=round(tstop / width), dt_s=width * 1e-9, **e1), tstop=tstop, bins=True,
                      exe=exe, rc=rc, deck={**GRID, **(deck or {})})
@@ -78,6 +86,9 @@ def go(d, fields, *, width=0.05, tstop=1.0, geo=lambda n: (0.0, 0.0), rc=0, exe=
     srv.text = text
     if rc == 0:
         assert srv.error is None and not srv.is_alive(), srv.error
+        size = [(d / f).stat().st_size for f in ("e1_receipts.bin", "e1_served.bin")]
+        end = "WITHOUT an answer" if reset else "by both sides"
+        assert f"> lip_e1: connection closed {end}, {size[0]} bytes sent, {size[1]} received\n" in text and (reset or srv.tail == b"")
         srv.q = np.array([m.receipt for m in srv.got[1:]])           # [interval, field, ring]
         srv.led = np.genfromtxt(d / "e1_ledger.csv", names=True, delimiter=",")
         np.testing.assert_array_equal(list(srv.led[-1]), srv.end.totals)
@@ -260,7 +271,9 @@ def test_dark_equilibrium(eos, tmp_path):
 
 def test_refusals(eos, tmp_path):
     f = packet(eos)
-    assert "reported an error" in go(tmp_path / "status", lambda n: f, spoil=3, rc=1).text
+    text = go(tmp_path / "status", lambda n: f, spoil=3, rc=1).text
+    assert "reported an error" in text and "exchange: settle, receiving, " in text
+    go(tmp_path / "reset", lambda n: f, reset=True)   # after the terminal state: the records are complete, the log says how it ended
     for name, k, x in (("state", 3, f[3] * (1 + 1e-8)), ("sonic", 6, f[3] * f[5] * 1.001), ("absorptance", 1, 1.2), ("temperature", 0, 7200.0), ("nan", 4, np.nan)):
         g = f.copy()
         g[k] = x
