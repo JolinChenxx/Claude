@@ -1915,3 +1915,18 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Rule.** All pairs S1/S2, S2/S3 and S3/S4 are scored with the same five limits, the finer member as reference, and all three are reported. The verdict of S1/S2 stands as it falls. Time convergence is claimed only at an interval whose comparison with the next finer one passes all five limits and the ledgers, with no metric at or above limit/1.5 unless a still finer passing comparison exists. For S4 no finer member is planned, so a pass of S3/S4 with a metric in that band is reported as a pass without margin, not as convergence with margin.
 **Consequence.** If S3/S4 passes, S4 (the finest) is the member used for the paper, whatever its images look like. If it fails, the coupling is reported as not converged in time and the iteration inside each interval (1223-O part B, step 3) follows.
 **Unchanged.** Limits, norms, inputs, build.
+
+
+#### SW: step coupling and wall temperature jump together (2026-12-24 06:57 UTC+8; registered before any combined run)
+
+**Record, disclosed.** The image results of C1W-lo/hi, S1 and S2 were known when this was written; both corrections move the late image toward the experiment. The combination is run because both were registered separately before any result, not because of the images. S1/S2 at 800 ns fail wall pressure (0.207 against 0.10); S1 fails its droplet inputs (8.2% and 24.4% against 5%).
+**Rule (astra 1224-B, verbatim).**
+
+> **SW combined variant, registered before any run.** Apply live coupling and the registered W temperature-jump law together. Keep S without W as the coupling attribution, and keep the W-lo/W-hi accommodation values 0.698/0.823 as a paired sensitivity bracket. Do not select one endpoint. Use the 0.00625 ns coupled member as candidate only after the S3/S4 time comparison passes. Launch S4W-lo and S4W-hi after the preflight below, even while S3/S4 is pending, for attribution and schedule efficiency. These preliminary runs do not pass or replace the S3/S4 gate.
+>
+> Report S4W-lo and S4W-hi side by side, with their difference as a sensitivity measure. Do not apply the time-pair comparison limits across endpoints because alpha is intentionally different. Each member must independently pass its applicable member gates. If S3/S4 passes, also run S3W-lo and S3W-hi at 0.0125 ns on the same build family, grid, inputs, parcel values, and endpoint. Compare S3W-lo/S4W-lo and S3W-hi/S4W-hi separately using the existing S3/S4 time criteria. Both bracket endpoints must pass, including ledgers and the existing refinement-margin rule. If either endpoint fails, no time-converged combined result is claimed. Do not infer W-on convergence from the W-off S3/S4 pair.
+>
+> If S4's registered one-time DROP rebuild is required, derive the replacement DROP_M and DROP_A0 once from the completed, original-input S4. Freeze those two values for a matched W-off S4r, S4W-lo, S4W-hi, S3W-lo, and S3W-hi. Keep S1r using S1's already registered rebuild. Report the original and rebuilt runs and any second miss; do not iterate the parcel inputs. A time-pair comparison with different parcel inputs is invalid. Retain the S1/S2 failure and all original limits. Follow the registered rollback if S3/S4 or either W-on refinement pair fails.
+
+**Checks before a combined run counts.** Section (d) of results/SYNC_1223/astra_1224B_combined.md: W off with live coupling equal to S4 bitwise over the common prefix; side tables verified for the S inputs; signed split of the wall heat reconciled with the ledger to 1e-10.
+**Claim.** A partial, bracketed correction for molecular air on this grid. No grid limit, no kinetic benchmark, no selection of an endpoint.
