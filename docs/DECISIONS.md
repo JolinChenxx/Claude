@@ -2711,3 +2711,7 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - S1/S2 (then S0) start at 800 ns without a further question once all four TDM 5.1 gates and the G3 pair pass with scorer 2126881a and conditions 1-4 of 1223-F are documented. Any failure stops the chain.
 - C1W-lo/hi (wall-jump f7a530dd) released by astra 1223-M for attribution at C1's spacing only, after a byte-identical W-off check to 60 ns. Molecular air carries 97.7% of the late exterior heat in C1; frozen estimate 13.1 -> 3.7/4.3 uJ. The partial law has no grid limit of its own, so no grid-independent claim.
 - E1 gas side of wire v2 done (e1-gas 8d97e31a); the target side still has to finish r1 and r2. No joined v2 run exists.
+
+## 2026-12-23 23:15 +08:00: final schedule set by the user
+- Friday 12-25 12:00 staged conclusion and figure plan; computing continues over the weekend; everything ends Monday 12-28 14:00. Plan: docs/PLAN_1228.md.
+- Requirement: the plume comparison figure must not be worse than it15. It is a target, judged with the fixed metrics and one imaging chain for all runs. No tuning and no selection by appearance. If the final model misses it, that is reported, and it15 can only be shown with its defects stated.
