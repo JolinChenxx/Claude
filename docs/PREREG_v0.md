@@ -1934,6 +1934,8 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 
 #### SYNC-1, if S3/S4 fails: threshold completion and exact interval ends (2026-12-24 07:33 UTC+8; registered before S3 or S4 has reached 800 ns and before any code of the threshold form)
 
+**WITHDRAWN 2026-12-24 07:46 UTC+8, before any code or run.** The threshold text below names p_sat(T_lim) and the donor cell. The registered switch (P2-PE v2, amendment of 2026-12-09) blocks only at p_sat(0.999 T_c) = 337.91 MPa, on the lagged ring mean, and admits ejection at p_sat(T_lim). The text would be a new law, not the completion of that switch (docs/SYNC_THRESHOLD.md, sync-threshold 1da8d0ed). I registered it without checking it against the P2-PE v2 entry. astra 1224-D rules on a replacement. What stays valid: the record of the two-cycles, the withdrawal of the 8 ns windows, the FAIL verdict and wording if only the wall pressure misses, and no 800 ns member with the present switch if S3/S4 fails.
+
 **Record.** The registered iteration inside the interval (sync-rollback 58b0d077) does not converge on the coarse grid: the member stops at 26.60 ns on a two-cycle of the step count, and from 27.00 ns the blocking switch alternates; 70% of the intervals to 60 ns converge. The 8 ns windows are withdrawn as the next step, because they give the alternating switch no fixed point (astra 1224-C, section 3).
 **Rules (astra 1224-C, verbatim).**
 
