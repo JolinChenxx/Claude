@@ -11,3 +11,5 @@ C1 remains running in `D:/sim_runs/SYNC_1223/C1/run_16x1`. Latest observed `budg
 | 83 FIX | 83b49f23 | a58eba3177bba713449c6ade6c01a4fb9473f7da | `5a7bd2f776fccda98c1c28c87295d16ca319a5a9679122664e4083b031318588` | `d1be03f09b903773df423a8e1dc7cac264cc23d7d825dfb5dfcf9c878ff0ed5e` | `ParabolicRHS` | double, stores `%xmm0` | `D:/sim_tools/SYNC_1223_FIX_VALID/build_link3.log`, rc 0 |
 
 No gate has been credited yet. Earlier failed launch folders remain preserved and are excluded.
+
+Current progress: G2 8341 valid2 running at solver 3.199831e+01 ns; C1 at 7.799888e+01 ns. The prior G2_8341_VALID attempt failed before solver launch because Git was absent from the scheduled-task PATH and remains excluded.
