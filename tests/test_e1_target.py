@@ -394,9 +394,9 @@ def steady(n, Hinf, pe):
         old = H.copy()
         J = j
         if pe:
-            r = et.Ring(0.0, 1.0, 0.0, 0.0, 0.0, 0.0, Tlim, rv, h, a, False, 0.0, q, True)
+            r = et.Ring(0.0, 1.0, 0.0, 0.0, 0.0, 0.0, Tlim, rv, h, a, Hs, False, 0.0, q, True)
             # Hdeep = 0 in the PE solve: use Hinf = 0 here
-            J = et.solve_ring(m, E.tab, E.sat, E.s, r, H, old, liq, dx, dt, Hs, W)[1]
+            J = et.solve_ring(m, E.tab, E.sat, E.s, r, H, old, liq, dx, dt, Hs, et.first_cell_gain(m, dx, dt), W)[2]
         else:
             et.column(m, H, old, liq, dx, dt, j, q - j * b, Hinf, W)
         taken += J * dt * (h + 0.5 * (J / rv) ** 2 - E.s)

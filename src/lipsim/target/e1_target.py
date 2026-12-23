@@ -1,21 +1,23 @@
-"""E1 target: receding enthalpy grid with an energy-consistent surface (E1 specification, sections 2 and 3; data contract in
-docs/E1_INTERFACE.md). Per annulus, x = depth below the current surface, rho_t constant:
+"""E1 target, surface closure E1-r1 (astra 1223-G with 1223-K; data contract docs/E1_INTERFACE.md). Per annulus, x = depth below
+the current surface, rho_t constant, cell means H_i:
 
     rho_t dx_i (H_i - H_i,old) = dt (F_left - F_right),   F = -k dT/dx - j H_up,   F_0 = q_L + q_W - B_K - B_P + B_C
+    [K(T_f) - K(T_1)]/(dx_1/2) - j H_f = F_0,             K = integral of k dT
 
-backward Euler in H, sharp H(T) with the melting plateau. predict() offers a packet for one interval, settle() repeats the
-interval from the same saved state with the amounts the gas took. Every violation raises an error (the member fails).
+backward Euler in H, sharp H(T) with the melting plateau. The surface trace H_f, T_f = T(H_f) stores nothing; the interface temperature
+served and used by every exchange is T_s = min(T_f, T_lim), and phase explosion holds H_f = H_l(T_lim). predict() offers a packet for one
+interval, settle() repeats the interval from the same saved cell means with the amounts the gas took. Every violation raises an error (the
+member fails). The closure without a trace (E1, commit 7ba2c17c) failed its ablation test and is not kept.
 
-Numerical readings of the specification, marked [R1]..[R6] where they are used:
-  R1 k at the new temperature, but its solid/liquid table from the saved state: k jumps at Tm, and with the new phase the step
-     need not have a solution.
-  R2 The absorptance rises steeply between two nodes of the resistivity table just below Tm, so a heating step can have two
-     surface temperatures: the first one met from the saved temperature is taken.
+Readings of the specification:
+  R1 Interior faces: k at the new temperature, but its solid/liquid table from the saved state (H >= solidus: liquid, also on the
+     plateau). A first-order phase lag. The half cell at the surface has no lag.
+  R2 All states of a ring lie on one path (T_f up to T_lim, then J_P up to capacity, then H_f above H_l(T_lim)); it is searched completely.
+     The absorptance rises 0.01 K wide just below Tm, so a heating step can have a solid and a liquid solution: the one reached
+     from the saved trace with a rising residual all the way is taken (1223-I section 2), otherwise the member fails.
   R3 The predictor uses the annulus mean of the pulse, exact in time and radius (the settled value is the gas side's).
-  R4 No solution because the predicted condensate switches off where Knight evaporation starts: error, as at zero PE.
+  R4 Solutions on both sides of the switch between condensation and evaporation, or on none: error.
   R5 The laser reaches the whole ring (transparent rim); all other exchange scales with the exposed fraction.
-  R6 Monotony of the excess in the PE rate is tested on every rate evaluated in the search and the quarter points of
-     [0, capacity]; at capacity (no bracket) only a second solution below it is refused.
 """
 from __future__ import annotations
 
@@ -37,9 +39,11 @@ LIMIT = 1e-9      # num (registered)
 # condensed Cu: T - T0 and H nodes, index of the solidus node, property tables, Drude constants; tolerance and limit of the solves.
 # The kernel takes both from here, never from module constants, and is compiled afresh in every process (no disk cache: numba
 # does not notice changed constants or changed functions of another file).
-Mat = namedtuple("Mat", "tg hg im T0 Tm Lm rho kTs ks kTl kl rT rr wp2 om eps0 dA tol lim")
+# kx, ka, kg: knots (T - T0), value and slope of k for the exact integral; kn, kns, kxm: smallest k, smallest solid k, largest k; cpn, cpx:
+# extreme heat capacities; dAx: steepest rise of the absorptance per segment of rT (first: below its first node)
+Mat = namedtuple("Mat", "tg hg im T0 Tm Lm rho kTs ks kTl kl rT rr wp2 om eps0 dA kx ka kg kn kns kxm cpn cpx dAx tol lim")
 # one ring in one interval: laser at the surface, exposed fraction, pressure, wall heat, condensate (per ring area), PE vapour
-Ring = namedtuple("Ring", "qI f p qW jC BC Tlim rv h a blocked j0 F0 fixed")
+Ring = namedtuple("Ring", "qI f p qW jC BC Tlim rv h a Hl blocked j0 F0 fixed")
 
 RECEIPT = ("K_kg", "K_J", "K_kin_J", "P_kg", "P_J", "P_kin_J", "C_kg", "C_J", "C_kin_J", "W_J", "L_J", "open_m2s", "p_mean", "trans_mean")
 PACKET = ("Ts", "A", "Tlim", "rho_v", "h", "a", "J_P")
@@ -188,20 +192,92 @@ def fv_residual(m, H, Hold, liq, dx, dt, j, F0, Hdeep, W):
 
 
 @njit
-def surface(m, tab, sat, s, r, Ts, JP, sup):
-    """Net mass flux and surface energy flux per ring area at trial Ts and PE rate; sup: condensate off (positive PE rate).
-    Returns j, F0, A, J_K, b_K, u_K, condensate on."""
+def _enth(m, th, upper):
+    """Enthalpy of the condensed phase at T0 + th; at the melting point the solid value, or the liquid one if upper."""
+    i = np.searchsorted(m.tg, th, side="right") if upper else np.searchsorted(m.tg, th, side="left")
+    i = min(max(i - 1, 0), len(m.tg) - 2)
+    if m.tg[i + 1] == m.tg[i]:
+        return m.hg[i + 1] if upper else m.hg[i]
+    return m.hg[i] + (th - m.tg[i]) / (m.tg[i + 1] - m.tg[i]) * (m.hg[i + 1] - m.hg[i])
+
+
+@njit
+def _kint(m, a, b):
+    """Exact integral of k from T0 + a to T0 + b: solid table below Tm, liquid above, constant beyond the ends."""
+    lo, hi, tot = min(a, b), max(a, b), 0.0
+    for i in range(len(m.ka)):
+        x, y = max(lo, m.kx[i]), min(hi, m.kx[i + 1])
+        if y > x:
+            tot += (y - x) * (m.ka[i] + m.kg[i] * (0.5 * (x + y) - m.kx[i]))
+    return tot if b >= a else -tot
+
+
+@njit
+def _k(m, th):
+    i = len(m.ka) - 1
+    while i > 0 and th < m.kx[i]:
+        i -= 1
+    return m.ka[i] + m.kg[i] * (th - m.kx[i])
+
+
+@njit
+def face(m, H1, j, F0, dl):
+    """Trace enthalpy Hf with [K(Tf) - K(T1)]/dl = j Hf + F0 at given fluxes. Off the melting plateau the residual rises at
+    k/(dl cp) - j, on it at -j: with j > 0 the plateau can hide three solutions, which are refused."""
+    th1 = _temp(m, H1, _guess(m, H1))[0]
+    hs, hl, thm = m.hg[m.im], m.hg[m.im + 1], m.tg[m.im]
+    if not m.kn > 2 * j * dl * m.cpx:  # num (margin)
+        raise ValueError("E1: surface trace not unique, half-cell conduction too weak for the mass flux")
+    Km = _kint(m, th1, thm) - dl * F0
+    PS, PL = Km - dl * j * hs, Km - dl * j * hl
+    if hl > hs:
+        if j > 0 and PS >= 0 and PL <= 0:
+            raise ValueError("E1: three surface traces at the melting point")
+        if j == 0 and PS == 0:
+            return min(max(H1, hs), hl)      # undetermined molten fraction of the trace: a label only
+        if j < 0 and PS <= 0 and PL >= 0:
+            return hs + PS / (dl * j)
+    lo, hi = (0.0, hs) if PS > 0 else (hl, m.hg[len(m.hg) - 1])
+    if lo == 0.0:
+        P0 = _kint(m, th1, 0.0) - dl * F0
+        if P0 >= 0:
+            if P0 > 64 * EPS * _kint(m, 0.0, th1):  # num (roundoff)
+                raise ValueError("E1: surface below T0")
+            return 0.0
+    H = min(max(H1 + (F0 + j * H1) * dl * m.cpx / _k(m, th1), lo), hi)
+    for _ in range(200):  # num
+        th, sl, _ = _temp(m, H, _guess(m, H))
+        P = _kint(m, th1, th) - dl * (j * H + F0)
+        if P > 0:
+            hi = H
+        else:
+            lo = H
+        new = H - P / (_k(m, th) * sl - dl * j)
+        if not lo <= new <= hi:
+            new = 0.5 * (lo + hi)
+        if abs(new - H) <= 2 * EPS * H or P == 0:
+            return new
+        H = new
+    if hi - lo > 1e-13 * hi:  # num
+        raise ValueError("E1: surface trace did not converge")
+    return H
+
+
+@njit
+def surface(m, tab, sat, s, r, Ts, JP, side):
+    """Exchange per ring area at interface temperature Ts and PE rate; side 0: condensate, no evaporation; side 1: the reverse.
+    Returns j, F0, A, J_K, b_K, u_K and the sum of the absolute surface terms."""
     u = JP / r.rv
     BP = r.f * JP * (r.h + 0.5 * u * u - s)
     if r.fixed:   # measured non-PE exchange
-        return r.j0 + r.f * JP, r.F0 - BP, 0.0, 0.0, 0.0, 0.0, False
+        return r.j0 + r.f * JP, r.F0 - BP, 0.0, 0.0, 0.0, 0.0, abs(r.F0) + BP
     A = absorptance(m, Ts)
     JK = bK = uK = 0.0
-    if r.f > 0.0 and r.p < psat(sat, Ts) * (1.0 - 1e-12):  # num (roundoff of p* = p at Tlim)
+    if side and r.f > 0.0 and r.p < psat(sat, Ts) * (1.0 - 1e-12):  # num (roundoff of p* = p at Tlim)
         _, _, _, uK, JK, bK, _ = knight_state(tab, sat, Ts, r.p)
-    con = not sup and JP == 0.0 and JK == 0.0 and r.jC > 0.0
-    j = r.f * (JK + JP) - (r.jC if con else 0.0)
-    return j, A * r.qI + r.qW - r.f * JK * (bK - s) - BP + (r.BC if con else 0.0), A, JK, bK, uK, con
+    jC, BC = (0.0, 0.0) if side else (r.jC, r.BC)
+    BK = r.f * JK * (bK - s)
+    return r.f * (JK + JP) - jC, A * r.qI + r.qW - BK - BP + BC, A, JK, bK, uK, A * r.qI + abs(r.qW) + BK + BP + abs(BC)
 
 
 @njit
@@ -216,123 +292,212 @@ def _next(x1, f1, x2, f2, x3, f3):
     return 0.5
 
 
+# The admissible states of a ring form one path: Tf from T0 to Tlim with J_P = 0 (kind TF, unknown Tf - T0; kind MELT, unknown
+# Hf at Tm), then J_P from 0 to capacity with Hf = H_l(Tlim) (kind JP), then Hf above it at fixed rates (kind HOT).
+TF, MELT, JP_, HOT = 0, 1, 2, 3
+
+
 @njit
-def _phi(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, Ts, JP, sup):
-    j, F0 = surface(m, tab, sat, s, r, Ts, JP, sup)[:2]
+def _res(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, kind, side, x, upper):
+    """Residual of the coupled face equation times the half cell (W/m) at a point of the path; H: cell means there."""
+    thl = r.Tlim - m.T0
+    th, J = (x, 0.0) if kind == TF else (thl, x)
+    j, F0 = surface(m, tab, sat, s, r, m.T0 + th, J, side)[:2]
     W[9, 0] += column(m, H, Hold, liq, dx, dt, j, F0, W[9, 1], W)  # num (index)
-    return min(m.T0 + _temp(m, H[0], _guess(m, H[0]))[0], r.Tlim) - Ts
+    Hf = _enth(m, th, upper) if kind == TF else r.Hl
+    return _kint(m, _temp(m, H[0], _guess(m, H[0]))[0], th) - 0.5 * dx[0] * (j * Hf + F0)
 
 
 @njit
-def solve_Ts(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, JP, sup):
-    """Surface temperature with Ts = min(T_top(Ts), Tlim); H is left at the solution. [R2]: walk from the saved surface
-    temperature over the nodes of the resistivity table to the first change of sign, then solve in that segment."""
-    if r.fixed:
-        _phi(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, r.Tlim, JP, sup)
-        return min(m.T0 + _temp(m, H[0], _guess(m, H[0]))[0], r.Tlim)
-    x1 = min(m.T0 + _temp(m, Hold[0], _guess(m, Hold[0]))[0], r.Tlim)
-    f1 = _phi(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, x1, JP, sup)
-    if abs(f1) <= m.tol * x1:
-        return x1
-    up = f1 > 0
-    nodes = m.rT if up else m.rT[::-1]
-    x2, f2, end = x1, f1, r.Tlim if up else m.T0
-    for q in range(len(nodes) + 1):
-        b = nodes[q] if q < len(nodes) else end
-        if q < len(nodes) and not ((x1 < b < end) if up else (end < b < x1)):
-            continue
-        x2, f2 = x1, f1
-        x1 = b
-        f1 = _phi(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, x1, JP, sup)
-        if (f1 <= 0) if up else (f1 >= 0):
-            break
+def _scan(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, kind, side, a, b, sure, P, n):
+    """Cuts [a, b] into pieces on which the residual is monotone or has no root and appends them to P: a, b, values there,
+    direction (0: no root, direction open), kind, side. sure: monotone rising by the bounds of solve_ring. Otherwise by one-sided slopes
+    at both ends that differ by less than half; what is still open at the smallest width fails."""
+    args = (m, tab, sat, s, r, H, Hold, liq, dx, dt, W, kind, side)
+    stack = [(a, b)]
+    small = 1e-7 * (b - a)  # num
+    while len(stack):
+        x, y = stack.pop()
+        fx = _res(*args, x, True)
+        if sure:
+            fy, d = _res(*args, y, False), 1.0
+        else:
+            h = 0.01 * (y - x)  # num
+            sx = (_res(*args, x + h, True) - fx) / h
+            fy = _res(*args, y, False)
+            sy = (fy - _res(*args, y - h, False)) / h
+            W[9, 2] += 1  # num (index)
+            top = max(abs(sx), abs(sy))
+            if sx * sy > 0 and (abs(sx - sy) <= 0.5 * min(abs(sx), abs(sy)) or y - x <= small):  # num
+                d = 1.0 if sx > 0 else -1.0
+            elif fx * fy > 0 and min(abs(fx), abs(fy)) > 2 * top * (y - x):  # num (margin)
+                d = 0.0
+            elif y - x <= small:
+                raise ValueError("E1: unresolved branch: turning point of the surface equation at a root")
+            else:
+                stack.append((0.5 * (x + y), y))
+                stack.append((x, 0.5 * (x + y)))
+                continue
+        if n == len(P):
+            raise ValueError("E1: unresolved branch: too many pieces")
+        P[n] = np.array([x, y, fx, fy, d, float(kind), float(side)])
+        n += 1
+    return n
+
+
+@njit
+def _path(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, gain, cap, P):
+    """All pieces of the path. Rising by bounds: conduction k/dl outweighs the growth of the absorbed light, enlarged by the
+    response of the first cell (gain), and vapour carries more enthalpy than anything it is drawn from."""
+    args = (m, tab, sat, s, r, H, Hold, liq, dx, dt, W)
+    dl, thl, thm, n = 0.5 * dx[0], r.Tlim - m.T0, m.tg[m.im], 0
+    Hmax = 1.1 * Hold.max()  # num (margin)
+    shut = r.f <= 0.0 or r.blocked
+    con = r.jC > 0.0 and not r.fixed
+    thK = 1.0 / (1.0 / sat.Tb - sat.R / sat.Lv * np.log(r.p / sat.p0)) - m.T0 if r.f > 0.0 and not r.fixed else np.inf   # evaporation starts
+    ends = [thl]
+    if con and thK < thl:
+        ends = [max(thK, 0.0), thl]
+    lo, side = 0.0, 0 if con else 1
+    for end in ends[: 0 if r.fixed else 2]:
+        cuts = [lo]           # property knots whose neighbourhood is not covered by the bounds, and the melting point if j is not zero there
+        sure = []
+        nodes = len(m.rT)
+        for q in range(-1, nodes):
+            x = max(lo, m.rT[q] - m.T0 if q >= 0 else 0.0)
+            y = min(end, m.rT[q + 1] - m.T0 if q < nodes - 1 else np.inf)
+            if y <= x:
+                continue
+            parts = [(x, thm), (thm, y)] if x < thm < y and (side == 0 or thK < thm) else [(x, y)]
+            for u, v in parts:
+                ok = r.qI * m.dAx[q + 1] * (1 + gain) + (r.rv * r.a + r.jC) * m.cpx < (m.kns if v <= thm else m.kn) / dl
+                ok = ok and (side == 0 or v <= thK or Hmax < -s)
+                if len(sure) and sure[-1] and ok and u != thm:
+                    cuts[-1] = v
+                else:
+                    cuts.append(v)
+                    sure.append(ok)
+        for q in range(len(sure)):
+            if cuts[q] == thm and lo < thm and (side == 0 or thK < thm):   # the trace melts at fixed exchange
+                fa, fb = _res(*args, TF, side, thm, False), _res(*args, TF, side, thm, True)
+                P[n] = np.array([m.hg[m.im], m.hg[m.im + 1], fa, fb, 1.0 if fb > fa else -1.0, float(MELT), float(side)])
+                n += 1
+            n = _scan(*args, TF, side, cuts[q], cuts[q + 1], sure[q], P, n)
+        lo, side = end, 1
+    if shut:
+        x, side = 0.0, 0 if con and not thK < thl else 1
+        f = _res(*args, JP_, side, x, True)
     else:
-        raise ValueError("E1: surface below T0")
-    if f1 == 0:
-        return x1
+        b0 = r.h - s
+        n = _scan(*args, JP_, 1, 0.0, cap, b0 - r.Hl > gain * max(Hmax - b0, 0.0), P, n)
+        x, side, f = cap, 1, P[n - 1, 3]  # num (index)
+    if f < 0:
+        P[n] = np.array([x, x, f, np.inf, 1.0, float(HOT), float(side)])
+        n += 1
+    return n
+
+
+@njit
+def _refine(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, p):
+    """Root in one certified piece, as its unknown."""
+    x2, x1, f2, f1, _, k, sd = p
+    kind, side = int(k), int(sd)
+    args = (m, tab, sat, s, r, H, Hold, liq, dx, dt, W, kind, side)
+    off = m.T0 if kind == TF else 0.0
     x3, f3 = x2, f2
-    while True:
-        best, fb = (x1, f1) if abs(f1) < abs(f2) else (x2, f2)
-        w = 2 * EPS * best / abs(x2 - x1)
-        if abs(fb) <= 0.1 * m.tol * best or w > 0.5:  # num
+    while f1 != 0 and f2 != 0:
+        w = 0.05 * m.tol * (off + max(abs(x1), abs(x2))) / abs(x2 - x1)  # num
+        if w > 0.5:
             break
         t = min(max(_next(x1, f1, x2, f2, x3, f3), w), 1 - w)
         x = x1 + t * (x2 - x1)
-        f = _phi(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, x, JP, sup)
+        f = _res(*args, x, True)
         if (f > 0) == (f1 > 0):
             x3, f3 = x1, f1
         else:
             x3, f3, x2, f2 = x2, f2, x1, f1
         x1, f1 = x, f
-    if abs(fb) > m.lim * best:
-        raise ValueError("E1: no surface temperature: evaporation and predicted condensate exclude each other")   # [R4]
-    if best != x1:
-        _phi(m, tab, sat, s, r, H, Hold, liq, dx, dt, W, best, JP, sup)
-    return best
+    return x1 if abs(f1) < abs(f2) else x2
 
 
 @njit
-def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hlim, W):
-    """Phase-explosion complementarity: J_P = 0 with T_top <= Tlim, or T_top = Tlim, or J_P = rho_v a with an excess.
-    g(J_P) = H_top - H_l(Tlim). Returns Ts, J_P, branch, evaluations of g."""
-    Js, gs = np.empty(80), np.empty(80)  # num (length of the record)
+def solve_ring(m, tab, sat, s, r, H, Hold, liq, dx, dt, Hfold, gain, W):
+    """Cell means, trace and PE rate of one interval. All pieces of the path are searched. One root is taken; several only if they lie
+    on one side of the condensation switch and the residual rises all the way from the saved trace to the next one. Returns
+    Tf, Hf, J_P, side, branch, number of roots."""
     args = (m, tab, sat, s, r, H, Hold, liq, dx, dt, W)
-    Ts = solve_Ts(*args, 0.0, False)
-    g0 = H[0] - Hlim
-    if r.f <= 0.0 or r.blocked:
-        return Ts, 0.0, 0 if g0 <= 0 else (4 if r.f <= 0.0 else 3), 1
-    if not r.fixed and r.jC > 0.0:   # one-sided branch of a positive rate: the condensate is off
-        H1 = H.copy()
-        solve_Ts(*args, 0.0, True)
-        gp = H[0] - Hlim
-        if (g0 <= 0) != (gp <= 0):
-            raise ValueError("E1: phase explosion missing or ambiguous at the condensation switch")
-        H[:] = H1
-        if g0 > 0:
-            g0 = gp
-    if g0 <= 0:
-        return Ts, 0.0, 0, 1
-    cap = r.rv * r.a
-    Js[0], gs[0], n = 0.0, g0, 1
-    for q in (0.25, 0.5, 0.75, 1.0):  # num [R6]
-        Js[n] = q * cap
-        Ts = solve_Ts(*args, Js[n], True)
-        gs[n] = H[0] - Hlim
-        n += 1
-    x1, f1, br = cap, gs[4], 2
-    if f1 < 0:
-        br = 1
-        i = 3
-        while gs[i] < 0:
-            i -= 1
-        x1, f1, x2, f2 = Js[i], gs[i], Js[i + 1], gs[i + 1]
-        x3, f3 = x2, f2
+    P = np.empty((200, 7))  # num (pieces, record)
+    cap, thl = r.rv * r.a, r.Tlim - m.T0
+    if r.fixed and (r.f <= 0.0 or r.blocked or _res(*args, JP_, 1, 0.0, True) >= 0):   # measured exchange: only the PE rate is asked for
+        return m.T0, 0.0, 0.0, 1, 0, 1
+    n = _path(*args, gain, cap, P)
+    pick, roots, sides, end = -1, 0, 0, 1.0
+    for i in range(n):
+        fa, fb = P[i, 2], P[i, 3]  # num (index)
+        if fa * fb < 0 or fb == 0 or (fa == 0 and end != 0):
+            pick, roots, sides = i, roots + 1, sides | (1 << int(P[i, 6]))  # num (index)
+        end = fb
+    if roots == 0:
+        raise ValueError("E1: no surface state: evaporation and predicted condensate exclude each other" if r.jC > 0 else "E1: surface below T0")   # [R4]
+    if sides == 3:  # num (both bits)
+        raise ValueError("E1: solutions on both sides of the condensation switch")
+    if roots > 1:   # [R2]
+        th0, i = _temp(m, Hfold, _guess(m, Hfold))[0], 0
+        while i < n - 1 and (P[i, 5] == TF and P[i, 1] < th0 or P[i, 5] == MELT and P[i, 1] < Hfold or P[i, 5] == TF and th0 >= thl):  # num (index)
+            i += 1
+        if P[i, 5] == TF:  # num (index)
+            f0 = _res(*args, TF, int(P[i, 6]), min(max(th0, P[i, 0]), P[i, 1]), False)  # num (index)
+        else:
+            f0 = P[i, 2]  # num (index)
+        side0, up = P[i, 6], f0 <= 0  # num (index)
         while True:
-            best, fb = (x1, f1) if abs(f1) < abs(f2) else (x2, f2)
-            w = 2 * EPS * best / abs(x2 - x1)
-            if abs(fb) <= m.tol * Hlim or w > 0.5 or n == len(Js):
+            if i < 0 or i >= n or P[i, 4] <= 0 or P[i, 6] != side0:  # num (index)
+                raise ValueError("E1: several surface states and no unique continuation from the saved one")
+            if P[i, 3] >= 0 if up else P[i, 2] <= 0:  # num (index)
                 break
-            t = min(max(_next(x1, f1, x2, f2, x3, f3), w), 1 - w)
-            x = x1 + t * (x2 - x1)
-            Ts = solve_Ts(*args, x, True)
-            f = H[0] - Hlim
-            Js[n], gs[n] = x, f
-            n += 1
-            if (f > 0) == (f1 > 0):
-                x3, f3 = x1, f1
-            else:
-                x3, f3, x2, f2 = x2, f2, x1, f1
-            x1, f1 = x, f
-        if abs(fb) > m.lim * Hlim:
-            raise ValueError("E1: no phase-explosion rate at the limit temperature")
-        if best != x1:
-            x1 = best
-            Ts = solve_Ts(*args, x1, True)
-    o = np.argsort(Js[:n])
-    for i in range(1, n):
-        if gs[o[i]] <= 0 if br == 2 and o[i] != 4 else br == 1 and gs[o[i]] > gs[o[i - 1]] + m.lim * Hlim:
-            raise ValueError("E1: excess enthalpy not monotone in the phase-explosion rate")
-    return Ts, x1, br, n
+            i += 1 if up else -1
+        pick = i
+    kind, side = int(P[pick, 5]), int(P[pick, 6])  # num (index)
+    J = 0.0
+    if kind == TF:
+        x = _refine(*args, P[pick])
+        _res(*args, TF, side, x, True)
+        Ts = m.T0 + x
+    elif kind == MELT:
+        Ts = m.T0 + m.tg[m.im]
+        _res(*args, TF, side, m.tg[m.im], True)
+    else:
+        J, Ts = _refine(*args, P[pick]) if kind == JP_ else P[pick, 0], r.Tlim
+        _res(*args, JP_, side, J, True)
+    j, F0 = surface(m, tab, sat, s, r, Ts, J, side)[:2]
+    Hf = face(m, H[0], j, F0, 0.5 * dx[0])
+    Tf = m.T0 + _temp(m, Hf, _guess(m, Hf))[0]
+    if not (abs(Hf - r.Hl) <= m.lim * r.Hl if kind == JP_ else Hf >= r.Hl * (1 - m.lim) if kind == HOT else abs(Tf - Ts) <= m.lim * Ts):
+        raise ValueError("E1: the surface equation has no solution where its residual changes sign")
+    shut = r.f <= 0.0 or r.blocked
+    branch = 0 if kind < JP_ else 1 if kind == JP_ else (4 if r.f <= 0.0 else 3) if shut else 2  # num (index)
+    return Tf, Hf, J, side, branch, roots
+
+
+@njit
+def face_residual(m, H1, Hf, j, F0, size, dl):
+    """|Rf| over conductive, advective and individual surface terms, after 64 eps of the conductivity integrals."""
+    a, b = _temp(m, H1, _guess(m, H1))[0], _temp(m, Hf, _guess(m, Hf))[0]
+    q = _kint(m, a, b) / dl
+    R = abs(q - j * Hf - F0) - 64 * EPS * (_kint(m, 0.0, a) + _kint(m, 0.0, b)) / dl  # num (roundoff term as for the cells)
+    return R / (abs(q) + abs(j * Hf) + size) if R > 0 else 0.0
+
+
+@njit
+def first_cell_gain(m, dx, dt):
+    """Bound of (k1/dl) dT1/dF0: response of the first cell to surface heat with the smallest k and cp of the tables (a resistor
+    network, whose input resistance falls with every conductance); factor 2 for advection and the slope of k."""
+    y = 0.0
+    for i in range(len(dx) - 1, -1, -1):
+        y += m.rho * dx[i] * m.cpn / dt
+        if i:
+            y = 1.0 / (1.0 / y + 0.5 * dx[i] / m.kn + 0.5 * dx[i - 1] / (m.kn if i > 1 else m.kxm))
+    return 2 * m.kxm / (0.5 * dx[0]) / y  # num
 
 
 # ---------------------------------------------------------------------------------------------- interface
@@ -348,7 +513,9 @@ class State:
     molten: np.ndarray       # ever molten
     D: float                 # crater proxies (scalar), m, non-decreasing
     R: float
-    excess: np.ndarray       # standing retained energy above H_l(Tlim), J/m2
+    excess: np.ndarray       # standing retained energy of the first cell above H_l(Tlim), J/m2
+    Hf: np.ndarray           # surface trace, J/kg: a diagnostic and the start of the branch search, no stored energy
+    Hlim: np.ndarray         # H_l(Tlim) of the last interval, J/kg
     cum: dict = field(default_factory=dict)    # sums per ring
     peak: dict = field(default_factory=dict)   # maxima
 
@@ -371,8 +538,10 @@ class Packet:
     branch: np.ndarray
     blocked: np.ndarray
     H: np.ndarray            # predictor's end state
-    fv: float                # largest local residual
-    evals: np.ndarray        # [ring, 2]: evaluations of g, Newton iterations
+    Hf: np.ndarray           # its surface trace
+    fv: float                # largest local residual of the cells
+    face: float              # and of the surface equation
+    evals: np.ndarray        # [ring, 3]: number of solutions found, Newton iterations, pieces certified by slopes
     courant: float           # largest |j| dt/(rho_t dx_min)
 
     def __getattr__(self, k):
@@ -382,8 +551,8 @@ class Packet:
 
 
 CHANNELS = ("K_kg", "K_Js", "P_kg", "P_Js", "C_kg", "C_Js", "W_J", "L_J")   # settled; Js: above solid at T0
-CUM = ("gross_kg_m2", "deposit_kg_m2", "Q_bot_J", "store_J", "residual_J", "abs_J", "lag_J", "lag_net_J", "overdraw_J", "overdraw_n",
-       "offered_kg", "above_Tc_m2s", "excess_out_J", "excess_unsat_J", "blocked_m2s") + RECEIPT[:12]  # num (index)
+CUM = ("gross_kg_m2", "deposit_kg_m2", "Q_bot_J", "store_J", "residual_J", "abs_J", "lag_J", "lag_net_J", "overdraw_m2s", "unsat_m2s",
+       "offered_kg", "above_Tc_m2s", "excess_reclass_J", "excess_in_J", "excess_out_J", "excess_crossings", "excess_unsat_J", "blocked_m2s", "traced_n") + RECEIPT[:12]  # num (index)
 CUM += tuple(a + "_" + c for a in ("prov", "settled", "abs_settled") for c in CHANNELS)
 
 
@@ -404,19 +573,44 @@ class E1Target:
         self.zface = np.concatenate([[0.0], np.cumsum(self.dz)])
         hg = eos.hg
         self.m = Mat(eos.Tg - eos.T0, hg, int(np.argmax(eos.Tg == mat.Tm)), eos.T0, mat.Tm, mat.Lm, mat.rho, mat.Tks, mat.ks, mat.Tkl, mat.kl,
-                     mat.Tr, mat.rr, mat.wp2, mat.omega, tm.EPS0, mat.A_RT - mat.A_D_RT, TOL, LIMIT)
+                     mat.Tr, mat.rr, mat.wp2, mat.omega, tm.EPS0, mat.A_RT - mat.A_D_RT, *self._tables(mat, eos), TOL, LIMIT)
+        self.gain = {}
         self.h_sol = float(hg[self.m.im])   # solid at Tm
         e2 = np.concatenate([[0.0], 0.5 * (self.r[1:] + self.r[:-1]), [1.5 * self.r[-1] - 0.5 * self.r[-2]]]) ** 2  # math
         self.beam = -np.diff(np.exp(-2 * e2 / laser.w ** 2)) / self.A  # math (pulse fraction per m2, mean over the annulus)
 
+    @staticmethod
+    def _tables(mat, eos):
+        """Exact-integral form of k(T) and the bounds used to certify the branches."""
+        Tk = [np.array([eos.T0, *(x for x in mat.Tks if eos.T0 < x < mat.Tm), mat.Tm]), np.array([mat.Tm, *(x for x in mat.Tkl if x > mat.Tm), 1e6])]  # num (beyond every table)
+        k = [np.interp(Tk[0], mat.Tks, mat.ks), np.interp(Tk[1], mat.Tkl, mat.kl)]
+        up = eos.hg[1:] > eos.hg[:-1]
+        cp = np.diff(eos.hg)[up & (np.diff(eos.Tg) > 0)] / np.diff(eos.Tg)[up & (np.diff(eos.Tg) > 0)]
+        kx = np.concatenate([Tk[0], Tk[1][1:]]) - eos.T0
+        kg = np.concatenate([np.diff(y) / np.diff(x) for x, y in zip(Tk, k)])
+        nodes = np.concatenate([[eos.T0], mat.Tr, [eos.Tg[-1]]])
+        dA = np.zeros(len(nodes) - 1)
+        for q, (x, y) in enumerate(zip(nodes[:-1], nodes[1:])):
+            if y > x:   # sampled; the resistivity is linear on the segment
+                z = np.linspace(x, y, 65)  # num
+                dA[q] = 1.1 * max(np.max(np.diff(mat.absorptance(z)) / np.diff(z)), 0.0)  # num (margin)
+        ks = np.concatenate(k)
+        return kx, np.concatenate([k[0][:-1], k[1][:-1]]), kg, ks.min(), k[0].min(), ks.max(), cp.min(), cp.max(), dA
+
+    def _gain(self, dt):
+        if dt not in self.gain:
+            self.gain[dt] = first_cell_gain(self.m, self.dz, dt)
+        return self.gain[dt]
+
     def initial(self) -> State:
         nr = len(self.r)
         z = np.zeros(nr)
-        return State(0, 0.0, np.zeros((nr, len(self.dz))), z, z, z, np.zeros(nr, bool), 0.0, 0.0, z, {k: z for k in CUM},
-                     {"T_top": np.full(nr, self.eos.T0), "excess_J_m2": z, "courant": 0.0, "courant_pred": 0.0, "fv": 0.0})
+        return State(0, 0.0, np.zeros((nr, len(self.dz))), z, z, z, np.zeros(nr, bool), 0.0, 0.0, z, z,
+                     self.eos.H_l(self.eos.Tlim(np.full(nr, self.mat.p0))), {k: z for k in CUM},
+                     {"T_top": np.full(nr, self.eos.T0), "T_cell": np.full(nr, self.eos.T0), "excess_J_m2": z, "overdraw_J_kg": z, "unsat_J_kg": z, "face": 0.0, "courant": 0.0, "courant_pred": 0.0, "fv": 0.0})
 
-    def T_top(self, H):
-        return np.array([self.m.T0 + _temp(self.m, h, _guess(self.m, h))[0] for h in H[:, 0]])
+    def T_of(self, H):
+        return np.array([self.m.T0 + _temp(self.m, h, _guess(self.m, h))[0] for h in H])
 
     def pulse_mean(self, t, dt):
         """Mean incident intensity over [t, t + dt], annulus mean [R3]."""
@@ -430,7 +624,7 @@ class E1Target:
             raise E1Error(f"{what}: enthalpy outside the table ({H.min():g}..{H.max():g} J/kg)")
 
     def _work(self):
-        return np.zeros((11, len(self.dz) + 1))  # num (index)
+        return np.zeros((11, max(len(self.dz) + 1, 3)))  # num (index)
 
     def predict(self, st: State, fb: Feedback, t, dt) -> Packet:
         """Section 3, items 3 and 4: the interval [t, t + dt] with the preceding interval's means and rates."""
@@ -456,30 +650,32 @@ class E1Target:
         Tlim, blocked = eos.Tlim(p), p >= eos.p_b * (1 - 1e-12)  # num (existing roundoff guard)
         qI = tau * self.pulse_mean(t, dt)   # [R5]
         v, prov, H = np.zeros((len(PACKET), nr)), np.zeros((len(RECEIPT), nr)), st.H.copy()
-        branch, evals, fv, cour = np.zeros(nr, int), np.zeros((nr, 2), int), 0.0, 0.0
-        liq = st.H >= self.h_sol
+        branch, evals, fv, fr, cour = np.zeros(nr, int), np.zeros((nr, 3), int), 0.0, 0.0, 0.0
+        liq, Hlim, Hf, gain, dl = st.H >= self.h_sol, eos.H_l(Tlim), np.zeros(nr), self._gain(dt), 0.5 * self.dz[0]
         for i in range(nr):
             r = None
             try:
                 rv, h, a = pe_state(eos.tab, eos.sat, Tlim[i])
-                r = Ring(qI[i], f[i], p[i], *(rate[:, i] * f[i]), Tlim[i], rv, h, a, bool(blocked[i]), 0.0, 0.0, False)
+                r = Ring(qI[i], f[i], p[i], *(rate[:, i] * f[i]), Tlim[i], rv, h, a, float(Hlim[i]), bool(blocked[i]), 0.0, 0.0, False)
                 W = self._work()
                 args = (self.m, eos.tab, eos.sat, eos.s, r)
-                Ts, JP, branch[i], evals[i, 0] = solve_ring(*args, H[i], st.H[i], liq[i], self.dz, dt, float(eos.H_l(Tlim[i])), W)
-                evals[i, 1] = W[9, 0]  # num (index)
-                j, F0, al, JK, bK, uK, con = surface(*args, Ts, JP, JP > 0)
+                Tf, Hf[i], JP, side, branch[i], evals[i, 0] = solve_ring(*args, H[i], st.H[i], liq[i], self.dz, dt, st.Hf[i], gain, W)
+                evals[i, 1:] = W[9, 0], W[9, 2]  # num (index)
+                Ts = min(Tf, Tlim[i])
+                j, F0, al, JK, bK, uK, size = surface(*args, Ts, JP, side)
                 fv = max(fv, fv_residual(self.m, H[i], st.H[i], liq[i], self.dz, dt, j, F0, 0.0, W))
+                fr = max(fr, face_residual(self.m, H[i, 0], Hf[i], j, F0, size, dl))
             except ValueError as e:
                 raise E1Error.ring(f"ring {i}, t = {t:g} s: {e}", i, r, st.H[i], H[i]) from None
             cour = max(cour, abs(j) * dt / (self.mat.rho * self.dz.min()))
-            u, k, c, x = JP / rv, JK * f[i], r.jC if con else 0.0, A[i] * dt
+            u, k, c, x = JP / rv, JK * f[i], 0.0 if side else r.jC, A[i] * dt
             v[:, i] = Ts, al, Tlim[i], rv, h, a, JP
             prov[:, i] = (k * x, k * x * bK, k * x * 0.5 * uK ** 2, JP * f[i] * x, JP * f[i] * x * (h + 0.5 * u * u), JP * f[i] * x * 0.5 * u * u,
-                          c * x, (r.BC + eos.s * c) * x if con else 0.0, 0.0, r.qW * x, al * qI[i] * x, f[i] * x, p[i], tau[i])
+                          c * x, 0.0 if side else (r.BC + eos.s * c) * x, 0.0, r.qW * x, al * qI[i] * x, f[i] * x, p[i], tau[i])
         self._check_H(H, "predictor")
-        if fv > LIMIT:
-            raise E1Error(f"predictor residual {fv:g}")
-        return Packet(t, dt, st.n, v, st.D, st.R, prov, branch, blocked, H, fv, evals, cour)
+        if max(fv, fr) > LIMIT:
+            raise E1Error(f"predictor residual {fv:g}, surface {fr:g}")
+        return Packet(t, dt, st.n, v, st.D, st.R, prov, branch, blocked, H, Hf, fv, fr, evals, cour)
 
     def _receipt(self, rec, pk):
         """The refusals of docs/E1_INTERFACE.md."""
@@ -517,21 +713,25 @@ class E1Target:
         if cour.max() > 1:
             raise E1Error(f"settlement: recession {cour.max():g} of the first cell in one interval")
         H, Hx, liq = st.H.copy(), st.H.copy(), st.H >= self.h_sol   # from the saved state: no exchange leaves it exactly alone
-        Hlim, fv, JL = eos.H_l(pk.Tlim), 0.0, np.zeros(nr)
+        Hlim, fv, fr, JL, Hf, dl, gain = eos.H_l(pk.Tlim), 0.0, 0.0, np.zeros(nr), np.zeros(nr), 0.5 * self.dz[0], self._gain(dt)
+        size, F32 = L_J + np.abs(W_J) + eK + eP + eC, np.zeros(nr)
         for i in range(nr):
             W, r = self._work(), None
             try:
                 column(self.m, H[i], st.H[i], liq[i], self.dz, dt, j[i], F0[i], 0.0, W)
                 fv = max(fv, fv_residual(self.m, H[i], st.H[i], liq[i], self.dz, dt, j[i], F0[i], 0.0, W))
+                Hf[i] = face(self.m, H[i, 0], j[i], F0[i], dl)
+                fr = max(fr, face_residual(self.m, H[i, 0], Hf[i], j[i], F0[i], size[i], dl))
+                F32[i] = W[3, 1] + W[4, 1]  # num (index)
                 # lag diagnostic: complementarity with the measured non-PE exchange, recorded limit and exposed area-time
-                r = Ring(0.0, q["open_m2s"][i] / (A[i] * dt), 0.0, 0.0, 0.0, 0.0, pk.Tlim[i], pk.rho_v[i], pk.h[i], pk.a[i], bool(pk.blocked[i]),
+                r = Ring(0.0, q["open_m2s"][i] / (A[i] * dt), 0.0, 0.0, 0.0, 0.0, pk.Tlim[i], pk.rho_v[i], pk.h[i], pk.a[i], Hlim[i], bool(pk.blocked[i]),
                          kK[i] - kC[i], F0[i] + eP[i], True)
-                JL[i] = solve_ring(self.m, eos.tab, eos.sat, eos.s, r, Hx[i], st.H[i], liq[i], self.dz, dt, Hlim[i], W)[1]
+                JL[i] = solve_ring(self.m, eos.tab, eos.sat, eos.s, r, Hx[i], st.H[i], liq[i], self.dz, dt, st.Hf[i], gain, W)[2]
             except ValueError as e:
                 raise E1Error.ring(f"settlement, ring {i}, t = {pk.t:g} s: {e}", i, r, st.H[i], H[i]) from None
         self._check_H(H, "settlement")
-        if fv > LIMIT:
-            raise E1Error(f"settlement residual {fv:g}")
+        if max(fv, fr) > LIMIT:
+            raise E1Error(f"settlement residual {fv:g}, surface {fr:g}")
         # heat and mass ledgers
         store = rho * (H * self.dz).sum(1) * A
         dstore = rho * ((H - st.H) * self.dz).sum(1) * A
@@ -539,9 +739,12 @@ class E1Target:
         flux = G[7] + G[6] - G[1] - G[3] + G[5]  # num (index)
         mag = np.abs(G[[1, 3, 5, 6, 7]]).sum(0)  # num (index)
         d = st.d + j * dt / rho
-        Ttop, exc = self.T_top(H), np.maximum(H[:, 0] - Hlim, 0.0) * rho * self.dz[0]
-        over = np.where((rec[3] > 0) & (H[:, 0] < Hlim * (1 - LIMIT)), Hlim - H[:, 0], 0.0) * rho * self.dz[0]
-        unsat = (exc > LIMIT * Hlim * rho * self.dz[0]) & ~pk.blocked & (q["open_m2s"] > 0) & (pk.J_P < pk.rho_v * pk.a * (1 - LIMIT))
+        Tf, T1, cell = self.T_of(Hf), self.T_of(H[:, 0]), rho * self.dz[0]
+        exc, was = (np.maximum(x - Hlim, 0.0) * cell for x in (H[:, 0], st.H[:, 0]))
+        open_, g = q["open_m2s"] > 0, Hf - Hlim      # g: surface enthalpy above the limit after settlement
+        over = np.where((rec[3] > 0) & (g < -LIMIT * Hlim), -g, 0.0)
+        unsat = (g > LIMIT * Hlim) & ~pk.blocked & open_ & (pk.J_P < pk.rho_v * pk.a * (1 - LIMIT))
+        moved = exc - was                            # at the new threshold; the rest of the change is a new threshold
         lagQ = JL * q["open_m2s"] * (pk.h + 0.5 * (JL / pk.rho_v) ** 2 - eos.s)
         # melt and crater proxies (section 3)
         lm = H >= self.h_sol
@@ -556,22 +759,26 @@ class E1Target:
             R = max(R, float(self.r[molten].max()))
         add = {**dict(zip(RECEIPT[:12], rec[:12])),  # num (index)
                "gross_kg_m2": (kK + kP) * dt, "deposit_kg_m2": kC * dt, "Q_bot_J": Qbot, "store_J": dstore, "residual_J": dstore + Qbot - flux,
-               "abs_J": mag, "lag_J": np.abs(lagQ - G[3]), "lag_net_J": lagQ - G[3], "overdraw_J": over * A, "overdraw_n": over > 0,
-               "offered_kg": pk.J_P * A * dt, "above_Tc_m2s": np.where(Ttop > self.mat.Tc, A * dt, 0.0),
-               "excess_out_J": np.maximum(st.excess - exc, 0.0) * A, "excess_unsat_J": np.where(unsat, exc, 0.0) * A,
+               "abs_J": mag, "lag_J": np.abs(lagQ - G[3]), "lag_net_J": lagQ - G[3], "overdraw_m2s": np.where(over > 0, q["open_m2s"], 0.0), "unsat_m2s": np.where(unsat, q["open_m2s"], 0.0),
+               "offered_kg": pk.J_P * A * dt, "above_Tc_m2s": np.where(T1 > self.mat.Tc, A * dt, 0.0),
+               "excess_reclass_J": (was - st.excess) * A, "excess_in_J": np.maximum(moved, 0.0) * A, "excess_out_J": np.maximum(-moved, 0.0) * A,
+               "excess_crossings": (H[:, 0] > Hlim) != (st.H[:, 0] > Hlim), "traced_n": pk.evals[:, 0] > 1 if pk.evals is not None else 0 * j, "excess_unsat_J": np.where(unsat, exc, 0.0) * A,
                "blocked_m2s": np.where(pk.blocked, q["open_m2s"], 0.0)}
         delta = G - prov
         for c, a, b in zip(CHANNELS, prov, delta):
             add["prov_" + c], add["settled_" + c], add["abs_settled_" + c] = a, b, np.abs(b)
         cum = {k: st.cum[k] + add[k] for k in CUM}
         pe = st.peak
-        peak = {"T_top": np.maximum(pe["T_top"], Ttop), "excess_J_m2": np.maximum(pe["excess_J_m2"], exc),
+        peak = {"T_top": np.maximum(pe["T_top"], Tf), "T_cell": np.maximum(pe["T_cell"], T1),
+                "overdraw_J_kg": np.maximum(pe["overdraw_J_kg"], over), "unsat_J_kg": np.maximum(pe["unsat_J_kg"], np.where(unsat, g, 0.0)),
+                "face": max(pe["face"], fr, pk.face), "excess_J_m2": np.maximum(pe["excess_J_m2"], exc),
                 "courant": max(pe["courant"], float(cour.max())), "courant_pred": max(pe["courant_pred"], pk.courant), "fv": max(pe["fv"], fv, pk.fv)}
-        new = State(st.n + 1, (st.n + 1) * dt if st.t == st.n * dt else st.t + dt, H, d, np.maximum(st.melt_max, ell), Z, molten, D, R, exc, cum, peak)
-        row = {"n": new.n, "t": new.t, "D": D, "R": R, "fv": max(fv, pk.fv), "courant": float(cour.max()), **dict(zip(RECEIPT, rec)),
+        new = State(st.n + 1, (st.n + 1) * dt if st.t == st.n * dt else st.t + dt, H, d, np.maximum(st.melt_max, ell), Z, molten, D, R, exc, Hf, Hlim, cum, peak)
+        row = {"n": new.n, "t": new.t, "D": D, "R": R, "fv": max(fv, pk.fv), "face": max(fr, pk.face), "courant": float(cour.max()), **dict(zip(RECEIPT, rec)),
                **dict(zip(PACKET, pk.v)), "provisional": pk.prov, "settled": delta, "branch": pk.branch, "blocked": pk.blocked,
-               "j": j, "d": d, "T_top": Ttop, "T_top_pred": self.T_top(pk.H), "melt": ell, "liquid": fl, "Z": Z, "excess_J_m2": exc,
-               "overdraw_J_m2": over, "J_P_lag": JL, "lag_J": add["lag_J"], "store_J": store, "residual_J": add["residual_J"]}
+               "j": j, "d": d, "T_top": Tf, "T_top_pred": self.T_of(pk.Hf), "T_cell": T1, "g_J_kg": g, "melt": ell, "liquid": fl, "Z": Z, "excess_J_m2": exc,
+               "excess_reclass_J_m2": was - st.excess, "excess_change_J_m2": moved, "F0_J_m2": F0 * dt, "F32_J_m2": F32 * dt,
+               "solutions": pk.evals[:, 0] if pk.evals is not None else 0 * pk.branch, "J_P_lag": JL, "lag_J": add["lag_J"], "store_J": store, "residual_J": add["residual_J"]}
         return new, row
 
     def finish(self, st: State):
@@ -588,7 +795,7 @@ class E1Target:
                   "target_residual_over_L": (abs(T["residual_J"]) / L if L > 0 else math.inf, 0.01),  # num (registered)
                   "target_residual_over_throughput": (abs_sum["residual_J_abs"] / T["abs_J"] if T["abs_J"] > 0 else math.inf, LIMIT),
                   "mass_identity": (abs(dM + T["K_kg"] + T["P_kg"] - T["C_kg"]) / M if M > 0 else math.inf, LIMIT),
-                  "settlement_tail": (tail, LIMIT), "courant": (st.peak["courant"], 1.0), "fv_residual": (st.peak["fv"], LIMIT)}
+                  "settlement_tail": (tail, LIMIT), "courant": (st.peak["courant"], 1.0), "fv_residual": (st.peak["fv"], LIMIT), "face_residual": (st.peak["face"], LIMIT)}
         return {"intervals": st.n, "t": st.t, "D_m": st.D, "R_m": st.R, "totals": T, "abs_totals": abs_sum, "target_mass_change_kg": dM,
                 "excess_end_J": float((st.excess * self.A).sum()), "peak": {k: np.asarray(v).tolist() for k, v in st.peak.items()},
                 "checks": checks, "failed": [k for k, (v, lim) in checks.items() if not v < lim], **self.drop_rebuild(st)}
