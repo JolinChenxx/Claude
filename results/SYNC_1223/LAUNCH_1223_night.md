@@ -1,6 +1,6 @@
 # 23 December night runs
 
-S1, S2 and S0 are held. Both G1 endings pass the registered rule. Both G3 endings also pass, and the frozen G3 scorer fails the S1/S2 manifest labels against its required live mode. See G3.md for the raw and adjudicated results.
+S1 and S2 are running after clearance under 1223-N and 1223-O. S0 is cleared for attribution and waits for CPU admission. See G3.md for the raw and adjudicated results.
 
 ## W-off admission
 
