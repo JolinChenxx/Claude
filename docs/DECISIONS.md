@@ -2722,3 +2722,10 @@ User requests: no blank or annotated region near the axis, temperature in the me
 ## 2026-12-23 23:25 +08:00: G3 scored, S1/S2 still on hold
 - Both 60 ns runs pass every ledger (largest 0.6% target absorption, limit 5%; mass and energy about 1e-4 or less, limit 1%) and the ending rule. One item fails: the manifest label is S1/S2 instead of live. astra rules on it (1223-O).
 - Warning, not a verdict: the pair differs by 0.183 in wall pressure at 60 ns. S1/S2 may miss the 0.10 limit at 800 ns.
+
+## 2026-12-24 05:10 +08:00: convergence members running, E1 before its 60 ns pair
+- Started: S1 23:28, S2 shortly after, C1W-lo/hi 23:55, S0 00:13, S3 03:05, S4 before 03:43 (S3/S4 registered 02:13). C1W-lo and C1W-hi reached 800 ns before 05:00. W off is byte-identical to C1.
+- 60 ns diagnostics do not show convergence in time yet: pressure 0.183 -> 0.111, but vapour 0.032 -> 0.052 and gas absorption 0.031 -> 0.048. S3/S4 decide, not S1/S2 alone.
+- E1 (e1-deploy 98099384): coarse joined triple has lag 1.44 / 0.61 / 0.28% at 0.05 / 0.025 / 0.0125 ns (limit 1%), first law 5e-13. Retained cells reach 43-52 kK without an EOS for them: energy equivalent, not liquid temperature. No E1 member of 60 or 800 ns before the root rule is registered.
+- The paper's main result is prepared on the S members. E1 is added only if it passes.
+- The GPT threads lost their connection twice (02:25, 03:43). Runs are independent of them (Task Scheduler). Regular checks were added.
