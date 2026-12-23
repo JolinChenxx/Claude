@@ -1,0 +1,80 @@
+{
+  "old8341": {
+    "source_revision": "8341fb54143de34bde46536eab35714a2e76a083",
+    "parabolic_update_blob": "8888267a62ee7e4dd91a0e0fd4d058803ac7f29f",
+    "parabolic_update_o_sha256": "e67c3bd35edbc69cdb0e84c776058e5951eb73990899ccdf6156c677d926188c",
+    "executable_sha256": "8c00e8738ab4e9b1bfa8bb697fab582ff2f16378b07eda9b7b16979c76eb72e1",
+    "compiler_sha256": "9f2de2efbadbea1f2a17e140e7c5c1dd8c97438b72c8042e62ee2c2592a85d24",
+    "mpi_import_sha256": "35c2fcca5ae7eba2351517532738543445206f70f381ddde5c7100c477442153",
+    "input_hashes": {
+      "pluto.ini": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+      "grid.out": "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992",
+      "source/source_meta.json": "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+      "source/target_source.npz": "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+      "lip_tables/crater.txt": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+      "lip_tables/crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+      "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+      "lip_tables/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "case_sha256": "c982d100c72fa570b411c90eb139ed35bacdcca202f64e04962e3f40d349372f",
+    "successful_link_log": "D:\\sim_tools\\SYNC_1223_tdm51\\old8341\\link_gnu.log",
+    "call_sites": [
+      "     989:\t00 00 \n     98b:\t4a 8b 04 38          \tmov    (%rax,%r15,1),%rax\n     98f:\t48 03 2c 38          \tadd    (%rax,%rdi,1),%rbp\n     993:\te8 00 00 00 00       \tcall   998 <ParabolicRHS+0x278>\n\t\t\t994: IMAGE_REL_AMD64_REL32\tlip_T_from_prim\n     998:\t66 0f ef c0          \tpxor   %xmm0,%xmm0\n     99c:\tf2 0f 2a c0          \tcvtsi2sd %eax,%xmm0\n     9a0:\t8b 03                \tmov    (%rbx),%eax\n     9a2:\t44 39 f0             \tcmp    %r14d,%eax\n     9a5:\tf2 0f 11 45 00       \tmovsd  %xmm0,0x0(%rbp)\n     9aa:\t0f 8f 10 ff ff ff    \tjg     8c0 <ParabolicRHS+0x1a0>\n     9b0:\t48 8b 4c 24 50       \tmov    0x50(%rsp),%rcx",
+      "  4407b2:\tf2 0f 11 84 24 a0 00 \tmovsd  %xmm0,0xa0(%rsp)\n  4407b9:\t00 00 \n  4407bb:\t4a 8b 04 38          \tmov    (%rax,%r15,1),%rax\n  4407bf:\t48 03 2c 38          \tadd    (%rax,%rdi,1),%rbp\n  4407c3:\te8 68 5c 00 00       \tcall   446430 <lip_T_from_prim>\n  4407c8:\t66 0f ef c0          \tpxor   %xmm0,%xmm0\n  4407cc:\tf2 0f 2a c0          \tcvtsi2sd %eax,%xmm0\n  4407d0:\t8b 03                \tmov    (%rbx),%eax\n  4407d2:\t44 39 f0             \tcmp    %r14d,%eax\n  4407d5:\tf2 0f 11 45 00       \tmovsd  %xmm0,0x0(%rbp)\n  4407da:\t0f 8f 10 ff ff ff    \tjg     4406f0 <ParabolicRHS+0x1a0>\n  4407e0:\t48 8b 4c 24 50       \tmov    0x50(%rsp),%rcx"
+    ],
+    "lip_T_from_prim_read_as": "int"
+  },
+  "old661": {
+    "source_revision": "661e6a21438a13a0ee679b5b7e4f25d07ab39e83",
+    "parabolic_update_blob": "8888267a62ee7e4dd91a0e0fd4d058803ac7f29f",
+    "parabolic_update_o_sha256": "e67c3bd35edbc69cdb0e84c776058e5951eb73990899ccdf6156c677d926188c",
+    "executable_sha256": "a7d7fdf6a5f01b62dd3386f69142884f767f1d8501458a1681dd358f43d31013",
+    "compiler_sha256": "9f2de2efbadbea1f2a17e140e7c5c1dd8c97438b72c8042e62ee2c2592a85d24",
+    "mpi_import_sha256": "35c2fcca5ae7eba2351517532738543445206f70f381ddde5c7100c477442153",
+    "input_hashes": {
+      "pluto.ini": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+      "grid.out": "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992",
+      "source/source_meta.json": "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+      "source/target_source.npz": "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+      "lip_tables/crater.txt": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+      "lip_tables/crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+      "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+      "lip_tables/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "case_sha256": "c982d100c72fa570b411c90eb139ed35bacdcca202f64e04962e3f40d349372f",
+    "successful_link_log": "D:\\sim_tools\\SYNC_1223_tdm51\\old661\\link_gnu.log",
+    "call_sites": [
+      "     989:\t00 00 \n     98b:\t4a 8b 04 38          \tmov    (%rax,%r15,1),%rax\n     98f:\t48 03 2c 38          \tadd    (%rax,%rdi,1),%rbp\n     993:\te8 00 00 00 00       \tcall   998 <ParabolicRHS+0x278>\n\t\t\t994: IMAGE_REL_AMD64_REL32\tlip_T_from_prim\n     998:\t66 0f ef c0          \tpxor   %xmm0,%xmm0\n     99c:\tf2 0f 2a c0          \tcvtsi2sd %eax,%xmm0\n     9a0:\t8b 03                \tmov    (%rbx),%eax\n     9a2:\t44 39 f0             \tcmp    %r14d,%eax\n     9a5:\tf2 0f 11 45 00       \tmovsd  %xmm0,0x0(%rbp)\n     9aa:\t0f 8f 10 ff ff ff    \tjg     8c0 <ParabolicRHS+0x1a0>\n     9b0:\t48 8b 4c 24 50       \tmov    0x50(%rsp),%rcx",
+      "  440892:\tf2 0f 11 84 24 a0 00 \tmovsd  %xmm0,0xa0(%rsp)\n  440899:\t00 00 \n  44089b:\t4a 8b 04 38          \tmov    (%rax,%r15,1),%rax\n  44089f:\t48 03 2c 38          \tadd    (%rax,%rdi,1),%rbp\n  4408a3:\te8 88 5c 00 00       \tcall   446530 <lip_T_from_prim>\n  4408a8:\t66 0f ef c0          \tpxor   %xmm0,%xmm0\n  4408ac:\tf2 0f 2a c0          \tcvtsi2sd %eax,%xmm0\n  4408b0:\t8b 03                \tmov    (%rbx),%eax\n  4408b2:\t44 39 f0             \tcmp    %r14d,%eax\n  4408b5:\tf2 0f 11 45 00       \tmovsd  %xmm0,0x0(%rbp)\n  4408ba:\t0f 8f 10 ff ff ff    \tjg     4407d0 <ParabolicRHS+0x1a0>\n  4408c0:\t48 8b 4c 24 50       \tmov    0x50(%rsp),%rcx"
+    ],
+    "lip_T_from_prim_read_as": "int"
+  },
+  "fix83": {
+    "source_revision": "83b49f2303cc51c7808984e024d52e036359e2e1",
+    "parabolic_update_blob": "a58eba3177bba713449c6ade6c01a4fb9473f7da",
+    "parabolic_update_o_sha256": "99304cd7035422640e5e7d45fe60d3e16a28cd4d7bb6381478b02714b235cb6d",
+    "executable_sha256": "4d1f83268951398d3507cda2a4cf63033ea3461f98720b847f2249c3cb864227",
+    "compiler_sha256": "9f2de2efbadbea1f2a17e140e7c5c1dd8c97438b72c8042e62ee2c2592a85d24",
+    "mpi_import_sha256": "35c2fcca5ae7eba2351517532738543445206f70f381ddde5c7100c477442153",
+    "input_hashes": {
+      "pluto.ini": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+      "grid.out": "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992",
+      "source/source_meta.json": "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+      "source/target_source.npz": "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+      "lip_tables/crater.txt": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+      "lip_tables/crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+      "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+      "lip_tables/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "case_sha256": "c982d100c72fa570b411c90eb139ed35bacdcca202f64e04962e3f40d349372f",
+    "successful_link_log": "D:\\sim_tools\\SYNC_1223_tdm51\\fix83\\link_gnu.log",
+    "call_sites": [
+      "     989:\t00 00 \n     98b:\t4a 8b 04 38          \tmov    (%rax,%r15,1),%rax\n     98f:\t48 03 2c 38          \tadd    (%rax,%rdi,1),%rbp\n     993:\te8 00 00 00 00       \tcall   998 <ParabolicRHS+0x278>\n\t\t\t994: IMAGE_REL_AMD64_REL32\tlip_T_from_prim\n     998:\t8b 03                \tmov    (%rbx),%eax\n     99a:\tf2 0f 11 45 00       \tmovsd  %xmm0,0x0(%rbp)\n     99f:\t44 39 f0             \tcmp    %r14d,%eax\n     9a2:\t0f 8f 18 ff ff ff    \tjg     8c0 <ParabolicRHS+0x1a0>\n     9a8:\t48 8b 4c 24 50       \tmov    0x50(%rsp),%rcx\n     9ad:\t8b 09                \tmov    (%rcx),%ecx\n     9af:\t83 44 24 48 01       \taddl   $0x1,0x48(%rsp)",
+      "  440892:\tf2 0f 11 84 24 a0 00 \tmovsd  %xmm0,0xa0(%rsp)\n  440899:\t00 00 \n  44089b:\t4a 8b 04 38          \tmov    (%rax,%r15,1),%rax\n  44089f:\t48 03 2c 38          \tadd    (%rax,%rdi,1),%rbp\n  4408a3:\te8 78 5c 00 00       \tcall   446520 <lip_T_from_prim>\n  4408a8:\t8b 03                \tmov    (%rbx),%eax\n  4408aa:\tf2 0f 11 45 00       \tmovsd  %xmm0,0x0(%rbp)\n  4408af:\t44 39 f0             \tcmp    %r14d,%eax\n  4408b2:\t0f 8f 18 ff ff ff    \tjg     4407d0 <ParabolicRHS+0x1a0>\n  4408b8:\t48 8b 4c 24 50       \tmov    0x50(%rsp),%rcx\n  4408bd:\t8b 09                \tmov    (%rcx),%ecx\n  4408bf:\t83 44 24 48 01       \taddl   $0x1,0x48(%rsp)"
+    ],
+    "lip_T_from_prim_read_as": "double"
+  }
+}
