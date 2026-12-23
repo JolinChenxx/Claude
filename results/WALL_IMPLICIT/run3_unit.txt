@@ -1,0 +1,93 @@
+new make rc=0; replaced upstream files: ['Src/fluid_interface_boundary.c', 'Src/EOS/PVTE/internal_energy.c', 'Src/main.c', ' 
+== operator rc=0
+W1 smooth cu=6.098e-16 energy=6.351e-16
+W1 pocket cu=8.369e-16 energy=1.804e-16
+== random rc=0
+W5 cases=2000 refused=1 inadmissible=0 euler_intervals=1182 splits=387 mean_iterations=128.3 max_R_dt=1.678e+08
+W4 random cu=9.852e-17 energy=1.561e-16
+W6 shuffled_differs=0 shifted_differs=0
+== order rc=0
+W2 order rate=3.0903e+01 end=1.2944e+00 reference_change=1.214e-08
+W2 order all steps=4 Rdt=10.000 energy=1.0065e-04 order=0.00 cu=2.1317e-06 order=0.00 W4cu=0.00e+00 W4e=1.34e-16
+W2 order all steps=8 Rdt=5.000 energy=3.2740e-05 order=1.62 cu=5.2735e-07 order=2.02 W4cu=0.00e+00 W4e=6.72e-16
+W2 order all steps=16 Rdt=2.500 energy=8.0837e-06 order=2.02 cu=1.3104e-07 order=2.01 W4cu=0.00e+00 W4e=2.42e-15
+W2 order all steps=32 Rdt=1.250 energy=3.2686e-06 order=1.31 cu=3.2669e-08 order=2.00 W4cu=2.55e-16 W4e=1.21e-15
+W2 order all steps=64 Rdt=0.625 energy=1.1686e-06 order=1.48 cu=8.1901e-09 order=2.00 W4cu=3.83e-16 W4e=1.07e-15
+W2 order all steps=128 Rdt=0.312 energy=1.1896e-07 order=3.30 cu=2.0737e-09 order=1.98 W4cu=8.94e-16 W4e=2.15e-15
+W2 order all steps=256 Rdt=0.156 energy=6.5437e-08 order=0.86 cu=5.4434e-10 order=1.93 W4cu=2.04e-15 W4e=1.06e-14
+W2 order all steps=512 Rdt=0.078 energy=1.9493e-08 order=1.75 cu=1.6190e-10 order=1.75 W4cu=3.58e-15 W4e=1.88e-15
+W2 order part steps=4 Rdt=10.000 energy=8.3263e-03 order=0.00 cu=1.2511e-04 order=0.00 W4cu=0.00e+00 W4e=1.34e-16
+W2 order part steps=8 Rdt=5.000 energy=6.5333e-04 order=3.67 cu=9.8403e-06 order=3.67 W4cu=0.00e+00 W4e=8.06e-16
+W2 order part steps=16 Rdt=2.500 energy=8.0878e-05 order=3.01 cu=2.7000e-06 order=1.87 W4cu=0.00e+00 W4e=3.22e-15
+W2 order part steps=32 Rdt=1.250 energy=2.1919e-05 order=1.88 cu=6.6471e-07 order=2.02 W4cu=1.28e-16 W4e=4.16e-15
+W2 order part steps=64 Rdt=0.625 energy=6.5645e-06 order=1.74 cu=1.8801e-07 order=1.82 W4cu=3.83e-16 W4e=5.10e-15
+W2 order part steps=128 Rdt=0.312 energy=1.9390e-06 order=1.76 cu=5.3929e-08 order=1.80 W4cu=1.02e-15 W4e=1.07e-15
+W2 order part steps=256 Rdt=0.156 energy=1.1733e-06 order=0.72 cu=1.3248e-08 order=2.03 W4cu=1.79e-15 W4e=4.97e-15
+W2 order part steps=512 Rdt=0.078 energy=1.1795e-07 order=3.31 cu=3.2638e-09 order=2.02 W4cu=4.09e-15 W4e=5.51e-15
+W2 order explicit steps=4 Rdt=10.000 energy=2.6035e-03 order=0.00 cu=1.7887e-05 order=0.00 W4cu=0.00e+00 W4e=8.06e-16
+W2 order explicit steps=8 Rdt=5.000 energy=2.5405e-04 order=3.36 cu=4.4025e-06 order=2.02 W4cu=0.00e+00 W4e=1.21e-15
+W2 order explicit steps=16 Rdt=2.500 energy=5.3277e-05 order=2.25 cu=1.2190e-06 order=1.85 W4cu=0.00e+00 W4e=1.48e-15
+W2 order explicit steps=32 Rdt=1.250 energy=1.5739e-05 order=1.76 cu=3.6030e-07 order=1.76 W4cu=2.55e-16 W4e=2.15e-15
+W2 order explicit steps=64 Rdt=0.625 energy=6.5924e-06 order=1.26 cu=1.2280e-07 order=1.55 W4cu=2.55e-16 W4e=4.83e-15
+W2 order explicit steps=128 Rdt=0.312 energy=1.6653e-06 order=1.99 cu=3.5593e-08 order=1.79 W4cu=7.66e-16 W4e=2.69e-15
+W2 order explicit steps=256 Rdt=0.156 energy=1.3014e-06 order=0.36 cu=8.8170e-09 order=2.01 W4cu=1.79e-15 W4e=1.21e-15
+W2 order explicit steps=512 Rdt=0.078 energy=1.0533e-07 order=3.63 cu=2.1709e-09 order=2.02 W4cu=3.96e-15 W4e=5.64e-15
+== incell rc=0
+W2 incell rate=1.1750e+01 end=3.4043e+00 reference_change=1.708e-09
+W2 incell all steps=4 Rdt=10.000 energy=3.6107e-05 order=0.00 cu=2.7571e-06 order=0.00 W4cu=0.00e+00 W4e=4.77e-16
+W2 incell all steps=8 Rdt=5.000 energy=8.9419e-06 order=2.01 cu=6.8262e-07 order=2.01 W4cu=1.17e-16 W4e=1.59e-16
+W2 incell all steps=16 Rdt=2.500 energy=2.2261e-06 order=2.01 cu=1.6991e-07 order=2.01 W4cu=2.34e-16 W4e=2.38e-15
+W2 incell all steps=32 Rdt=1.250 energy=5.5579e-07 order=2.00 cu=4.2414e-08 order=2.00 W4cu=4.67e-16 W4e=9.53e-16
+W2 incell all steps=64 Rdt=0.625 energy=1.3923e-07 order=2.00 cu=1.0623e-08 order=2.00 W4cu=1.17e-15 W4e=1.43e-15
+W2 incell all steps=128 Rdt=0.312 energy=3.5217e-08 order=1.98 cu=2.6855e-09 order=1.98 W4cu=2.10e-15 W4e=5.24e-15
+W2 incell all steps=256 Rdt=0.156 energy=9.2315e-09 order=1.93 cu=7.0208e-10 order=1.94 W4cu=4.44e-15 W4e=1.43e-15
+W2 incell all steps=512 Rdt=0.078 energy=2.7339e-09 order=1.76 cu=2.0634e-10 order=1.77 W4cu=9.00e-15 W4e=1.03e-14
+W2 incell part steps=4 Rdt=10.000 energy=6.4849e-03 order=0.00 cu=7.4950e-04 order=0.00 W4cu=0.00e+00 W4e=3.18e-16
+W2 incell part steps=8 Rdt=5.000 energy=3.4800e-03 order=0.90 cu=3.0023e-04 order=1.32 W4cu=1.17e-16 W4e=7.95e-16
+W2 incell part steps=16 Rdt=2.500 energy=1.2162e-03 order=1.52 cu=8.5302e-05 order=1.82 W4cu=2.34e-16 W4e=6.36e-16
+W2 incell part steps=32 Rdt=1.250 energy=2.0913e-04 order=2.54 cu=1.8177e-05 order=2.23 W4cu=5.84e-16 W4e=1.11e-15
+W2 incell part steps=64 Rdt=0.625 energy=4.4704e-05 order=2.23 cu=4.4574e-06 order=2.03 W4cu=1.05e-15 W4e=1.91e-15
+W2 incell part steps=128 Rdt=0.312 energy=1.3905e-05 order=1.68 cu=1.4331e-06 order=1.64 W4cu=2.10e-15 W4e=2.38e-15
+W2 incell part steps=256 Rdt=0.156 energy=3.0147e-06 order=2.21 cu=3.3406e-07 order=2.10 W4cu=4.44e-15 W4e=2.22e-15
+W2 incell part steps=512 Rdt=0.078 energy=7.0644e-07 order=2.09 cu=8.0840e-08 order=2.05 W4cu=8.65e-15 W4e=2.38e-15
+W2 incell explicit steps=4 Rdt=10.000 energy=2.8090e-04 order=0.00 cu=1.8280e-05 order=0.00 W4cu=0.00e+00 W4e=0.00e+00
+W2 incell explicit steps=8 Rdt=5.000 energy=6.4437e-05 order=2.12 cu=4.2236e-06 order=2.11 W4cu=1.17e-16 W4e=6.36e-16
+W2 incell explicit steps=16 Rdt=2.500 energy=1.6695e-05 order=1.95 cu=1.0961e-06 order=1.95 W4cu=2.34e-16 W4e=7.95e-16
+W2 incell explicit steps=32 Rdt=1.250 energy=4.7866e-06 order=1.80 cu=3.1918e-07 order=1.78 W4cu=5.84e-16 W4e=2.07e-15
+W2 incell explicit steps=64 Rdt=0.625 energy=1.4628e-06 order=1.71 cu=9.9183e-08 order=1.69 W4cu=1.17e-15 W4e=3.02e-15
+W2 incell explicit steps=128 Rdt=0.312 energy=5.5585e-07 order=1.40 cu=3.9314e-08 order=1.34 W4cu=2.22e-15 W4e=2.07e-15
+W2 incell explicit steps=256 Rdt=0.156 energy=1.4574e-07 order=1.93 cu=1.0627e-08 order=1.89 W4cu=4.67e-15 W4e=1.59e-16
+W2 incell explicit steps=512 Rdt=0.078 energy=3.5923e-08 order=2.02 cu=2.6201e-09 order=2.02 W4cu=8.53e-15 W4e=6.04e-15
+== pocket rc=0
+W3 rho=1.0000e-05 cell=6,5 rate=1.7052e+07
+W3 reference steps=32 stages=220 T=59371.139731 Y=0.94997677 change=1.000e+00
+W3 reference steps=64 stages=156 T=59371.082143 Y=0.94997677 change=1.889e-04
+W3 reference steps=128 stages=110 T=59371.069723 Y=0.94997677 change=3.543e-05
+W3 implicit steps=1 Rdt=1.023e+05 dT=1.075e-03 dY=2.141e-07 neighbour_energy=2.280e-01 neighbour_Y=1.574e-05 other_energy=2.280e-01 at +0,+1 W4cu=0.00e+00 W4e=0.00e+00 seconds=0.0012
+W3 implicit steps=2 Rdt=5.116e+04 dT=4.275e-04 dY=7.709e-09 neighbour_energy=8.088e-02 neighbour_Y=5.576e-06 other_energy=8.088e-02 at +0,+1 W4cu=0.00e+00 W4e=1.19e-15 seconds=0.0016
+W3 implicit steps=4 Rdt=2.558e+04 dT=1.073e-04 dY=3.653e-09 neighbour_energy=2.088e-02 neighbour_Y=1.868e-06 other_energy=2.088e-02 at +0,+1 W4cu=0.00e+00 W4e=9.52e-16 seconds=0.0028
+W3 implicit steps=8 Rdt=1.279e+04 dT=2.713e-05 dY=2.557e-09 neighbour_energy=4.116e-03 neighbour_Y=8.393e-08 other_energy=4.116e-03 at +0,+1 W4cu=1.80e-16 W4e=4.64e-15 seconds=0.0056
+W3 implicit steps=16 Rdt=6.394e+03 dT=6.136e-06 dY=1.999e-09 neighbour_energy=1.183e-03 neighbour_Y=5.580e-08 other_energy=1.183e-03 at +0,+1 W4cu=1.80e-16 W4e=1.33e-14 seconds=0.0112
+W3 explicit steps=1 Rdt=1.023e+05 dT=4.011e-01 dY=1.999e-01 neighbour_energy=1.885e-01 neighbour_Y=1.204e-05 other_energy=1.885e-01 at +0,+1 W4cu=0.00e+00 W4e=2.38e-16 seconds=0.1800
+W3 explicit steps=2 Rdt=5.116e+04 dT=1.832e-01 dY=1.163e-01 neighbour_energy=6.756e-02 neighbour_Y=3.824e-06 other_energy=6.756e-02 at +0,+1 W4cu=0.00e+00 W4e=2.97e-15 seconds=0.2231
+W3 explicit steps=4 Rdt=2.558e+04 dT=4.324e-02 dY=1.827e-02 neighbour_energy=1.631e-02 neighbour_Y=9.989e-07 other_energy=1.631e-02 at +0,+1 W4cu=0.00e+00 W4e=3.09e-15 seconds=0.3721
+W3 explicit steps=8 Rdt=1.279e+04 dT=3.397e-03 dY=8.178e-04 neighbour_energy=3.274e-03 neighbour_Y=5.145e-08 other_energy=3.274e-03 at +0,+1 W4cu=0.00e+00 W4e=4.76e-15 seconds=0.6009
+W3 explicit steps=16 Rdt=6.394e+03 dT=1.093e-05 dY=9.538e-06 neighbour_energy=9.035e-04 neighbour_Y=3.974e-08 other_energy=9.035e-04 at +0,+1 W4cu=0.00e+00 W4e=1.67e-14 seconds=0.8677
+== speed rc=0
+W3 rho=1.0000e-05 cell=6,5 rate=1.7052e+07
+W9 capped steps=256 dt=2.344e-05 stages=78 seconds=3.544
+W9 implicit steps=1 Rdt=1.023e+05 dT=1.075e-03 dY=2.140e-07 neighbour_energy=2.280e-01 neighbour_Y=1.575e-05 other_energy=2.280e-01 at +0,+1 W4cu=0.00e+00 W4e=0.00e+00 seconds=0.0012
+W9 implicit steps=2 Rdt=5.116e+04 dT=4.276e-04 dY=7.754e-09 neighbour_energy=8.088e-02 neighbour_Y=5.577e-06 other_energy=8.088e-02 at +0,+1 W4cu=0.00e+00 W4e=1.19e-15 seconds=0.0016
+W9 implicit steps=4 Rdt=2.558e+04 dT=1.074e-04 dY=3.699e-09 neighbour_energy=2.088e-02 neighbour_Y=1.869e-06 other_energy=2.088e-02 at +0,+1 W4cu=0.00e+00 W4e=9.52e-16 seconds=0.0028
+W9 implicit steps=8 Rdt=1.279e+04 dT=2.721e-05 dY=2.602e-09 neighbour_energy=4.111e-03 neighbour_Y=8.490e-08 other_energy=4.111e-03 at +0,+1 W4cu=1.80e-16 W4e=4.64e-15 seconds=0.0055
+W9 implicit steps=16 Rdt=6.394e+03 dT=6.215e-06 dY=2.044e-09 neighbour_energy=1.179e-03 neighbour_Y=5.677e-08 other_energy=1.179e-03 at +0,+1 W4cu=1.80e-16 W4e=1.33e-14 seconds=0.0111
+W9 explicit steps=1 Rdt=1.023e+05 dT=4.011e-01 dY=1.999e-01 neighbour_energy=1.885e-01 neighbour_Y=1.205e-05 other_energy=1.885e-01 at +0,+1 W4cu=0.00e+00 W4e=2.38e-16 seconds=0.1767
+W9 explicit steps=2 Rdt=5.116e+04 dT=1.832e-01 dY=1.163e-01 neighbour_energy=6.756e-02 neighbour_Y=3.825e-06 other_energy=6.756e-02 at +0,+1 W4cu=0.00e+00 W4e=2.97e-15 seconds=0.2186
+W9 explicit steps=4 Rdt=2.558e+04 dT=4.324e-02 dY=1.827e-02 neighbour_energy=1.631e-02 neighbour_Y=9.999e-07 other_energy=1.631e-02 at +0,+1 W4cu=0.00e+00 W4e=3.09e-15 seconds=0.3658
+W9 explicit steps=8 Rdt=1.279e+04 dT=3.397e-03 dY=8.178e-04 neighbour_energy=3.270e-03 neighbour_Y=5.242e-08 other_energy=3.270e-03 at +0,+1 W4cu=0.00e+00 W4e=4.76e-15 seconds=0.6015
+W9 explicit steps=16 Rdt=6.394e+03 dT=1.085e-05 dY=9.538e-06 neighbour_energy=8.989e-04 neighbour_Y=4.072e-08 other_energy=8.989e-04 at +0,+1 W4cu=0.00e+00 W4e=1.67e-14 seconds=0.8583
+== wall1 rc=0
+W8 wall=0.25 solid=12 stiff=6 stiff_faces_on_wall=6 refused=0 largest_change=1.326e+00 solid_change=0.0e+00 side0 cu=8.78e-19 energy=5.30e-19 side1 cu=2.39e-18 energy=3.14e-18
+== wall4 rc=0
+W8 wall=1 solid=48 stiff=6 stiff_faces_on_wall=6 refused=0 largest_change=1.326e+00 solid_change=0.0e+00 side0 cu=8.78e-19 energy=5.30e-19 side1 cu=2.35e-18 energy=4.34e-18
+timeout 200 ${=G} --only build unit  44.03s user 0.46s system 176% cpu 25.147 total

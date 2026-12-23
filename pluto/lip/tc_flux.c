@@ -41,6 +41,7 @@
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
 #include "lip_g.h"
+#include "lip_wi.h"
 #include "lip_glue.h"
 
 #ifndef TC_SATURATED_FLUX
@@ -271,6 +272,13 @@ void TC_Flux (double ***T, const Sweep *sweep,
   #if NTRACER > 0
       sweep->tc_flux[i][TRC] = 0.0;
   #endif
+    }
+#endif
+#ifdef LIP_WI
+    if (lip_wi_face(g_dir, i)) {   /* face of a stiff cell: exchanged implicitly (lip_wi.c), not here */
+      Fc = 0.0;
+      sweep->tc_flux[i][TRC] = 0.0;
+      lip_g_kface[i] = lip_g_cuface[i] = 0.0;
     }
 #endif
     sweep->tc_flux[i][ENG] = Fc;

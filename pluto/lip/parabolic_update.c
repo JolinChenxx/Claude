@@ -93,6 +93,7 @@
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
 #include "lip_g.h"
+#include "lip_wi.h"
 #include <limits.h>
 #if EOS == PVTE_LAW
 #include "lip_glue.h"
@@ -754,6 +755,9 @@ double ParabolicRHS (const Data *d, Data_Arr dU, RBox *domBox, double **aflux,
     #endif
   }
 
+#ifdef LIP_WI
+  if (g_intStage == 1) lip_wi_rates(C_dtp[TC_OP], cu_rate);
+#endif
   scrh = 0.0;
   BOX_LOOP(domBox, k,j,i){
     #if AMBIPOLAR_DIFFUSION

@@ -73,6 +73,7 @@
 /* /////////////////////////////////////////////////////////////// */
 #include "pluto.h"
 #include "lip_g.h"
+#include "lip_wi.h"
 #include <limits.h>
 
 #ifndef RKL_ORDER
@@ -388,6 +389,37 @@ static void rkl_interval(const Data *d, double dt, timeStep *Dts, Grid *grid,
 }
 #endif
 
+#ifdef LIP_WI
+/* Stiff cells implicitly, everything else by RKL: implicit dt/2, RKL dt, implicit dt/2 (docs/WALL_IMPLICIT.md).
+   Returns 0 with the state untouched if there is no stiff cell or if the implicit part was refused. */
+static int rkl_split(const Data *d, double dt, timeStep *Dts, Grid *grid, RBox *box)
+{
+  static Data_Arr scratch, saved;
+  int i,j,k,nv;
+  if (!scratch) {
+    scratch=ARRAY_4D(NX3_TOT,NX2_TOT,NX1_TOT,NVAR,double);
+    saved=ARRAY_4D(NX3_TOT,NX2_TOT,NX1_TOT,NVAR,double);
+  }
+  lip_wi_clear();
+  g_intStage=1;
+  Boundary(d,0,grid);
+  ParabolicRHS(d,scratch,box,NULL,RK_LEGENDRE,1.0,grid);
+  if (!lip_wi_select(d,dt,Dts,grid)) return 0;
+  DOM_LOOP(k,j,i) NVAR_LOOP(nv) saved[k][j][i][nv]=d->Uc[k][j][i][nv];
+  int refused=lip_wi_step(d,0.5*dt,grid);
+  if (!refused) {
+    rkl_interval(d,dt,Dts,grid,box,0);
+    refused=lip_wi_step(d,0.5*dt,grid);
+  }
+  lip_wi_log(dt,Dts->invDt_par,Dts->Nrkl,refused);
+  lip_wi_clear();
+  if (!refused) return 1;
+  DOM_LOOP(k,j,i) NVAR_LOOP(nv) d->Uc[k][j][i][nv]=saved[k][j][i][nv];
+  if (rkl_stage_invalid(d->Uc,d,box,grid)) QUIT_PLUTO(1);
+  return 0;
+}
+#endif
+
 void RKL(const Data *d, double dt, timeStep *Dts, Grid *grid)
 {
 #if EOS == PVTE_LAW
@@ -400,6 +432,11 @@ void RKL(const Data *d, double dt, timeStep *Dts, Grid *grid)
     lip_g_summary();
     QUIT_PLUTO(1);
   }
+#ifdef LIP_WI
+  if (lip_wi_on()) {
+    if (rkl_split(d,dt,Dts,grid,&box)) { lip_g_parabolic=0; return; }
+  }
+#endif
   rkl_interval(d,dt,Dts,grid,&box,0);
   lip_g_parabolic=0;
 #else

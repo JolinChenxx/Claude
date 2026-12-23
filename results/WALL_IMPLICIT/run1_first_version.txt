@@ -1,0 +1,32 @@
+W1 smooth cu=6.098e-16 energy=6.351e-16
+W1 pocket cu=8.369e-16 energy=1.804e-16
+W5 cases=2000 refused=1 inadmissible=0 euler_intervals=1182 splits=387 mean_iterations=128.3 max_R_dt=1.678e+08
+W4 random cu=9.852e-17 energy=1.561e-16
+W6 shuffled_differs=0 shifted_differs=0
+W2 rate=3.0903e+01 end=1.2944e+00 reference_change=1.214e-08
+W2 all steps=4 Rdt=10.000 energy=1.006479e-04 cu=2.131733e-06 W4cu=0.00e+00 W4e=1.34e-16
+W2 all steps=8 Rdt=5.000 energy=3.274029e-05 cu=5.273484e-07 W4cu=0.00e+00 W4e=6.72e-16
+W2 all steps=16 Rdt=2.500 energy=8.083689e-06 cu=1.310390e-07 W4cu=0.00e+00 W4e=2.42e-15
+W2 all steps=32 Rdt=1.250 energy=3.268601e-06 cu=3.266874e-08 W4cu=2.55e-16 W4e=1.21e-15
+W2 all steps=64 Rdt=0.625 energy=1.168621e-06 cu=8.190095e-09 W4cu=3.83e-16 W4e=1.07e-15
+W2 part steps=4 Rdt=10.000 energy=8.326340e-03 cu=1.251120e-04 W4cu=0.00e+00 W4e=1.34e-16
+W2 part steps=8 Rdt=5.000 energy=6.533343e-04 cu=9.840301e-06 W4cu=0.00e+00 W4e=8.06e-16
+W2 part steps=16 Rdt=2.500 energy=8.087765e-05 cu=2.699993e-06 W4cu=0.00e+00 W4e=3.22e-15
+W2 part steps=32 Rdt=1.250 energy=2.191914e-05 cu=6.647134e-07 W4cu=1.28e-16 W4e=4.16e-15
+W2 part steps=64 Rdt=0.625 energy=6.564490e-06 cu=1.880051e-07 W4cu=3.83e-16 W4e=5.10e-15
+W3 rho=1.0000e-05 cell=6,5 rate=1.7052e+07
+W3 reference steps=32 stages=201 T=59467.968394 Y=0.94997691 change=1.000e+00
+W3 reference steps=64 stages=142 T=59467.940085 Y=0.94997691 change=1.073e-04
+W3 reference steps=128 stages=101 T=59467.932898 Y=0.94997691 change=2.817e-05
+W3 implicit steps=1 Rdt=8.526e+04 T=59507.767800 dT=6.699e-04 dY=3.294e-07 other_energy=1.432e-01 other_Y=6.460e-06 W4cu=0.00e+00 W4e=0.00e+00 seconds=0.0013
+W3 implicit steps=2 Rdt=4.263e+04 T=59484.427165 dT=2.774e-04 dY=8.967e-09 other_energy=5.068e-02 other_Y=3.350e-06 W4cu=0.00e+00 W4e=2.50e-15 seconds=0.0018
+W3 implicit steps=4 Rdt=2.131e+04 T=59472.116297 dT=7.035e-05 dY=5.020e-09 other_energy=1.242e-02 other_Y=2.258e-07 W4cu=0.00e+00 W4e=5.23e-15 seconds=0.0032
+W3 implicit steps=8 Rdt=1.066e+04 T=59468.759443 dT=1.390e-05 dY=3.761e-09 other_energy=3.043e-03 other_Y=8.454e-08 W4cu=0.00e+00 W4e=2.14e-15 seconds=0.0065
+W3 implicit steps=16 Rdt=5.329e+03 T=59468.104915 dT=2.893e-06 dY=3.221e-09 other_energy=8.555e-04 other_Y=3.465e-08 W4cu=1.80e-16 W4e=1.87e-14 seconds=0.0142
+W3 rho=1.0000e-05 cell=6,5 rate=1.7052e+07
+W9 capped steps=214 dt=2.336e-05 stages=78 seconds=3.559
+W9 implicit steps=1 Rdt=8.526e+04 T=59507.767800 dT=6.699e-04 dY=3.294e-07 other_energy=1.432e-01 other_Y=6.460e-06 W4cu=0.00e+00 W4e=0.00e+00 seconds=0.0012
+W9 implicit steps=2 Rdt=4.263e+04 T=59484.427165 dT=2.774e-04 dY=8.984e-09 other_energy=5.068e-02 other_Y=3.350e-06 W4cu=0.00e+00 W4e=2.50e-15 seconds=0.0020
+W9 implicit steps=4 Rdt=2.131e+04 T=59472.116297 dT=7.035e-05 dY=5.037e-09 other_energy=1.241e-02 other_Y=2.259e-07 W4cu=0.00e+00 W4e=5.23e-15 seconds=0.0032
+W9 implicit steps=8 Rdt=1.066e+04 T=59468.759443 dT=1.390e-05 dY=3.778e-09 other_energy=3.036e-03 other_Y=8.458e-08 W4cu=0.00e+00 W4e=2.14e-15 seconds=0.0061
+W9 implicit steps=16 Rdt=5.329e+03 T=59468.104915 dT=2.891e-06 dY=3.237e-09 other_energy=8.477e-04 other_Y=3.470e-08 W4cu=1.80e-16 W4e=1.87e-14 seconds=0.0125
