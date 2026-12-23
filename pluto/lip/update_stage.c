@@ -258,6 +258,7 @@ void UpdateStage(Data *d, Data_Arr Uc, Data_Arr Us, double **aflux,
        ---------------------------------------------------- */
 
       RightHandSide (&sweep, Dts, nbeg, nend, dt, grid);
+      lip_e1_wall_speed (&sweep, Dts->cmax, nbeg, nend);
       lip_e1_flux_hydro (&sweep, nbeg, nend, dt, grid);   /* lipsim E1: outer and solid-face fluxes (no-op when off) */
 
       #if FORCED_TURB == YES

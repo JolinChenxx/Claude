@@ -26,6 +26,7 @@ void   lip_e1_surface(const LipE1Cell *c, LipE1Cons *u, LipE1Sum *sum);   /* wal
 
 void lip_e1_clamp(int code, double lost_J);             /* temperature inversion of a source update left the table */
 void lip_e1_repair(int code, double rho);               /* same in ConsToPrim (internal_energy.c); density outside the table */
+void lip_e1_wall_speed(const Sweep *sweep, double *cmax, int beg, int end);   /* update_stage.c: faces shared with solid ghost cells */
 void lip_e1_flux_hydro(const Sweep *sweep, int beg, int end, double dt, Grid *grid);        /* update_stage.c */
 void lip_e1_flux_heat(int nv, const double *fA, int beg, int end, const Data *d, Grid *grid);   /* tc_rhs.c, F = +k grad T */
 void lip_e1_flux_rkl(int stage, double mu, double nu, double a, double g);                  /* rkl.c; stage 0 commits */

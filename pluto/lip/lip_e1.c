@@ -441,6 +441,15 @@ static int face_kind(int f, int beg, int end, int below, int above, Grid *grid)
   return below && !above ? -2 : above && !below ? 2 : 0;
 }
 
+/* InternalBoundaryReset drops the faces of solid cells from the CFL condition, but only for cells of this rank: without the
+ * same for a solid ghost cell the time step depends on the decomposition. */
+void lip_e1_wall_speed(const Sweep *sweep, double *cmax, int beg, int end)
+{
+  if (!lip_e1_on()) return;
+  if (sweep->flag[beg - 1] & FLAG_INTERNAL_BOUNDARY) cmax[beg - 1] = 0.0;
+  if (sweep->flag[end + 1] & FLAG_INTERNAL_BOUNDARY) cmax[end] = 0.0;
+}
+
 void lip_e1_flux_hydro(const Sweep *sweep, int beg, int end, double dt, Grid *grid)
 {
 #if TIME_STEPPING != RK2

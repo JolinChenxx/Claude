@@ -17,6 +17,7 @@
 */
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
+#include "lip_e1.h"
 
 #if INTERNAL_BOUNDARY_REFLECT == YES
 /* ********************************************************************* */
@@ -39,6 +40,19 @@ void FluidInterfaceBoundary(const Sweep *sweep, int beg, int end, Grid *grid)
   
   for (i = MAX(beg-ngh, 0); i <= MIN(end+ngh, NMAX_POINT-1); i++){   /* lipsim v1x4: the fill loops read b[] up to NGHOST away */
     b[i] = (sweep->flag[i] & FLAG_INTERNAL_BOUNDARY);
+  }
+
+  if (lip_e1_on()) {
+  /* lipsim E1: one mirror layer on each side of a wall is all the linear stencil reads, and i = beg-1, end+1 complete the cells
+     next to a rank boundary. With the loop below, a wall one cell away from the boundary gave the two ranks different slopes in
+     the cell they share, hence different fluxes through the same face: mass and energy were lost (test_e1_gas.py, test_ranks). */
+    for (i = beg - 1; i <= end + 1; i++) {
+      const int solid = b[i] ? i : i + 1, fluid = b[i] ? i + 1 : i;
+      if (!b[i] == !b[i + 1]) continue;
+      NVAR_LOOP(nv) v[solid][nv] = v[fluid][nv];
+      v[solid][VXn] *= -1.0;
+    }
+    return;
   }
 
   for (i = beg; i <= end; i++){

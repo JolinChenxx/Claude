@@ -10,10 +10,16 @@ def same(a, b):
     assert outputs(a) == outputs(b) and (a / "gasbins.bin").read_bytes() == (b / "gasbins.bin").read_bytes()
 
 
-def test_table_run(built, tmp_path):  # noqa: F811
+PARCELS = dict(DROP_M=5e-14, DROP_T0=1e-9, DROP_T1=9e-9, DROP_TB=2835, DROP_VD=344, DROP_A0=1e-7, DROP_TCAP=7020)
+
+
+@pytest.mark.parametrize("deck", [None, PARCELS], ids=["no_parcels", "parcels"])
+def test_table_run(deck, built, tmp_path):  # noqa: F811
     for exe in TWO:
-        pluto_run(tmp_path / exe, exe=exe, bins=True, source=built / "old_out/target_source.bin", crater=crater_table(built / "old_out"))
+        pluto_run(tmp_path / exe, exe=exe, bins=True, source=built / "old_out/target_source.bin", crater=crater_table(built / "old_out"), deck=deck)
     same(*(tmp_path / exe for exe in TWO))
+    rows = (tmp_path / TWO[0] / "droplets.csv").read_text().splitlines()
+    assert deck is None or float(rows[-1].split(",")[1]) != 0, rows[:1] + rows[-1:]
 
 
 @pytest.mark.parametrize("box", [20])

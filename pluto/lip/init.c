@@ -249,6 +249,19 @@ static void wall_update(const Data *d, Grid *grid)
 void UserDefBoundary(const Data *d, RBox *box, int side, Grid *grid)
 {
   (void)box;
+#ifdef LIP_TEST_HOOKS
+  if (side == X1_END || side == X2_END) {   /* "userdef" outer faces of a test: thin, hot, half-copper gas outside, so that heat and copper diffuse through them */
+    int i, j, k;
+    BOX_LOOP(box, k, j, i) {
+      const int ii = side == X1_END ? IEND : i, jj = side == X2_END ? JEND : j;
+      int nv;
+      NVAR_LOOP(nv) d->Vc[nv][k][j][i] = d->Vc[nv][k][jj][ii];
+      d->Vc[RHO][k][j][i] *= 0.5;
+      d->Vc[TRC][k][j][i] = 0.5;
+    }
+    return;
+  }
+#endif
   if (side != 0 || g_inputParam[CROWN_ON] < 0.5) return;
   wall_update(d, grid);
 }
