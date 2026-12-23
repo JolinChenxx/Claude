@@ -59,3 +59,13 @@ The estimates use W-off's 60 ns in about 46 minutes and will change with solver 
 S0 started Dec 24 at 00:13:03 UTC+8 under task SYNC_1223_S0_TDM51, with MPI PID 75672, server PID 76380, and output D:/sim_runs/SYNC_1223/S0_TDM51. S0_launched.json records 16 rank PIDs. It uses 661e6a21 TDM 5.1, 0.05 ns, and the registered inputs, to 800 ns. The initial projected finish is Dec 24 at 21:40 UTC+8, extrapolating the 37.3 ns/h short-control rate. S0 contributes to attribution only.
 
 D: had 1,668,795,932,672 bytes free against 3.3 GB estimated output. Whole-machine CPU sampling across both processor groups peaked at 48.17% immediately before launch. Adding 18 logical CPUs for solver and server projected 62.23%. W had already been admitted.
+
+
+## Current member checkpoint
+
+2026-12-24 03:05:30 +08:00 UTC+8. Latest budget rows: S1 119.996 ns (Running), S2 106.494 ns (Running), S0 74.498 ns (Running), C1W_lo 276.484 ns (Running), C1W_hi 268.489 ns (Running). Whole-machine CPU samples 73.142691, 72.751522, 73.123595, 73.034783, 72.67151, 72.289072%, peak 73.142691%, projected with one 16-rank member 87.2%. D: free 1549.2 GB. S3 one-shot Task Scheduler task started under SYNC_1223_S3_TDM51 at 2026-12-24T03:05:24.2196963+08:00, output D:\sim_runs\SYNC_1223\S3_TDM51, 0.0125 ns interval, 800 ns target. S4 remains unstarted pending a free slot under the 90% cap. Git pull/push currently fails at GitHub TLS handshake.
+
+
+## 03:18 UTC+8 update
+
+2026-12-24 03:23:52 +08:00 UTC+8. Running budget solver times: S1 149.0 ns, S2 127.496 ns, S0 78.499 ns, C1W_lo 399.482 ns, C1W_hi 389.490 ns, S3 29.999 ns. S3 has advanced under Task Scheduler task SYNC_1223_S3_TDM51 with the registered 83b49f23 executable and inputs. Its initial observed rate is about 150 ns/h, giving a rough 800 ns finish estimate near 08:39 UTC+8 if sustained. S4 is not launched. Whole-machine samples reached 85.36%; projecting 18 logical CPUs for the S4 solver/server gives 99.4%, above the 90% ceiling. I registered the S4 capacity-queue task, but it exited with Task Scheduler result 1 before creating a queue log; no S4 solver started. All five original members remain running.
