@@ -101,3 +101,12 @@ E1-off reached 60 ns and its 122-row `budget.csv` matches corrected G3_050 byte 
 The 457c75cc e1-records commit is fetched and checked against 98099384. Changed paths are `docs/E1_RUNS.md`, `scripts/e1_retained.py`, `src/lipsim/target/e1_server.py`, `src/lipsim/target/e1_target.py`, `tests/test_e1_server.py` and `tests/test_e1_target.py`. No path under `pluto/` changed, so the E1 executable remains 051e2c75... . The new Windows target/server tests are still running in `D:\sim_tools\E1_records_src` with the E1 Python environment activated. No new-target 23 ns smoke or E1 60 ns member has started. The previous serial/16-rank smoke comparison is numerical, not byte-identical. Full differences are being recorded in `E1_smoke.md`.
 
 Latest active solver budgets: S0 437.9803 ns, S3 107.4918 ns, S4 84.4992 ns, E1-off 60 ns. S1, S2, C1W_lo and C1W_hi ended at 800 ns. Host CPU sample was 41%.
+
+
+## 2026-12-24 07:08 UTC+8 update
+
+The registered 2126881a S1/S2 pair score is updated in `S1_S2_pair.json` and detailed in `S1_S2_pair_method.md`. The exact run fails the pair wall-pressure limit and S1's independent DROP checks. C1W_lo, C1W_hi, S1 and S2 full `frames_b_sa.npz` exports and S1/S2 shock tracks are present in the repository.
+
+The new-target 23 ns E1 smoke matches the first 16-rank smoke byte for byte. The E1 serial/16-rank budget preflight does not meet its 1e-9 relative threshold, so E1a/b/c were not launched. Current budget endpoints are S0 `607.9803 ns`, S3 `211.4883 ns`, and S4 `106.9996 ns`. They remain running and untouched. CPU socket readings are 58% and 100%, averaging 79%.
+
+The registered S1r replacement values are `DROP_M=5.87881e-12 kg` and `DROP_A0=4.15808e-06 m`, versus S1's archived values `5.434793325e-12 kg` and `5.501596089e-06 m`. These are the only two planned `pluto.ini` scalar overrides. No S1r run folder has been created and no S1r member has been launched.
