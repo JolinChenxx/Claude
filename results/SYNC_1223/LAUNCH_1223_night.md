@@ -91,3 +91,13 @@ Checked 2026-12-24 05:45 UTC+8. Both ended at 800 ns. Pair scoring uses the regi
 | 800 ns | 0.207050 FAIL | 0.007791 PASS | 0.019310 PASS | 0.092525 PASS (-9.252%, -9.252%) | +1.427% PASS |
 
 S1's individual 800 ns DROP metrics fail at 0.081698 (limit 0.05) and 0.244205 (limit 0.05). The raw `WinError 10054` close text is adjudicated by 1223-N. S1 and S2 each have 16 ranks done, PLUTO rc 0 and one acknowledged FINAL, so the close item passes. Full itemization and runtime provenance are in `results/SYNC_1223/S1_S2_pair.json` and `S1_S2_pair_method.md`. No S1r launch has occurred.
+
+## Current postprocessing and E1 preflight
+
+Checked 2026-12-24 06:37 UTC+8. C1W_lo, C1W_hi, S1 and S2 each have the full 29-frame `frames_b_sa.npz`, high-band metrics and shock track ready. Their image jobs processed all 154 solver snapshots. W files, budgets, exterior heat splits and ledger residuals are recorded in `W_paper_exports.md`.
+
+E1-off reached 60 ns and its 122-row `budget.csv` matches corrected G3_050 byte for byte. S1r's proposed `pluto.ini` differs from S1 in exactly two entries, `DROP_M` and `DROP_A0`, using the requested new values. The S1r run is held behind E1 qualification.
+
+The 457c75cc e1-records commit is fetched and checked against 98099384. Changed paths are `docs/E1_RUNS.md`, `scripts/e1_retained.py`, `src/lipsim/target/e1_server.py`, `src/lipsim/target/e1_target.py`, `tests/test_e1_server.py` and `tests/test_e1_target.py`. No path under `pluto/` changed, so the E1 executable remains 051e2c75... . The new Windows target/server tests are still running in `D:\sim_tools\E1_records_src` with the E1 Python environment activated. No new-target 23 ns smoke or E1 60 ns member has started. The previous serial/16-rank smoke comparison is numerical, not byte-identical. Full differences are being recorded in `E1_smoke.md`.
+
+Latest active solver budgets: S0 437.9803 ns, S3 107.4918 ns, S4 84.4992 ns, E1-off 60 ns. S1, S2, C1W_lo and C1W_hi ended at 800 ns. Host CPU sample was 41%.
