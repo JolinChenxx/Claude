@@ -1890,7 +1890,7 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Unchanged.** Solver selection code, limits, members, inputs.
 
 
-#### E1, three 60 ns members at once (2026-12-24 05:09 UTC+8; registered before any E1 member of 60 ns on the 188-column grid)
+#### E1, three 60 ns members at once (2026-12-24 05:08 UTC+8; registered before any E1 member of 60 ns on the 188-column grid)
 
 **Record.** In the coarse joined runs the member at 0.05 ns fails its lag limit (1.44% against 1%) and the pair 0.05/0.025 ns fails five comparison limits; 0.025/0.0125 ns passes all. These coarse failures stay recorded.
 **Rule (astra 1224-A, section 2, verbatim).**
