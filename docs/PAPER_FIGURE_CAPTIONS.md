@@ -88,10 +88,11 @@ Sources: it15, C1, C1W-lo, C1W-hi, S1, S2, S4 (S0 and S3 to be added): `results/
 **Figure 3b (number open). Heat conduction in the gas and the fading of the plume.**
 (a) Gas temperature without (top) and with (bottom) heat conduction in the gas; both runs use the same prescribed copper source. The panels are mirrored about the axis. Line: 8000 K. Colours are saturated above 16 000 K.
 (b, c) Gas volume above 5000 K and above 8000 K at the exported times. The third run adds step coupling between target and plume at 0.00625 ns.
-(d) Summed camera signal relative to 300 ns.
-With conduction the volume above 5000 K stays within 5% up to 330 ns, but the part above 8000 K falls from about 21 to 6 ×10⁶ µm³ between 200 and 330 ns and is gone at 500 ns. The camera signal falls faster in the same interval. The comparison shows that conduction changes both; it does not by itself show that the loss of gas above 8000 K, a threshold chosen for display, causes the fading.
+(d) Share of the band emission that comes from gas above 8000 K, optically thin, from the same fields.
+(e) Summed camera signal relative to 300 ns.
+With conduction the volume above 5000 K stays within 5% up to 330 ns, but the part above 8000 K falls from about 21 to 6 ×10⁶ µm³ between 200 and 330 ns and is gone at 500 ns. The camera signal falls faster in the same interval. In the runs with conduction this gas gives 91 to 93% of the band emission at 200 ns. The net decrease of the emission between 200 and 330 ns comes entirely from it, while the emission of cooler gas grows. At 500 ns it gives none, against 70% without conduction. The threshold was chosen for display; with 7000 K the share of the decrease is 103%, with 10 000 K 72 to 97%.
 
-Limitations: the run without conduction is not a physical alternative; conduction was inactive because of a program defect. The two runs also differ in the compiler, with differences of the order of rounding. The conduction model has no contribution from chemical reactions, which would strengthen conduction. Agreement of the run without conduction with the experiment in panel d must not be read as support for it.
+Limitations: panel d neglects self-absorption. In the run of the bottom row the optically thin emission falls to 0.35 and the camera signal to 0.29 of the 200 ns value at 330 ns. The run without conduction is not a physical alternative; conduction was inactive because of a program defect. The two runs also differ in the compiler, with differences of the order of rounding. The conduction model has no contribution from chemical reactions, which would strengthen conduction. Agreement of the run without conduction with the experiment in panel e must not be read as support for it.
 
 Sources: `scripts/paper_hotcore.py`; fields of it15 (`results/T100`), C1 and S4r (`results/SYNC_1223`); volumes in `fig_hotcore_volumes.csv`.
 

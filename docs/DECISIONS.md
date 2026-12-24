@@ -2782,3 +2782,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - astra 1224-E, second look: checker GO for S4W and later S3W. One caveat: with_alpha() returned a manifest that already holds a coefficient without comparing it to the table. Corrected: both hashes and the value are now always checked.
 - Withdrawal of the wall-jump statement confirmed.
 - "Conduction removes the volume above 8000 K and causes the darkening" is not supported as written. it15 against C1 shows that conduction changes the hot volume and the fading; the path from one to the other is an inference and the threshold was chosen for display. Texts corrected. Test: split of the band emission by the temperature of the emitting gas (scripts/emission_by_temperature.py), optically thin.
+
+## 2026-12-24 22:20 +08:00: emission split by gas temperature closes the step from hot gas to fading
+- Optically thin band-b emission, T inverted from (rho, p, Y), C0 tables. Share from gas above 8000 K at 200 / 330 / 500 ns: C1 0.91 / 0.42 / 0, S3r 0.93 / 0.52 / 0, S4r 0.92 / 0.31 / 0, S4W-lo 0.93 / 0.34 / 0, S4W-hi 0.92 / 0.38 / 0, it15 0.89 / 0.81 / 0.70.
+- Net decrease of the emission from 200 to 330 ns: 116 to 120% of it from gas above 8000 K in the runs with conduction (cooler gas gains 11 to 14% of the 200 ns value). Threshold 7000 K: 103%; 10 000 K: 72 to 97%.
+- Thin emission against camera signal, 330 over 200 ns: C1 0.35 / 0.29, S4r 0.31 / 0.26, it15 0.55 / 0.53. Same order, self-absorption changes the size.
+- Wording now used: conduction cools the gas above 8000 K sooner, and the cooling of this gas carries the fading between 200 and 330 ns.

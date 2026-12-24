@@ -19,7 +19,7 @@ import paperstyle as ps
 
 RUNS = {"it15": ("No gas conduction", "results/T100", "#d9822b", "o"),
         "C1": ("With gas conduction", "results/SYNC_1223/C1", "#8a4fa3", "s"),
-        "S4r": ("With gas conduction,\nstep coupling", "results/SYNC_1223/S4r", "#14b39a", "^")}
+        "S4r": ("With gas conduction, step coupling", "results/SYNC_1223/S4r", "#14b39a", "^")}
 MAPS = [178, 278, 328, 528]                   # solver time, exported snapshots
 HOT, WARM = 8000.0, 5000.0                    # K
 
@@ -61,19 +61,24 @@ def main():
     rows = [dict(run=k, t_ns=t - ps.OFF, V_above_5000K_1e6um3=v[0], V_above_8000K_1e6um3=v[1])
             for k in RUNS for t, f in sorted(files(RUNS[k][1]).items()) for v in [volumes(np.load(f))]]
     d = pd.DataFrame(rows); d.to_csv(a.out.with_name(a.out.stem + "_volumes.csv"), index=False)
-    wl, hl, yl = 40.0, 38.0, 9.0
-    axs = [mm(14 + i * (wl + 15), yl, wl, hl) for i in range(3)]
+    wl, hl, yl = 28.0, 36.0, 9.0
+    axs = [mm(14 + i * (wl + 15.6), yl, wl, hl) for i in range(4)]
     for ax, c, lab in ((axs[0], "V_above_5000K_1e6um3", "Volume above 5000 K\n(10$^6$ µm$^3$)"), (axs[1], "V_above_8000K_1e6um3", "Volume above 8000 K\n(10$^6$ µm$^3$)")):
         for k, (name, _, col, mk) in RUNS.items():
             q = d[d.run == k]; ax.plot(q.t_ns, q[c], color=col, marker=mk, ms=3, mec="w", mew=0.4, label=name)
         ax.set(xlim=(60, 790), ylim=(0, 55), xlabel="Time (ns)", ylabel=lab)
-    axs[0].legend(loc="lower right", handlelength=1.6)
-    ax = axs[2]
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(12 / W, (yl + hl + 9) / H), ncol=3, handlelength=1.6)
+    ax = axs[2]; em = pd.read_csv(pr.REPO / "results/PAPER_1228/emission_by_temperature.csv")   # scripts/emission_by_temperature.py
+    em["hot"] = 100 * em[[c for c in em if c.startswith("T ") and float(c.split()[1].split("-")[0]) >= HOT]].sum(axis=1)
+    for k, (_, _, col, mk) in RUNS.items():
+        q = em[em.run == k]; ax.plot(q.t_ns, q.hot, color=col, marker=mk, ms=3, mec="w", mew=0.4)
+    ax.set(xlim=(60, 790), ylim=(0, 105), xlabel="Time (ns)", ylabel="Light from gas\nabove 8000 K (%)")
+    ax = axs[3]
     for k, (name, _, col, _) in RUNS.items():
         m = pr.table(pr.resolve(k)["metrics"]); ax.semilogy(m.t_ns, m.L / m.L[m.t_ns == 300].iloc[0], color=col)
     e = pr.exp_metrics(); ax.semilogy(e.index, e.L / e.L[300], label="Experiment", **ps.exp_marker())
     ax.set(xlim=(60, 790), ylim=(3e-3, 4), xlabel="Time (ns)", ylabel="Camera signal\nrelative to 300 ns"); ax.legend(loc="lower left")
-    for ax, s in zip(axs, "bcd"):
+    for ax, s in zip(axs, "bcde"):
         ps.panel_label(ax, s, x=-12 / wl, y=1.0)
     fig.savefig(a.out); fig.savefig(a.out.with_suffix(".png"), dpi=300); print(f"wrote {a.out}")
 
