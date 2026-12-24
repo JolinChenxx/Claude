@@ -1,0 +1,326 @@
+{
+ "scorer": "D:\\sim_tools\\sync_wall_4b847d22_src\\scripts\\score_sync.py",
+ "pair": [
+  "S3W_hi_syncwall_1830",
+  "S4W_hi_syncwall_1350b"
+ ],
+ "reference": "S4W_hi_syncwall_1350b",
+ "gates": {
+  "pwall_rel_l2": {
+   "value": 0.09964394330940736,
+   "limit": 0.1,
+   "pass": true
+  },
+  "trans_rms": {
+   "value": 0.004031561639997534,
+   "limit": 0.05,
+   "pass": true
+  },
+  "ring_impulse": {
+   "value": 0.016861503736156185,
+   "limit": 0.1,
+   "pass": true
+  },
+  "vapour_mass": {
+   "value": 0.06507415960827223,
+   "limit": 0.1,
+   "pass": true
+  },
+  "gas_absorbed": {
+   "value": 0.020616576862174576,
+   "limit": 0.05,
+   "pass": true
+  }
+ },
+ "report": {
+  "rings": [
+   {
+    "r_m": 0.0,
+    "J_Pa_s": 58.99265304125116,
+    "J_ref_Pa_s": 60.528595632545276
+   },
+   {
+    "r_m": 1.1956521739130434e-06,
+    "J_Pa_s": 57.65173426716338,
+    "J_ref_Pa_s": 59.20773338721396
+   },
+   {
+    "r_m": 2.3913043478260867e-06,
+    "J_Pa_s": 52.96895692376414,
+    "J_ref_Pa_s": 54.34516446163473
+   },
+   {
+    "r_m": 3.58695652173913e-06,
+    "J_Pa_s": 45.489555956423914,
+    "J_ref_Pa_s": 46.4047239250807
+   },
+   {
+    "r_m": 4.7826086956521735e-06,
+    "J_Pa_s": 37.20439942953305,
+    "J_ref_Pa_s": 37.72216270703289
+   },
+   {
+    "r_m": 5.978260869565217e-06,
+    "J_Pa_s": 28.525319362397983,
+    "J_ref_Pa_s": 28.60815345655628
+   },
+   {
+    "r_m": 7.17391304347826e-06,
+    "J_Pa_s": 20.078392865338188,
+    "J_ref_Pa_s": 20.10798979664946
+   },
+   {
+    "r_m": 8.369565217391304e-06,
+    "J_Pa_s": 9.990691790553948,
+    "J_ref_Pa_s": 10.139602704835351
+   },
+   {
+    "r_m": 9.565217391304347e-06,
+    "J_Pa_s": 5.202549112708424,
+    "J_ref_Pa_s": 5.182488427032773
+   },
+   {
+    "r_m": 1.076086956521739e-05,
+    "J_Pa_s": 4.254160536528716,
+    "J_ref_Pa_s": 4.322099010001502
+   },
+   {
+    "r_m": 1.1956521739130434e-05,
+    "J_Pa_s": 0.470334409066628,
+    "J_ref_Pa_s": 0.47285279264390234
+   },
+   {
+    "r_m": 1.3152173913043477e-05,
+    "J_Pa_s": 0.29643647836829595,
+    "J_ref_Pa_s": 0.30576305401885323
+   },
+   {
+    "r_m": 1.434782608695652e-05,
+    "J_Pa_s": 0.1754295212877942,
+    "J_ref_Pa_s": 0.19195029801905358
+   },
+   {
+    "r_m": 1.5543478260869564e-05,
+    "J_Pa_s": 0.20487070763219845,
+    "J_ref_Pa_s": 0.2409491725415804
+   },
+   {
+    "r_m": 1.6739130434782607e-05,
+    "J_Pa_s": 0.19154505033487274,
+    "J_ref_Pa_s": 0.22370883250429963
+   },
+   {
+    "r_m": 1.793478260869565e-05,
+    "J_Pa_s": 0.18628000898625993,
+    "J_ref_Pa_s": 0.21104670807217998
+   },
+   {
+    "r_m": 1.9130434782608694e-05,
+    "J_Pa_s": 0.18298358810346912,
+    "J_ref_Pa_s": 0.20502327488139996
+   },
+   {
+    "r_m": 2.0326086956521737e-05,
+    "J_Pa_s": 0.18069977012653618,
+    "J_ref_Pa_s": 0.20068000510510225
+   },
+   {
+    "r_m": 2.152173913043478e-05,
+    "J_Pa_s": 0.17921713430391933,
+    "J_ref_Pa_s": 0.1973804676559744
+   },
+   {
+    "r_m": 2.2717391304347824e-05,
+    "J_Pa_s": 0.17826225391058745,
+    "J_ref_Pa_s": 0.1940419092081271
+   },
+   {
+    "r_m": 2.3913043478260867e-05,
+    "J_Pa_s": 0.1775444372415504,
+    "J_ref_Pa_s": 0.1924865876036023
+   },
+   {
+    "r_m": 2.510869565217391e-05,
+    "J_Pa_s": 0.17674305453653547,
+    "J_ref_Pa_s": 0.18958639532203878
+   },
+   {
+    "r_m": 2.6304347826086954e-05,
+    "J_Pa_s": 0.1756830540126378,
+    "J_ref_Pa_s": 0.18707866504287743
+   },
+   {
+    "r_m": 2.7499999999999998e-05,
+    "J_Pa_s": 0.1741686260415772,
+    "J_ref_Pa_s": 0.1833718484774336
+   }
+  ],
+  "impulse_early_N_s": [
+   1.1345183771794503e-10,
+   1.1099394908155774e-10
+  ],
+  "impulse_late_N_s": [
+   8.10668452076252e-09,
+   8.247190903504244e-09
+  ],
+  "gas_vapour_kg": [
+   1.6078126557312001e-12,
+   1.7197221279684999e-12
+  ],
+  "target_vapour_kg": [
+   1.6078126582141185e-12,
+   1.7197221303207196e-12
+  ],
+  "fields_used_by_target": {
+   "pwall_rel_l2": 0.09982207783023389,
+   "trans_rms": 0.0040502276211416026,
+   "ring_impulse": 0.017169172123623757
+  },
+  "vapour_mass_by_side": {
+   "gas": 0.06507415960827223,
+   "target": 0.06507415944326458
+  }
+ },
+ "items": [
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "same end time",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "column axis = pluto.ini",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "column count",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": "expected 188"
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "bin width 0.5 ns",
+   "value": 0.5,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "bin count",
+   "value": 1600,
+   "limit": null,
+   "pass": true,
+   "note": "expected 1600"
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "bin edges exact",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "bins fully covered",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "bin fields physical",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "column axis = pluto.ini",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "column count",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": "expected 188"
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "bin width 0.5 ns",
+   "value": 0.5,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "bin count",
+   "value": 1600,
+   "limit": null,
+   "pass": true,
+   "note": "expected 1600"
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "bin edges exact",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "bins fully covered",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "bin fields physical",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "same columns",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_hi_syncwall_1830/S4W_hi_syncwall_1350b",
+   "item": "budgets end together",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "pass": true,
+ "third_member": [
+  "pwall_rel_l2"
+ ]
+}
