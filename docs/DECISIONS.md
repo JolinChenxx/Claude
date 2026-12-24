@@ -2788,3 +2788,8 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Net decrease of the emission from 200 to 330 ns: 116 to 120% of it from gas above 8000 K in the runs with conduction (cooler gas gains 11 to 14% of the 200 ns value). Threshold 7000 K: 103%; 10 000 K: 72 to 97%.
 - Thin emission against camera signal, 330 over 200 ns: C1 0.35 / 0.29, S4r 0.31 / 0.26, it15 0.55 / 0.53. Same order, self-absorption changes the size.
 - Wording now used: conduction cools the gas above 8000 K sooner, and the cooling of this gas carries the fading between 200 and 330 ns.
+
+## 2026-12-25 00:15 +08:00: S3W-lo/S4W-lo fails; finer member S5r registered
+- S3W-lo and S3W-hi reached 800 ns at 23:51 and 23:54. S3W-lo: close check and ledgers pass, droplets 1.019/0.985.
+- Pair S3W-lo/S4W-lo: wall pressure 0.1020 against 0.10 FAIL; transmission 0.0039, ring impulse 0.0172, vapour 0.0611, gas absorption 0.0196 pass. By the registered rule no time-converged result with the wall jump is claimed at 0.0125/0.00625 ns, whatever the high endpoint gives. S4W stays an attribution. The limit is not changed.
+- S3r/S4r had 0.0989. The two values are practically equal, so "pass without margin" for S4r is a weak statement. S5r (0.003125 ns) tests it. Rule and consequences: PREREG_v0, entry of 2026-12-25 00:15. The paper member stays S4r in every case.
