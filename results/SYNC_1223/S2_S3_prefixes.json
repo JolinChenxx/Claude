@@ -1,0 +1,117 @@
+{
+  "scorer_sha256": "1c394905bdae6db1a7ecf9f2cc9a0f9a071efecca229f76f758d795a74a9f3dc",
+  "method": "registered score_sync.norms/to_rings, 0.5 ns bin prefixes; budget and ledger cumulative mass through each horizon",
+  "pair": [
+    "S2_TDM51",
+    "S3_TDM51"
+  ],
+  "limits": {
+    "pwall_rel_l2": 0.1,
+    "trans_rms": 0.05,
+    "ring_impulse": 0.1,
+    "vapour_mass": 0.1,
+    "gas_absorbed": 0.05
+  },
+  "rows": [
+    {
+      "horizon_ns": 60.0,
+      "metrics": {
+        "pwall_rel_l2": 0.11088750153554308,
+        "trans_rms": 0.009503221284827577,
+        "ring_impulse": 0.055609429513659506,
+        "vapour_mass": 0.052166268669492616,
+        "gas_absorbed": 0.04771342380865081
+      },
+      "signed_gas_vapour_pct": 5.2166268669492615,
+      "signed_target_vapour_pct": 5.2166268612262705,
+      "signed_gas_absorbed_pct": 4.7713423808650814,
+      "gas_vapour_kg": [
+        2.42646458356e-13,
+        2.30616078068e-13
+      ],
+      "target_vapour_kg": [
+        2.4264645835006845e-13,
+        2.3061607807490634e-13
+      ],
+      "gas_absorbed_J": [
+        8.5332728366e-05,
+        8.1446630755e-05
+      ]
+    },
+    {
+      "horizon_ns": 200.0,
+      "metrics": {
+        "pwall_rel_l2": 0.18647150195566375,
+        "trans_rms": 0.01335396191207426,
+        "ring_impulse": 0.02462278236555139,
+        "vapour_mass": 0.10631286202359125,
+        "gas_absorbed": 0.030191031541111343
+      },
+      "signed_gas_vapour_pct": -10.630761563963812,
+      "signed_target_vapour_pct": -10.631286202359124,
+      "signed_gas_absorbed_pct": 3.0191031541111344,
+      "gas_vapour_kg": [
+        1.3619841505234001e-12,
+        1.5239965947547001e-12
+      ],
+      "target_vapour_kg": [
+        1.3620101642495012e-12,
+        1.5240346496801155e-12
+      ],
+      "gas_absorbed_J": [
+        0.00019072972763,
+        0.00018514015536
+      ]
+    },
+    {
+      "horizon_ns": 400.0,
+      "metrics": {
+        "pwall_rel_l2": 0.18684802583179774,
+        "trans_rms": 0.009466385595740182,
+        "ring_impulse": 0.027686523502463374,
+        "vapour_mass": 0.11830860861255924,
+        "gas_absorbed": 0.030191031701519936
+      },
+      "signed_gas_vapour_pct": -11.8308273281198,
+      "signed_target_vapour_pct": -11.830860861255923,
+      "signed_gas_absorbed_pct": 3.0191031701519937,
+      "gas_vapour_kg": [
+        1.4165273997072002e-12,
+        1.6066016690195999e-12
+      ],
+      "target_vapour_kg": [
+        1.4165290507276242e-12,
+        1.6066041526146196e-12
+      ],
+      "gas_absorbed_J": [
+        0.00019072972767,
+        0.00018514015537
+      ]
+    },
+    {
+      "horizon_ns": 800.0,
+      "metrics": {
+        "pwall_rel_l2": 0.1868538719977653,
+        "trans_rms": 0.006693754566841891,
+        "ring_impulse": 0.027195784254046184,
+        "vapour_mass": 0.12029071517683924,
+        "gas_absorbed": 0.030191031701519936
+      },
+      "signed_gas_vapour_pct": -12.02907150490213,
+      "signed_target_vapour_pct": -12.029071517683924,
+      "signed_gas_absorbed_pct": 3.0191031701519937,
+      "gas_vapour_kg": [
+        1.4206387692301002e-12,
+        1.6148957315021001e-12
+      ],
+      "target_vapour_kg": [
+        1.4206387676273406e-12,
+        1.6148957299148179e-12
+      ],
+      "gas_absorbed_J": [
+        0.00019072972767,
+        0.00018514015537
+      ]
+    }
+  ]
+}
