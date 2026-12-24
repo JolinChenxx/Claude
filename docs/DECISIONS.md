@@ -2771,3 +2771,8 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Withdrawn: "the wall temperature jump brings back part of the late brightness" (outline, item 4). Kept: heat to the wall falls by 4 to 5% in both pairs.
 - Kept: gas conduction shortens the decay. All eight runs with conduction lie at 111 to 160 ns, the run without it at 257 ns, the experiment at 182 ns. The spread among runs with conduction (interval, wall treatment) is of the size of the difference between S3r and S4r, so no ranking inside this group is claimed.
 - The choice of the paper member does not change: it was fixed by the registered rule before these images. S4W stays an attribution until both S3W/S4W pairs are scored.
+
+## 2026-12-24 21:45 +08:00: S4W-hi images, same result as S4W-lo
+- S4W-hi against S4r, unscaled linear signal: within 4% up to 450 ns, then 0.84 at 500, 0.68 at 580, 0.53 at 730 ns. Log-brightness RMS 0.731, decay time 122 ns. The weaker jump (high coefficient) lowers the late signal more than the stronger one, so the late signal does not follow the size of the jump.
+- With the step coupling, neither coefficient brings the images nearer to the experiment. No corrected run reaches it15 over the whole series. Best corrected runs: C1W-lo 0.409 (exchange not converged), S4 0.481, S4r 0.489; it15 0.314.
+- Heat to the wall: S4W-lo -4.1%, S4W-hi -2.5% against S4r.
