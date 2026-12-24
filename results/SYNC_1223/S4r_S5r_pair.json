@@ -1,0 +1,326 @@
+{
+ "scorer": "D:\\sim_tools\\SYNC_1223_score_2126881a\\scripts\\score_sync.py",
+ "pair": [
+  "S4r_retry2_TDM51",
+  "S5r_TDM51_0020"
+ ],
+ "reference": "S5r_TDM51_0020",
+ "gates": {
+  "pwall_rel_l2": {
+   "value": 0.1268805619186527,
+   "limit": 0.1,
+   "pass": false
+  },
+  "trans_rms": {
+   "value": 0.004158642257784088,
+   "limit": 0.05,
+   "pass": true
+  },
+  "ring_impulse": {
+   "value": 0.01656297375077463,
+   "limit": 0.1,
+   "pass": true
+  },
+  "vapour_mass": {
+   "value": 0.07749670088268366,
+   "limit": 0.1,
+   "pass": true
+  },
+  "gas_absorbed": {
+   "value": 0.02719236255674758,
+   "limit": 0.05,
+   "pass": true
+  }
+ },
+ "report": {
+  "rings": [
+   {
+    "r_m": 0.0,
+    "J_Pa_s": 60.713318951876616,
+    "J_ref_Pa_s": 62.810784141431455
+   },
+   {
+    "r_m": 1.1956521739130434e-06,
+    "J_Pa_s": 59.20219110948136,
+    "J_ref_Pa_s": 61.26584313788257
+   },
+   {
+    "r_m": 2.3913043478260867e-06,
+    "J_Pa_s": 54.26116250249658,
+    "J_ref_Pa_s": 56.0136599587501
+   },
+   {
+    "r_m": 3.58695652173913e-06,
+    "J_Pa_s": 46.344522566070786,
+    "J_ref_Pa_s": 47.47812157541915
+   },
+   {
+    "r_m": 4.7826086956521735e-06,
+    "J_Pa_s": 37.70612608812208,
+    "J_ref_Pa_s": 38.35958100310474
+   },
+   {
+    "r_m": 5.978260869565217e-06,
+    "J_Pa_s": 28.636654347288168,
+    "J_ref_Pa_s": 28.824443155007472
+   },
+   {
+    "r_m": 7.17391304347826e-06,
+    "J_Pa_s": 20.104047683055335,
+    "J_ref_Pa_s": 20.166659600305486
+   },
+   {
+    "r_m": 8.369565217391304e-06,
+    "J_Pa_s": 10.142950744076288,
+    "J_ref_Pa_s": 10.250115853998519
+   },
+   {
+    "r_m": 9.565217391304347e-06,
+    "J_Pa_s": 5.186296205345157,
+    "J_ref_Pa_s": 5.17834421343301
+   },
+   {
+    "r_m": 1.076086956521739e-05,
+    "J_Pa_s": 4.325017032048726,
+    "J_ref_Pa_s": 4.379408957808267
+   },
+   {
+    "r_m": 1.1956521739130434e-05,
+    "J_Pa_s": 0.46005541483819434,
+    "J_ref_Pa_s": 0.45266035535418986
+   },
+   {
+    "r_m": 1.3152173913043477e-05,
+    "J_Pa_s": 0.2952682911696012,
+    "J_ref_Pa_s": 0.29546424825002177
+   },
+   {
+    "r_m": 1.434782608695652e-05,
+    "J_Pa_s": 0.17798012705059718,
+    "J_ref_Pa_s": 0.1755601678512407
+   },
+   {
+    "r_m": 1.5543478260869564e-05,
+    "J_Pa_s": 0.1902765185016574,
+    "J_ref_Pa_s": 0.18415540408902323
+   },
+   {
+    "r_m": 1.6739130434782607e-05,
+    "J_Pa_s": 0.18221154972673936,
+    "J_ref_Pa_s": 0.17667911083860677
+   },
+   {
+    "r_m": 1.793478260869565e-05,
+    "J_Pa_s": 0.18003321472855713,
+    "J_ref_Pa_s": 0.17403375998323767
+   },
+   {
+    "r_m": 1.9130434782608694e-05,
+    "J_Pa_s": 0.17943586699046546,
+    "J_ref_Pa_s": 0.1735784507705466
+   },
+   {
+    "r_m": 2.0326086956521737e-05,
+    "J_Pa_s": 0.1789721785599025,
+    "J_ref_Pa_s": 0.17371128665769217
+   },
+   {
+    "r_m": 2.152173913043478e-05,
+    "J_Pa_s": 0.17847875974142302,
+    "J_ref_Pa_s": 0.1737538636299589
+   },
+   {
+    "r_m": 2.2717391304347824e-05,
+    "J_Pa_s": 0.17790471355781332,
+    "J_ref_Pa_s": 0.17349251789087453
+   },
+   {
+    "r_m": 2.3913043478260867e-05,
+    "J_Pa_s": 0.17718918272401266,
+    "J_ref_Pa_s": 0.1728777074992848
+   },
+   {
+    "r_m": 2.510869565217391e-05,
+    "J_Pa_s": 0.17625408447703303,
+    "J_ref_Pa_s": 0.17194666783114665
+   },
+   {
+    "r_m": 2.6304347826086954e-05,
+    "J_Pa_s": 0.17506416143960749,
+    "J_ref_Pa_s": 0.1705302225822768
+   },
+   {
+    "r_m": 2.7499999999999998e-05,
+    "J_Pa_s": 0.17358653569584484,
+    "J_ref_Pa_s": 0.1688975786565799
+   }
+  ],
+  "impulse_early_N_s": [
+   1.1031283998244122e-10,
+   1.084012404965239e-10
+  ],
+  "impulse_late_N_s": [
+   8.204642355271646e-09,
+   8.325587616644544e-09
+  ],
+  "gas_vapour_kg": [
+   1.7163372959142001e-12,
+   1.8605215803092e-12
+  ],
+  "target_vapour_kg": [
+   1.716337298940407e-12,
+   1.860521579525043e-12
+  ],
+  "fields_used_by_target": {
+   "pwall_rel_l2": 0.1270362154635764,
+   "trans_rms": 0.004175740595149712,
+   "ring_impulse": 0.016654807444453266
+  },
+  "vapour_mass_by_side": {
+   "gas": 0.07749670088268366,
+   "target": 0.0774966988673378
+  }
+ },
+ "items": [
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "same end time",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "column axis = pluto.ini",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "column count",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": "expected 188"
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "bin width 0.5 ns",
+   "value": 0.5,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "bin count",
+   "value": 1600,
+   "limit": null,
+   "pass": true,
+   "note": "expected 1600"
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "bin edges exact",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "bins fully covered",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "bin fields physical",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "column axis = pluto.ini",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "column count",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": "expected 188"
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "bin width 0.5 ns",
+   "value": 0.5,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "bin count",
+   "value": 1600,
+   "limit": null,
+   "pass": true,
+   "note": "expected 1600"
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "bin edges exact",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "bins fully covered",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "bin fields physical",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "same columns",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S4r_retry2_TDM51/S5r_TDM51_0020",
+   "item": "budgets end together",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "pass": false,
+ "third_member": [
+  "vapour_mass"
+ ]
+}
