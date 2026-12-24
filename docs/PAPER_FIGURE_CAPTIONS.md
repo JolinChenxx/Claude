@@ -75,7 +75,7 @@ Limitations:
 - Panels a and b overlap and must not be added: panel b divides the gas share of panel a.
 - "Heat to wall" is energy leaving the gas. It is not returned to the target in these runs.
 - The wall jump covers molecular air only. The two coefficients are a sensitivity range, not an error bar; the correction has no grid limit of its own and no kinetic benchmark.
-- Of the stepwise runs only the comparison of the two finest intervals passes the limits (Table S-interval), without margin. The finest run started from a droplet radius 17.5% larger than the one it yields; a repeat with the rebuilt values is running.
+- Of the stepwise runs only the comparison of the two finest intervals passes the limits (Table S-interval), without margin. The first run at 0.00625 ns started from a droplet radius 17.5% larger than the one it yields; the run shown repeats it with the rebuilt values. With the wall temperature jump the same comparison gives a wall-pressure difference of 0.100 (high coefficient, pass) and 0.102 (low coefficient, fail against 0.10), so these runs serve attribution only.
 - The interface that delivers the phase-explosion copper leaves part of its energy out of the balance (8.7 µJ in the first column's run); a corrected interface did not pass its own time-step test and is not used.
 - Panel d combines separate models that describe the same liquid in different ways. Its curves must not be added to each other or to panel c. The droplets (5.43 ng) are an assumed input of the gas run, with a launch speed of 344 m/s taken from the experiment.
 - The runs with conduction were built with a newer compiler than the first column.
