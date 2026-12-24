@@ -1,0 +1,23 @@
+{
+  "run": "D:\\sim_runs\\SYNC_1223\\S4r_retry2_TDM51",
+  "mode": "live",
+  "pass": false,
+  "items": {
+    "1": {
+      "pass": false,
+      "reason": "qualified Windows 16x1 fresh-start command"
+    },
+    "2": {
+      "pass": null,
+      "reason": "blocked by preceding failure"
+    },
+    "3": {
+      "pass": null,
+      "reason": "not applicable"
+    },
+    "4": {
+      "pass": null,
+      "reason": "blocked by preceding failure"
+    }
+  }
+}
