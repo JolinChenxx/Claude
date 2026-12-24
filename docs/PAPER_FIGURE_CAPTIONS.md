@@ -15,7 +15,7 @@ Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/
 
 **Time convention, all figures.** Times are on the experiment clock, solver time − 28 ns. The 28 ns offset was fitted to the high-fluence shock radii of Fig. 3d of the experimental paper. Agreement with those radii before 150 ns is therefore not an independent test. Cumulative quantities start at the solver start, 28 ns before the origin of the axis. "Experiment" is Chen et al., Laser Photonics Rev. 2025, 19, 2400388, at 105 J/cm².
 
-**Status of the plume runs.** Fig. 2 uses the run in which target and plume advance together at intervals of 0.00625 ns, with heat conduction in the gas. Against the run at 0.0125 ns, wall pressure differs by 0.099 (limit 0.10), transmission by 0.004 (0.05), ring impulse by 0.013 (0.10), vapour mass by 0.060 (0.10) and gas absorption by 0.019 (0.05). All five pass, wall pressure without margin; no extrapolated limit is given. Figs. 4 and 5 still use the wall pressure of an earlier run with a prescribed source. In that run the exchange is not converged (relative wall-pressure residual 0.457, limit 0.10; absorbed target energy −6.5%, limit 5%) and heat conduction in the gas was inactive because of a program defect. The captions of Figs. 4 and 5 must keep this statement until they are redrawn.
+**Status of the plume runs.** Fig. 2 uses the run in which target and plume advance together at intervals of 0.00625 ns, with heat conduction in the gas. Against the run at 0.0125 ns, wall pressure differs by 0.099 (limit 0.10), transmission by 0.004 (0.05), ring impulse by 0.013 (0.10), vapour mass by 0.060 (0.10) and gas absorption by 0.019 (0.05). All five pass, wall pressure without margin. Against the finer run at 0.003125 ns the wall pressure differs by 0.127 and fails its limit; the other four pass (0.004, 0.017, 0.077, 0.027). A time-converged two-way calculation is therefore not claimed, and no extrapolated limit is given. Figs. 4 and 5 still use the wall pressure of an earlier run with a prescribed source. In that run the exchange is not converged (relative wall-pressure residual 0.457, limit 0.10; absorbed target energy −6.5%, limit 5%) and heat conduction in the gas was inactive because of a program defect. The captions of Figs. 4 and 5 must keep this statement until they are redrawn.
 
 ---
 
@@ -40,7 +40,7 @@ Limitations:
 - The model is too bright early: 1194, 962 and 944 pixels at level 250 or more at 80, 150 and 200 ns, against 29, 17 and 0 in the experiment.
 - The computed plume is too low until about 500 ns: σz is 102, 117 and 117 µm at 80, 300 and 730 ns, against 148, 151 and 108 µm.
 - It fades too fast between 200 and 450 ns. The decay time over 300–630 ns is 154 ns against 182 ns, the 730/300 ns signal ratio 0.072 against 0.107.
-- Late brightness is not converged with the time step. Between intervals of 0.0125 and 0.00625 ns the unscaled camera signal differs by at most 4% up to 150 ns, by 19 to 23% at 250 to 450 ns and by 32% at 730 ns.
+- Late brightness is not converged with the time step. Between intervals of 0.0125 and 0.00625 ns the unscaled camera signal differs by at most 4% up to 150 ns, by 19 to 24% at 250 to 450 ns and by 32% at 730 ns; between 0.00625 and 0.003125 ns by at most 13% up to 630 ns and by 29% at 730 ns.
 - The gain uses the 300 ns frame, so absolute brightness is not tested. The defocus was chosen from the 0, 20 and 30 ns frames.
 - The position of the target surface in the published frames is not stated; in the simulated frames it is at the bottom edge.
 - The experimental levels were recovered by inverting the published colour map.
@@ -75,7 +75,7 @@ Limitations:
 - Panels a and b overlap and must not be added: panel b divides the gas share of panel a.
 - "Heat to wall" is energy leaving the gas. It is not returned to the target in these runs.
 - The wall jump covers molecular air only. The two coefficients are a sensitivity range, not an error bar; the correction has no grid limit of its own and no kinetic benchmark.
-- Of the stepwise runs only the comparison of the two finest intervals passes the limits (Table S-interval), without margin. The first run at 0.00625 ns started from a droplet radius 17.5% larger than the one it yields; the run shown repeats it with the rebuilt values. With the wall temperature jump the same comparison gives a wall-pressure difference of 0.100 (high coefficient, pass) and 0.102 (low coefficient, fail against 0.10), so these runs serve attribution only.
+- The stepwise result is not shown to converge with the coupling interval: the run shown passes all limits against the next coarser interval, without margin, but fails the wall-pressure limit against the next finer one (0.127 against 0.10; Table S-interval). The first run at 0.00625 ns started from a droplet radius 17.5% larger than the one it yields; the run shown repeats it with the rebuilt values. With the wall temperature jump the same comparison gives a wall-pressure difference of 0.100 (high coefficient, pass) and 0.102 (low coefficient, fail against 0.10), and 0.127 and 0.126 against the next finer interval, so these runs serve attribution only.
 - The interface that delivers the phase-explosion copper leaves part of its energy out of the balance (8.7 µJ in the first column's run); a corrected interface did not pass its own time-step test and is not used.
 - Panel d combines separate models that describe the same liquid in different ways. Its curves must not be added to each other or to panel c. The droplets (5.43 ng) are an assumed input of the gas run, with a launch speed of 344 m/s taken from the experiment.
 - The runs with conduction were built with a newer compiler than the first column.
@@ -90,7 +90,7 @@ Sources: it15, C1, C1W-lo, C1W-hi, S1, S2, S4 (S0 and S3 to be added): `results/
 (b, c) Gas volume above 5000 K and above 8000 K at the exported times. The third run adds step coupling between target and plume at 0.00625 ns.
 (d) Share of the band emission that comes from gas above 8000 K, optically thin, from the same fields.
 (e) Summed camera signal relative to 300 ns.
-With conduction the volume above 5000 K stays within 5% up to 330 ns, but the part above 8000 K falls from about 21 to 6 ×10⁶ µm³ between 200 and 330 ns and is gone at 500 ns. The camera signal falls faster in the same interval. In the optically thin diagnostic, conduction makes the emitting component above 8000 K decline earlier, and its loss accounts for the fading between 200 and 330 ns. In the runs with conduction this gas gives 91 to 93% of the band emission at 200 ns. The net decrease of the emission between 200 and 330 ns comes entirely from it, while the emission of cooler gas grows. At 500 ns it gives none, against 70% without conduction. The threshold was chosen for display; with 7000 K the share of the decrease is 103%, with 10 000 K 72 to 97%.
+With conduction the volume above 5000 K stays within 5% up to 330 ns, but the part above 8000 K falls from about 21 to 6 ×10⁶ µm³ between 200 and 330 ns and is gone at 500 ns. The camera signal falls faster in the same interval. In the optically thin diagnostic, conduction makes the emitting component above 8000 K decline earlier, and its loss accounts for the fading between 200 and 330 ns. In the runs with conduction this gas gives 91 to 93% of the band emission at 200 ns. The net decrease of the emission between 200 and 330 ns comes entirely from it, while the emission of cooler gas grows. At 500 ns it gives none, against 70% without conduction. The threshold was chosen for display; with 7000 K the share of the decrease is 103 to 106%, with 10 000 K 59 to 97%.
 
 Limitations: panel d neglects self-absorption. In the run of the bottom row the optically thin emission falls to 0.35 and the camera signal to 0.29 of the 200 ns value at 330 ns. The run without conduction is not a physical alternative; conduction was inactive because of a program defect. The two runs also differ in the compiler, with differences of the order of rounding. The conduction model has no contribution from chemical reactions, which would strengthen conduction. Agreement of the run without conduction with the experiment in panel e must not be read as support for it.
 
@@ -166,17 +166,17 @@ Sources: `frames_b_sa.npz` of each run; gains 0.00364 (it15), 0.00533, 0.00398, 
 
 **Table S-interval. Change of the stepwise result with the coupling interval, 800 ns solver time.**
 
-| Difference (limit) | 0.05 / 0.025 ns | 0.025 / 0.0125 ns | 0.0125 / 0.00625 ns |
-|---|---|---|---|
-| Wall pressure, relative L2 (0.10) | 0.207, fail | 0.187, fail | 0.098, pass |
-| Laser transmission, rms (0.05) | 0.008 | 0.007 | 0.004 |
-| Impulse on each ring (0.10) | 0.019 | 0.027 | 0.012 |
-| Copper vapour (0.10) | 0.093 | 0.120, fail | 0.060 |
-| Laser energy absorbed in gas (0.05) | 0.014 | 0.030 | 0.019 |
+| Difference (limit) | 0.05 / 0.025 ns | 0.025 / 0.0125 ns | 0.0125 / 0.00625 ns | 0.00625 / 0.003125 ns |
+|---|---|---|---|---|
+| Wall pressure, relative L2 (0.10) | 0.207, fail | 0.187, fail | 0.099, pass | 0.127, fail |
+| Laser transmission, rms (0.05) | 0.008 | 0.007 | 0.004 | 0.004 |
+| Impulse on each ring (0.10) | 0.019 | 0.027 | 0.013 | 0.017 |
+| Copper vapour (0.10) | 0.093 | 0.120, fail | 0.060 | 0.077 |
+| Laser energy absorbed in gas (0.05) | 0.014 | 0.030 | 0.019 | 0.027 |
 
-The limits were fixed before any of these runs. Mass and energy balances close within 1% in all four runs. The wall-pressure difference of the finest pair is above two thirds of its limit, which by the same rule needs a still finer run for a statement with margin; none is planned. The differences do not fall steadily, so no order of convergence and no extrapolated value is given.
+The limits were fixed before any of these runs. Mass and energy balances close within 1% in all runs. The registered time-refinement test for the two-way calculation did not pass: the wall-pressure comparison between the two finest intervals exceeded the predeclared limit. Transmission (0.004), ring-integrated impulse (0.017), copper vapour (0.077) and absorbed laser energy (0.027) satisfied their respective limits, but these aggregate agreements do not establish convergence of the wall-pressure field. We therefore do not claim a time-converged two-way prediction from this pair; the finer run is reported as a diagnostic result. The differences do not fall steadily, so no order of convergence and no extrapolated value is given. Three quarters of the squared pressure difference of the finest pair lies within 3 µm of the axis and two thirds between 72 and 172 ns (experiment clock); a 10 ns running mean leaves 0.117. The mass from phase explosion rises with every refinement (0.95, 1.07, 1.24, 1.33, 1.44 ng). The columns from 0.0125 ns on use the rebuilt droplet values; the pair 0.025 / 0.0125 ns uses the earlier ones. The closing files of the finest run's target model were cut off by a time limit and rebuilt by replaying its recorded exchange, with every reply identical to the record.
 
-Sources: `results/SYNC_1223/S2_S3_pair.json` (first two columns), `S3_S4_pair.json`; rule in PREREG_v0, "SYNC-1, finer pair S3/S4".
+Sources: `results/SYNC_1223/S2_S3_pair.json` (first two columns), `S3r_S4r_pair.json`, `S4r_S5r_pair.json`, `wall_pressure_pairs_1225.md`; rule in PREREG_v0, "SYNC-1, finer pair S3/S4".
 
 ---
 

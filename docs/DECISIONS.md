@@ -2814,3 +2814,8 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Control: replay of S3r (128 004 replies, 510 s) reproduces target_source, sync_rings and crater_knots byte for byte and all numbers of source_meta.json; only the text of the closed connection differs.
 - S5r images: log-brightness RMS 0.487 (S4r 0.489, it15 0.314). Unscaled signal S4r/S5r: 0.95-1.13 up to 630 ns, 1.29 at 730 ns (S3r/S4r at 730 ns: 0.68). The conclusions drawn from the S4r images do not depend on this step. The main figure does not reach it15 with S5r either.
 - Not settled: mass ejected by phase explosion 1.24, 1.33, 1.44 ng for S3r, S4r, S5r (+7%, +9%). The difference builds up between 100 and 200 ns. Copper brought into the gas 1.17, 1.36, 1.51 ng. The registered score of S4r/S5r waits for the replay.
+
+## 2026-12-25 07:14 +08:00: S4r/S5r fails on wall pressure; the convergence statement is withdrawn
+- Values as in PREREG_v0, "result of the finer members". The stage text, outline and captions now say that the two-way calculation is not shown to converge in time. Wording for the paper: 1224-C, section 4, with measured values.
+- Place of the difference (scripts of 109C, diagnostic only): 75% within r < 3 um, 66% at 100-200 ns solver time (72-172 ns experiment clock), 0.117 left after a 10 ns running mean. Not only switching jitter. Phase-explosion mass rises with every refinement.
+- Consequence for the weekend: the spatter reruns use the S4r and the S5r pressure, both reported, none selected.

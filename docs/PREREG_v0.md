@@ -1965,3 +1965,6 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Order.** Small problem first, then the coarse case through 26.6-27 ns and to 60 ns with a refinement in time, then review, then a 60 ns pair at 0.0125/0.00625 ns on the 188-column grid with every existing limit. No 800 ns member of this form is promised for 28 December.
 **If S3/S4 passes**, this form is not needed for the claim and is reported as a method test only.
 **If only the pointwise wall pressure fails**, the verdict stays FAIL and the wording of 1224-C, section 4, is used.
+
+#### SYNC-1, result of the finer members S5r, S5W-lo, S5W-hi (2026-12-25 07:14 UTC+8, commit 1a6922f8)
+S4r/S5r: wall pressure 0.1269 (limit 0.10) FAIL; transmission 0.0042, ring impulse 0.0166, copper vapour 0.0775, gas absorption 0.0272 pass. S4W/S5W: wall pressure 0.1255 (lo) and 0.1268 (hi) FAIL, the other four pass. The registered consequence of a failure applies: the wall pressure is not shown to converge at 0.00625 ns, all four differences go into the table, the paper member stays S4r, no claim for the wall-jump runs, no further refinement before 28 December. The target outputs of the three members were rebuilt from the journal (scripts/finish_target.py, commit 67b44347); the raw member verdict stays FAIL on "server exit code 0" (killed by the 600 s limit of the launcher).
