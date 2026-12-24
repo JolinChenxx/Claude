@@ -2803,3 +2803,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Log-brightness RMS S3W-lo 0.884, S3W-hi 0.817 (S3r 0.653, S4W-lo 0.652, S4W-hi 0.731, it15 0.314). No corrected run reaches it15 over the whole series.
 - Unscaled signal at 730 ns, wall jump against none at the same interval: 0.0125 ns 0.46 (low) and 0.66 (high); 0.00625 ns 0.60 and 0.53. With the step coupling the wall jump lowers the late signal in all four cases; with the prescribed source it raised it (2.85 and 1.62). The direction depends on the coupling, so no general statement on the wall jump and late brightness.
 - Interval, 0.0125 against 0.00625 ns at 730 ns: 0.68 without jump, 0.52 low, 0.85 high. Late brightness is not converged in any of the three pairs. Up to 200 ns the pairs agree within 7%.
+
+## 2026-12-25 05:45 +08:00: S5r, S5W-lo, S5W-hi reached 800 ns; target outputs missing, rebuilt from the journal
+- All three: PLUTO exit code 0, budget to 800 ns. The launcher waits 600 s for the target server after PLUTO; with 256 000 exchanges the server had not finished writing and was ended (server_rc "killed"). source_meta.json is missing, so the pairs cannot be scored; the first score of S5W-lo is FAIL for this reason and stays in the history (a6f8b80a).
+- Not affected: gas data, and sync_journal.bin with every message in both directions.
+- Repair: scripts/win/finish_target.py feeds the recorded client messages to the run's own server code. Outputs are written only if every reply and the whole journal are byte-identical and the ledger text is equal. The run directories are not changed; the manifest keeps "killed". Control: the same replay of S3r, which has its outputs, must reproduce them.
+- No solver result, limit or input is touched. The raw item "server exit code 0" stays FAIL for these three.
