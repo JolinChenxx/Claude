@@ -2804,8 +2804,13 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Unscaled signal at 730 ns, wall jump against none at the same interval: 0.0125 ns 0.46 (low) and 0.66 (high); 0.00625 ns 0.60 and 0.53. With the step coupling the wall jump lowers the late signal in all four cases; with the prescribed source it raised it (2.85 and 1.62). The direction depends on the coupling, so no general statement on the wall jump and late brightness.
 - Interval, 0.0125 against 0.00625 ns at 730 ns: 0.68 without jump, 0.52 low, 0.85 high. Late brightness is not converged in any of the three pairs. Up to 200 ns the pairs agree within 7%.
 
-## 2026-12-25 05:45 +08:00: S5r, S5W-lo, S5W-hi reached 800 ns; target outputs missing, rebuilt from the journal
+## 2026-12-25 05:35 +08:00: S5r, S5W-lo, S5W-hi reached 800 ns; target outputs missing, rebuilt from the journal
 - All three: PLUTO exit code 0, budget to 800 ns. The launcher waits 600 s for the target server after PLUTO; with 256 000 exchanges the server had not finished writing and was ended (server_rc "killed"). source_meta.json is missing, so the pairs cannot be scored; the first score of S5W-lo is FAIL for this reason and stays in the history (a6f8b80a).
 - Not affected: gas data, and sync_journal.bin with every message in both directions.
 - Repair: scripts/win/finish_target.py feeds the recorded client messages to the run's own server code. Outputs are written only if every reply and the whole journal are byte-identical and the ledger text is equal. The run directories are not changed; the manifest keeps "killed". Control: the same replay of S3r, which has its outputs, must reproduce them.
 - No solver result, limit or input is touched. The raw item "server exit code 0" stays FAIL for these three.
+
+## 2026-12-25 06:18 +08:00: S5r images; control of the journal replay passed
+- Control: replay of S3r (128 004 replies, 510 s) reproduces target_source, sync_rings and crater_knots byte for byte and all numbers of source_meta.json; only the text of the closed connection differs.
+- S5r images: log-brightness RMS 0.487 (S4r 0.489, it15 0.314). Unscaled signal S4r/S5r: 0.95-1.13 up to 630 ns, 1.29 at 730 ns (S3r/S4r at 730 ns: 0.68). The conclusions drawn from the S4r images do not depend on this step. The main figure does not reach it15 with S5r either.
+- Not settled: mass ejected by phase explosion 1.24, 1.33, 1.44 ng for S3r, S4r, S5r (+7%, +9%). The difference builds up between 100 and 200 ns. Copper brought into the gas 1.17, 1.36, 1.51 ng. The registered score of S4r/S5r waits for the replay.

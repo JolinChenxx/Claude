@@ -18,13 +18,14 @@ LABEL = {
     "S0": "Step coupling,\nno gas conduction", "S1": "Step coupling,\nwith gas conduction",
     "S2": "Step coupling,\n1/2 interval", "S3": "Step coupling,\n1/4 interval", "S4": "Step coupling,\n1/8 interval",
     "S3r": "1/4 interval,\nmatched droplets", "S4r": "1/8 interval,\nmatched droplets",
+    "S5r": "1/16 interval,\nmatched droplets", "S5W-lo": "1/16 interval,\nwall jump, low α", "S5W-hi": "1/16 interval,\nwall jump, high α",
     "S3W-lo": "1/4 interval,\nwall jump, low α", "S3W-hi": "1/4 interval,\nwall jump, high α",
     "S4W-lo": "1/8 interval,\nwall jump, low α", "S4W-hi": "1/8 interval,\nwall jump, high α",
 }
 SHORT = {"it15": "Prescribed,\nno cond.", "C1": "Prescribed,\nwith cond.", "C1W-lo": "Prescribed,\njump, low α", "C1W-hi": "Prescribed,\njump, high α",
          "S0": "Stepwise,\nno cond.", "S1": "Stepwise,\nwith cond.", "S2": "Stepwise,\n1/2 interval",
          "S3": "Stepwise,\n1/4 interval", "S4": "Stepwise,\n1/8 interval",
-         "S3r": "Stepwise,\n1/4 interval", "S4r": "Stepwise,\n1/8 interval", "S3W-lo": "Stepwise, 1/4\njump, low α", "S3W-hi": "Stepwise, 1/4\njump, high α", "S4W-lo": "Stepwise, 1/8\njump, low α", "S4W-hi": "Stepwise, 1/8\njump, high α"}   # more than four runs side by side
+         "S3r": "Stepwise,\n1/4 interval", "S4r": "Stepwise,\n1/8 interval", "S5r": "Stepwise,\n1/16 interval", "S5W-lo": "Stepwise, 1/16\njump, low α", "S5W-hi": "Stepwise, 1/16\njump, high α", "S3W-lo": "Stepwise, 1/4\njump, low α", "S3W-hi": "Stepwise, 1/4\njump, high α", "S4W-lo": "Stepwise, 1/8\njump, low α", "S4W-hi": "Stepwise, 1/8\njump, high α"}   # more than four runs side by side
 FILES = {"budget": "budget.csv", "metrics": "metrics_b_sa_high.csv", "shock": "shock_track.csv", "frames": "frames_b_sa.npz"}
 SOURCES = {"it15": {                            # archived before the one-folder-per-run layout
     "budget": "results/T078/pe2_thin_G0wr_v1x9_r3/it15/budget.csv",
