@@ -230,14 +230,15 @@ def live_close(out, man, sync, terminal, decoded, scorer):
             and sync["dt_ns"] * n == man["tstop_ns"], "complete live server and exact advance count")
     require(man["knight_settle"] is True and man["wall_heat"] is False and
             man["conduction_fix"] == (man["mode"] != "S0"), "registered live switches")
-    require(man["commit"].startswith("661e6a21" if man["mode"] == "S0" else "83b49f23"),
+    wall = man.get("wall_jump_alpha") is not None
+    require(man["commit"][:8] == ("f7a530dd" if wall else "661e6a21" if man["mode"] == "S0" else "83b49f23"),
             "registered live build")
     step, _, budget = terminal
     ledger, steps, end = decoded
     require(steps == step and math.isclose(end, man["tstop_ns"], rel_tol=1e-9),
             "FINAL reconciles all gas steps and terminal time")
     items = scorer.Items(out.name)
-    tables = scorer.LIVE_TABLES | (scorer.WALL_TABLES if man.get("wall_jump_alpha") is not None else set())
+    tables = scorer.LIVE_TABLES | (scorer.WALL_TABLES if wall else set())
     ctx = scorer.gas_guard(items, out, man["tstop_ns"], 188, tables)
     scorer.source_guard(items, out, ctx, 24)
     require(all(x["pass"] is not False or x["item"] == "server complete" for x in items.rows),

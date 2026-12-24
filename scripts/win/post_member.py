@@ -1,6 +1,7 @@
 """Post-processing of finished step-synchronous members in one command, so that it survives a break of the agent that started it.
 
     python scripts/win/post_member.py pair COARSE FINE --labels S3r S4r    member score, close check, droplet values, pair at 800 ns; push
+    python scripts/win/post_member.py member RUN --label S4W_lo --scorer F score and close check of one member; push
     python scripts/win/post_member.py images RUN --label S4r               shock track, 29 gates (solver = experiment + 28 ns), time-axis check, fields; push
     python scripts/win/post_member.py fields RUN --label C1                field snapshots only; push
     python scripts/win/post_member.py heat RUN [RUN ...] --scorer F        wall heat of W members: walljump.bin against budget.csv, and at the
@@ -13,6 +14,7 @@ earlier one fails; the log ends with the list of failed steps. Results go to res
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -92,6 +94,40 @@ def scorer():
     return m
 
 
+def with_alpha(run):
+    """The run itself; for a member with wall tables whose manifest does not name the coefficient (launcher of f7a530dd), a sibling folder
+    with junctions to the same data and a manifest copy completed by that one entry. The original folder is not changed."""
+    man = json.loads((run / "run_manifest.json").read_text(encoding="utf-8-sig"))
+    f = run / "run/lip_tables/wall_jump.txt"
+    if not f.exists() or man.get("wall_jump_alpha") is not None:
+        return run
+    for n in ("wall_jump.txt", "wall_air.bin"):
+        if hashlib.sha256((f.parent / n).read_bytes()).hexdigest() != man["inputs"][n]:
+            raise ValueError(f"{n} differs from the manifest hash")
+    alpha = float(f.read_text())
+    if alpha not in (0.698, 0.823):                            # reg: PREREG_v0 section W
+        raise ValueError(f"unregistered coefficient {alpha}")
+    d = run.parent / "with_alpha" / run.name
+    d.mkdir(parents=True, exist_ok=True)
+    for x in run.iterdir():
+        if (d / x.name).exists() or x.name == "run_manifest.json":
+            continue
+        if x.is_dir():
+            link(x, d / x.name)
+        else:
+            (d / x.name).write_bytes(x.read_bytes())
+    (d / "run_manifest.json").write_text(json.dumps({**man, "wall_jump_alpha": alpha, "manifest_completed_from": str(f)}, indent=1), encoding="utf-8")
+    return d
+
+
+def link(src, dst):
+    if os.name == "nt":
+        import _winapi
+        _winapi.CreateJunction(str(src), str(dst))
+    else:
+        os.symlink(src, dst)
+
+
 def member(run, label):
     d = OUT / label
     d.mkdir(parents=True, exist_ok=True)
@@ -108,6 +144,7 @@ def member(run, label):
 
 
 def pair(a, b, labels):
+    a, b = with_alpha(a), with_alpha(b)
     dirs = [member(r, l) for r, l in zip((a, b), labels)]
     f = OUT / f"{labels[0]}_{labels[1]}_pair.json"
 
@@ -190,7 +227,7 @@ def heat(runs):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["pair", "images", "fields", "heat"])
+    ap.add_argument("what", choices=["pair", "member", "images", "fields", "heat"])
     ap.add_argument("runs", type=Path, nargs="+")
     ap.add_argument("--labels", nargs=2)
     ap.add_argument("--label")
@@ -200,6 +237,9 @@ if __name__ == "__main__":
     SCORER = a.scorer
     if a.what == "pair":
         pair(*a.runs, a.labels)
+    elif a.what == "member":
+        d = member(with_alpha(a.runs[0]), a.label)
+        step("push", push, [d / n for n in ("budget.csv", "score.json", "close_check.json", "drops.json")], f"{a.label} score and close")
     elif a.what == "images":
         images(a.runs[0], a.label, a.workers)
     elif a.what == "fields":
