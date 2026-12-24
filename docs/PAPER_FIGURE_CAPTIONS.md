@@ -1,4 +1,4 @@
-# Paper figure captions — draft 2 (2026-12-23)
+# Paper figure captions — draft 3 (2026-12-24)
 
 Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/`. Run names and other internal codes appear only in the "Sources" lines, never on a figure.
 
@@ -11,6 +11,7 @@ Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/
 | 5 Spatter height | `fig5_spatter_height`, `fig5_spatter_height_metrics.csv` | `scripts/paper_fig4.py` |
 | S Coupling diagnostics | `figS_coupling` | `scripts/paper_fig5.py` |
 | S Plume comparison sheet | `plume_sheet` | `scripts/paper_plume_sheet.py` |
+| Table S-interval Time-step comparison | in this file | `results/SYNC_1223/S*_pair.*` |
 
 **Time convention, all figures.** Times are on the experiment clock, solver time − 28 ns. The 28 ns offset was fitted to the high-fluence shock radii of Fig. 3d of the experimental paper. Agreement with those radii before 150 ns is therefore not an independent test. Cumulative quantities start at the solver start, 28 ns before the origin of the axis. "Experiment" is Chen et al., Laser Photonics Rev. 2025, 19, 2400388, at 105 J/cm².
 
@@ -20,10 +21,10 @@ Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/
 
 **Figure 1. Problem and computational framework (schematic, not to scale).**
 (a) A 1064 nm pulse of 60 ns full width at half maximum strikes a copper target and produces a melt pool, a plasma plume, a shock wave and molten spatter. The experiment records plume emission with a 10 ns gate and, separately, pump–probe shadowgraphs at 515 nm.
-(b) The target model gives the copper vapour and its energy to the plume model and receives the surface pressure and the laser light that reaches the target. The plume state gives the simulated camera images and the pressure on the liquid. The melt history comes from the target model.
+(b) The target model gives the copper vapour and its energy to the plume model and receives the surface pressure and the laser light that reaches the target. In the stepwise runs both models advance together and exchange these quantities at every coupling interval (finest: 0.00625 ns); in the runs with a prescribed source the exchange was iterated over whole runs. The plume state gives the simulated camera images and the pressure on the liquid. The melt history comes from the target model.
 (c) Exchange between the plume and the resolved liquid. Only the pressure on the liquid is applied. Heat to the liquid and copper evaporation are evaluated afterwards. The effect of the moving liquid surface on the gas is not included.
 
-Limitations: the liquid returns no mass, energy or shape to the plume. The model is axisymmetric, so detached liquid off the axis is a ring; the spots in panel a are sections through rings.
+Limitations: heat from the gas to the wall is not returned to the target. The spatter figures still use the pressure of the run with a prescribed source. The liquid returns no mass, energy or shape to the plume. The model is axisymmetric, so detached liquid off the axis is a ring; the spots in panel a are sections through rings.
 
 Sources: drawing only, no data.
 
@@ -49,27 +50,37 @@ Sources: run T078 r3 it15. Fields `results/T100/it15_snap_*.npz`; frames and met
 
 ---
 
-**Figure 3. Where the laser energy and the copper go.**
-Each column of panels a–c is one computation. The two shown use the same prescribed copper source and differ in the heat conduction of the gas.
+**Figure 3. Where the laser energy and the copper go, and what each physical process changes.**
+Each column of panels a–c is one computation. "Prescribed": the copper source was computed beforehand by the target model. "Stepwise": target and plume advance together and exchange pressure, transmitted light and copper at every interval (0.05 ns; 1/2: 0.025 ns; 1/8: 0.00625 ns). "Cond.": heat conduction in the gas is active. "Jump": temperature jump of the molecular air at the wall, for two accommodation coefficients (low 0.698, high 0.823); all columns except the first include conduction.
 (a) Cumulative incident laser energy, divided into absorption in the target, absorption in the gas and light not absorbed.
 (b) Energy supplied to the gas (absorbed laser light plus the net energy carried by copper vapour), divided into radiation, heat to the wall, kinetic energy and gain of internal energy.
-(c) Copper in the gas, the cumulative supply from phase explosion and evaporation, and the cumulative recondensation on the target. Evaporation is gross and includes the droplets assumed in the gas run.
+(c) Copper in the gas, the cumulative supply from phase explosion and evaporation, and the cumulative recondensation on the target. Evaporation is gross.
 (d) Liquid copper above the original surface in the two spatter calculations (solid), the detached part of it (dashed), and the droplets assumed in the gas run (dotted).
 (e) Outcomes beside the experiment (vertical line): shock radius at 327 ns, the digitised point nearest 300 ns; image widths at 300 ns; ratio of the camera signal at 730 and 300 ns; decay time over 300–630 ns.
 
-At the end of the computation the run with conduction has absorbed 182.1 µJ in the gas and 28.1 µJ in the target out of 393.6 µJ, and 183.4 µJ was not absorbed. Of the 184.3 µJ supplied to its gas, 35.7 µJ were radiated, 62.4 µJ went to the wall, 9.8 µJ are kinetic and 76.5 µJ internal energy. Without conduction the gas absorbed 176.7 µJ, radiated 45.6 µJ and gave 40.6 µJ to the wall.
+| At 800 ns solver time | Prescribed, no cond. | Prescribed, cond. | Jump, low / high | Stepwise 0.05 | 0.025 | 0.00625 ns |
+|---|---|---|---|---|---|---|
+| Absorbed in gas (µJ of 393.6) | 176.7 | 182.1 | 182.1 / 182.1 | 193.5 | 190.7 | 181.7 |
+| Absorbed in target (µJ) | 28.9 | 28.1 | 28.1 / 28.1 | 27.5 | 28.3 | 30.5 |
+| Radiated (µJ) | 45.6 | 35.7 | 35.4 / 35.1 | 38.2 | 37.1 | 35.5 |
+| Heat to wall (µJ) | 40.6 | 62.4 | 59.3 / 58.8 | 71.4 | 68.2 | 65.0 |
+| Phase explosion (ng) | 1.23 | 1.23 | 1.23 / 1.23 | 0.95 | 1.07 | 1.33 |
+| Evaporation (ng) | 0.64 | 0.64 | 0.64 / 0.64 | 0.35 | 0.35 | 0.39 |
+| Copper left in gas (ng) | 1.46 | 1.43 | 1.45 / 1.47 | 0.86 | 1.05 | 1.36 |
+
+What the figure supports: gas conduction shortens the late glow (decay time 257 to 111 ns, experiment 182 ns); the wall jump and finer coupling lengthen it again (132–160 ns and 123, 129, 156 ns); stepwise coupling lowers the evaporated copper by about 40% at every interval. The mass from phase explosion still grows with every finer interval, so no statement on its change by the coupling is made.
 
 Limitations:
-- Hatched areas are remainders: total minus archived parts. For the run without conduction the unabsorbed light, the kinetic and internal energy and the vapour energy were not available separately, so its supply line in panel b is the absorbed laser energy only.
 - Panels a and b overlap and must not be added: panel b divides the gas share of panel a.
-- "Heat to wall" is energy leaving the gas. It is not returned to the target in these runs. The fraction of the radiation that reaches the target was not recorded.
-- For the run without conduction the copper in the gas is known only at eleven saved times (dots). Its supply and recondensation histories are missing.
+- "Heat to wall" is energy leaving the gas. It is not returned to the target in these runs.
+- The wall jump covers molecular air only. The two coefficients are a sensitivity range, not an error bar; the correction has no grid limit of its own and no kinetic benchmark.
+- Of the stepwise runs only the comparison of the two finest intervals passes the limits (Table S-interval), without margin. The finest run started from a droplet radius 17.5% larger than the one it yields; a repeat with the rebuilt values is running.
+- The interface that delivers the phase-explosion copper leaves part of its energy out of the balance (8.7 µJ in the first column's run); a corrected interface did not pass its own time-step test and is not used.
 - Panel d combines separate models that describe the same liquid in different ways. Its curves must not be added to each other or to panel c. The droplets (5.43 ng) are an assumed input of the gas run, with a launch speed of 344 m/s taken from the experiment.
-- The run with conduction was also built with a newer compiler, so the difference between the columns includes that change.
-- The copper source is prescribed in both runs. The response of the target to the changed pressure is not included.
-- The run with conduction is too bright early (992 saturated pixels at 150 ns, 800 at 200 ns) and fades too fast (signal ratio 0.005 against 0.107). Correcting the conduction moves the decay from too slow to too fast.
+- The runs with conduction were built with a newer compiler than the first column.
+- All runs are too bright before 200 ns, the corrected ones more than the first (saturated pixels at 200 ns: 0 in the experiment and the first column, 950 in the finest stepwise run). The cause is not known.
 
-Sources: it15 and C1. `results/SYNC_1223/C1/budget.csv` (C1), `results/SYNC_1223/C1/energy_time_series.csv` (it15 energies), `results/T114/w2/F_L11_mC/w2_budget.json` (it15 copper from saved fields), metrics and shock tracks of both runs, `results/SPATTER_PLATEAU/data/*/` (panel d). The C1 energy parts add up to the total within 0.003 µJ and are drawn without any remainder.
+Sources: it15, C1, C1W-lo, C1W-hi, S1, S2, S4 (S0 and S3 to be added): `results/SYNC_1223/<run>/budget.csv`, `metrics_b_sa_high.csv`, `shock_track.csv`; it15 as in Fig. 2; `results/SPATTER_PLATEAU/data/*/` (panel d).
 
 ---
 
@@ -133,9 +144,25 @@ Sources: `results/T114/w2/{X_L13_mC,F_L11_mC}/w2_budget.json`, `results/T114/tri
 **Figure S-sheet. Plume images of every computation against the experiment.**
 Top row: published emission frames. Each further row is one computation, imaged with the same procedure as Fig. 2b: same emission band, 10 ns gate, defocus disk and 0–255 colour scale. The gain of each row follows one rule, equal summed signal at 300 ns, and clipping is the same for all. Nothing is set for an individual row.
 
-Limitations: as Fig. 2b. Because each gain is fixed at 300 ns, the rows compare the change of brightness with time and the shape, not the absolute brightness. The present version contains only the run without gas conduction; the image file of the run with conduction is not yet in the repository.
+Limitations: as Fig. 2b. Because each gain is fixed at 300 ns, the rows compare the change of brightness with time and the shape, not the absolute brightness. Row names as in Fig. 3.
 
-Sources: `frames_b_sa.npz` of each run; gain it15 0.00363797. The numbers of saturated pixels agree with the archived metrics in every frame.
+Sources: `frames_b_sa.npz` of each run; gains 0.00364 (it15), 0.00533, 0.00398, 0.00525 (C1, C1W-lo, C1W-hi), 0.00488, 0.00479, 0.00544 (S1, S2, S4). The numbers of saturated pixels agree with the archived metrics in every frame.
+
+---
+
+**Table S-interval. Change of the stepwise result with the coupling interval, 800 ns solver time.**
+
+| Difference (limit) | 0.05 / 0.025 ns | 0.025 / 0.0125 ns | 0.0125 / 0.00625 ns |
+|---|---|---|---|
+| Wall pressure, relative L2 (0.10) | 0.207, fail | 0.187, fail | 0.098, pass |
+| Laser transmission, rms (0.05) | 0.008 | 0.007 | 0.004 |
+| Impulse on each ring (0.10) | 0.019 | 0.027 | 0.012 |
+| Copper vapour (0.10) | 0.093 | 0.120, fail | 0.060 |
+| Laser energy absorbed in gas (0.05) | 0.014 | 0.030 | 0.019 |
+
+The limits were fixed before any of these runs. Mass and energy balances close within 1% in all four runs. The wall-pressure difference of the finest pair lies within one third of its limit, which by the same rule needs a still finer run for a statement with margin; none is planned. The differences do not fall steadily, so no order of convergence and no extrapolated value is given.
+
+Sources: `results/SYNC_1223/S2_S3_pair.json` (first two columns), `S3_S4_pair.json`; rule in PREREG_v0, "SYNC-1, finer pair S3/S4".
 
 ---
 
