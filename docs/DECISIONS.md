@@ -2794,7 +2794,12 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Pair S3W-lo/S4W-lo: wall pressure 0.1020 against 0.10 FAIL; transmission 0.0039, ring impulse 0.0172, vapour 0.0611, gas absorption 0.0196 pass. By the registered rule no time-converged result with the wall jump is claimed at 0.0125/0.00625 ns, whatever the high endpoint gives. S4W stays an attribution. The limit is not changed.
 - S3r/S4r had 0.0989. The two values are practically equal, so "pass without margin" for S4r is a weak statement. S5r (0.003125 ns) tests it. Rule and consequences: PREREG_v0, entry of 2026-12-25 00:15. The paper member stays S4r in every case.
 
-## 2026-12-25 00:16 +08:00: S3W-hi/S4W-hi passes without margin; both endpoints together fail the claim
+## 2026-12-25 00:11 +08:00: S3W-hi/S4W-hi passes without margin; both endpoints together fail the claim
 - S3W-hi: close check and ledgers pass, droplets 1.020/0.985. Pair: wall pressure 0.0996, transmission 0.0040, ring impulse 0.0169, vapour 0.0651, gas absorption 0.0206; all pass, pressure without margin.
 - Verdict of the wall-jump bracket at 0.0125/0.00625 ns: not converged, because the low endpoint fails (0.1020).
 - The three wall-pressure differences are 0.0989, 0.0996 and 0.1020. S5r and S5W-lo/hi at 0.003125 ns follow, rules fixed in PREREG_v0 (review 1225-A).
+
+## 2026-12-25 00:45 +08:00: S3W images
+- Log-brightness RMS S3W-lo 0.884, S3W-hi 0.817 (S3r 0.653, S4W-lo 0.652, S4W-hi 0.731, it15 0.314). No corrected run reaches it15 over the whole series.
+- Unscaled signal at 730 ns, wall jump against none at the same interval: 0.0125 ns 0.46 (low) and 0.66 (high); 0.00625 ns 0.60 and 0.53. With the step coupling the wall jump lowers the late signal in all four cases; with the prescribed source it raised it (2.85 and 1.62). The direction depends on the coupling, so no general statement on the wall jump and late brightness.
+- Interval, 0.0125 against 0.00625 ns at 730 ns: 0.68 without jump, 0.52 low, 0.85 high. Late brightness is not converged in any of the three pairs. Up to 200 ns the pairs agree within 7%.
