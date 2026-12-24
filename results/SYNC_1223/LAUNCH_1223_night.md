@@ -146,3 +146,7 @@ The W-off run reached its 30 ns terminal record and ended with PLUTO/server retu
 S4W-lo and S4W-hi were pinned live with `SetThreadGroupAffinity`. S4W-lo uses processor group 0, cores 16-31. S4W-hi uses processor group 1, cores 16-31. These assignments are disjoint from each other and exclude the imaging workers. The 30-second CPU-time table is in `results/SYNC_1223/S4W_affinity.md`. CPU-time gains ranged from 19.12 to 27.38 seconds per rank during the verification window.
 
 Latest approximate rates are S4r 34.5 ns/h at 91.0 ns, S3r 36.6 ns/h at 99.0 ns, S4W-lo 56.9 ns/h at 41.5 ns, and S4W-hi 58.1 ns/h at 42.0 ns. The W members remain active. The 60 ns heat comparison is pending until both W budgets reach 60 ns.
+
+## 2026-12-24 14:44 UTC+8 follow-up
+
+S1r completed at 800 ns with PLUTO/server return codes 0/0. The independent score retains the raw WinError 10054 `server complete` FAIL, while `check_close.py live` passes with 16,000 advances, 16,001 served rows and exactly one acknowledged FINAL at 800 ns. E1_60ns.md records the raw member and pair results. E1a is FAIL from lag_defect 0.013174608412105713 > 0.01 and server code 2. E1b and E1c pass individually. Pair limits fail for E1a/E1b and E1b/E1c as listed in the report.
