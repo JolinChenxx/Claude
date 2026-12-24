@@ -515,12 +515,15 @@ def energy_text(label, g):
 
 
 LIVE_TABLES = {"eos.bin", "opt.bin", "crown.txt", "sync.txt", "gasbins.txt"}
+WALL_TABLES = {"wall_jump.txt", "wall_air.bin"}   # variant W: expected exactly when the manifest names a coefficient
 
 
 def ledgers(out, tstop=None, shape=(None, None), it=None):
     """One live run on its own: guards, identities, ledgers. Also called by scripts/win/run_sync.py."""
     it = it or Items(out.name)
-    c = it.form("run folder", gas_guard, it, out, tstop, shape[0], LIVE_TABLES)
+    mf = out / "run_manifest.json"
+    w = json.loads(mf.read_text()).get("wall_jump_alpha") is not None if mf.exists() else False
+    c = it.form("run folder", gas_guard, it, out, tstop, shape[0], LIVE_TABLES | (WALL_TABLES if w else set()))
     g, rep = None, {}
     if c and it.form("target record", source_guard, it, out, c, shape[1]) and c["ex"] and c["bud"] is not None and c["parcel_kg"] is not None:
         guards = it.passed

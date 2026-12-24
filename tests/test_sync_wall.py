@@ -68,7 +68,7 @@ def live(out, tables, exe, member=None, wall_heat=0, ranks=0):
     p = subprocess.run(cmd, cwd=run, env=env, capture_output=True, text=True)
     (out / "pluto.log").write_text(p.stdout + p.stderr)
     man = {"mode": "live", "pluto_rc": p.returncode, "server_rc": srv.wait(120), "tstop_ns": T_END, "dt_ns": DT, "wall_heat": bool(wall_heat), "knight_settle": True,
-           "pluto_command": cmd, "case": str(CASE), "inputs": {f.name: score_sync.sha(f) for f in [*tab.iterdir(), run / "pluto.ini"] if f.name != "sync.txt"}}
+           "wall_jump_alpha": ALPHA[member] if member else None, "pluto_command": cmd, "case": str(CASE), "inputs": {f.name: score_sync.sha(f) for f in [*tab.iterdir(), run / "pluto.ini"] if f.name != "sync.txt"}}
     (out / "run_manifest.json").write_text(json.dumps(man))
     return out
 
@@ -148,7 +148,7 @@ def test_books(runs, name):
     bad = [r["item"] for r in res["items"] if r["pass"] is False]
     print(f"\n  scorer: {json.dumps({k: float(f'{v['value']:.3g}') for k, v in res['ledgers'].items()})}; failed items {bad}", end="")
     assert res["ledgers"] and all(v["pass"] for v in res["ledgers"].values())
-    assert bad == ["lip_tables complete"]   # the scorer does not list wall_jump.txt and wall_air.bin yet
+    assert bad == []
 
 
 def test_heat_return(runs):
@@ -238,3 +238,18 @@ def test_sign(runs, tmp_path):
     print(f"\n  {len(Q)} floor states, {len(hot)} with the gas hotter than the floor; heat with jump / without: hi {np.min(Q[:, 2] / Q[:, 1]):.4f}..{np.max(Q[:, 2] / Q[:, 1]):.4f}, "
           f"lo {np.min(Q[:, 3] / Q[:, 1]):.4f}..{np.max(Q[:, 3] / Q[:, 1]):.4f}", end="")
     assert len(hot) > 20 and (Q[:, 3] > 0).all() and (Q[:, 3] < Q[:, 2]).all() and (Q[:, 2] < Q[:, 1]).all()
+
+
+def test_wall_tables_follow_the_manifest(tmp_path):
+    """The scorer expects both wall files exactly when the manifest names a coefficient."""
+    for alpha, files, ok in ((0.698, ("wall_jump.txt", "wall_air.bin"), True), (0.698, ("wall_jump.txt",), False), (0.698, (), False),
+                             (None, (), True), (None, ("wall_jump.txt", "wall_air.bin"), False)):
+        out = tmp_path / f"{alpha}_{len(files)}"
+        tab = out / "run/lip_tables"
+        tab.mkdir(parents=True)
+        for n in (*score_sync.LIVE_TABLES, *files):
+            (tab / n).write_text("0 0\n")
+        (out / "run/pluto.ini").write_text("tstop 60\n")
+        (out / "run_manifest.json").write_text(json.dumps({"mode": "live", "tstop_ns": 60, "dt_ns": 0.05, "pluto_rc": 0, "server_rc": 0, "pluto_command": [], "wall_jump_alpha": alpha, "inputs": {}}))
+        items = {r["item"]: r["pass"] for r in score_sync.ledgers(out)["items"]}
+        assert items["lip_tables complete"] is ok

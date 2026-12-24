@@ -121,6 +121,10 @@ def main(argv=None):
     a.out.mkdir(parents=True)   # refuses an existing directory
     tab.mkdir(parents=True)
     names = ["eos.bin", "opt.bin", "crown.txt"] + (["crater.txt"] if a.mode in ("G1", "G2") else []) + (["target_source.bin"] if a.mode == "G2" else [])
+    wall = [n for n in ("wall_jump.txt", "wall_air.bin") if (a.archive / "lip_tables" / n).exists()]   # variant W: both files or none
+    if len(wall) == 1 or (wall and a.mode != "live"):
+        raise SystemExit(f"wall temperature jump needs wall_jump.txt and wall_air.bin, and a live run; found {wall}")
+    names += wall
     extra = sorted(f.name for f in (a.archive / "lip_tables").iterdir() if f.name not in (*names, "crater.txt", "target_source.bin"))
     if extra:
         raise SystemExit(f"archived lip_tables holds files this launcher does not know: {extra}")
@@ -134,6 +138,7 @@ def main(argv=None):
         man["inputs"][n] = sha(tab / n)
         if man["inputs"][n] != sha(a.archive / "lip_tables" / n):
             raise SystemExit(f"copy of {n} differs")
+    man["wall_jump_alpha"] = float((tab / "wall_jump.txt").read_text()) if wall else None
     if a.source_run:
         for n in ("target_source.bin", "crater_knots.bin"):
             (tab / n).write_bytes((a.source_run / "source" / n).read_bytes())
