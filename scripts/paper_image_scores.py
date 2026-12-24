@@ -1,7 +1,7 @@
 """Log-brightness, width and saturation differences of every plume run against the experiment (table 4 of docs/PAPER_OUTLINE_1225.md)."""
 import sys; sys.path.insert(0,"scripts")
 import numpy as np,pandas as pd,paper_runs as pr
-em=pr.exp_metrics(); K=["it15","C1","C1W-lo","C1W-hi","S1","S2"]; rows={}
+em=pr.exp_metrics(); K=[k for k in pr.DEFAULT+["S1r","S3r","S4r","S3W-lo","S3W-hi","S4W-lo","S4W-hi"] if "metrics" in pr.resolve(k)]; rows={}
 for k in K:
     m=pr.table(pr.resolve(k)["metrics"],k).set_index("t_ns"); t=em.index.intersection(m.index); L=m.L/m.L.loc[300]; E=em.L/em.L.loc[300]
     r={}
