@@ -2741,7 +2741,7 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Consequence: time convergence by 28 December rests on S3/S4 alone. If they miss the wall-pressure limit, the paper states that the refinement test did not pass, with the measured values and the wording of 1224-C section 4.
 - New registrations that build on an older rule are checked against the original entry before they are written.
 
-## 2026-12-24 11:05 +08:00: S3/S4 passes without margin, S2/S3 fails, droplet inputs rebuilt once
+## 2026-12-24 11:02 +08:00: S3/S4 passes without margin, S2/S3 fails, droplet inputs rebuilt once
 - 800 ns, limits 0.10 / 0.05 / 0.10 / 0.10 / 0.05 (wall pressure, transmission, ring impulse, vapour, gas absorption):
   - S1/S2 0.2070 FAIL, 0.0078, 0.0193, 0.0925, 0.0143
   - S2/S3 0.1869 FAIL, 0.0067, 0.0272, 0.1203 FAIL, 0.0302
