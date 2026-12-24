@@ -1,0 +1,194 @@
+{
+ "S3W_lo_syncwall_1830": {
+  "alpha": 0.698,
+  "rows": [
+   {
+    "t_ns": 30,
+    "walljump_J": 7.928441712981164e-07,
+    "absolute_J": 7.931689519168367e-07,
+    "budget_t_ns": 29.99988,
+    "budget_E_wall_J": 7.9281950316e-07,
+    "difference_over_absolute": 3.1100735923595436e-05,
+    "expected_from_time_offset": 3.728906635816053e-05
+   },
+   {
+    "t_ns": 40,
+    "walljump_J": 5.313870965942071e-06,
+    "absolute_J": 5.314195746560793e-06,
+    "budget_t_ns": 39.99915,
+    "budget_E_wall_J": 5.313269333e-06,
+    "difference_over_absolute": 0.0001132124164716197,
+    "expected_from_time_offset": 0.00010199176393809306
+   },
+   {
+    "t_ns": 50,
+    "walljump_J": 1.3227482746303373e-05,
+    "absolute_J": 1.3227807526922095e-05,
+    "budget_t_ns": 49.99943,
+    "budget_E_wall_J": 1.3226986127e-05,
+    "difference_over_absolute": 3.754358402642846e-05,
+    "expected_from_time_offset": 3.939304686206274e-05
+   },
+   {
+    "t_ns": 60,
+    "walljump_J": 2.270121254567267e-05,
+    "absolute_J": 2.270153732629139e-05,
+    "budget_t_ns": 59.99923,
+    "budget_E_wall_J": 2.2700438392e-05,
+    "difference_over_absolute": 3.4101376551793826e-05,
+    "expected_from_time_offset": 3.229948583104619e-05
+   },
+   {
+    "t_ns": 80,
+    "walljump_J": 3.857659828013541e-05,
+    "absolute_J": 3.857692338480004e-05,
+    "budget_t_ns": 79.99821,
+    "budget_E_wall_J": 3.8575590381e-05,
+    "difference_over_absolute": 2.612699632269653e-05,
+    "expected_from_time_offset": 2.5401365443709026e-05
+   },
+   {
+    "t_ns": 100,
+    "walljump_J": 4.4544152745207866e-05,
+    "absolute_J": 4.454447784987249e-05,
+    "budget_t_ns": 99.99808,
+    "budget_E_wall_J": 4.4543964534e-05,
+    "difference_over_absolute": 4.225242206165014e-06,
+    "expected_from_time_offset": 4.332240909765174e-06
+   },
+   {
+    "t_ns": 200,
+    "walljump_J": 4.7226163824580595e-05,
+    "absolute_J": 4.723653567198906e-05,
+    "budget_t_ns": 199.9986,
+    "budget_E_wall_J": 4.7226134526e-05,
+    "difference_over_absolute": 6.202525265755448e-07,
+    "expected_from_time_offset": 6.196126500473613e-07
+   },
+   {
+    "t_ns": 400,
+    "walljump_J": 5.382900392397232e-05,
+    "absolute_J": 5.385339278444977e-05,
+    "budget_t_ns": 399.978,
+    "budget_E_wall_J": 5.3828244666e-05,
+    "difference_over_absolute": 1.4098609819486115e-05,
+    "expected_from_time_offset": 1.4128474023304728e-05
+   },
+   {
+    "t_ns": 800,
+    "walljump_J": 6.570047710450227e-05,
+    "absolute_J": 6.573066382786145e-05,
+    "budget_t_ns": 800.0,
+    "budget_E_wall_J": 6.5700477105e-05,
+    "difference_over_absolute": -7.572266630948106e-12,
+    "expected_from_time_offset": 0.0
+   }
+  ],
+  "end": {
+   "walljump - budget": 7.572060448226575e-12,
+   "journal - budget": 7.582369584303126e-12,
+   "journal - walljump, columns": 1.6410320359394835e-14,
+   "rings + exterior - budget": 7.572060448226575e-12,
+   "limit": 1e-10,
+   "E_wall_J": 6.5700477105e-05,
+   "rings_J": 4.113676532592695e-05,
+   "exterior_J": 2.4563711778575338e-05
+  }
+ },
+ "S3W_hi_syncwall_1830": {
+  "alpha": 0.823,
+  "rows": [
+   {
+    "t_ns": 30,
+    "walljump_J": 7.934654705521549e-07,
+    "absolute_J": 7.937979296338573e-07,
+    "budget_t_ns": 29.99987,
+    "budget_E_wall_J": 7.9343641859e-07,
+    "difference_over_absolute": 3.659868723558163e-05,
+    "expected_from_time_offset": 4.0320364632317145e-05
+   },
+   {
+    "t_ns": 40,
+    "walljump_J": 5.314128682458694e-06,
+    "absolute_J": 5.314461141540396e-06,
+    "budget_t_ns": 39.99869,
+    "budget_E_wall_J": 5.3132461411e-06,
+    "difference_over_absolute": 0.0001660641286462494,
+    "expected_from_time_offset": 0.00015786079459805742
+   },
+   {
+    "t_ns": 50,
+    "walljump_J": 1.3222877321263617e-05,
+    "absolute_J": 1.322320978034532e-05,
+    "budget_t_ns": 49.99965,
+    "budget_E_wall_J": 1.3222633068e-05,
+    "difference_over_absolute": 1.8471556276813017e-05,
+    "expected_from_time_offset": 2.4164124617889963e-05
+   },
+   {
+    "t_ns": 60,
+    "walljump_J": 2.268051010897999e-05,
+    "absolute_J": 2.268084256806169e-05,
+    "budget_t_ns": 59.99912,
+    "budget_E_wall_J": 2.2679760223e-05,
+    "difference_over_absolute": 3.3062527449688156e-05,
+    "expected_from_time_offset": 3.681116149456527e-05
+   },
+   {
+    "t_ns": 80,
+    "walljump_J": 3.8548102630572536e-05,
+    "absolute_J": 3.854843543458463e-05,
+    "budget_t_ns": 79.99859,
+    "budget_E_wall_J": 3.8547295688e-05,
+    "difference_over_absolute": 2.093321203412325e-05,
+    "expected_from_time_offset": 2.0008393124371617e-05
+   },
+   {
+    "t_ns": 100,
+    "walljump_J": 4.45012773915068e-05,
+    "absolute_J": 4.450161019551889e-05,
+    "budget_t_ns": 99.99834,
+    "budget_E_wall_J": 4.4501106623e-05,
+    "difference_over_absolute": 3.837355683257376e-06,
+    "expected_from_time_offset": 3.947564581654725e-06
+   },
+   {
+    "t_ns": 200,
+    "walljump_J": 4.7524474661365545e-05,
+    "absolute_J": 4.7534891131253833e-05,
+    "budget_t_ns": 199.9924,
+    "budget_E_wall_J": 4.7524273752e-05,
+    "difference_over_absolute": 4.226566228833356e-06,
+    "expected_from_time_offset": 4.24944561150799e-06
+   },
+   {
+    "t_ns": 400,
+    "walljump_J": 5.383544850827456e-05,
+    "absolute_J": 5.3859878996264244e-05,
+    "budget_t_ns": 399.9848,
+    "budget_E_wall_J": 5.3834959127e-05,
+    "difference_over_absolute": 9.086193353672651e-06,
+    "expected_from_time_offset": 9.071724779768049e-06
+   },
+   {
+    "t_ns": 800,
+    "walljump_J": 6.475171680492834e-05,
+    "absolute_J": 6.47809217019804e-05,
+    "budget_t_ns": 800.0,
+    "budget_E_wall_J": 6.4751716805e-05,
+    "difference_over_absolute": -1.1062788506002526e-12,
+    "expected_from_time_offset": 0.0
+   }
+  ],
+  "end": {
+   "walljump - budget": 1.1069064671947687e-12,
+   "journal - budget": 1.1102537556988541e-12,
+   "journal - walljump, columns": 7.549991114539533e-15,
+   "rings + exterior - budget": 1.1066972616632633e-12,
+   "limit": 1e-10,
+   "E_wall_J": 6.4751716805e-05,
+   "rings_J": 4.1100085227962155e-05,
+   "exterior_J": 2.365163157696615e-05
+  }
+ }
+}
