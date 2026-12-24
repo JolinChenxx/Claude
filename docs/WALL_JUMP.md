@@ -1,7 +1,8 @@
 # Floor temperature jump for molecular air (variant W, branch wall-jump)
 
-On only when `lip_tables/wall_jump.txt` (alpha) exists; without it the solver is commit 2126881a, bit for bit. Uncoupled,
-table-driven runs only: refused with `sync.txt` and on restart. Registration: PREREG_v0 "W: temperature jump" (2026-12-23).
+On only when `lip_tables/wall_jump.txt` (alpha) exists; without it the solver is commit 2126881a, bit for bit. Runs with a
+source table and, since branch sync-wall, with the step-synchronous coupling (`sync.txt`); refused on restart. Registration: PREREG_v0
+"W: temperature jump" (2026-12-23) and "SW" (2026-12-24, both together).
 
 **Law** (`pluto/lip/lip_wall.c`). delta = floor spacing / 2, all coefficients frozen at the gas state before the exchange:
 
@@ -47,6 +48,11 @@ Kernels need a C compiler; the PLUTO part needs `LIP_SERIAL_EXE`, `LIP_FROZEN_EX
 (1e-9), limiting laws 1.0e-6 (2e-6), slab with two jumps 8e-14 (1e-8), limiter 7e-17 (1e-10), booking against the gas debit 1.8e-11
 (1e-10), 2 and 3 ranks 1.5e-11 (1e-10), time order 0.90 and 0.96 on the rings, 0.95 and 0.97 outside (0.9), floor spacing last pair
 4.1% lo, 3.2% hi (5%). Off = parent byte for byte, also over 45 ns with laser, evaporation and crater.
+
+**With the synchronous coupling** (`tests/test_sync_wall.py`; builds of f7a530dd and 83b49f23 as `LIP_FROZEN_EXE`, `LIP_PARENT_EXE`). Live runs to 60 ns at 0.05 ns,
+1 um cells, no droplets: without `wall_jump.txt` byte for byte both references; `budget.csv`, `walljump.bin` and the journal's `wall_J` agree to 1.4e-11 of the
+absolute heat (1e-10); with `wall_heat 1` the rings get back exactly the booked heat of every interval but the last, with 0 none. `scripts/score_sync.py`
+fails such a run on "lip_tables complete" only, because it does not list `wall_jump.txt` and `wall_air.bin`; `scripts/win/run_sync.py` does not copy them.
 
 Limits of the claim:
 - **No kinetic benchmark** (item 3 of the specification) has been made. The members are a sensitivity pair.

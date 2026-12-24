@@ -5,7 +5,6 @@
  * walljump.bin (f8, little endian): nc, width [ns], r_support [m], alpha; r[nc], dr[nc] [m]; one record per bin: index, t0, t1
  * [ns], then the COLS below, nc values each. Columns with r > r_support see the exterior (T_AMB). */
 #include "lip_wall_io.h"
-#include "lip_sync.h"
 #include <string.h>
 
 enum { MOL_J, OTHER_J, MOL_HELD_J, OTHER_HELD_J,            /* heat gas -> floor; withheld by the energy limit */
@@ -42,7 +41,6 @@ static void init(void)
     size *= air.n[a];
   }
   if (!same || memcmp(air.f[kap], lip_opt.f[old], size)) fail("wall_air.bin was not made for this opt.bin");
-  if (lip_sync_on()) fail("not available with the synchronous coupling");
   if (g_time != 0.0) fail("the heat record must start at t = 0 (no restart)");
   for (int c = 0; c < COLS; c++) step[c] = calloc(NX1_TOT, sizeof(double));
   printLog("> lip: floor temperature jump for molecular air, alpha = %g, parent opt.bin %s\n", alpha, sha);
