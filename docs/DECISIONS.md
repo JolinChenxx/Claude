@@ -2740,3 +2740,11 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - The entry registered at 07:33 was wrong (threshold and pressure variable contradict P2-PE v2 of 2026-12-09) and was withdrawn at 07:46 before any code. astra 1224-D confirms and advises to defer the whole line until after 28 December. Adopted.
 - Consequence: time convergence by 28 December rests on S3/S4 alone. If they miss the wall-pressure limit, the paper states that the refinement test did not pass, with the measured values and the wording of 1224-C section 4.
 - New registrations that build on an older rule are checked against the original entry before they are written.
+
+## 2026-12-24 11:05 +08:00: S3/S4 passes without margin, S2/S3 fails, droplet inputs rebuilt once
+- 800 ns, limits 0.10 / 0.05 / 0.10 / 0.10 / 0.05 (wall pressure, transmission, ring impulse, vapour, gas absorption):
+  - S1/S2 0.2070 FAIL, 0.0078, 0.0193, 0.0925, 0.0143
+  - S2/S3 0.1869 FAIL, 0.0067, 0.0272, 0.1203 FAIL, 0.0302
+  - S3/S4 0.0978, 0.0038, 0.0124, 0.0598, 0.0188: all pass, wall pressure in the band above limit/1.5
+- Verdict by the registered rule: pass without margin at 0.0125/0.00625 ns. The differences do not fall steadily: vapour 9.3, 12.0, 6.0%, gas absorption 1.4, 3.0, 1.9%. No observed order and no extrapolated limit is claimed. The paper lists all three pairs.
+- S4 member: ledgers and close pass; droplet radius misses (0.825). One rebuild, matched set S4r, S3r, S4W-lo/hi, S3W-lo/hi.

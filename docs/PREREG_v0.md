@@ -1931,6 +1931,8 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Checks before a combined run counts.** Section (d) of results/SYNC_1223/astra_1224B_combined.md: W off with live coupling equal to S4 bitwise over the common prefix; side tables verified for the S inputs; signed split of the wall heat reconciled with the ledger to 1e-10.
 **Claim.** A partial, bracketed correction for molecular air on this grid. No grid limit, no kinetic benchmark, no selection of an endpoint.
 
+**S4 rebuild is required; S3r added (2026-12-24 11:05 UTC+8; the S1/S2, S2/S3 and S3/S4 scores are known, no image of S3 or S4 has been seen, no run with the rebuilt values exists).** S4 rebuilt/used: DROP_M 1.0029, DROP_A0 0.8251 (limit 5%). The replacement values are the ones rebuilt from the completed S4, used once for S4r, S4W-lo, S4W-hi, S3W-lo, S3W-hi. Added member S3r: 0.0125 ns, W off, the same values, because S3/S4 with the first inputs says nothing about S4r and a pair needs equal inputs. S3r/S4r uses the same five limits, ledgers and margin rule. The original pairs stay reported. The paper member is S4r if S3r/S4r passes; if it fails, S4 with its droplet miss stated and the failure of S3r/S4r reported. Neither depends on the images.
+
 
 #### SYNC-1, if S3/S4 fails: threshold completion and exact interval ends (2026-12-24 07:33 UTC+8; registered before S3 or S4 has reached 800 ns and before any code of the threshold form)
 
