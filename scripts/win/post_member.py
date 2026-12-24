@@ -99,7 +99,9 @@ def with_alpha(run):
     with junctions to the same data and a manifest copy completed by that one entry. The original folder is not changed."""
     man = json.loads((run / "run_manifest.json").read_text(encoding="utf-8-sig"))
     f = run / "run/lip_tables/wall_jump.txt"
-    if not f.exists() or man.get("wall_jump_alpha") is not None:
+    if not f.exists():
+        if man.get("wall_jump_alpha") is not None:
+            raise ValueError("coefficient in the manifest but no wall table")
         return run
     for n in ("wall_jump.txt", "wall_air.bin"):
         if hashlib.sha256((f.parent / n).read_bytes()).hexdigest() != man["inputs"][n]:
@@ -107,6 +109,10 @@ def with_alpha(run):
     alpha = float(f.read_text())
     if alpha not in (0.698, 0.823):                            # reg: PREREG_v0 section W
         raise ValueError(f"unregistered coefficient {alpha}")
+    if man.get("wall_jump_alpha") is not None:
+        if float(man["wall_jump_alpha"]) != alpha:
+            raise ValueError("coefficient of the manifest differs from the table")
+        return run
     d = run.parent / "with_alpha" / run.name
     d.mkdir(parents=True, exist_ok=True)
     for x in run.iterdir():

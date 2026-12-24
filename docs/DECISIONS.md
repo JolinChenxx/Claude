@@ -2776,3 +2776,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - S4W-hi against S4r, unscaled linear signal: within 4% up to 450 ns, then 0.84 at 500, 0.68 at 580, 0.53 at 730 ns. Log-brightness RMS 0.731, decay time 122 ns. The weaker jump (high coefficient) lowers the late signal more than the stronger one, so the late signal does not follow the size of the jump.
 - With the step coupling, neither coefficient brings the images nearer to the experiment. No corrected run reaches it15 over the whole series. Best corrected runs: C1W-lo 0.409 (exchange not converged), S4 0.481, S4r 0.489; it15 0.314.
 - Heat to the wall: S4W-lo -4.1%, S4W-hi -2.5% against S4r.
+
+## 2026-12-24 22:10 +08:00: close checks of S4W pass; wording on the hot core restricted
+- S4W-lo and S4W-hi: close check passes (parts 1, 2, 4), ledgers pass, droplets rebuilt/used within 0.3%. Only raw FAIL: server complete, WinError 10054.
+- astra 1224-E, second look: checker GO for S4W and later S3W. One caveat: with_alpha() returned a manifest that already holds a coefficient without comparing it to the table. Corrected: both hashes and the value are now always checked.
+- Withdrawal of the wall-jump statement confirmed.
+- "Conduction removes the volume above 8000 K and causes the darkening" is not supported as written. it15 against C1 shows that conduction changes the hot volume and the fading; the path from one to the other is an inference and the threshold was chosen for display. Texts corrected. Test: split of the band emission by the temperature of the emitting gas (scripts/emission_by_temperature.py), optically thin.

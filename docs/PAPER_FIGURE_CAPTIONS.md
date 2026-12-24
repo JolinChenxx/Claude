@@ -85,11 +85,11 @@ Sources: it15, C1, C1W-lo, C1W-hi, S1, S2, S4 (S0 and S3 to be added): `results/
 
 ---
 
-**Figure 3b (number open). Why the plume darkens after 200 ns.**
+**Figure 3b (number open). Heat conduction in the gas and the fading of the plume.**
 (a) Gas temperature without (top) and with (bottom) heat conduction in the gas; both runs use the same prescribed copper source. The panels are mirrored about the axis. Line: 8000 K. Colours are saturated above 16 000 K.
 (b, c) Gas volume above 5000 K and above 8000 K at the exported times. The third run adds step coupling between target and plume at 0.00625 ns.
 (d) Summed camera signal relative to 300 ns.
-With conduction the volume above 5000 K stays within 5% up to 330 ns, but the part above 8000 K falls from about 21 to 6 ×10⁶ µm³ between 200 and 330 ns and is gone at 500 ns. The camera signal falls in the same interval.
+With conduction the volume above 5000 K stays within 5% up to 330 ns, but the part above 8000 K falls from about 21 to 6 ×10⁶ µm³ between 200 and 330 ns and is gone at 500 ns. The camera signal falls faster in the same interval. The comparison shows that conduction changes both; it does not by itself show that the loss of gas above 8000 K, a threshold chosen for display, causes the fading.
 
 Limitations: the run without conduction is not a physical alternative; conduction was inactive because of a program defect. The two runs also differ in the compiler, with differences of the order of rounding. The conduction model has no contribution from chemical reactions, which would strengthen conduction. Agreement of the run without conduction with the experiment in panel d must not be read as support for it.
 
