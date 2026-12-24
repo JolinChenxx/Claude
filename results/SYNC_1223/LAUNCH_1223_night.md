@@ -138,3 +138,11 @@ S4 W-off preflight passes. Feedback arrays match the S4 prefix exactly, all 12 c
 The sync-wall W-off check is running in `D:\sim_runs\SYNC_1223\S4W_off_syncwall_30_retry4` and has reached 29.499 ns in `budget.csv`; its independent prefix/dump verdict is still pending. It uses executable SHA-256 `1cbfffe66c55cdd3e7993c2681ea06fce9971baa9243346b293a5d09cdcbd1bf` and `parabolic_update.o` SHA-256 `99304cd7035422640e5e7d45fe60d3e16a28cd4d7bb6381478b02714b235cb6d`.
 
 Per the updated instruction, S4W-lo and S4W-hi were launched concurrently with the W-off check through one-shot Task Scheduler tasks `SYNC_1223_S4W_lo_syncwall_1350b` and `SYNC_1223_S4W_hi_syncwall_1350b`. Output folders are `D:\sim_runs\SYNC_1223\S4W_lo_syncwall_1350b` and `D:\sim_runs\SYNC_1223\S4W_hi_syncwall_1350b`. Both have active target-server and PLUTO processes. They use S4 rebuilt DROP values, side-table SHA-256 `69e9233ef5eb5252163535de4fd67f224423968aad39f45afdf8ffc9f763e311`, and wall-jump alphas 0.698 and 0.823. CPU samples remained below 25% during launch. A prior launch attempt failed before solver start because it referenced a missing launcher path. Those failed folders and logs are retained.
+
+## 2026-12-24 14:41 UTC+8 affinity and W-off check
+
+The W-off run reached its 30 ns terminal record and ended with PLUTO/server return codes 0/0. Its scorer has one raw failing item, `server complete`, caused by WinError 10054. The journal, feedback, ledger and conservation checks pass. The W-off rank PIDs had already exited, so no live affinity change was possible for that run.
+
+S4W-lo and S4W-hi were pinned live with `SetThreadGroupAffinity`. S4W-lo uses processor group 0, cores 16-31. S4W-hi uses processor group 1, cores 16-31. These assignments are disjoint from each other and exclude the imaging workers. The 30-second CPU-time table is in `results/SYNC_1223/S4W_affinity.md`. CPU-time gains ranged from 19.12 to 27.38 seconds per rank during the verification window.
+
+Latest approximate rates are S4r 34.5 ns/h at 91.0 ns, S3r 36.6 ns/h at 99.0 ns, S4W-lo 56.9 ns/h at 41.5 ns, and S4W-hi 58.1 ns/h at 42.0 ns. The W members remain active. The 60 ns heat comparison is pending until both W budgets reach 60 ns.
