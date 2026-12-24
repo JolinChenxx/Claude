@@ -1,12 +1,12 @@
-# Paper figure captions — draft 3 (2026-12-24)
+# Paper figure captions — draft 4 (2026-12-24)
 
 Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/`. Run names and other internal codes appear only in the "Sources" lines, never on a figure.
 
 | Figure | File | Script |
 |---|---|---|
 | 1 Framework | `fig1_framework` | `scripts/paper_fig1.py` |
-| 2 Plume against experiment | `fig2_plume` | `scripts/paper_fig2.py` |
-| 3 Energy and copper paths | `fig3_attribution`, `fig3_attribution_outcomes.csv` | `scripts/paper_attribution.py` |
+| 2 Plume against experiment | `fig2_plume_S4r` (earlier run: `fig2_plume`) | `scripts/paper_fig2.py` |
+| 3 Energy and copper paths | `fig3_attribution_S4r` (earlier run set: `fig3_attribution`), `fig3_attribution_outcomes.csv` | `scripts/paper_attribution.py` |
 | 4 Melt pool and spatter fields | `fig4_liquid_fields` | `scripts/paper_fig3.py` |
 | 5 Spatter height | `fig5_spatter_height`, `fig5_spatter_height_metrics.csv` | `scripts/paper_fig4.py` |
 | S Coupling diagnostics | `figS_coupling` | `scripts/paper_fig5.py` |
@@ -15,7 +15,7 @@ Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/
 
 **Time convention, all figures.** Times are on the experiment clock, solver time − 28 ns. The 28 ns offset was fitted to the high-fluence shock radii of Fig. 3d of the experimental paper. Agreement with those radii before 150 ns is therefore not an independent test. Cumulative quantities start at the solver start, 28 ns before the origin of the axis. "Experiment" is Chen et al., Laser Photonics Rev. 2025, 19, 2400388, at 105 J/cm².
 
-**Status of the plume run used in Figs. 2, 4 and 5.** The exchange between target and plume is not converged in this run: the relative wall-pressure residual is 0.457 (limit 0.10) and the absorbed target energy differs by −6.5% between the two models (limit 5%). Heat conduction in the gas was inactive because of a program defect. These figures are to be redrawn when the corrected, coupled run is available. Until then the captions must keep this statement.
+**Status of the plume runs.** Fig. 2 uses the run in which target and plume advance together at intervals of 0.00625 ns, with heat conduction in the gas. Against the run at 0.0125 ns, wall pressure differs by 0.099 (limit 0.10), transmission by 0.004 (0.05), ring impulse by 0.013 (0.10), vapour mass by 0.060 (0.10) and gas absorption by 0.019 (0.05). All five pass, wall pressure without margin; no extrapolated limit is given. Figs. 4 and 5 still use the wall pressure of an earlier run with a prescribed source. In that run the exchange is not converged (relative wall-pressure residual 0.457, limit 0.10; absorbed target energy −6.5%, limit 5%) and heat conduction in the gas was inactive because of a program defect. The captions of Figs. 4 and 5 must keep this statement until they are redrawn.
 
 ---
 
@@ -33,25 +33,25 @@ Sources: drawing only, no data.
 **Figure 2. Plume and shock wave against the experiment.**
 (a) Computed fields, mirrored about the axis. Left: temperature, colours saturated below 10^2.4 K and above 10^4.6 K, with contours of copper mass fraction 0.1, 0.5 and 0.9 (light to dark blue). Right: numerical schlieren, normalised in each frame. Dashed: outermost position along each ray where the pressure is at least 1.3 times ambient.
 (b) Published emission frames (top) and simulated camera frames (bottom) on the same 0–255 scale. The simulated frames integrate one emission band over 10 ns with self-absorption, then apply a defocus disk of 218 µm radius. A single gain for the whole series makes the summed signal at 300 ns equal to the experimental one. Values above 255 are clipped.
-(c) Shock radius on the axis (model: pressure above 1.2 times ambient) and digitised Fig. 3d. The root-mean-square logarithmic difference is 0.096 for the 21 points inside the computed time, 0.019 for the 15 points from 150 ns on and 0.177 for the 6 earlier ones.
+(c) Shock radius on the axis (model: pressure above 1.2 times ambient) and digitised Fig. 3d. The root-mean-square logarithmic difference is 0.094 for the 21 points inside the computed time, 0.018 for the 15 points from 150 ns on and 0.173 for the 6 earlier ones.
 (d) Image widths σx and σz from second moments. (e) Summed camera signal relative to 300 ns.
 
 Limitations:
-- The model is saturated up to 180 ns: 756 pixels at level 250 or more at 80 ns and 474 at 150 ns.
-- The computed plume is too low: σz is 93, 119 and 144 µm at 80, 300 and 730 ns, against 148, 151 and 108 µm.
-- It fades too slowly: the 730/300 ns signal ratio is 0.204 against 0.107, the decay time over 300–630 ns 257 ns against 182 ns.
+- The model is too bright early: 1194, 962 and 944 pixels at level 250 or more at 80, 150 and 200 ns, against 29, 17 and 0 in the experiment.
+- The computed plume is too low until about 500 ns: σz is 102, 117 and 117 µm at 80, 300 and 730 ns, against 148, 151 and 108 µm.
+- It fades too fast between 200 and 450 ns. The decay time over 300–630 ns is 154 ns against 182 ns, the 730/300 ns signal ratio 0.072 against 0.107.
 - The gain uses the 300 ns frame, so absolute brightness is not tested. The defocus was chosen from the 0, 20 and 30 ns frames.
 - The position of the target surface in the published frames is not stated; in the simulated frames it is at the bottom edge.
 - The experimental levels were recovered by inverting the published colour map.
 - The property table has a floor near 200 K that was reached often.
 - See also the run status above.
 
-Sources: run T078 r3 it15. Fields `results/T100/it15_snap_*.npz`; frames and metrics `results/T101/C0/`; shock `results/T078/pe2_thin_G0wr_v1x9_r3/it15/shock_track.csv`; experiment `data/exp/frames/high`, `data/exp/metrics_high.csv`, `data/exp/curves/fig3d_shock.csv`.
+Sources: run S4r, fields `S4r_snap_*.npz`, frames, metrics and shock track in `results/SYNC_1223/S4r/`; experiment `data/exp/frames/high`, `data/exp/metrics_high.csv`, `data/exp/curves/fig3d_shock.csv`.
 
 ---
 
 **Figure 3. Where the laser energy and the copper go, and what each physical process changes.**
-Each column of panels a–c is one computation. "Prescribed": the copper source was computed beforehand by the target model. "Stepwise": target and plume advance together and exchange pressure, transmitted light and copper at every interval (0.05 ns; 1/2: 0.025 ns; 1/8: 0.00625 ns). "Cond.": heat conduction in the gas is active. "Jump": temperature jump of the molecular air at the wall, for two accommodation coefficients (low 0.698, high 0.823); all columns except the first include conduction.
+Each column of panels a–c is one computation. "Prescribed": the copper source was computed beforehand by the target model. "Stepwise": target and plume advance together and exchange pressure, transmitted light and copper at every interval (0.05 ns; 1/2: 0.025 ns; 1/8: 0.00625 ns). The 1/8 run uses droplet mass and size recalculated from a first run at the same interval; the 0.05 and 0.025 ns runs use the earlier droplet values. "Cond.": heat conduction in the gas is active. "Jump": temperature jump of the molecular air at the wall, for two accommodation coefficients (low 0.698, high 0.823); all columns except the first include conduction.
 (a) Cumulative incident laser energy, divided into absorption in the target, absorption in the gas and light not absorbed.
 (b) Energy supplied to the gas (absorbed laser light plus the net energy carried by copper vapour), divided into radiation, heat to the wall, kinetic energy and gain of internal energy.
 (c) Copper in the gas, the cumulative supply from phase explosion and evaporation, and the cumulative recondensation on the target. Evaporation is gross.
