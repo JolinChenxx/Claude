@@ -1945,6 +1945,11 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 **Consequence, fixed now.** The paper member stays S4r in every case; S5r is its check and its images are reported. S4r/S5r passes with every metric below limit/1.5: the step coupling is reported as converged in time at 0.00625 ns with margin. It passes without that margin: pass without margin at two successive pairs. It fails: the text says that the wall pressure is not shown to converge at 0.00625 ns, with all four differences in the table. The wall-jump runs get a claim at 0.00625 ns only if both endpoints pass at S4W/S5W.
 **Unchanged.** Limits, norms, inputs, builds. No further refinement before 28 December.
 
+**Amendment after review 1225-A (2026-12-25 00:14 UTC+8; S5r had been running for about 5 minutes, nothing of it scored; no S5W run exists). The time in the heading above is a few minutes late: the entry was pushed before the start of S5r at 00:09.**
+1. For the runs without wall jump this entry replaces the sentence "For S4 no finer member is planned". S5r is a sensitivity check, not a replacement of the paper member.
+2. Wording of a pass, replacing "converged in time": "If S4r/S5r passes, the registered comparison supports exchange-interval stability when halving the nominal maximum interval from 0.00625 to 0.003125 ns under the adaptive gas-step rule. It does not establish convergence of the gas time integration." The three outcomes (margin, no margin, fail) stay as fixed.
+3. Runs with wall jump: the SW rule says that a failed endpoint of S3W/S4W means no time-converged combined result. This amendment allows one further comparison, S4W/S5W for both endpoints, after that known failure. S3W/S4W-lo stays FAIL. No claim is made unless both endpoints pass S4W/S5W, and then only in the wording of item 2. No other comparison follows.
+
 
 #### SYNC-1, if S3/S4 fails: threshold completion and exact interval ends (2026-12-24 07:33 UTC+8; registered before S3 or S4 has reached 800 ns and before any code of the threshold form)
 
