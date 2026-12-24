@@ -40,6 +40,7 @@ Limitations:
 - The model is too bright early: 1194, 962 and 944 pixels at level 250 or more at 80, 150 and 200 ns, against 29, 17 and 0 in the experiment.
 - The computed plume is too low until about 500 ns: σz is 102, 117 and 117 µm at 80, 300 and 730 ns, against 148, 151 and 108 µm.
 - It fades too fast between 200 and 450 ns. The decay time over 300–630 ns is 154 ns against 182 ns, the 730/300 ns signal ratio 0.072 against 0.107.
+- Late brightness is not converged with the time step. Between intervals of 0.0125 and 0.00625 ns the unscaled camera signal differs by at most 4% up to 150 ns, by 19 to 23% at 250 to 450 ns and by 32% at 730 ns.
 - The gain uses the 300 ns frame, so absolute brightness is not tested. The defocus was chosen from the 0, 20 and 30 ns frames.
 - The position of the target surface in the published frames is not stated; in the simulated frames it is at the bottom edge.
 - The experimental levels were recovered by inverting the published colour map.

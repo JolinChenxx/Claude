@@ -2760,3 +2760,8 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Close check: the raw results of S3r and S4r are "false" because mpiexec carried three rank placement options. astra 1224-E accepts exactly these three (commit 5d7a66bb); with it S3r, S4r and the control S4 pass. The raw results stay on record (close_check.json).
 - S4W-lo/hi reach 800 ns; the heat identity between budget, journal and walljump record holds to 5e-13 and 2e-13 (limit 1e-10). Their close check was NO-GO at 5d7a66bb for two defects of the checker (manifest without wall_jump_alpha; fixed build name in part 4). Both are corrected; the originals are not edited, the coefficient is read from the hash-verified input into a marked manifest copy. A second look by astra is needed before the W verdict.
 - Images of S4r equal those of S4 within the reported digits of most items: log-brightness RMS 0.489 against 0.481, it15 0.314. The paper member does not reach it15 before 500 ns.
+
+## 2026-12-24 21:05 +08:00: camera signal differs between the two finest intervals
+- S3r against S4r, unscaled linear signal: +4, +1, 0, 0, -4% at 20, 50, 80, 150, 200 ns; +19, +20, +23, +22% at 250, 300, 360, 450 ns; -8, -17, -32% at 580, 630, 730 ns. S4 against S4r stays within 3%, so this is the interval, not the droplets.
+- The camera signal has no registered convergence limit, so the verdict on S4r stands. No limit is added afterwards. The difference is reported in the text and in the caption of Fig. 2.
+- Consequence: statements that rest on late brightness (730/300 ns ratio, decay time, "nearer than it15 after 500 ns") are statements about one interval, not converged results.
