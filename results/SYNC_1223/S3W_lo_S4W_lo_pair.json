@@ -1,0 +1,324 @@
+{
+ "scorer": "D:\\sim_tools\\sync_wall_4b847d22_src\\scripts\\score_sync.py",
+ "pair": [
+  "S3W_lo_syncwall_1830",
+  "S4W_lo_syncwall_1350b"
+ ],
+ "reference": "S4W_lo_syncwall_1350b",
+ "gates": {
+  "pwall_rel_l2": {
+   "value": 0.10203222147495244,
+   "limit": 0.1,
+   "pass": false
+  },
+  "trans_rms": {
+   "value": 0.0038855245604850906,
+   "limit": 0.05,
+   "pass": true
+  },
+  "ring_impulse": {
+   "value": 0.017245176496759856,
+   "limit": 0.1,
+   "pass": true
+  },
+  "vapour_mass": {
+   "value": 0.06110661010180693,
+   "limit": 0.1,
+   "pass": true
+  },
+  "gas_absorbed": {
+   "value": 0.01956802897959115,
+   "limit": 0.05,
+   "pass": true
+  }
+ },
+ "report": {
+  "rings": [
+   {
+    "r_m": 0.0,
+    "J_Pa_s": 58.99446426204973,
+    "J_ref_Pa_s": 60.72834038438196
+   },
+   {
+    "r_m": 1.1956521739130434e-06,
+    "J_Pa_s": 57.67619006577976,
+    "J_ref_Pa_s": 59.27418834733252
+   },
+   {
+    "r_m": 2.3913043478260867e-06,
+    "J_Pa_s": 53.045415187381444,
+    "J_ref_Pa_s": 54.347677862790135
+   },
+   {
+    "r_m": 3.58695652173913e-06,
+    "J_Pa_s": 45.57792326196821,
+    "J_ref_Pa_s": 46.349448673284485
+   },
+   {
+    "r_m": 4.7826086956521735e-06,
+    "J_Pa_s": 37.273266365214205,
+    "J_ref_Pa_s": 37.70770681504011
+   },
+   {
+    "r_m": 5.978260869565217e-06,
+    "J_Pa_s": 28.56606005911715,
+    "J_ref_Pa_s": 28.61319607067004
+   },
+   {
+    "r_m": 7.17391304347826e-06,
+    "J_Pa_s": 20.095103928517524,
+    "J_ref_Pa_s": 20.10746515123994
+   },
+   {
+    "r_m": 8.369565217391304e-06,
+    "J_Pa_s": 10.000609884117432,
+    "J_ref_Pa_s": 10.151293730784456
+   },
+   {
+    "r_m": 9.565217391304347e-06,
+    "J_Pa_s": 5.208740266015353,
+    "J_ref_Pa_s": 5.1956586221873335
+   },
+   {
+    "r_m": 1.076086956521739e-05,
+    "J_Pa_s": 4.259888743488436,
+    "J_ref_Pa_s": 4.331016569307677
+   },
+   {
+    "r_m": 1.1956521739130434e-05,
+    "J_Pa_s": 0.4587112775433486,
+    "J_ref_Pa_s": 0.4875706461208925
+   },
+   {
+    "r_m": 1.3152173913043477e-05,
+    "J_Pa_s": 0.2885850646628243,
+    "J_ref_Pa_s": 0.32040075077782065
+   },
+   {
+    "r_m": 1.434782608695652e-05,
+    "J_Pa_s": 0.18099094064572943,
+    "J_ref_Pa_s": 0.20681395652810622
+   },
+   {
+    "r_m": 1.5543478260869564e-05,
+    "J_Pa_s": 0.1958639371141958,
+    "J_ref_Pa_s": 0.2416060575485312
+   },
+   {
+    "r_m": 1.6739130434782607e-05,
+    "J_Pa_s": 0.1949512162309189,
+    "J_ref_Pa_s": 0.2280775121770367
+   },
+   {
+    "r_m": 1.793478260869565e-05,
+    "J_Pa_s": 0.19043884133608247,
+    "J_ref_Pa_s": 0.21915757704715216
+   },
+   {
+    "r_m": 1.9130434782608694e-05,
+    "J_Pa_s": 0.1884346495073144,
+    "J_ref_Pa_s": 0.2111005290909145
+   },
+   {
+    "r_m": 2.0326086956521737e-05,
+    "J_Pa_s": 0.18710548447449035,
+    "J_ref_Pa_s": 0.20704459988722668
+   },
+   {
+    "r_m": 2.152173913043478e-05,
+    "J_Pa_s": 0.18620851627745938,
+    "J_ref_Pa_s": 0.20770547885146387
+   },
+   {
+    "r_m": 2.2717391304347824e-05,
+    "J_Pa_s": 0.1853738682314732,
+    "J_ref_Pa_s": 0.21105366004695097
+   },
+   {
+    "r_m": 2.3913043478260867e-05,
+    "J_Pa_s": 0.1843143785917915,
+    "J_ref_Pa_s": 0.20879239625366502
+   },
+   {
+    "r_m": 2.510869565217391e-05,
+    "J_Pa_s": 0.1828870417800074,
+    "J_ref_Pa_s": 0.20678428662572865
+   },
+   {
+    "r_m": 2.6304347826086954e-05,
+    "J_Pa_s": 0.18087636995486167,
+    "J_ref_Pa_s": 0.19468853175159673
+   },
+   {
+    "r_m": 2.7499999999999998e-05,
+    "J_Pa_s": 0.17818487581996165,
+    "J_ref_Pa_s": 0.1868530099503881
+   }
+  ],
+  "impulse_early_N_s": [
+   1.1376874557940934e-10,
+   1.1113162528044815e-10
+  ],
+  "impulse_late_N_s": [
+   8.124133767995807e-09,
+   8.269414830291484e-09
+  ],
+  "gas_vapour_kg": [
+   1.6133861522450001e-12,
+   1.7183912119169e-12
+  ],
+  "target_vapour_kg": [
+   1.6133861516559565e-12,
+   1.718391213544384e-12
+  ],
+  "fields_used_by_target": {
+   "pwall_rel_l2": 0.10226925349313429,
+   "trans_rms": 0.003904380344897966,
+   "ring_impulse": 0.017529706056902548
+  },
+  "vapour_mass_by_side": {
+   "gas": 0.06110660886979553,
+   "target": 0.06110661010180693
+  }
+ },
+ "items": [
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "same end time",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "column axis = pluto.ini",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "column count",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": "expected 188"
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "bin width 0.5 ns",
+   "value": 0.5,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "bin count",
+   "value": 1600,
+   "limit": null,
+   "pass": true,
+   "note": "expected 1600"
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "bin edges exact",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "bins fully covered",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "bin fields physical",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "column axis = pluto.ini",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "column count",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": "expected 188"
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "bin width 0.5 ns",
+   "value": 0.5,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "bin count",
+   "value": 1600,
+   "limit": null,
+   "pass": true,
+   "note": "expected 1600"
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "bin edges exact",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "bins fully covered",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "bin fields physical",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "same columns",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S3W_lo_syncwall_1830/S4W_lo_syncwall_1350b",
+   "item": "budgets end together",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "pass": false,
+ "third_member": []
+}
