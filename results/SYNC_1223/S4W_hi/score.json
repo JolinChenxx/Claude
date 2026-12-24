@@ -1,7 +1,7 @@
 {
  "command": "member",
  "runs": [
-  "D:\\sim_runs\\SYNC_1223\\S4W_hi_syncwall_1350b"
+  "D:\\sim_runs\\SYNC_1223\\with_alpha\\S4W_hi_syncwall_1350b"
  ],
  "status": "FAIL",
  "items": [
@@ -58,8 +58,8 @@
    "item": "lip_tables complete",
    "value": null,
    "limit": null,
-   "pass": false,
-   "note": "wall_air.bin wall_jump.txt"
+   "pass": true,
+   "note": ""
   },
   {
    "run": "S4W_hi_syncwall_1350b",
@@ -46756,8 +46756,8 @@
      "item": "lip_tables complete",
      "value": null,
      "limit": null,
-     "pass": false,
-     "note": "wall_air.bin wall_jump.txt"
+     "pass": true,
+     "note": ""
     },
     {
      "run": "S4W_hi_syncwall_1350b",
