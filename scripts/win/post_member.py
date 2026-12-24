@@ -2,7 +2,10 @@
 
     python scripts/win/post_member.py pair COARSE FINE --labels S3r S4r    member score, close check, droplet values, pair at 800 ns; push
     python scripts/win/post_member.py images RUN --label S4r               shock track, 29 gates (solver = experiment + 28 ns), time-axis check, fields; push
-    python scripts/win/post_member.py heat RUN [RUN ...]                   wall heat of W members so far: walljump.bin against budget.csv; push
+    python scripts/win/post_member.py fields RUN --label C1                field snapshots only; push
+    python scripts/win/post_member.py heat RUN [RUN ...] --scorer F        wall heat of W members: walljump.bin against budget.csv, and at the
+                                                                           end of a finished run also against the journal, per column; push
+    --scorer F: another scorer file (W members need the one of 4b847d22)
 
 Calls the registered tools unchanged and computes no verdict of its own: raw FAILs are written as they are. Every step is tried even if an
 earlier one fails; the log ends with the list of failed steps. Results go to results/SYNC_1223/<label>/ of the repository that holds this file.
@@ -13,6 +16,7 @@ import argparse
 import importlib.util
 import json
 import os
+import struct
 import subprocess
 import sys
 import time
@@ -48,6 +52,24 @@ def call(cmd, extra_path=None, ok=(0,)):
 
 
 def push(paths, message):
+    lock = Path(r"D:\sim_tools\post_member_git.lock")          # two of these jobs may share one checkout
+    for _ in range(120):
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+            break
+        except FileExistsError:
+            if time.time() - lock.stat().st_mtime > 900:       # left by a killed job
+                lock.unlink(missing_ok=True)
+            time.sleep(5)
+    else:
+        raise RuntimeError("git lock")
+    try:
+        push_locked(paths, message)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def push_locked(paths, message):
     def git(*a):
         r = subprocess.run(["git", "-c", "http.version=HTTP/1.1", *a], cwd=REPO, capture_output=True, text=True, errors="replace")
         print("git", a[0], r.returncode, (r.stdout + r.stderr)[-500:], flush=True)
@@ -137,7 +159,7 @@ def heat(runs):
         e = np.genfromtxt(run / "run/budget.csv", delimiter=",", names=True, invalid_raise=False)
         rows = []
         for t in (30, 40, 50, 60, 80, 100, 200, 400, 800):
-            if t1[-1] < t - 1e-9 or e["t_ns"][-2] < t:
+            if t1[-1] < t - 1e-9 or e["t_ns"][-1] < t - 1e-6:
                 break
             k = int(np.argmin(np.abs(t1 - t)))
             i = int(np.argmin(np.abs(e["t_ns"] - t)))
@@ -145,9 +167,22 @@ def heat(runs):
             rows.append({"t_ns": t, "walljump_J": cum[k], "absolute_J": ab[k], "budget_t_ns": e["t_ns"][i], "budget_E_wall_J": e["E_wall"][i],
                          "difference_over_absolute": (cum[k] - e["E_wall"][i]) / ab[k],
                          "expected_from_time_offset": slope * (t - e["t_ns"][i]) / ab[k]})
-        return {"alpha": b[3], "rows": rows}
+        res = {"alpha": b[3], "rows": rows}
+        if t1[-1] >= 800 - 1e-9:                               # finished: the registered identity (tests/test_sync_wall.py, test_books)
+            s = scorer()
+            j, k = np.zeros(nc), 1 + s.COLS.index("wall_J")
+            for side, m in s.journal(run / "source/sync_journal.bin"):
+                if side == b"C" and struct.unpack("<i", m[:4])[0]:
+                    j += np.frombuffer(m[44:], "<f8").reshape(1 + len(s.COLS), nc)[k]
+            col = (q[:, :nc] + q[:, nc:]).sum(axis=0)
+            ext, tot, E = b[4:4 + nc] > b[2], ab[-1], float(e["E_wall"][-1])
+            res["end"] = {"walljump - budget": abs(col.sum() - E) / tot, "journal - budget": abs(j.sum() - E) / tot,
+                          "journal - walljump, columns": float(np.abs(j - col).sum()) / tot,
+                          "rings + exterior - budget": abs(col[ext].sum() + col[~ext].sum() - E) / tot, "limit": 1e-10,
+                          "E_wall_J": E, "rings_J": col[~ext].sum(), "exterior_J": col[ext].sum()}
+        return res
     res = {r.name: step(f"heat {r.name}", one, r) for r in runs}
-    f = OUT / "W_heat_so_far.json"
+    f = OUT / ("W_heat_" + "_".join(r.name.split("_syncwall")[0] for r in runs) + ".json")
     f.write_text(json.dumps(res, indent=1, default=float))
     print(f.read_text())
     step("push", push, [f], "wall heat of the W members so far")
@@ -155,12 +190,22 @@ def heat(runs):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["pair", "images", "heat"])
+    ap.add_argument("what", choices=["pair", "images", "fields", "heat"])
     ap.add_argument("runs", type=Path, nargs="+")
     ap.add_argument("--labels", nargs=2)
     ap.add_argument("--label")
     ap.add_argument("--workers", default="8")
+    ap.add_argument("--scorer", type=Path, default=SCORER)
     a = ap.parse_args()
-    pair(*a.runs, a.labels) if a.what == "pair" else images(a.runs[0], a.label, a.workers) if a.what == "images" else heat(a.runs)
+    SCORER = a.scorer
+    if a.what == "pair":
+        pair(*a.runs, a.labels)
+    elif a.what == "images":
+        images(a.runs[0], a.label, a.workers)
+    elif a.what == "fields":
+        step("fields", lambda: call([REPO / "scripts/export_run_fields.py", a.runs[0] / "run", "--label", a.label, "--out", OUT / a.label]))
+        step("push fields", push, [OUT / a.label], f"{a.label} fields")
+    else:
+        heat(a.runs)
     print("\nFAILED STEPS:", FAILED or "none", flush=True)
     raise SystemExit(bool(FAILED))
