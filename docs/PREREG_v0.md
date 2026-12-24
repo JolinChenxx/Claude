@@ -1933,6 +1933,8 @@ Failure of 1 leads to substep iteration, then 8 ns windows. No physical paramete
 
 **S4 rebuild is required; S3r added (2026-12-24 11:02 UTC+8; the S1/S2, S2/S3 and S3/S4 scores are known, no image of S3 or S4 has been seen, no run with the rebuilt values exists).** S4 rebuilt/used: DROP_M 1.0029, DROP_A0 0.8251 (limit 5%). The replacement values are the ones rebuilt from the completed S4, used once for S4r, S4W-lo, S4W-hi, S3W-lo, S3W-hi. Added member S3r: 0.0125 ns, W off, the same values, because S3/S4 with the first inputs says nothing about S4r and a pair needs equal inputs. S3r/S4r uses the same five limits, ledgers and margin rule. The original pairs stay reported. The paper member is S4r if S3r/S4r passes; if it fails, S4 with its droplet miss stated and the failure of S3r/S4r reported. Neither depends on the images.
 
+**Build for the combined runs (2026-12-24 13:35 UTC+8).** f7a530dd refused the wall jump together with the step coupling, on purpose, because the combination was untested; the first S4W starts stopped at time zero. Branch sync-wall removes that one line. Coarse tests to 60 ns: off = byte for byte the S and W parents; heat in budget, wall record and journal agree to 1.2e-11 (limit 1e-10); all ledgers pass; two ranks = serial. Not covered by them: droplets, 16 ranks, the late phase. The registered checks of section (d) are therefore repeated with the new executable (W off against S4 to 30 ns) and made on the W-on runs themselves at 60 and 800 ns before a combined run counts. No law, coefficient or limit changed.
+
 
 #### SYNC-1, if S3/S4 fails: threshold completion and exact interval ends (2026-12-24 07:33 UTC+8; registered before S3 or S4 has reached 800 ns and before any code of the threshold form)
 
