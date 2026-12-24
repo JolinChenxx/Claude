@@ -2765,3 +2765,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - S3r against S4r, unscaled linear signal: +4, +1, 0, 0, -4% at 20, 50, 80, 150, 200 ns; +19, +20, +23, +22% at 250, 300, 360, 450 ns; -8, -17, -32% at 580, 630, 730 ns. S4 against S4r stays within 3%, so this is the interval, not the droplets.
 - The camera signal has no registered convergence limit, so the verdict on S4r stands. No limit is added afterwards. The difference is reported in the text and in the caption of Fig. 2.
 - Consequence: statements that rest on late brightness (730/300 ns ratio, decay time, "nearer than it15 after 500 ns") are statements about one interval, not converged results.
+
+## 2026-12-24 21:15 +08:00: no fixed sign of the wall jump on late brightness; earlier statement withdrawn
+- S4W-lo against S4r, unscaled linear signal: 0.97 at 300 ns, 0.90 at 450, 0.70 at 580, 0.60 at 730 ns. C1W-lo against C1: 1.34, 1.58, 2.15, 2.85 at the same times. The sign is opposite. The log-brightness RMS of S4W-lo is 0.652, S4r 0.489, it15 0.314.
+- Withdrawn: "the wall temperature jump brings back part of the late brightness" (outline, item 4). Kept: heat to the wall falls by 4 to 5% in both pairs.
+- Kept: gas conduction shortens the decay. All eight runs with conduction lie at 111 to 160 ns, the run without it at 257 ns, the experiment at 182 ns. The spread among runs with conduction (interval, wall treatment) is of the size of the difference between S3r and S4r, so no ranking inside this group is claimed.
+- The choice of the paper member does not change: it was fixed by the registered rule before these images. S4W stays an attribution until both S3W/S4W pairs are scored.
