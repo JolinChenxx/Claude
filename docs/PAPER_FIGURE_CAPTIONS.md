@@ -68,7 +68,7 @@ Each column of panels a–c is one computation. "Prescribed": the copper source 
 | Evaporation (ng) | 0.64 | 0.64 | 0.64 / 0.64 | 0.35 | 0.35 | 0.39 |
 | Copper left in gas (ng) | 1.46 | 1.43 | 1.45 / 1.47 | 0.86 | 1.05 | 1.36 |
 
-What the figure supports: gas conduction shortens the late glow (decay time 257 to 111 ns, experiment 182 ns); the wall jump and finer coupling lengthen it again (132–160 ns and 123, 129, 156 ns); stepwise coupling lowers the evaporated copper by about 40% at every interval. The mass from phase explosion still grows with every finer interval, so no statement on its change by the coupling is made.
+What the figure supports: gas conduction shortens the late glow (decay time 257 to 111 ns, experiment 182 ns); the wall jump and finer coupling lengthen it again (132–160 ns and 123, 129, 156 ns); stepwise coupling lowers the evaporated copper by 38–45% at every interval. The mass from phase explosion still grows with every finer interval, so no statement on its change by the coupling is made.
 
 Limitations:
 - Panels a and b overlap and must not be added: panel b divides the gas share of panel a.
@@ -160,7 +160,7 @@ Sources: `frames_b_sa.npz` of each run; gains 0.00364 (it15), 0.00533, 0.00398, 
 | Copper vapour (0.10) | 0.093 | 0.120, fail | 0.060 |
 | Laser energy absorbed in gas (0.05) | 0.014 | 0.030 | 0.019 |
 
-The limits were fixed before any of these runs. Mass and energy balances close within 1% in all four runs. The wall-pressure difference of the finest pair lies within one third of its limit, which by the same rule needs a still finer run for a statement with margin; none is planned. The differences do not fall steadily, so no order of convergence and no extrapolated value is given.
+The limits were fixed before any of these runs. Mass and energy balances close within 1% in all four runs. The wall-pressure difference of the finest pair is above two thirds of its limit, which by the same rule needs a still finer run for a statement with margin; none is planned. The differences do not fall steadily, so no order of convergence and no extrapolated value is given.
 
 Sources: `results/SYNC_1223/S2_S3_pair.json` (first two columns), `S3_S4_pair.json`; rule in PREREG_v0, "SYNC-1, finer pair S3/S4".
 
