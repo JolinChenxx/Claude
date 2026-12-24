@@ -1,0 +1,341 @@
+{
+ "command": "member",
+ "runs": [
+  "D:\\sim_runs\\SYNC_1223\\with_alpha\\S5W_hi_syncwall_0020"
+ ],
+ "status": "FAIL",
+ "items": [
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "mode",
+   "value": "live",
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "build with conduction fix",
+   "value": true,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "knight_settle 1, wall_heat 0",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "solver exit code 0",
+   "value": 0,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "end time",
+   "value": 800.0,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "started from zero",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "lip_tables complete",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "input hashes = manifest",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "crown is zero",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "budget from 0 to end time",
+   "value": 800.0,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "droplets.csv agrees with budget",
+   "value": 1602,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "column axis = pluto.ini",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "column count",
+   "value": 188,
+   "limit": null,
+   "pass": true,
+   "note": "expected 188"
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "bin width 0.5 ns",
+   "value": 0.5,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "bin count",
+   "value": 1600,
+   "limit": null,
+   "pass": true,
+   "note": "expected 1600"
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "bin edges exact",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "bins fully covered",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "bin fields physical",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "target record",
+   "value": null,
+   "limit": null,
+   "pass": false,
+   "note": "FileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\sim_runs\\\\SYNC_1223\\\\with_alpha\\\\S5W_hi_syncwall_0020\\\\source\\\\source_meta.json'"
+  },
+  {
+   "run": "S5W_hi_syncwall_0020",
+   "item": "energy gap",
+   "value": null,
+   "limit": null,
+   "pass": false,
+   "note": "FileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\sim_runs\\\\SYNC_1223\\\\with_alpha\\\\S5W_hi_syncwall_0020\\\\source\\\\source_meta.json'"
+  }
+ ],
+ "detail": {
+  "member": {
+   "structure": {
+    "pass": false
+   },
+   "ledgers": {},
+   "report": {},
+   "items": [
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "mode",
+     "value": "live",
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "build with conduction fix",
+     "value": true,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "knight_settle 1, wall_heat 0",
+     "value": null,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "solver exit code 0",
+     "value": 0,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "end time",
+     "value": 800.0,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "started from zero",
+     "value": null,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "lip_tables complete",
+     "value": null,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "input hashes = manifest",
+     "value": null,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "crown is zero",
+     "value": null,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "budget from 0 to end time",
+     "value": 800.0,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "droplets.csv agrees with budget",
+     "value": 1602,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "column axis = pluto.ini",
+     "value": 188,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "column count",
+     "value": 188,
+     "limit": null,
+     "pass": true,
+     "note": "expected 188"
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "bin width 0.5 ns",
+     "value": 0.5,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "bin count",
+     "value": 1600,
+     "limit": null,
+     "pass": true,
+     "note": "expected 1600"
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "bin edges exact",
+     "value": null,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "bins fully covered",
+     "value": null,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "bin fields physical",
+     "value": null,
+     "limit": null,
+     "pass": true,
+     "note": ""
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "target record",
+     "value": null,
+     "limit": null,
+     "pass": false,
+     "note": "FileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\sim_runs\\\\SYNC_1223\\\\with_alpha\\\\S5W_hi_syncwall_0020\\\\source\\\\source_meta.json'"
+    },
+    {
+     "run": "S5W_hi_syncwall_0020",
+     "item": "energy gap",
+     "value": null,
+     "limit": null,
+     "pass": false,
+     "note": "FileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\sim_runs\\\\SYNC_1223\\\\with_alpha\\\\S5W_hi_syncwall_0020\\\\source\\\\source_meta.json'"
+    }
+   ],
+   "pass": false
+  }
+ }
+}
