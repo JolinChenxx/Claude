@@ -1,7 +1,7 @@
 """Read-only 1223-N close adjudication for the qualified Windows builds.
 
-Use --scorer with the untouched 2126881a scripts/score_sync.py. JSON goes
-to stdout. Exit 0 only when every applicable part of the rule passes.
+Use --scorer with the untouched 2126881a scripts/score_sync.py, or that of
+4b847d22 for the members with the wall temperature jump. JSON goes to stdout. Exit 0 only when every applicable part of the rule passes.
 """
 from __future__ import annotations
 
@@ -24,6 +24,12 @@ BUILDS = {
     "661e6a21": "a7d7fdf6a5f01b62dd3386f69142884f767f1d8501458a1681dd358f43d31013",
     "83b49f23": "4d1f83268951398d3507cda2a4cf63033ea3461f98720b847f2249c3cb864227",
 }
+# Members with the wall jump: solver of 4b847d22, launcher and target server of f7a530dd (src/ and configs/ identical in both).
+WALL_BUILDS = {"f7a530dd": "1cbfffe66c55cdd3e7993c2681ea06fce9971baa9243346b293a5d09cdcbd1bf"}
+SCORERS = {"1c394905bdae6db1a7ecf9f2cc9a0f9a071efecca229f76f758d795a74a9f3dc": "2126881a",
+           "7ae1d2f39108cda47b7cb0940c1368cc3216e6c7247e3880b5bc26ef78e8573b": "4b847d22"}
+# MPI options that only place the ranks on cores (rebuilt members S3r, S4r). Any other spelling is refused.
+PLACEMENT = ["-affinity_auto", "-affinity_layout", "sequential:p"]
 RESET = {
     "[WinError 10054] 远程主机强迫关闭了一个现有的连接。",
     "[WinError 10054] An existing connection was forcibly closed by the remote host",
@@ -46,9 +52,8 @@ def record(path):
 
 def load_scorer(path):
     sys.dont_write_bytecode = True
-    require(hashlib.sha256(path.read_bytes()).hexdigest() ==
-            "1c394905bdae6db1a7ecf9f2cc9a0f9a071efecca229f76f758d795a74a9f3dc",
-            "unmodified 2126881a scorer SHA-256")
+    require(hashlib.sha256(path.read_bytes()).hexdigest() in SCORERS,
+            "unmodified 2126881a or 4b847d22 scorer SHA-256")
     spec = importlib.util.spec_from_file_location("qualified_score_sync", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -57,12 +62,18 @@ def load_scorer(path):
 
 def identify(out, man, sync, scorer):
     version = man["commit"][:8]
-    command = man["pluto_command"]
+    command = list(man["pluto_command"])
+    placed = command[1:4] == PLACEMENT
+    if placed:
+        del command[1:4]
+    wall = man.get("wall_jump_alpha") is not None
+    require(wall == hasattr(scorer, "WALL_TABLES"), "scorer of 4b847d22 exactly for members with the wall jump")
+    builds = WALL_BUILDS if wall else BUILDS
     exe = Path(command[3])
     require(sys.platform == "win32" and Path(command[0]).name.lower() == "mpiexec.exe"
             and command[1:3] == ["-n", "16"] and command[4:] == ["-dec", "16", "1"]
             and man["procs"] == 16, "qualified Windows 16x1 fresh-start command")
-    require(scorer.sha(exe) == man["exe_sha256"] == BUILDS[version],
+    require(scorer.sha(exe) == man["exe_sha256"] == builds[version],
             "verified Windows loopback executable SHA-256")
     require(man["server_command"][1:3] == ["-m", "lipsim.target.sync_server"],
             "expected loopback server module")
@@ -71,7 +82,7 @@ def identify(out, man, sync, scorer):
             "single server ending record agrees with source metadata")
     require(log["ended"] == "client closed" or log["ended"] in RESET,
             "exact registered Windows close reason")
-    return {"build": version, "exe_sha256": BUILDS[version], "ended": log["ended"]}
+    return {"build": version, "exe_sha256": builds[version], "ended": log["ended"], "rank_placement_options": placed}
 
 
 def normal_terminal(out, man, scorer):
@@ -226,7 +237,8 @@ def live_close(out, man, sync, terminal, decoded, scorer):
     require(steps == step and math.isclose(end, man["tstop_ns"], rel_tol=1e-9),
             "FINAL reconciles all gas steps and terminal time")
     items = scorer.Items(out.name)
-    ctx = scorer.gas_guard(items, out, man["tstop_ns"], 188, scorer.LIVE_TABLES)
+    tables = scorer.LIVE_TABLES | (scorer.WALL_TABLES if man.get("wall_jump_alpha") is not None else set())
+    ctx = scorer.gas_guard(items, out, man["tstop_ns"], 188, tables)
     scorer.source_guard(items, out, ctx, 24)
     require(all(x["pass"] is not False or x["item"] == "server complete" for x in items.rows),
             f"live gas, source, journal and bins: {items.text()}")
