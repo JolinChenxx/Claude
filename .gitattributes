@@ -7,3 +7,5 @@
 data/thermo/src/thermo.inp -text
 
 /results/T078/pe2_thin_G0wr_v1x9_r3/it15/budget.csv -text !eol
+/results/SP1_1225/S4r_crater.txt -text !eol
+/results/SP1_1225/S5r_crater.txt -text !eol
