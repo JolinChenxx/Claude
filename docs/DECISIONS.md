@@ -2819,3 +2819,8 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Values as in PREREG_v0, "result of the finer members". The stage text, outline and captions now say that the two-way calculation is not shown to converge in time. Wording for the paper: 1224-C, section 4, with measured values.
 - Place of the difference (scripts of 109C, diagnostic only): 75% within r < 3 um, 66% at 100-200 ns solver time (72-172 ns experiment clock), 0.117 left after a 10 ns running mean. Not only switching jitter. Phase-explosion mass rises with every refinement.
 - Consequence for the weekend: the spatter reruns use the S4r and the S5r pressure, both reported, none selected.
+
+## 2026-12-25 11:41 +08:00: main figure is S4r (user decision)
+- The user chose S4r for the main plume figure, knowing that it does not reach the image level of it15 (log-brightness RMS 0.489 against 0.314; 944 against 0 saturated pixels at 200 ns).
+- it15 appears only in the mechanism figure as the control without gas conduction. Its defects stay in the caption.
+- Still open: spatter in the text or the SI; journal.
