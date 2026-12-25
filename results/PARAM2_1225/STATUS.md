@@ -183,3 +183,102 @@ Control passed with the full 800 ns protocol: 1602 journal records, 800 ledger r
   }
 }
 ```
+
+## Lstar
+
+```json
+{
+  "physical_gates_pass": false,
+  "qualified": false,
+  "close": {
+    "run": "D:\\sim_runs\\PARAM2_1225\\Lstar",
+    "mode": "live",
+    "pass": false,
+    "items": {
+      "1": {
+        "pass": true,
+        "build": "83b49f23",
+        "exe_sha256": "4d1f83268951398d3507cda2a4cf63033ea3461f98720b847f2249c3cb864227",
+        "ended": "[WinError 10054] \u8fdc\u7a0b\u4e3b\u673a\u5f3a\u8feb\u5173\u95ed\u4e86\u4e00\u4e2a\u73b0\u6709\u7684\u8fde\u63a5\u3002",
+        "rank_placement_options": true
+      },
+      "2": {
+        "pass": true,
+        "ranks_done": 16,
+        "pluto_rc": 0,
+        "journal_bytes": 2955031508
+      },
+      "4": {
+        "pass": false,
+        "reason": "live gas, source, journal and bins: PASS  Lstar      solver exit code 0                            0\nPASS  Lstar      end time                                    800            expected 800\nPASS  Lstar      started from zero\nPASS  Lstar      lip_tables complete\nFAIL  Lstar      input hashes = manifest\nPASS  Lstar      crown is zero\nPASS  Lstar      budget from 0 to end time                   800\nPASS  Lstar      droplets.csv agrees with budget            1602\nPASS  Lstar      column axis = pluto.ini                     188\nPASS  Lstar      column count                                188            expected 188\nPASS  Lstar      bin width 0.5 ns                            0.5\nPASS  Lstar      bin count                                  1600            expected 1600\nPASS  Lstar      bin edges exact\nPASS  Lstar      bins fully covered\nPASS  Lstar      bin fields physical\nPASS  Lstar      server exit code 0                            0\nFAIL  Lstar      server complete                                            [WinError 10054] \u8fdc\u7a0b\u4e3b\u673a\u5f3a\u8feb\u5173\u95ed\u4e86\u4e00\u4e2a\u73b0\u6709\u7684\u8fde\u63a5\u3002\nPASS  Lstar      advances                                 128000            expected 128000\nPASS  Lstar      interval and options agree              0.00625\nPASS  Lstar      case                                                       v1rsxgpe2_pr_high\nPASS  Lstar      ring axis = case                             24\nPASS  Lstar      ring count                                   24            expected 24\nPASS  Lstar      time axis\nPASS  Lstar      source fields finite\nPASS  Lstar      row 0 is zero\nPASS  Lstar      target_source.bin = npz\nPASS  Lstar      rings and crater knots agree\nPASS  Lstar      journal: hello\nPASS  Lstar      journal: request order\nPASS  Lstar      journal: columns owned once\nPASS  Lstar      journal: intervals contiguous\nPASS  Lstar      journal: empty intervals carry nothing\nPASS  Lstar      journal: messages physical\nPASS  Lstar      journal: feedback used = feedback sent\nPASS  Lstar      journal: advances and one FINAL          128001\nPASS  Lstar      journal: served rows = source\nPASS  Lstar      journal: steps = sync_ledger.csv          89653\nPASS  Lstar      journal: steps = gas bins                 91252\nPASS  Lstar      journal: time integrals = gas bins    1.63425e-14   < 1e-08\nPASS  Lstar      journal: totals = source_meta.json\nPASS  Lstar      journal: totals = sync_ledger.csv\nPASS  Lstar      ring identity G = P + C + out       4.52155e-17   < 1e-09  largest ring, of the gas transfer\nPASS  Lstar      settlement = G(u) - P(u) - C        4.52155e-17   < 1e-09  largest row and ring\nPASS  Lstar      beyond the last ring               -2.18685e-31\ninfo  Lstar      Knight outstanding, signed kg       1.14812e-22\ninfo  Lstar      Knight outstanding, absolute kg      2.9723e-21\ninfo  Lstar      settlement per area, min/max kg/m2 -1.298e-07/2.663e-07\ninfo  Lstar      settlement sign changes, worst ring          19515"
+      },
+      "3": {
+        "pass": null,
+        "reason": "not applicable"
+      }
+    }
+  },
+  "ledger_gates": {
+    "mass_interface": {
+      "value": 8.777296928456614e-11,
+      "limit": 0.01,
+      "pass": true
+    },
+    "mass_cu_gas": {
+      "value": 1.1248497409353821e-05,
+      "limit": 0.01,
+      "pass": true
+    },
+    "energy_target": {
+      "value": 8.3858383537234e-12,
+      "limit": 0.01,
+      "pass": true
+    },
+    "energy_gas": {
+      "value": 7.125744077727238e-06,
+      "limit": 0.01,
+      "pass": true
+    },
+    "laser_split": {
+      "value": 1.7785775960793286e-11,
+      "limit": 0.01,
+      "pass": true
+    },
+    "target_absorption": {
+      "value": 0.006166668172157206,
+      "limit": 0.05,
+      "pass": true
+    },
+    "pe_mass_unplaced": {
+      "value": 0.0,
+      "limit": 0.01,
+      "pass": true
+    },
+    "pe_ekin_unplaced": {
+      "value": 0.0,
+      "limit": 0.01,
+      "pass": true
+    },
+    "drop_m": {
+      "value": 0.07508237838927166,
+      "limit": 0.05,
+      "pass": false
+    },
+    "drop_a0": {
+      "value": 0.09690421254411707,
+      "limit": 0.05,
+      "pass": false
+    }
+  },
+  "droplets_used_rebuilt": {
+    "DROP_M": [
+      5.4504582014974125e-12,
+      5.85969156657715e-12
+    ],
+    "DROP_A0": [
+      4.539518230337442e-06,
+      4.979416669777955e-06
+    ]
+  }
+}
+```
