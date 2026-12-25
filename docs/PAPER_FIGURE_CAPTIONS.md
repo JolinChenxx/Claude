@@ -123,7 +123,7 @@ Limitations:
 - Limited visibility does not explain the plateau: no single coverage threshold makes the visible top stop rising in both drives.
 - For F the visible top follows the measured heights better than the highest liquid (difference 11–15 µm for 10–50% coverage, against 52 µm). This depends on turning each ring into droplets by an assumed break-up rule, and the camera threshold is unknown.
 - The heights for X still depend on the grid. On the coarsest grid the X curve switches between a high and a low piece.
-- The F run at 0.125 µm became unstable at 234 ns. The finest F log ends at 699 ns; the finest X log is complete (772 ns).
+- The F run at 0.125 µm became unstable at 234 ns. Both runs on the finest grid are complete (772 ns).
 - The experimental paper quotes 344 m/s for the rise; the fit to the digitised points gives 288 m/s. Reading uncertainty is about ±3 ns and ±2 µm.
 - The gas run that provides the pressure contains assumed droplets launched at 344 m/s, so the speed comparison is not fully independent of the experiment.
 - Evaporation of the liquid in the hot plume, the cause proposed by the experimental authors, is not included.
