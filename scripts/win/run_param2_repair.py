@@ -224,10 +224,13 @@ def export(run, label):
     post_member.call([base.SCORER, "member", run, "--out", dest / "score.json"], ok=(0, 1))
     shutil.copyfile(run / "close_check.json", dest / "close_check.json")
     post_member.FAILED.clear()
-    reference = base.REPO / "results/SYNC_1223/S2"
-    if not (OUT / "S2").exists():
-        post_member.link(reference, OUT / "S2")
-    with patch.object(post_member, "OUT", OUT), patch.object(
+    class ExportPaths:
+        def __truediv__(self, name):
+            if name == "S2/frames_b_sa.npz":
+                return base.REPO / "results/SYNC_1223" / name
+            return OUT / name
+
+    with patch.object(post_member, "OUT", ExportPaths()), patch.object(
         post_member, "push", lambda *_: None,
     ):
         post_member.images(run, label, 8)
