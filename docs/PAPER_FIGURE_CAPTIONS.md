@@ -10,7 +10,7 @@ Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/
 | 4 Melt pool and spatter fields | `fig4_liquid_fields` | `scripts/paper_fig3.py` |
 | 5 Spatter height | `fig5_spatter_height`, `fig5_spatter_height_metrics.csv` | `scripts/paper_fig4.py` |
 | S Coupling diagnostics | `figS_coupling` | `scripts/paper_fig5.py` |
-| S Plume comparison sheet | `plume_sheet` | `scripts/paper_plume_sheet.py` |
+| S Plume comparison sheet | `plume_sheet_S5` (earlier run sets: `plume_sheet`, `plume_sheet_S4r`, `plume_sheet_S3W`, `plume_sheet_S4W`) | `scripts/paper_plume_sheet.py` |
 | Table S-interval Time-step comparison | in this file | `results/SYNC_1223/S*_pair.*` |
 
 **Time convention, all figures.** Times are on the experiment clock, solver time − 28 ns. The 28 ns offset was fitted to the high-fluence shock radii of Fig. 3d of the experimental paper. Agreement with those radii before 150 ns is therefore not an independent test. Cumulative quantities start at the solver start, 28 ns before the origin of the axis. "Experiment" is Chen et al., Laser Photonics Rev. 2025, 19, 2400388, at 105 J/cm².
@@ -79,7 +79,7 @@ Limitations:
 - The interface that delivers the phase-explosion copper leaves part of its energy out of the balance (8.7 µJ in the first column's run); a corrected interface did not pass its own time-step test and is not used.
 - Panel d combines separate models that describe the same liquid in different ways. Its curves must not be added to each other or to panel c. The droplets (5.43 ng) are an assumed input of the gas run, with a launch speed of 344 m/s taken from the experiment.
 - The runs with conduction were built with a newer compiler than the first column.
-- All runs are too bright before 200 ns, the corrected ones more than the first (saturated pixels at 200 ns: 0 in the experiment and the first column, 950 in the finest stepwise run). The cause is not known.
+- All runs are too bright before 200 ns, the corrected ones more than the first (saturated pixels at 200 ns: 0 in the experiment and the first column, 944 in the 0.00625 ns stepwise run). The cause is not known.
 
 Sources: it15, C1, C1W-lo, C1W-hi, S1, S4r, S4W-lo, S4W-hi (`fig3_attribution_S4W`); further intervals in Table S-interval: `results/SYNC_1223/<run>/budget.csv`, `metrics_b_sa_high.csv`, `shock_track.csv`; it15 as in Fig. 2; `results/SPATTER_PLATEAU/data/*/` (panel d).
 
@@ -160,7 +160,7 @@ Top row: published emission frames. Each further row is one computation, imaged 
 
 Limitations: as Fig. 2b. Because each gain is fixed at 300 ns, the rows compare the change of brightness with time and the shape, not the absolute brightness. Row names as in Fig. 3.
 
-Sources: `frames_b_sa.npz` of each run; gains 0.00364 (it15), 0.00533, 0.00398, 0.00525 (C1, C1W-lo, C1W-hi), 0.00488, 0.00479, 0.00544 (S1, S2, S4). The numbers of saturated pixels agree with the archived metrics in every frame.
+Sources: `frames_b_sa.npz` of each run. `plume_sheet_S5`: gains 0.00364 (it15), 0.00545 (S4r), 0.00614 (S5r), 0.00549 (S5W-lo), 0.00472 (S5W-hi). `plume_sheet`: 0.00364 (it15), 0.00533, 0.00398, 0.00525 (C1, C1W-lo, C1W-hi), 0.00488, 0.00479, 0.00544 (S1, S2, S4). The numbers of saturated pixels agree with the archived metrics in every frame.
 
 ---
 
