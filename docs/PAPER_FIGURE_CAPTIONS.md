@@ -9,6 +9,7 @@ Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/
 | 3 Energy and copper paths | `fig3_attribution_S4W`, `fig3_attribution_S4W_outcomes.csv` (earlier run sets: `fig3_attribution`, `fig3_attribution_S4r`) | `scripts/paper_attribution.py` |
 | 4 Melt pool and spatter fields | `fig4_liquid_fields_S4r` (earlier: `fig4_liquid_fields`) | `scripts/paper_fig3.py` |
 | 5 Spatter height | `fig5_spatter_height_S4r`, `fig5_spatter_height_S4r_metrics.csv` (earlier: `fig5_spatter_height`) | `scripts/paper_fig4.py` |
+| 6 Composite | `fig6_composite_S4r` | `scripts/hero_v7.py --set s4r` |
 | S Coupling diagnostics | `figS_coupling` | `scripts/paper_fig5.py` |
 | S Plume comparison sheet | `plume_sheet_S5` (earlier run sets: `plume_sheet`, `plume_sheet_S4r`, `plume_sheet_S3W`, `plume_sheet_S4W`) | `scripts/paper_plume_sheet.py` |
 | Table S-interval Time-step comparison | in this file | `results/SYNC_1223/S*_pair.*` |
@@ -138,7 +139,18 @@ Sources: `fig5_spatter_height_S4r`: `results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar
 
 ---
 
-**Figure 6. Composite of plume, shock and spatter.** Not redrawn in this round; the data are to be replaced by those of the final run.
+**Figure 6. Composite of plume, shock wave and spatter.**
+All panels use one plume run, that of Fig. 2, and the liquid calculation of Fig. 4 driven by it (cells of 0.125 µm). (a) Plume at 199.5 ns. Left: temperature. Right: numerical schlieren with gas streamlines. Dashed green: shock front; white: copper mass fraction 0.5. (b) Melt pool and liquid crown at 202 ns. Left: temperature, with the melting isotherm dashed. Right: gas pressure, liquid speed and velocity arrows. (c) Illustrative three-dimensional reconstruction of the ejected liquid at 152, 202 and 302 ns. (d) Temperature and schlieren at four times, as in (a). (e) Shock radius on the axis and (f) highest liquid of any size, one point per 1 ns, against the experiment.
+
+Limitations:
+- The azimuthal shape in (c) is not computed. The liquid model is axisymmetric; waves, fingers and drop positions around the axis are prescribed with a fixed seed. Neighbouring pieces of the computed section are joined by a thin band, which adds 22.5, 9.5 and 27.8% to the liquid volume shown at 152, 202 and 302 ns.
+- The liquid does not act on the gas, in any panel.
+- Below the original surface the colours in (b) show the temperature of the target model at the original radius and depth, laid over the liquid geometry of the same time. The target model does not follow the displaced liquid. Ejected liquid has no computed temperature and is drawn in copper colour.
+- Below the lowest gas cell (about 4 µm under the original surface at 202 ns) the values of that cell are extended downwards for display.
+- The cold region near the axis in (a) is expanding copper-rich gas. The property table ends at 200 K and the model has no condensation in the gas, so this temperature is not a validated value.
+- The shock radius before 150 ns is not an independent test, and the spatter plateau is not reproduced (Figs. 2 and 5).
+
+Sources: `fig6_composite_S4r`: `scripts/hero_v7.py --set s4r`; `results/SYNC_1223/S4r/S4r_snap_*.npz`, `shock_track.csv`; `results/SP1_1225/S4r_L12_mC*`, `S4r_crater.txt`, `S4r_target_fields.npz` (temperature from a byte-exact replay of the recorded exchange). Earlier version with the prescribed-source run: `results/FIGURE_PACKAGE_1222/01_overview_v7_*`.
 
 ---
 

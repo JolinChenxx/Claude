@@ -1,6 +1,8 @@
 """Overview figure v7 (rendering only; no new physics, no fitted parameter, no hand-drawn liquid).
 
 python scripts/hero_v7.py --run X_L13_mC --out results/M2_1221/hero/hero_L13_v7.png
+python scripts/hero_v7.py --set s4r --out results/PAPER_1228/fig6_composite_S4r.png      (paper Fig. 6: every panel from the stepwise run S4r:
+  gas snapshots and shock track of results/SYNC_1223/S4r; target temperature, crater and 0.125 um liquid of results/SP1_1225)
 
 Temperature (one scale for all phases)
   gas         : PLUTO it15; the extended-table continuation in results/T123/gas for (a, b); archived results/T100 for (d).
@@ -12,6 +14,8 @@ Liquid: VOF f = 0.5 in (a, b). (c) is an illustrative 3-D reconstruction from th
 Panel (d) shows gas only. All labels are actual snapshot times on the experiment clock.
 """
 import argparse
+import tarfile
+import tempfile
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -37,10 +41,18 @@ NU = Normalize(0, 300)
 CU = "#c8763a"
 CR = np.loadtxt(REPO / "results/T078/it15_setup/lip_tables/crater.txt")
 TH = np.load(REPO / "results/T091/fields_x_v2.npz")
+S4R = False
+
+
+def use_s4r():
+    global S4R, CR, TH, RM
+    S4R = True; CR = np.loadtxt(REPO / "results/SP1_1225/S4r_crater.txt"); TH = np.load(REPO / "results/SP1_1225/S4r_target_fields.npz")
+    RM = float(CR[:, 2].max())          # largest opening of the melt history that drives this liquid run
 
 
 def gas_file(ts, arch=False):
     """(a, b): extended-table continuation if it has this time; (d) passes arch=True so that all its frames share one data set."""
+    if S4R: return REPO / f"results/SYNC_1223/S4r/S4r_snap_{ts}.npz"
     n = f"it15_snap_{ts}.npz"
     for d in ([] if arch else ["results/T123/gas", "results/T123/gas/A2_provisional"]) + ["results/T100"]:
         if (REPO / d / n).exists(): return REPO / d / n
@@ -152,8 +164,15 @@ def zoom(ax, d, F, DP, W, z0, z1, h=0.1):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--run", default="X_L13_mC"); ap.add_argument("--out", required=True)
-    ap.add_argument("--times", default="180,230,330"); ap.add_argument("--dpi", type=int, default=200); a = ap.parse_args()
+    ap.add_argument("--times", default="180,230,330"); ap.add_argument("--dpi", type=int, default=200)
+    ap.add_argument("--set", choices=("it15", "s4r"), default="it15"); a = ap.parse_args()
     dirs = [REPO / "results/T123/vof" / a.run, REPO / "results/T114/trigger-d/vof" / a.run, REPO / "results/T114/trigger-c/vof" / a.run]
+    if a.set == "s4r":
+        use_s4r(); a.run = "S4r_L12_mC"; tmp = tempfile.TemporaryDirectory()
+        with tarfile.open(REPO / f"results/SP1_1225/{a.run}.tar.gz") as t:
+            for n in t.getnames():
+                if Path(n).name in ("crown.log", "modeC.log"): (Path(tmp.name) / Path(n).name).write_bytes(t.extractfile(n).read())
+        dirs = [REPO / f"results/SP1_1225/{a.run}_fields", Path(tmp.name)]
     def load(f):
         """restore the solid below the face outside the melt radius: raster interpolation leaves a few false liquid samples there."""
         F = H.load_field(f); bad = (F["z"][:, None] < 0) & (F["r"][None] >= RM) & (F["solid"] <= 0.5)
@@ -219,14 +238,15 @@ def main():
         else: ax.set_ylabel("z (µm)"); lab(ax, "d", "Evolution of plume and shock wave")
         ax.set_xlabel("x (µm)")
     # (e) (f)
-    E = fig.add_axes([0.565, 0.05, 0.185, 0.18]); st = np.genfromtxt(REPO / "results/T078/pe2_thin_G0wr_v1x9_r3/it15/shock_track.csv", delimiter=",", names=True)
+    E = fig.add_axes([0.565, 0.05, 0.185, 0.18]); st = np.genfromtxt(REPO / ("results/SYNC_1223/S4r/shock_track.csv" if S4R else "results/T078/pe2_thin_G0wr_v1x9_r3/it15/shock_track.csv"), delimiter=",", names=True)
     sh = [l.split(",") for l in (REPO / "data/exp/curves/fig3d_shock.csv").read_text().splitlines() if l.startswith("high")]
     E.plot(st["t_ns"] - OFF, st["R_axis_um"], color="#12b886", lw=1.8, label="simulation"); E.plot([float(s[1]) for s in sh], [float(s[2]) for s in sh], "ks", ms=4, label="experiment")
     E.set_xlim(0, 800); E.set_ylim(0, 800); E.set_xlabel("time (ns)"); E.set_ylabel("shock radius on axis (µm)"); E.legend(frameon=False, fontsize=8.5); lab(E, "e", "Shock wave")
     G = fig.add_axes([0.795, 0.05, 0.185, 0.18]); L = np.loadtxt(log / "crown.log", skiprows=1)
     rows = [l for l in open(REPO / "data/exp/paper/spatter_top_fig4e1.csv") if l.strip() and not l.startswith("#")][1:]
     e = np.array([[float(v) for v in r.split(",")[:2]] for r in rows])
-    G.plot(L[:, 0] - OFF, L[:, 2], color=CU, lw=1.8, label="simulation"); G.plot(e[:, 0], e[:, 1], "ks", ms=4, label="experiment")
+    if S4R: e = np.loadtxt(REPO / "data/exp/paper/spatter_top_fig4e1_px.csv", delimiter=",", skiprows=3)     # as in Fig. 5
+    G.plot(L[:, 0] - OFF, L[:, 2], color=CU, label="simulation", **(dict(ls="none", marker="o", ms=1.8, mew=0) if S4R else dict(lw=1.8))); G.plot(e[:, 0], e[:, 1], "ks", ms=4, label="experiment")
     G.set_xlim(0, 800); G.set_ylim(0, 200); G.set_xlabel("time (ns)"); G.set_ylabel("spatter top (µm)"); G.legend(frameon=False, fontsize=8.5, loc="upper left"); lab(G, "f", "Spatter")
     fig.savefig(a.out, dpi=a.dpi)
     print("wrote", a.out, "gas:", gas_file(228).relative_to(REPO), "min T", float(d["T"].min()), "raster bottom", F["z"][0])
