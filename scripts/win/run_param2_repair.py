@@ -15,6 +15,13 @@ import run_param2 as base
 
 DROP_T = {"DROP_M": 5.1713773859758816e-12, "DROP_A0": 4.910637212583642e-06}
 OUT = base.STATUS.parent
+RETRY_ENV = {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUNBUFFERED": "1",
+}
 CORE_KEYS = ("pluto.ini", "eos.bin", "opt.bin", "crown.txt")
 
 
@@ -68,8 +75,9 @@ def qualify(run, close):
 
     manifest = record(run / "run_manifest.json")
     if not close["pass"] or manifest["pluto_rc"] != 0 or manifest["server_rc"] != 0:
-        return {"qualified": False, "close": close}, None
+        return {"qualified": False, "physical_gates_pass": False, "close": summarize_close(close)}, None
     ledger = score_sync.ledgers(run)
+    write(run / "ledgers.json", ledger)
     gates = ledger["ledgers"]
     drops = {key: pair[1] for key, pair in ledger["report"]["drop_used_rebuilt"].items()}
     physical = ledger["structure"]["pass"] and all(
@@ -77,7 +85,19 @@ def qualify(run, close):
     )
     miss = any(not gates[key]["value"] < 0.05 for key in ("drop_m", "drop_a0"))
     return {"qualified": physical and not miss, "physical_gates_pass": physical,
-            "close": close, "ledger": ledger}, drops if physical and miss else None
+            "close": summarize_close(close), "ledger_gates": gates,
+            "droplets_used_rebuilt": ledger["report"]["drop_used_rebuilt"]}, drops if physical and miss else None
+
+
+def summarize_close(close):
+    items = close["items"]
+    return {
+        "pass": close["pass"],
+        "stages": {name: item["pass"] for name, item in items.items()},
+        "ended": items["1"].get("ended"),
+        "last_exchange_ns": items["4"].get("last_exchange_ns"),
+        "errors": [item["reason"] for item in items.values() if item["pass"] is False],
+    }
 
 
 def git(*args):
@@ -101,6 +121,17 @@ def commit(paths, label):
         raise RuntimeError("git commit failed")
 
 
+def try_publish(paths, label):
+    try:
+        commit(paths, label)
+    except Exception as error:
+        print(f"{label}: commit failed: {error}", flush=True)
+    try:
+        push_retry(attempts=1)
+    except Exception as error:
+        print(f"{label}: publication failed: {error}", flush=True)
+
+
 def publish(label, report):
     run = base.ROOT / label.removesuffix("_check")
     paths = [base.STATUS]
@@ -112,8 +143,7 @@ def publish(label, report):
         paths.append(dest)
     with base.STATUS.open("a", encoding="utf-8") as stream:
         stream.write(f"\n## {label}\n\n```json\n{json.dumps(report, indent=2)}\n```\n")
-    commit(paths, f"{label} status and budget")
-    push_retry(attempts=1)
+    try_publish(paths, f"{label} status and budget")
 
 
 def wait_original_chain():
@@ -157,7 +187,7 @@ def retry(original, drops):
     if source_ini == changed or re.sub(pattern, rb"\1", source_ini) != re.sub(pattern, rb"\1", changed):
         raise ValueError("Unexpected pluto.ini change")
     (run / "pluto.ini").write_bytes(changed)
-    env = dict(os.environ, LIPSIM_OVERRIDES=json.dumps(manifest["overrides"]),
+    env = dict(os.environ, **RETRY_ENV, LIPSIM_OVERRIDES=json.dumps(manifest["overrides"]),
                PYTHONPATH=str(base.TREE / "src"), TMP=str(out), TEMP=str(out))
     server_command = manifest["server_command"]
     for key, value in (("--out", out / "source"), ("--port-file", out / "port.json")):
@@ -167,7 +197,7 @@ def retry(original, drops):
     manifest.update(
         inputs={key: sha(run / (key if key == "pluto.ini" else f"lip_tables/{key}"))
                 for key in (*CORE_KEYS, "gasbins.txt")},
-        rebuilt_droplets=drops,
+        rebuilt_droplets=drops, environment=RETRY_ENV,
         started=base.datetime.now().isoformat(),
     )
     manifest["full_input_hashes"] = {
@@ -235,8 +265,7 @@ def export(run, label):
     ):
         post_member.images(run, label, 8)
     files = [path for path in dest.iterdir() if path.is_file()]
-    commit(files, f"{label} qualified exports")
-    push_retry(attempts=1)
+    try_publish(files, f"{label} qualified exports")
     if post_member.FAILED:
         raise RuntimeError(f"Export steps failed: {post_member.FAILED}")
 
@@ -261,8 +290,8 @@ def chain():
     checked = t.with_name("T_check")
     close = record(checked / "close_check.json") if checked.exists() else close_check(marked_copy(t))
     report, rebuilt = qualify(checked, close)
-    report["placement"] = "Serialized after the original chain because disjoint placement was not established."
-    publish("T_check", report)
+    if "## T_check" not in base.STATUS.read_text(encoding="utf-8").splitlines():
+        publish("T_check", report)
     if not close["pass"] or rebuilt != DROP_T:
         raise RuntimeError(f"T close or registered droplet values failed: {rebuilt}")
     print("Queued T_r2 behind original PARAM2_1225 chain", flush=True)
@@ -282,7 +311,10 @@ def chain():
             export(check, label)
         except Exception as error:
             publish(label + "_check", {"qualified": True, "export_error": str(error)})
-    push_retry()
+    try:
+        push_retry()
+    except Exception as error:
+        print(f"Final publication failed: {error}", flush=True)
 
 
 def main():
