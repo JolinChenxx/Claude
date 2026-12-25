@@ -3,9 +3,13 @@
 (a) X_L13_mC at experiment 202, 302, 502 ns, identical view; (b) crown-rim magnification at 202 and 302 ns;
 (c) F_L13_mC at 302 ns (taller view for the axial jet). Liquid opacity = f, colour = |u|, outline f = 0.5,
 arrows f > 0.9; grey = solid; blue = illustrative absolute it15 p shifted by D_P (one-way; masked wall stencils).
-Usage: python scripts/paper_fig3.py [--out results/PAPER_1228/fig4_liquid_fields.pdf]
+With --set sp1 --level L12 the figure shows the stepwise run S4r (PREREG SP-1): (a), (b) as above, (c) positions of all
+detached pieces at the three times (area of the symbol ~ squared volume-equivalent radius), gas background from the S4r snapshots, crater from the S4r melt history.
+Usage: python scripts/paper_fig3.py [--set sp1 --level L12] [--out results/PAPER_1228/fig4_liquid_fields.pdf]
 """
 import argparse
+import io
+import tarfile
 from pathlib import Path
 
 import numpy as np
@@ -28,11 +32,25 @@ _bl = plt.get_cmap("Blues")(np.linspace(0, 1, 256)); _bl[:, :3] = 0.45 * _bl[:, 
 GCM = ListedColormap(_bl); GCM.set_bad((1, 1, 1, 0))
 CR = np.loadtxt(REPO / "results/T078/it15_setup/lip_tables/crater.txt")
 NOTES = []
+SP1 = REPO / "results/SP1_1225"
+
+
+def source(run):
+    """Field directory, D_P(k), gas snapshot(k), crater table and gas label of one liquid run."""
+    if not run.startswith("S4r"):
+        return VOF / run, lambda k: H.d_p(VOF / run, k), H.snap, CR, "it15"
+    with tarfile.open(SP1 / f"{run}.tar.gz") as t:
+        L = np.loadtxt(io.StringIO(t.extractfile("modeC.log").read().decode()), skiprows=1)
+    snaps = sorted((REPO / "results/SYNC_1223/S4r").glob("S4r_snap_*.npz"))
+    gas = lambda k: np.load(min(snaps, key=lambda f: abs(int(f.stem.split("_")[-1]) - k)))
+    return (SP1 / f"{run}_fields", lambda k: float(L[np.argmin(np.abs(L[:, 0] - k)), 1]), gas,
+            np.loadtxt(SP1 / "S4r_crater.txt", comments="#"), "S4r")
 
 
 def prep(run, fname, rmax=95.0, zmax=130.0):
     # one array at a time, cropped before conversion: the full rasters do not fit in the memory of a small machine
-    d = np.load(VOF / run / fname); z, r_ = d["z_um"], d["r_um"]; v = float(d["velocity_m_s_per_code_unit"])
+    where, dp, gas_at, CR, gas_name = source(run)
+    d = np.load(where / fname); z, r_ = d["z_um"], d["r_um"]; v = float(d["velocity_m_s_per_code_unit"])
     f, solid = d["f"].astype(np.float32), d["solid"].astype(np.float32)
     # connected f > 0.5 liquid regions on the FULL exported window, as bounding boxes (for the caption)
     lab, n = ndimage.label((f > 0.5) & (solid < 0.5))
@@ -43,7 +61,7 @@ def prep(run, fname, rmax=95.0, zmax=130.0):
              f=f[win].copy(), solid=solid[win].copy())
     del f, solid
     F["uz"], F["ur"] = ((d[k][win] * v).astype(np.float32) for k in ("u.x", "u.y"))
-    kk = int(F["k"]); dd = H.snap(kk - 2); DP = H.d_p(VOF / run, kk)
+    kk = int(F["k"]); dd = gas_at(kk - 2); DP = dp(kk)
     Dw = float(np.interp(float(dd["t_ns"]), CR[:, 0], CR[:, 1])); Rw = float(np.interp(float(dd["t_ns"]), CR[:, 0], CR[:, 2]))
     wl = (dd["z_um"][:, None] < Dw) & (dd["r_um"][None, :] >= Rw) & (dd["r_um"][None, :] < Rw + max(Dw, 0.5))
     pf = RegularGridInterpolator((dd["z_um"], dd["r_um"]), dd["prs"], bounds_error=False, fill_value=np.nan)
@@ -53,7 +71,7 @@ def prep(run, fname, rmax=95.0, zmax=130.0):
     for a in range(0, len(Pg), 200):       # in strips, same result
         Q = np.stack([Zg[a:a + 200] + DP, Rg[a:a + 200]], -1); q = pf(Q); q[~(vf(Q) > 1 - 1e-9)] = np.nan; Pg[a:a + 200] = q
     fL = np.where(F["solid"] > 0.5, 0.0, F["f"])
-    return dict(F=F, run=run, kk=kk, dd=dd, DP=DP, Zg=Zg, Rg=Rg, Pg=Pg, fL=fL, spd=np.hypot(F["uz"], F["ur"]))
+    return dict(F=F, run=run, gas=gas_name, kk=kk, dd=dd, DP=DP, Zg=Zg, Rg=Rg, Pg=Pg, fL=fL, spd=np.hypot(F["uz"], F["ur"]))
 
 
 def panel(ax, S, r0, r1, z0, z1, qstep, um_per_100, title, outside=True):
@@ -90,24 +108,27 @@ def panel(ax, S, r0, r1, z0, z1, qstep, um_per_100, title, outside=True):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(REPO / "results/PAPER_1228/fig4_liquid_fields.pdf")); a = ap.parse_args(argv)
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(REPO / "results/PAPER_1228/fig4_liquid_fields.pdf")); ap.add_argument("--set", choices=("it15", "sp1"), default="it15"); ap.add_argument("--level", default="L12"); a = ap.parse_args(argv)
+    sp1 = a.set == "sp1"
+    MAIN = f"S4r_{a.level}_mC" if sp1 else "X_L13_mC"; name = "" if sp1 else "Drive X, "
+    TIMES = ("field_0230.npz", "field_0330.npz", "field_0530.npz") if sp1 else ("field_0240.npz", "field_0330.npz", "field_0530_wide.npz")
     ps.apply()
-    W, Hh = ps.DOUBLE, 102 * ps.MM
+    W, Hh = ps.DOUBLE, (92 if sp1 else 102) * ps.MM; dy = -10 if sp1 else 0
     fig = plt.figure(figsize=(W, Hh))
     PAIR = []                                 # gas/liquid pairing of each panel, for the caption
-    pair = lambda S: PAIR.append(f"- {S['run']} {S['kk'] - ps.OFF:.0f} ns (solver {S['kk']}): it15 gas "
+    pair = lambda S: PAIR.append(f"- {S['run']} {S['kk'] - ps.OFF:.0f} ns (solver {S['kk']}): {S['gas']} gas "
                                  f"{S['dd']['t_ns'] - ps.OFF:.1f} ns, D_P = {S['DP']:.3f} µm")
 
     def ax_mm(x, y, w, r0, r1, z0, z1):  # mm from bottom-left; equal aspect height from the data span
         h = w * (z1 - z0) / (r1 - r0)
-        return fig.add_axes([x * ps.MM / W, y * ps.MM / Hh, w * ps.MM / W, h * ps.MM / Hh])
+        return fig.add_axes([x * ps.MM / W, (y + dy) * ps.MM / Hh, w * ps.MM / W, h * ps.MM / Hh])
 
     # (a) X time series, identical view (r <= 80 um: the 202 ns export window)
     r0, r1, z0, z1 = 0, 80, -8, 60
-    for i, f in enumerate(("field_0240.npz", "field_0330.npz", "field_0530_wide.npz")):   # one snapshot in memory at a time
-        S = prep("X_L13_mC", f, 81.0, 61.0); pair(S)
+    for i, f in enumerate(TIMES):   # one snapshot in memory at a time
+        S = prep(MAIN, f, 81.0, 61.0); q = max(1, round(0.0625 / (S["F"]["z"][1] - S["F"]["z"][0]) * 24)); q2 = max(1, q // 4); pair(S)
         ax = ax_mm(13 + i * 43, 64, 38, r0, r1, z0, z1)
-        panel(ax, S, r0, r1, z0, z1, 24, 4.0, f"Drive X, {S['kk'] - ps.OFF:.0f} ns")
+        panel(ax, S, r0, r1, z0, z1, q, 4.0, f"{name}{S['kk'] - ps.OFF:.0f} ns")
         ax.set_xlabel("r (µm)", labelpad=1)
         if i == 0:
             ax.set_ylabel("z (µm)"); ps.panel_label(ax, "a", x=-0.32, y=1.03)
@@ -115,19 +136,33 @@ def main(argv=None):
             ax.add_patch(Rectangle((6, -4), 24, 20, fill=False, ec="#2bb58f", lw=0.7, ls="--", zorder=6))
             # (b) crown-rim magnification
             ax = ax_mm(13 + i * 43, 19, 38, 6, 30, -4, 16)
-            panel(ax, S, 6, 30, -4, 16, 6, 1.5, f"Drive X, rim, {S['kk'] - ps.OFF:.0f} ns", outside=False)
+            panel(ax, S, 6, 30, -4, 16, q2, 1.5, f"{name or ''}{'rim' if name else 'Rim'}, {S['kk'] - ps.OFF:.0f} ns", outside=False)
             ax.set_xlabel("r (µm)", labelpad=1)
             if i == 0:
                 ax.set_ylabel("z (µm)"); ps.panel_label(ax, "b", x=-0.32, y=1.05)
         del S
-    # (c) F at 302 ns, tall view for the axial jet
-    Fp = prep("F_L13_mC", "field_0330.npz", 41.0, 127.0); pair(Fp)
-    ax = ax_mm(146, 9, 26, 0, 40, -8, 126)
-    panel(ax, Fp, 0, 40, -8, 126, 24, 6.0, f"Drive F, {Fp['kk'] - ps.OFF:.0f} ns")
-    ax.set_xlabel("r (µm)", labelpad=1); ps.panel_label(ax, "c", x=-0.28, y=1.015)
+    if sp1:
+        ax = ax_mm(105, 19, 32, 0, 200, 0, 197.9)
+        with tarfile.open(SP1 / f"{MAIN}.tar.gz") as t:
+            names = {Path(n).name: n for n in t.getnames()}
+            for f, c in zip(TIMES, ("#9ecae1", "#4292c6", "#08306b")):
+                k = f[6:10]; A = np.loadtxt(io.StringIO(t.extractfile(names[f"pieces_{k}.dat"]).read().decode()), comments="#", ndmin=2)
+                A = A[A[:, 7] == 0]
+                ax.scatter(A[:, 3], A[:, 2], s=1.2 * A[:, 6] ** 2, fc=c, ec="k", lw=0.25, label=f"{int(k) - ps.OFF:.0f} ns", zorder=3)
+                NOTES.append(f"- {MAIN} {int(k) - ps.OFF:.0f} ns, panel c: {len(A)} detached pieces, highest centre {A[:, 2].max():.1f} µm at "
+                             f"r = {A[A[:, 2].argmax(), 3]:.1f} µm, farthest r = {A[:, 3].max():.1f} µm")
+        ax.set_xlim(0, 200); ax.set_ylim(0, 197.9); ax.set_title("Detached liquid", fontsize=6.8, loc="left", pad=2)
+        ax.legend(loc="upper left", handletextpad=0.2, borderpad=0.1); ax.set_xlabel("r (µm)", labelpad=1); ax.set_ylabel("z (µm)", labelpad=1); ps.panel_label(ax, "c", x=-0.3, y=1.05)
+    else:
+        # (c) F at 302 ns, tall view for the axial jet
+        Fp = prep("F_L13_mC", "field_0330.npz", 41.0, 127.0); pair(Fp)
+        ax = ax_mm(146, 9, 26, 0, 40, -8, 126)
+        panel(ax, Fp, 0, 40, -8, 126, 24, 6.0, f"Drive F, {Fp['kk'] - ps.OFF:.0f} ns")
+        ax.set_xlabel("r (µm)", labelpad=1); ps.panel_label(ax, "c", x=-0.28, y=1.015)
     # colour keys
-    c1 = fig.add_axes([102 * ps.MM / W, 46 * ps.MM / Hh, 34 * ps.MM / W, 2.2 * ps.MM / Hh])
-    c2 = fig.add_axes([102 * ps.MM / W, 31 * ps.MM / Hh, 34 * ps.MM / W, 2.2 * ps.MM / Hh])
+    kx, y1, y2 = (144, 74, 60) if sp1 else (102, 46, 31); kw = 26 if sp1 else 34
+    c1 = fig.add_axes([kx * ps.MM / W, y1 * ps.MM / Hh, kw * ps.MM / W, 2.2 * ps.MM / Hh])
+    c2 = fig.add_axes([kx * ps.MM / W, y2 * ps.MM / Hh, kw * ps.MM / W, 2.2 * ps.MM / Hh])
     cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=VN, cmap=LCM2), cax=c1, orientation="horizontal", extend="max")
     cb.set_ticks([0, 100, 200, 300]); cb.set_ticklabels(["0", "100", "200", "≥300"]); cb.set_label("Liquid speed (m/s)", labelpad=1)
     cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=PN, cmap=GCM), cax=c2, orientation="horizontal", extend="both")
@@ -142,6 +177,8 @@ def main(argv=None):
            "so the jet tip is undersampled in panel c.",
            "- Gas background: illustrative absolute it15 pressure shifted by D_P into the liquid frame; one-way (the gas does not see the liquid); "
            "white = no gas sample (incl. it15 ring-wall stencils). The planned face-drive panel (d) is not included in this draft."] + PAIR + NOTES
+    if sp1:
+        cap = ["Fig. 4 data notes, stepwise run (for the caption):"] + PAIR + NOTES
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     print("\n".join(cap))
     fig.savefig(a.out, dpi=400); fig.savefig(Path(a.out).with_suffix(".png"), dpi=300)
