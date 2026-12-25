@@ -2832,3 +2832,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 ## 2026-12-25 14:14 +08:00: copper data checked against the tables; model unchanged
 - docs/PARAM_CHECK_1225.md. Liquid heat capacity has a conversion slip (495, should be 517 J/(kg K)); solid heat capacity is up to 10% low near melting; room-temperature absorptance does not agree with the named source (0.021, table 0.027).
 - No register entry was changed and no run is repeated on this basis for now. To be stated in the SI; the effect is to be bounded before any claim about it.
+
+## 2026-12-25 18:15 +08:00: PARAM-1 read; the target result depends on the absorptance data
+- P1 to P4 had stopped at 14:5x on a text/bytes slip in the wrapper and were restarted at 17:43 with an added control P0v (amendment 1). Result in PREREG_v0.
+- The heat-capacity deviation is small (absorbed energy -1.6%). The tabulated optical data raise the energy absorbed by the target by 18% and the phase-explosion copper by 49 to 56% with the plume held as recorded. This is outside the limits used between coupling intervals and has to be stated in the SI.
+- The effect on the plume, the shock wave and the images is not known from this test. A coupled sensitivity run is being drafted and goes to review before any start. S4r stays the paper member and the register stays unchanged.
+- User, 2026-12-25: 109C stays on over the weekend of 26 and 27 December.
