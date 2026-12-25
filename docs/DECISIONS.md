@@ -2829,6 +2829,6 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - docs/SI_LEDGER.md (scripts/paper_si_tables.py) gives the energy and copper ledgers of the 14 runs with gas conduction. Largest closure error: gas energy 0.0017% of the absorbed energy, copper 0.0014%. The stage text said 0.001%; now 0.002%.
 - Lower evaporation by stepwise coupling: 34.0 to 45.6%, so "34-46%" instead of "34-45%" in all texts.
 
-## 2026-12-25 14:20 +08:00: copper data checked against the tables; model unchanged
+## 2026-12-25 14:14 +08:00: copper data checked against the tables; model unchanged
 - docs/PARAM_CHECK_1225.md. Liquid heat capacity has a conversion slip (495, should be 517 J/(kg K)); solid heat capacity is up to 10% low near melting; room-temperature absorptance does not agree with the named source (0.021, table 0.027).
 - No register entry was changed and no run is repeated on this basis for now. To be stated in the SI; the effect is to be bounded before any claim about it.
