@@ -126,7 +126,7 @@ def main(argv=None):
     # (a) X time series, identical view (r <= 80 um: the 202 ns export window)
     r0, r1, z0, z1 = 0, 80, -8, 60
     for i, f in enumerate(TIMES):   # one snapshot in memory at a time
-        S = prep(MAIN, f, 81.0, 61.0); q = max(1, round(0.0625 / (S["F"]["z"][1] - S["F"]["z"][0]) * 24)); q2 = max(1, q // 4); pair(S)
+        S = prep(MAIN, f, 81.0, 61.0); q = max(1, round(0.0625 / (S["F"]["z"][1] - S["F"]["z"][0]) * 24)); q2 = max(1, q // (2 if sp1 else 4)); pair(S)
         ax = ax_mm(13 + i * 43, 64, 38, r0, r1, z0, z1)
         panel(ax, S, r0, r1, z0, z1, q, 4.0, f"{name}{S['kk'] - ps.OFF:.0f} ns")
         ax.set_xlabel("r (µm)", labelpad=1)

@@ -54,7 +54,10 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, default=REPO / "results/PAPER_1228/fig5_spatter_height.pdf"); ap.add_argument("--set", choices=("it15", "sp1"), default="it15"); a = ap.parse_args(argv)
     sp1 = a.set == "sp1"
     runs = {f"{m} {lv}": SP1 / f"{m}_{lv}_mC.tar.gz" for m in ("S4r", "S5r") for lv in CELL if (SP1 / f"{m}_{lv}_mC.tar.gz").exists()} if sp1 else RUNS
+    LSTY = dict(ps.LS)
     members = list(dict.fromkeys(k.split()[0] for k in runs)); levels = [lv for lv in CELL if any(k.endswith(lv) for k in runs)]
+    if sp1:                                    # finest grid drawn solid, coarser ones broken
+        LSTY.update(dict(zip(levels[::-1], ("-", "--", ":"))))
     ps.apply()
     te, he = np.loadtxt(REPO / "data/exp/paper/spatter_top_fig4e1_px.csv", delimiter=",", skiprows=3).T
     W, H = 175.0, 102.0
@@ -65,9 +68,14 @@ def main(argv=None):
     met, end = {}, {}
     for lab, src in runs.items():
         sc, lv = lab.split(); L = log(src); t = L["t_ns"] - ps.OFF
-        st = dict(color=COLOR[sc], ls=ps.LS[lv], lw=1.1 if lv == levels[-1] else 0.8)
+        st = dict(color=COLOR[sc], ls=LSTY[lv], lw=1.1 if lv == levels[-1] else 0.8)
         axA.plot(t, L["H_conn_um"], **st)
-        axB.plot(t, np.where(L["H_um"] > L["H_conn_um"], L["H_um"], np.nan), **st)
+        det = np.where(L["H_um"] > L["H_conn_um"], L["H_um"], np.nan)
+        if sp1:                                # the record alternates between pieces: every 1 ns sample as a point
+            top = lv == levels[-1]
+            axB.plot(t, det, ls="none", marker="o", ms=0.9, mew=0, color=COLOR[sc] if top else tuple(1 - 0.45 * (1 - np.array(to_rgb(COLOR[sc])))), zorder=2 if top else 1)
+        else:
+            axB.plot(t, det, **st)
         met[lab] = plateau1(t, L["H_um"], te, he); end[lab] = t[-1]
         print(f"{lab}: log ends at {t[-1]:.0f} ns; " + ", ".join(f"{v:.1f}" for v in met[lab]))
     shade = lambda c, f: tuple(1 - f * (1 - np.array(to_rgb(c))))
@@ -85,8 +93,11 @@ def main(argv=None):
     axA.set_ylabel("Height above the surface (µm)")
     line = lambda **k: Line2D([], [], **k)
     axA.legend(handles=[line(color="k", marker="s", ms=3.2, ls="none", label="Experiment"), *[line(color=COLOR[m], label=NAME[m]) for m in members]]
-              + [line(color="0.35", ls=ps.LS[k], label=f"{CELL[k]} cells") for k in levels],
+              + [line(color="0.35", ls=LSTY[k], label=f"{CELL[k]} cells") for k in levels],
                loc="upper left", ncol=1, handlelength=2.2, labelspacing=0.3)
+    if sp1:
+        axB.legend(handles=[line(color=str(c), marker="o", ms=2.4, mew=0, ls="none", label=f"{CELL[k]} cells") for k, c in zip(levels[-2:], ("0.7", "0.2"))],
+                   loc="upper left", handletextpad=0.2)
     axC.legend(handles=[line(color=shade("k", 0.85 * f), label=f"{100 * float(q):.0f}%") for q, f in Q.items()], loc="upper left",
                title="Pixel coverage", title_fontsize=6.2, handlelength=1.6, labelspacing=0.3)
     for ax, s in zip((axA, axB, axC), "abc"):

@@ -7,15 +7,15 @@ Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/
 | 1 Framework | `fig1_framework` | `scripts/paper_fig1.py` |
 | 2 Plume against experiment | `fig2_plume_S4r` (earlier run: `fig2_plume`) | `scripts/paper_fig2.py` |
 | 3 Energy and copper paths | `fig3_attribution_S4W`, `fig3_attribution_S4W_outcomes.csv` (earlier run sets: `fig3_attribution`, `fig3_attribution_S4r`) | `scripts/paper_attribution.py` |
-| 4 Melt pool and spatter fields | `fig4_liquid_fields` | `scripts/paper_fig3.py` |
-| 5 Spatter height | `fig5_spatter_height`, `fig5_spatter_height_metrics.csv` | `scripts/paper_fig4.py` |
+| 4 Melt pool and spatter fields | `fig4_liquid_fields_S4r` (earlier: `fig4_liquid_fields`) | `scripts/paper_fig3.py` |
+| 5 Spatter height | `fig5_spatter_height_S4r`, `fig5_spatter_height_S4r_metrics.csv` (earlier: `fig5_spatter_height`) | `scripts/paper_fig4.py` |
 | S Coupling diagnostics | `figS_coupling` | `scripts/paper_fig5.py` |
 | S Plume comparison sheet | `plume_sheet_S5` (earlier run sets: `plume_sheet`, `plume_sheet_S4r`, `plume_sheet_S3W`, `plume_sheet_S4W`) | `scripts/paper_plume_sheet.py` |
 | Table S-interval Time-step comparison | in this file | `results/SYNC_1223/S*_pair.*` |
 
 **Time convention, all figures.** Times are on the experiment clock, solver time − 28 ns. The 28 ns offset was fitted to the high-fluence shock radii of Fig. 3d of the experimental paper. Agreement with those radii before 150 ns is therefore not an independent test. Cumulative quantities start at the solver start, 28 ns before the origin of the axis. "Experiment" is Chen et al., Laser Photonics Rev. 2025, 19, 2400388, at 105 J/cm².
 
-**Status of the plume runs.** Fig. 2 uses the run in which target and plume advance together at intervals of 0.00625 ns, with heat conduction in the gas. Against the run at 0.0125 ns, wall pressure differs by 0.099 (limit 0.10), transmission by 0.004 (0.05), ring impulse by 0.013 (0.10), vapour mass by 0.060 (0.10) and gas absorption by 0.019 (0.05). All five pass, wall pressure without margin. Against the finer run at 0.003125 ns the wall pressure differs by 0.127 and fails its limit; the other four pass (0.004, 0.017, 0.077, 0.027). A time-converged two-way calculation is therefore not claimed, and no extrapolated limit is given. Figs. 4 and 5 still use the wall pressure of an earlier run with a prescribed source. In that run the exchange is not converged (relative wall-pressure residual 0.457, limit 0.10; absorbed target energy −6.5%, limit 5%) and heat conduction in the gas was inactive because of a program defect. The captions of Figs. 4 and 5 must keep this statement until they are redrawn.
+**Status of the plume runs.** Fig. 2 uses the run in which target and plume advance together at intervals of 0.00625 ns, with heat conduction in the gas. Against the run at 0.0125 ns, wall pressure differs by 0.099 (limit 0.10), transmission by 0.004 (0.05), ring impulse by 0.013 (0.10), vapour mass by 0.060 (0.10) and gas absorption by 0.019 (0.05). All five pass, wall pressure without margin. Against the finer run at 0.003125 ns the wall pressure differs by 0.127 and fails its limit; the other four pass (0.004, 0.017, 0.077, 0.027). A time-converged two-way calculation is therefore not claimed, and no extrapolated limit is given. Figs. 4 and 5 use the surface pressure and melt history of the same run and of the finer one. Fig. S-coupling still uses an earlier run with a prescribed source, in which the exchange is not converged (relative wall-pressure residual 0.457, limit 0.10; absorbed target energy −6.5%, limit 5%) and heat conduction in the gas was inactive because of a program defect; so does panel d of Fig. 3.
 
 ---
 
@@ -24,7 +24,7 @@ Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/
 (b) The target model gives the copper vapour and its energy to the plume model and receives the surface pressure and the laser light that reaches the target. In the stepwise runs both models advance together and exchange these quantities at every coupling interval (finest: 0.00625 ns); in the runs with a prescribed source the exchange was iterated over whole runs. The plume state gives the simulated camera images and the pressure on the liquid. The melt history comes from the target model.
 (c) Exchange between the plume and the resolved liquid. Only the pressure on the liquid is applied. Heat to the liquid and copper evaporation are evaluated afterwards. The effect of the moving liquid surface on the gas is not included.
 
-Limitations: heat from the gas to the wall is not returned to the target. The spatter figures still use the pressure of the run with a prescribed source. The liquid returns no mass, energy or shape to the plume. The model is axisymmetric, so detached liquid off the axis is a ring; the spots in panel a are sections through rings.
+Limitations: heat from the gas to the wall is not returned to the target. The liquid returns no mass, energy or shape to the plume. The model is axisymmetric, so detached liquid off the axis is a ring; the spots in panel a are sections through rings.
 
 Sources: drawing only, no data.
 
@@ -99,37 +99,42 @@ Sources: `scripts/paper_hotcore.py`; fields of it15 (`results/T100`), C1 and S4r
 ---
 
 **Figure 4. Melt pool and spatter in the liquid model (radial sections).**
-(a) Drive X on the finest grid at 202, 302 and 502 ns, same view. Colour of the liquid: speed; outline: liquid fraction 0.5; arrows: velocity; grey: solid; blue background: gas pressure. (b) Enlargement of the rim (dashed boxes in a). (c) Drive F at 302 ns, taller view.
-
-The two drives represent the unconverged exchange between target and plume. X uses the surface pressure that was prescribed to the target model, F the pressure returned by the plume model. Both start from the same melt history. Neither is preferred.
+Liquid driven by the surface pressure and the melt history of the plume run of Fig. 2, cells of 0.125 µm. (a) 202, 302 and 502 ns, same view. Colour of the liquid: speed; outline: liquid fraction 0.5; arrows: velocity; grey: solid; blue background: gas pressure of the same plume run. (b) Enlargement of the rim (dashed boxes in a). (c) Centres of all detached pieces at the three times; the area of a symbol grows with the square of the volume-equivalent radius.
 
 Limitations:
-- The gas background is for orientation. The liquid does not act on the gas. The gas times are 199.5, 299.5 and 499.5 ns. White areas have no gas sample.
-- Some liquid lies outside the views: one region at 302 ns and three at 502 ns in panel a, 18 in panel c. At 502 ns the highest liquid is at 91 µm and r = 123 µm, outside the view.
-- In panel c the samples above z = 112 µm are coarser (0.5 µm). The plotted jet ends at 112 µm; the calculation gives 123.5 µm.
+- The liquid does not act on the gas; the gas background is for orientation. The gas times are 199.5, 299.5 and 499.5 ns. White areas near the axis are at or below 0.1 MPa or have no gas sample.
+- Some liquid lies outside the views of panel a: one region at 302 ns and seven at 502 ns. At 502 ns the highest piece is at 87 µm and r = 105 µm (panel c).
 - Detached liquid off the axis is a ring in this model. Break-up into droplets around the axis is not computed.
-- See also the run status above.
+- The heights are not converged with the grid (Fig. 5).
 
-Sources: `results/T114/trigger-c/vof/X_L13_mC` and `F_L13_mC` (`field_*.npz`), `results/T100/it15_snap_*.npz`.
+Sources: `fig4_liquid_fields_S4r`: `results/SP1_1225/S4r_L12_mC_fields`, `S4r_L12_mC.tar.gz`, `S4r_crater.txt`, `results/SYNC_1223/S4r/S4r_snap_*.npz` (PREREG SP-1). Earlier version with drives X and F: `fig4_liquid_fields`.
 
 ---
 
 **Figure 5. Spatter height against the experiment.**
-(a) Highest point of the liquid still connected to the melt pool. (b) Highest detached liquid of any size, drawn when it lies above the connected liquid; a detached piece below that height is not recorded. (c) Top that a camera would see: highest 2.5 µm pixel row with at least the stated liquid coverage along the line of sight, on the finest grid, every 10 ns. Squares: top of spatter digitised from Fig. 4e1. Colours: drives X and F as in Fig. 4. Line styles: size of the finest cells.
-(d) Measures of the highest liquid of any size, connected or detached: rise speed from a straight-line fit, root-mean-square difference from the experimental heights, slope and mean height at late times. Vertical lines: the same measure for the digitised experiment (288 m/s, −3 m/s, 161.5 µm). Filled symbols: finest grid. No symbol: the run does not cover the time window.
+(a) Highest point of the liquid still connected to the melt pool. (b) Highest detached liquid of any size, one point per 1 ns, drawn when it lies above the connected liquid; pale: coarser grid. The record alternates between separate pieces, which gives parallel branches. (c) Top that a camera would see: highest 2.5 µm pixel row with at least the stated liquid coverage along the line of sight, cells of 0.125 µm, every 10 ns. Squares: top of spatter digitised from Fig. 4e1. Colours: plume runs with coupling intervals of 0.00625 ns (the run of Fig. 2) and 0.003125 ns, each with its own surface pressure and melt history. Line styles: size of the finest cells.
+(d) Measures of the highest liquid of any size, connected or detached: rise speed from a straight-line fit, root-mean-square difference from the experimental heights, slope and mean height at late times. Vertical lines: the same measure for the digitised experiment (288 m/s, −3 m/s, 161.5 µm). Filled symbols: finest grid completed by both runs.
+
+| Highest liquid | 0.00625 ns, 0.25 µm | 0.00625 ns, 0.125 µm | 0.003125 ns, 0.25 µm | 0.003125 ns, 0.125 µm | Experiment |
+|---|---|---|---|---|---|
+| Rise speed, 130–446 ns (m/s) | 132 | 155 | 121 | 161 | 288 |
+| RMS difference, 90–645 ns (µm) | 51.7 | 44.9 | 56.7 | 44.2 | – |
+| Slope, 474–642 ns (m/s) | 131 | 87 | 74 | 88 | −3 |
+| Mean height, 474–642 ns (µm) | 72 | 85 | 66 | 88 | 161.5 |
+
+On the finer grid the two plume runs give the same measures within 1 to 4%. One step of the grid changes them by 13 to 34%, so for these measures the liquid grid is the larger numerical uncertainty shown here.
 
 Limitations:
-- The plateau at 160 µm is not reproduced. On the finest grid the late slope is 155 m/s for X and 348 m/s for F.
-- Limited visibility does not explain the plateau: no single coverage threshold makes the visible top stop rising in both drives.
-- For F the visible top follows the measured heights better than the highest liquid (difference 11–15 µm for 10–50% coverage, against 52 µm). This depends on turning each ring into droplets by an assumed break-up rule, and the camera threshold is unknown.
-- The heights for X still depend on the grid. On the coarsest grid the X curve switches between a high and a low piece.
-- The F run at 0.125 µm became unstable at 234 ns. Both runs on the finest grid are complete (772 ns).
+- The plateau at 160 µm is not reproduced. The computed top is about half as high and still rises at 87 and 88 m/s at late times.
+- The heights are not converged with the grid. A grid of 0.0625 µm is running and is shown only if both runs complete.
+- The two plume runs are not a bracket: their wall pressure differs by 0.127, above the limit of 0.10 (Table S-interval), and neither is preferred by agreement with the experiment.
+- For the earlier prescribed-source run the two drives of its unconverged exchange gave 183 and 482 m/s on a 0.0625 µm grid (`fig5_spatter_height`).
 - The experimental paper quotes 344 m/s for the rise; the fit to the digitised points gives 288 m/s. Reading uncertainty is about ±3 ns and ±2 µm.
-- The gas run that provides the pressure contains assumed droplets launched at 344 m/s, so the speed comparison is not fully independent of the experiment.
+- The plume run contains assumed droplets launched at 344 m/s, so the speed comparison is not fully independent of the experiment.
+- The visible top depends on turning each ring into droplets by an assumed break-up rule, and the camera threshold is unknown.
 - Evaporation of the liquid in the hot plume, the cause proposed by the experimental authors, is not included.
-- See also the run status above.
 
-Sources: `results/SPATTER_PLATEAU/data/{X,F}_L13_mC/*.tar.gz` (newest logs), `results/T104/vof/{X_L11_mC,X_mC,F_L11_mC,F_mC_crashed}/crown.log`, `results/SPATTER_PLATEAU/visible_top.csv`, `data/exp/paper/spatter_top_fig4e1_px.csv`. The measures in panel d are those of PREREG PLATEAU-1. The table also lists the earlier registered set (S-v0 A1, older digitisation).
+Sources: `fig5_spatter_height_S4r`: `results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar.gz`, `visible_top.csv`, `data/exp/paper/spatter_top_fig4e1_px.csv`. Measures: PREREG PLATEAU-1; run rules: PREREG SP-1. Earlier version with drives X and F: `fig5_spatter_height`; its caption is in the history of this file (f25de08a).
 
 ---
 
