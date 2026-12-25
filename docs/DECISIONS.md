@@ -2824,3 +2824,7 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - The user chose S4r for the main plume figure, knowing that it does not reach the image level of it15 (log-brightness RMS 0.489 against 0.314; 944 against 0 saturated pixels at 200 ns).
 - it15 appears only in the mechanism figure as the control without gas conduction. Its defects stay in the caption.
 - Still open: spatter in the text or the SI; journal.
+
+## 2026-12-25 13:13 +08:00: ledger tables; two roundings corrected
+- docs/SI_LEDGER.md (scripts/paper_si_tables.py) gives the energy and copper ledgers of the 14 runs with gas conduction. Largest closure error: gas energy 0.0017% of the absorbed energy, copper 0.0014%. The stage text said 0.001%; now 0.002%.
+- Lower evaporation by stepwise coupling: 34.0 to 45.6%, so "34-46%" instead of "34-45%" in all texts.

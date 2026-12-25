@@ -70,7 +70,7 @@ Each column of panels a–c is one computation. "Prescribed": the copper source 
 | Evaporation (ng) | 0.64 | 0.64 | 0.64 / 0.64 | 0.35 | 0.40 | 0.40 / 0.40 |
 | Copper left in gas (ng) | 1.46 | 1.43 | 1.45 / 1.47 | 0.86 | 1.36 | 1.33 / 1.34 |
 
-What the figure supports: gas conduction shortens the late glow (decay time 257 to 111 ns, experiment 182 ns); with the prescribed source the wall jump lengthens it again (160 and 132 ns), with stepwise coupling it shortens it (154 to 132 and 122 ns), so no statement on the effect of the jump on the late glow is made. Stepwise coupling lowers the evaporated copper by 34–45% at the five intervals computed. The mass from phase explosion still grows with every finer interval, so no statement on its change by the coupling is made.
+What the figure supports: gas conduction shortens the late glow (decay time 257 to 111 ns, experiment 182 ns); with the prescribed source the wall jump lengthens it again (160 and 132 ns), with stepwise coupling it shortens it (154 to 132 and 122 ns), so no statement on the effect of the jump on the late glow is made. Stepwise coupling lowers the evaporated copper by 34–46% at the five intervals computed. The mass from phase explosion still grows with every finer interval, so no statement on its change by the coupling is made.
 
 Limitations:
 - Panels a and b overlap and must not be added: panel b divides the gas share of panel a.
