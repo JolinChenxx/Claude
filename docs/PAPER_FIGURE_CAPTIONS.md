@@ -1,4 +1,4 @@
-# Paper figure captions — draft 4 (2026-12-24)
+# Paper figure captions — draft 5 (2026-12-25)
 
 Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/`. Run names and other internal codes appear only in the "Sources" lines, never on a figure.
 
