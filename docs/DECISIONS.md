@@ -2843,3 +2843,7 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - PARAM-2 (PREREG_v0, commit 08548cab): two coupled members T and L* with other copper data, after review 1225-E. Serial on 109C, about 5.3 h each, at most four runs.
 - The first control instruction (a run to 5 ns, byte-identical to S4r) could not be met: the handshake carries the full time grid. Restated before any solver start: a run with the 800 ns protocol, stopped after the budget row at 5.44 ns; all exchange records up to 5 ns and all budget rows up to there must equal S4r byte for byte. No rule of the registration changes.
 - GitHub login on the commander's machine restored by the user at 18:24; commits go to ws directly again.
+
+## 2026-12-25 22:45 +08:00: PARAM-2 T finished, rerun needed
+- T: 800 ns at about 22:33, ledgers pass, droplet mass 5.12% and radius 8.18% off (limit 5%). The registered rerun T_r2 was not started by the chain, because the close check failed on the key names of the input list (full paths instead of file names). All hashes agree. The commander's check of the launcher at 18:29 had missed this.
+- Repair and rerun as in PREREG_v0, PARAM-2 amendment 1. L* runs since 22:37 and is not touched.
