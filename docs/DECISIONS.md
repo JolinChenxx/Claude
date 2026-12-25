@@ -2838,3 +2838,8 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - The heat-capacity deviation is small (absorbed energy -1.6%). The tabulated optical data raise the energy absorbed by the target by 18% and the phase-explosion copper by 49 to 56% with the plume held as recorded. This is outside the limits used between coupling intervals and has to be stated in the SI.
 - The effect on the plume, the shock wave and the images is not known from this test. A coupled sensitivity run is being drafted and goes to review before any start. S4r stays the paper member and the register stays unchanged.
 - User, 2026-12-25: 109C stays on over the weekend of 26 and 27 December.
+
+## 2026-12-25 18:27 +08:00: PARAM-2 registered; control gate restated
+- PARAM-2 (PREREG_v0, commit 08548cab): two coupled members T and L* with other copper data, after review 1225-E. Serial on 109C, about 5.3 h each, at most four runs.
+- The first control instruction (a run to 5 ns, byte-identical to S4r) could not be met: the handshake carries the full time grid. Restated before any solver start: a run with the 800 ns protocol, stopped after the budget row at 5.44 ns; all exchange records up to 5 ns and all budget rows up to there must equal S4r byte for byte. No rule of the registration changes.
+- GitHub login on the commander's machine restored by the user at 18:24; commits go to ws directly again.
