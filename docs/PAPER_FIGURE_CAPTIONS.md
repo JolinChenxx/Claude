@@ -6,7 +6,7 @@ Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/
 |---|---|---|
 | 1 Framework | `fig1_framework` | `scripts/paper_fig1.py` |
 | 2 Plume against experiment | `fig2_plume_S4r` (earlier run: `fig2_plume`) | `scripts/paper_fig2.py` |
-| 3 Energy and copper paths | `fig3_attribution_S4r` (earlier run set: `fig3_attribution`), `fig3_attribution_outcomes.csv` | `scripts/paper_attribution.py` |
+| 3 Energy and copper paths | `fig3_attribution_S4W`, `fig3_attribution_S4W_outcomes.csv` (earlier run sets: `fig3_attribution`, `fig3_attribution_S4r`) | `scripts/paper_attribution.py` |
 | 4 Melt pool and spatter fields | `fig4_liquid_fields` | `scripts/paper_fig3.py` |
 | 5 Spatter height | `fig5_spatter_height`, `fig5_spatter_height_metrics.csv` | `scripts/paper_fig4.py` |
 | S Coupling diagnostics | `figS_coupling` | `scripts/paper_fig5.py` |
@@ -52,24 +52,24 @@ Sources: run S4r, fields `S4r_snap_*.npz`, frames, metrics and shock track in `r
 ---
 
 **Figure 3. Where the laser energy and the copper go, and what each physical process changes.**
-Each column of panels a–c is one computation. "Prescribed": the copper source was computed beforehand by the target model. "Stepwise": target and plume advance together and exchange pressure, transmitted light and copper at every interval (0.05 ns; 1/2: 0.025 ns; 1/8: 0.00625 ns). The 1/8 run uses droplet mass and size recalculated from a first run at the same interval; the 0.05 and 0.025 ns runs use the earlier droplet values. "Cond.": heat conduction in the gas is active. "Jump": temperature jump of the molecular air at the wall, for two accommodation coefficients (low 0.698, high 0.823); all columns except the first include conduction.
+Each column of panels a–c is one computation. "Prescribed": the copper source was computed beforehand by the target model. "Stepwise": target and plume advance together and exchange pressure, transmitted light and copper at every interval (0.05 ns; 1/8: 0.00625 ns). The 1/8 runs use droplet mass and size recalculated from a first run at the same interval; the 0.05 ns run uses the earlier droplet values. "Cond.": heat conduction in the gas is active. "Jump": temperature jump of the molecular air at the wall, for two accommodation coefficients (low 0.698, high 0.823); all columns except the first include conduction.
 (a) Cumulative incident laser energy, divided into absorption in the target, absorption in the gas and light not absorbed.
 (b) Energy supplied to the gas (absorbed laser light plus the net energy carried by copper vapour), divided into radiation, heat to the wall, kinetic energy and gain of internal energy.
 (c) Copper in the gas, the cumulative supply from phase explosion and evaporation, and the cumulative recondensation on the target. Evaporation is gross.
 (d) Liquid copper above the original surface in the two spatter calculations (solid), the detached part of it (dashed), and the droplets assumed in the gas run (dotted).
 (e) Outcomes beside the experiment (vertical line): shock radius at 327 ns, the digitised point nearest 300 ns; image widths at 300 ns; ratio of the camera signal at 730 and 300 ns; decay time over 300–630 ns.
 
-| At 800 ns solver time | Prescribed, no cond. | Prescribed, cond. | Jump, low / high | Stepwise 0.05 | 0.025 | 0.00625 ns |
+| At 800 ns solver time | Prescribed, no cond. | Prescribed, cond. | Prescribed, jump, low / high | Stepwise 0.05 ns | Stepwise 0.00625 ns | Stepwise 0.00625 ns, jump, low / high |
 |---|---|---|---|---|---|---|
-| Absorbed in gas (µJ of 393.6) | 176.7 | 182.1 | 182.1 / 182.1 | 193.5 | 190.7 | 181.7 |
-| Absorbed in target (µJ) | 28.9 | 28.1 | 28.1 / 28.1 | 27.5 | 28.3 | 30.5 |
-| Radiated (µJ) | 45.6 | 35.7 | 35.4 / 35.1 | 38.2 | 37.1 | 35.5 |
-| Heat to wall (µJ) | 40.6 | 62.4 | 59.3 / 58.8 | 71.4 | 68.2 | 65.0 |
-| Phase explosion (ng) | 1.23 | 1.23 | 1.23 / 1.23 | 0.95 | 1.07 | 1.33 |
-| Evaporation (ng) | 0.64 | 0.64 | 0.64 / 0.64 | 0.35 | 0.35 | 0.39 |
-| Copper left in gas (ng) | 1.46 | 1.43 | 1.45 / 1.47 | 0.86 | 1.05 | 1.36 |
+| Absorbed in gas (µJ of 393.6) | 176.7 | 182.1 | 182.1 / 182.1 | 193.5 | 181.7 | 181.7 / 181.7 |
+| Absorbed in target (µJ) | 28.9 | 28.1 | 28.1 / 28.1 | 27.5 | 30.5 | 30.5 / 30.5 |
+| Radiated (µJ) | 45.6 | 35.7 | 35.4 / 35.1 | 38.2 | 35.5 | 34.3 / 34.7 |
+| Heat to wall (µJ) | 40.6 | 62.4 | 59.3 / 58.8 | 71.4 | 64.9 | 62.3 / 63.3 |
+| Phase explosion (ng) | 1.23 | 1.23 | 1.23 / 1.23 | 0.95 | 1.33 | 1.33 / 1.33 |
+| Evaporation (ng) | 0.64 | 0.64 | 0.64 / 0.64 | 0.35 | 0.40 | 0.40 / 0.40 |
+| Copper left in gas (ng) | 1.46 | 1.43 | 1.45 / 1.47 | 0.86 | 1.36 | 1.33 / 1.34 |
 
-What the figure supports: gas conduction shortens the late glow (decay time 257 to 111 ns, experiment 182 ns); the wall jump and finer coupling lengthen it again (132–160 ns and 123, 129, 156 ns); stepwise coupling lowers the evaporated copper by 38–45% at every interval. The mass from phase explosion still grows with every finer interval, so no statement on its change by the coupling is made.
+What the figure supports: gas conduction shortens the late glow (decay time 257 to 111 ns, experiment 182 ns); with the prescribed source the wall jump lengthens it again (160 and 132 ns), with stepwise coupling it shortens it (154 to 132 and 122 ns), so no statement on the effect of the jump on the late glow is made. Stepwise coupling lowers the evaporated copper by 34–45% at the five intervals computed. The mass from phase explosion still grows with every finer interval, so no statement on its change by the coupling is made.
 
 Limitations:
 - Panels a and b overlap and must not be added: panel b divides the gas share of panel a.
@@ -81,7 +81,7 @@ Limitations:
 - The runs with conduction were built with a newer compiler than the first column.
 - All runs are too bright before 200 ns, the corrected ones more than the first (saturated pixels at 200 ns: 0 in the experiment and the first column, 950 in the finest stepwise run). The cause is not known.
 
-Sources: it15, C1, C1W-lo, C1W-hi, S1, S2, S4 (S0 and S3 to be added): `results/SYNC_1223/<run>/budget.csv`, `metrics_b_sa_high.csv`, `shock_track.csv`; it15 as in Fig. 2; `results/SPATTER_PLATEAU/data/*/` (panel d).
+Sources: it15, C1, C1W-lo, C1W-hi, S1, S4r, S4W-lo, S4W-hi (`fig3_attribution_S4W`); further intervals in Table S-interval: `results/SYNC_1223/<run>/budget.csv`, `metrics_b_sa_high.csv`, `shock_track.csv`; it15 as in Fig. 2; `results/SPATTER_PLATEAU/data/*/` (panel d).
 
 ---
 
