@@ -103,7 +103,7 @@ Liquid driven by the surface pressure and the melt history of the plume run of F
 
 Limitations:
 - The liquid does not act on the gas; the gas background is for orientation. The gas times are 199.5, 299.5 and 499.5 ns. White areas near the axis are at or below 0.1 MPa or have no gas sample.
-- Some liquid lies outside the views of panel a: one region at 302 ns and seven at 502 ns. At 502 ns the highest piece is at 87 µm and r = 105 µm (panel c).
+- Some liquid lies outside the views of panel a: one region at 302 ns and seven at 502 ns. At 502 ns the highest detached-piece centroid is at z = 86.5 µm and r = 104.5 µm (panel c). The highest cell with liquid fraction above 0.5 is at 77.9 µm.
 - Detached liquid off the axis is a ring in this model. Break-up into droplets around the axis is not computed.
 - The heights are not converged with the grid (Fig. 5).
 
@@ -112,7 +112,7 @@ Sources: `fig4_liquid_fields_S4r`: `results/SP1_1225/S4r_L12_mC_fields`, `S4r_L1
 ---
 
 **Figure 5. Spatter height against the experiment.**
-(a) Highest point of the liquid still connected to the melt pool. (b) Highest detached liquid of any size, one point per 1 ns, drawn when it lies above the connected liquid; pale: coarser grid. The record alternates between separate pieces, which gives parallel branches. (c) Top that a camera would see: highest 2.5 µm pixel row with at least the stated liquid coverage along the line of sight, cells of 0.125 µm, every 10 ns. Squares: top of spatter digitised from Fig. 4e1. Colours: plume runs with coupling intervals of 0.00625 ns (the run of Fig. 2) and 0.003125 ns, each with its own surface pressure and melt history. Line styles: size of the finest cells.
+(a) Highest point of the liquid still connected to the melt pool. (b) Highest detached liquid of any size, one point per 1 ns, drawn when it lies above the connected liquid; pale: coarser grid. The record alternates between separate pieces, which gives parallel branches. (c) Projected visible top under the assumed breakup and pixel-coverage rules: highest 2.5 µm pixel row with at least the stated liquid coverage along the line of sight, cells of 0.125 µm, every 10 ns. Squares: top of spatter digitised from Fig. 4e1. Colours: plume runs with coupling intervals of 0.00625 ns (the run of Fig. 2) and 0.003125 ns, each with its own surface pressure and melt history. Line styles: size of the finest cells.
 (d) Measures of the highest liquid of any size, connected or detached: rise speed from a straight-line fit, root-mean-square difference from the experimental heights, slope and mean height at late times. Vertical lines: the same measure for the digitised experiment (288 m/s, −3 m/s, 161.5 µm). Filled symbols: finest grid completed by both runs.
 
 | Highest liquid | 0.00625 ns, 0.25 µm | 0.00625 ns, 0.125 µm | 0.003125 ns, 0.25 µm | 0.003125 ns, 0.125 µm | Experiment |
@@ -122,7 +122,7 @@ Sources: `fig4_liquid_fields_S4r`: `results/SP1_1225/S4r_L12_mC_fields`, `S4r_L1
 | Slope, 474–642 ns (m/s) | 131 | 87 | 74 | 88 | −3 |
 | Mean height, 474–642 ns (µm) | 72 | 85 | 66 | 88 | 161.5 |
 
-On the finer grid the two plume runs give the same measures within 1 to 4%. One step of the grid changes them by 13 to 34%, so for these measures the liquid grid is the larger numerical uncertainty shown here.
+At 0.125 µm, the four measures differ by 1–4% between the two complete plume forcings. Refining the liquid grid from 0.25 to 0.125 µm changes them by 13–34% within each forcing. The grid change therefore produces the larger observed sensitivity for these measures. Neither comparison establishes an uncertainty bound.
 
 Limitations:
 - The plateau at 160 µm is not reproduced. The computed top is about half as high and still rises at 87 and 88 m/s at late times.
