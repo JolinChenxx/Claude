@@ -21,4 +21,13 @@ Effect on what the target model uses
   Measured values for liquid copper (Mattern 2023, docs/STATE.md) are 0.061 to 0.066, below both.
 - The two deviations act in opposite directions on heating. The effect on the plume and the crater has not been computed; an earlier test with absorptance 0.015 and 0.05 (T033 to T035) covers the absorptance range but was run with an earlier version of the model.
 
-Not yet checked: densities, thermal conductivities, surface tension, critical temperature, condensation coefficient, collision data.
+## Further checks (26 December 2026)
+
+| Quantity | Registered | Source read | Finding |
+|---|---|---|---|
+| Density, liquid copper at melting | 8000 kg/m3 | 7992 kg/m3 at 1356 K (Cahill & Kirshenbaum, J. Phys. Chem. 66 (1962), abstract, osti.gov/biblio/4812993) | +0.1%, within the stated 2%. The same abstract gives 6792 kg/m3 at 2855 K: the liquid model uses the melting value at all temperatures |
+| Polarizability, Cu | 6.89e-30 m3 | 46.5 +/- 0.5 a.u. = 6.89e-30 m3 (Schwerdtfeger & Nagle, as cited in arXiv 2410.01493, Table 3; the paper itself was not opened) | agrees |
+| Critical temperature | 7800 K, range 5000 to 8500 K | estimates from 5100 to 8900 K (survey in arXiv 2108.10391; its own simulation gives 5430 K); 8900 +/- 900 K (Cahill & Kirshenbaum) | value inside the spread; the upper end of the registered range is lower than the highest estimate. The cap temperature of the target (0.9 of it) carries this uncertainty |
+| Beam quality M2 | 1.5 | not needed | not used by any code (search of src, scripts, configs, pluto/lip). To be left out of the SI table |
+
+Still not checked against an original source: solid density, thermal conductivities, surface tension, condensation coefficient, hard-sphere diameters, and the electron-atom cross-sections of copper and air. The search found no recommended momentum-transfer cross-section for copper near 1 eV; the registered 1e-19 m2 (3e-20 to 3e-19) stays an order-of-magnitude value and has to be called that in the SI.
