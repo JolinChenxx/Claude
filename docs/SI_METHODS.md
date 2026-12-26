@@ -61,7 +61,7 @@ h=\frac{2\alpha}{2-\alpha}\sum_s 3k_B n_s\sqrt{\frac{k_BT_g}{2\pi m_s}},\qquad
 G=\frac{1}{\delta/\kappa_m+1/h}+\frac{\kappa-\kappa_m}{\delta}.
 $$
 
-The molecular sum uses number densities nₛ, masses mₛ and first-cell temperature before the wall update. Only those molecules incur the series resistance. The implicit energy update uses G times the updated gas-to-surface temperature difference with an energy limiter. The two α values, 0.698 and 0.823, refer to air on commercial copper at 243 and 77.4 K, respectively [REF NEEDED: Klett and Irey accommodation data and Lafferty compilation]. We use them for sensitivity. Their applicability to a hot copper–air mixture is uncertain.
+The molecular sum uses number densities nₛ, masses mₛ and first-cell temperature before the wall update. Only those molecules incur the series resistance. The implicit energy update uses G times the updated gas-to-surface temperature difference with an energy limiter. We took the air–copper accommodation coefficients measured by Klett and Irey [@KlettIrey] from Dayton’s chapter in Lafferty’s compilation [@Dayton]. For air on commercial copper, α was 0.698 at 243 K and 0.823 at 77.4 K. We used these values only for sensitivity tests because their applicability to a hot copper–air mixture is uncertain.
 
 ### 1.4 Exchange
 

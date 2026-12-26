@@ -3,10 +3,12 @@
 **Question.** Do the shock wave and the energy partition of the main run hold when the copper data are replaced and the plume responds?
 
 **Calculations.** Two calculations repeat the main case from 0 to 800 ns solver time with the same code, grid and exchange interval (0.00625 ns). The independent changes were to the copper data. We rebuilt droplet mass and radius from each first target solution and used the repeats for comparison.
-- *Tabulated data* using tabulated heat capacity, liquid heat capacity 516.9 J/(kg K), absorptivity at room temperature 0.0274, tabulated resistivity.
+- *Tabulated data* using tabulated heat capacity, liquid heat capacity 516.9 J/(kg K), absorptivity at room temperature 0.0274, resistivity based on Matula’s table and liquid fit.
 - *Low absorption* using absorptivity at room temperature 0.015, the lower end of the adopted range, and liquid resistivity reduced by an adopted 10%.
 
-The tabulated calculation uses solid heat capacities of 385, 416.7, 441.4, 480.3, 505.8 and 524.5 J kg⁻¹ K⁻¹ at 300, 600, 900, 1200, 1300 and 1357 K. The liquid value follows from 32.844 J mol⁻¹ K⁻¹ and 63.546 g mol⁻¹ [REF NEEDED: JANAF copper table]. Electrical resistivities at 293, 600, 900, 1200, 1357, 1357.01 and 2000 K are 1.678, 3.792, 6.041, 8.626, 10.16, 21.01 and 27.39 in units of 10⁻⁸ Ω m [REF NEEDED: tabulated copper resistivity]. Interpolation is piecewise linear. Above 2000 K the final resistivity segment is extrapolated. The main calculation uses an approximate solid curve, a liquid heat capacity of 495 J kg⁻¹ K⁻¹ and an adopted room-temperature absorptivity of 0.021.
+The tabulated calculation uses solid heat capacities of 385, 416.7, 441.4, 480.3, 505.8 and 524.5 J kg⁻¹ K⁻¹ at 300, 600, 900, 1200, 1300 and 1357 K. We interpolated the last solid value between 1300 and 1358 K in NIST-JANAF table Cu-001 [@JANAFcu]. Dividing the liquid heat capacity of 32.844 J mol⁻¹ K⁻¹ by the molar mass of 63.546 g mol⁻¹ gives 516.9 J kg⁻¹ K⁻¹. The main calculation used 470 J kg⁻¹ K⁻¹ at 1357 K and 495 J kg⁻¹ K⁻¹ in the liquid, respectively 10.4% and 4.2% below the JANAF values.
+
+Electrical resistivities at 293, 600, 900, 1200, 1357, 1357.01 and 2000 K are 1.678, 3.792, 6.041, 8.626, 10.16, 21.01 and 27.39 in units of 10⁻⁸ Ω m [@Matula]. We interpolated the solid value at 1357 K and placed the liquid value at 1357.01 K to represent the jump that Matula tabulates at 1357.6 K. The 2000 K value comes from extrapolating Matula’s Eq. (17) beyond the last tabulated point at 1700 K. The model interpolates linearly between the listed values and extends the last segment above 2000 K. The main calculation used an approximate resistivity curve ending at 26.7 × 10⁻⁸ Ω m at 2000 K and a room-temperature absorptivity of 0.021.
 
 For both data sets the first run missed the 5% limit (mass 5.1% and 7.5%, radius 8.2% and 9.7%) and was repeated once with the rebuilt values. The repeats agree to better than 0.04%.
 
