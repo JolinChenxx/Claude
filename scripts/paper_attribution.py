@@ -96,7 +96,7 @@ def main(argv=None):
     matplotlib.rcParams["hatch.linewidth"] = 0.4
     runs = pr.existing(a.runs, ("budget", "metrics", "shock"))
     if sp1:
-        labels = {"S4r": "Stepwise,\n0.00625 ns", "S4W-lo": "0.00625 ns\njump, low α",
+        labels = {"S1": "Stepwise,\n0.05 ns", "S4r": "Stepwise,\n0.00625 ns", "S4W-lo": "0.00625 ns\njump, low α",
                   "S4W-hi": "0.00625 ns\njump, high α"}
         for run in runs:
             run["short"] = labels.get(run["key"], run["short"])
