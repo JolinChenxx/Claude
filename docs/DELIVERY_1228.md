@@ -21,7 +21,7 @@
 | 内容 | 文件 | 状态 |
 |---|---|---|
 | 方法和局限性 | `docs/SI_METHODS.md`（第 1、2 节方法，第 3 节局限性） | 第 4 稿；0.0625 µm 飞溅算例的状态周一 10:00 更新 |
-| 参数表 | `docs/SI_PARAMETERS.md` | 已去掉没有用到的 21 项，留 69 项；26 项标为未核对，其中几项在核对原始来源 |
+| 参数表 | `docs/SI_PARAMETERS.md` | 已去掉没有用到的 21 项，留 69 项；21 项已对来源核过（见 `docs/PARAM_CHECK_1225.md`），15 项仍标为未核对：多数是模型写法，另有铜和空气的电子–原子截面、硬球直径、凝结系数等量级估计值 |
 | 铜数据敏感性 | `docs/SI_COPPER_DATA.md` | 完成 |
 | 时间步比较 | 图注文件中的 Table S-interval | 完成 |
 | 界面能量差 | `docs/SI_METHODS.md` 末尾 Table S-interface | 完成 |
