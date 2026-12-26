@@ -82,13 +82,15 @@ def main(argv=None):
     cx = fig.add_axes([0.775, 0.03, 0.22, 0.93]); cx.set_xlim(0, 1); cx.set_ylim(0, 1); cx.axis("off")
     box(cx, 0.08, 0.83, 0.84, 0.11, "Plasma plume", "#fde7c8", bold=True, fs=6.8)
     box(cx, 0.08, 0.36, 0.84, 0.11, "Liquid copper", "#f8d6b8", bold=True, fs=6.8)
-    rows = [("Pressure", "-", 1), ("Heat", (0, (4, 2)), 1), ("Evaporated copper", (0, (4, 2)), -1), ("Moving surface", (0, (1, 1.6)), -1)]
+    omitted = (0, (4, 2))
+    rows = [("Pressure", "-", 1), ("Heat", omitted, 1),
+            ("Evaporated copper", omitted, -1), ("Moving surface", omitted, -1)]
     for i, (txt, ls, d) in enumerate(rows):
         x = 0.17 + 0.22 * i; p = (x, 0.815), (x, 0.485)
         arrow(cx, *(p if d > 0 else p[::-1]), color="k" if i == 0 else "0.3", ls=ls, lw=1.5 if i == 0 else 1.0)
         cx.text(x + 0.035, 0.65, txt, rotation=90, fontsize=6.2, ha="left", va="center")
-    for i, (ls, txt) in enumerate((("-", "Applied"), ((0, (4, 2)), "Evaluated, not applied"), ((0, (1, 1.6)), "Not included"))):
-        y = 0.24 - 0.06 * i
+    for i, (ls, txt) in enumerate((("-", "Applied"), (omitted, "Not included"))):
+        y = 0.22 - 0.08 * i
         cx.plot([0.1, 0.26], [y, y], color="k" if i == 0 else "0.3", lw=1.5 if i == 0 else 1.0, ls=ls)
         cx.text(0.31, y, txt, fontsize=6.2, va="center")
     ps.panel_label(cx, "c", x=0.0, y=0.98)
