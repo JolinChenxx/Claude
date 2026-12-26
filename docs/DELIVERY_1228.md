@@ -11,7 +11,7 @@
 | 3b | 气体导热与变暗 | `fig_hotcore` | `fig_hotcore_volumes.csv`，`emission_by_temperature*.csv` | 图已定；放正文还是 SI 未定 |
 | 4 | 熔池和飞溅的物理场 | `fig4_liquid_fields_S4r` | `results/SP1_1225/S4r_L12_mC*` | 已定，0.125 µm 网格 |
 | 5 | 飞溅高度对实验 | `fig5_spatter_height_S4r` | `results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar.gz` | 已定，两档网格 |
-| 6 | 羽流、冲击波、飞溅合成总图 | `fig6_composite_S4r` | `results/SYNC_1223/S4r/`，`results/SP1_1225/` | PNG 已定，PDF 在做 |
+| 6 | 羽流、冲击波、飞溅合成总图 | `fig6_composite_S4r` | `results/SYNC_1223/S4r/`，`results/SP1_1225/` | 已定 |
 
 图注：`docs/PAPER_FIGURE_CAPTIONS.md`。
 
@@ -21,9 +21,9 @@
 | 内容 | 文件 | 状态 |
 |---|---|---|
 | 方法和局限性 | `docs/SI_METHODS.md`（第 1、2 节方法，第 3 节局限性） | 第 4 稿；0.0625 µm 飞溅算例的状态周一 10:00 更新 |
-| 参数表 | `docs/SI_PARAMETERS.md` | 在去掉没有用到的项，并标出未核对的项 |
+| 参数表 | `docs/SI_PARAMETERS.md` | 已去掉没有用到的 21 项，留 69 项；26 项标为未核对，其中几项在核对原始来源 |
 | 铜数据敏感性 | `docs/SI_COPPER_DATA.md` | 完成 |
-| 时间步比较 | 图注文件中的 Table S-interval | 完成；压力差分布的数字在复算 |
+| 时间步比较 | 图注文件中的 Table S-interval | 完成 |
 | 界面能量差 | `docs/SI_METHODS.md` 末尾 Table S-interface | 完成 |
 | 能量和铜的账目 | `docs/SI_LEDGER.md` | 完成 |
 | 全部算例的羽流图像 | `plume_sheet_S5` 等 | 完成 |

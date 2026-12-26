@@ -53,7 +53,7 @@ wavelength_laser,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/tables/build.
 D_beam_high,yes,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:62,High-fluence spot
 D_beam_low,no,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:62,High-fluence spot only
 gate_width,no,yes,no,scripts/render_it15_extra.py:58,Exact gate integration
-NA_objective,no,no,no,src/lipsim/image/camera.py:61,Blur uses supplied defocus and pixel scale without objective NA
+NA_objective,no,yes,no,src/lipsim/image/camera.py:64,Defocus disk radius = tan(asin(NA)) x defocus = 0.436 x defocus; written as a number in the code
 threshold_paper,no,yes,no,scripts/frames_to_metrics.py:25; src/lipsim/pipeline/metrics.py:22,Fixed threshold for camera-derived metrics
 target_purity,no,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/tables/build.py:145,"Pure copper model, no impurity fraction input"
 um_per_px_S4,no,yes,no,configs/imaging/v3_kz_C0.yaml:13; scripts/render_it15_extra.py:40,High-fluence pixel scale

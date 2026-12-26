@@ -69,6 +69,7 @@ Usage evidence: [param_use.csv](../results/PAPER_1228/param_use.csv).
 | `wavelength_laser` | 1.064e-06 | m | 0 | SI Table 1 | plume | yes |
 | `D_beam_high` | 2.2e-05 | m | unknown | SI Table 1 'beam waist radius' corrected to DIAMETER by the author (DECISIONS 2026-11-12); 1/e2 definition assumed (QUESTIONS B6) | plume | yes |
 | `gate_width` | 1e-08 | s | 0 | SI S2: intensifier gating time minimum 10 ns used for plume images | camera | yes |
+| `NA_objective` | 0.4 | 1 | 0 | SI S2: MY20X-824 M Plan Apo NIR 20x, NA 0.4 | camera | yes |
 | `threshold_paper` | 27.0 | gray | 0 | SI S2 step 1 (luminance threshold 27) | camera | yes |
 
 ## Independent measurements
