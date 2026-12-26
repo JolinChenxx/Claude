@@ -47,7 +47,7 @@ def main():
                 ax.contour(x, z["z_um"], T, [HOT], colors="#3fe0c5", linewidths=0.9)
             ax.set(xlim=(-330, 330), ylim=(0, 540), xticks=[-200, 0, 200], yticks=[0, 200, 400])
             if j == 0:
-                ax.set_title(f"{t - ps.OFF:.0f} ns", pad=2); ax.set_xticklabels([])
+                ax.set_title(f"{float(z['t_ns']) - ps.OFF:.1f} ns", pad=2); ax.set_xticklabels([])
             else:
                 ax.set_xlabel("x (µm)", labelpad=1)
             if i:
@@ -58,8 +58,13 @@ def main():
                     ps.panel_label(ax, "a", x=-19 / pw, y=1.0)
     cb = fig.colorbar(im, cax=mm(x0 + 4 * (pw + 1) + 0.5, H - 7 - 2 * ph - 1.2, 1.8, 2 * ph + 1.2), extend="max"); cb.set_label("Temperature (10$^3$ K)", labelpad=2)
 
-    rows = [dict(run=k, t_ns=t - ps.OFF, V_above_5000K_1e6um3=v[0], V_above_8000K_1e6um3=v[1])
-            for k in RUNS for t, f in sorted(files(RUNS[k][1]).items()) for v in [volumes(np.load(f))]]
+    rows = []
+    for k, (_, folder, _, _) in RUNS.items():
+        for _, path in sorted(files(folder).items()):
+            with np.load(path) as snapshot:
+                warm, hot = volumes(snapshot)
+                rows.append(dict(run=k, t_ns=float(snapshot["t_ns"]) - ps.OFF,
+                                 V_above_5000K_1e6um3=warm, V_above_8000K_1e6um3=hot))
     d = pd.DataFrame(rows); d.to_csv(a.out.with_name(a.out.stem + "_volumes.csv"), index=False)
     wl, hl, yl = 28.0, 36.0, 9.0
     axs = [mm(14 + i * (wl + 15.6), yl, wl, hl) for i in range(4)]

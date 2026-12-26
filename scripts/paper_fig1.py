@@ -67,7 +67,7 @@ def main(argv=None):
     arrow(bx, (0.30, 0.795), (0.30, 0.69)); arrow(bx, (0.56, 0.69), (0.56, 0.795))
     bx.text(0.27, 0.742, "copper vapour,\nvapour energy", fontsize=6, ha="right", va="center", color="0.3")
     bx.text(0.59, 0.742, "pressure, laser light\nreaching the target", fontsize=6, ha="left", va="center", color="0.3")
-    bx.text(0.43, 0.742, "every\nstep", fontsize=6, ha="center", va="center", color="0.3", style="italic")
+    bx.text(0.43, 0.742, "on\nrequest", fontsize=6, ha="center", va="center", color="0.3", style="italic")
     arrow(bx, (0.24, 0.52), (0.21, 0.425)); arrow(bx, (0.62, 0.52), (0.66, 0.425))
     bx.text(0.68, 0.474, "pressure", fontsize=6, ha="left", va="center", color="0.3")
     arrow(bx, (0.21, 0.255), (0.27, 0.16)); arrow(bx, (0.67, 0.255), (0.61, 0.16))
