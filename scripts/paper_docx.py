@@ -1,13 +1,19 @@
-"""Build the review drafts. Requires python-docx and bibtexparser (v2)."""
+"""Build the review drafts. Requires python-docx, bibtexparser (v2),
+latex2mathml and Office MML2OMML.XSL (override with MML2OMML_XSL)."""
 import argparse
+import os
 import re
+from functools import lru_cache
 from pathlib import Path
+
+from latex2mathml.converter import convert
+from lxml import etree
 
 import bibtexparser
 from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION_START
 from docx.enum.style import WD_STYLE_TYPE
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
@@ -21,7 +27,7 @@ MAIN = (
 )
 SHEETS = ("plume_sheet", "plume_sheet_S3W", "plume_sheet_S4r",
           "plume_sheet_S4W", "plume_sheet_S5", "plume_sheet_S5r")
-SUPPLEMENT = ("SI_METHODS", "SI_COMPARISONS", "SI_COPPER_DATA", "SI_PARAMETERS")
+SUPPLEMENT = ("SI_METHODS", "SI_COMPARISONS", "SI_COPPER_DATA", "SI_PARAMETERS", "SI_SOFTWARE")
 JOURNAL_ABBREVIATIONS = {
     "Laser & Photonics Reviews": "Laser Photonics Rev.",
     "Optics Letters": "Opt. Lett.",
@@ -41,8 +47,9 @@ JOURNAL_ABBREVIATIONS = {
 }
 KEY = r"\[@([\w-]+)\]"
 INLINE = re.compile(
+    r"\$[^$]+\$|πw|T꜀|(?<!\w)(?:[EwLxTGMRhrzω]|[αδκχℓτνρε])(?=[^\w]|$)|"
     rf"(?:{KEY}\s*)+|\*\*[^*]+\*\*|(?<!\w)\*[^*]+\*|\x60[^\x60]+\x60|"
-    r"\[[^\[\]\n]+\](?:\([^)]+\))?|REF NEEDED|σ[xz]|T꜀|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+"
+    r"\[[^\[\]\n]+\](?:\([^)]+\))?|REF NEEDED|σ[xz]|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+"
 )
 PLACEHOLDER = re.compile(
     r"\[(?:Authors|Affiliations|REF NEEDED[^\]]*|Persistent identifier[^\]]*|"
@@ -65,7 +72,7 @@ def read(name):
 
 def blocks(source):
     """Keep paragraph boundaries, display equations, and Markdown tables."""
-    lines = source.splitlines()
+    lines = re.sub(r"<!--.*?-->", "", source, flags=re.S).splitlines()
     i = 0
     while i < len(lines):
         line = lines[i].strip()
@@ -95,48 +102,28 @@ def blocks(source):
             yield "p", " ".join(parts)
 
 
+@lru_cache(maxsize=1)
+def math_transform():
+    path = os.environ.get("MML2OMML_XSL", r"C:\Program Files\Microsoft Office\root\Office16\MML2OMML.XSL")
+    return etree.XSLT(etree.parse(path))
+
+
 def equation_runs(paragraph, tex):
-    """Convert the sources' small TeX subset to centered Word runs."""
-    tex = tex.replace(r"\left", "").replace(r"\right", "").replace(r"\qquad", "\n")
-    tex = tex.replace(r"\tfrac12", "½").replace(r"\ ", " ").replace("-", "−")
-    tex = re.sub(r"\\mathrm\{([a-z]+)\}|\\rm\s+([a-z]+)", lambda m: m[1] or m[2], tex)
-    for name, glyph in (("rho", "ρ"), ("star", "⋆"), ("exp", "exp"), ("alpha", "α"),
-                        ("pi", "π"), ("delta", "δ"), ("kappa", "κ"), ("sum", "∑")):
-        tex = re.sub(rf"\\{name}(?![A-Za-z])", glyph, tex)
-
-    def group(s):
-        if not s.startswith("{"):
-            return s[0], s[1:]
-        depth = 1
-        for i, ch in enumerate(s[1:], 1):
-            depth += (ch == "{") - (ch == "}")
-            if not depth:
-                return s[1:i], s[i+1:]
-        raise ValueError(s)
-
-    def emit(s, sub=False, sup=False):
-        while s:
-            if s.startswith(r"\frac"):
-                a, s = group(s[5:])
-                b, s = group(s)
-                emit("(" + a + ")/(" + b + ")", sub, sup)
-                continue
-            if s.startswith(r"\sqrt"):
-                a, s = group(s[5:])
-                emit("√(" + a + ")", sub, sup)
-                continue
-            ch, s = s[0], s[1:]
-            if ch in "_^":
-                value, s = group(s)
-                emit(value, ch == "_", ch == "^")
-                continue
-            if ch == "\\":
-                raise ValueError(f"Unsupported equation command: {ch + s}")
-            run = paragraph.add_run(ch)
-            run.font.subscript = sub
-            run.font.superscript = sup
-
-    emit(tex.replace(",\n\n", ",\n"))
+    """Embed editable Office Math, including stacked fractions and radicals."""
+    # Office drops MathML mspace nodes. Separate adjacent relations explicitly.
+    if r"\qquad" in tex:
+        for i, part in enumerate(tex.split(r"\qquad")):
+            if i:
+                paragraph.add_run("\u2003\u2003")
+            equation_runs(paragraph, part)
+        return
+    mathml = etree.fromstring(convert(tex.strip()))
+    omml = math_transform()(mathml).getroot()
+    if omml.tag != qn("m:oMath"):
+        raise ValueError(f"Failed to convert {tex}")
+    if any(not len(n.find(qn("m:e"))) for n in omml.iter(qn("m:nary"))):
+        raise ValueError(f"Group the summand in braces: {tex}")
+    paragraph._p.append(omml)
 
 
 def bib_text(text):
@@ -159,7 +146,8 @@ def author_names(text):
 
 
 class Draft:
-    def __init__(self, bib, date):
+    def __init__(self, bib, date, supplement=False):
+        self.supplement = supplement
         self.doc = Document()
         self.bib = bib
         self.cited = {}
@@ -174,18 +162,22 @@ class Draft:
             if style.type in (WD_STYLE_TYPE.PARAGRAPH, WD_STYLE_TYPE.CHARACTER):
                 style.font.name = "Times New Roman"
                 style.font.color.rgb = RGBColor(0, 0, 0)
-                style.font.size = Pt(11)
+                style.font.size = Pt(10.5 if supplement else 11)
                 fonts = style.element.get_or_add_rPr().rFonts
                 for attr in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
                     fonts.attrib.pop(qn("w:" + attr), None)
         normal = self.doc.styles["Normal"].paragraph_format
-        normal.line_spacing = 1.5
-        normal.space_after = Pt(6)
+        normal.line_spacing = 1.12 if supplement else 1.36
+        normal.space_after = Pt(5 if supplement else 6)
+        normal.widow_control = True
         for name, size in (("Title", 18), ("Heading 1", 14), ("Heading 2", 12), ("Heading 3", 11)):
             style = self.doc.styles[name]
             style.font.size = Pt(size)
             style.font.bold = True
             style.paragraph_format.keep_with_next = True
+            style.paragraph_format.space_before = Pt(8)
+            style.paragraph_format.space_after = Pt(5)
+            style.paragraph_format.line_spacing = 1.05
         title = self.doc.styles["Title"].paragraph_format
         title.alignment = WD_ALIGN_PARAGRAPH.CENTER
         title.line_spacing = 1.15
@@ -205,9 +197,11 @@ class Draft:
         width, height = (29.7, 21) if self.landscape else (21, 29.7)
         section.page_width = Cm(width)
         section.page_height = Cm(height)
-        section.left_margin = section.right_margin = Cm(2.5)
-        section.top_margin = section.bottom_margin = Cm(2.5)
+        section.left_margin = section.right_margin = Cm(2 if self.supplement else 2.5)
+        section.top_margin = section.bottom_margin = Cm(2 if self.supplement else 2.5)
         section.header_distance = section.footer_distance = Cm(1.25)
+        if self.supplement:
+            return
         num = section._sectPr.find(qn("w:lnNumType"))
         if num is None:
             section._sectPr.insert_element_before(
@@ -220,6 +214,12 @@ class Draft:
             self.landscape = landscape
             section = self.doc.add_section(WD_SECTION_START.NEW_PAGE)
             self.set_geometry(section)
+            if landscape:
+                section._sectPr.insert_element_before(element("vAlign", val="center"), "w:docGrid")
+            else:
+                align = section._sectPr.find(qn("w:vAlign"))
+                if align is not None:
+                    section._sectPr.remove(align)
 
     def inline(self, p, text, bold=False, italic=False):
         def run(value, **formatting):
@@ -241,20 +241,24 @@ class Draft:
                     number = self.cited.setdefault(key, len(self.cited) + 1)
                     if number not in ns:
                         ns.append(number)
-                run("[" + ", ".join(map(str, ns)) + "]" + value[len(value.rstrip()):])
+                run("[" + ", ".join(map(str, sorted(ns))) + "]" + value[len(value.rstrip()):])
             elif value.startswith("**"):
                 self.inline(p, value[2:-2], bold=True, italic=italic)
             elif value.startswith("*"):
                 self.inline(p, value[1:-1], bold=bold, italic=True)
             elif value.startswith("`"):
                 run(value[1:-1])
+            elif value.startswith("$"):
+                equation_runs(p, value[1:-1])
             elif value in ("σx", "σz", "T꜀"):
-                run(value[0])
-                run(value[1].replace("꜀", "c"), subscript=True)
+                run(value[0], italic=True)
+                run(value[1].replace("꜀", "c"), subscript=True, italic=value[0] == "σ")
             elif value.translate(SUPERSCRIPT) != value:
                 run(value.translate(SUPERSCRIPT), superscript=True)
             elif PLACEHOLDER.fullmatch(value) or value == "REF NEEDED":
                 run(value, highlight_color=WD_COLOR_INDEX.YELLOW)
+            elif len(value) == 1 or value == "πw":
+                run(value, italic=True)
             else:
                 run(value)
             pos = m.end()
@@ -273,7 +277,8 @@ class Draft:
         fmt.space_before = Pt(0)
         fmt.space_after = Pt(0)
         fmt.keep_with_next = True
-        pic = p.add_run().add_picture(str(ART / (name + ".png")), width=Cm(16))
+        width = 23.8 if self.landscape else (14.25 if label == "Figure 5" else 16)
+        pic = p.add_run().add_picture(str(ART / (name + ".png")), width=Cm(width))
         pic._inline.docPr.set("name", label)
         pic._inline.docPr.set("descr", label)
         pic._inline.graphic.graphicData.pic.nvPicPr.cNvPr.set("name", label)
@@ -290,11 +295,45 @@ class Draft:
         table = self.doc.add_table(rows=0, cols=n)
         table.style = "Table Grid"
         table.autofit = False
-        width = 24.7 if self.landscape else 16
-        if headers[:3] == ["Name", "Value", "Unit"] and headers[-3:] == ["Source", "Used in", "Checked"]:
-            weights = (3.55, 6.0, 1.55, 4.2, 6.15, 1.65, 1.6)
-        else:
-            weights = [max(1, min(3.5, max(len(r[j]) for r in rows) / 9)) for j in range(n)]
+        width = 17 if self.supplement else 16
+        # Allocate space by column meaning rather than the length of TeX strings.
+        layouts = {
+            "Target history": (3, 4.7, 3, 3.7, 1.6),
+            "Item": (3.6, 13.4),
+            "Difference (limit)": (4.2, 3, 3, 3.4, 3.4),
+            "Intervals (ns)": (4, 1.4, 2.1, 1.8, 2, 2.5, 3.2),
+            "Exchange interval": (3.6, 2.4, 2.8, 3.3, 2, 2.9),
+            "Droplets": (3.3, 2.1, 1.6, 1.6, 1.8, 1.8, 1.6, 1.6, 1.6),
+            "σz": (3.3, 1.4, 1.4, 2, 2, 1, 2, 1.7, 2.2),
+            "Incident": (3.3, 2, 1.6, 1.7, 2, 1.8, 2, 2.6),
+            "Copper": (3.3, 2.4, 3.3, 3, 2.6, 2.4),
+            "Phase explosion": (3.1, 2.2, 2.5, 2.7, 2, 2.4, 2.1),
+            "Ratio": (1.4, 2.7, 1.5, 1.8, 1.9, 2, 2, 1.8, 1.9),
+            "Marker": (3.5, 1.6, 2.4, 1.9, 1.9, 1.9, 1.9, 1.9),
+            "t₁": (2.5, 1.65, 1.65, 1.25, 1.25, 1.25, 1.25, 1.48, 1.49, 1.5, 1.4),
+            "Main": (6.2, 2.2, 2.4, 3, 3.2),
+            "Symbol": (4.1, 1.6, 3.6, 2, 4.3, 1.4),
+            "Component": (5, 4.5, 7.5),
+        }
+        weights = layouts.get(headers[0], layouts.get(headers[1], (1,) * n))
+        if len(weights) != n:
+            raise ValueError(headers)
+        props = table._tbl.tblPr
+        margins = element("tblCellMar")
+        for side in ("left", "right"):
+            margins.append(element(side, w=55, type="dxa"))
+        props.append(margins)
+        borders = element("tblBorders")
+        for side in ("top", "bottom", "insideH", "left", "right", "insideV"):
+            rule = "single" if side in ("top", "bottom", "insideH") else "nil"
+            borders.append(element(side, val=rule, sz=4, color="A9B8C2"))
+        props.append(borders)
+        size = 9.5 if n < 7 else 9
+        padding = 1.8 if n < 7 else 1.45
+        if n == 11:
+            padding = 2.6
+        elif len(rows) == 16:
+            padding = 2.4
         widths = [Cm(width * w / sum(weights)) for w in weights]
         for col, cw in zip(table.columns, widths):
             col.width = cw
@@ -306,40 +345,55 @@ class Draft:
                 pr.append(element("tblHeader"))
             for cell, value, cw in zip(row.cells, values, widths):
                 cell.width = cw
+                cell.vertical_alignment = 1
+                if not i or i % 2 == 0:
+                    cell._tc.get_or_add_tcPr().append(element("shd", fill="DAE5EC" if not i else "F3F6F8"))
                 p = cell.paragraphs[0]
-                p.paragraph_format.line_spacing = 1.05
-                p.paragraph_format.space_after = Pt(1 if n >= 10 else 1.4)
-                p.paragraph_format.space_before = Pt(1 if n >= 10 else 1.4)
-                p.paragraph_format.keep_with_next = i == 0
-                self.inline(p, value, bold=i == 0)
+                fmt = p.paragraph_format
+                fmt.line_spacing = 1
+                fmt.space_before = fmt.space_after = Pt(padding)
+                fmt.keep_with_next = i < len(rows) - 1
+                p._p.get_or_add_pPr().append(element("wordWrap", val=1))
+                self.inline(p, value, bold=i == 0, italic=i == 0 and value == "N")
                 for run in p.runs:
-                    run.font.size = Pt(10 if self.landscape else 10.5)
+                    run.font.size = Pt(size)
+        space = self.doc.add_paragraph().paragraph_format
+        space.line_spacing = Pt(6)
+        space.space_before = space.space_after = Pt(0)
 
-    def render(self, source, first_refs=None, force_landscape=False, title_level=1):
+    def render(self, source, first_refs=None, title_level=1):
         items = list(blocks(source))
         for i, (kind, value) in enumerate(items):
-            # Include the heading or table introduction on the landscape page.
-            upcoming = items[i+1:i+3]
-            wide = self.landscape and kind == "table"
-            for k, v in [(kind, value), *upcoming]:
-                if k == "table":
-                    wide = wide or len(v[0]) >= 7
-                    break
-            if kind != "table" or not self.landscape:
-                self.orient(force_landscape or wide)
+            following = items[i + 1][0] if i + 1 < len(items) else ""
             if kind.startswith("h"):
                 level = int(kind[1:]) + title_level - 1
-                self.paragraph(value, "Title" if level == 1 else f"Heading {min(level - 1, 3)}")
+                heading = self.paragraph(value, "Title" if level == 1 else f"Heading {min(level - 1, 3)}")
+                if value.startswith(("Table S9.", "Table S10.", "1.5 Camera", "2. Liquid model")):
+                    heading.paragraph_format.page_break_before = True
             elif kind == "table":
                 self.table(value)
             elif kind == "equation":
                 p = self.doc.add_paragraph()
-                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                p.paragraph_format.keep_together = True
-                equation_runs(p, value)
+                fmt = p.paragraph_format
+                fmt.keep_together = True
+                if self.supplement:
+                    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    equation_runs(p, value)
+                else:
+                    fmt.tab_stops.add_tab_stop(Cm(8), WD_TAB_ALIGNMENT.CENTER)
+                    fmt.tab_stops.add_tab_stop(Cm(15.9), WD_TAB_ALIGNMENT.RIGHT)
+                    p.add_run("\t")
+                    equation_runs(p, value)
+                    p.add_run("\t(1)")
             else:
-                p = self.paragraph(value)
-                if i + 1 < len(items) and items[i+1][0] == "table":
+                style = None
+                if value.startswith("- "):
+                    style, value = "List Bullet", value[2:]
+                elif match := re.match(r"^\d+\. (.+)", value):
+                    style, value = "List Number", match[1]
+                p = self.paragraph(value, style)
+                if following in ("table", "equation") or value.startswith("**Table "):
+                    p.paragraph_format.keep_together = True
                     p.paragraph_format.keep_with_next = True
                 if first_refs:
                     first_refs(value)
@@ -354,7 +408,8 @@ class Draft:
             fmt.left_indent = Cm(.7)
             fmt.first_line_indent = Cm(-.7)
             fmt.keep_together = True
-            fmt.space_after = Pt(3)
+            fmt.space_after = Pt(4)
+            fmt.line_spacing = 1.05
             p.add_run(f"[{index}] ")
             if "author" in fields:
                 p.add_run(author_names(fields["author"]) + ", ")
@@ -390,16 +445,24 @@ def main():
     credit = next(p for p in main_caps.split("\n\n") if p.startswith("Experimental frames"))
     captions[2].append(credit)
     delivery = read("DELIVERY_1228.md")
-    if not all(f"`{stem}`" in delivery for stem in (*MAIN, *SHEETS, "figS_coupling")):
+    if not all(f"`{stem}`" in delivery for stem in (*MAIN, *SHEETS)):
         raise ValueError("Figure list disagrees with DELIVERY_1228.md")
 
     paper = Draft(bib, args.date)
     seen = set()
 
+    # Float large figure/caption blocks to a nearby paragraph boundary.
+    anchors = {2: "The melt history", 3: "To locate the loss of light",
+               4: "With bulk conduction and no temperature jump",
+               6: "Panel (d) uses"}
+    pending = set()
+
     def first_refs(p):
         for match in FIGURE.finditer(p):
             index = int(match[1])
-            if index not in seen:
+            pending.add(index)
+        for index in sorted(pending - seen):
+            if index not in anchors or p.startswith(anchors[index]):
                 seen.add(index)
                 paper.figure(MAIN[index-1], captions[index], f"Figure {index}")
 
@@ -409,20 +472,19 @@ def main():
     paper.references()
     paper.doc.save(args.out_dir / f"manuscript_draft_{args.stamp}.docx")
 
-    si = Draft(bib, args.date)
+    si = Draft(bib, args.date, supplement=True)
     si.paragraph("Supplementary material", "Title")
     for name in SUPPLEMENT:
-        si.orient(name in ("SI_COMPARISONS", "SI_PARAMETERS"))
-        si.render(read(f"{name}.md"), force_landscape=si.landscape, title_level=2)
-    si.orient(False)
+        si.render(read(f"{name}.md"), title_level=2)
+    summary, credit, *items = si_caps.strip().split("\n\n")
     si.paragraph("Supplementary figures", "Heading 1")
-    coupling, sheet_text = si_caps.strip().split("\n\n", 1)
-    summary, items, credit, interval = sheet_text.split("\n\n", 3)
-    si.figure("figS_coupling", [coupling], "Figure S-coupling")
-    for index, (name, item) in enumerate(zip(SHEETS, items.splitlines(), strict=True), 1):
-        si.figure(name, [summary, item, credit], f"Figure S-sheet {index}")
+    si.paragraph(summary)
+    si.paragraph(credit)
     si.orient(True)
-    si.render(interval, force_landscape=True)
+    for index, (name, item) in enumerate(zip(SHEETS, items, strict=True), 1):
+        if not item.startswith(f"**Figure S{index}."):
+            raise ValueError(item)
+        si.figure(name, [item], f"Figure S{index}")
     si.references()
     si.doc.save(args.out_dir / f"supplement_draft_{args.stamp}.docx")
 

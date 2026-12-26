@@ -1,16 +1,16 @@
 # Supplementary comparison tables
 
-All delays are experimental times in ns. We added 28 ns to sample solver time except in Table S2. A dash indicates an inapplicable entry. Zero is a reported value. The observations are digitizations of the high-fluence series of Chen et al. [@DATA]. The first 14 calculations in Table S1 have functioning bulk conduction. The defective build retained wall heat transfer. Each stepwise row is identified by exchange interval in ns and wall condition. Low and high denote α = 0.698 and 0.823. Unmarked intervals and the plain prescribed case have no jump. The main case uses 0.00625 ns without a jump.
+All delays are experimental times in ns. We added 28 ns to sample solver time except in Table S6. A dash indicates an inapplicable entry. Zero is a reported value. The observations are digitizations of the high-fluence series of Chen et al. [@DATA]. The first 14 calculations in Table S5 have functioning bulk conduction. The defective build retained wall heat transfer. Each stepwise row is identified by exchange interval in ns and wall condition. Low and high denote α = 0.698 and 0.823. Fixed denotes a prescribed source. Rows without low or high have no jump. The main case uses 0.00625 ns without a jump.
 
-## Table S1. Shock, emission and budgets by case
+## Table S5. Shock, emission and budgets by case
 
 **(a) Axial front.** Each pair gives the rms log ratio and rms difference in µm for all 21 markers, the first six and the last 15. R is the radius at 327.4 ns in µm. The original droplet inputs were replaced once for the three shortest interval families.
 
 | Case | Droplets | All log | All µm | Early log | Early µm | Late log | Late µm | R |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Prescribed | original | 0.0993 | 16.82 | 0.1840 | 28.56 | 0.0163 | 8.34 | 505.75 |
-| Prescribed low | original | 0.1003 | 18.97 | 0.1840 | 28.57 | 0.0232 | 13.31 | 521.47 |
-| Prescribed high | original | 0.1000 | 18.54 | 0.1840 | 28.57 | 0.0216 | 12.44 | 521.47 |
+| Fixed | original | 0.0993 | 16.82 | 0.1840 | 28.56 | 0.0163 | 8.34 | 505.75 |
+| Fixed low | original | 0.1003 | 18.97 | 0.1840 | 28.57 | 0.0232 | 13.31 | 521.47 |
+| Fixed high | original | 0.1000 | 18.54 | 0.1840 | 28.57 | 0.0216 | 12.44 | 521.47 |
 | 0.05 | original | 0.1046 | 20.28 | 0.1913 | 29.96 | 0.0259 | 14.71 | 521.47 |
 | 0.025 | original | 0.1012 | 18.50 | 0.1864 | 28.89 | 0.0208 | 12.06 | 521.47 |
 | 0.0125 | rebuilt | 0.0939 | 16.59 | 0.1730 | 25.80 | 0.0194 | 10.91 | 521.47 |
@@ -25,13 +25,13 @@ All delays are experimental times in ns. We added 28 ns to sample solver time ex
 | Defective | original | 0.0962 | 17.02 | 0.1774 | 26.77 | 0.0194 | 10.91 | 521.47 |
 | Measured | – | – | – | – | – | – | – | 509.30 |
 
-**(b) Gated images.** Widths are in µm at 300 ns. Ratios use processed signals at the stated delays. N counts pixels at level 250 or higher at 200 ns. The decay time τ uses 300–630 ns. The final column gives the rms logarithmic error of L normalized at 300 ns on 26 common positive nonreference delays.
+**(b) Gated images.** Widths are in µm at 300 ns. Ratios use processed signals at the stated delays. $N$ counts pixels at level 250 or higher at 200 ns. The decay time τ uses 300–630 ns. The final column gives the rms logarithmic error of L normalized at 300 ns on 26 common positive nonreference delays.
 
 | Case | σz | σx | 200/450 | 250/450 | N | 730/300 | τ (ns) | Log error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Prescribed | 117.70 | 144.48 | 8.595 | 6.244 | 800 | 0.00538 | 111.5 | 0.6594 |
-| Prescribed low | 116.39 | 152.20 | 6.622 | 5.018 | 576 | 0.06581 | 159.5 | 0.4088 |
-| Prescribed high | 116.23 | 155.06 | 9.384 | 6.849 | 942 | 0.03858 | 132.1 | 0.5934 |
+| Fixed | 117.70 | 144.48 | 8.595 | 6.244 | 800 | 0.00538 | 111.5 | 0.6594 |
+| Fixed low | 116.39 | 152.20 | 6.622 | 5.018 | 576 | 0.06581 | 159.5 | 0.4088 |
+| Fixed high | 116.23 | 155.06 | 9.384 | 6.849 | 942 | 0.03858 | 132.1 | 0.5934 |
 | 0.05 | 118.78 | 138.49 | 6.636 | 5.560 | 472 | 0.01470 | 123.0 | 0.5516 |
 | 0.025 | 115.61 | 144.49 | 6.794 | 5.085 | 568 | 0.03370 | 128.9 | 0.5129 |
 | 0.0125 | 118.02 | 139.95 | 7.077 | 5.534 | 632 | 0.02169 | 130.2 | 0.5197 |
@@ -50,9 +50,9 @@ All delays are experimental times in ns. We added 28 ns to sample solver time ex
 
 | Case | Incident | Gas | Target | Escaped | Gas % | Target % | Escaped % |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Prescribed | 393.613 | 182.092 | 28.140 | 183.381 | 46.262 | 7.149 | 46.589 |
-| Prescribed low | 393.597 | 182.096 | 28.140 | 183.361 | 46.265 | 7.149 | 46.586 |
-| Prescribed high | 393.599 | 182.105 | 28.139 | 183.355 | 46.267 | 7.149 | 46.584 |
+| Fixed | 393.613 | 182.092 | 28.140 | 183.381 | 46.262 | 7.149 | 46.589 |
+| Fixed low | 393.597 | 182.096 | 28.140 | 183.361 | 46.265 | 7.149 | 46.586 |
+| Fixed high | 393.599 | 182.105 | 28.139 | 183.355 | 46.267 | 7.149 | 46.584 |
 | 0.05 | 393.612 | 193.451 | 27.481 | 172.680 | 49.148 | 6.982 | 43.871 |
 | 0.025 | 393.611 | 190.730 | 28.342 | 174.539 | 48.456 | 7.201 | 44.343 |
 | 0.0125 | 393.611 | 185.182 | 29.715 | 178.713 | 47.047 | 7.549 | 45.404 |
@@ -70,9 +70,9 @@ All delays are experimental times in ns. We added 28 ns to sample solver time ex
 
 | Case | Copper | Internal gain | Kinetic gain | Radiation | Wall heat |
 | --- | --- | --- | --- | --- | --- |
-| Prescribed | 2.242 | 76.492 | 9.782 | 35.679 | 62.383 |
-| Prescribed low | 2.148 | 79.486 | 10.075 | 35.355 | 59.330 |
-| Prescribed high | 2.182 | 80.258 | 10.196 | 35.068 | 58.768 |
+| Fixed | 2.242 | 76.492 | 9.782 | 35.679 | 62.383 |
+| Fixed low | 2.148 | 79.486 | 10.075 | 35.355 | 59.330 |
+| Fixed high | 2.182 | 80.258 | 10.196 | 35.068 | 58.768 |
 | 0.05 | 0.697 | 75.020 | 9.581 | 38.161 | 71.388 |
 | 0.025 | 1.434 | 77.289 | 9.577 | 37.057 | 68.242 |
 | 0.0125 | 2.390 | 73.425 | 9.470 | 36.127 | 68.551 |
@@ -90,9 +90,9 @@ All delays are experimental times in ns. We added 28 ns to sample solver time ex
 
 | Case | Phase explosion | Gross evaporation | Recondensed | Net source | Gas inventory | Airborne |
 | --- | --- | --- | --- | --- | --- | --- |
-| Prescribed | 1.22767 | 0.63923 | 0.44212 | 1.42478 | 1.42477 | 5.43049 |
-| Prescribed low | 1.22767 | 0.63954 | 0.42076 | 1.44645 | 1.44644 | 5.43014 |
-| Prescribed high | 1.22767 | 0.63927 | 0.40093 | 1.46601 | 1.46599 | 5.43035 |
+| Fixed | 1.22767 | 0.63923 | 0.44212 | 1.42478 | 1.42477 | 5.43049 |
+| Fixed low | 1.22767 | 0.63954 | 0.42076 | 1.44645 | 1.44644 | 5.43014 |
+| Fixed high | 1.22767 | 0.63927 | 0.40093 | 1.46601 | 1.46599 | 5.43035 |
 | 0.05 | 0.94679 | 0.34782 | 0.43630 | 0.85831 | 0.85829 | 5.42938 |
 | 0.025 | 1.07484 | 0.35068 | 0.37887 | 1.04666 | 1.04665 | 5.42991 |
 | 0.0125 | 1.24079 | 0.37749 | 0.44544 | 1.17284 | 1.17283 | 5.44519 |
@@ -106,55 +106,28 @@ All delays are experimental times in ns. We added 28 ns to sample solver time ex
 | 0.003125 high | 1.44215 | 0.42072 | 0.33340 | 1.52946 | 1.52946 | 5.44559 |
 | Defective | 1.22767 | 0.63564 | 0.40193 | 1.46138 | 1.46137 | 5.42634 |
 
-## Table S2. Timing sensitivity of the main shock trajectory
+## Table S6. Timing sensitivity of the main shock trajectory
 
-Each offset in ns is added to the measured delay. Error columns and marker groups follow Table S1(a). The inherited offset remains 28 ns.
+We show offsets every 4 ns, including 28 ns, and the additional offsets of 22, 23 and 33 ns. The data archive contains all 41 offsets. Each offset in ns is added to the measured delay. Error columns and marker groups follow Table S5(a). The inherited offset remains 28 ns.
 
 | Offset | All log | All µm | Early log | Early µm | Late log | Late µm |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0.7183 | 36.12 | 1.3428 | 62.80 | 0.0337 | 15.78 |
-| 1 | 0.5845 | 34.35 | 1.0923 | 59.23 | 0.0336 | 15.76 |
-| 2 | 0.4918 | 32.64 | 0.9185 | 55.76 | 0.0336 | 15.76 |
-| 3 | 0.4291 | 31.00 | 0.8012 | 52.61 | 0.0325 | 15.42 |
 | 4 | 0.3800 | 29.22 | 0.7094 | 49.37 | 0.0306 | 14.83 |
-| 5 | 0.3384 | 27.34 | 0.6314 | 46.21 | 0.0286 | 13.87 |
-| 6 | 0.3042 | 25.77 | 0.5674 | 43.38 | 0.0277 | 13.30 |
-| 7 | 0.2735 | 24.36 | 0.5098 | 40.63 | 0.0271 | 13.06 |
 | 8 | 0.2473 | 22.97 | 0.4608 | 37.99 | 0.0263 | 12.71 |
-| 9 | 0.2242 | 21.73 | 0.4174 | 35.46 | 0.0259 | 12.56 |
-| 10 | 0.2029 | 20.43 | 0.3775 | 33.04 | 0.0250 | 12.16 |
-| 11 | 0.1831 | 18.98 | 0.3407 | 30.86 | 0.0229 | 11.10 |
 | 12 | 0.1649 | 17.70 | 0.3066 | 28.82 | 0.0213 | 10.30 |
-| 13 | 0.1479 | 16.47 | 0.2750 | 26.80 | 0.0192 | 9.61 |
-| 14 | 0.1315 | 14.96 | 0.2446 | 24.32 | 0.0168 | 8.76 |
-| 15 | 0.1168 | 13.67 | 0.2172 | 22.10 | 0.0150 | 8.14 |
 | 16 | 0.1038 | 12.40 | 0.1931 | 20.41 | 0.0134 | 6.98 |
-| 17 | 0.0926 | 11.42 | 0.1722 | 19.17 | 0.0119 | 5.98 |
-| 18 | 0.0838 | 11.05 | 0.1557 | 18.22 | 0.0121 | 6.18 |
-| 19 | 0.0770 | 10.79 | 0.1427 | 17.53 | 0.0124 | 6.34 |
 | 20 | 0.0723 | 10.72 | 0.1338 | 17.35 | 0.0124 | 6.36 |
-| 21 | 0.0700 | 10.93 | 0.1294 | 17.61 | 0.0130 | 6.57 |
 | 22 | 0.0696 | 11.41 | 0.1281 | 18.19 | 0.0144 | 7.07 |
 | 23 | 0.0702 | 12.07 | 0.1290 | 18.70 | 0.0155 | 8.01 |
 | 24 | 0.0724 | 12.82 | 0.1327 | 19.38 | 0.0168 | 8.95 |
-| 25 | 0.0762 | 13.15 | 0.1400 | 20.52 | 0.0166 | 8.59 |
-| 26 | 0.0817 | 13.93 | 0.1507 | 22.28 | 0.0163 | 8.56 |
-| 27 | 0.0878 | 14.96 | 0.1620 | 24.09 | 0.0169 | 9.01 |
 | 28 | 0.0937 | 16.04 | 0.1730 | 25.80 | 0.0180 | 9.69 |
-| 29 | 0.0998 | 17.13 | 0.1842 | 27.43 | 0.0189 | 10.49 |
-| 30 | 0.1060 | 18.12 | 0.1960 | 29.19 | 0.0194 | 10.91 |
-| 31 | 0.1124 | 19.05 | 0.2081 | 31.19 | 0.0194 | 10.91 |
 | 32 | 0.1197 | 20.20 | 0.2218 | 33.63 | 0.0194 | 10.91 |
 | 33 | 0.1275 | 21.33 | 0.2366 | 35.97 | 0.0194 | 10.92 |
-| 34 | 0.1354 | 22.46 | 0.2512 | 38.04 | 0.0202 | 11.28 |
-| 35 | 0.1424 | 23.80 | 0.2638 | 39.83 | 0.0232 | 12.58 |
 | 36 | 0.1492 | 25.32 | 0.2759 | 41.90 | 0.0267 | 13.97 |
-| 37 | 0.1560 | 26.83 | 0.2881 | 44.01 | 0.0300 | 15.26 |
-| 38 | 0.1612 | 27.63 | 0.2978 | 45.64 | 0.0302 | 15.34 |
-| 39 | 0.1661 | 28.45 | 0.3071 | 47.37 | 0.0302 | 15.34 |
 | 40 | 0.1716 | 29.43 | 0.3174 | 49.42 | 0.0302 | 15.34 |
 
-## Table S3. Sensitivity to the pressure threshold and spatial interpolation
+## Table S7. Sensitivity to the pressure threshold and spatial interpolation
 
 The pressure ratio refers to the far-field pressure. Center uses the outermost qualifying cell center. Linear locates the crossing toward the next outward center. Wall counts markers with only the wall cell above threshold in either bracketing field. All scores retain all 21 markers, including the failed detection at 2.0.
 
@@ -171,9 +144,9 @@ The pressure ratio refers to the far-field pressure. Center uses the outermost q
 | 2.0 | center | 1 | 1.9021 | 165.85 | 0.1657 | 24.25 | 2.2481 | 195.64 |
 | 2.0 | linear | 1 | 1.8258 | 165.70 | 0.1751 | 26.52 | 2.1575 | 195.34 |
 
-## Table S4. Axial radius at each measured delay
+## Table S8. Axial radius at selected delays
 
-Radii in µm at the thresholds of Table S3. Both measurements at 25.2 ns are retained. At 756.1 ns the 2.0 column gives a near-wall position in both panels because the outer front was lost.
+Radii in µm for the pressure ratios of Table S7. The selection includes the early discrepancies, the two markers bracketing the split, the 327.4 ns comparison and the last marker. The data archive contains all 21 markers for both position rules. Both measurements at 25.2 ns are retained. At 756.1 ns the 2.0 column gives a near-wall position in both panels because the outer front was lost.
 
 **(a) Cell center.**
 
@@ -182,23 +155,9 @@ Radii in µm at the thresholds of Table S3. Both measurements at 25.2 ns are ret
 | 1 | 25.2 | 86.5 | 113.697 | 113.697 | 113.697 | 113.697 | 112.219 |
 | 2 | 25.2 | 114.1 | 113.697 | 113.697 | 113.697 | 113.697 | 112.219 |
 | 3 | 51 | 137.7 | 186.347 | 186.347 | 184.778 | 184.778 | 184.778 |
-| 4 | 69.4 | 224.2 | 226.325 | 226.115 | 226.115 | 226.115 | 226.115 |
-| 5 | 87.8 | 238 | 265.396 | 265.396 | 265.396 | 265.396 | 263.161 |
 | 6 | 124.7 | 314.7 | 327.005 | 326.241 | 326.241 | 326.241 | 318.078 |
 | 7 | 175.1 | 387.4 | 386.828 | 386.828 | 386.828 | 386.828 | 378.478 |
-| 8 | 210.7 | 405.1 | 422.324 | 422.324 | 422.324 | 415.992 | 410.069 |
-| 9 | 225.4 | 422.8 | 435.023 | 435.023 | 435.023 | 435.023 | 422.324 |
-| 10 | 267.2 | 470 | 475.943 | 475.943 | 463.049 | 461.815 | 461.815 |
 | 11 | 327.4 | 509.3 | 521.467 | 521.467 | 508.302 | 505.750 | 505.750 |
-| 12 | 367.9 | 542.8 | 543.943 | 537.753 | 537.753 | 537.753 | 527.441 |
-| 13 | 386.4 | 548.7 | 554.628 | 554.628 | 554.628 | 550.631 | 537.753 |
-| 14 | 444.1 | 584.1 | 590.232 | 590.232 | 590.232 | 587.403 | 572.114 |
-| 15 | 472.4 | 601.8 | 609.006 | 609.006 | 609.006 | 590.232 | 590.232 |
-| 16 | 539.9 | 645 | 648.617 | 648.617 | 648.617 | 628.460 | 628.460 |
-| 17 | 557.1 | 649 | 669.503 | 648.617 | 648.617 | 648.617 | 628.460 |
-| 18 | 643.1 | 692.2 | 713.571 | 701.183 | 691.145 | 691.145 | 669.503 |
-| 19 | 688.6 | 725.7 | 736.807 | 736.807 | 713.571 | 713.571 | 691.145 |
-| 20 | 738.9 | 741.4 | 760.885 | 760.885 | 736.807 | 736.807 | 713.571 |
 | 21 | 756.1 | 755.2 | 760.885 | 760.885 | 760.885 | 736.807 | 0.125 |
 
 **(b) Interpolated pressure crossing.**
@@ -208,26 +167,12 @@ Radii in µm at the thresholds of Table S3. Both measurements at 25.2 ns are ret
 | 1 | 25.2 | 86.5 | 114.975 | 114.702 | 114.429 | 113.883 | 113.646 |
 | 2 | 25.2 | 114.1 | 114.975 | 114.702 | 114.429 | 113.883 | 113.646 |
 | 3 | 51 | 137.7 | 189.633 | 188.681 | 188.382 | 187.974 | 186.952 |
-| 4 | 69.4 | 224.2 | 231.712 | 231.517 | 231.322 | 230.934 | 229.963 |
-| 5 | 87.8 | 238 | 272.108 | 271.580 | 271.052 | 269.996 | 267.875 |
 | 6 | 124.7 | 314.7 | 334.539 | 333.158 | 331.820 | 329.144 | 326.131 |
 | 7 | 175.1 | 387.4 | 396.835 | 395.273 | 393.711 | 390.587 | 386.554 |
-| 8 | 210.7 | 405.1 | 433.108 | 430.995 | 428.882 | 424.801 | 420.743 |
-| 9 | 225.4 | 422.8 | 446.561 | 444.672 | 442.783 | 439.005 | 433.719 |
-| 10 | 267.2 | 470 | 483.878 | 477.039 | 475.377 | 473.668 | 469.624 |
 | 11 | 327.4 | 509.3 | 530.826 | 523.651 | 520.723 | 518.390 | 512.623 |
-| 12 | 367.9 | 542.8 | 554.627 | 552.427 | 550.510 | 546.674 | 537.329 |
-| 13 | 386.4 | 548.7 | 569.783 | 566.529 | 563.274 | 556.805 | 548.460 |
-| 14 | 444.1 | 584.1 | 606.467 | 602.742 | 599.017 | 591.682 | 582.051 |
-| 15 | 472.4 | 601.8 | 624.875 | 620.204 | 615.534 | 607.874 | 598.239 |
-| 16 | 539.9 | 645 | 665.608 | 660.292 | 654.976 | 646.627 | 634.090 |
-| 17 | 557.1 | 649 | 674.360 | 667.322 | 664.281 | 658.200 | 641.833 |
-| 18 | 643.1 | 692.2 | 726.000 | 714.464 | 710.181 | 702.987 | 680.001 |
-| 19 | 688.6 | 725.7 | 750.877 | 739.545 | 733.763 | 725.674 | 697.285 |
-| 20 | 738.9 | 741.4 | 777.332 | 767.009 | 759.039 | 749.873 | 713.830 |
 | 21 | 756.1 | 755.2 | 783.065 | 776.506 | 769.946 | 757.572 | 0.178 |
 
-## Table S5. Instantaneous optically thin band power
+## Table S9. Instantaneous optically thin band power
 
 Powers in mW sr⁻¹ in the 498–522 nm band. Hot includes T at or above the threshold. Subscripts 1 and 2 refer to the indicated field delays. Loss is first minus second, so negative values denote brightening. The last column gives 100 times hot loss divided by net loss. The defective comparator is excluded from the eight-case range.
 
@@ -235,7 +180,7 @@ Powers in mW sr⁻¹ in the 498–522 nm band. Hot includes T at or above the th
 
 | Case | t₁ | t₂ | Hot₁ | Cool₁ | Hot₂ | Cool₂ | Hot loss | Cool loss | Net loss | Hot % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Prescribed | 199.4872 | 329.4823 | 18.290 | 0.322 | 5.771 | 0.714 | 12.518 | −0.392 | 12.126 | 103.23 |
+| Fixed | 199.4872 | 329.4823 | 18.290 | 0.322 | 5.771 | 0.714 | 12.518 | −0.392 | 12.126 | 103.23 |
 | 0.0125 | 199.4834 | 329.4855 | 17.665 | 0.291 | 6.476 | 0.618 | 11.189 | −0.327 | 10.862 | 103.01 |
 | 0.00625 high | 199.4853 | 329.4867 | 18.050 | 0.296 | 5.089 | 0.716 | 12.961 | −0.421 | 12.541 | 103.35 |
 | 0.00625 low | 199.4833 | 329.4968 | 18.473 | 0.303 | 4.884 | 0.646 | 13.589 | −0.343 | 13.247 | 102.59 |
@@ -249,7 +194,7 @@ Powers in mW sr⁻¹ in the 498–522 nm band. Hot includes T at or above the th
 
 | Case | t₁ | t₂ | Hot₁ | Cool₁ | Hot₂ | Cool₂ | Hot loss | Cool loss | Net loss | Hot % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Prescribed | 199.4872 | 329.4823 | 16.997 | 1.615 | 2.715 | 3.770 | 14.282 | −2.155 | 12.126 | 117.77 |
+| Fixed | 199.4872 | 329.4823 | 16.997 | 1.615 | 2.715 | 3.770 | 14.282 | −2.155 | 12.126 | 117.77 |
 | 0.0125 | 199.4834 | 329.4855 | 16.660 | 1.296 | 3.695 | 3.399 | 12.965 | −2.103 | 10.862 | 119.36 |
 | 0.00625 high | 199.4853 | 329.4867 | 16.788 | 1.558 | 2.195 | 3.610 | 14.593 | −2.052 | 12.541 | 116.36 |
 | 0.00625 low | 199.4833 | 329.4968 | 17.397 | 1.379 | 1.891 | 3.639 | 15.507 | −2.260 | 13.247 | 117.06 |
@@ -259,11 +204,11 @@ Powers in mW sr⁻¹ in the 498–522 nm band. Hot includes T at or above the th
 | 0.003125 | 199.4954 | 329.4995 | 15.829 | 1.564 | 0.865 | 4.579 | 14.964 | −3.014 | 11.949 | 125.23 |
 | Defective | 199.4886 | 329.491 | 12.464 | 1.501 | 6.269 | 1.455 | 6.195 | 0.046 | 6.241 | 99.26 |
 
-**Threshold 10000 K**
+**Threshold 10 000 K**
 
 | Case | t₁ | t₂ | Hot₁ | Cool₁ | Hot₂ | Cool₂ | Hot loss | Cool loss | Net loss | Hot % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Prescribed | 199.4872 | 329.4823 | 8.748 | 9.863 | 0.019 | 6.467 | 8.730 | 3.397 | 12.126 | 71.99 |
+| Fixed | 199.4872 | 329.4823 | 8.748 | 9.863 | 0.019 | 6.467 | 8.730 | 3.397 | 12.126 | 71.99 |
 | 0.0125 | 199.4834 | 329.4855 | 10.502 | 7.454 | 0.022 | 7.072 | 10.480 | 0.382 | 10.862 | 96.49 |
 | 0.00625 high | 199.4853 | 329.4867 | 10.277 | 8.069 | 0.000 | 5.805 | 10.277 | 2.264 | 12.541 | 81.95 |
 | 0.00625 low | 199.4833 | 329.4968 | 9.728 | 9.049 | 0.000 | 5.530 | 9.728 | 3.519 | 13.247 | 73.44 |
@@ -273,7 +218,7 @@ Powers in mW sr⁻¹ in the 498–522 nm band. Hot includes T at or above the th
 | 0.003125 | 199.4954 | 329.4995 | 7.042 | 10.352 | 0.009 | 5.435 | 7.033 | 4.916 | 11.949 | 58.86 |
 | Defective | 199.4886 | 329.491 | 8.301 | 5.664 | 2.584 | 5.140 | 5.717 | 0.524 | 6.241 | 91.61 |
 
-## Table S6. Geometric top and measured edge
+## Table S10. Geometric top and measured edge
 
 Pairs give native and matched sampling. Native fits use 317 rise and 169 late model outputs. Matched fits use the 12 rise and four late measurements. Rise (130–446 ns) and late slope (474–642 ns) are in m s⁻¹. The late mean and rms difference over 17 markers at 90–645 ns are in µm. The measured row gives a single fit in each window.
 
@@ -285,44 +230,13 @@ Pairs give native and matched sampling. Native fits use 317 rise and 169 late mo
 | 0.003125 | 0.25 | 120.56 / 122.82 | 73.90 / −33.91 | 66.48 / 63.13 | 56.65 |
 | Measured | – | 288.02 | −3.27 | 161.50 | – |
 
-## Table S7. Projected visible top
+## Table S11. Projected visible top
 
-Medians over 20 realizations in µm for 2.5 µm pixels. Coverage is the minimum covered area fraction. Each mean includes all 17 medians from 482 to 642 ns, including zeros. The two panels show successive delays in the same window.
+Mean visible heights in µm for each minimum pixel coverage. Each entry averages 17 medians at 10 ns intervals from 482 to 642 ns, including zeros. Each median uses 20 azimuthal realizations and 2.5 µm pixels. The data archive contains the individual medians.
 
-| Exchange (ns) | Cell (µm) | Coverage | Mean | 482 | 492 | 502 | 512 | 522 | 532 | 542 | 552 | 562 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.00625 | 0.125 | 0.05 | 95.29 | 85 | 87.5 | 87.5 | 90 | 90 | 92.5 | 92.5 | 95 | 95 |
-| 0.00625 | 0.125 | 0.1 | 89.12 | 77.5 | 77.5 | 80 | 80 | 80 | 82.5 | 92.5 | 95 | 95 |
-| 0.00625 | 0.125 | 0.25 | 55.74 | 47.5 | 50 | 50 | 45 | 52.5 | 52.5 | 55 | 55 | 57.5 |
-| 0.00625 | 0.125 | 0.5 | 48.97 | 42.5 | 42.5 | 42.5 | 45 | 45 | 47.5 | 47.5 | 47.5 | 47.5 |
-| 0.003125 | 0.125 | 0.05 | 105.88 | 90 | 92.5 | 95 | 97.5 | 97.5 | 100 | 102.5 | 105 | 105 |
-| 0.003125 | 0.125 | 0.1 | 88.16 | 77.5 | 77.5 | 80 | 80 | 82.5 | 91.25 | 82.5 | 105 | 85 |
-| 0.003125 | 0.125 | 0.25 | 60.00 | 77.5 | 47.5 | 50 | 80 | 52.5 | 52.5 | 55 | 55 | 57.5 |
-| 0.003125 | 0.125 | 0.5 | 50.00 | 42.5 | 42.5 | 45 | 45 | 45 | 47.5 | 47.5 | 50 | 50 |
-| 0.00625 | 0.25 | 0.05 | 90.00 | 77.5 | 80 | 80 | 82.5 | 82.5 | 85 | 87.5 | 87.5 | 90 |
-| 0.00625 | 0.25 | 0.1 | 89.85 | 77.5 | 80 | 80 | 82.5 | 82.5 | 85 | 87.5 | 87.5 | 90 |
-| 0.00625 | 0.25 | 0.25 | 61.18 | 52.5 | 55 | 55 | 57.5 | 57.5 | 57.5 | 60 | 60 | 60 |
-| 0.00625 | 0.25 | 0.5 | 59.41 | 50 | 50 | 52.5 | 52.5 | 55 | 55 | 57.5 | 57.5 | 60 |
-| 0.003125 | 0.25 | 0.05 | 96.62 | 87.5 | 87.5 | 90 | 90 | 92.5 | 92.5 | 95 | 95 | 97.5 |
-| 0.003125 | 0.25 | 0.1 | 95.00 | 87.5 | 87.5 | 90 | 90 | 92.5 | 92.5 | 95 | 95 | 97.5 |
-| 0.003125 | 0.25 | 0.25 | 63.53 | 50 | 50 | 52.5 | 80 | 82.5 | 55 | 85 | 57.5 | 57.5 |
-| 0.003125 | 0.25 | 0.5 | 57.79 | 47.5 | 50 | 50 | 52.5 | 52.5 | 55 | 55 | 57.5 | 57.5 |
-
-| Exchange (ns) | Cell (µm) | Coverage | 572 | 582 | 592 | 602 | 612 | 622 | 632 | 642 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.00625 | 0.125 | 0.05 | 97.5 | 97.5 | 100 | 100 | 100 | 102.5 | 102.5 | 105 |
-| 0.00625 | 0.125 | 0.1 | 85 | 97.5 | 100 | 87.5 | 100 | 90 | 102.5 | 92.5 |
-| 0.00625 | 0.125 | 0.25 | 57.5 | 50 | 60 | 60 | 62.5 | 62.5 | 65 | 65 |
-| 0.00625 | 0.125 | 0.5 | 50 | 50 | 52.5 | 52.5 | 52.5 | 55 | 55 | 57.5 |
-| 0.003125 | 0.125 | 0.05 | 107.5 | 110 | 112.5 | 112.5 | 115 | 117.5 | 120 | 120 |
-| 0.003125 | 0.125 | 0.1 | 107.5 | 87.5 | 87.5 | 90 | 90 | 90 | 92.5 | 92.5 |
-| 0.003125 | 0.125 | 0.25 | 57.5 | 60 | 60 | 62.5 | 62.5 | 65 | 65 | 60 |
-| 0.003125 | 0.125 | 0.5 | 50 | 52.5 | 52.5 | 55 | 55 | 55 | 57.5 | 57.5 |
-| 0.00625 | 0.25 | 0.05 | 92.5 | 92.5 | 95 | 97.5 | 97.5 | 100 | 100 | 102.5 |
-| 0.00625 | 0.25 | 0.1 | 92.5 | 92.5 | 95 | 95 | 97.5 | 100 | 100 | 102.5 |
-| 0.00625 | 0.25 | 0.25 | 62.5 | 62.5 | 65 | 65 | 65 | 67.5 | 67.5 | 70 |
-| 0.00625 | 0.25 | 0.5 | 60 | 62.5 | 62.5 | 65 | 65 | 67.5 | 67.5 | 70 |
-| 0.003125 | 0.25 | 0.05 | 97.5 | 100 | 100 | 102.5 | 102.5 | 102.5 | 105 | 105 |
-| 0.003125 | 0.25 | 0.1 | 90 | 92.5 | 100 | 102.5 | 95 | 102.5 | 100 | 105 |
-| 0.003125 | 0.25 | 0.25 | 60 | 60 | 62.5 | 62.5 | 65 | 65 | 67.5 | 67.5 |
-| 0.003125 | 0.25 | 0.5 | 60 | 60 | 62.5 | 62.5 | 62.5 | 65 | 65 | 67.5 |
+| Exchange (ns) | Cell (µm) | 5% | 10% | 25% | 50% |
+|---|---|---|---|---|---|
+| 0.00625 | 0.125 | 95.29 | 89.12 | 55.74 | 48.97 |
+| 0.003125 | 0.125 | 105.88 | 88.16 | 60.00 | 50.00 |
+| 0.00625 | 0.25 | 90.00 | 89.85 | 61.18 | 59.41 |
+| 0.003125 | 0.25 | 96.62 | 95.00 | 63.53 | 57.79 |

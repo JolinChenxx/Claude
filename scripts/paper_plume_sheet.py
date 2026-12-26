@@ -63,6 +63,21 @@ def scalebar(ax, shape, um, length=200):
     ax.text(w - 4, h - 9, f"{length} µm", color="w", fontsize=6, ha="right", va="bottom")
 
 
+def sheet_label(run):
+    """Label the archived exchange interval without changing shared figure labels."""
+    key = run["key"]
+    if key == "it15":
+        return "Prescribed source,\nbulk conduction\ndefect"
+    if not key.startswith("S") or key[1:2] not in tuple("12345"):
+        return run["label"]
+    interval = 0.05 / 2 ** (int(key[1]) - 1)
+    if "W-" in key:
+        variant = "wall jump, " + ("low α" if key.endswith("-lo") else "high α")
+    else:
+        variant = "rebuilt droplets" if key.endswith("r") else "original droplets"
+    return f"{interval:g} ns,\n{variant}"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs", nargs="+", default=pr.DEFAULT)
@@ -84,7 +99,7 @@ def main(argv=None):
     rows = [("Experiment", {t: exp_frame(t) for t in times})]
     um = float(np.load(runs[0]["frames"])["um_per_px"]) if runs else 10.72
     for r in runs:
-        img, _, _ = camera_series(r); rows.append((r["label"], img))
+        img, _, _ = camera_series(r); rows.append((sheet_label(r), img))
     im = None
     for b, ts in enumerate(blocks):
         top = H - b * bh - 5.0

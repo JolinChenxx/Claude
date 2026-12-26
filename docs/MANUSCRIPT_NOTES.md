@@ -1,5 +1,17 @@
 # Manuscript notes
 
+## Supplement and Word review, 26 December
+
+Tables S1 and S2 describe the gas and liquid grids. Tables S3 and S4 accompany the refinement and energy checks in §§3.1 and 3.2. Tables S5–S11 summarize the seven comparison datasets. Table S12 reports the copper repeats. Tables S13–S19 give the inputs and Table S20 records the software. The full timing scan, front positions and visible heights remain in the comparison CSVs. The 28 December reminder is a source comment only. The literature update at `044dcf2c` supplies the accommodation and copper references.
+
+The supplementary estimate of liquid-surface pressure, heat and evaporation (`figS_coupling`) is omitted from the reader package. No sentence requires its estimates. They used earlier drives affected by the bulk-conduction defect and different liquid grids. The files remain archived. Figure 1 still distinguishes applied pressure from hypothetical heat and mass transfers.
+
+All six sheets are retained with intervals in ns. For a shorter submission, keep Figs. S1, S2, S4 and S5. Together they show every distinct row, including the superseded original inputs and both wall coefficients. Figure S3 juxtaposes the original and rebuilt 0.00625 ns inputs already shown in S1 and S4. Figure S6 collects the three rebuilt no-jump rows and one low-accommodation row already in S4 and S5. Removing those two would cost side-by-side comparisons but no distinct calculation. The original image columns were checked pixel for pixel after relabeling.
+
+The parameter tables now group quantities by physical meaning. The mixture diffusion law includes the neutral hard-sphere term. A separate hard-sphere model and the unused fixed sonic fallback were removed. Input values still come from the unchanged registry. The method rules are in §§1.2–1.5. Build the Word files with `scripts/paper_docx.py` and export the PDFs from Word. The builder uses python-docx, bibtexparser v2, latex2mathml (tested with 3.81.1), lxml and the Office Math stylesheet. Set `MML2OMML_XSL` if Office is installed in a different location. The final Word export has 17 main pages and 25 supplementary pages. All were visually reviewed. The six sheet images and seven main figures embedded in the Word documents matched their source PNGs byte for byte. The source-line citations below refer to the earlier manuscript revision, before the supplement was reorganized.
+
+## Earlier manuscript revision
+
 The revision uses the report at `05061fb3` and the figures and seven comparison CSVs at `b449d180` on `ws`. The final label changes to Figs. 3 and 4 at `51e654a4` were inspected after the rebase. The original manuscript and its line-numbered source notes are preserved at `4d1b7f19`. No simulation, replay, fit of a new offset or change to a figure was performed for this revision. The only generator used was the authorized parameter-table generator. The comparison tables are publication transcriptions of the supplied CSVs.
 
 ## Evidence key
@@ -10,7 +22,7 @@ For archived data, G = `results/SYNC_1223/`, P = `results/PAPER_1228/`, D = `res
 
 The main calculation is S4r, the finer one S5r. The sequence without a wall jump is S1, S2, S3r, S4r, S5r. C1 uses a prescribed source and gas conduction. The defective prescribed-source calculation is it15. Its camera data are in `results/T101/C0/` and budget in `results/T078/pe2_thin_G0wr_v1x9_r3/it15/budget.csv`. Unless otherwise noted, the gas files for other runs are G`<run>/`. L lists the 14 conducting cases used for the main comparison. Its rows exclude the superseded S4 and the two copper-property repeats. The 16 paired series in B include S4 and it15.
 
-Q denotes `results/PAPER_1228/tables/`. The primary cross-case sources are Q's README and the seven CSVs. In `docs/SI_COMPARISONS.md`, S1 reproduces cases in five panels, S2 the clock scan, S3 the front scan, S4 all marker positions, S5 the hot and cool powers, S6 the spatter fits and S7 the projected heights. All model names were replaced by the physical settings. S5 converts W/sr to mW/sr. S4 pivots by marker, preserving both 25.2 ns observations. The archive retains more digits. The referee's `case-checks.csv` and `number-audit.csv` were used as cross-checks, not as replacements for Q.
+Q denotes `results/PAPER_1228/tables/`. The primary cross-case sources are Q's README and the seven CSVs. In `docs/SI_COMPARISONS.md`, S5 gives the five case panels, S6 selected clock offsets, S7 the front scan, S8 selected marker positions, S9 the hot and cool powers, S10 the spatter fits and S11 the mean projected heights. S9 converts W/sr to mW/sr. S8 preserves both 25.2 ns observations. The archive retains more digits. The referee's `case-checks.csv` and `number-audit.csv` were used as cross-checks, not as replacements for Q.
 
 ## Numerical sources by revised manuscript line
 
@@ -24,7 +36,7 @@ Repeated numbers in the abstract (9) and conclusions (168–170) use the corresp
 | 47–56 | Q `cases.csv` columns 1–7 give 3 prescribed, 2 original stepwise, 3 rebuilt and 6 rebuilt jump cases at the five stated intervals and α = 0.698/0.823. `docs/PREREG_v0.md` 1927–1951 covers the rebuild, existing information and decision to keep S4r before S5r scoring. S3 original is a separate pair member. |
 | 60–68 | DATA main §2.3 and supplementary §§2–3 and Fig. S4, M 34–53, `docs/DATA_NOTES.md` 8–21, `scripts/shock_track.py`, `scripts/hero_figure.py`, Q README §§1, 3 and 5. These give the 515 nm probe, 1.2/1.3 pressure rules, 10 ns gate, 498–522 nm assumed band, actual 81 × 84 arrays, 10.72 µm pitch, 218 µm disk, selection at 0/20/30 ns, reference 300 ns, 0–255 display and 250 flag, both grids. |
 | 72 | G `S4r_S5r_pair.json`, pressure 0.12688056 against 0.10 on 0.5 ns bins. F 195 and I 95–99 give 61 074 / 47 955 − 1 = 27.4%. All pair gates are in the supplemental caption table and M §3.1. |
-| 74 | I 20–79, D `interface/ledger_check.txt` and `interface/recheck.md`, Table S-interface. Main rapid 10.246 plus ordinary 0.994 = 11.240 µJ, 64.938 wall of which 40.812 lies on the target, 30.631 direct, 4.7 recondensation. |
+| 74 | I 20–79, D `interface/ledger_check.txt` and `interface/recheck.md`, Table S4. Main rapid 10.246 plus ordinary 0.994 = 11.240 µJ, 64.938 wall of which 40.812 lies on the target, 30.631 direct, 4.7 recondensation. |
 | 76 | I 103–142, D `interface/recheck.md` 20–30 and G `E1_60ns.md` 1–30. Matched 0.0125 ns at solver 60 ns (32 ns experimental), gas +25%, target −7%, axial radius 135 to 147 µm (+9%). Use all changes together and preserve failure. |
 | 82–86 | P `fig2_plume_S4r.png` and Q README §1, Q `front_positions.csv` at 1.2 center (markers 1–3 and split after marker 6). Measured 86.5 and 114.1 at 25.2, 137.7 at 51 ns. Predictions 113.6972 and 186.34683 µm. Q `clock.csv` at 28 ns gives 0.093706 / 0.172975 / 0.018028 for 21 / 6 / 15. The gap runs 124.7–175.1 ns. Last covered time 756.1 ns. Earlier integer minima refer only to T026/T031 iteration 2, as checked in D referee Part 1 B1 and the historical audit for M 76. |
 | 88–94 | Q `clock.csv` rows 0, 23, 28 and 33. Q `cases.csv` active rows give all and late extrema, 9.6926 µm main late error and 327.4 ns positions. The eight entries in Fig. 4 are it15, C1, C1W_lo/hi, S1, S4r and S4W_lo/hi. Only C1 gives 505.750 vs 521.467 µm, a 15.717 µm spacing. Independently interpolate G `{S4r,S5r}/shock_track.csv` at measured delay + 28 ns to check 13/15 within 0.01 µm. Twelve are exactly equal, one differs by 0.005118 µm. Q `front.csv` gives 0.018028 vs 0.032267 at 1.2 (difference 0.01424) and extrema 0.01558–0.02084 vs 0.01866–0.04063 at 1.1–1.5. Q `front_positions.csv` marker 21 and README §3 document loss at 2.0. |
@@ -58,24 +70,24 @@ Part and item numbers refer to `results/DIAG_1226/referee/Part-1-referee.md` and
 | Point | Status | Action or reason |
 |---|---|---|
 | 1 A, 1 E1, 2 E order | Done | Title, abstract, question, Table I and results now center on what the three diagnostics distinguish. Hot gas follows images and precedes budgets. |
-| 1 B1, shared grid | Done | IV A and S1–S4 give full and split scores, duplicate markers, discrepancies, one-cell spread, clock and front sensitivity. A 0.01 µm tolerance replaces the literal equality claim. |
+| 1 B1, shared grid | Done | IV A and S5–S8 give full and split scores, duplicate markers, discrepancies, one-cell spread, clock and front sensitivity. A 0.01 µm tolerance replaces the literal equality claim. |
 | 1 B1, timing and thresholds | Done | Keep 28 ns. No retuning. Include the zero-offset check. The 321-field scan supersedes the report's two illustrative snapshots. The ratio 2.0 failure is retained. |
 | 1 B1, independent trigger and gas refinement | Not done | Neither independent timing nor a new grid calculation is available from this comparison. |
 | 1 B2, relative emission | Done | IV B gives processed ratios, the unflagged 250/450 pair, model-only linear ratios, threshold reversal, alternate gate and blur, common 26 and nondetections. SI §3.3 gives separate gain and band checks. |
 | 1 B2, radiometry | Not done | Raw frames, measured spectral response and independent spectra were unavailable. No new plasma calculation. |
 | 1 B3, 1 E2 | Done | Main III, SI §§1.2 and 3.2 and the generated parameter row cover the cubic, pressure stop, common reference, heat returns, split surplus, failed trial and optical integrals. |
 | 1 B3, predictive interface | Not done | A full-duration conserving run is outside the task and no late correction is inferred. |
-| 1 B4, refinement | Done | Table I, Table S-interval and SI §3.1 distinguish original and rebuilt inputs, all pair outcomes, pressure weighting, fresh exchanges and replay. VI gives active area and flux. |
+| 1 B4, refinement | Done | Table I, Table S3 and SI §3.1 distinguish original and rebuilt inputs, all pair outcomes, pressure weighting, fresh exchanges and replay. VI gives active area and flux. |
 | 1 B4, joint limit and veto | Not done | Changing gas stepping, target depth, gas grid or the release rule requires further calculations. Retrospective rejection of 66% would be invalid. |
-| 1 B5, builds | Done | V separates the status-code defect, retained wall heat, changed compiler and runtime, fixed history and unconverged source. S5 gives temperature thresholds and absolute powers. |
+| 1 B5, builds | Done | V separates the status-code defect, retained wall heat, changed compiler and runtime, fixed history and unconverged source. S9 gives temperature thresholds and absolute powers. |
 | 1 B5, causal switch and joint bins | Not done | No controlled paired executable, mixture transport change, new composition bins or radiation calculation. Temperature bins alone do not identify the mechanism. |
-| 1 B6, 1 E3 | Done | VII and S6–S7 distinguish native, matched and projected heights, duplicate rise markers, envelope slopes, the coarse sign change and both grid comparisons. |
+| 1 B6, 1 E3 | Done | VII and S10–S11 distinguish native, matched and projected heights, duplicate rise markers, envelope slopes, the coarse sign change and both grid comparisons. |
 | 1 B6, finer liquid / size-resolved trajectories | Not done | No new run or measurement. The incomplete grids remain excluded. |
 | 1 B7, laser and observations | Done | II A and SI §§1.1 and 1.5 distinguish interpretations, gate start, 660/960, filter and unknown display response. |
 | 1 B7, target and exchange | Done | SI §§1.2–1.4 supply pressure branches, inversion, Drude change, boundaries, annuli and a numbered algorithm with final reconciliation. |
 | 1 B7, heat and transport | Done | SI §1.3 gives the conductance, temperatures, diffusion, table interpolation, floors and stored cell count. No claim about the fraction of emitting mass at the floor. |
 | 1 B7, images | Done | SI §1.5 gives palette, precision, transfer, line data, widths, quadrature, finite convolution, clipping, mask, moments and zeros. |
-| 1 B7, thin power | Done | SI §1.6, V and S5 distinguish full-domain snapshots and gated observables. |
+| 1 B7, thin power | Done | SI §1.6, V and S9 distinguish full-domain snapshots and gated observables. |
 | 1 B7, liquid | Done | SI §2 gives forcing cadences, missing samples, solid, initialization, components, sphere counts, raster, seeds and fits. |
 | 1 B7, full deposit and metadata | For the authors | Confirm upstream Basilisk version, final atomic and population table identifiers, missing citations, access to large fields and distribution terms. |
 | 1 C, all four limitations | Done | The two numerical failures precede the comparison. The height deficit and early excess are qualified by sampling and imaging limitations. Both heat mismatch and the 14-case result appear in the conclusions. |
@@ -113,13 +125,13 @@ Part and item numbers refer to `results/DIAG_1226/referee/Part-1-referee.md` and
 | 2 B2 | Done | Fig. 2a caption explains scaling, timing, front threshold and apex outside the field. |
 | 2 B3 | Done | Fig. 2b–e captions cover the band, excluded squares, blur and gain times, unequal processed sums and axial widths. |
 | 2 B4 | Done | Fig. 4 caption names the two intervals, independent mass inventories, radii, late signal range and level flag. |
-| 2 B5 | Done | Fig. 3 caption follows the revised absolute hot and cool powers on separate linear scales. The report's fractional-panel wording is obsolete. S5 covers all eight and the comparator. |
+| 2 B5 | Done | Fig. 3 caption follows the revised absolute hot and cool powers on separate linear scales. The report's fractional-panel wording is obsolete. S9 covers all eight and the comparator. |
 | 2 B6 | Done | Fig. 5 gives gas/section times, centroid criterion, geometric threshold and only three centroid sets. |
-| 2 B7 | Done | Fig. 6 separates the repeated edge, conditional top, visibility and geometric score. S6 reports matched sampling. |
+| 2 B7 | Done | Fig. 6 separates the repeated edge, conditional top, visibility and geometric score. S10 reports matched sampling. |
 | 2 B8 | Done | Fig. 7 identifies the chosen contour, coordinate and timing mismatch, downward extension, added volume, assumed pattern and omitted markers. |
-| 2 B9 | Done | Rewrote S-coupling for the defective drives, different grids, signed pressure and hypothetical heat. |
+| 2 B9 | Done | The earlier caption was revised. The estimate was subsequently omitted for the reasons above. |
 | 2 B9, optional omission | For the authors | Retained the requested caption for the listed SI asset. Its diagnostic values do not enter the main comparison. |
-| 2 B10 | Done | Listed all six sheets, their overlap and distinct gains. The last sheet adds the rebuilt quarter interval but omits the high-α finest row visible on the preceding sheet. |
+| 2 B10 | Done | Listed all six sheets, their overlap and distinct gains. The last sheet adds the rebuilt 0.0125 ns interval but omits the high-α finest row visible on the preceding sheet. |
 | 2 B11 | Done | Removed S-low and prospective caption text, labeled pair inputs and reported 0.09964 before applying rounding. |
 | 2 B11, remove remaining status note | Not done | Explicit instruction to retain the SI §3.1 note until 28 December at 10:00. |
 | 2 C | Done | Checked the audit and case CSVs against the archive. The supplied publication tables govern overlapping results. |
@@ -148,7 +160,7 @@ Part and item numbers refer to `results/DIAG_1226/referee/Part-1-referee.md` and
 - Confirm authors, affiliations, ordering, funding, acknowledgments, target journal, and whether the liquid sections, composite and legacy coupling diagnostic remain in the submitted package.
 - **What license and credit apply to the photographs adapted from Chen et al., supplementary Fig. S4?** Checked 26 December 2026. The [article PDF, p. 1](https://onlinelibrary.wiley.com/doi/pdf/10.1002/lpor.202400388) names the Creative Commons Attribution License. [Wiley’s Crossref deposit](https://api.crossref.org/works/10.1002/lpor.202400388) specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the accepted manuscript and version of record. The [article page under Supporting Information](https://onlinelibrary.wiley.com/doi/10.1002/lpor.202400388) lists `lpor202400388-sup-0001-SuppMat.docx` with a publisher disclaimer. It gives no separate photograph license or explicit extension of CC BY to that file. [Wiley’s sample CC BY agreement, §B](https://authorservices-ppd.wiley.com/asset/Open-Access-Agreement-Sample-CC-BY.pdf#page=2) treats supporting information separately from the article. The signed agreement for this paper and any credit line inside the supplement were not verified. Can the authors confirm the terms and required credit for Fig. S4 from the file or rights holder before finalizing the caption?
 - Can original radiometric frames, trigger information, spot definition, pulse width convention and the 344 m/s regression window be obtained?
-- Supply an archive identifier, redistribution terms, a case-to-file index, large-field access and exact upstream library and atomic-data versions. Verify references for molecular accommodation, JANAF and the alternative resistivity table before adding bibliography entries.
+- Supply an archive identifier, redistribution terms, a case-to-file index, large-field access and exact upstream library and atomic-data versions.
 - Can the original calibration treatment of the last two markers be documented? Decide whether further experimental or numerical work is needed before submission. No pending calculation is counted as evidence.
 
 ## Statements withheld for lack of support

@@ -20,22 +20,24 @@
 ## 2. SI
 | 内容 | 文件 | 状态 |
 |---|---|---|
-| 方法和局限性 | `docs/SI_METHODS.md`（第 1、2 节方法，第 3 节局限性） | 修订稿；0.0625 µm 飞溅算例的状态周一 10:00 更新 |
-| 参数表 | `docs/SI_PARAMETERS.md` | 生成时读取 `results/PAPER_1228/param_publication.csv`，不改参数注册表。已去掉没有用到的 21 项，留 69 项：33 项已核对，21 项部分核对（见 `docs/PARAM_CHECK_1225.md`），15 项未核对：多数是模型写法，另有铜和空气的电子–原子截面、硬球直径、凝结系数等量级估计值 |
-| 观测量和敏感性比较 | `docs/SI_COMPARISONS.md`，表 S1–S7 对应 `results/PAPER_1228/tables/` 中七张 CSV 表 | 算例、时钟、前沿判据和逐点位置、带内功率、飞溅拟合和可见高度 |
-| 铜数据敏感性 | `docs/SI_COPPER_DATA.md` | 完成 |
-| 时间步比较 | 图注文件中的 Table S-interval | 完成 |
-| 界面能量差 | `docs/SI_METHODS.md` 末尾 Table S-interface | 完成 |
+| 方法和局限性 | `docs/SI_METHODS.md`（表 S1–S4，第 1、2 节方法，第 3 节局限性） | 修订稿；0.0625 µm 飞溅算例的状态周一 10:00 更新 |
+| 参数表 S13–S19 | `docs/SI_PARAMETERS.md` | 用 `scripts/paper_param_table.py` 按物理量生成，保留来源核对标记，不改参数注册表。模型公式见方法部分 |
+| 观测量和敏感性比较 | `docs/SI_COMPARISONS.md`，表 S5–S11 对应 `results/PAPER_1228/tables/` 中七张 CSV 表 | 算例、时钟、前沿判据和逐点位置、带内功率、飞溅拟合和可见高度。时钟、位置和可见高度印刷版节选，完整 CSV 保留 |
+| 铜数据敏感性（表 S12） | `docs/SI_COPPER_DATA.md` | 完成 |
+| 时间步比较 | `docs/SI_METHODS.md` 第 3.1 节表 S3 | 完成 |
+| 界面能量差 | `docs/SI_METHODS.md` 第 3.2 节表 S4 | 完成 |
 | 能量和铜的账目 | `docs/SI_LEDGER.md` | 完成 |
-| 各算例的羽流图像（分几张） | `plume_sheet`、`plume_sheet_S3W`、`plume_sheet_S4r`、`plume_sheet_S4W`、`plume_sheet_S5`、`plume_sheet_S5r` | 完成 |
-| 液面压力、热和蒸发的简化估计 | `figS_coupling` | 完成 |
+| 羽流图像（依次为图 S1–S6） | `plume_sheet`、`plume_sheet_S3W`、`plume_sheet_S4r`、`plume_sheet_S4W`、`plume_sheet_S5`、`plume_sheet_S5r` | 完成 |
+| 软件版本（表 S20） | `docs/SI_SOFTWARE.md` | 完成 |
 
 ## 2b. 正文和文献
 | 内容 | 文件 | 状态 |
 |---|---|---|
 | 英文正文修订稿（5867 词，含摘要 187 词） | `docs/MANUSCRIPT_DRAFT.md` | 按审稿意见修订，图号和补充表已核对 |
 | 数字出处、审稿意见处理和待作者回答的问题 | `docs/MANUSCRIPT_NOTES.md` | 完成 |
-| 文献（48 篇，已核实 DOI）和候选期刊 | `docs/REFERENCES_1226.md`、`docs/references_1226.bib` | 完成 |
+| 文献（含新增铜物性和热适应系数资料）和候选期刊 | `docs/REFERENCES_1226.md`、`docs/references_1226.bib` | 完成 |
+
+正文和补充材料的 Word 与 PDF 在 `docs/word/`，用 `scripts/paper_docx.py` 生成 Word 后导出 PDF。
 
 ## 3. 数据
 | 数据 | 位置 |

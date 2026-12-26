@@ -12,9 +12,11 @@ Electrical resistivities at 293, 600, 900, 1200, 1357, 1357.01 and 2000 K are 1.
 
 For both data sets the first run missed the 5% limit (mass 5.1% and 7.5%, radius 8.2% and 9.7%) and was repeated once with the rebuilt values. The repeats agree to better than 0.04%.
 
-| Cumulative quantities at 800 ns solver time | Main run | Tabulated data | Low absorption | Main run, half the exchange interval |
+**Table S12. Response to the copper data.** Cumulative quantities end at 800 ns solver time. The last column uses the main properties at half the exchange interval.
+
+| Quantity | Main | Tabulated | Low absorption | Finer exchange |
 |---|---|---|---|---|
-| Shock radius against experiment, rms of ln ratio, 15 points from 175 to 756 ns experimental time | 0.018 | 0.034 | 0.018 | 0.017 |
+| Late shock error, 15 markers | 0.018 | 0.034 | 0.018 | 0.017 |
 | Absorbed in gas (% of incident) | 46.2 | 48.8 | 42.6 | 45.0 |
 | Absorbed in target (%) | 7.7 | 8.6 | 6.5 | 8.0 |
 | Not absorbed (%) | 46.1 | 42.6 | 50.8 | 47.0 |
@@ -25,6 +27,6 @@ For both data sets the first run missed the 5% limit (mass 5.1% and 7.5%, radius
 
 **Result.** The rms logarithmic shock error remains below the limit of 0.10 in both repeats, changing by +0.0159 and +0.0004. Both preserve the three qualitative relations specified beforehand. Gas absorption and escaped light each exceed target absorption, and wall heat exceeds radiation. The relative order of gas absorption and escaped light changes. Neither repeat meets the quantitative energy criterion. All five measures change by more than 5% with the tabulated data (5.03–11.60%). Four change by more than 5% with low absorption (7.71–15.53%), while heat to the wall changes by 1.35%. The largest change among copper masses was 28.4% in the final gas copper inventory of the low-absorption repeat. No mass tolerance was prescribed.
 
-Evaporation from the target surface alone (Knight) is 0.390, 0.433 and 0.279 ng for the main run, the tabulated data and low absorption. In the measures of Table S-interval, the two data sets differ from the main run by 0.159 and 0.218 (wall pressure), 0.0089 and 0.0153 (transmission), 0.106 and 0.159 (ring impulse), 0.164 and 0.238 (copper vapor) and 0.056 and 0.077 (gas absorption). These differences measure sensitivity to properties.
+Evaporation from the target surface alone (Knight) is 0.390, 0.433 and 0.279 ng for the main run, the tabulated data and low absorption. In the measures of Table S3, the two data sets differ from the main run by 0.159 and 0.218 (wall pressure), 0.0089 and 0.0153 (transmission), 0.106 and 0.159 (ring impulse), 0.164 and 0.238 (copper vapor) and 0.056 and 0.077 (gas absorption). These differences measure sensitivity to properties.
 
 **Limits of this test.** Two data sets give a spread without establishing an error bound. The effects of gas conduction and of stepwise coupling were not tested again with other copper data. At 200 ns the other copper data give 494 and 514 pixels at level 250 or above, against 944 in the main run. Changing the exchange interval with the main data gives 568, 632, 944 and 942 pixels (0.025 to 0.003125 ns). For this measure the sensitivity to the copper data is comparable to the numerical one, so it cannot reliably separate the data sets. The early excess in signal relative to 300 ns persists with both replacements.

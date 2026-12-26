@@ -1,23 +1,38 @@
-name,grade,value,uncertainty,source
-"cu_cp_solid","","","Adopted curve. Deviation near melting about 10%","Approximate piecewise-linear curve. The tabulated repeat replaces the heat capacities, resistivity and room-temperature absorptivity."
-"cu_cp_liquid","","","Adopted constant","Main calculation, 495 J kg⁻¹ K⁻¹. Tabulated repeat, 516.9 J kg⁻¹ K⁻¹ from JANAF (32.844 J mol⁻¹ K⁻¹)."
-"cu_A1064_RT","","","Adopted range 0.015–0.05","Adopted value 0.021 at 1064 nm. The tabulated repeat uses 0.0274."
-"cu_condensation_coeff","F","","Unmeasured for this surface","We assumed unity, the kinetic upper limit."
-"tau_fwhm","F","","Pulse shape and width convention assumed","Chen et al. [@DATA], supplementary Table 1 gives a duration of 60 ns. We assume a Gaussian of this full width at half maximum."
-"D_beam_high","F","","Radius or diameter ambiguous","Chen et al. [@DATA], supplementary Table 1 labels 22 µm as a beam waist radius. We use a 1/e² diameter to recover 105 J cm⁻² from 400 µJ divided by the nominal disk area."
-"t0_offset_shock","G","","Sensitivity tested at integer offsets of 0–40 ns","Fitted to the same shock measurements using two earlier trajectories. Add to the experimental delay to sample solver time. Held fixed throughout."
-"phase_explosion_v2_model","F","At the pressure-dependent limit Tₗ solve J[Lᵂ + (J/ρ⋆)²/2] = qₑₓ for J ≥ 0. Cap J at ρ⋆√(5RTₗ/3). Set J to zero when the preceding mean pressure reaches p⋆(0.999T꜀). Retain unused enthalpy. The gas records local exceedances without rejecting the source.","Assumed vapor release","Implemented target and gas rules in Sec. 1.2 of the supplementary methods."
-"t_ref_norm","G","","Chosen reference","Each calculation has its own gain at 300 ns. Recovered experimental levels there are below 250."
-"cu_T_crit","","","Adopted temperature","Literature estimates span 5100–8900 K [@Scale]. The adopted temperature was held fixed."
-"f_Tcap","","","Lower limit","Minimum release temperature as a fraction of the adopted critical temperature. The upper limit is 0.999."
-"cu_resistivity","","","Adopted ranges ±5% solid and ±10% liquid","Approximate inputs for the main calculation. The copper data comparison gives the alternative table and interpolation."
-"nist_asd_tables","","NIST atomic data","","NIST Atomic Spectra Database [@ASD], archived 15 November 2026."
-"stark_cu1_lines","","","","Measured full widths scaled to 10²³ electrons m⁻³ [@HFS]. The measurement temperatures span 5800–7700 K."
-"cu_spatter_speed_high","","","","Reported edge rise speed before 500 ns [@DATA]. Used as the droplet launch speed."
-"t0_convention","","Solver time starts at 10% of peak on the rising edge. The simulated gate opens at the labeled experimental delay plus 28 ns.","Timing convention","See supplementary methods and Table S2."
-"pulse_shape_baseline","","","","Assumed temporal profile for the reported duration [@DATA]."
-"filter_scenarios_nm","","","","The main rectangular band has center 510 nm and half width 12 nm. The other bands are sensitivity settings."
-"defocus_um_scenarios","","","","The main calculation uses 500 µm defocus selected using 0, 20 and 30 ns."
-"droplet_size_model","","The launch radius is half the adopted drop-to-jet diameter ratio times the mean melt depth.","Assumed relation between rim diameter and melt depth","The droplet inputs are prescribed. Table S1 distinguishes original and rebuilt inputs."
-"droplet_heat_model","","The model places free-molecular and continuum heat transfer resistances in series. Droplets at the boiling temperature evaporate by heat transfer from the gas.","Unit accommodation assumed","Ballistic flight at the reported edge speed [@DATA]. Drag and radiative heating are omitted."
-"recondensation_model","","Hertz–Knudsen net inward copper flux at wall cells without a vapor source. At most half the cell copper is removed per step.","Unit condensation coefficient assumed","The gas loses energy with returning copper. The target receives no recondensation heat."
+table,name,quantity,symbol,unit,scale,note
+13,k_B,Boltzmann constant,k_B,J K⁻¹,1,Exact
+13,h,Planck constant,h,J s,1,Exact
+13,c,Speed of light,c,m s⁻¹,1,Exact
+13,e,Elementary charge,e,C,1,Exact
+13,m_e,Electron mass,m_e,kg,1,Relative 3 × 10⁻¹⁰
+13,amu,Atomic mass constant,m_u,kg,1,Relative 3 × 10⁻¹⁰
+13,eps0,Vacuum permittivity,\varepsilon_0,F m⁻¹,1,Relative 1.5 × 10⁻¹⁰
+14,E_pulse_high,Nominal pulse energy,E,µJ,1e6,High fluence
+14,wavelength_laser,Laser wavelength,\lambda,nm,1e9,Normal incidence
+14,tau_fwhm,Pulse duration,\tau,ns,1e9,Gaussian full width at half maximum assumed
+14,D_beam_high,Beam diameter,2w,µm,1e6,See Sec. 1.1 for the radius ambiguity
+14,p_ambient,Initial pressure,p_0,Pa,1,Adopted range ±2%
+14,T_ambient,Initial temperature,T_0,K,1,Adopted range ±5 K
+14,gate_width,Exposure time,\Delta t,ns,1e9,Gate opens at the stated delay
+14,NA_objective,Numerical aperture,\mathrm{NA},1,1,Collection objective
+14,um_per_px_S4,Image scale,s,µm per pixel,1,Reading precision ±0.15 µm per pixel
+14,threshold_paper,Area threshold,I_{\mathrm{min}},gray levels,1,Separate from the level 250 flag
+14,t0_offset_shock,Clock offset,\Delta t_0,ns,1,Earlier shock fit
+14,t_ref_norm,Gain reference,t_{\mathrm{ref}},ns,1e9,One gain per calculation
+15,A_Cu,Copper molar mass,M_{\mathrm{Cu}},g mol⁻¹,1,±0.003 g mol⁻¹
+15,cu_T_melt,Melting temperature,T_m,K,1,±0.1 K
+15,cu_T_boil,Boiling temperature,T_b,K,1,±10 K at normal pressure
+15,cu_T_crit,Critical temperature,T_c,K,1,Adopted value [@Scale]
+15,cu_L_melt,Latent heat of fusion,L_m,kJ kg⁻¹,1e-3,±3%
+15,cu_L_vap,Latent heat of vaporization,L_v,kJ kg⁻¹,1e-3,±3% at boiling
+15,cu_rho_solid,Solid density,\rho_s,kg m⁻³,1,±0.5%
+15,cu_rho_liquid,Liquid density,\rho_l,kg m⁻³,1,±2%
+15,cu_surface_tension_liquid,Surface tension,\gamma,N m⁻¹,1,Constant in the liquid model
+15,cu_cp_liquid,Liquid heat capacity,"c_{p,l}",J kg⁻¹ K⁻¹,1,Adopted constant
+15,cu_A1064_RT,Room-temperature absorptivity,A_0,1,1,Adopted range 0.015–0.05
+15,cu_free_electron_density,Conduction electron density,n_e,m⁻³,1,±2%
+15,cu_removal_efficiency,Removal volume per energy,\eta,m³ J⁻¹,1,Droplet mass estimate only
+15,cu_spatter_speed_high,Launch speed,u_0,m s⁻¹,1,Measured edge speed [@DATA]
+15,rp_drop_over_jet,Drop to jet diameter ratio,d_d/d_j,1,1,Inviscid breakup assumption
+15,cu_condensation_coeff,Condensation coefficient,\beta,1,1,Assumed kinetic limit
+15,watson_exponent,Latent heat exponent,b,1,1,See Sec. 1.2
+15,f_Tcap,Lower release limit,T_{\mathrm{min}}/T_c,1,1,Upper limit 0.999
