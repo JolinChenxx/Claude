@@ -84,7 +84,7 @@ Part and item numbers refer to `results/DIAG_1226/referee/Part-1-referee.md` and
 | 1 D, Reco, RCode, IM | Done | Specified aluminum in air, 2000 Pa, 200–850 nm profiles and two copper spot sizes. No isolated exposure effect. |
 | 1 D, DATA inputs and calibration | Done | Published radius, arithmetic, assumed FWHM and earlier-track offset separated from local image inversion and comparison. |
 | 1 D, Drude, Vap, RCode, PLUTO | Done | Narrowed optical attribution to emissivity at melting, kept Knight framework and identified solver version and local mesh. |
-| 1 D, ASD and HFS | Done | NIST and Kurucz distinguished, Stark width limits stated. No new bibliography key introduced. |
+| 1 D, ASD and HFS | Done | NIST and Kurucz distinguished, Stark width limits stated. `KuruczCu` identifies the three archived copper lists. |
 | 1 D, VOF and Tension | Done | Cite the numerical methods. The pressure and melt implementation is local. |
 | 1 D, CuR | Done | Discussion only, hemispherical reflection and unmatched conditions with wavelength left open. |
 | 1 D, Scale, CuCrit and Model | Done | Distinguished survey, atomistic estimate and chosen cap. Corrected Cao and Shin method and pulse duration. |
@@ -146,8 +146,9 @@ Part and item numbers refer to `results/DIAG_1226/referee/Part-1-referee.md` and
 ## Questions for the authors
 
 - Confirm authors, affiliations, ordering, funding, acknowledgments, target journal, and whether the liquid sections, composite and legacy coupling diagnostic remain in the submitted package.
-- Confirm the applicable license and credit for supplementary Fig. S4 separately from the main article. Can original radiometric frames, trigger information, spot definition, pulse width convention and the 344 m/s regression window be obtained?
-- Supply an archive identifier, redistribution terms, a case-to-file index, large-field access and exact upstream library and atomic-data versions. Verify references for the Kurucz data, molecular accommodation, JANAF and the alternative resistivity table before adding bibliography entries.
+- **What license and credit apply to the photographs adapted from Chen et al., supplementary Fig. S4?** Checked 26 December 2026. The [article PDF, p. 1](https://onlinelibrary.wiley.com/doi/pdf/10.1002/lpor.202400388) names the Creative Commons Attribution License. [Wiley’s Crossref deposit](https://api.crossref.org/works/10.1002/lpor.202400388) specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the accepted manuscript and version of record. The [article page under Supporting Information](https://onlinelibrary.wiley.com/doi/10.1002/lpor.202400388) lists `lpor202400388-sup-0001-SuppMat.docx` with a publisher disclaimer. It gives no separate photograph license or explicit extension of CC BY to that file. [Wiley’s sample CC BY agreement, §B](https://authorservices-ppd.wiley.com/asset/Open-Access-Agreement-Sample-CC-BY.pdf#page=2) treats supporting information separately from the article. The signed agreement for this paper and any credit line inside the supplement were not verified. Can the authors confirm the terms and required credit for Fig. S4 from the file or rights holder before finalizing the caption?
+- Can original radiometric frames, trigger information, spot definition, pulse width convention and the 344 m/s regression window be obtained?
+- Supply an archive identifier, redistribution terms, a case-to-file index, large-field access and exact upstream library and atomic-data versions. Verify references for molecular accommodation, JANAF and the alternative resistivity table before adding bibliography entries.
 - Can the original calibration treatment of the last two markers be documented? Decide whether further experimental or numerical work is needed before submission. No pending calculation is counted as evidence.
 
 ## Statements withheld for lack of support
