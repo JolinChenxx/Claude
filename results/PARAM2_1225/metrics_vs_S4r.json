@@ -1,0 +1,44 @@
+{
+  "reference": "D:\\sim_runs\\SYNC_1223\\S4r_retry2_TDM51",
+  "scorer": "2126881a",
+  "interval_metrics": {
+    "T_r2": {
+      "pwall_rel_l2": 0.15938263928543242,
+      "trans_rms": 0.008897294480304574,
+      "ring_impulse": 0.10564795920746974,
+      "vapour_mass": 0.1642434188502839,
+      "gas_absorbed": 0.056359772664311275
+    },
+    "Lstar_r2": {
+      "pwall_rel_l2": 0.21770464115124813,
+      "trans_rms": 0.015258358916170243,
+      "ring_impulse": 0.15890165332965267,
+      "vapour_mass": 0.23756561516866812,
+      "gas_absorbed": 0.07718195393574644
+    }
+  },
+  "evaporation_ng": {
+    "S4r": {
+      "knight": 0.3896851846083553,
+      "including_droplets": 0.39655610557,
+      "knight_source": "D:\\sim_runs\\SYNC_1223\\S4r_retry2_TDM51\\source\\source_meta.json",
+      "including_droplets_source": "D:\\sim_runs\\SYNC_1223\\S4r_retry2_TDM51\\run\\budget.csv"
+    },
+    "T_r2": {
+      "knight": 0.4332260901584907,
+      "including_droplets": 0.43816449754,
+      "knight_source": "D:\\sim_runs\\PARAM2_1225\\T_r2\\source\\source_meta.json",
+      "including_droplets_source": "D:\\sim_runs\\PARAM2_1225\\T_r2\\run\\budget.csv"
+    },
+    "Lstar_r2": {
+      "knight": 0.27921153199054344,
+      "including_droplets": 0.28408802437,
+      "knight_source": "D:\\sim_runs\\PARAM2_1225\\Lstar_r2\\source\\source_meta.json",
+      "including_droplets_source": "D:\\sim_runs\\PARAM2_1225\\Lstar_r2\\run\\budget.csv"
+    }
+  },
+  "definitions": {
+    "knight": "Gross cumulative gas-side Knight mass at 800 ns, from sync.totals.gas_knight_kg in source/source_meta.json, multiplied by 1e12.",
+    "including_droplets": "Gross SI ledger evaporation at 800 ns: (M_src - M_pe + M_recondensed) * 1e12, from the last row of run/budget.csv, as in scripts/param2_read.py."
+  }
+}
