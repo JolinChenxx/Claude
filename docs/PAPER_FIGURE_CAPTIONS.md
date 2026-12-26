@@ -1,4 +1,4 @@
-# Paper figure captions — draft 5 (2026-12-25)
+# Paper figure captions — draft 6 (2026-12-26)
 
 Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/`. Run names and other internal codes appear only in the "Sources" lines, never on a figure.
 
@@ -16,7 +16,7 @@ Numbering follows docs/PLAN_1228.md section 4. Files are in `results/PAPER_1228/
 
 **Time convention, all figures.** Times are on the experiment clock, solver time − 28 ns. The 28 ns offset was fitted to the high-fluence shock radii of Fig. 3d of the experimental paper. Agreement with those radii before 150 ns is therefore not an independent test. Cumulative quantities start at the solver start, 28 ns before the origin of the axis. "Experiment" is Chen et al., Laser Photonics Rev. 2025, 19, 2400388, at 105 J/cm².
 
-**Status of the plume runs.** Fig. 2 uses the run in which target and plume advance together at intervals of 0.00625 ns, with heat conduction in the gas. Against the run at 0.0125 ns, wall pressure differs by 0.099 (limit 0.10), transmission by 0.004 (0.05), ring impulse by 0.013 (0.10), vapour mass by 0.060 (0.10) and gas absorption by 0.019 (0.05). All five pass, wall pressure without margin. Against the finer run at 0.003125 ns the wall pressure differs by 0.127 and fails its limit; the other four pass (0.004, 0.017, 0.077, 0.027). A time-converged two-way calculation is therefore not claimed, and no extrapolated limit is given. Figs. 4 and 5 use the surface pressure and melt history of the same run and of the finer one. Fig. S-coupling still uses an earlier run with a prescribed source, in which the exchange is not converged (relative wall-pressure residual 0.457, limit 0.10; absorbed target energy −6.5%, limit 5%) and heat conduction in the gas was inactive because of a program defect; so does panel d of Fig. 3.
+**Status of the plume runs.** Fig. 2 uses the run in which target and plume advance together at intervals of 0.00625 ns, with heat conduction in the gas. Against the run at 0.0125 ns, wall pressure differs by 0.099 (limit 0.10), transmission by 0.004 (0.05), ring impulse by 0.013 (0.10), vapour mass by 0.060 (0.10) and gas absorption by 0.019 (0.05). All five pass, wall pressure without margin. Against the finer run at 0.003125 ns the wall pressure differs by 0.127 and fails its limit; the other four pass (0.004, 0.017, 0.077, 0.027). A time-converged two-way calculation is therefore not claimed, and no extrapolated limit is given. Figs. 4 and 5 use the surface pressure and melt history of the same run and of the finer one. Fig. S-coupling still uses an earlier run with a prescribed source, in which the exchange is not converged (relative wall-pressure residual 0.457, limit 0.10; absorbed target energy −6.5%, limit 5%) and heat conduction in the gas was inactive because of a program defect.
 
 ---
 
@@ -57,7 +57,7 @@ Each column of panels a–c is one computation. "Prescribed": the copper source 
 (a) Cumulative incident laser energy, divided into absorption in the target, absorption in the gas and light not absorbed.
 (b) Energy supplied to the gas (absorbed laser light plus the net energy carried by copper vapour), divided into radiation, heat to the wall, kinetic energy and gain of internal energy.
 (c) Copper in the gas, the cumulative supply from phase explosion and evaporation, and the cumulative recondensation on the target. Evaporation is gross.
-(d) Liquid copper above the original surface in the two spatter calculations (solid), the detached part of it (dashed), and the droplets assumed in the gas run (dotted).
+(d) Liquid copper above the original surface in the two spatter calculations of Fig. 5 with 0.125 µm cells (solid), driven by the stepwise runs at 0.00625 and 0.003125 ns, the detached part of it (dashed), and the droplets assumed in the gas run at 0.00625 ns (dotted).
 (e) Outcomes beside the experiment (vertical line): shock radius at 327 ns, the digitised point nearest 300 ns; image widths at 300 ns; ratio of the camera signal at 730 and 300 ns; decay time over 300–630 ns.
 
 | At 800 ns solver time | Prescribed, no cond. | Prescribed, cond. | Prescribed, jump, low / high | Stepwise 0.05 ns | Stepwise 0.00625 ns | Stepwise 0.00625 ns, jump, low / high |
@@ -74,15 +74,16 @@ What the figure supports: gas conduction shortens the late glow (decay time 257 
 
 Limitations:
 - Panels a and b overlap and must not be added: panel b divides the gas share of panel a.
+- The numbers depend on the copper data. With two other data sets, target and plume recomputed together at 0.00625 ns, the gas absorbs 42.6 and 48.8% of the incident energy (46.2% here), the target 6.5 and 8.6% (7.7%), and phase explosion supplies 1.03 and 1.57 ng (1.33 ng). The order of the shares does not change. This is a spread of two data sets, not an error bound (SI, sensitivity to the copper data).
 - "Heat to wall" is energy leaving the gas. It is not returned to the target in these runs.
 - The wall jump covers molecular air only. The two coefficients are a sensitivity range, not an error bar; the correction has no grid limit of its own and no kinetic benchmark.
 - The stepwise result is not shown to converge with the coupling interval: the run shown passes all limits against the next coarser interval, without margin, but fails the wall-pressure limit against the next finer one (0.127 against 0.10; Table S-interval). The first run at 0.00625 ns started from a droplet radius 17.5% larger than the one it yields; the run shown repeats it with the rebuilt values. With the wall temperature jump the same comparison gives a wall-pressure difference of 0.100 (high coefficient, pass) and 0.102 (low coefficient, fail against 0.10), and 0.127 and 0.126 against the next finer interval, so these runs serve attribution only.
 - The interface that delivers the phase-explosion copper leaves part of its energy out of the balance (8.7 µJ in the first column's run); a corrected interface did not pass its own time-step test and is not used.
-- Panel d combines separate models that describe the same liquid in different ways. Its curves must not be added to each other or to panel c. The droplets (5.43 ng) are an assumed input of the gas run, with a launch speed of 344 m/s taken from the experiment.
+- Panel d combines separate models that describe the same liquid in different ways. Its curves must not be added to each other or to panel c. The droplets (5.44 ng at 800 ns) are an assumed input of the gas run, with a launch speed of 344 m/s taken from the experiment.
 - The runs with conduction were built with a newer compiler than the first column.
 - All runs are too bright before 200 ns, the corrected ones more than the first (saturated pixels at 200 ns: 0 in the experiment and the first column, 944 in the 0.00625 ns stepwise run). The cause is not known.
 
-Sources: it15, C1, C1W-lo, C1W-hi, S1, S4r, S4W-lo, S4W-hi (`fig3_attribution_S4W`); further intervals in Table S-interval: `results/SYNC_1223/<run>/budget.csv`, `metrics_b_sa_high.csv`, `shock_track.csv`; it15 as in Fig. 2; `results/SPATTER_PLATEAU/data/*/` (panel d).
+Sources: it15, C1, C1W-lo, C1W-hi, S1, S4r, S4W-lo, S4W-hi (`fig3_attribution_S4W`); further intervals in Table S-interval: `results/SYNC_1223/<run>/budget.csv`, `metrics_b_sa_high.csv`, `shock_track.csv`; it15: see SOURCES in `scripts/paper_runs.py`; panel d (`--sp1`): `results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz` and the S4r budget.
 
 ---
 
