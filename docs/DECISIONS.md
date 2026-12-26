@@ -2866,3 +2866,6 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Correction: "the order of the energy shares holds" was wrong. The registered three relations hold; gas absorption and escaped light change places with Lstar_r2.
 - Correction: the warning "u.x" of the 0.0625 um spatter runs names the first field of the coupled viscosity solve. It does not show which velocity component failed to converge.
 - Spatter mass (10.3 and 10.9 ng detached) against the droplets prescribed in the plume run (5.45 ng): stated; small in the energy budget, local effect not tested.
+
+## 2026-12-26 16:55 +08:00: GPT work back on the CJ account (user)
+- The CJ quota is available again. Reviews (gpt-6.3-astra, high) and the working thread on 109C run on CJ from now on; the AA relay is not used any more. First CJ review: astra 1226-B, second look at the corrected SI texts.

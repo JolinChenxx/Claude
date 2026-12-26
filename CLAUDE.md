@@ -16,9 +16,9 @@ Project: reproduce, through simulation, Fig. S4 in the supplementary material of
 ## GPT accounts for all GPT work (user, 2026-12-17; supersedes the 12-16 8mq rule)
 For daily patrols, code reviews (astra), Codex card execution and any other GPT work, use the **workstation DESKTOP-109C162** t3code (environment `bf40d498-1ee7-47ff-9ce7-813c1be2d442`):
 1. **First choice:** "ChatGPT - junlin" (CJ), `providerInstanceId: codex_3b88f436-cdba-41bd-8c4c-c9a72b83db49`. This is the user's own account. Reviews run on gpt-6.3-astra, effort high, in a scratch workspace and read-only.
-2. **Fallback:** "API - AI Pixel" (AA, the previous relay), `providerInstanceId: codex`.
+2. **No longer used (user, 2026-12-26):** "API - AI Pixel" (AA, the relay), `providerInstanceId: codex`.
 
-Switch to the fallback only when CJ is unavailable: the thread fails, or reports a quota, usage or rate limit. In that case relaunch the same message on AA, and note the switch in docs/astra_reviews.md.
+If CJ is unavailable (the thread fails, or reports a quota, usage or rate limit), tell the user and ask. Do not switch to AA without their word.
 
 **Already moved to CJ on 12-17:**
 - the main Codex thread bb6dbdd0;
