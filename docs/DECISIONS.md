@@ -2859,3 +2859,10 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Pair statement, now allowed: shock and qualitative partition hold for both; the energy numbers within 5% hold for neither. In the paper the shares are given with the spread of the two data sets, which is not an error bound.
 - Correction to the entry of 09:25: the smaller bright area with other copper data is not a finding. Both data sets, which change the target in opposite directions, give about 500 saturated pixels at 200 ns, and the coupling interval alone changes this number from 568 to 944.
 - SI text: docs/SI_COPPER_DATA.md. No further plume run is planned before 28 December.
+
+## 2026-12-26 16:05 +08:00: texts corrected after review astra 1226-A
+- The interface surplus of phase explosion is 10.25 uJ in the main run (33% of the target's absorbed energy), not only 8.7 uJ as in it15. It grows with every finer interval (6.9 to 11.2 uJ). It is stated in the SI with a table, in the stage text and in the caption of Fig. 3. No rerun: the corrected interface failed its registered test.
+- 66% of the phase-explosion mass of S4r entered while the instantaneous cell pressure was above the bound; the registered switch acts on the returned mean pressure. Stated as a limitation.
+- Correction: "the order of the energy shares holds" was wrong. The registered three relations hold; gas absorption and escaped light change places with Lstar_r2.
+- Correction: the warning "u.x" of the 0.0625 um spatter runs names the first field of the coupled viscosity solve. It does not show which velocity component failed to converge.
+- Spatter mass (10.3 and 10.9 ng detached) against the droplets prescribed in the plume run (5.45 ng): stated; small in the energy budget, local effect not tested.
