@@ -1,6 +1,6 @@
 # Model parameters
 
-The main values are given below. Ranges describe the input data or adopted sensitivity settings. They do not bound the error in the calculated observables. In the source column V means checked against the cited source, P means partially checked and U means unverified. A check of an input does not validate a model assumption. A unit of 1 denotes a dimensionless quantity.
+Table S13 gives physical constants. Table S14 lists irradiation and imaging settings. Table S15 gives copper and surface parameters. Table S16 gives temperature-dependent properties. Table S17 describes the gas mixture and Table S18 the molecular data. Table S19 lists Stark widths. Ranges describe the input data or adopted sensitivity settings. They do not bound the error in the calculated observables. In the source column V means checked against the cited source, P means partially checked and U means unverified. A check of an input does not validate a model assumption. A unit of 1 denotes a dimensionless quantity.
 
 ## Table S13. Physical constants.
 
@@ -26,7 +26,7 @@ The main values are given below. Ranges describe the input data or adopted sensi
 | Initial temperature | $T_0$ | 293.15 | K | Adopted range ±5 K | V |
 | Exposure time | $\Delta t$ | 10 | ns | Gate opens at the stated delay | V |
 | Numerical aperture | $\mathrm{NA}$ | 0.4 | 1 | Collection objective | V |
-| Image scale | $s$ | 10.72 | µm per pixel | Reading precision ±0.15 µm per pixel | V |
+| Image scale | $s_{\mathrm{px}}$ | 10.72 | µm per pixel | Reading precision ±0.15 µm per pixel | V |
 | Area threshold | $I_{\mathrm{min}}$ | 27 | gray levels | Separate from the level 250 flag | V |
 | Clock offset | $\Delta t_0$ | 28 | ns | Earlier shock fit | U |
 | Gain reference | $t_{\mathrm{ref}}$ | 300 | ns | One gain per calculation | V |
@@ -43,8 +43,8 @@ The main band is 498–522 nm. The instantaneous checks used 510–520 and 480�
 | Critical temperature | $T_c$ | 7800 | K | Adopted value [@Scale] | P |
 | Latent heat of fusion | $L_m$ | 205 | kJ kg⁻¹ | ±3% | P |
 | Latent heat of vaporization | $L_v$ | 4730 | kJ kg⁻¹ | ±3% at boiling | P |
-| Solid density | $\rho_s$ | 8960 | kg m⁻³ | ±0.5% | P |
-| Liquid density | $\rho_l$ | 8000 | kg m⁻³ | ±2% | P |
+| Target density | $\rho_s$ | 8960 | kg m⁻³ | ±0.5% | P |
+| Liquid model density | $\rho_l$ | 8000 | kg m⁻³ | ±2% | P |
 | Surface tension | $\gamma$ | 1.3 | N m⁻¹ | Constant in the liquid model | P |
 | Liquid heat capacity | $c_{p,l}$ | 495 | J kg⁻¹ K⁻¹ | Adopted constant | P |
 | Room-temperature absorptivity | $A_0$ | 0.021 | 1 | Adopted range 0.015–0.05 | P |
@@ -76,9 +76,9 @@ The solid heat capacity is approximate and differs by about 10% from the alterna
 
 ## Table S17. Gas composition and collision parameters.
 
-Initial dry-air mole fractions are normalized after omission of trace gases. Molar masses, mole fractions and polarizabilities are partially checked. Collision diameters are estimates. The adopted ranges for the last two columns are ±15%.
+Dry-air mole fractions precede normalization. We omit trace gases and divide the three entries by their sum, 0.99964. The NO diameter and polarizability are nominal values omitted from transport (Sec. 1.3). Molar masses, mole fractions and polarizabilities are partially checked. Collision diameters are estimates. The adopted ranges for the last two columns are ±15%.
 
-| Species | Atomic molar mass (g mol⁻¹) | Initial mole fraction | Diameter (10⁻¹⁰ m) | Polarizability volume (10⁻³⁰ m³) |
+| Species | Atomic molar mass (g mol⁻¹) | Input mole fraction | Diameter (10⁻¹⁰ m) | Polarizability volume (10⁻³⁰ m³) |
 | --- | --- | --- | --- | --- |
 | Cu | – | – | 2.6 | 6.89 |
 | N₂ | – | 0.78084 | 3.7 | 1.74 |

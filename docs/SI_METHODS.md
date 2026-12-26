@@ -10,17 +10,17 @@ We assume normal incidence and a Gaussian pulse of nominal energy 400 µJ at 106
 
 The 24 radial nodes extend from the axis to 27.5 µm. Faces halfway between nodes and a final half spacing give an outer integration boundary at 28.098 µm. Each ring has area π times the difference of squared face radii. The independent depth columns start at 293.15 K and contain 163 cells, starting at 10 nm and growing by 3% per cell to a total depth of 40.9 µm. The back face is insulated. There is no lateral conduction or recession in the main model.
 
-We use three sweeps of an implicit banded solve, harmonic face conductivity and apparent heat capacity. The final apparent heat-capacity increment in enthalpy is applied to the stored enthalpy. The inverse table uses trapezoidal integration of heat capacity with two entries at the melting point separated by the latent heat of fusion. Enthalpies within this jump return the melting temperature.
+Both phases in the target have density 8960 kg m⁻³. The separate liquid model uses 8000 kg m⁻³. Three implicit sweeps use harmonic face conductivities and add $L_m/(2\,\mathrm{K})$ to the specific heat within 1 K of melting, where $L_m$ is the heat of fusion. We add the last sweep’s energy increment to stored enthalpy. Inverting the trapezoidal integral of specific heat with a sharp fusion jump returns the melting temperature throughout that jump.
 
-For angular frequency ω, plasma frequency $\omega_p$ and electrical resistivity $\rho_e$ we use the Drude permittivity ε and absorptivity $A_D$,
+For laser angular frequency $\omega=2\pi c/\lambda$, plasma frequency $\omega_p$ with $\omega_p^2=n_e e^2/(\varepsilon_0 m_e)$ and resistivity $\rho_e$, the Drude collision frequency, permittivity and absorptivity are
 
 $$
-\nu=\varepsilon_0\omega_p^2\rho_e,\qquad
-\varepsilon=1-\frac{\omega_p^2}{\omega^2+i\omega\nu},\qquad
+\nu_D=\varepsilon_0\omega_p^2\rho_e,\qquad
+\varepsilon=1-\frac{\omega_p^2}{\omega^2+i\omega\nu_D},\qquad
 A_D=1-\left|\frac{\sqrt{\varepsilon}-1}{\sqrt{\varepsilon}+1}\right|^2.
 $$
 
-The surface absorptivity is the adopted room-temperature value plus $A_D$(T) − $A_D$(293 K). Resistivity is linearly interpolated and continued above 2000 K with the slope of the last segment.
+Here $n_e$ is the metal conduction electron density. For absorption and evaporation, $T_s$ is the lesser of the computed surface temperature and the release limit below. We add $A_D(T_s)-A_D(293\,\mathrm{K})$ to the adopted room-temperature absorptivity. Resistivity is piecewise linear with the last slope extended beyond 2000 K.
 
 For copper-specific gas constant R, normal boiling temperature $T_b$, reference pressure $p_0$ and boiling latent heat $L_v$, the saturation law is
 
@@ -29,7 +29,7 @@ p_\star(T)=p_0\exp[\frac{L_v}{R}\left(\frac{1}{T_b}-\frac{1}{T}\right)],\qquad
 \rho_\star(T)=\frac{p_\star(T)}{RT}.
 $$
 
-For ordinary evaporation set x = $\bar p$/$p_\star$($T_s$), where $\bar p$ is the returned mean pressure and $T_s$ the surface temperature used for the flux. The exit Mach number is one for x ≤ $p_v$(1)/$p_\star$ and zero for x ≥ 1. In between, 60 bisections solve the Knight relation $p_v$(M)/$p_\star$ = x [@Vap] [@RCode]. Here $p_v$ is the exit pressure with heat-capacity ratio 5/3. Recondensation is a separate gas-side sink.
+The target predicts ordinary evaporation at $x=\bar p/p_\star(T_s)$ using the returned mean pressure $\bar p$. The exit Mach number M equals one for $x\le p_v(1)/p_\star$ and zero for $x\ge1$. Otherwise 60 bisections solve the Knight relation $p_v(M)/p_\star=x$ for exit pressure $p_v$ and heat-capacity ratio 5/3 [@Vap] [@RCode]. The gas receives a sonic reference state (Sec. 1.4). Recondensation is a separate sink.
 
 For rapid release the target clips $\bar p$ to the saturation pressures at 0.9 $T_c$ and 0.999 $T_c$ before inverting the saturation law. This gives a limit $T_l$ from 7020 to 7792.2 K for the adopted $T_c$ = 7800 K. The excess power density $q_{\mathrm{ex}}$ is the positive part of the volumetric surface enthalpy above its value at $T_l$, multiplied by surface cell thickness and divided by the target step. At $T_l$ solve for the nonnegative mass flux $J$,
 
@@ -41,7 +41,7 @@ $$
 Limit $J$ to $\rho_\star\sqrt{\frac{5RT_l}{3}}$ and set $J$ to zero at or above $p_\star$(0.999 $T_c$) within a relative tolerance of 10⁻¹². The exit speed is $J/\rho_\star$. Only latent and exit kinetic energy used by this flux are removed. Any unused enthalpy stays in the surface cell. The receiving gas accepts this source and records local pressure exceedances for diagnosis.
 
 ### 1.3 Plume
-We solve the axisymmetric compressible flow equations in PLUTO (Table S20) with a tabulated equation of state for copper and air in local thermodynamic equilibrium. We use an HLLC solver, linear reconstruction with the van Leer limiter, second-order Runge–Kutta time integration and a Courant number of 0.3. Viscosity is not included.
+Table S1 describes the plume grid and sources. We assume local thermodynamic equilibrium for copper and air. We solve the inviscid equations with an HLLC solver, linear reconstruction, the van Leer limiter, second-order Runge–Kutta integration and a Courant number of 0.3 (Table S20).
 
 **Table S1. Gas domain, discretization and source terms.**
 
@@ -62,16 +62,16 @@ We solve the axisymmetric compressible flow equations in PLUTO (Table S20) with 
 
 The state tables use log density, log temperature and linear copper mass fraction. The solver interpolates log pressure and log specific internal energy trilinearly and inverts the monotone tabulation at fixed density and composition. Coordinates are limited to table bounds. A lookup at the cold end returns the boundary state without itself resetting conserved energy or copper mass. The 200 K table boundary is distinct from the 293.15 K radiation limiter. Among 11 main exported temperature fields, the largest count below 200.01 K was 845 of 50 760 cells (1.66%) at 159.48 ns. This is an unweighted count in the stored diagnostic, which precedes the final conduction update. It supplies neither a mass fraction nor an emitting fraction. The optical calculation recovers temperature from the exported state.
 
-The active diffusion model includes Coulomb and polarization interactions and a trace limit at zero copper fraction. The earlier and corrected builds used different compilers and runtimes (Table S20). In the defective build the bulk conduction routine read inversion status values (0–3) as temperatures. Wall heat transfer remained active. The compiler and runtime difference has no established error bound.
+A program defect supplied inversion status codes (0–3) as temperatures, suppressing bulk conduction in the earlier prescribed-source calculation. Wall heat exchange remained active. Compiler and runtime also changed (Table S20). Their effect is unquantified.
 
-For the wall law let δ be half the first cell thickness, $T_g$ the first gas temperature, $T_s$ the target temperature and κ the gas conductivity. The no-jump conductance is κ/δ. The jump calculation uses the molecular contribution $\kappa_m$ for N₂, O₂ and NO and conductances
+For first-cell temperature $T_g$, half thickness δ and total gas conductivity κ, the no-jump wall conductance is κ/δ. With accommodation coefficient α the molecular conductance $h_{\mathrm{mol}}$ and total conductance G are
 
 $$
-h=\frac{2\alpha}{2-\alpha}\sum_s {3k_B n_s\sqrt{\frac{k_BT_g}{2\pi m_s}}},\qquad
-G=\frac{1}{\delta/\kappa_m+1/h}+\frac{\kappa-\kappa_m}{\delta}.
+h_{\mathrm{mol}}=\frac{2\alpha}{2-\alpha}\sum_s {3k_B n_s\sqrt{\frac{k_BT_g}{2\pi m_s}}},\qquad
+G=\frac{1}{\delta/\kappa_m+1/h_{\mathrm{mol}}}+\frac{\kappa-\kappa_m}{\delta}.
 $$
 
-The molecular sum uses number densities $n_s$, masses $m_s$ and first-cell temperature before the wall update. Only those molecules incur the series resistance. The implicit energy update uses G times the updated gas-to-surface temperature difference with an energy limiter. We took the air–copper accommodation coefficients measured by Klett and Irey [@KlettIrey] from Dayton’s chapter in Lafferty’s compilation [@Dayton]. For air on commercial copper, α was 0.698 at 243 K and 0.823 at 77.4 K. We used these values only for sensitivity tests because their applicability to a hot copper–air mixture is uncertain.
+The sum uses the number densities $n_s$ and masses $m_s$ of N₂, O₂ and NO before the wall update. Only N₂ and O₂ contribute to $\kappa_m$ (see below). The implicit update multiplies G by the updated gas-to-surface temperature difference and limits the energy transfer. We took the measurements of Klett and Irey [@KlettIrey] from Dayton [@Dayton]. For air on commercial copper, α was 0.698 at 243 K and 0.823 at 77.4 K. We use these values only to test sensitivity in the hot mixture.
 
 **Transport in the gas.** The electron contribution to conductivity uses the electron density $n_e$ and the collision frequencies with ions and neutrals, $\nu_{ei}$ and $\nu_{en}$. Heavy species of mass $m_s$ and collision diameter $d_s$ contribute in proportion to their mole fractions $x_s$,
 
@@ -80,30 +80,38 @@ $$
 \kappa_h=\sum_s {x_s\frac{75 k_B}{64 d_s^2}\sqrt{\frac{k_B T}{\pi m_s}}}.
 $$
 
-The Coulomb logarithm has a lower limit of 2. The copper–air diffusion coefficient combines pairs of copper species $i$ and air species $j$. The mole fractions in this sum are normalized within each group. For total heavy-particle density $n$, mean collision diameter $d_{ij}$ and reduced mass $\mu_{ij}$, the mixture rule and neutral-pair coefficient are
+The Coulomb logarithm is at least 2. For copper species $i$ and air species $j$, $x_i$ and $x_j$ are normalized within each group. With heavy-particle density $n$, mean collision diameter $d_{ij}$ and reduced mass $\mu_{ij}$, the mixture and neutral-pair coefficients are
 
 $$
 \frac{1}{D}=\sum_{i,j}{\frac{x_i x_j}{D_{ij}}},\qquad
 D_{ij}^{\mathrm{hs}}=\frac{3}{8n d_{ij}^2}\sqrt{\frac{k_B T}{2\pi\mu_{ij}}}.
 $$
 
-For an ion and a neutral we take the smaller of this coefficient and the polarization coefficient $k_B T/(1.105\mu_{ij} n k_L)$, where $k_L$ is the Langevin rate coefficient. Ion pairs use Coulomb collisions. The diffusive copper mass flux approaches the one-way thermal flux as its magnitude increases. With copper mass fraction $Y$, gas density $\rho$ and mean copper thermal speed $\bar v$, the limiter is
+For ion–neutral pairs we use the smaller of the neutral value and $k_BT/(1.105\mu_{ij}n k_L)$ with Langevin rate $k_L$. Ion pairs use Coulomb collisions. At zero copper mass fraction Y we tabulate D at $Y=10^{-6}$. At each face we evaluate $\rho D$ at the arithmetic mean of the adjacent primitive states. The mass fraction difference is taken over center spacing $\Delta n$ along the face normal. The donor cell $u$ has the larger Y, bounded between zero and one for the limit. The physical normal flux is
 
 $$
-J_F=-\rho D\nabla Y,\qquad J_{\mathrm{max}}=\frac{\rho Y\bar v}{4},\qquad J=\frac{J_F}{1+|J_F|/J_{\mathrm{max}}}.
+J_F=-(\rho D)_{\mathrm{face}}\frac{\Delta Y}{\Delta n},\qquad J_{\max}=\frac{\rho_u Y_u}{4}\sqrt{\frac{8k_BT_u}{\pi m_{\mathrm{Cu}}}},\qquad J_n=\frac{J_F}{1+|J_F|/J_{\max}}.
 $$
 
-**Continuum and droplets.** For each ion stage the Kramers–Unsöld continuum absorption coefficient is $K n_e n_i[\exp(h\nu/k_B T)-1]$, where $K$ is the frequency-dependent Kramers coefficient and $n_i$ is ion density. In the integrated radiation loss the ratio of free–bound to free–free power is the ionization energy divided by $k_B T$. Prescribed droplets move ballistically at the measured edge speed. The model takes the jet diameter equal to the mean melt depth and uses the diameter ratio in Table S15. Heat transfer to droplets at the boiling temperature combines free-molecular and continuum resistances in series.
+If the donor contains no copper, the flux is zero. The associated energy flux is $(h_{\mathrm{Cu}}-h_{\mathrm{air}})J_n$, using the specific enthalpy difference.
+
+**Nitric oxide.** The input reader interpreted the species name NO as a Boolean value. The sums for heavy-particle conductivity and copper–air diffusion therefore exclude NO, as do their normalization factors and the number density $n$. Equilibrium, electron–neutral collisions and wall accommodation retain NO. At 12 sampled nodes the archived total conductivity and diffusion coefficient matched the values calculated without NO.
+
+We restored the two NO entries in a separate property calculation at $Y=0,10^{-6},0.1,0.5,0.9$, 21 logarithmically spaced densities from 0.001 to 100 kg m⁻³ and 300–12 000 K in 100 K steps, refined to 25 K from 1500 to 5000 K. The largest absolute relative changes on this grid were decreases at 100 kg m⁻³. In air, heavy-particle conductivity fell by 2.36% at 9300 K and total conductivity by 2.25% at 8600 K. Diffusion fell by 14.81% at 6100 K for trace copper, including the zero-fraction entry. Percentages are relative to the calculation without NO. The effect on plume evolution remains untested.
+
+**Continuum and droplets.** For each ion stage the Kramers–Unsöld continuum absorption coefficient is $K n_e n_i[\exp(h\nu/k_B T)-1]$, with frequency-dependent coefficient $K$, ion density $n_i$, Planck constant $h$ and optical frequency $\nu$. The integrated free–bound to free–free loss ratio is the ionization energy divided by $k_B T$.
+
+The prescribed droplet mass is $M_d=\max(\eta E\rho_s-M_v,0)$ for removal volume per energy $\eta$, nominal energy $E=400$ µJ, solid density $\rho_s$ and total vapor release $M_v$ from the preceding target solution. The initial radius is 0.945 times the area-weighted mean maximum melt depth over molten rings (Table S15). We launch ballistic parcels at a constant mass rate from 84.7 to 300 ns solver time in 1 ns bins. Only cells with $Y>0.5$ in each parcel’s axial row heat the droplets. Free-molecular and continuum resistances act in series at the boiling temperature.
 
 ### 1.4 Exchange
 
-The main target interval is 0.00625 ns. The gas requests the surface temperature, absorptivity, vapor state, rapid-release flux and melt size needed for its adaptive steps. The following sequence applies separately to each ring.
+The gas requests surface temperature, absorptivity, sonic vapor state, rapid release and melt geometry as needed. The main target interval is 0.00625 ns. For each ring we use the following steps.
 
-1. Initialize the transmission to unity, the pressure to zero and cumulative predicted, received and corrected masses to zero. Predict the first target source using this initial feedback.
-2. Integrate the source over overlapping time intervals and annular areas in the gas. Accumulate actual received mass separately for ordinary evaporation and rapid release. Accumulate time integrals of transmission and pre-source wall pressure over completed gas steps.
-3. At the next request divide the new integrals by the completed duration. Interpolate the means at ring centers, holding the innermost value toward the axis. Outside the radial support use unit transmission and zero pressure. Map cumulative mass at ring faces by interpolation in squared radius and difference successive face totals. With no completed step, reuse the last intensive values and add no mass.
-4. At the common time subtract interpolated cumulative predicted ordinary evaporation and previously applied corrections from cumulative ordinary mass received. Debit this signed difference times $L_v$ divided by ring area at the next target step and accumulate the correction. Advance as needed to answer the request. No iteration or relaxation is applied.
-5. On final exchange record the outstanding reconciliation without taking another step.
+1. Start with full transmission, zero pressure and zero cumulative masses. Predict the first source.
+2. At each gas step reconstruct saturation from the interpolated sonic state. Solve the Knight relation again at the receiving cell’s local pressure before injection. The ordinary mass flux is $\rho_v M\sqrt{5RT_v/3}$ with exit density $\rho_v$ and temperature $T_v$. For rapid release integrate mass and energy over overlapping times and annuli, distribute them over exposed area and cap the mass at the receiving sonic capacity. Scale energy by the fraction admitted. Record local pressure exceedances without blocking release. Accumulate the two received masses separately.
+3. Average transmission and pre-injection pressure over completed gas steps. Interpolate at ring centers with the innermost value extended to the axis, full transmission and zero pressure outside the support. Interpolate cumulative masses in squared radius at ring faces and difference adjacent totals. With no new step retain the previous means and add no mass.
+4. From cumulative ordinary mass received subtract the target prediction interpolated to the same time and all earlier corrections. Debit this signed mass times $L_v$ per ring area at the next target step. Advance without iteration or relaxation.
+5. Record any outstanding correction at the final exchange without taking another step.
 
 ### 1.5 Camera and image measurements
 
@@ -111,20 +119,22 @@ Chen et al. [@DATA] give intensifier settings of 660 for focusing and 960 for ac
 
 We estimated each gray level in the published pseudocolor frames by nearest RGB distance to a 256-entry jet palette, averaging tied levels, including the ambiguous region near levels 28–32. A synthetic compression check gave about two levels rms and 1–4% changes in sums. These checks do not restore clipped information. The 400 µm scale bar measured 37.30 ± 0.5 pixels, giving 10.72 ± 0.15 µm per pixel.
 
-The camera line list combines NIST transition rates [@ASD] and observed Kurucz Cu I–III lists (2900–2902, positive wavelengths, archived 6 December 2026) [@KuruczCu]. Matched transitions retain NIST probabilities. Added transitions retain lower and upper energies and statistical weights. The population table supplies ion density divided by partition function, interpolated on the density, temperature and composition grid with dissolved levels removed. We use thermal Doppler profiles and Voigt profiles where Stark widths are supplied. The adopted full widths for Cu I at 510.554, 515.324 and 521.820 nm are 17, 152 and 180 pm at 10²³ electrons m⁻³ [@HFS], scaled with electron density. Their use outside the measurement temperatures is an extrapolation.
+We combine NIST rates [@ASD] with observed positive-wavelength Cu I–III lines from Kurucz (lists 2900–2902, archived 6 December 2026) [@KuruczCu]. NIST rates take precedence for matches. Additional lines retain both level energies and statistical weights. We interpolate ion densities divided by partition functions on the property grid and exclude dissolved levels. The profiles are Doppler broadened, with Voigt profiles for the Stark widths in Table S19 [@HFS], scaled linearly with electron density. We match only neutral copper within 5 pm. An earlier 50 pm rule without a species restriction gave identical results to eight digits in three tests. Only neutral copper lines had nonzero Stark widths in the snapshot checked.
 
-With zero incident background we integrate parallel rays from back to front. For a segment of length ℓ, extinction $\chi$ and emissivity $j$, the outgoing intensity is $I_{\mathrm{in}}\exp(-\chi\ell)+\frac{j}{\chi}[1-\exp(-\chi\ell)]$, using $j\ell$ for the added term at zero extinction. The continuum at band center is multiplied by band width. For each line we integrate the excess of the line-plus-continuum result over the continuum alone. A hyperbolic-sine grid about line center uses a scale twice the narrowest relevant half width among cells reaching 10⁻⁶ of peak emission or opacity, transformed step 0.15 and trapezoidal quadrature to the filter edges.
+We trace parallel rays at pixel centers through complete radial shells inside 700 µm (last edge 686.9 µm). In each axial row we sum each line’s optically thin contribution over distinct absolute ray offsets. We keep lines accounting for at least 10⁻⁴ of the row’s total thin line emission. With zero background we integrate from back to front. Over length ℓ with extinction $\chi$ and emissivity $j$, the outgoing intensity is $I_{\mathrm{in}}\exp(-\chi\ell)+\frac{j}{\chi}[1-\exp(-\chi\ell)]$, adding $j\ell$ at zero extinction.
+
+We multiply the central continuum by the bandwidth and add each retained line’s excess over the continuum separately, neglecting line overlap. We use the thin approximation only if the optical-depth bound is below 10⁻⁸ and both band edges lie more than 1000 maximum half widths from line center. Otherwise we integrate to the band edges by trapezoidal quadrature on a hyperbolic-sine grid with transformed step at most 0.15. The scale is twice the smallest half width among cells reaching 10⁻⁶ of the row maximum in line emissivity or integrated line opacity. Axial overlap weights map emergent intensities to pixel rows.
 
 We integrate piecewise-linear radiance over each gate and sample 81 rows by 84 columns. The target lies at the lower edge. The crater rim does not obscure light. We convolve the finite array with a normalized disk of radius 218 µm using zero padding. This represents 500 µm defocus at numerical aperture 0.4, selected using 0, 20 and 30 ns. Shifting the coordinate origin cannot test loss at the frame boundary. Each calculation uses one gain matching the linear sum to the masked experimental sum at 300 ns. Rounding and clipping to 0–255 follow.
 
-For each frame $B$ is the median of the pooled four 6 × 6 corner patches. The noise scale $s$ is the larger of 0.5 and 1.4826 times their median absolute deviation. Open the region $I-B>\max(5,3s)$ with a 3 × 3 square, retain the largest four-connected component and dilate twice with a cross. Sum $I-B$ over this mask for L and use the same weights for centroids and rms widths. Level counts use all pixels before background subtraction. Zero signals are nondetections. Logarithms omit nonpositive pairs without a substitute floor. The common comparison uses the intersection of positive pairs excluding the gain frame.
+For each frame $B$ is the median of the pooled four 6 × 6 corner patches. The noise scale $s_B$ is the larger of 0.5 and 1.4826 times their median absolute deviation. Open the region $I-B>\max(5,3s_B)$ with a 3 × 3 square, retain the largest four-connected component and dilate twice with a cross. Sum $I-B$ over this mask for L and use the same weights for centroids and rms widths. Level counts use all pixels before background subtraction. Zero signals are nondetections. Logarithms omit nonpositive pairs without a substitute floor. The common comparison uses the intersection of positive pairs excluding the gain frame.
 
 ### 1.6 Instantaneous band power and hot volume
 
 For Fig. 3(d) and Table S9 we recover T from density, pressure and composition in each exported field and sum optically thin band emissivity per steradian times annular cell volume over the whole domain using radial face areas. Lines are selected in band and the continuum is evaluated at band center times the width. For a threshold $T_0$ divide the loss from cells with T ≥ $T_0$ by the total loss between the same fields near 199.5 and 329.5 ns. These fields accompany the 200 and 330 ns gate labels. The hot volumes use the stored temperature diagnostic and cell-center spacings. The instantaneous full-domain power, finite-frame gate-averaged radiance and processed signal differ in more than optical depth.
 
 ## 2. Liquid model
-The axisymmetric two-phase calculation uses geometric volume-of-fluid advection [@VOF] and surface tension [@Tension] in Basilisk. Table S20 identifies the local implementation.
+Table S2 gives the liquid grid and properties. We use axisymmetric geometric volume-of-fluid advection [@VOF] and surface tension [@Tension] (Table S20).
 
 **Table S2. Liquid domain, material properties and grid controls.**
 
@@ -140,7 +150,7 @@ The axisymmetric two-phase calculation uses geometric volume-of-fluid advection 
 
 **Drive.** The pressure of the plume run acts on the liquid as a pressure jump at the interface, added to the capillary term. Only pressure above ambient is applied. In interface cells within one cell width of the original surface or below it, it is the wall pressure of the plume run. Higher up the first valid sample of the plume field is taken along the outward normal, in steps of 0.25 µm up to 8 µm, with heights shifted by the melt depth to match the plume grid. Where no valid sample exists the excess pressure is zero.
 
-**Melt history.** Depth and radius of the melt come from the target model of the same plume run and may only grow. The solid is a paraboloid below which the copper is held at rest. The liquid therefore does not solidify in this model.
+**Melt history.** The target supplies nondecreasing melt depth and radius. The liquid cannot solidify.
 
 **One-way.** The liquid returns no mass, momentum, energy or shape to the plume, and it does not evaporate.
 
@@ -148,7 +158,7 @@ The initial surface is flat and the fluids start at rest. The wall pressure, gas
 
 For Figs. 5–7 tag connected nonsolid regions with liquid fraction above 0.001. The component with the largest volume below the original plane is the pool. Other components are detached. Centroids use component volumes. The geometric top takes the highest nonsolid cell center with fraction above 0.5 regardless of connection or component size. These thresholds allow a centroid above the geometric top.
 
-For an off-axis ring of volume $V$ and major radius $r$, write $a=\sqrt{\frac{V}{2\pi^2 r}}$. For $a<r$ round $V$ divided by the volume of a sphere of radius $1.89a$ to the nearest integer, with a minimum of one. Rescale the sphere radii to conserve $V$. Near-axis pieces become one sphere. Assign random azimuths and combine projected disks on a 0.125 µm raster. For each coverage threshold take the upper edge of the highest qualifying 2.5 µm pixel row including the connected contribution. Report medians over seeds 0–19. Figure 6(c) samples every 10 ns. The late comparison averages 17 such medians per threshold. This projection differs from the illustration in Fig. 7.
+For a ring of volume $V$ and major radius $r$, let $a=\sqrt{V/(2\pi^2r)}$. For $a<r$ divide $V$ by the volume of a sphere of radius $1.89a$, round to the nearest integer (minimum one) and rescale radii to conserve $V$. Near-axis pieces become single spheres. Project the spheres at random azimuths and rasterize the union of their disks at 0.125 µm. Separately, clip interface segments at the connected height and count occupied vertical intervals at 1/64 µm spacing. For each coverage threshold take the higher qualifying 2.5 µm row edge from the two constructions, then the median over 20 realizations. Figure 6(c) samples every 10 ns. The late average uses 17 medians per threshold. Figure 7 uses a separate display construction.
 
 Tables S10 and S11 distinguish geometric fits from projected heights. The native rise and late fits in Fig. 6(d) use 317 and 169 samples at 1 ns spacing over 130–446 and 474–642 ns. The matched comparison interpolates geometric heights to 12 rise and four late observations, retaining duplicate markers. Fit a straight line by unweighted least squares in each window. The rms difference uses 17 measured heights over 90–645 ns. The experimental digitization precision is about ±3 ns and ±2 µm. It excludes any uncertainty in identifying the visible edge.
 
@@ -156,7 +166,11 @@ Tables S10 and S11 distinguish geometric fits from projected heights. The native
 
 ### 3.1 Exchange and liquid grids
 
-Table S3 gives the comparisons with each finer member as reference. At 0.0125 ns two realizations connect separate series. The first two pairs use original droplet inputs. For the original 0.00625 ns calculation the radius derived from the target history was 17.5% smaller than the input. We therefore rebuilt mass and radius once from that calculation and used those same inputs at the three shortest intervals, with and without a wall jump. The original 0.0125/0.00625 ns pair gave differences of 0.09784 in pressure, 0.00377 in transmission, 0.01242 in impulse, 0.05976 in vapor mass and 0.01876 in gas absorption. Those cases were superseded for the principal comparison. The rebuilt 0.00625 ns case was retained before the finer comparison regardless of its outcome.
+Table S3 compares histories on target rings in 0.5 ns bins, with the finer case as reference. We use the unweighted relative $L_2$ norm for gas pressure and the absolute rms weighted by ring area and bin duration for transmission. For impulse, integrate pressure in time before taking the area-weighted relative $L_1$ norm. Vapor mass is cumulative ordinary plus rapid release before recondensation, excluding droplets. We report the larger relative difference from the target and gas records. Gas absorption uses the relative difference of final integrals.
+
+At 0.05 ns the original droplet inputs (5.435 ng and 5.502 µm) differed from the target-derived values by 8.2% and 24.4% of the inputs, exceeding the 5% limit. One repeat with 5.879 ng and 4.158 µm reduced these discrepancies to 0.0542% and 0.000052%. Tables I and S3–S5 retain the original case to match the inputs at 0.025 ns. The repeat lies outside the 14 cases.
+
+Separately, the original 0.00625 ns case gave a radius 17.5% below its input. We rebuilt both inputs once for all three shortest intervals and wall conditions. The superseded original 0.0125/0.00625 ns pair gave 0.09784, 0.00377, 0.01242, 0.05976 and 0.01876 in the row order of Table S3(a). We retained the rebuilt 0.00625 ns case before the finer comparison.
 
 **Table S3. Differences at 800 ns solver time under exchange refinement.** The reference is the finer member in each pair. The first two pairs use original inputs and the next two use rebuilt inputs. Values were compared before rounding.
 
@@ -181,12 +195,12 @@ Table S3 gives the comparisons with each finer member as reference. At 0.0125 ns
 
 The recorded within-solver balances meet the 1% limits. Table S4 reports the separate transfer mismatch. The last pressure comparison fails for each wall condition.
 
-The original 0.025/0.0125 ns pair failed both the pressure and transferred-mass limits. The rebuilt 0.0125/0.00625 ns pair passed with little margin. In the last no-jump pair 76% of the squared pressure difference lies within 3 µm of the axis and 84% occurs between 72 and 172 ns experimental time. The subsets overlap. A 10 ns running mean still gives 0.117. Pressure weights each ring equally. Impulse integrates in time and weights by area. Halving the last interval increased exchanges with fresh data from 47 955 to 61 074 while gas steps changed from 92 240 to 93 112. The test varies the exchange schedule under adaptive gas stepping. It establishes neither a joint time limit nor gas-grid independence.
+The original 0.025/0.0125 ns pair failed the pressure and vapor mass tests. The rebuilt 0.0125/0.00625 ns no-jump pair met all five numerical limits. For the finest no-jump pair, 76% of the binned squared pressure difference lies within 3 µm of the axis and 84% occurs at 72–172 ns experimental delay. These subsets overlap. A separate 10 ns running mean of the lagged pressure used by the target gives 0.117. Halving the last interval increased exchanges with fresh data from 47 955 to 61 074 and gas steps from 92 240 to 93 112. This test establishes neither a joint time limit nor gas-grid independence.
 
 - **Phase explosion.** The mass from phase explosion rises with every refinement (0.95 to 1.44 ng over five intervals). The finer three use rebuilt droplet inputs. The stop acts on the returned mean pressure. In the main run 66% of the phase-explosion mass entered while the pressure in the receiving cell at that instant was at or above the saturation pressure at the locally interpolated ejecta temperature. This diagnostic differs from the fixed upper-pressure stop of the target. The 66% is not an estimate of the mass that an instantaneous veto would reject.
-- **Late brightness.** Between the two finest intervals the summed radiance before defocus and gain differs by at most 18% up to 630 ns (at 330 ns) and by 29% at 730 ns, and the 8-bit camera signal by 24% at 730 ns.
+- **Late brightness.** Relative to the finer no-jump case, the main summed radiance before defocus and gain differs by up to 18.24% through 630 ns (at 330 ns). At 730 and 740 ns the excess reaches 28.6% and 31.5% before processing and 23.8% and 28.2% after processing.
 
-The original close check for the finest no-jump case failed after the target process timed out. Replaying its exchange journal reproduced every recorded reply and recovered the missing target outputs used in the interval comparison, Table S4 and liquid forcing. The plume fields and images come from the original gas calculation.
+At 0.003125 ns all three target processes were terminated at the 600 s wall-clock limit. Their exit checks remain failed. Replaying the recorded exchanges recovered the target outputs for the comparisons, budgets and finer liquid forcing. The plume fields and images come from the original gas calculations.
 
 - **Spatter height.** Refining the liquid grid from 0.25 to 0.125 µm changes the height measures by 13 to 34%. Grid convergence is not shown. As of 26 December both runs with 0.0625 µm cells are incomplete and are not used. In each, several hundred implicit viscosity solves stopped at the limit of 100 iterations without meeting the tolerance of 0.001. The effect on the heights is unknown. The complete runs with 0.25 and 0.125 µm cells gave no such warning.
 
@@ -196,9 +210,9 @@ The original close check for the finest no-jump case failed after the target pro
 
 Each solver balances its recorded terms on its own reference. The final residuals below 0.002% concern the laser, gas energy and gas copper ledgers in the 14 conducting cases. They cannot test the cost of transferring copper between solvers.
 
-Take solid copper at the initial temperature as reference. The converted energy for transferred mass M is ${E}^{\mathrm{g}} - sM$, where $E^{\mathrm{g}}$ is the native gas energy and $s = 5RT_b/2 - L_v - H_l(T_b) = -5.18976$ MJ kg⁻¹. Liquid enthalpy $H_l(T_b)$ is 1.38710 MJ kg⁻¹. For rapid release the gas receives 12.412 µJ on this reference and the target loses 2.166 µJ, including 0.940 µJ of exit kinetic energy on each side. The difference comprises 5.022 µJ of liquid enthalpy left on the fixed mesh and 5.224 µJ from incompatible vaporization costs. Ordinary evaporation adds 0.994 µJ. The total surplus of 11.240 µJ equals 36.7% of the target laser integral and 2.86% of incident energy. In the finest case 11.2 µJ is the rapid-release contribution alone.
+With solid copper at the initial temperature as reference, the energy for transferred mass M is $E^{\mathrm{g}}-s_E M$, where $E^{\mathrm{g}}$ is the native gas energy. Each case uses its own liquid enthalpy at boiling in $s_E=5RT_b/2-L_v-H_l(T_b)$. The shift is −5.24018 MJ kg⁻¹ for tabulated copper and −5.18976 MJ kg⁻¹ for the other cases in Table S4. In the main case $H_l(T_b)$ is 1.38710 MJ kg⁻¹. For rapid release the gas receives 12.412 µJ on this reference and the target loses 2.166 µJ, including 0.940 µJ of exit kinetic energy on each side. The difference comprises 5.022 µJ of liquid enthalpy left on the fixed mesh and 5.224 µJ from incompatible vaporization costs. Ordinary evaporation adds 0.994 µJ. The total surplus of 11.240 µJ equals 36.7% of the target laser integral and 2.86% of incident energy. In the finest case 11.2 µJ is the rapid-release contribution alone.
 
-Of 64.938 µJ conducted to the wall, 40.812 µJ crosses the represented rings and 24.126 µJ falls outside. The separate recondensation term uses boiling liquid as reference. Neither heat is returned. The target integral of laser absorption is 30.631 µJ, about 0.150 µJ above the gas-side quadrature used in Fig. 4. The net gas energy carried by copper on the native reference is 3.011 µJ. These terms differ from the common-reference surplus.
+Of 64.938 µJ conducted to the wall, 40.812 µJ crosses the represented rings and 24.126 µJ falls outside. Condensation heat is the positive native energy removed minus condensed mass times $5RT_b/2-L_v$, relative to boiling liquid. Neither heat is returned. The target integral of laser absorption is 30.631 µJ, about 0.150 µJ above the gas-side quadrature used in Fig. 4. The net gas energy carried by copper on the native reference is 3.011 µJ. These terms differ from the common-reference surplus.
 
 **Short interface trial.** A separate scheme returned heat, removed enthalpy with receding material and changed the energy cost of vapor transfer. It was tested to 60 ns solver time. At 0.05 ns the lag residual was 0.0132 of absorbed energy against a limit of 0.01. The 0.05/0.025 ns pair failed pressure, target absorption and recession with differences of 0.109, 0.061 and 0.260. The 0.025/0.0125 ns pair gave 0.109, 0.060, 0.079 and 0.160 for pressure, gas absorption, target absorption and recession against 0.10, 0.05, 0.05 and 0.10. At 0.0125 ns the failed scheme increased gas absorption by 25%, decreased target absorption by 7% and increased radius from 135 to 147 µm relative to the original scheme. These changes cannot isolate heat return or predict the late shock.
 
@@ -207,7 +221,7 @@ Of 64.938 µJ conducted to the wall, 40.812 µJ crosses the represented rings an
 - **Gas conductivity.** Reactive transport contributes to equilibrium air conductivity [@Air]. Its magnitude and effect on fading in this transient mixture are unknown.
 - **Local thermodynamic equilibrium** is assumed in the gas. The property table ends at 200 K. Expanding copper-rich gas reaches this limit, so the lowest temperatures are uncertain. The model excludes condensation in the gas.
 - **Material data.** Both alternative copper data sets preserve the late shock criterion and the three specified budget inequalities. Most energy measures change by more than 5%. The largest copper change is 28.4% in final gas copper in the low-absorption repeat. The critical temperature is uncertain (published estimates from 5100 to 8900 K [@Scale], 7800 K used). It sets both bounds of the surface temperature limit and enters the latent heat. Its effect was not tested. The electron-atom cross-sections are order-of-magnitude values.
-- **Prescribed droplets.** The main gas calculation uses 5.45 ng with an initial radius of 4.54 µm, launched at 344 m/s, a speed taken from the experiment [@DATA]. The liquid model gives 10.3 and 10.9 ng of detached liquid for the two plume runs, about twice as much. In the main run 0.13% of the prescribed mass evaporates by 800 ns solver time, which takes 0.032 µJ of latent heat. With twice the mass, the same radius and unchanged gas this would be about 0.065 µJ, which suggests a small part in the overall energy budget. The effect on local gas conditions was not tested. The real droplet size is unknown. Drag and light scattering are not included.
+- **Prescribed droplets.** The main gas calculation uses 5.45 ng with an initial radius of 4.54 µm, launched at 344 m/s, a speed taken from the experiment [@DATA]. The liquid model gives 10.3 and 10.9 ng of detached liquid for the two plume runs, about twice as much. In the main run 0.13% of the prescribed mass evaporates by 800 ns solver time, which costs 0.032 µJ in latent heat alone. The vapor also carries energy into the gas. With twice the mass, the same radius and unchanged gas this would be about 0.065 µJ, which suggests a small part in the overall energy budget. The effect on local gas conditions was not tested. The real droplet size is unknown. Drag and light scattering are not included.
 - **Liquid model.** The ejected liquid neither evaporates nor solidifies and does not act on the gas. The calculations therefore cannot test whether evaporation or feedback from the liquid causes the plateau in the measured height.
 - **Axial symmetry.** Detached liquid off the axis is a ring. Break-up around the axis is not computed. The three-dimensional crown is an illustration.
 

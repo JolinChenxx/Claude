@@ -14,7 +14,7 @@ table,name,quantity,symbol,unit,scale,note
 14,T_ambient,Initial temperature,T_0,K,1,Adopted range ±5 K
 14,gate_width,Exposure time,\Delta t,ns,1e9,Gate opens at the stated delay
 14,NA_objective,Numerical aperture,\mathrm{NA},1,1,Collection objective
-14,um_per_px_S4,Image scale,s,µm per pixel,1,Reading precision ±0.15 µm per pixel
+14,um_per_px_S4,Image scale,s_{\mathrm{px}},µm per pixel,1,Reading precision ±0.15 µm per pixel
 14,threshold_paper,Area threshold,I_{\mathrm{min}},gray levels,1,Separate from the level 250 flag
 14,t0_offset_shock,Clock offset,\Delta t_0,ns,1,Earlier shock fit
 14,t_ref_norm,Gain reference,t_{\mathrm{ref}},ns,1e9,One gain per calculation
@@ -24,8 +24,8 @@ table,name,quantity,symbol,unit,scale,note
 15,cu_T_crit,Critical temperature,T_c,K,1,Adopted value [@Scale]
 15,cu_L_melt,Latent heat of fusion,L_m,kJ kg⁻¹,1e-3,±3%
 15,cu_L_vap,Latent heat of vaporization,L_v,kJ kg⁻¹,1e-3,±3% at boiling
-15,cu_rho_solid,Solid density,\rho_s,kg m⁻³,1,±0.5%
-15,cu_rho_liquid,Liquid density,\rho_l,kg m⁻³,1,±2%
+15,cu_rho_solid,Target density,\rho_s,kg m⁻³,1,±0.5%
+15,cu_rho_liquid,Liquid model density,\rho_l,kg m⁻³,1,±2%
 15,cu_surface_tension_liquid,Surface tension,\gamma,N m⁻¹,1,Constant in the liquid model
 15,cu_cp_liquid,Liquid heat capacity,"c_{p,l}",J kg⁻¹ K⁻¹,1,Adopted constant
 15,cu_A1064_RT,Room-temperature absorptivity,A_0,1,1,Adopted range 0.015–0.05

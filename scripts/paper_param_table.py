@@ -58,7 +58,10 @@ def render():
         return "P" if name in PARTLY_CHECKED else ("V" if registry[name]["verified"] is True else "U")
 
     out = ["# Model parameters",
-           "The main values are given below. Ranges describe the input data or adopted sensitivity settings. "
+           "Table S13 gives physical constants. Table S14 lists irradiation and imaging settings. "
+           "Table S15 gives copper and surface parameters. Table S16 gives temperature-dependent properties. "
+           "Table S17 describes the gas mixture and Table S18 the molecular data. Table S19 lists Stark widths. "
+           "Ranges describe the input data or adopted sensitivity settings. "
            "They do not bound the error in the calculated observables. In the source column V means checked "
            "against the cited source, P means partially checked and U means unverified. A check of an input "
            "does not validate a model assumption. A unit of 1 denotes a dimensionless quantity."]
@@ -97,7 +100,8 @@ def render():
                "Adopted conductivity ranges are ±5% for solid and ±15% for liquid. Resistivity ranges are ±5% "
                "and ±10%, respectively. Table S12 gives the repeat calculations.")
     out += ["## Table S17. Gas composition and collision parameters.",
-            "Initial dry-air mole fractions are normalized after omission of trace gases. Molar masses, "
+            "Dry-air mole fractions precede normalization. We omit trace gases and divide the three entries by their sum, 0.99964. "
+            "The NO diameter and polarizability are nominal values omitted from transport (Sec. 1.3). Molar masses, "
             "mole fractions and polarizabilities are partially checked. Collision diameters are estimates. "
             "The adopted ranges for the last two columns are ±15%."]
     # PyYAML interprets an unquoted NO key as False.
@@ -107,7 +111,7 @@ def render():
     air, masses = species("air_mole_fractions"), species("atomic_weights_air")
     diam, pol = species("hs_diameter"), species("polarizability")
     names = {"N2": "N₂", "O2": "O₂"}
-    out.append(table(["Species", "Atomic molar mass (g mol⁻¹)", "Initial mole fraction",
+    out.append(table(["Species", "Atomic molar mass (g mol⁻¹)", "Input mole fraction",
                       "Diameter (10⁻¹⁰ m)", "Polarizability volume (10⁻³⁰ m³)"],
                      [[names.get(k, k), masses.get(k, "–"), air.get(k, "–"),
                        number(diam[k], "1e10"), number(pol[k], "1e30")] for k in diam]))

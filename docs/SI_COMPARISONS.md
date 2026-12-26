@@ -4,7 +4,7 @@ All delays are experimental times in ns. We added 28 ns to sample solver time ex
 
 ## Table S5. Shock, emission and budgets by case
 
-**(a) Axial front.** Each pair gives the rms log ratio and rms difference in µm for all 21 markers, the first six and the last 15. R is the radius at 327.4 ns in µm. The original droplet inputs were replaced once for the three shortest interval families.
+**(a) Axial front.** Each pair gives the rms log ratio and rms difference in µm for all 21 markers, the first six and the last 15. R is the radius at 327.4 ns in µm. The three shortest intervals use a common rebuild. The separate 0.05 ns repeat is excluded (Sec. 3.1).
 
 | Case | Droplets | All log | All µm | Early log | Early µm | Late log | Late µm | R |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -150,7 +150,7 @@ Radii in µm for the pressure ratios of Table S7. The selection includes the ear
 
 **(a) Cell center.**
 
-| Marker | Delay | Measured | 1.1 | 1.2 | 1.3 | 1.5 | 2.0 |
+| Marker | Delay (ns) | Measured | 1.1 | 1.2 | 1.3 | 1.5 | 2.0 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 25.2 | 86.5 | 113.697 | 113.697 | 113.697 | 113.697 | 112.219 |
 | 2 | 25.2 | 114.1 | 113.697 | 113.697 | 113.697 | 113.697 | 112.219 |
@@ -162,7 +162,7 @@ Radii in µm for the pressure ratios of Table S7. The selection includes the ear
 
 **(b) Interpolated pressure crossing.**
 
-| Marker | Delay | Measured | 1.1 | 1.2 | 1.3 | 1.5 | 2.0 |
+| Marker | Delay (ns) | Measured | 1.1 | 1.2 | 1.3 | 1.5 | 2.0 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 25.2 | 86.5 | 114.975 | 114.702 | 114.429 | 113.883 | 113.646 |
 | 2 | 25.2 | 114.1 | 114.975 | 114.702 | 114.429 | 113.883 | 113.646 |
@@ -178,7 +178,7 @@ Powers in mW sr⁻¹ in the 498–522 nm band. Hot includes T at or above the th
 
 **Threshold 7000 K**
 
-| Case | t₁ | t₂ | Hot₁ | Cool₁ | Hot₂ | Cool₂ | Hot loss | Cool loss | Net loss | Hot % |
+| Case | t₁ (ns) | t₂ (ns) | Hot₁ | Cool₁ | Hot₂ | Cool₂ | Hot loss | Cool loss | Net loss | Hot % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fixed | 199.4872 | 329.4823 | 18.290 | 0.322 | 5.771 | 0.714 | 12.518 | −0.392 | 12.126 | 103.23 |
 | 0.0125 | 199.4834 | 329.4855 | 17.665 | 0.291 | 6.476 | 0.618 | 11.189 | −0.327 | 10.862 | 103.01 |
@@ -192,7 +192,7 @@ Powers in mW sr⁻¹ in the 498–522 nm band. Hot includes T at or above the th
 
 **Threshold 8000 K**
 
-| Case | t₁ | t₂ | Hot₁ | Cool₁ | Hot₂ | Cool₂ | Hot loss | Cool loss | Net loss | Hot % |
+| Case | t₁ (ns) | t₂ (ns) | Hot₁ | Cool₁ | Hot₂ | Cool₂ | Hot loss | Cool loss | Net loss | Hot % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fixed | 199.4872 | 329.4823 | 16.997 | 1.615 | 2.715 | 3.770 | 14.282 | −2.155 | 12.126 | 117.77 |
 | 0.0125 | 199.4834 | 329.4855 | 16.660 | 1.296 | 3.695 | 3.399 | 12.965 | −2.103 | 10.862 | 119.36 |
@@ -206,7 +206,7 @@ Powers in mW sr⁻¹ in the 498–522 nm band. Hot includes T at or above the th
 
 **Threshold 10 000 K**
 
-| Case | t₁ | t₂ | Hot₁ | Cool₁ | Hot₂ | Cool₂ | Hot loss | Cool loss | Net loss | Hot % |
+| Case | t₁ (ns) | t₂ (ns) | Hot₁ | Cool₁ | Hot₂ | Cool₂ | Hot loss | Cool loss | Net loss | Hot % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fixed | 199.4872 | 329.4823 | 8.748 | 9.863 | 0.019 | 6.467 | 8.730 | 3.397 | 12.126 | 71.99 |
 | 0.0125 | 199.4834 | 329.4855 | 10.502 | 7.454 | 0.022 | 7.072 | 10.480 | 0.382 | 10.862 | 96.49 |
@@ -220,7 +220,7 @@ Powers in mW sr⁻¹ in the 498–522 nm band. Hot includes T at or above the th
 
 ## Table S10. Geometric top and measured edge
 
-Pairs give native and matched sampling. Native fits use 317 rise and 169 late model outputs. Matched fits use the 12 rise and four late measurements. Rise (130–446 ns) and late slope (474–642 ns) are in m s⁻¹. The late mean and rms difference over 17 markers at 90–645 ns are in µm. The measured row gives a single fit in each window.
+Pairs give native and matched sampling. Native fits use 317 rise and 169 late model outputs. Matched fits use the 12 rise and four late measurements. Rise (130–446 ns) and late slope (474–642 ns) are in m s⁻¹. The late means use 169 native outputs or four matched delays. Only the rms difference uses all 17 markers at 90–645 ns. Both heights are in µm. The measured row gives a single fit in each window.
 
 | Exchange (ns) | Cell (µm) | Rise | Late slope | Late mean | Rms difference |
 | --- | --- | --- | --- | --- | --- |

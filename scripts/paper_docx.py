@@ -162,13 +162,13 @@ class Draft:
             if style.type in (WD_STYLE_TYPE.PARAGRAPH, WD_STYLE_TYPE.CHARACTER):
                 style.font.name = "Times New Roman"
                 style.font.color.rgb = RGBColor(0, 0, 0)
-                style.font.size = Pt(10.5 if supplement else 11)
+                style.font.size = Pt(10 if supplement else 11)
                 fonts = style.element.get_or_add_rPr().rFonts
                 for attr in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
                     fonts.attrib.pop(qn("w:" + attr), None)
         normal = self.doc.styles["Normal"].paragraph_format
-        normal.line_spacing = 1.12 if supplement else 1.36
-        normal.space_after = Pt(5 if supplement else 6)
+        normal.line_spacing = 1.04 if supplement else 1.33
+        normal.space_after = Pt(4 if supplement else 6)
         normal.widow_control = True
         for name, size in (("Title", 18), ("Heading 1", 14), ("Heading 2", 12), ("Heading 3", 11)):
             style = self.doc.styles[name]
@@ -310,7 +310,7 @@ class Draft:
             "Phase explosion": (3.1, 2.2, 2.5, 2.7, 2, 2.4, 2.1),
             "Ratio": (1.4, 2.7, 1.5, 1.8, 1.9, 2, 2, 1.8, 1.9),
             "Marker": (3.5, 1.6, 2.4, 1.9, 1.9, 1.9, 1.9, 1.9),
-            "t₁": (2.5, 1.65, 1.65, 1.25, 1.25, 1.25, 1.25, 1.48, 1.49, 1.5, 1.4),
+            "t₁ (ns)": (2.5, 1.65, 1.65, 1.25, 1.25, 1.25, 1.25, 1.48, 1.49, 1.5, 1.4),
             "Main": (6.2, 2.2, 2.4, 3, 3.2),
             "Symbol": (4.1, 1.6, 3.6, 2, 4.3, 1.4),
             "Component": (5, 4.5, 7.5),
@@ -368,7 +368,8 @@ class Draft:
             if kind.startswith("h"):
                 level = int(kind[1:]) + title_level - 1
                 heading = self.paragraph(value, "Title" if level == 1 else f"Heading {min(level - 1, 3)}")
-                if value.startswith(("Table S9.", "Table S10.", "1.5 Camera", "2. Liquid model")):
+                if value.startswith(("1.3 Plume", "1.5 Camera", "2. Liquid model",
+                                     "3. Limitations", "Table S9.", "Table S10.")):
                     heading.paragraph_format.page_break_before = True
             elif kind == "table":
                 self.table(value)

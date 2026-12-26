@@ -17,9 +17,9 @@ from matplotlib.colors import Normalize
 import paper_runs as pr
 import paperstyle as ps
 
-RUNS = {"it15": ("No gas conduction", "results/T100", "#d9822b", "o"),
-        "C1": ("With gas conduction", "results/SYNC_1223/C1", "#8a4fa3", "s"),
-        "S4r": ("With gas conduction, stepwise coupling", "results/SYNC_1223/S4r", "#14b39a", "^")}
+RUNS = {"it15": ("Bulk conduction off", "results/T100", "#d9822b", "o"),
+        "C1": ("Bulk conduction on", "results/SYNC_1223/C1", "#8a4fa3", "s"),
+        "S4r": ("Bulk conduction on, stepwise coupling", "results/SYNC_1223/S4r", "#14b39a", "^")}
 MAPS = [178, 278, 328, 528]                   # solver time, exported snapshots
 HOT, WARM = 8000.0, 5000.0                    # K
 

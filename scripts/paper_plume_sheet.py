@@ -67,7 +67,7 @@ def sheet_label(run):
     """Label the archived exchange interval without changing shared figure labels."""
     key = run["key"]
     if key == "it15":
-        return "Prescribed source,\nbulk conduction\ndefect"
+        return "Prescribed source,\nbulk conduction off"
     if not key.startswith("S") or key[1:2] not in tuple("12345"):
         return run["label"]
     interval = 0.05 / 2 ** (int(key[1]) - 1)
