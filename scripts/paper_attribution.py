@@ -29,6 +29,10 @@ from lipsim.pipeline.metrics import decay_time  # noqa: E402
 C = ps.COMP
 TREF, TLATE = 300, 730                         # ns; registered reference frame and late frame
 VOF = {k: pr.REPO / f"results/SPATTER_PLATEAU/data/{k}_L13_mC/{k}_L13_mC.tar.gz" for k in "XF"}
+SP1_VOF = {
+    "S4r": ("Coupling 0.00625 ns", "#1b7f5c"),
+    "S5r": ("Coupling 0.003125 ns", "#b0632a"),
+}
 
 
 def crown(tar):
@@ -85,7 +89,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--runs", nargs="+", default=pr.DEFAULT)
     ap.add_argument("--out", type=Path, default=pr.REPO / "results/PAPER_1228/fig3_attribution.pdf")
+    ap.add_argument("--sp1", action="store_true", help="Use the SP-1 L12 archives and S4r droplet budget in panel d")
     a = ap.parse_args(argv)
+    sp1 = a.sp1 or a.out.stem == "fig3_attribution_S4r"
     ps.apply()
     matplotlib.rcParams["hatch.linewidth"] = 0.4
     runs = pr.existing(a.runs, ("budget", "metrics", "shock"))
@@ -152,16 +158,29 @@ def main(argv=None):
     # (d) condensed copper of the separate models; the three descriptions overlap and are not added
     yb, hb = 10.0, 37.0
     axd = mm(x0, yb, 45, hb)
-    for k, tar in VOF.items():
-        L = crown(tar); t = L["t_ns"] - pr.OFF; col = ps.COL[k]
+    if sp1:
+        vof = [(k, pr.REPO / f"results/SP1_1225/{k}_L12_mC.tar.gz", label, color)
+               for k, (label, color) in SP1_VOF.items()]
+        dr = next((r for r in ledger if r["key"] == "S4r" and "budget" in r), None)
+        if dr is None:
+            ap.error("the SP-1 panel requires the S4r budget")
+    else:
+        vof = [(k, tar, f"Spatter, drive {k}", ps.COL[k]) for k, tar in VOF.items()]
+        dr = next((r for r in ledger if "budget" in r), None)
+    for k, tar, label, col in vof:
+        L = crown(tar); t = L["t_ns"] - pr.OFF
         axd.plot(t, L["M_ej_ng"], color=col, lw=1.1); axd.plot(t, L["M_det_ng"], color=col, lw=1.0, ls=(0, (3, 1.5)))
-        print(f"VOF {k}: last row {t[-1]:.0f} ns (experiment clock)")
-    dr = next((r for r in ledger if "budget" in r), None)
+        print(f"VOF {k}: last row {t[-1]:.0f} ns (experiment clock), "
+              f"M_ej_ng={L['M_ej_ng'][-1]:g}, M_det_ng={L['M_det_ng'][-1]:g}")
     if dr:
         b = pr.table(dr["budget"])
         axd.plot(b.t_ns - pr.OFF, b.M_drop_airborne * 1e12, color="0.45", lw=1.1, ls=":")
-    axd.set_xlim(0, tend); axd.set_ylim(0, 18); axd.set_yticks([0, 5, 10, 15]); axd.set_xlabel("Time (ns)", labelpad=1.5); axd.set_ylabel("Liquid copper (ng)")
-    axd.legend(handles=[Line2D([], [], color=ps.COL["X"], lw=1.1, label="Spatter, drive X"), Line2D([], [], color=ps.COL["F"], lw=1.1, label="Spatter, drive F"),
+        print(f"Droplets assumed in gas run: {dr['key']}")
+    axd.set_xlim(0, tend)
+    peak = max(np.nanmax(line.get_ydata()) for line in axd.lines)
+    upper = 1.05 * peak if sp1 and peak > 18 else 18
+    axd.set_ylim(0, upper); axd.set_yticks(np.arange(0, upper, 5)); axd.set_xlabel("Time (ns)", labelpad=1.5); axd.set_ylabel("Liquid copper (ng)")
+    axd.legend(handles=[*[Line2D([], [], color=color, lw=1.1, label=label) for _, _, label, color in vof],
                         Line2D([], [], color="0.3", lw=1.0, ls=(0, (3, 1.5)), label="Detached part"),
                         Line2D([], [], color="0.45", lw=1.1, ls=":", label="Droplets assumed in gas run")],
                loc="upper left", fontsize=6, handlelength=1.8, labelspacing=0.3, borderaxespad=0.3)
