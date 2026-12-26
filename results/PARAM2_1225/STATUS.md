@@ -365,3 +365,86 @@ Control passed with the full 800 ns protocol: 1602 journal records, 800 ledger r
   }
 }
 ```
+
+## Lstar_check
+
+```json
+{
+  "qualified": false,
+  "physical_gates_pass": true,
+  "close": {
+    "pass": true,
+    "stages": {
+      "1": true,
+      "2": true,
+      "4": true,
+      "3": null
+    },
+    "ended": "[WinError 10054] \u8fdc\u7a0b\u4e3b\u673a\u5f3a\u8feb\u5173\u95ed\u4e86\u4e00\u4e2a\u73b0\u6709\u7684\u8fde\u63a5\u3002",
+    "last_exchange_ns": 800.0000000000002,
+    "errors": []
+  },
+  "ledger_gates": {
+    "mass_interface": {
+      "value": 8.777296928456614e-11,
+      "limit": 0.01,
+      "pass": true
+    },
+    "mass_cu_gas": {
+      "value": 1.1248497409353821e-05,
+      "limit": 0.01,
+      "pass": true
+    },
+    "energy_target": {
+      "value": 8.3858383537234e-12,
+      "limit": 0.01,
+      "pass": true
+    },
+    "energy_gas": {
+      "value": 7.125744077727238e-06,
+      "limit": 0.01,
+      "pass": true
+    },
+    "laser_split": {
+      "value": 1.7785775960793286e-11,
+      "limit": 0.01,
+      "pass": true
+    },
+    "target_absorption": {
+      "value": 0.006166668172157206,
+      "limit": 0.05,
+      "pass": true
+    },
+    "pe_mass_unplaced": {
+      "value": 0.0,
+      "limit": 0.01,
+      "pass": true
+    },
+    "pe_ekin_unplaced": {
+      "value": 0.0,
+      "limit": 0.01,
+      "pass": true
+    },
+    "drop_m": {
+      "value": 0.07508237838927166,
+      "limit": 0.05,
+      "pass": false
+    },
+    "drop_a0": {
+      "value": 0.09690421254411707,
+      "limit": 0.05,
+      "pass": false
+    }
+  },
+  "droplets_used_rebuilt": {
+    "DROP_M": [
+      5.4504582014974125e-12,
+      5.85969156657715e-12
+    ],
+    "DROP_A0": [
+      4.539518230337442e-06,
+      4.979416669777955e-06
+    ]
+  }
+}
+```
