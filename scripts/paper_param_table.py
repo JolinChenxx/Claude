@@ -13,6 +13,9 @@ MODELS = ("plume", "camera", "liquid")
 PARTLY_CHECKED = {
     "cu_rho_liquid", "polarizability", "cu_T_crit", "cu_L_melt", "cu_L_vap",
     "cu_T_boil", "cu_cp_solid", "cu_cp_liquid", "cu_resistivity", "cu_A1064_RT",
+    "A_Cu", "atomic_weights_air", "air_mole_fractions", "mol_N2", "mol_O2",
+    "mol_NO", "cu_rho_solid", "cu_k_solid", "cu_k_liquid",
+    "cu_surface_tension_liquid", "knight_M1",
 }
 GRADE = {"A": "Physical constants", "B": "Atomic and molecular data", "C": "Material and transport properties",
          "D": "Conditions stated in the experimental paper", "E": "Independent measurements", "F": "Declared choice of closure", "N": "Numerical parameters"}

@@ -22,12 +22,12 @@ Usage evidence: [param_use.csv](../results/PAPER_1228/param_use.csv).
 
 | Name | Value | Unit | Uncertainty | Source | Used in | Checked |
 |---|---|---|---|---|---|---|
-| `A_Cu` | 63.546 | g/mol | 0.003 | IUPAC standard atomic weight of Cu | plume, camera | no |
+| `A_Cu` | 63.546 | g/mol | 0.003 | IUPAC standard atomic weight of Cu | plume, camera | partly, see note |
 | `nist_asd_tables` | data/atomic/nist/manifest.json | - | per-line accuracy codes in tables | NIST Atomic Spectra Database (physics.nist.gov/asd), retrieved 2026-11-15 by T007 | plume, camera | yes |
-| `atomic_weights_air` | {'N': 14.007, 'O': 15.999, 'Ar': 39.948} | g/mol | 0.001 | IUPAC/CIAAW standard atomic weights (conventional values) | plume, camera | no |
-| `mol_N2` | {'D0_eV': 9.7594, 'we_cm': 2358.57, 'Be_cm': 1.99824, 'sigma': 2, 'elec': [[0.0, 1]]} | eV, cm-1 | D0 ±0.001 eV | Huber & Herzberg 1979 / NIST WebBook (N2 X1Sigma_g+; D0 = 941.64 kJ/mol) | plume, camera | no |
-| `mol_O2` | {'D0_eV': 5.1156, 'we_cm': 1580.19, 'Be_cm': 1.44563, 'sigma': 2, 'elec': [[0.0, 3], [0.98169, 2], [1.63597, 1]]} | eV, cm-1 | D0 ±0.001 eV | Huber & Herzberg 1979 / NIST WebBook (O2 X3Sigma_g-, a1Delta_g, b1Sigma_g+) | plume, camera | no |
-| `mol_NO` | {'D0_eV': 6.4968, 'we_cm': 1904.2, 'Be_cm': 1.67195, 'sigma': 1, 'elec': [[0.0, 2], [0.014856, 2]]} | eV, cm-1 | D0 ±0.002 eV | Huber & Herzberg 1979 / NIST WebBook (NO X2Pi_1/2, X2Pi_3/2 at 119.82 cm-1) | plume, camera | no |
+| `atomic_weights_air` | {'N': 14.007, 'O': 15.999, 'Ar': 39.948} | g/mol | 0.001 | IUPAC/CIAAW standard atomic weights (conventional values) | plume, camera | partly, see note |
+| `mol_N2` | {'D0_eV': 9.7594, 'we_cm': 2358.57, 'Be_cm': 1.99824, 'sigma': 2, 'elec': [[0.0, 1]]} | eV, cm-1 | D0 ±0.001 eV | Huber & Herzberg 1979 / NIST WebBook (N2 X1Sigma_g+; D0 = 941.64 kJ/mol) | plume, camera | partly, see note |
+| `mol_O2` | {'D0_eV': 5.1156, 'we_cm': 1580.19, 'Be_cm': 1.44563, 'sigma': 2, 'elec': [[0.0, 3], [0.98169, 2], [1.63597, 1]]} | eV, cm-1 | D0 ±0.001 eV | Huber & Herzberg 1979 / NIST WebBook (O2 X3Sigma_g-, a1Delta_g, b1Sigma_g+) | plume, camera | partly, see note |
+| `mol_NO` | {'D0_eV': 6.4968, 'we_cm': 1904.2, 'Be_cm': 1.67195, 'sigma': 1, 'elec': [[0.0, 2], [0.014856, 2]]} | eV, cm-1 | D0 ±0.002 eV | Huber & Herzberg 1979 / NIST WebBook (NO X2Pi_1/2, X2Pi_3/2 at 119.82 cm-1) | plume, camera | partly, see note |
 | `watson_exponent` | 0.38 | 1 | 0.375-0.38 (Thek-Stiel variants) | Watson, Ind. Eng. Chem. 35, 398 (1943): L_v(T) = L_v(T_b) [(1 - T/T_c)/(1 - T_b/T_c)]^0.38 | plume | yes |
 | `cu_spatter_speed_high` | 344.0 | m/s | edge-height speed, no per-droplet distribution | Chen et al. LPR 2025 main p.5 l.97-103 and SI p.13 l.11-12 (data/exp/paper/droplets_notes.md): rise speed of the molten-copper spatter top, pump-probe shadowgraphy (independent of the plume images), high fluence; height stable after 500 ns | plume | yes |
 | `rp_drop_over_jet` | 1.89 | - | inviscid; satellite drops ignored | Rayleigh (1878) capillary instability of a liquid cylinder: fastest-growing wavelength 9.02 r_j, one drop per wavelength -> drop diameter 1.89 x jet diameter | plume | yes |
@@ -37,18 +37,18 @@ Usage evidence: [param_use.csv](../results/PAPER_1228/param_use.csv).
 
 | Name | Value | Unit | Uncertainty | Source | Used in | Checked |
 |---|---|---|---|---|---|---|
-| `air_mole_fractions` | {'N2': 0.78084, 'O2': 0.20946, 'Ar': 0.00934} | mole fraction (dry air, CO2 and trace gases neglected; renormalised in code) | 1e-4 | US Standard Atmosphere 1976, dry-air composition | plume, camera | no |
+| `air_mole_fractions` | {'N2': 0.78084, 'O2': 0.20946, 'Ar': 0.00934} | mole fraction (dry air, CO2 and trace gases neglected; renormalised in code) | 1e-4 | US Standard Atmosphere 1976, dry-air composition | plume, camera | partly, see note |
 | `cu_T_melt` | 1357.77 | K | 0.1 | ITS-90 fixed point (Cu freezing point) | plume, liquid | yes |
 | `cu_T_boil` | 2835.0 | K | 10 | CRC Handbook of Chemistry and Physics (normal boiling point) | plume | partly, see note |
 | `cu_L_melt` | 205000.0 | J/kg | ±3% | CRC Handbook (13.26 kJ/mol) | plume | partly, see note |
 | `cu_L_vap` | 4730000.0 | J/kg | ±3% | CRC Handbook (300.4 kJ/mol at T_boil) | plume | partly, see note |
-| `cu_rho_solid` | 8960.0 | kg/m3 | ±0.5% | CRC Handbook (293 K) | plume | no |
+| `cu_rho_solid` | 8960.0 | kg/m3 | ±0.5% | CRC Handbook (293 K) | plume | partly, see note |
 | `cu_rho_liquid` | 8000.0 | kg/m3 | ±2% | Mills, Recommended values of thermophysical properties for selected commercial alloys (2002), Cu at T_m (≈7990) | plume, liquid | partly, see note |
-| `cu_surface_tension_liquid` | 1.3 | N/m | about 5% at T_m; falls with T (~ -0.2 mN/m/K) | liquid Cu near T_m, recommended ~1.30 N/m (Mills & Su, Int. Mater. Rev. 51 (2006) 329; levitation data of Brillo & Egry 1.29-1.35) | liquid | no |
+| `cu_surface_tension_liquid` | 1.3 | N/m | about 5% at T_m; falls with T (~ -0.2 mN/m/K) | liquid Cu near T_m, recommended ~1.30 N/m (Mills & Su, Int. Mater. Rev. 51 (2006) 329; levitation data of Brillo & Egry 1.29-1.35) | liquid | partly, see note |
 | `cu_cp_solid` | {'T': [300, 600, 900, 1200, 1357], 'cp': [385, 407, 427, 451, 470]} | J/(kg K) | ±3% | NIST-JANAF / Mills 2002 (piecewise-linear table) | plume | partly, see note |
 | `cu_cp_liquid` | 495.0 | J/(kg K) | ±5% | NIST-JANAF (32.8 J/mol/K) | plume | partly, see note |
-| `cu_k_solid` | {'T': [300, 600, 900, 1200, 1357], 'k': [398, 379, 360, 341, 330]} | W/(m K) | ±5% | Ho, Powell & Liley, J. Phys. Chem. Ref. Data 1 (1972) recommended values | plume | no |
-| `cu_k_liquid` | {'T': [1357, 2000, 3000], 'k': [165, 180, 200]} | W/(m K) | ±15% | Mills 2002 / Wiedemann–Franz from Matula 1979 resistivity | plume | no |
+| `cu_k_solid` | {'T': [300, 600, 900, 1200, 1357], 'k': [398, 379, 360, 341, 330]} | W/(m K) | ±5% | Ho, Powell & Liley, J. Phys. Chem. Ref. Data 1 (1972) recommended values | plume | partly, see note |
+| `cu_k_liquid` | {'T': [1357, 2000, 3000], 'k': [165, 180, 200]} | W/(m K) | ±15% | Mills 2002 / Wiedemann–Franz from Matula 1979 resistivity | plume | partly, see note |
 | `cu_resistivity` | {'T': [293, 600, 900, 1200, 1357, 1357.01, 2000], 'rho_e': [1.68e-08, 3.9e-08, 6e-08, 8.4e-08, 9.9e-08, 2.1e-07, 2.67e-07]} | ohm m | ±5% solid, ±10% liquid | Matula, J. Phys. Chem. Ref. Data 8, 1147 (1979) recommended values (liquid extrapolated linearly) | plume | partly, see note |
 | `cu_A1064_RT` | 0.021 | 1 | [0.015, 0.05] | Normal-incidence absorptance from Cu optical constants at 1064 nm (Johnson & Christy 1972: n≈0.27, k≈7.0) | plume | partly, see note |
 | `cu_free_electron_density` | 8.47e+28 | m-3 | ±2% | Kittel, Introduction to Solid State Physics (1 conduction electron per atom) | plume | yes |
@@ -85,7 +85,7 @@ Usage evidence: [param_use.csv](../results/PAPER_1228/param_use.csv).
 |---|---|---|---|---|---|---|
 | `phase_explosion_v2_model` | near-critical ablation (P2-PE): over-cap flux q_over removes liquid at T_cap as saturated vapour, m_pe = min(q_over / L_v(T_cap), rho_sat(T_cap) c_s(T_cap)), L_v(T_cap) by Watson; ejecta state T_cap, rho_sat(T_cap) (Clausius-Clapeyron through T_b), u = m_pe/rho_sat (<= c_s); suppressed where the wall-cell pressure >= p_sat(T_cap); energy beyond the sonic capacity stays booked as over-cap | - | vapour fraction of the ejecta (droplets not modelled): vapour upper bound | Miotello & Kelly, Appl. Phys. A 69, S67 (1999); Bulgakova & Bourakov, Appl. Surf. Sci. 197, 41 (2002) (phase explosion near 0.9 T_c); PREREG_v0 'P2-PE' (user approved 2026-12-07) | plume | no |
 | `f_Tcap` | 0.9 | 1 | scenario | PLAN v3 §3.2: surface temperature capped at 0.9 T_c (phase-explosion onset, Miotello & Kelly 1999) | plume | yes |
-| `knight_M1` | {'Tv_over_Ts': 0.669, 'rhov_over_rhos': 0.308} | 1 | model form | Knight, AIAA J. 17, 519 (1979), sonic (M=1) Knudsen layer for monatomic vapour (gamma=5/3) | plume | no |
+| `knight_M1` | {'Tv_over_Ts': 0.669, 'rhov_over_rhos': 0.308} | 1 | model form | Knight, AIAA J. 17, 519 (1979), sonic (M=1) Knudsen layer for monatomic vapour (gamma=5/3) | plume | partly, see note |
 | `gaunt_ff` | 1.0 | 1 | [1.0, 1.5] | Kramers approximation (Zel'dovich & Raizer, Physics of Shock Waves, ch. V); thermally averaged Gaunt factor ~1-1.5 in this regime | plume, camera | yes |
 | `unsold_bf` | kappa_ff+bf = K n_e n_i (exp(h nu/kT) - 1) | - | factor ~2 (model form) | Kramers-Unsold quasi-hydrogenic photoionisation of excited levels (Zel'dovich & Raizer ch. V; Raizer, Laser-Induced Discharge Phenomena) | plume, camera | yes |
 | `droplet_size_model` | v1r: launch radius a0 = (rp_drop_over_jet/2) x h_melt, h_melt = area-mean (over molten rings) of the maximum contiguous liquid depth of the target model of the same Picard iteration; the crown rim diameter is taken equal to the melt-layer thickness | - | rim thickness vs melt depth unknown (factor ~2); paper gives no in-flight droplet size; scanned with fixed radii 10/30/100 nm as sensitivity only | PREREG 2026-11-25 (user decision 2026-11-25: droplet distribution from flight and evaporation time) | plume | no |
