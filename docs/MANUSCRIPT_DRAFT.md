@@ -73,7 +73,7 @@ The relative wall-pressure difference between the 0.00625 and 0.003125 ns calcul
 
 Energy is not conserved across the target–plume interface. By 772 ns the gas had received 11.2 µJ more with the vapor than the target had lost on a common energy reference. Phase explosion contributed 10.2 µJ and ordinary evaporation 1.0 µJ. Of the 64.9 µJ conducted out of the gas, 40.8 µJ crossed the modeled target area, exceeding its 30.6 µJ of direct laser heating. The target received neither this heat nor the 4.7 µJ released by recondensation. These transfers occur at different times and cannot be corrected by subtracting their totals.
 
-A trial that changed energy transfer, heat return and recession together failed its own refinement test. At 60 ns of solver time (32 ns experimental delay) and the an exchange interval of 0.0125 ns, the trial gave 25% more gas absorption and 7% less target absorption than the original scheme at that interval. The radius increased from 135 to 147 µm, about 9%. This comparison from a failed scheme provides no late-time correction. The late shock agreement could change with a conserving interface.
+A trial that changed energy transfer, heat return and recession together failed its own refinement test. At 60 ns of solver time (32 ns experimental delay) and an exchange interval of 0.0125 ns, the trial gave 25% more gas absorption and 7% less target absorption than the original scheme at that interval. The radius increased from 135 to 147 µm, about 9%. This comparison from a failed scheme provides no late-time correction. The late shock agreement could change with a conserving interface.
 
 ## IV. Shock trajectories and gated images
 
