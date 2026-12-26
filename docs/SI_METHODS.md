@@ -202,7 +202,7 @@ The original 0.025/0.0125 ns pair failed the pressure and vapor mass tests. The 
 
 At 0.003125 ns all three target processes were terminated at the 600 s wall-clock limit. Their exit checks remain failed. Replaying the recorded exchanges recovered the target outputs for the comparisons, budgets and finer liquid forcing. The plume fields and images come from the original gas calculations.
 
-- **Spatter height.** Refining the liquid grid from 0.25 to 0.125 µm changes the height measures by 13 to 34%. Grid convergence is not shown. As of 26 December both runs with 0.0625 µm cells are incomplete and are not used. In each, several hundred implicit viscosity solves stopped at the limit of 100 iterations without meeting the tolerance of 0.001. The effect on the heights is unknown. The complete runs with 0.25 and 0.125 µm cells gave no such warning.
+- **Spatter height.** Refining the liquid grid from 0.25 to 0.125 µm changes the height measures by 13 to 34%. Grid convergence is not shown. Two runs with 0.0625 µm cells were interrupted at 340 and 331 ns of 800 ns (solver time) and are not used. In them, 939 and 1,104 implicit viscosity solves stopped at the limit of 100 iterations without meeting the tolerance of 0.001. The effect on the heights is unknown. The complete runs with 0.25 and 0.125 µm cells gave no such warning.
 
 <!-- Status to be updated on 28 December, 10:00. -->
 

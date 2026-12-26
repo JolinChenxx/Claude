@@ -2885,3 +2885,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Figure numbers in the text: 1 framework, 2 shock and images, 3 hot gas, 4 budgets, 5 liquid sections, 6 liquid heights, 7 composite. File names unchanged.
 - Liquid sections and composite stay in the main text until the authors decide.
 - No new run. Tables of sensitivity (time offset, pressure threshold 1.1/1.2/1.3/1.5/2.0) come from stored fields, thresholds fixed before the evaluation.
+
+## 2026-12-27 07:10 +08:00: both 0.0625 um spatter runs stopped; not restarted
+- S4r_L13 and S5r_L13 stopped at about 05:40 with 0xC000013A (console interrupted). Last recorded times 340 and 331 ns (solver time) of 800. The logs end without NaN or fatal error. Both runs hung on one interactive scheduled task. A Windows Terminal update was installed at 05:40:27-31; that it ended the task is likely but not shown by any log. No reboot or logoff.
+- 939 and 1,104 viscosity solves had stopped at 100 iterations by then; largest residual among the last 20 warnings 2.0 (S4r) and 24.5 (S5r).
+- There is no restart file and the solver has no restart entry. A new start could not finish before 28 December, 10:00. Not restarted. The partial output stays on D: and is not used.
+- No figure or number in the paper depends on these runs. The SI text on them is final with this entry; Word and PDF are rebuilt with the final version on 28 December.
