@@ -1,9 +1,36 @@
 # SI: methods and limitations
 
-Draft 1 (26 December 2026). Run names are internal and are removed before submission. Section 1 (gas, target, exchange, camera) follows when its settings have been read from the files of the paper run. Section 2 was read from the source of the build in use on 26 December.
+Draft 2 (26 December 2026). Run names are internal and are removed before submission. The settings in section 1 were read from the files and the build of the paper run (S4r), those in section 2 from the source of the liquid model, both on 26 December. Material data: parameter table.
 
 ## 1. Target, plume, exchange and camera
-To be written.
+### 1.1 Laser
+Nominal pulse energy 400 µJ at 1064 nm, normal incidence. Gaussian in time with 60 ns full width at half maximum; solver time zero is the point where the leading edge reaches 10% of the peak, and the peak is at 54.7 ns. The energy that arrives from then on is 393.6 µJ, to which all shares refer. Gaussian in radius with a 1/e2 diameter of 22 µm. The light travels along the axial grid columns without refraction. The target absorbs a part that depends on its surface temperature; the rest is reflected and passes the plume a second time.
+
+### 1.2 Target
+24 independent rings up to a radius of 27.5 µm, each with one-dimensional heat conduction in depth (163 cells, 10 nm at the surface, growing by 3% per cell, 40.9 µm in total). Melting is included through the heat capacity. There is no lateral conduction and the surface does not recede. Evaporation follows the Knight relations with the pressure of the gas above. Phase explosion removes the energy that would heat the surface above the saturation temperature at the local pressure, limited to between 0.9 and 0.999 of the critical temperature (7020 to 7792 K); it is stopped where the gas pressure exceeds the saturation pressure at the upper limit.
+
+### 1.3 Plume
+PLUTO 4.4 (patch 4), axisymmetric compressible flow with a tabulated equation of state for copper and air in local thermal equilibrium. HLLC solver, linear reconstruction with the van Leer limiter, second-order Runge-Kutta, CFL number 0.3. Viscosity is not included.
+
+| Item | Setting |
+|---|---|
+| Domain | r = 0 to 1200 µm, z = 0 to 1500 µm |
+| Grid | 188 x 270 cells. r: 0.5 µm to 30 µm, 2.5 µm to 150 µm, then growing to 37 µm. z: 0.25 µm to 20 µm, 1 µm to 100 µm, then growing to 50 µm |
+| Boundaries | symmetry axis, reflecting target face, outflow at the outer and upper sides |
+| Start | air at rest, 101 325 Pa, 293.15 K |
+| Equation of state and opacity | 81 densities (1e-5 to 1e3 kg/m3), 160 temperatures (200 K to 2.99e5 K), 14 copper mass fractions; N2, O2, NO, Cu I to X, N I to V, O I to V, Ar I to IV |
+| Absorption at 1064 nm | free-free with ions and with neutrals, photoionization from excited levels |
+| Radiation loss | optically thin, lines and continuum (NIST, with Kurucz lines for Cu I to III) |
+| Conduction and diffusion | tabulated conductivity; copper-air diffusion limited by the one-way thermal flux |
+| Recondensation | Hertz-Knudsen with coefficient 1, where the target does not evaporate |
+| Droplets | 5.45 ng with a radius of 4.54 µm, launched at 344 m/s between 84.7 and 300 ns solver time; ballistic flight, evaporation by heat from the gas |
+| Crater | a reflecting ring at the edge of the melt, as high as the mean melt depth; the target face is otherwise flat |
+
+### 1.4 Exchange
+Target and plume advance together and exchange data every 0.00625 ns. The plume returns the transmitted light and the wall pressure, averaged over its own time steps, and the vapour mass that it actually received. The target returns surface temperature, absorptivity, vapour state, phase-explosion flux and melt size. The target uses the feedback of the preceding interval. The difference between the vapour mass booked by the target and the mass received by the gas is settled in the next step together with its latent heat. There is no iteration, relaxation or fitted constant in the exchange.
+
+### 1.5 Camera
+Side view, 81 x 84 pixels of 10.72 µm. The emission in the band 510 +/- 12 nm (lines with Stark widths where configured, and continuum) is integrated along parallel lines of sight with self-absorption, over a gate of 10 ns. A uniform disk of 218 µm radius represents a defocus of 500 µm at the numerical aperture of 0.4. One gain per run makes the summed signal at 300 ns equal to the measured one. The signal is then clipped at 255. The crater rim does not hide any light in these images.
 
 ## 2. Liquid model
 The ejected liquid is computed with Basilisk as an axisymmetric two-phase flow with a sharp interface (volume of fluid) and surface tension.
@@ -33,11 +60,13 @@ The ejected liquid is computed with Basilisk as an axisymmetric two-phase flow w
 
 ### 3.2 Physical
 - **Energy at the surface.** Phase explosion supplies the gas with more energy than the target pays for. In the earlier run where this was evaluated in full the difference is 8.7 µJ. A corrected interface failed its own time-step test and is not used.
+- **Target geometry.** The target has no lateral conduction and its surface does not recede; the gas sees a flat face with a raised ring, not the crater.
+- **Radiation** leaves the gas without reabsorption, while the camera images include self-absorption.
 - **Heat to the wall** leaves the gas but is not returned to the target.
 - **Conduction in the gas** contains no contribution from chemical reactions. Including it would strengthen conduction.
 - **Local thermal equilibrium** is assumed in the gas. The property table ends near 200 K, a limit that the expanding vapour reaches often; there is no condensation in the gas.
 - **Material data.** With two other copper data sets the shock wave and the order of the energy shares hold, but the shares and copper masses change by more than 5% (SI, sensitivity to the copper data). The critical temperature is uncertain (published estimates from 5100 to 8900 K, 7800 K used) and sets the highest surface temperature of the target. The electron-atom cross-sections are order-of-magnitude values.
-- **Droplets in the plume run** are prescribed: 5.4 ng, launched at 344 m/s, a speed taken from the experiment. The liquid model gives 10.3 and 10.9 ng of detached liquid for the two plume runs, about twice as much. The effect of this difference on the plume was not computed.
+- **Droplets in the plume run** are prescribed: 5.4 ng, launched at 344 m/s, a speed taken from the experiment. The liquid model gives 10.3 and 10.9 ng of detached liquid for the two plume runs, about twice as much. In the plume run 0.13% of the droplet mass evaporates by 800 ns, which takes 0.03 µJ of latent heat, so the amount of droplets of this size hardly matters for the gas in this model. Smaller droplets would evaporate faster; the measured size is not known. Drag and light scattering by droplets are not included.
 - **Axial symmetry.** Detached liquid off the axis is a ring. Break-up around the axis is not computed; the three-dimensional crown is an illustration.
 
 ### 3.3 Against the experiment
