@@ -4,7 +4,7 @@ Draft text. Run names are internal and are removed before submission. Rules: PRE
 
 **Question.** Do the shock wave and the energy partition of the main run hold when the copper data are replaced and the plume responds?
 
-**Runs.** Two runs repeat the main run (S4r) from 0 to 800 ns with the same code, grid and coupling interval (0.00625 ns). Only the copper data differ.
+**Runs.** Two runs repeat the main run (S4r) from 0 to 800 ns solver time with the same code, grid and coupling interval (0.00625 ns). Only the copper data differ.
 - *Tabulated data* (T_r2): tabulated heat capacity, liquid heat capacity 516.9 J/(kg K), absorptivity at room temperature 0.0274, tabulated resistivity.
 - *Low absorption* (Lstar_r2): absorptivity at room temperature 0.015, the lower end of the adopted range, and liquid resistivity lowered by its uncertainty of 10%.
 
@@ -15,7 +15,7 @@ The assumed droplet mass and radius are rebuilt from each run's own target. For 
 | Shock radius against experiment, rms of ln ratio, 15 points from 175 to 756 ns experimental time | 0.018 | 0.034 | 0.018 | 0.017 |
 | Absorbed in gas (% of incident) | 46.2 | 48.8 | 42.6 | 45.0 |
 | Absorbed in target (%) | 7.7 | 8.6 | 6.5 | 8.0 |
-| Not absorbed (%) | 46.1 | 42.6 | 50.8 | 47.1 |
+| Not absorbed (%) | 46.1 | 42.6 | 50.8 | 47.0 |
 | Heat to wall (µJ) | 64.9 | 68.2 | 64.1 | 62.2 |
 | Radiated (µJ) | 35.5 | 38.2 | 30.3 | 34.0 |
 | Gross evaporation including droplets (ng) | 0.40 | 0.44 | 0.28 | 0.42 |

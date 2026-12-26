@@ -7,7 +7,7 @@
 |---|---|---|---|---|
 | 1 | 问题和计算框架 | `fig1_framework` | 示意图，无数据 | 已定 |
 | 2 | 羽流和冲击波对实验（主图） | `fig2_plume_S4r` | `results/SYNC_1223/S4r/`，`data/exp/` | 已定 |
-| 3 | 能量和铜的去向，逐项归因（8 列） | `fig3_attribution_S4W` | `results/SYNC_1223/<算例>/budget.csv`；面板 d 用 `results/SP1_1225/` | 已定 |
+| 3 | 能量和铜的去向，逐项归因（8 列） | `fig3_attribution_S4W` | `results/SYNC_1223/<算例>/budget.csv`（第一列 it15 在 `results/T078/pe2_thin_G0wr_v1x9_r3/it15/`，图像在 `results/T101/C0/`）；面板 d 用 `results/SP1_1225/` | 已定 |
 | 3b | 气体导热与变暗 | `fig_hotcore` | `fig_hotcore_volumes.csv`，`emission_by_temperature*.csv` | 图已定；放正文还是 SI 未定 |
 | 4 | 熔池和飞溅的物理场 | `fig4_liquid_fields_S4r` | `results/SP1_1225/S4r_L12_mC*` | 已定，0.125 µm 网格 |
 | 5 | 飞溅高度对实验 | `fig5_spatter_height_S4r` | `results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar.gz` | 已定，两档网格 |
@@ -21,12 +21,12 @@
 | 内容 | 文件 | 状态 |
 |---|---|---|
 | 方法和局限性 | `docs/SI_METHODS.md`（第 1、2 节方法，第 3 节局限性） | 第 4 稿；0.0625 µm 飞溅算例的状态周一 10:00 更新 |
-| 参数表 | `docs/SI_PARAMETERS.md` | 已去掉没有用到的 21 项，留 69 项；21 项已对来源核过（见 `docs/PARAM_CHECK_1225.md`），15 项仍标为未核对：多数是模型写法，另有铜和空气的电子–原子截面、硬球直径、凝结系数等量级估计值 |
+| 参数表 | `docs/SI_PARAMETERS.md` | 已去掉没有用到的 21 项，留 69 项：33 项已核对，21 项部分核对（见 `docs/PARAM_CHECK_1225.md`），15 项未核对：多数是模型写法，另有铜和空气的电子–原子截面、硬球直径、凝结系数等量级估计值 |
 | 铜数据敏感性 | `docs/SI_COPPER_DATA.md` | 完成 |
 | 时间步比较 | 图注文件中的 Table S-interval | 完成 |
 | 界面能量差 | `docs/SI_METHODS.md` 末尾 Table S-interface | 完成 |
 | 能量和铜的账目 | `docs/SI_LEDGER.md` | 完成 |
-| 全部算例的羽流图像 | `plume_sheet_S5` 等 | 完成 |
+| 各算例的羽流图像（分几张） | `plume_sheet`、`plume_sheet_S3W`、`plume_sheet_S4r`、`plume_sheet_S4W`、`plume_sheet_S5`、`plume_sheet_S5r` | 完成 |
 | 液面压力、热和蒸发的简化估计 | `figS_coupling` | 完成 |
 
 ## 3. 数据
