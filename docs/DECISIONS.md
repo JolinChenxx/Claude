@@ -2869,3 +2869,12 @@ User requests: no blank or annotated region near the axis, temperature in the me
 
 ## 2026-12-26 16:55 +08:00: GPT work back on the CJ account (user)
 - The CJ quota is available again. Reviews (gpt-6.3-astra, high) and the working thread on 109C run on CJ from now on; the AA relay is not used any more. First CJ review: astra 1226-B, second look at the corrected SI texts.
+
+## 2026-12-26 17:25 +08:00: CJ quota free to use until the reset; four analyses started
+- User: the CJ quota (99% left) resets on 27 December, 08:00; use it freely until 5% is left.
+- Started on 109C (6.3 astra, high, no plume, target or liquid run, files only on D:\sim_runs\DIAG_1226):
+  1. 1226-C: every number in the paper texts and figures against the archive.
+  2. Literature with verified DOIs, comparison with our statements, candidate journals (docs/REFERENCES_1226.md).
+  3. 1226-D: why the plume is too bright before 200 ns, from archived data. Diagnosis only; no setting is searched for that fits the images.
+  4. 1226-E: where the interface surplus comes from, why E1 failed, and what a conserving scheme would need. No run before 28 December follows from it.
+- Results change texts and limitations only. S4r and the final figures stay unless 1226-C finds an error in them.
