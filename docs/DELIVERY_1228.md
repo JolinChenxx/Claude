@@ -1,0 +1,52 @@
+# 周一 12-28 14:00 交付清单
+
+12-26 17:20 起草。图文件都在 `results/PAPER_1228/`，每张图给 PDF 和 PNG。状态写"已定"的不再改数据，只按用户或导师意见改版式。
+
+## 1. 正文图
+| 图 | 内容 | 文件 | 数据 | 状态 |
+|---|---|---|---|---|
+| 1 | 问题和计算框架 | `fig1_framework` | 示意图，无数据 | 已定 |
+| 2 | 羽流和冲击波对实验（主图） | `fig2_plume_S4r` | `results/SYNC_1223/S4r/`，`data/exp/` | 已定 |
+| 3 | 能量和铜的去向，逐项归因（8 列） | `fig3_attribution_S4W` | `results/SYNC_1223/<算例>/budget.csv`；面板 d 用 `results/SP1_1225/` | 已定 |
+| 3b | 气体导热与变暗 | `fig_hotcore` | `fig_hotcore_volumes.csv`，`emission_by_temperature*.csv` | 图已定；放正文还是 SI 未定 |
+| 4 | 熔池和飞溅的物理场 | `fig4_liquid_fields_S4r` | `results/SP1_1225/S4r_L12_mC*` | 已定，0.125 µm 网格 |
+| 5 | 飞溅高度对实验 | `fig5_spatter_height_S4r` | `results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar.gz` | 已定，两档网格 |
+| 6 | 羽流、冲击波、飞溅合成总图 | `fig6_composite_S4r` | `results/SYNC_1223/S4r/`，`results/SP1_1225/` | PNG 已定，PDF 在做 |
+
+图注：`docs/PAPER_FIGURE_CAPTIONS.md`。
+
+同一目录里的 `fig2_plume`、`fig2_plume_S4`、`fig3_attribution`、`fig3_attribution_S4r`、`fig4_liquid_fields`、`fig5_spatter_height` 是旧版或中间版，不交。
+
+## 2. SI
+| 内容 | 文件 | 状态 |
+|---|---|---|
+| 方法和局限性 | `docs/SI_METHODS.md`（第 1、2 节方法，第 3 节局限性） | 第 4 稿；0.0625 µm 飞溅算例的状态周一 10:00 更新 |
+| 参数表 | `docs/SI_PARAMETERS.md` | 在去掉没有用到的项，并标出未核对的项 |
+| 铜数据敏感性 | `docs/SI_COPPER_DATA.md` | 完成 |
+| 时间步比较 | 图注文件中的 Table S-interval | 完成；压力差分布的数字在复算 |
+| 界面能量差 | `docs/SI_METHODS.md` 末尾 Table S-interface | 完成 |
+| 能量和铜的账目 | `docs/SI_LEDGER.md` | 完成 |
+| 全部算例的羽流图像 | `plume_sheet_S5` 等 | 完成 |
+| 液面压力、热和蒸发的简化估计 | `figS_coupling` | 完成 |
+
+## 3. 数据
+| 数据 | 位置 |
+|---|---|
+| 羽流算例的能量账、冲击波、亮度、图像 | 仓库 `results/SYNC_1223/<算例>/` |
+| 铜数据敏感性 | 仓库 `results/PARAM2_1225/` |
+| 飞溅算例 | 仓库 `results/SP1_1225/` |
+| 原始算例（体积大，不进仓库） | 109C `D:\sim_runs\SYNC_1223`、`D:\sim_runs\PARAM2_1225` |
+| 程序和输入参数 | 仓库；冻结的源码副本在 109C `D:\sim_tools` |
+
+## 4. 必须随结果一起说明的几点
+1. 双向耦合没有证明对时间步收敛：最细两档壁面压力差 0.127，限值 0.10。
+2. 靶和羽流之间能量不守恒：论文算例里气体多得约 11.2 µJ（相爆 10.2，蒸发 1.0），所以能量去向是现有模型的结果，不是整个系统守恒的分配。
+3. 主图没有达到"不比 it15 差"：全程亮度偏差 0.489，it15 为 0.314；it15 的气体导热没有生效。
+4. 200 ns 前过亮，原因未确定。
+5. 飞溅约 160 µm 的平台没有复现，液体网格也没有证明收敛。
+6. 换用另外两套铜数据，冲击波和三项定性关系保持，多数能量数值变化超过 5%。
+
+## 5. 等用户和导师定
+- 飞溅放正文还是 SI。
+- 目标期刊。
+- 图 3b 放正文还是 SI。
