@@ -1,16 +1,16 @@
-# SI: sensitivity to the copper data
-
-Draft text. Run names are internal and are removed before submission. Rules: PREREG_v0, PARAM-2 and amendment 1. Data: results/PARAM2_1225/READING.md, metrics_vs_S4r.json.
+# Sensitivity to copper properties
 
 **Question.** Do the shock wave and the energy partition of the main run hold when the copper data are replaced and the plume responds?
 
-**Runs.** Two runs repeat the main run (S4r) from 0 to 800 ns solver time with the same code, grid and coupling interval (0.00625 ns). Only the copper data differ.
-- *Tabulated data* (T_r2): tabulated heat capacity, liquid heat capacity 516.9 J/(kg K), absorptivity at room temperature 0.0274, tabulated resistivity.
-- *Low absorption* (Lstar_r2): absorptivity at room temperature 0.015, the lower end of the adopted range, and liquid resistivity lowered by its uncertainty of 10%.
+**Calculations.** Two calculations repeat the main case from 0 to 800 ns solver time with the same code, grid and exchange interval (0.00625 ns). The independent changes were to the copper data. We rebuilt droplet mass and radius from each first target solution and used the repeats for comparison.
+- *Tabulated data* using tabulated heat capacity, liquid heat capacity 516.9 J/(kg K), absorptivity at room temperature 0.0274, tabulated resistivity.
+- *Low absorption* using absorptivity at room temperature 0.015, the lower end of the adopted range, and liquid resistivity reduced by an adopted 10%.
 
-The assumed droplet mass and radius are rebuilt from each run's own target. For both data sets the first run missed the 5% limit (mass 5.1% and 7.5%, radius 8.2% and 9.7%) and was repeated once with the rebuilt values; the repeats agree to better than 0.04%. Only the repeats are used.
+The tabulated calculation uses solid heat capacities of 385, 416.7, 441.4, 480.3, 505.8 and 524.5 J kg⁻¹ K⁻¹ at 300, 600, 900, 1200, 1300 and 1357 K. The liquid value follows from 32.844 J mol⁻¹ K⁻¹ and 63.546 g mol⁻¹ [REF NEEDED: JANAF copper table]. Electrical resistivities at 293, 600, 900, 1200, 1357, 1357.01 and 2000 K are 1.678, 3.792, 6.041, 8.626, 10.16, 21.01 and 27.39 in units of 10⁻⁸ Ω m [REF NEEDED: tabulated copper resistivity]. Interpolation is piecewise linear. Above 2000 K the final resistivity segment is extrapolated. The main calculation uses an approximate solid curve, a liquid heat capacity of 495 J kg⁻¹ K⁻¹ and an adopted room-temperature absorptivity of 0.021.
 
-| Cumulative quantities at 800 ns solver time | Main run | Tabulated data | Low absorption | Main run, half the coupling interval |
+For both data sets the first run missed the 5% limit (mass 5.1% and 7.5%, radius 8.2% and 9.7%) and was repeated once with the rebuilt values. The repeats agree to better than 0.04%.
+
+| Cumulative quantities at 800 ns solver time | Main run | Tabulated data | Low absorption | Main run, half the exchange interval |
 |---|---|---|---|---|
 | Shock radius against experiment, rms of ln ratio, 15 points from 175 to 756 ns experimental time | 0.018 | 0.034 | 0.018 | 0.017 |
 | Absorbed in gas (% of incident) | 46.2 | 48.8 | 42.6 | 45.0 |
@@ -21,8 +21,8 @@ The assumed droplet mass and radius are rebuilt from each run's own target. For 
 | Gross evaporation including droplets (ng) | 0.40 | 0.44 | 0.28 | 0.42 |
 | Copper from phase explosion (ng) | 1.33 | 1.57 | 1.03 | 1.44 |
 
-**Result.** Both data sets meet the shock criterion (at most 0.10; the value changes by +0.0159 and +0.0004). Both keep the three qualitative relations set beforehand: the gas and the unabsorbed part each take more than the target, and more heat goes to the wall than is radiated. The relation between gas absorption and the unabsorbed part was not among them, and it does change. Neither data set meets the quantitative energy criterion of 5%: all five quantities differ by more with the tabulated data (5.03 to 11.60%), and four of five with low absorption (7.71 to 15.53%; heat to the wall changes by 1.35%). The copper masses, for which no limit was set, change by up to 28.4%.
+**Result.** The rms logarithmic shock error remains below the limit of 0.10 in both repeats, changing by +0.0159 and +0.0004. Both preserve the three qualitative relations specified beforehand. Gas absorption and escaped light each exceed target absorption, and wall heat exceeds radiation. The relative order of gas absorption and escaped light changes. Neither repeat meets the quantitative energy criterion. All five measures change by more than 5% with the tabulated data (5.03–11.60%). Four change by more than 5% with low absorption (7.71–15.53%), while heat to the wall changes by 1.35%. The largest change among copper masses was 28.4% in the final gas copper inventory of the low-absorption repeat. No mass tolerance was prescribed.
 
-Evaporation from the target surface alone (Knight) is 0.390, 0.433 and 0.279 ng for the main run, the tabulated data and low absorption. In the measures of Table S-interval, the two data sets differ from the main run by 0.159 and 0.218 (wall pressure), 0.0089 and 0.0153 (transmission), 0.106 and 0.159 (ring impulse), 0.164 and 0.238 (copper vapour) and 0.056 and 0.077 (gas absorption). These numbers measure the sensitivity to the parameters, not convergence.
+Evaporation from the target surface alone (Knight) is 0.390, 0.433 and 0.279 ng for the main run, the tabulated data and low absorption. In the measures of Table S-interval, the two data sets differ from the main run by 0.159 and 0.218 (wall pressure), 0.0089 and 0.0153 (transmission), 0.106 and 0.159 (ring impulse), 0.164 and 0.238 (copper vapor) and 0.056 and 0.077 (gas absorption). These differences measure sensitivity to properties.
 
-**Limits of this test.** Two data sets give a spread, not an error bound. The effects of gas conduction and of stepwise coupling were not tested again with other copper data. At 200 ns the other copper data give 494 and 514 pixels at level 250 or above, against 944 in the main run. Changing the coupling interval with the main data gives 568, 632, 944 and 942 pixels (0.025 to 0.003125 ns). For this measure the sensitivity to the copper data is comparable to the numerical one, so it cannot reliably separate the data sets. The plume is brighter than in the experiment before 200 ns in all runs.
+**Limits of this test.** Two data sets give a spread without establishing an error bound. The effects of gas conduction and of stepwise coupling were not tested again with other copper data. At 200 ns the other copper data give 494 and 514 pixels at level 250 or above, against 944 in the main run. Changing the exchange interval with the main data gives 568, 632, 944 and 942 pixels (0.025 to 0.003125 ns). For this measure the sensitivity to the copper data is comparable to the numerical one, so it cannot reliably separate the data sets. The early excess in signal relative to 300 ns persists with both replacements.

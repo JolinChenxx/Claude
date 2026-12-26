@@ -7,21 +7,22 @@
 |---|---|---|---|---|
 | 1 | 问题和计算框架 | `fig1_framework` | 示意图，无数据 | 已定 |
 | 2 | 羽流和冲击波对实验（主图） | `fig2_plume_S4r` | `results/SYNC_1223/S4r/`，`data/exp/` | 已定 |
-| 3 | 能量和铜的去向，逐项归因（8 列） | `fig3_attribution_S4W` | `results/SYNC_1223/<算例>/budget.csv`（第一列 it15 在 `results/T078/pe2_thin_G0wr_v1x9_r3/it15/`，图像在 `results/T101/C0/`）；面板 d 用 `results/SP1_1225/` | 已定 |
-| 3b | 气体导热与变暗 | `fig_hotcore` | `fig_hotcore_volumes.csv`，`emission_by_temperature*.csv` | 图已定；放正文还是 SI 未定 |
-| 4 | 熔池和飞溅的物理场 | `fig4_liquid_fields_S4r` | `results/SP1_1225/S4r_L12_mC*` | 已定，0.125 µm 网格 |
-| 5 | 飞溅高度对实验 | `fig5_spatter_height_S4r` | `results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar.gz` | 已定，两档网格 |
-| 6 | 羽流、冲击波、飞溅合成总图 | `fig6_composite_S4r` | `results/SYNC_1223/S4r/`，`results/SP1_1225/` | 已定 |
+| 3 | 气体导热与变暗 | `fig_hotcore` | `fig_hotcore_volumes.csv`，`emission_by_temperature*.csv` | 已定，面板 d 为高温和低温气体分列的绝对带内功率 |
+| 4 | 光能、气体能量和铜的收支（8 列） | `fig3_attribution_S4W` | `results/SYNC_1223/<算例>/budget.csv`（第一列 it15 在 `results/T078/pe2_thin_G0wr_v1x9_r3/it15/`，图像在 `results/T101/C0/`）；面板 d 用 `results/SP1_1225/` | 已定 |
+| 5 | 熔池和飞溅的物理场 | `fig4_liquid_fields_S4r` | `results/SP1_1225/S4r_L12_mC*` | 已定，0.125 µm 网格 |
+| 6 | 飞溅高度对实验 | `fig5_spatter_height_S4r` | `results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar.gz` | 已定，两档网格 |
+| 7 | 羽流、冲击波、飞溅合成总图 | `fig6_composite_S4r` | `results/SYNC_1223/S4r/`，`results/SP1_1225/` | 已定 |
 
-图注：`docs/PAPER_FIGURE_CAPTIONS.md`。
+图 2c 阴影为 14 个算例的范围，空心方块为计算时段外的测量值。图 4 的第一个逐步耦合算例为 0.05 ns，其余为 0.00625 ns。图注：`docs/PAPER_FIGURE_CAPTIONS.md`。
 
 同一目录里的 `fig2_plume`、`fig2_plume_S4`、`fig3_attribution`、`fig3_attribution_S4r`、`fig4_liquid_fields`、`fig5_spatter_height` 是旧版或中间版，不交。
 
 ## 2. SI
 | 内容 | 文件 | 状态 |
 |---|---|---|
-| 方法和局限性 | `docs/SI_METHODS.md`（第 1、2 节方法，第 3 节局限性） | 第 4 稿；0.0625 µm 飞溅算例的状态周一 10:00 更新 |
-| 参数表 | `docs/SI_PARAMETERS.md` | 已去掉没有用到的 21 项，留 69 项：33 项已核对，21 项部分核对（见 `docs/PARAM_CHECK_1225.md`），15 项未核对：多数是模型写法，另有铜和空气的电子–原子截面、硬球直径、凝结系数等量级估计值 |
+| 方法和局限性 | `docs/SI_METHODS.md`（第 1、2 节方法，第 3 节局限性） | 修订稿；0.0625 µm 飞溅算例的状态周一 10:00 更新 |
+| 参数表 | `docs/SI_PARAMETERS.md` | 生成时读取 `results/PAPER_1228/param_publication.csv`，不改参数注册表。已去掉没有用到的 21 项，留 69 项：33 项已核对，21 项部分核对（见 `docs/PARAM_CHECK_1225.md`），15 项未核对：多数是模型写法，另有铜和空气的电子–原子截面、硬球直径、凝结系数等量级估计值 |
+| 观测量和敏感性比较 | `docs/SI_COMPARISONS.md`，表 S1–S7 对应 `results/PAPER_1228/tables/` 中七张 CSV 表 | 算例、时钟、前沿判据和逐点位置、带内功率、飞溅拟合和可见高度 |
 | 铜数据敏感性 | `docs/SI_COPPER_DATA.md` | 完成 |
 | 时间步比较 | 图注文件中的 Table S-interval | 完成 |
 | 界面能量差 | `docs/SI_METHODS.md` 末尾 Table S-interface | 完成 |
@@ -32,8 +33,8 @@
 ## 2b. 正文和文献
 | 内容 | 文件 | 状态 |
 |---|---|---|
-| 英文正文初稿（约 5700 词） | `docs/MANUSCRIPT_DRAFT.md` | 初稿完成，数字已抽查；在做审稿人视角的审查 |
-| 每个数字的出处、待作者回答的问题 | `docs/MANUSCRIPT_NOTES.md` | 完成 |
+| 英文正文修订稿（5867 词，含摘要 187 词） | `docs/MANUSCRIPT_DRAFT.md` | 按审稿意见修订，图号和补充表已核对 |
+| 数字出处、审稿意见处理和待作者回答的问题 | `docs/MANUSCRIPT_NOTES.md` | 完成 |
 | 文献（48 篇，已核实 DOI）和候选期刊 | `docs/REFERENCES_1226.md`、`docs/references_1226.bib` | 完成 |
 
 ## 3. 数据
@@ -54,6 +55,6 @@
 6. 换用另外两套铜数据，冲击波和三项定性关系保持，多数能量数值变化超过 5%。
 
 ## 5. 等用户和导师定
-- 飞溅放正文还是 SI。
+- 图 5 的液体剖面和图 7 的合成图暂留正文，最终位置由作者决定。
 - 目标期刊。
-- 图 3b 放正文还是 SI。
+- 署名、经费、图像许可、数据存档和缺失的资料来源。
