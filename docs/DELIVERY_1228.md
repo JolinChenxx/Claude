@@ -29,6 +29,13 @@
 | 各算例的羽流图像（分几张） | `plume_sheet`、`plume_sheet_S3W`、`plume_sheet_S4r`、`plume_sheet_S4W`、`plume_sheet_S5`、`plume_sheet_S5r` | 完成 |
 | 液面压力、热和蒸发的简化估计 | `figS_coupling` | 完成 |
 
+## 2b. 正文和文献
+| 内容 | 文件 | 状态 |
+|---|---|---|
+| 英文正文初稿（约 5700 词） | `docs/MANUSCRIPT_DRAFT.md` | 初稿完成，数字已抽查；在做审稿人视角的审查 |
+| 每个数字的出处、待作者回答的问题 | `docs/MANUSCRIPT_NOTES.md` | 完成 |
+| 文献（48 篇，已核实 DOI）和候选期刊 | `docs/REFERENCES_1226.md`、`docs/references_1226.bib` | 完成 |
+
 ## 3. 数据
 | 数据 | 位置 |
 |---|---|
