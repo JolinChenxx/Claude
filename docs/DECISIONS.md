@@ -2853,3 +2853,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 - Shock holds: ln-RMSE 0.0339 (limit 0.10; S4r 0.0180). Energy shares do not hold: all five differ from S4r by 5.0 to 11.6% (limit 5%). The qualitative partition holds.
 - Images, not a criterion: over-brightness before 200 ns remains with the tabulated copper data. Brightness deviation over all frames 0.544 against 0.489 for S4r: closer to the experiment before 500 ns, further away after. No member is chosen by the images; S4r stays the paper member.
 - L* first attempt misses the droplet limits (7.5% and 9.7%); Lstar_r2 runs since 09:17. A statement about the pair waits for it.
+
+## 2026-12-26 14:00 +08:00: PARAM-2 complete; both members qualified and read
+- Lstar_r2 qualified (droplets 0.005% and 0% off). Shock holds: ln-RMSE 0.0184. Energy shares do not hold: four of five outside 5% (up to 15.5%), wall heat within. Qualitative partition holds.
+- Pair statement, now allowed: shock and qualitative partition hold for both; the energy numbers within 5% hold for neither. In the paper the shares are given with the spread of the two data sets, which is not an error bound.
+- Correction to the entry of 09:25: the smaller bright area with other copper data is not a finding. Both data sets, which change the target in opposite directions, give about 500 saturated pixels at 200 ns, and the coupling interval alone changes this number from 568 to 944.
+- SI text: docs/SI_COPPER_DATA.md. No further plume run is planned before 28 December.
