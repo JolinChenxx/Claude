@@ -3,10 +3,17 @@
 Usage: python scripts/paper_param_table.py [--out docs/SI_PARAMETERS.md]
 """
 import argparse
+import csv
 from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[1]
+USE_FILE = REPO / "results/PAPER_1228/param_use.csv"
+MODELS = ("plume", "camera", "liquid")
+PARTLY_CHECKED = {
+    "cu_rho_liquid", "polarizability", "cu_T_crit", "cu_L_melt", "cu_L_vap",
+    "cu_T_boil", "cu_cp_solid", "cu_cp_liquid", "cu_resistivity", "cu_A1064_RT",
+}
 GRADE = {"A": "Physical constants", "B": "Atomic and molecular data", "C": "Material and transport properties",
          "D": "Conditions stated in the experimental paper", "E": "Independent measurements", "F": "Declared choice of closure", "N": "Numerical parameters"}
 
@@ -14,20 +21,41 @@ GRADE = {"A": "Physical constants", "B": "Atomic and molecular data", "C": "Mate
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", type=Path, default=REPO / "docs/SI_PARAMETERS.md"); a = ap.parse_args()
     reg = yaml.safe_load(open(REPO / "data/params/registry.yaml", encoding="utf-8"))
-    P = {k: v for k, v in reg.items() if not k.lower().startswith("psti")}
+    with USE_FILE.open(encoding="utf-8-sig", newline="") as file:
+        audit = list(csv.DictReader(file))
+    used_in = {row["name"]: ", ".join(model for model in MODELS if row[model] == "yes")
+               for row in audit}
+    candidates = {k: v for k, v in reg.items()
+                  if not k.lower().startswith("psti") and v["grade"] in GRADE}
+    if len(used_in) != len(audit) or used_in.keys() != candidates.keys():
+        raise ValueError("Parameter-use CSV must cover each candidate registry entry exactly once")
+    P = {k: v for k, v in candidates.items() if used_in[k]}
     fix = lambda x: {("NO" if k is False else k): fix(w) for k, w in x.items()} if isinstance(x, dict) else x     # YAML 1.1 reads the key NO as False
     one = lambda x: " ".join(str(fix(x)).split()).replace("|", "/")
     out = ["# SI table: model parameters", "", "Written by `scripts/paper_param_table.py` from `data/params/registry.yaml`; do not edit by hand. "
-           "\"Checked\": compared with the original source. Entries marked no are open and are not to be printed as checked.", ""]
+           "\"Checked\": compared with the original source. Entries marked no are open.", "",
+           "Checks of the copper data against the original tables: docs/PARAM_CHECK_1225.md.", "",
+           "Usage evidence: [param_use.csv](../results/PAPER_1228/param_use.csv).", ""]
     for g, name in GRADE.items():
         rows = [(k, v) for k, v in P.items() if v["grade"] == g]
         if not rows: continue
-        out += [f"## {name}", "", "| Name | Value | Unit | Uncertainty | Source | Checked |", "|---|---|---|---|---|---|"]
-        out += [f"| `{k}` | {one(v['value'])} | {one(v['unit'])} | {one(v['uncertainty'])} | {one(v['source'])} | {'yes' if v['verified'] is True else 'no'} |" for k, v in rows] + [""]
+        out += [f"## {name}", "", "| Name | Value | Unit | Uncertainty | Source | Used in | Checked |",
+                "|---|---|---|---|---|---|---|"]
+        for k, v in rows:
+            checked = "partly, see note" if k in PARTLY_CHECKED else ("yes" if v["verified"] is True else "no")
+            out.append(f"| `{k}` | {one(v['value'])} | {one(v['unit'])} | {one(v['uncertainty'])} | "
+                       f"{one(v['source'])} | {used_in[k]} | {checked} |")
+        out.append("")
+    crown = "/home/linuxuser/src/T095/crown_mc.c"
+    out += ["## Liquid model", "", "Material constants compiled into the SP-1 liquid solver.", "",
+            "| Property | Value | Unit | Source |", "|---|---|---|---|",
+            f"| Copper density | 8000 | kg/m³ | `{crown}:223` |",
+            f"| Copper dynamic viscosity | 4 × 10⁻³ | Pa·s | `{crown}:224` |",
+            f"| Copper–gas interfacial tension | 1.30 | N/m | `{crown}:225` |",
+            f"| Gas density | 1 | kg/m³ | `{crown}:53`, `{crown}:223` |",
+            f"| Gas dynamic viscosity | 1 × 10⁻⁴ | Pa·s | `{crown}:224` |", ""]
     a.out.write_text("\n".join(out), encoding="utf-8")
-    no = {k: v for k, v in P.items() if v["verified"] is not True}
-    print(len(reg), "entries,", len(P), "in the table,", len(no), "not checked; left out:", [k for k in reg if k not in P])
-    for k, v in no.items(): print(v["grade"], k, "|", one(v["value"])[:60], one(v["unit"]), "|", one(v["source"])[:110])
+    print("Omitted (no use):", ", ".join(k for k in candidates if k not in P))
 
 
 if __name__ == "__main__":

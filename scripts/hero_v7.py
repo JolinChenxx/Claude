@@ -248,6 +248,10 @@ def main():
     if S4R: e = np.loadtxt(REPO / "data/exp/paper/spatter_top_fig4e1_px.csv", delimiter=",", skiprows=3)     # as in Fig. 5
     G.plot(L[:, 0] - OFF, L[:, 2], color=CU, label="simulation", **(dict(ls="none", marker="o", ms=1.8, mew=0) if S4R else dict(lw=1.8))); G.plot(e[:, 0], e[:, 1], "ks", ms=4, label="experiment")
     G.set_xlim(0, 800); G.set_ylim(0, 200); G.set_xlabel("time (ns)"); G.set_ylabel("spatter top (µm)"); G.legend(frameon=False, fontsize=8.5, loc="upper left"); lab(G, "f", "Spatter")
+    if Path(a.out).suffix.lower() == ".pdf":
+        for ax in fig.axes:
+            for layer in ax.images:
+                layer.set_rasterized(True)
     fig.savefig(a.out, dpi=a.dpi)
     print("wrote", a.out, "gas:", gas_file(228).relative_to(REPO), "min T", float(d["T"].min()), "raster bottom", F["z"][0])
 

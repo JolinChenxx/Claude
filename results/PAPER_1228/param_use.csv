@@ -1,0 +1,91 @@
+name,plume,camera,liquid,evidence,note
+k_B,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/saha.py:19; src/lipsim/image/forward.py:25,LTE and spectral transfer
+h,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/saha.py:20; src/lipsim/image/forward.py:26,LTE and spectral transfer
+c,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/optics/props.py:25; src/lipsim/image/forward.py:27,Opacity and spectral transfer
+e,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/saha.py:22; src/lipsim/eos/kurucz_io.py:30,LTE and Kurucz line strengths
+m_e,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/saha.py:21; src/lipsim/eos/kurucz_io.py:30,LTE and Kurucz line strengths
+amu,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:29; src/lipsim/image/forward.py:28,Species masses
+eps0,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/saha.py:23; src/lipsim/eos/kurucz_io.py:30,LTE and Kurucz line strengths
+sigma_SB,no,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:65,Blackbody bracket disabled
+A_Cu,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:32; src/lipsim/image/forward.py:29,Species masses
+IP_Cu_I,no,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:48,LTE reads the separate NIST ionization CSV
+IP_Cu_II,no,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:48,LTE reads the separate NIST ionization CSV
+IP_Cu_III,no,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:48; src/lipsim/image/forward.py:108,Registry scalar used by the inactive ionization-lag bracket
+IP_Cu_IV,no,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:48,LTE reads the separate NIST ionization CSV
+nist_asd_tables,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:30; D:/sim_tools/sync_fix_83_src/src/lipsim/optics/props.py:62; configs/imaging/v3_kz_C0.yaml:26,Registry documents the NIST data set used alongside Kurucz. The manifest path itself is documentation.
+atomic_weights_air,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:32; src/lipsim/image/forward.py:29,Species masses
+mol_N2,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:93; scripts/render_it15_extra.py:75,Molecular populations and EOS shared by camera
+mol_O2,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:93; scripts/render_it15_extra.py:75,Molecular populations and EOS shared by camera
+mol_NO,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:93; scripts/render_it15_extra.py:75,Molecular populations and EOS shared by camera
+watson_exponent,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:187,Near-critical latent heat
+lotz_a_cu,no,no,no,src/lipsim/image/forward.py:109,Inactive ionization-lag bracket
+cu_spatter_speed_high,yes,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:81,Frozen parcel launch speed
+cu_spatter_speed_low,no,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:81,High-fluence launch only
+cu_spatter_plateau_high,no,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:82,Plateau disabled. Camera C0 has no rim mask.
+rp_drop_over_jet,yes,no,no,docs/PREREG_v0.md:1934; results/SYNC_1223/astra_1223G_energy_spec.md:84; D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:83,Used upstream in the S4-based rebuild of the frozen parcel radius
+stark_cu1_lines,no,yes,no,src/lipsim/image/forward.py:186,Cu I line widths enabled in C0
+air_mole_fractions,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/eos/mixture.py:98; scripts/render_it15_extra.py:75,EOS and populations shared by camera
+cu_T_melt,yes,no,yes,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:77; results/SP1_1225/INPUTS.md:19,Liquid drive uses the melt history computed with this threshold
+cu_T_boil,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:78; D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:79,Saturation and parcel boiling reference
+cu_L_melt,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:79,Apparent heat capacity during melting
+cu_L_vap,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:80; D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:72,Target evaporation and parcel vaporization
+cu_rho_solid,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:81,Target conduction and parcel supply
+cu_rho_liquid,yes,no,yes,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:84; /home/linuxuser/src/T095/crown_mc.c:223,"Parcel density and independently compiled liquid density, both 8000 kg/m3"
+cu_surface_tension_liquid,no,no,yes,/home/linuxuser/src/T095/crown_mc.c:225,Independently compiled Cu–gas surface tension matches the registry value
+cu_cp_solid,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:90,Target conduction
+cu_cp_liquid,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:82,Target conduction
+cu_k_solid,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:91,Target conduction
+cu_k_liquid,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:92,Target conduction
+cu_resistivity,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:93,Temperature-dependent absorptance
+cu_A1064_RT,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:85,Room-temperature absorptance
+cu_free_electron_density,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:96,Drude absorptance correction
+cu_T_crit,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:83,Near-critical cap
+cu_removal_efficiency,yes,no,no,results/SYNC_1223/astra_1223G_energy_spec.md:84; docs/PREREG_v0.md:1934; D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:70,Used upstream in the S4-based rebuild of the frozen mass budget
+sigma_en_Cu,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/optics/props.py:102; D:/sim_tools/sync_fix_83_src/src/lipsim/transport/kappa.py:39,Laser absorption and transport
+sigma_en_air,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/optics/props.py:102; D:/sim_tools/sync_fix_83_src/src/lipsim/transport/kappa.py:39,Laser absorption and transport
+polarizability,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/transport/diffusion.py:93; D:/sim_runs/tables/v1d_kz/manifest.json:119,Ion-neutral diffusion
+hs_diameter,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/transport/diffusion.py:93; D:/sim_tools/sync_fix_83_src/src/lipsim/transport/kappa.py:43,Diffusion and heavy-species conductivity
+cu_condensation_coeff,yes,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:85; D:/sim_tools/SYNC_1223_tdm51/fix83/lip_glue.c:650,Active recondensation
+E_pulse_high,yes,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:61,High-fluence pulse
+E_pulse_low,no,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:61,High-fluence pulse only
+tau_fwhm,yes,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:63,Gaussian pulse width
+wavelength_laser,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/tables/build.py:74; D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:94,Laser opacity and target absorptance
+D_beam_high,yes,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:62,High-fluence spot
+D_beam_low,no,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:62,High-fluence spot only
+gate_width,no,yes,no,scripts/render_it15_extra.py:58,Exact gate integration
+NA_objective,no,no,no,src/lipsim/image/camera.py:61,Blur uses supplied defocus and pixel scale without objective NA
+threshold_paper,no,yes,no,scripts/frames_to_metrics.py:25; src/lipsim/pipeline/metrics.py:22,Fixed threshold for camera-derived metrics
+target_purity,no,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/tables/build.py:145,"Pure copper model, no impurity fraction input"
+um_per_px_S4,no,yes,no,configs/imaging/v3_kz_C0.yaml:13; scripts/render_it15_extra.py:40,High-fluence pixel scale
+um_per_px_S3,no,no,no,configs/imaging/v3_kz_C0.yaml:14; scripts/render_it15_extra.py:37,Low-fluence branch
+t0_offset_shock,no,yes,no,scripts/render_it15_extra.py:56,Experiment-to-solver offset mirrored as a literal
+phase_explosion_model,no,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:399; D:/sim_tools/sync_fix_83_src/configs/cases/v1rsxgpe2_pr_high.yaml:19,First-generation closure inactive
+phase_explosion_v2_model,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:348; D:/sim_tools/sync_fix_83_src/configs/cases/v1rsxgpe2_pr_high.yaml:19,Pressure-dependent near-critical v2 branch
+droplet_bound_model,no,no,no,D:/sim_tools/SYNC_1223_tdm51/fix83/lip_glue.c:343,Instant-evaporation v1j closure superseded by active finite-radius parcels
+f_Tcap,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:84; D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:176,Lower endpoint of pressure-dependent surface cap
+knight_M1,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:132; D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:307,"Sonic target state supplied to the gas, with pressure feedback"
+gaunt_ff,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/optics/props.py:84; src/lipsim/optics/props.py:84,"Free-free coefficient for laser opacity, losses and spectral transfer"
+unsold_bf,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/optics/props.py:97; src/lipsim/image/forward.py:362,Kramers?Uns?ld continuum in laser opacity and the camera passband
+droplet_size_model,yes,no,no,results/SYNC_1223/astra_1223G_energy_spec.md:84; docs/PREREG_v0.md:1934; D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:83,Frozen radius rebuilt from completed S4 mean melt depth
+droplet_size_scan_10n,no,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:83,Rebuilt radius instead of scan value
+droplet_size_scan_30n,no,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:83,Rebuilt radius instead of scan value
+droplet_size_scan_100n,no,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:83,Rebuilt radius instead of scan value
+droplet_heat_model,yes,no,no,D:/sim_tools/SYNC_1223_tdm51/fix83/lip_glue.c:386; D:/sim_tools/SYNC_1223_tdm51/fix83/lip_glue.c:423,Active finite-radius parcel heat transfer
+recondensation_model,yes,no,no,D:/sim_tools/SYNC_1223_tdm51/fix83/lip_glue.c:650; D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:85,Active Hertz–Knudsen sink
+fb_over_ff,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/optics/props.py:117; D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:65,Bolometric thin NEC continuum formula
+nec_trap_rule,no,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/tables/build.py:60; D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:65,Trapped column built alongside thin column. Run uses thin.
+kappa_e_model,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/transport/kappa.py:29; D:/sim_tools/SYNC_1223_tdm51/fix83/tc_kappa.c:1,Active tabulated conductivity
+kappa_h_model,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/transport/kappa.py:51; D:/sim_tools/SYNC_1223_tdm51/fix83/tc_kappa.c:1,Active tabulated conductivity
+diff_cuair_model,yes,no,no,D:/sim_tools/sync_fix_83_src/src/lipsim/transport/diffusion.py:97; D:/sim_tools/sync_fix_83_src/src/lipsim/transport/diffusion.py:101; D:/sim_tools/SYNC_1223_tdm51/fix83/tc_flux.c:148,Standalone hard-sphere table inactive. Its pair expression is retained inside v2; Fick and enthalpy fluxes are active.
+diff_cuair_limiter,yes,no,no,D:/sim_tools/SYNC_1223_tdm51/fix83/tc_flux.c:148,Active free-streaming limiter
+diff_cuair_model_v2,yes,no,no,D:/sim_runs/tables/v1d_kz/manifest.json:119; D:/sim_tools/sync_fix_83_src/src/lipsim/transport/diffusion.py:86,Active diffusion table closure
+p_ambient,yes,no,yes,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:66; scripts/spatter_drive.py:23; results/SP1_1225/INPUTS.md:18,SP-1 subtracts the same ambient pressure in its drive
+T_ambient,yes,no,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:67; D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:254,Initial temperature and gas floor. Camera native path returns before ambient padding.
+t0_convention,yes,yes,no,D:/sim_tools/sync_fix_83_src/src/lipsim/target/model.py:228; scripts/render_it15_extra.py:84,Pulse clock and gate-start label
+pulse_shape_baseline,yes,no,no,D:/sim_tools/SYNC_1223_tdm51/fix83/lip_glue.c:155,Gaussian implemented directly
+M2_beam,no,no,no,D:/sim_tools/SYNC_1223_tdm51/fix83/lip_glue.c:155,Fixed Gaussian beam radius; no propagation using a beam-quality factor
+filter_scenarios_nm,no,yes,no,configs/imaging/v3_kz_C0.yaml:9; scripts/render_it15_extra.py:41,Filter b only
+defocus_um_scenarios,no,yes,no,configs/imaging/v3_kz_C0.yaml:10; scripts/frames_to_metrics.py:23,High-defocus postprocessing
+t_ref_norm,yes,yes,no,D:/sim_runs/SYNC_1223/S4r_retry2_TDM51/run/pluto.ini:74; results/SYNC_1223/astra_1223G_energy_spec.md:130; scripts/frames_to_metrics.py:18,Parcel launch end and camera gain reference
+preion_bracket_k3,no,no,no,D:/sim_tools/sync_fix_83_src/configs/cases/v1rsxgpe2_pr_high.yaml:19,Preionization bracket inactive
+preion_bracket_k10,no,no,no,D:/sim_tools/sync_fix_83_src/configs/cases/v1rsxgpe2_pr_high.yaml:19,Preionization bracket inactive
