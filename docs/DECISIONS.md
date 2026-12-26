@@ -2847,3 +2847,9 @@ User requests: no blank or annotated region near the axis, temperature in the me
 ## 2026-12-25 22:45 +08:00: PARAM-2 T finished, rerun needed
 - T: 800 ns at about 22:33, ledgers pass, droplet mass 5.12% and radius 8.18% off (limit 5%). The registered rerun T_r2 was not started by the chain, because the close check failed on the key names of the input list (full paths instead of file names). All hashes agree. The commander's check of the launcher at 18:29 had missed this.
 - Repair and rerun as in PREREG_v0, PARAM-2 amendment 1. L* runs since 22:37 and is not touched.
+
+## 2026-12-26 09:25 +08:00: PARAM-2 T_r2 qualified and read
+- Qualified: close check and ledgers pass, droplet mass 0.03% and radius 0% off. Read with scripts/param2_read.py (160dcbd2, pushed before T_r2 finished); table in results/PARAM2_1225/READING.md.
+- Shock holds: ln-RMSE 0.0339 (limit 0.10; S4r 0.0180). Energy shares do not hold: all five differ from S4r by 5.0 to 11.6% (limit 5%). The qualitative partition holds.
+- Images, not a criterion: over-brightness before 200 ns remains with the tabulated copper data. Brightness deviation over all frames 0.544 against 0.489 for S4r: closer to the experiment before 500 ns, further away after. No member is chosen by the images; S4r stays the paper member.
+- L* first attempt misses the droplet limits (7.5% and 9.7%); Lstar_r2 runs since 09:17. A statement about the pair waits for it.
