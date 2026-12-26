@@ -1,0 +1,1755 @@
+{
+  "it15": {
+    "path": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+    "hashes": {
+      "pluto.ini": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+      "definitions.h": null,
+      "grid.out": "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992",
+      "pluto.exe": null,
+      "source/melt_history.csv": "3d477579763ba3e0bad15552c4ea5308d8128c855f0a0d34d42666051e029ab8",
+      "source/source_meta.json": "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+      "source/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c",
+      "source/target_source.npz": "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+      "lip_tables/crater.txt": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+      "lip_tables/crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+      "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+      "lip_tables/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "tables": {},
+    "ini_diff": "",
+    "jobs": {
+      "D:\\sim_runs\\T078_it15_v3r_image\\job.json": {
+        "id": "T078_it15_v3r_image",
+        "pid": 29340,
+        "cmd": "set PYTHONPATH=D:\\Codex\\2026-11-11\\wo\\outputs\\Claude\\src&& set PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%&& set OPENBLAS_NUM_THREADS=1&& set MKL_NUM_THREADS=1&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u -m lipsim.image D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15 --series high --scenarios configs\\imaging\\v3_rim_kz.yaml --tables D:\\sim_runs\\tables\\v1d_kz --out results\\T078\\pe2_thin_G0wr_v1x9_r3\\it15\\image_v3r_t28 --workers 8 --t-offset-ns 28 --filters b&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u scripts\\shock_track.py D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15 --out results\\T078\\pe2_thin_G0wr_v1x9_r3\\it15\\shock_track.csv",
+        "threads": 8,
+        "commit": "b583667a",
+        "started": "2026-12-11T15:09:13",
+        "dir": "D:\\sim_runs\\T078_it15_v3r_image"
+      },
+      "D:\\sim_runs\\T085_full_it15_a8\\job.json": {
+        "id": "T085_full_it15_a8",
+        "pid": 43248,
+        "cmd": "set PYTHONPATH=D:\\sim_tools\\T078_fix_91561\\src&& \"D:\\sim_tools\\envs\\lipsim\\python.exe\" scripts\\a8_response.py --case \"D:\\sim_runs\\T078_it12_case.yaml\" --x \"D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15\\source\\target_source.npz\" --F D:\\sim_runs\\T085\\it15_F.npz --mode full --out D:\\sim_runs\\T085\\it15_full_a8.npz --t-end-ns 800",
+        "threads": 72,
+        "commit": "b9db1102",
+        "started": "2026-12-12T09:25:02",
+        "dir": "D:\\sim_runs\\T085_full_it15_a8"
+      },
+      "D:\\sim_runs\\T093_C0_image\\job.json": {
+        "id": "T093_C0_image",
+        "pid": 25024,
+        "cmd": "set PYTHONPATH=D:\\Codex\\2026-11-11\\wo\\outputs\\Claude\\src&& set PATH=D:\\sim_tools\\envs\\lipsim;D:\\sim_tools\\envs\\lipsim\\Library\\bin;D:\\sim_tools\\envs\\lipsim\\Scripts;%PATH%&& D:\\sim_tools\\envs\\lipsim\\python.exe -m lipsim.image \"D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15\" --series high --tables D:\\sim_runs\\tables\\v1d_kz --out \"D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15\\image_C0_t28\" --workers 16 --scenarios configs/imaging/v3_kz_C0.yaml --t-offset-ns 28 --filters b",
+        "threads": 1,
+        "commit": "84944995",
+        "started": "2026-12-15T01:27:50",
+        "dir": "D:\\sim_runs\\T093_C0_image"
+      },
+      "D:\\sim_runs\\T101_C0_img\\job.json": {
+        "id": "T101_C0_img",
+        "pid": 45008,
+        "cmd": "D:\\sim_tools\\envs\\lipsim\\python.exe -u -m lipsim.image D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15 --series high --scenarios configs\\imaging\\v3_kz_C0.yaml --tables D:\\sim_runs\\tables\\v1d_kz --out D:\\sim_runs\\T101\\C0 --workers 16 --t-offset-ns 28 --filters b",
+        "threads": 16,
+        "commit": "d2107bc2",
+        "started": "2026-12-16T21:12:38",
+        "dir": "D:\\sim_runs\\T101_C0_img"
+      }
+    },
+    "source_meta": {
+      "case": "v1rsxgpe2_pr_high",
+      "picard_iteration": 15,
+      "shielding_from": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it14",
+      "budget_J": {
+        "inc": 0.00039437976941255487,
+        "abs": 3.096328520661708e-05,
+        "vap_latent": 2.3911733133155098e-06,
+        "overcap": 0.0,
+        "mass": 1.7332066751974225e-12,
+        "pe_mass": 1.2276732051518594e-12,
+        "pe_latent": 2.519452371787551e-06,
+        "pe_blocked": 7.021300358014423e-08,
+        "stored": 2.6052659521496e-05
+      },
+      "absorbed_fraction": 0.0785113426399589,
+      "overcap_fraction_of_absorbed": 0.0,
+      "U4_triggered": false,
+      "vaporised_mass_kg": 1.7332066751974225e-12,
+      "phase_explosion": "near_critical_v2",
+      "back_pressure": true,
+      "wall_pressure_from_previous_run": true,
+      "wall_pressure_relaxed": true,
+      "pwall_prev_source": "prev_npz:pwall_used",
+      "pwall_rel_l2": 0.4691846239392827,
+      "pwall_max_diff_Pa": 721716976.6151944,
+      "pe_mass_kg": 1.2276732051518594e-12,
+      "pe_latent_J": 2.519452371787551e-06,
+      "melt_depth_axis_m": 1.1584105583223157e-05,
+      "melt_depth_mean_m": 5.821794802887286e-06,
+      "melt_radius_m": 9.565217391304347e-06,
+      "registry_sha256": "f60f0a8f5f9ffe0d8987b2691cbe2f992a47190a4a0901d2146d0035272cf2f9",
+      "bin_sha256": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "build_path_snapshot": {
+      "pluto.exe": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe",
+        "sha256": "363d443afc654950ff396bac837d12f25531c019c454a60f9f31181cb3ffec0a"
+      },
+      "definitions.h": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\definitions.h",
+        "sha256": "d5fa5e45744958b76d4c00dba7ecba607b6facc32408147f0836c0ed28635849"
+      }
+    },
+    "source_hash_differences": []
+  },
+  "it15_obs": {
+    "path": "D:\\sim_runs\\T083\\it15_obs",
+    "hashes": {
+      "pluto.ini": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+      "definitions.h": null,
+      "grid.out": "5ee4ed9e1ee1c2e4fba21b016e81e3fe45bc2a57a4255164fe75669de044f003",
+      "pluto.exe": null,
+      "source/melt_history.csv": "3d477579763ba3e0bad15552c4ea5308d8128c855f0a0d34d42666051e029ab8",
+      "source/source_meta.json": "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+      "source/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c",
+      "source/target_source.npz": "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+      "lip_tables/crater.txt": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+      "lip_tables/crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+      "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+      "lip_tables/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "tables": {},
+    "ini_diff": "",
+    "jobs": {},
+    "source_meta": {
+      "case": "v1rsxgpe2_pr_high",
+      "picard_iteration": 15,
+      "shielding_from": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it14",
+      "budget_J": {
+        "inc": 0.00039437976941255487,
+        "abs": 3.096328520661708e-05,
+        "vap_latent": 2.3911733133155098e-06,
+        "overcap": 0.0,
+        "mass": 1.7332066751974225e-12,
+        "pe_mass": 1.2276732051518594e-12,
+        "pe_latent": 2.519452371787551e-06,
+        "pe_blocked": 7.021300358014423e-08,
+        "stored": 2.6052659521496e-05
+      },
+      "absorbed_fraction": 0.0785113426399589,
+      "overcap_fraction_of_absorbed": 0.0,
+      "U4_triggered": false,
+      "vaporised_mass_kg": 1.7332066751974225e-12,
+      "phase_explosion": "near_critical_v2",
+      "back_pressure": true,
+      "wall_pressure_from_previous_run": true,
+      "wall_pressure_relaxed": true,
+      "pwall_prev_source": "prev_npz:pwall_used",
+      "pwall_rel_l2": 0.4691846239392827,
+      "pwall_max_diff_Pa": 721716976.6151944,
+      "pe_mass_kg": 1.2276732051518594e-12,
+      "pe_latent_J": 2.519452371787551e-06,
+      "melt_depth_axis_m": 1.1584105583223157e-05,
+      "melt_depth_mean_m": 5.821794802887286e-06,
+      "melt_radius_m": 9.565217391304347e-06,
+      "registry_sha256": "f60f0a8f5f9ffe0d8987b2691cbe2f992a47190a4a0901d2146d0035272cf2f9",
+      "bin_sha256": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "build_path_snapshot": {
+      "pluto.exe": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe",
+        "sha256": "4a9fe7d5b7e973da2bf23a2590dcdfd448bee55fc109f034dd4b88e4b36dc96f"
+      },
+      "definitions.h": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\definitions.h",
+        "sha256": "d5fa5e45744958b76d4c00dba7ecba607b6facc32408147f0836c0ed28635849"
+      }
+    },
+    "source_hash_differences": [
+      "grid.out"
+    ]
+  },
+  "eps": {
+    "path": "D:\\sim_runs\\T083\\it15_eps",
+    "hashes": {
+      "pluto.ini": "d76ff5d0ed65f4d8966fb59c9701139edf69a66b7894a2e70f9f93e587072658",
+      "definitions.h": null,
+      "grid.out": "1d1851867caad47b5f7f1e3496abf54d0327b281748e6960d640cb9c8551bb8d",
+      "pluto.exe": null,
+      "source/melt_history.csv": "ddfcba26a213639d8c23e123120bfa9b343c51649466ad3820aabf09a1b75a50",
+      "source/source_meta.json": "43d09c5a261b5968be73712e0a954bceed4e452f9769ee969128cd688a5c5235",
+      "source/target_source.bin": "a1c7cadb6fb78fdfe58077817f4f0de870a4b986a37d1b5b09bd6c6067f13f1b",
+      "source/target_source.npz": "cc8df4f227e14427a611f89f79a79b4568e7a81547e9d1810e826dd8a63bee8b",
+      "lip_tables/crater.txt": "870ec8ebff38ad590d1b141b937c183b89bd6b92df73a9534ea6a8d9d8bc084f",
+      "lip_tables/crown.txt": "2a21dc66c9e8a6565a6a725c317bd94a177a78510b006a96838714bea43a45f8",
+      "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+      "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+      "lip_tables/target_source.bin": "a1c7cadb6fb78fdfe58077817f4f0de870a4b986a37d1b5b09bd6c6067f13f1b"
+    },
+    "tables": {
+      "crater.txt": {
+        "column_0": {
+          "max_abs": 0.0,
+          "max_rel_nonzero_base": 0.0,
+          "changed_zero_reference": 0,
+          "max_abs_at": {
+            "index": [
+              0
+            ],
+            "base": 0.0,
+            "other": 0.0,
+            "coordinates": null
+          },
+          "max_rel_at": {
+            "index": [
+              0
+            ],
+            "base": 0.0,
+            "other": 0.0,
+            "coordinates": null
+          }
+        },
+        "column_1": {
+          "max_abs": 0.029459999999999376,
+          "max_rel_nonzero_base": 0.005262757706762821,
+          "changed_zero_reference": 0,
+          "max_abs_at": {
+            "index": [
+              1973
+            ],
+            "base": 5.79234,
+            "other": 5.8218,
+            "coordinates": null
+          },
+          "max_rel_at": {
+            "index": [
+              1201
+            ],
+            "base": 5.52372,
+            "other": 5.55279,
+            "coordinates": null
+          }
+        },
+        "column_2": {
+          "max_abs": 0.0,
+          "max_rel_nonzero_base": 0.0,
+          "changed_zero_reference": 0,
+          "max_abs_at": {
+            "index": [
+              0
+            ],
+            "base": 0.0,
+            "other": 0.0,
+            "coordinates": null
+          },
+          "max_rel_at": {
+            "index": [
+              0
+            ],
+            "base": 0.0,
+            "other": 0.0,
+            "coordinates": null
+          }
+        }
+      },
+      "crown.txt": {
+        "column_0": {
+          "max_abs": 0.0,
+          "max_rel_nonzero_base": 0.0,
+          "changed_zero_reference": 0,
+          "max_abs_at": {
+            "index": [
+              0
+            ],
+            "base": 28.0,
+            "other": 28.0,
+            "coordinates": null
+          },
+          "max_rel_at": {
+            "index": [
+              0
+            ],
+            "base": 28.0,
+            "other": 28.0,
+            "coordinates": null
+          }
+        },
+        "column_1": {
+          "max_abs": 160.0,
+          "max_rel_nonzero_base": 0.0,
+          "changed_zero_reference": 16,
+          "max_abs_at": {
+            "index": [
+              14
+            ],
+            "base": 0.0,
+            "other": 160.0,
+            "coordinates": null
+          },
+          "max_rel_at": {
+            "index": [
+              0
+            ],
+            "base": 0.0,
+            "other": 0.0,
+            "coordinates": null
+          }
+        }
+      },
+      "target_source.bin": {
+        "axes": {
+          "t": {
+            "max_abs": 0.0,
+            "max_rel_nonzero_base": 0.0,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                0
+              ],
+              "base": 0.0,
+              "other": 0.0,
+              "coordinates": null
+            },
+            "max_rel_at": {
+              "index": [
+                0
+              ],
+              "base": 0.0,
+              "other": 0.0,
+              "coordinates": null
+            }
+          },
+          "r": {
+            "max_abs": 0.0,
+            "max_rel_nonzero_base": 0.0,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                0
+              ],
+              "base": 0.0,
+              "other": 0.0,
+              "coordinates": null
+            },
+            "max_rel_at": {
+              "index": [
+                0
+              ],
+              "base": 0.0,
+              "other": 0.0,
+              "coordinates": null
+            }
+          }
+        },
+        "fields": {
+          "uv": {
+            "max_abs": 6.427715403772254,
+            "max_rel_nonzero_base": 0.014436482432929878,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                916,
+                8
+              ],
+              "base": 445.24110590198336,
+              "other": 451.6688213057556,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                916,
+                8
+              ],
+              "base": 445.24110590198336,
+              "other": 451.6688213057556,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "rhov": {
+            "max_abs": 0.18488917619913536,
+            "max_rel_nonzero_base": 1.0609108616515095,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                610,
+                0
+              ],
+              "base": 99.74003320993047,
+              "other": 99.92492238612961,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                916,
+                8
+              ],
+              "base": 1.6917502671967714e-07,
+              "other": 3.4865465008676695e-07,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "Mpe_cum": {
+            "max_abs": 0.00012909012039097854,
+            "max_rel_nonzero_base": 0.6359100375765946,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                2039,
+                3
+              ],
+              "base": 0.0005895701716625529,
+              "other": 0.0004604800512715743,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                906,
+                6
+              ],
+              "base": 2.727819412935509e-08,
+              "other": 4.462467158317493e-08,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "Ts": {
+            "max_abs": 80.8721141221472,
+            "max_rel_nonzero_base": 0.05621419902023026,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                922,
+                8
+              ],
+              "base": 1438.6421141221472,
+              "other": 1357.77,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                922,
+                8
+              ],
+              "base": 1438.6421141221472,
+              "other": 1357.77,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "Tv": {
+            "max_abs": 26.436913741437365,
+            "max_rel_nonzero_base": 0.029081376890895905,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                916,
+                8
+              ],
+              "base": 909.0667832070081,
+              "other": 935.5036969484455,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                916,
+                8
+              ],
+              "base": 909.0667832070081,
+              "other": 935.5036969484455,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "mdot": {
+            "max_abs": 223.32177988503827,
+            "max_rel_nonzero_base": 1.090663165101576,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                610,
+                0
+              ],
+              "base": 106006.26261592907,
+              "other": 106229.5843958141,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                916,
+                8
+              ],
+              "base": 7.532367598766664e-05,
+              "other": 0.0001574764348474607,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "A": {
+            "max_abs": 0.030803519576284133,
+            "max_rel_nonzero_base": 0.6950353304767545,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                7425,
+                8
+              ],
+              "base": 0.04431935791689133,
+              "other": 0.07512287749317546,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                7425,
+                8
+              ],
+              "base": 0.04431935791689133,
+              "other": 0.07512287749317546,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "T_pe": {
+            "max_abs": 3.9107456222873225,
+            "max_rel_nonzero_base": 0.0005050755816070865,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                610,
+                0
+              ],
+              "base": 7742.891885297296,
+              "other": 7746.802630919583,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                610,
+                0
+              ],
+              "base": 7742.891885297296,
+              "other": 7746.802630919583,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "Kpe_cum": {
+            "max_abs": 109.63128618693128,
+            "max_rel_nonzero_base": 3.3780251435216977,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                2039,
+                3
+              ],
+              "base": 403.7857701255009,
+              "other": 294.1544839385696,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                906,
+                6
+              ],
+              "base": 8.323558725108148e-08,
+              "other": 3.6440749382102875e-07,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "mdot_pe": {
+            "max_abs": 432022.1767928798,
+            "max_rel_nonzero_base": 3.4603525836593914,
+            "changed_zero_reference": 9,
+            "max_abs_at": {
+              "index": [
+                2094,
+                1
+              ],
+              "base": 432022.1767928798,
+              "other": 0.0,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                2160,
+                5
+              ],
+              "base": 80.84294737986637,
+              "other": 360.5880492164272,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          }
+        },
+        "missing": []
+      }
+    },
+    "ini_diff": "--- it15\n+++ eps\n@@ -19,8 +19,8 @@\n \n CFL 0.3\n CFL_max_var 1.1\n-tstop 800\n-rmax_par 1000\n+tstop 800.0\n+rmax_par 1000.0\n first_dt 1.e-5\n \n [Solver]\n@@ -67,7 +67,7 @@\n T_AMB        293.15\n SRC_ON       1\n T_FLOOR      293.15\n-DROP_M       5.434793325e-12\n+DROP_M       5.438969902e-12\n DROP_TCAP    7020\n DROP_LV      4730000\n DROP_T0      8.467847186e-08\n",
+    "jobs": {
+      "D:\\sim_runs\\T083_eps13\\job.json": {
+        "id": "T083_eps13",
+        "pid": 51072,
+        "cmd": "cd /d \"D:\\sim_runs\\T083\\it15_eps13\" && set LIP_OBS_SOURCE=1&& \"C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe\" -n 16 \"D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe\" -dec 16 1",
+        "threads": 16,
+        "commit": "2827c554",
+        "started": "2026-12-12T15:33:54",
+        "dir": "D:\\sim_runs\\T083_eps13"
+      }
+    },
+    "source_meta": {
+      "case": "v1rsxgpe2_pr_high",
+      "picard_iteration": 16,
+      "shielding_from": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+      "budget_J": {
+        "inc": 0.00039437976941255487,
+        "abs": 3.0962194932796975e-05,
+        "vap_latent": 2.3943682399734983e-06,
+        "overcap": 0.0,
+        "mass": 1.729030098123913e-12,
+        "pe_mass": 1.2228211678969606e-12,
+        "pe_latent": 2.5086454339612206e-06,
+        "pe_blocked": 7.022807337520207e-08,
+        "stored": 2.6059181258844294e-05
+      },
+      "absorbed_fraction": 0.07850857811219997,
+      "overcap_fraction_of_absorbed": 0.0,
+      "U4_triggered": false,
+      "vaporised_mass_kg": 1.729030098123913e-12,
+      "phase_explosion": "near_critical_v2",
+      "back_pressure": true,
+      "wall_pressure_from_previous_run": true,
+      "wall_pressure_relaxed": true,
+      "pwall_prev_source": "prev_npz:pwall_used",
+      "pwall_rel_l2": 0.4569867064847324,
+      "pwall_max_diff_Pa": 792736527.5359473,
+      "pe_mass_kg": 1.2228211678969606e-12,
+      "pe_latent_J": 2.5086454339612206e-06,
+      "melt_depth_axis_m": 1.1584105583223157e-05,
+      "melt_depth_mean_m": 5.821794802887286e-06,
+      "melt_radius_m": 9.565217391304347e-06,
+      "registry_sha256": "f60f0a8f5f9ffe0d8987b2691cbe2f992a47190a4a0901d2146d0035272cf2f9",
+      "bin_sha256": "a1c7cadb6fb78fdfe58077817f4f0de870a4b986a37d1b5b09bd6c6067f13f1b"
+    },
+    "staging_recipe_sha256": "af39592008f82764f9549da6548a6be0198dcd6d70f5b36cee901c53f7343d75",
+    "build_path_snapshot": {
+      "pluto.exe": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe",
+        "sha256": "4a9fe7d5b7e973da2bf23a2590dcdfd448bee55fc109f034dd4b88e4b36dc96f"
+      },
+      "definitions.h": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\definitions.h",
+        "sha256": "d5fa5e45744958b76d4c00dba7ecba607b6facc32408147f0836c0ed28635849"
+      }
+    },
+    "source_hash_differences": [
+      "pluto.ini",
+      "grid.out",
+      "source/melt_history.csv",
+      "source/source_meta.json",
+      "source/target_source.bin",
+      "source/target_source.npz",
+      "lip_tables/crater.txt",
+      "lip_tables/crown.txt",
+      "lip_tables/target_source.bin"
+    ]
+  },
+  "eps13": {
+    "path": "D:\\sim_runs\\T083\\it15_eps13",
+    "hashes": {
+      "pluto.ini": "b7977af09e99632f6736a6f14f8198c4e30662692da80872bf200c9199faa5af",
+      "definitions.h": null,
+      "grid.out": "d7685b5743c2548c843c93c3dec055d1cc9d342cfceb4dfa6b2348f6b7b03afa",
+      "pluto.exe": null,
+      "source/melt_history.csv": "12a53625cb0d0ca99b8ef97f218e7c3492e46dd94f8b812032ecd344fde343f1",
+      "source/source_meta.json": "b9652ca4a5897b4c7ed9996febd3999c42c827102d803cd7e5fa1524d72e9d08",
+      "source/target_source.bin": "cdaf2ea476b6caf4726626df9f7784e1e4c3b07805f639bc478d85989d8e7720",
+      "source/target_source.npz": "0090265d869e944eb3db94ecb9423c5e79343d6b08ba88598b4a4f3065a27e89",
+      "lip_tables/crater.txt": "8ce5b6a8fa17d8abba1c7effa600c1e1017409fbdae3673cfbc4d5477f24f8a3",
+      "lip_tables/crown.txt": "2a21dc66c9e8a6565a6a725c317bd94a177a78510b006a96838714bea43a45f8",
+      "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+      "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+      "lip_tables/target_source.bin": "cdaf2ea476b6caf4726626df9f7784e1e4c3b07805f639bc478d85989d8e7720"
+    },
+    "tables": {
+      "crater.txt": {
+        "column_0": {
+          "max_abs": 0.0,
+          "max_rel_nonzero_base": 0.0,
+          "changed_zero_reference": 0,
+          "max_abs_at": {
+            "index": [
+              0
+            ],
+            "base": 0.0,
+            "other": 0.0,
+            "coordinates": null
+          },
+          "max_rel_at": {
+            "index": [
+              0
+            ],
+            "base": 0.0,
+            "other": 0.0,
+            "coordinates": null
+          }
+        },
+        "column_1": {
+          "max_abs": 0.02859999999999996,
+          "max_rel_nonzero_base": 0.005055030904620751,
+          "changed_zero_reference": 0,
+          "max_abs_at": {
+            "index": [
+              1510
+            ],
+            "base": 5.65773,
+            "other": 5.68633,
+            "coordinates": null
+          },
+          "max_rel_at": {
+            "index": [
+              1510
+            ],
+            "base": 5.65773,
+            "other": 5.68633,
+            "coordinates": null
+          }
+        },
+        "column_2": {
+          "max_abs": 0.0,
+          "max_rel_nonzero_base": 0.0,
+          "changed_zero_reference": 0,
+          "max_abs_at": {
+            "index": [
+              0
+            ],
+            "base": 0.0,
+            "other": 0.0,
+            "coordinates": null
+          },
+          "max_rel_at": {
+            "index": [
+              0
+            ],
+            "base": 0.0,
+            "other": 0.0,
+            "coordinates": null
+          }
+        }
+      },
+      "crown.txt": {
+        "column_0": {
+          "max_abs": 0.0,
+          "max_rel_nonzero_base": 0.0,
+          "changed_zero_reference": 0,
+          "max_abs_at": {
+            "index": [
+              0
+            ],
+            "base": 28.0,
+            "other": 28.0,
+            "coordinates": null
+          },
+          "max_rel_at": {
+            "index": [
+              0
+            ],
+            "base": 28.0,
+            "other": 28.0,
+            "coordinates": null
+          }
+        },
+        "column_1": {
+          "max_abs": 160.0,
+          "max_rel_nonzero_base": 0.0,
+          "changed_zero_reference": 16,
+          "max_abs_at": {
+            "index": [
+              14
+            ],
+            "base": 0.0,
+            "other": 160.0,
+            "coordinates": null
+          },
+          "max_rel_at": {
+            "index": [
+              0
+            ],
+            "base": 0.0,
+            "other": 0.0,
+            "coordinates": null
+          }
+        }
+      },
+      "target_source.bin": {
+        "axes": {
+          "t": {
+            "max_abs": 0.0,
+            "max_rel_nonzero_base": 0.0,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                0
+              ],
+              "base": 0.0,
+              "other": 0.0,
+              "coordinates": null
+            },
+            "max_rel_at": {
+              "index": [
+                0
+              ],
+              "base": 0.0,
+              "other": 0.0,
+              "coordinates": null
+            }
+          },
+          "r": {
+            "max_abs": 0.0,
+            "max_rel_nonzero_base": 0.0,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                0
+              ],
+              "base": 0.0,
+              "other": 0.0,
+              "coordinates": null
+            },
+            "max_rel_at": {
+              "index": [
+                0
+              ],
+              "base": 0.0,
+              "other": 0.0,
+              "coordinates": null
+            }
+          }
+        },
+        "fields": {
+          "uv": {
+            "max_abs": 2.3775853752375724,
+            "max_rel_nonzero_base": 0.005313352778167387,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                6639,
+                8
+              ],
+              "base": 447.47365260727497,
+              "other": 445.0960672320374,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                6639,
+                8
+              ],
+              "base": 447.47365260727497,
+              "other": 445.0960672320374,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "rhov": {
+            "max_abs": 0.02311764657797255,
+            "max_rel_nonzero_base": 0.29832312228103575,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                610,
+                0
+              ],
+              "base": 99.74003320993047,
+              "other": 99.76315085650845,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                14850,
+                7
+              ],
+              "base": 1.6578688451905422e-07,
+              "other": 2.1524494554202398e-07,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "Mpe_cum": {
+            "max_abs": 2.154040629796279e-05,
+            "max_rel_nonzero_base": 0.0794842462281904,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                2094,
+                1
+              ],
+              "base": 0.0004464587950727488,
+              "other": 0.000424918388774786,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                906,
+                6
+              ],
+              "base": 2.727819412935509e-08,
+              "other": 2.9446380828193128e-08,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "Ts": {
+            "max_abs": 43.06495687207712,
+            "max_rel_nonzero_base": 0.03171741669949779,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                7419,
+                8
+              ],
+              "base": 1357.77,
+              "other": 1314.7050431279229,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                7419,
+                8
+              ],
+              "base": 1357.77,
+              "other": 1314.7050431279229,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "Tv": {
+            "max_abs": 9.731584404326782,
+            "max_rel_nonzero_base": 0.010598473838589523,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                6639,
+                8
+              ],
+              "base": 918.206201433799,
+              "other": 908.4746170294723,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                6639,
+                8
+              ],
+              "base": 918.206201433799,
+              "other": 908.4746170294723,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "mdot": {
+            "max_abs": 27.91904675430851,
+            "max_rel_nonzero_base": 0.3049892656678654,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                610,
+                0
+              ],
+              "base": 106006.26261592907,
+              "other": 106034.18166268338,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                14850,
+                7
+              ],
+              "base": 7.378599133831082e-05,
+              "other": 9.628992665315772e-05,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "A": {
+            "max_abs": 0.03060447889554363,
+            "max_rel_nonzero_base": 0.687368960727036,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                7410,
+                8
+              ],
+              "base": 0.04452409207301565,
+              "other": 0.07512857096855928,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                7410,
+                8
+              ],
+              "base": 0.04452409207301565,
+              "other": 0.07512857096855928,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "T_pe": {
+            "max_abs": 0.4891314412225256,
+            "max_rel_nonzero_base": 6.317167390020259e-05,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                610,
+                0
+              ],
+              "base": 7742.891885297296,
+              "other": 7743.381016738518,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                610,
+                0
+              ],
+              "base": 7742.891885297296,
+              "other": 7743.381016738518,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "Kpe_cum": {
+            "max_abs": 18.290653473106545,
+            "max_rel_nonzero_base": 0.25790813611081986,
+            "changed_zero_reference": 0,
+            "max_abs_at": {
+              "index": [
+                2094,
+                1
+              ],
+              "base": 326.6860731740849,
+              "other": 308.3954197009784,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                906,
+                6
+              ],
+              "base": 8.323558725108148e-08,
+              "other": 1.0470272241709743e-07,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          },
+          "mdot_pe": {
+            "max_abs": 432022.1767928798,
+            "max_rel_nonzero_base": 1.0,
+            "changed_zero_reference": 2,
+            "max_abs_at": {
+              "index": [
+                2094,
+                1
+              ],
+              "base": 432022.1767928798,
+              "other": 0.0,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            },
+            "max_rel_at": {
+              "index": [
+                892,
+                3
+              ],
+              "base": 431948.8790258124,
+              "other": 0.0,
+              "coordinates": {
+                "t": [
+                  0.0,
+                  0.0
+                ],
+                "r": [
+                  1.1956521739130434e-06,
+                  1.1956521739130434e-06
+                ]
+              }
+            }
+          }
+        },
+        "missing": []
+      }
+    },
+    "ini_diff": "--- it15\n+++ eps13\n@@ -19,8 +19,8 @@\n \n CFL 0.3\n CFL_max_var 1.1\n-tstop 800\n-rmax_par 1000\n+tstop 800.0\n+rmax_par 1000.0\n first_dt 1.e-5\n \n [Solver]\n@@ -67,7 +67,7 @@\n T_AMB        293.15\n SRC_ON       1\n T_FLOOR      293.15\n-DROP_M       5.434793325e-12\n+DROP_M       5.435187904e-12\n DROP_TCAP    7020\n DROP_LV      4730000\n DROP_T0      8.467847186e-08\n",
+    "jobs": {
+      "D:\\sim_runs\\T083_eps13\\job.json": {
+        "id": "T083_eps13",
+        "pid": 51072,
+        "cmd": "cd /d \"D:\\sim_runs\\T083\\it15_eps13\" && set LIP_OBS_SOURCE=1&& \"C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe\" -n 16 \"D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe\" -dec 16 1",
+        "threads": 16,
+        "commit": "2827c554",
+        "started": "2026-12-12T15:33:54",
+        "dir": "D:\\sim_runs\\T083_eps13"
+      }
+    },
+    "source_meta": {
+      "case": "v1rsxgpe2_pr_high",
+      "picard_iteration": 16,
+      "shielding_from": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+      "budget_J": {
+        "inc": 0.00039437976941255487,
+        "abs": 3.096309826595654e-05,
+        "vap_latent": 2.3915304889237398e-06,
+        "overcap": 0.0,
+        "mass": 1.7328120958415803e-12,
+        "pe_mass": 1.2272031129824374e-12,
+        "pe_latent": 2.518192034388697e-06,
+        "pe_blocked": 7.021620088712972e-08,
+        "stored": 2.605337574262594e-05
+      },
+      "absorbed_fraction": 0.07851086862816864,
+      "overcap_fraction_of_absorbed": 0.0,
+      "U4_triggered": false,
+      "vaporised_mass_kg": 1.7328120958415803e-12,
+      "phase_explosion": "near_critical_v2",
+      "back_pressure": true,
+      "wall_pressure_from_previous_run": true,
+      "wall_pressure_relaxed": true,
+      "pwall_prev_source": "prev_npz:pwall_used",
+      "pwall_rel_l2": 0.4569867064847324,
+      "pwall_max_diff_Pa": 792736527.5359473,
+      "pe_mass_kg": 1.2272031129824374e-12,
+      "pe_latent_J": 2.518192034388697e-06,
+      "melt_depth_axis_m": 1.1584105583223157e-05,
+      "melt_depth_mean_m": 5.821794802887286e-06,
+      "melt_radius_m": 9.565217391304347e-06,
+      "registry_sha256": "f60f0a8f5f9ffe0d8987b2691cbe2f992a47190a4a0901d2146d0035272cf2f9",
+      "bin_sha256": "cdaf2ea476b6caf4726626df9f7784e1e4c3b07805f639bc478d85989d8e7720"
+    },
+    "staging_recipe_sha256": "0dd8e4717392a78b29fcd2903fe5069aaee63fc5882d3638c94ea1b6a8c934ef",
+    "build_path_snapshot": {
+      "pluto.exe": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe",
+        "sha256": "4a9fe7d5b7e973da2bf23a2590dcdfd448bee55fc109f034dd4b88e4b36dc96f"
+      },
+      "definitions.h": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\definitions.h",
+        "sha256": "d5fa5e45744958b76d4c00dba7ecba607b6facc32408147f0836c0ed28635849"
+      }
+    },
+    "source_hash_differences": [
+      "pluto.ini",
+      "grid.out",
+      "source/melt_history.csv",
+      "source/source_meta.json",
+      "source/target_source.bin",
+      "source/target_source.npz",
+      "lip_tables/crater.txt",
+      "lip_tables/crown.txt",
+      "lip_tables/target_source.bin"
+    ]
+  },
+  "np8": {
+    "path": "D:\\sim_runs\\T089\\np8",
+    "hashes": {
+      "pluto.ini": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+      "definitions.h": null,
+      "grid.out": "f7795c242df49a0b1ff25b639fb18dff1c84f477918f16f6d7c192a71107e9de",
+      "pluto.exe": null,
+      "source/melt_history.csv": "3d477579763ba3e0bad15552c4ea5308d8128c855f0a0d34d42666051e029ab8",
+      "source/source_meta.json": "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+      "source/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c",
+      "source/target_source.npz": "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+      "lip_tables/crater.txt": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+      "lip_tables/crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+      "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+      "lip_tables/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "tables": {},
+    "ini_diff": "",
+    "jobs": {
+      "D:\\sim_runs\\T089_np8_radial\\job.json": {
+        "id": "T089_np8_radial",
+        "pid": 26400,
+        "cmd": "cd /d \"D:\\sim_runs\\T089\\np8\" && set LIP_OBS_SOURCE=1 && \"C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe\" -n 8 \"D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe\" -dec 8 1",
+        "threads": 1,
+        "commit": "dccde875",
+        "started": "2026-12-12T18:00:27",
+        "dir": "D:\\sim_runs\\T089_np8_radial"
+      }
+    },
+    "source_meta": {
+      "case": "v1rsxgpe2_pr_high",
+      "picard_iteration": 15,
+      "shielding_from": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it14",
+      "budget_J": {
+        "inc": 0.00039437976941255487,
+        "abs": 3.096328520661708e-05,
+        "vap_latent": 2.3911733133155098e-06,
+        "overcap": 0.0,
+        "mass": 1.7332066751974225e-12,
+        "pe_mass": 1.2276732051518594e-12,
+        "pe_latent": 2.519452371787551e-06,
+        "pe_blocked": 7.021300358014423e-08,
+        "stored": 2.6052659521496e-05
+      },
+      "absorbed_fraction": 0.0785113426399589,
+      "overcap_fraction_of_absorbed": 0.0,
+      "U4_triggered": false,
+      "vaporised_mass_kg": 1.7332066751974225e-12,
+      "phase_explosion": "near_critical_v2",
+      "back_pressure": true,
+      "wall_pressure_from_previous_run": true,
+      "wall_pressure_relaxed": true,
+      "pwall_prev_source": "prev_npz:pwall_used",
+      "pwall_rel_l2": 0.4691846239392827,
+      "pwall_max_diff_Pa": 721716976.6151944,
+      "pe_mass_kg": 1.2276732051518594e-12,
+      "pe_latent_J": 2.519452371787551e-06,
+      "melt_depth_axis_m": 1.1584105583223157e-05,
+      "melt_depth_mean_m": 5.821794802887286e-06,
+      "melt_radius_m": 9.565217391304347e-06,
+      "registry_sha256": "f60f0a8f5f9ffe0d8987b2691cbe2f992a47190a4a0901d2146d0035272cf2f9",
+      "bin_sha256": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "build_path_snapshot": {
+      "pluto.exe": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe",
+        "sha256": "4a9fe7d5b7e973da2bf23a2590dcdfd448bee55fc109f034dd4b88e4b36dc96f"
+      },
+      "definitions.h": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\definitions.h",
+        "sha256": "d5fa5e45744958b76d4c00dba7ecba607b6facc32408147f0836c0ed28635849"
+      }
+    },
+    "source_hash_differences": [
+      "grid.out"
+    ]
+  },
+  "np32": {
+    "path": "D:\\sim_runs\\T089\\np32",
+    "hashes": {
+      "pluto.ini": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+      "definitions.h": null,
+      "grid.out": "f30ce56c7aab29184325fdc617226f356121ef591627eda892ba17a6e365515f",
+      "pluto.exe": null,
+      "source/melt_history.csv": "3d477579763ba3e0bad15552c4ea5308d8128c855f0a0d34d42666051e029ab8",
+      "source/source_meta.json": "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+      "source/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c",
+      "source/target_source.npz": "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+      "lip_tables/crater.txt": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+      "lip_tables/crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "lip_tables/eos.bin": "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+      "lip_tables/opt.bin": "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+      "lip_tables/target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "tables": {},
+    "ini_diff": "",
+    "jobs": {
+      "D:\\sim_runs\\T089_np32\\job.json": {
+        "id": "T089_np32",
+        "pid": 45744,
+        "cmd": "cd /d \"D:\\sim_runs\\T089\\np32\" && set LIP_OBS_SOURCE=1&& \"C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe\" -n 32 \"D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe\" -show-dec",
+        "threads": 1,
+        "commit": "8ab285be",
+        "started": "2026-12-12T17:45:35",
+        "dir": "D:\\sim_runs\\T089_np32"
+      },
+      "D:\\sim_runs\\T089_np32_radial\\job.json": {
+        "id": "T089_np32_radial",
+        "pid": 45748,
+        "cmd": "cd /d \"D:\\sim_runs\\T089\\np32\" && set LIP_OBS_SOURCE=1 && \"C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe\" -n 32 \"D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe\" -dec 32 1",
+        "threads": 1,
+        "commit": "dccde875",
+        "started": "2026-12-12T18:00:28",
+        "dir": "D:\\sim_runs\\T089_np32_radial"
+      },
+      "D:\\sim_runs\\T089_np32_retry1\\job.json": {
+        "id": "T089_np32_retry1",
+        "pid": 42228,
+        "cmd": "cd /d \"D:\\sim_runs\\T089\\np32\" && set LIP_OBS_SOURCE=1&& \"C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe\" -n 32 \"D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe\"",
+        "threads": 1,
+        "commit": "8ab285be",
+        "started": "2026-12-12T17:51:31",
+        "dir": "D:\\sim_runs\\T089_np32_retry1"
+      }
+    },
+    "source_meta": {
+      "case": "v1rsxgpe2_pr_high",
+      "picard_iteration": 15,
+      "shielding_from": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it14",
+      "budget_J": {
+        "inc": 0.00039437976941255487,
+        "abs": 3.096328520661708e-05,
+        "vap_latent": 2.3911733133155098e-06,
+        "overcap": 0.0,
+        "mass": 1.7332066751974225e-12,
+        "pe_mass": 1.2276732051518594e-12,
+        "pe_latent": 2.519452371787551e-06,
+        "pe_blocked": 7.021300358014423e-08,
+        "stored": 2.6052659521496e-05
+      },
+      "absorbed_fraction": 0.0785113426399589,
+      "overcap_fraction_of_absorbed": 0.0,
+      "U4_triggered": false,
+      "vaporised_mass_kg": 1.7332066751974225e-12,
+      "phase_explosion": "near_critical_v2",
+      "back_pressure": true,
+      "wall_pressure_from_previous_run": true,
+      "wall_pressure_relaxed": true,
+      "pwall_prev_source": "prev_npz:pwall_used",
+      "pwall_rel_l2": 0.4691846239392827,
+      "pwall_max_diff_Pa": 721716976.6151944,
+      "pe_mass_kg": 1.2276732051518594e-12,
+      "pe_latent_J": 2.519452371787551e-06,
+      "melt_depth_axis_m": 1.1584105583223157e-05,
+      "melt_depth_mean_m": 5.821794802887286e-06,
+      "melt_radius_m": 9.565217391304347e-06,
+      "registry_sha256": "f60f0a8f5f9ffe0d8987b2691cbe2f992a47190a4a0901d2146d0035272cf2f9",
+      "bin_sha256": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+    },
+    "build_path_snapshot": {
+      "pluto.exe": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe",
+        "sha256": "4a9fe7d5b7e973da2bf23a2590dcdfd448bee55fc109f034dd4b88e4b36dc96f"
+      },
+      "definitions.h": {
+        "path": "D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\definitions.h",
+        "sha256": "d5fa5e45744958b76d4c00dba7ecba607b6facc32408147f0836c0ed28635849"
+      }
+    },
+    "source_hash_differences": [
+      "grid.out"
+    ]
+  },
+  "staging_tree": {
+    "HEAD": "91561f303b63a2399aac9665ebacfe71a0d03278",
+    "HEAD^{tree}": "234918fa8a5bbe45f227452703017f7d739174bc",
+    "src/lipsim/target/build.py": "cf6a48320749a651b3cf05ed2dafe9f48f87dd4c83b45f5335d880f8013b12ad",
+    "src/lipsim/target/model.py": "f4cb668fd5fef453034d4c12dda8708d2dc7cbd252dd953e3fb86a0abe8b5a30",
+    "src/lipsim/batch.py": "e59f6e65f408d89843f45f24daabceb53fdd9c8f3b641ebe7566198d7090c2ee",
+    "configs/cases/v1rsxgpe2_pr_high.yaml": "c982d100c72fa570b411c90eb139ed35bacdcca202f64e04962e3f40d349372f",
+    "results/run_registry.csv": "553b35790131b9f947431c612f2e7c2a685df295c2d83619736e5892f7b2c9df"
+  },
+  "epsilon_ratios": {
+    "lip_tables/crater.txt/column_0": {
+      "eps": 0.0,
+      "eps13": 0.0,
+      "ratio": null
+    },
+    "lip_tables/crater.txt/column_1": {
+      "eps": 0.029459999999999376,
+      "eps13": 0.02859999999999996,
+      "ratio": 1.0300699300699097
+    },
+    "lip_tables/crater.txt/column_2": {
+      "eps": 0.0,
+      "eps13": 0.0,
+      "ratio": null
+    },
+    "lip_tables/crown.txt/column_0": {
+      "eps": 0.0,
+      "eps13": 0.0,
+      "ratio": null
+    },
+    "lip_tables/crown.txt/column_1": {
+      "eps": 160.0,
+      "eps13": 160.0,
+      "ratio": 1.0
+    },
+    "lip_tables/target_source.bin/axes/r": {
+      "eps": 0.0,
+      "eps13": 0.0,
+      "ratio": null
+    },
+    "lip_tables/target_source.bin/axes/t": {
+      "eps": 0.0,
+      "eps13": 0.0,
+      "ratio": null
+    },
+    "lip_tables/target_source.bin/fields/A": {
+      "eps": 0.030803519576284133,
+      "eps13": 0.03060447889554363,
+      "ratio": 1.0065036454768548
+    },
+    "lip_tables/target_source.bin/fields/Kpe_cum": {
+      "eps": 109.63128618693128,
+      "eps13": 18.290653473106545,
+      "ratio": 5.993841955845175
+    },
+    "lip_tables/target_source.bin/fields/Mpe_cum": {
+      "eps": 0.00012909012039097854,
+      "eps13": 2.154040629796279e-05,
+      "ratio": 5.992928759342269
+    },
+    "lip_tables/target_source.bin/fields/T_pe": {
+      "eps": 3.9107456222873225,
+      "eps13": 0.4891314412225256,
+      "ratio": 7.9952857099369465
+    },
+    "lip_tables/target_source.bin/fields/Ts": {
+      "eps": 80.8721141221472,
+      "eps13": 43.06495687207712,
+      "ratio": 1.8779100223500713
+    },
+    "lip_tables/target_source.bin/fields/Tv": {
+      "eps": 26.436913741437365,
+      "eps13": 9.731584404326782,
+      "ratio": 2.7166094073728826
+    },
+    "lip_tables/target_source.bin/fields/mdot": {
+      "eps": 223.32177988503827,
+      "eps13": 27.91904675430851,
+      "ratio": 7.998904183595556
+    },
+    "lip_tables/target_source.bin/fields/mdot_pe": {
+      "eps": 432022.1767928798,
+      "eps13": 432022.1767928798,
+      "ratio": 1.0
+    },
+    "lip_tables/target_source.bin/fields/rhov": {
+      "eps": 0.18488917619913536,
+      "eps13": 0.02311764657797255,
+      "ratio": 7.997750790744652
+    },
+    "lip_tables/target_source.bin/fields/uv": {
+      "eps": 6.427715403772254,
+      "eps13": 2.3775853752375724,
+      "ratio": 2.7034635520207075
+    }
+  }
+}

@@ -1,0 +1,106 @@
+--- combined/lip_glue.c
++++ fixture/lip_glue.c
+@@ -15,6 +15,10 @@
+ #include "lip_glue.h"
+ #include "lip_g.h"
+ #include "lip_floor_pvte.h"
++static int test_target(int,int);
++static void test_terminal(Data *,const char *);
++static double test_fixed(void *,unsigned,double);
++static const char *test_validate(void *,const LipFloorState *,double *,double *);
+ #include "lip_h2_sum.h"
+ #include "lip_replay_wire.h"
+ #include "lip_replay_digest.h"
+@@ -1309,6 +1313,7 @@
+     if (bad_entry) {
+       if (source_failure)
+         lip_g_audit("terminal","G-6C-entry",source_failure,failure_i,failure_j,KBEG,failure_u);
++      test_terminal(d,source_failure);
+       lip_g_summary();
+       QUIT_PLUTO(1);
+     }
+@@ -1728,6 +1733,10 @@
+         floor->surface_temperature = isfinite(surface) ? fmax(g_inputParam[T_AMB],surface) : surface;
+         LipFloorProblem problem = {&trace,dt_SI,ql,lip_floor_trace_validate,lip_floor_pvte_rates,
+                                    lip_floor_record,trace.detailed ? lip_floor_record_pair : NULL,NULL};
++        if (test_target(i,j)) {
++          problem.fixed_step = test_fixed;
++          problem.validate = test_validate;
++        }
+         LipFloorResult result;
+         source_failure = lip_floor_integrate(&problem,&state,&result);
+         if (source_failure) goto source_checked;
+@@ -1923,6 +1932,7 @@
+         printLog("! G-6C source transaction rejected: rank=%d cell=(%d,%d) %s\n",
+                  prank,failure_i,failure_j,source_failure);
+       }
++      test_terminal(d,source_failure);
+       lip_g_summary();
+       QUIT_PLUTO(1);
+     }
+@@ -2110,3 +2120,5 @@
+     fclose(fp);
+   }
+ }
++
++#include "floor_transaction.inc"
+--- combined/main.c
++++ fixture/main.c
+@@ -140,6 +140,8 @@
+   Dts.particles_tstart = runtime.particles_tstart;
+ #endif
+ 
++  { extern int floor_transaction_fixture(Data *,timeStep *,Grid *);
++    return floor_transaction_fixture(&data,&Dts,grd); }
+   g_stepNumber = 0;
+ #if EOS == PVTE_LAW
+   lip_replay_driver_init(cmd_line.restart == YES || cmd_line.h5restart == YES);
+--- T116/floor_transaction.inc
++++ fixture/floor_transaction.inc
+@@ -73,7 +73,7 @@
+ {
+   const int gas = test_state_io(data,NULL);
+   const int budget = memcmp(B,test_budgets,sizeof B) == 0;
+-  const int clocks = g_time == test_clock && g_stepNumber == test_step && rp_tau == test_replay_clock;
++  const int clocks = g_time == test_clock && g_stepNumber == test_step && rp_boundary == test_replay_clock;
+   const int replay = rp_cur == test_cursor && rp_redir_n[IBEG] == test_cover;
+   const int parcel = np_par == test_parcels && par_m[0] == test_parcel_mass;
+   FILE *row = fopen("transaction_terminal.csv","wb");
+@@ -103,11 +103,15 @@
+   if (!rp_m || !rp_E || !rp_pz || !rp_redir_n) return 1;
+   const double dt = 1e-12/LIP_TIME_SI;
+   test_interval = dt*LIP_TIME_SI;
+-  int ring = grid->beg[IDIR];
+-  double mass = 1e-25, energy = 1e-19, axial = 1e-23;
+-  RpRec record = {0.0,dt*LIP_TIME_SI,1,&ring,&mass,&energy,&axial};
+-  if (strcmp(test_mode,"coverage") == 0) record.dt *= 0.5;
++  rp_receipts = calloc((size_t)NX1_TOT,sizeof *rp_receipts);
++  rp_audit = fopen("replay_receipts_0.csv","wb");
++  if (!rp_receipts || !rp_audit) return 1;
++  lip_replay_step = (LipReplayStep){0,0.,dt,dt,dt,1};
++  const double record_dt = strcmp(test_mode,"coverage") == 0 ? dt*0.5 : dt;
++  RpPacket packet = {0,(uint32_t)grid->beg[IDIR],{1e-25,1e-19,1e-23}};
++  RpRec record = {{0,0.,record_dt,record_dt,record_dt*LIP_TIME_SI},0,1};
+   rp_rec = &record;
++  rp_packets = &packet;
+   rp_nrec = 1;
+   rp_redir_n[IBEG] = 1;
+   np_par = 1;
+@@ -122,7 +126,7 @@
+   DOM_LOOP(k,j,i) for (int nv=0;nv<NVAR;nv++) test_entry[pos++] = data->Vc[nv][k][j][i];
+   memcpy(test_budgets,B,sizeof B);
+   test_clock = g_time; test_step = g_stepNumber;
+-  test_replay_clock = rp_tau; test_cursor = rp_cur; test_cover = rp_redir_n[IBEG];
++  test_replay_clock = rp_boundary; test_cursor = rp_cur; test_cover = rp_redir_n[IBEG];
+   test_parcels = np_par; test_parcel_mass = par_m[0];
+   LipSource(data,dt,dts,grid);
+   if (strcmp(test_mode,"clean") != 0 && strcmp(test_mode,"retry") != 0) return 1;
+@@ -132,7 +136,7 @@
+ #define TEST_WRITE(value) if (fwrite(&(value),sizeof(value),1,out) != 1) QUIT_PLUTO(1)
+   TEST_WRITE(B); TEST_WRITE(B_bp); TEST_WRITE(B_mom); TEST_WRITE(B_cd);
+   TEST_WRITE(B_pe); TEST_WRITE(B_dr); TEST_WRITE(B_bd); TEST_WRITE(B_par);
+-  TEST_WRITE(g_time); TEST_WRITE(g_stepNumber); TEST_WRITE(rp_tau); TEST_WRITE(rp_cur);
++  TEST_WRITE(g_time); TEST_WRITE(g_stepNumber); TEST_WRITE(rp_boundary); TEST_WRITE(rp_cur);
+   TEST_WRITE(np_par); TEST_WRITE(par_m); TEST_WRITE(par_m0); TEST_WRITE(par_tL);
+   TEST_WRITE(rp_m[IBEG]); TEST_WRITE(rp_E[IBEG]); TEST_WRITE(rp_pz[IBEG]); TEST_WRITE(rp_redir_n[IBEG]);
+ #undef TEST_WRITE

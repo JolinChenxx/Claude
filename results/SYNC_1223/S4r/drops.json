@@ -1,0 +1,18 @@
+[
+ {
+  "run": "S4r_retry2_TDM51",
+  "item": "drop_m rebuilt / used",
+  "value": 1.0002209905144948,
+  "limit": null,
+  "pass": null,
+  "note": "gated for S1 at 800 ns only"
+ },
+ {
+  "run": "S4r_retry2_TDM51",
+  "item": "drop_a0 rebuilt / used",
+  "value": 1.0,
+  "limit": null,
+  "pass": null,
+  "note": "gated for S1 at 800 ns only"
+ }
+]

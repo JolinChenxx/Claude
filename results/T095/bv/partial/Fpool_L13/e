@@ -1,0 +1,5 @@
+crown: maxlevel 13 (dx 0.0625 um), t_end 800 ns, mode A, H_A 2 um, rho_gas 1 kg/m3, L0 512 um
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.00650111 sum: 22498.3 nrelax: 100 tolerance: 0.001
+src/poisson.h:219: warning: convergence for u.x not reached after 100 iterations
+  res: 0.00126613 sum: 27820.7 nrelax: 100 tolerance: 0.001

@@ -1,0 +1,111 @@
+{
+ "a_thin_baseline": {
+  "gain": 0.0030526309461228356,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "a_thin_low": {
+  "gain": 0.0022100298492964605,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "a_thin_high": {
+  "gain": 0.0034280538279274145,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "a_sa_baseline": {
+  "gain": 0.0028795454469240154,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "a_sa_low": {
+  "gain": 0.002013483501442841,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "a_sa_high": {
+  "gain": 0.0032006434724984613,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "b_thin_baseline": {
+  "gain": 0.0008986703884283239,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "b_thin_low": {
+  "gain": 0.0006710672718801785,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "b_thin_high": {
+  "gain": 0.0010055010976518731,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "b_sa_baseline": {
+  "gain": 0.0009622443385876278,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "b_sa_low": {
+  "gain": 0.0007022744787746786,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "b_sa_high": {
+  "gain": 0.0010661754638117964,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "c_thin_baseline": {
+  "gain": 0.0007437012651386476,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "c_thin_low": {
+  "gain": 0.0005639079659514113,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "c_thin_high": {
+  "gain": 0.0008329080925468556,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "c_sa_baseline": {
+  "gain": 0.0009512556286014333,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "c_sa_low": {
+  "gain": 0.0007337017568152013,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "c_sa_high": {
+  "gain": 0.0010556110388658742,
+  "t_ref_used_ns": 30.0,
+  "P1_tau_ns": NaN,
+  "P2_dt10_ns": NaN
+ },
+ "t_offset_ns": 28.0
+}

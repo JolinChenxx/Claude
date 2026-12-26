@@ -1,0 +1,7 @@
+{
+    "sample_at":  "2026-12-22T15:55:05.8314509+08:00",
+    "logical_cpus":  128,
+    "busy_logical_equivalents":  118.20905150086507,
+    "headroom_at_90pct":  0,
+    "runs_16_ranks":  0
+}

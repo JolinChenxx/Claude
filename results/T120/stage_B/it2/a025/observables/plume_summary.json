@@ -1,0 +1,60 @@
+{
+  "last_solver_ns": 800.0,
+  "complete_gates": [
+    10,
+    15,
+    30,
+    35,
+    60,
+    90,
+    130,
+    140,
+    210,
+    220,
+    240,
+    280,
+    340,
+    380,
+    405,
+    480,
+    500,
+    565,
+    630,
+    680,
+    715,
+    750
+  ],
+  "missing_gates": [
+    825,
+    880,
+    900,
+    935,
+    960,
+    1035,
+    1120,
+    1230
+  ],
+  "calibrated": true,
+  "gain": 0.021675249062855555,
+  "model_reference_exp_ns": 280,
+  "experimental_L_at_300": 221416.33333333334,
+  "experimental_interpolation_bracket_ns": [
+    280,
+    340
+  ],
+  "pre_gain_signal": 10215169.047942804,
+  "settings": {
+    "stark_match": "strict",
+    "subpix": 1,
+    "stark": true,
+    "spectral": "v3",
+    "transfer_grid": "native",
+    "line_source": "nist+kurucz",
+    "tables_dir": "D:\\sim_runs\\tables\\v1d_kz",
+    "code_rev": "be791cb8"
+  },
+  "series": "low",
+  "filter": "b",
+  "self_absorption": true,
+  "defocus_um": 0
+}

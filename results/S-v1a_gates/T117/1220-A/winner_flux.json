@@ -1,0 +1,37 @@
+{
+  "winner_steps": 23843,
+  "interval_ns": [
+    82.49863884768307,
+    89.9993185787606
+  ],
+  "faces": 95372,
+  "below_faces": 40696,
+  "flux_order": [
+    "energy",
+    "Cu"
+  ],
+  "absolute_area_weighted_totals": [
+    1144897.5563441305,
+    0.016296188140150894
+  ],
+  "below_totals": [
+    770586.8741269822,
+    0.001309198637192781
+  ],
+  "below_fractions": [
+    0.6730618559337382,
+    0.08033772229022992
+  ],
+  "absolute_area_dt_weighted_totals": [
+    8.178072306673457e-07,
+    3.581912946012346e-14
+  ],
+  "below_area_dt_weighted_totals": [
+    3.394675998335879e-08,
+    4.5785182940136054e-17
+  ],
+  "below_area_dt_weighted_fractions": [
+    0.041509488679450306,
+    0.0012782327105718063
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "compiler": "gcc.exe (x86_64-win32-sjlj-rev0, Built by MinGW-W64 project) 5.1.0",
+  "gcc_sha256": "e94eeb97ebb8e04cfc3c0aabceeb373be1bdbd2f356f01ddce9fb25032a59fa2",
+  "builds": {
+    "reference": {
+      "source": {
+        "definitions.h": "d5fa5e45744958b76d4c00dba7ecba607b6facc32408147f0836c0ed28635849",
+        "fluid_interface_boundary.c": "89bc8f2a16605ebf12462dcf8ed85a7cb645f71224ee12426c2933de48a6ee8e",
+        "init.c": "c1d30bec5db006e6d0f8dd6985e5aac6726fb02e5e609a62d15a532ce00d48f0",
+        "internal_energy.c": "970d7bce83a843917805db50f295a239d8e4ac080c0c9974f99bce3ce49401c4",
+        "lip_floor_integrator.h": "7fc058a0dc6e949ece8482bbdb6acbdc3448767aca8e82b82966550570c81b83",
+        "lip_floor_pvte.h": "3aeba1b4d6efc7160180b49149ef3e50ad03f5954a5e40ae362bcec910eb9445",
+        "lip_g.c": "ad01bda4080bbf64f0621b12d1ae5faedf7401eba5e22879ae633b1dab973526",
+        "lip_g.h": "d9a5c8d511e46f97ddc99739159c460baddbf9ead1b9286c3a02fc45c355b170",
+        "lip_glue.c": "05fe422b7025741556a9c300d815beddc072f54b031c1c1691f61c6ecf800381",
+        "lip_glue.h": "aef23bc692e77d219c4840895be4142a19fe655ddb90be1d2b3b2c7e765ac1bc",
+        "lip_h2_sum.h": "f19006af102b603594d0260758744f5f68c2395a3f8753931797331fcc3b843f",
+        "lip_physics.c": "634a2a4a9e1cc41f3da97f66ff278a4dc81aba3e2fb6f9bf91642c328ed5ce96",
+        "lip_physics.h": "5f36b6b5fe6abc91936978f5d4479d838cd05888ea5339bdf5c58df2863bbf52",
+        "lip_tables.c": "9abf9cbdfd90bdac51a0b2a2bfa99b418548c63e0af232dafa6bc8cb90779f91",
+        "lip_tables.h": "24a9cbd3ae818dff3afeef4ba45208c5ecca436ba01291756c438692f344b6ee",
+        "main.c": "608eb259162b2aee43fcdc259daa35b5f1e74b8e9f66df831cf6130fc388bf0e",
+        "mappers.c": "80c644abf89295e7906dd25017274d6159dddbadd088cb34afa4c41dda627a9d",
+        "parabolic_update.c": "9b2e1616307faf62736862cc2de11a2e3e63b9e1e8b16426f2d221f36617a190",
+        "plm_states.c": "d6fb12e8362dab77932c5f4b042c04eea8543b2c734d61178a96978394deaac8",
+        "pvte_law.c": "22e0713bbe3d17c704a7337c6a3d0263d243c55d48a0a8bacfe95d86c2200f00",
+        "rk_step.c": "097660142bb99d7ca2c83577c9f97ed336f73c8d77522292b7a963ca782b5686",
+        "rkl.c": "40632bbe1ffcb839cbd940c01db02cf692fd8f9f52342718e62aabb5968971a7",
+        "split_source.c": "7a4601732fa8d84a7091de34eae4ca0ec579bfcab59ba92ddf29ae04dcee361f",
+        "tc_flux.c": "5335e0d62ba5c14580d41d1ee7ad0d7b0aacd5a8af7f814f15e3b48cd83a4ae5",
+        "tc_kappa.c": "716b7f6d80ee6a23ac32f03332b7b50fa90654b6c56d800401b2b88a2bdbb1c8",
+        "tc_rhs.c": "316f078cf8c698c0c85eaaf1440e1f64c490fa353007d8aaa094294ae8c0b373",
+        "thermal_eos.c": "2cf47a6e4da7ed9b936f0b8d5d8e2c994d1a43f7141b87066fa3d31048e09b11",
+        "update_stage.c": "6c0f40a62f6931fa757570924e1d3584ee04d71b3403dd6eab8c6e74e1a16986",
+        "userdef_output.c": "c749d638c67385ef37c9fa57878c0badd3d81b1fb9bf75a6568400bd2ee5a2e0",
+        "wall_move.c": "6b03f50fe5e8f718339d3091d969a0b552d18e646d360b59c7c7ef2652f45327"
+      },
+      "source_manifest_sha256": "c81e45541c37de390f8258f60caef2e8346286113119b6837a0671a661a04fa9",
+      "serial": {
+        "pid": 70088,
+        "sha256": "9001ad7b740e905ecc7bc0a8eafc59d2f1cffd0d346efb54201be65df0ecdfab",
+        "makefile_sha256": "4c74ab51d820968de0ef8ac4ebd966f41faf6236b789f73c71631b6c8035ed91"
+      },
+      "mpi": {
+        "pid": 48192,
+        "sha256": "55356b6dd0464d35777929f0fbeceda84305c61aa3dfee0ded2240ceb84c77c2",
+        "makefile_sha256": "175b870720859b3ffec117e5ab1284246f4e0cbfb2f5c888b3f5227d73d15f59"
+      }
+    },
+    "passive": {
+      "source": {
+        "definitions.h": "d5fa5e45744958b76d4c00dba7ecba607b6facc32408147f0836c0ed28635849",
+        "fluid_interface_boundary.c": "89bc8f2a16605ebf12462dcf8ed85a7cb645f71224ee12426c2933de48a6ee8e",
+        "init.c": "c1d30bec5db006e6d0f8dd6985e5aac6726fb02e5e609a62d15a532ce00d48f0",
+        "internal_energy.c": "970d7bce83a843917805db50f295a239d8e4ac080c0c9974f99bce3ce49401c4",
+        "lip_floor_integrator.h": "7fc058a0dc6e949ece8482bbdb6acbdc3448767aca8e82b82966550570c81b83",
+        "lip_floor_pvte.h": "3aeba1b4d6efc7160180b49149ef3e50ad03f5954a5e40ae362bcec910eb9445",
+        "lip_g.c": "ad01bda4080bbf64f0621b12d1ae5faedf7401eba5e22879ae633b1dab973526",
+        "lip_g.h": "d9a5c8d511e46f97ddc99739159c460baddbf9ead1b9286c3a02fc45c355b170",
+        "lip_glue.c": "ede6802d70b3ed7204cc3c405d298ca6cafc3724ce1b6f1c21d069673c40bf24",
+        "lip_glue.h": "aef23bc692e77d219c4840895be4142a19fe655ddb90be1d2b3b2c7e765ac1bc",
+        "lip_h2_sum.h": "f19006af102b603594d0260758744f5f68c2395a3f8753931797331fcc3b843f",
+        "lip_physics.c": "634a2a4a9e1cc41f3da97f66ff278a4dc81aba3e2fb6f9bf91642c328ed5ce96",
+        "lip_physics.h": "5f36b6b5fe6abc91936978f5d4479d838cd05888ea5339bdf5c58df2863bbf52",
+        "lip_tables.c": "9abf9cbdfd90bdac51a0b2a2bfa99b418548c63e0af232dafa6bc8cb90779f91",
+        "lip_tables.h": "24a9cbd3ae818dff3afeef4ba45208c5ecca436ba01291756c438692f344b6ee",
+        "main.c": "608eb259162b2aee43fcdc259daa35b5f1e74b8e9f66df831cf6130fc388bf0e",
+        "mappers.c": "80c644abf89295e7906dd25017274d6159dddbadd088cb34afa4c41dda627a9d",
+        "parabolic_update.c": "9b2e1616307faf62736862cc2de11a2e3e63b9e1e8b16426f2d221f36617a190",
+        "plm_states.c": "d6fb12e8362dab77932c5f4b042c04eea8543b2c734d61178a96978394deaac8",
+        "pvte_law.c": "22e0713bbe3d17c704a7337c6a3d0263d243c55d48a0a8bacfe95d86c2200f00",
+        "rk_step.c": "097660142bb99d7ca2c83577c9f97ed336f73c8d77522292b7a963ca782b5686",
+        "rkl.c": "40632bbe1ffcb839cbd940c01db02cf692fd8f9f52342718e62aabb5968971a7",
+        "split_source.c": "7a4601732fa8d84a7091de34eae4ca0ec579bfcab59ba92ddf29ae04dcee361f",
+        "tc_flux.c": "5335e0d62ba5c14580d41d1ee7ad0d7b0aacd5a8af7f814f15e3b48cd83a4ae5",
+        "tc_kappa.c": "716b7f6d80ee6a23ac32f03332b7b50fa90654b6c56d800401b2b88a2bdbb1c8",
+        "tc_rhs.c": "316f078cf8c698c0c85eaaf1440e1f64c490fa353007d8aaa094294ae8c0b373",
+        "thermal_eos.c": "2cf47a6e4da7ed9b936f0b8d5d8e2c994d1a43f7141b87066fa3d31048e09b11",
+        "update_stage.c": "6c0f40a62f6931fa757570924e1d3584ee04d71b3403dd6eab8c6e74e1a16986",
+        "userdef_output.c": "c749d638c67385ef37c9fa57878c0badd3d81b1fb9bf75a6568400bd2ee5a2e0",
+        "wall_move.c": "6b03f50fe5e8f718339d3091d969a0b552d18e646d360b59c7c7ef2652f45327"
+      },
+      "source_manifest_sha256": "996b2138af9d49827ce63238fe193ae16cb09ad611515a8590d66b02104ec693",
+      "mpi": {
+        "pid": 66404,
+        "sha256": "f8cfc5c9895ea0041f7dc9eab0fff2e2600dac8de232befedde75001d1e360ab",
+        "makefile_sha256": "175b870720859b3ffec117e5ab1284246f4e0cbfb2f5c888b3f5227d73d15f59"
+      }
+    },
+    "combined": {
+      "source": {
+        "definitions.h": "d5fa5e45744958b76d4c00dba7ecba607b6facc32408147f0836c0ed28635849",
+        "fluid_interface_boundary.c": "89bc8f2a16605ebf12462dcf8ed85a7cb645f71224ee12426c2933de48a6ee8e",
+        "init.c": "c1d30bec5db006e6d0f8dd6985e5aac6726fb02e5e609a62d15a532ce00d48f0",
+        "internal_energy.c": "970d7bce83a843917805db50f295a239d8e4ac080c0c9974f99bce3ce49401c4",
+        "lip_floor_integrator.h": "7fc058a0dc6e949ece8482bbdb6acbdc3448767aca8e82b82966550570c81b83",
+        "lip_floor_pvte.h": "3aeba1b4d6efc7160180b49149ef3e50ad03f5954a5e40ae362bcec910eb9445",
+        "lip_g.c": "ad01bda4080bbf64f0621b12d1ae5faedf7401eba5e22879ae633b1dab973526",
+        "lip_g.h": "d9a5c8d511e46f97ddc99739159c460baddbf9ead1b9286c3a02fc45c355b170",
+        "lip_glue.c": "f5bce12931d41a4999f3d26a9634d3b4df7f9726c55a500262953bd0753ee359",
+        "lip_glue.h": "9189edeee0c1307a4fbf70d4cf70b063047ec40bf9dff4ea21b47fa3d4069cdc",
+        "lip_h2_sum.h": "f19006af102b603594d0260758744f5f68c2395a3f8753931797331fcc3b843f",
+        "lip_physics.c": "634a2a4a9e1cc41f3da97f66ff278a4dc81aba3e2fb6f9bf91642c328ed5ce96",
+        "lip_physics.h": "5f36b6b5fe6abc91936978f5d4479d838cd05888ea5339bdf5c58df2863bbf52",
+        "lip_replay_clock.h": "e6685b0a1da0c4384b19595d33859d01e34c22ec4863944ef0c247f991153a27",
+        "lip_replay_digest.h": "a85d6e830f11926cc517d988fdbb27efa69947ca7d580797a08f70b53df5acfd",
+        "lip_replay_wire.h": "ea691630d9ac6935f80bf653d446cc34ef2caf3d7ef6da798fea0cc346ffde69",
+        "lip_tables.c": "9abf9cbdfd90bdac51a0b2a2bfa99b418548c63e0af232dafa6bc8cb90779f91",
+        "lip_tables.h": "24a9cbd3ae818dff3afeef4ba45208c5ecca436ba01291756c438692f344b6ee",
+        "main.c": "2cb5691cd2b1b32f8a708620884217e627af4ad494664d770d6e8073c8e673f7",
+        "mappers.c": "80c644abf89295e7906dd25017274d6159dddbadd088cb34afa4c41dda627a9d",
+        "parabolic_update.c": "9b2e1616307faf62736862cc2de11a2e3e63b9e1e8b16426f2d221f36617a190",
+        "plm_states.c": "d6fb12e8362dab77932c5f4b042c04eea8543b2c734d61178a96978394deaac8",
+        "pvte_law.c": "22e0713bbe3d17c704a7337c6a3d0263d243c55d48a0a8bacfe95d86c2200f00",
+        "rk_step.c": "097660142bb99d7ca2c83577c9f97ed336f73c8d77522292b7a963ca782b5686",
+        "rkl.c": "40632bbe1ffcb839cbd940c01db02cf692fd8f9f52342718e62aabb5968971a7",
+        "split_source.c": "7a4601732fa8d84a7091de34eae4ca0ec579bfcab59ba92ddf29ae04dcee361f",
+        "tc_flux.c": "5335e0d62ba5c14580d41d1ee7ad0d7b0aacd5a8af7f814f15e3b48cd83a4ae5",
+        "tc_kappa.c": "716b7f6d80ee6a23ac32f03332b7b50fa90654b6c56d800401b2b88a2bdbb1c8",
+        "tc_rhs.c": "316f078cf8c698c0c85eaaf1440e1f64c490fa353007d8aaa094294ae8c0b373",
+        "thermal_eos.c": "2cf47a6e4da7ed9b936f0b8d5d8e2c994d1a43f7141b87066fa3d31048e09b11",
+        "update_stage.c": "6c0f40a62f6931fa757570924e1d3584ee04d71b3403dd6eab8c6e74e1a16986",
+        "userdef_output.c": "c749d638c67385ef37c9fa57878c0badd3d81b1fb9bf75a6568400bd2ee5a2e0",
+        "wall_move.c": "6b03f50fe5e8f718339d3091d969a0b552d18e646d360b59c7c7ef2652f45327"
+      },
+      "source_manifest_sha256": "4c0c65f17df6a903804899f742651289e6cf17fa7c3a92f6ef4b655c5cd2b981",
+      "serial": {
+        "pid": 40840,
+        "sha256": "8814a64167aee1e4f6808864b6633875845f1eff430e7d6c72d9b38b08ac0ae3",
+        "makefile_sha256": "4c74ab51d820968de0ef8ac4ebd966f41faf6236b789f73c71631b6c8035ed91"
+      },
+      "mpi": {
+        "pid": 20220,
+        "sha256": "6ab5d8c05094e5a9d5db47610c325c9855181966d5e3b8bcfd637f6733c25810",
+        "makefile_sha256": "175b870720859b3ffec117e5ab1284246f4e0cbfb2f5c888b3f5227d73d15f59"
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "last_step": 6539,
+  "time_ns": 35.15267977844554,
+  "owner_epochs": 104640,
+  "repeated_calls": 583696,
+  "layout": {
+    "0": [
+      0,
+      11,
+      0,
+      269
+    ],
+    "1": [
+      12,
+      23,
+      0,
+      269
+    ],
+    "2": [
+      24,
+      35,
+      0,
+      269
+    ],
+    "3": [
+      36,
+      47,
+      0,
+      269
+    ],
+    "4": [
+      48,
+      59,
+      0,
+      269
+    ],
+    "5": [
+      60,
+      71,
+      0,
+      269
+    ],
+    "6": [
+      72,
+      83,
+      0,
+      269
+    ],
+    "7": [
+      84,
+      95,
+      0,
+      269
+    ],
+    "8": [
+      96,
+      107,
+      0,
+      269
+    ],
+    "9": [
+      108,
+      119,
+      0,
+      269
+    ],
+    "10": [
+      120,
+      131,
+      0,
+      269
+    ],
+    "11": [
+      132,
+      143,
+      0,
+      269
+    ],
+    "12": [
+      144,
+      154,
+      0,
+      269
+    ],
+    "13": [
+      155,
+      165,
+      0,
+      269
+    ],
+    "14": [
+      166,
+      176,
+      0,
+      269
+    ],
+    "15": [
+      177,
+      187,
+      0,
+      269
+    ]
+  },
+  "identity": {
+    "data.0000.dbl": true,
+    "data.0001.dbl": true,
+    "data.0002.dbl": true,
+    "data.0003.dbl": true,
+    "data.0004.dbl": true,
+    "data.0005.dbl": true,
+    "data.0006.dbl": true,
+    "data.0007.dbl": true,
+    "data.0008.dbl": true,
+    "data.0009.dbl": true,
+    "data.0010.dbl": true,
+    "data.0011.dbl": true,
+    "data.0012.dbl": true,
+    "data.0013.dbl": true,
+    "data.0014.dbl": true,
+    "source_ledger_0.csv": true,
+    "source_ledger_1.csv": true,
+    "source_ledger_2.csv": true,
+    "source_ledger_3.csv": true,
+    "source_ledger_4.csv": true,
+    "source_ledger_5.csv": true,
+    "source_ledger_6.csv": true,
+    "source_ledger_7.csv": true,
+    "source_ledger_8.csv": true,
+    "source_ledger_9.csv": true,
+    "source_ledger_10.csv": true,
+    "source_ledger_11.csv": true,
+    "source_ledger_12.csv": true,
+    "source_ledger_13.csv": true,
+    "source_ledger_14.csv": true,
+    "source_ledger_15.csv": true
+  },
+  "max_remap": 3.691e-16
+}

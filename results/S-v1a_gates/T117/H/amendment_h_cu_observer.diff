@@ -1,0 +1,26 @@
+--- a/wall_move.c
++++ b/wall_move.c
+@@ -299,6 +299,10 @@
+   for (int jg = J0; jg <= J1; jg++) for (int ig = I0; ig <= I1; ig++) {
+     size_t c0 = (size_t)jg * NI + ig;
+     if (!(OLDGAS(c0) && !NEWGAS(c0))) continue;
++    if (prank==0)
++      printLog("H_REMAP_CU %ld %.17g cover %d %d %.17g\n",(long)g_stepNumber,g_time,
++               ig,jg,Q[(size_t)TRC*NC+c0]);
++
+     int dz[4] = {1, 0, 0, -1}, dr[4] = {0, 1, -1, 0}, ord[4] = {0, 1, 2, 3};
+     double al[4];
+     for (int q = 0; q < 4; q++) al[q] = gwz[c0] * dz[q] + gwr[c0] * dr[q];
+--- a/wall_move.c
++++ b/wall_move.c
+@@ -451,6 +451,10 @@
+       }
+       if (g < 0) continue;
+       if (gd[g] == 0) { made[c] = 1; lip_wall_tx[2] += 1.0; continue; }
++      if (prank==0 && !OLDGAS(c))
++        printLog("H_REMAP_CU %ld %.17g release %d %d %.17g\n",(long)g_stepNumber,g_time,
++                 ig,jg,gq[(size_t)g*NVAR+TRC]/gv[g]*V[c]);
++
+       NVAR_LOOP(nv) Q[nv * NC + c] = gq[(size_t)g * NVAR + nv] / gv[g] * V[c];
+       chg[c] = 1;
+     }

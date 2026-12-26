@@ -1,0 +1,141 @@
+﻿Draft location,Quantity,Printed,Archive or recomputation,Rounding,Evidence
+III.A 71,pressure,0.127,0.1268805619,matches,results/SYNC_1223/S4r_S5r_pair.json
+III.A 71,transmission,0.004,0.004158642258,matches,results/SYNC_1223/S4r_S5r_pair.json
+III.A 71,impulse,0.017,0.01656297375,matches,results/SYNC_1223/S4r_S5r_pair.json
+III.A 71,mass,0.077,0.07749670088,matches,results/SYNC_1223/S4r_S5r_pair.json
+III.A 71,gas,0.027,0.02719236256,matches,results/SYNC_1223/S4r_S5r_pair.json
+III.A 71,pressure,0.099,0.09894258662,matches,results/SYNC_1223/S3r_S4r_pair.json
+III.B 83,surplus_uJ,11.2,11.2403752,matches,results/DIAG_1226/interface/ledger_check.txt and recheck.md (archived integral split)
+III.B 83,phase_uJ,10.2,10.24609,matches,results/DIAG_1226/interface/ledger_check.txt and recheck.md (archived integral split)
+III.B 83,ordinary_uJ,1.0,0.9942852,matches,results/DIAG_1226/interface/ledger_check.txt and recheck.md (archived integral split)
+III.B 83,hot_liquid_uJ,5.0,5.022236,matches,results/DIAG_1226/interface/ledger_check.txt and recheck.md (archived integral split)
+III.B 83,latent_gap_uJ,5.2,5.223855,matches,results/DIAG_1226/interface/ledger_check.txt and recheck.md (archived integral split)
+III.B 87,gas_change_pct,25,24.97571577,matches,"results/DIAG_1226/interface/recheck.md (matched 0.0125 ns, 60 ns)"
+III.B 87,target_change_pct,-7,-6.669944377,matches,"results/DIAG_1226/interface/recheck.md (matched 0.0125 ns, 60 ns)"
+III.B 87,old_R_um,135,135.089,matches,"results/DIAG_1226/interface/recheck.md (matched 0.0125 ns, 60 ns)"
+III.B 87,new_R_um,147,147.483,matches,"results/DIAG_1226/interface/recheck.md (matched 0.0125 ns, 60 ns)"
+III.B 87,radius_change_pct,9,9.17469224,matches,"results/DIAG_1226/interface/recheck.md (matched 0.0125 ns, 60 ns)"
+IV.A 95–97,covered,21,21,matches,"data/exp/curves/fig3d_shock.csv and results/SYNC_1223/{S4r,S5r}/shock_track.csv"
+IV.A 95–97,early_n,6,6,matches,"data/exp/curves/fig3d_shock.csv and results/SYNC_1223/{S4r,S5r}/shock_track.csv"
+IV.A 95–97,late_n,15,15,matches,"data/exp/curves/fig3d_shock.csv and results/SYNC_1223/{S4r,S5r}/shock_track.csv"
+IV.A 95–97,lnRMS_all,0.094,0.09370619321,matches,"data/exp/curves/fig3d_shock.csv and results/SYNC_1223/{S4r,S5r}/shock_track.csv"
+IV.A 95–97,lnRMS_early,0.173,0.1729754098,matches,"data/exp/curves/fig3d_shock.csv and results/SYNC_1223/{S4r,S5r}/shock_track.csv"
+IV.A 95–97,lnRMS_late,0.018,0.01802758832,matches,"data/exp/curves/fig3d_shock.csv and results/SYNC_1223/{S4r,S5r}/shock_track.csv"
+IV.A 95–97,finer_late,0.017,0.01726580998,matches,"data/exp/curves/fig3d_shock.csv and results/SYNC_1223/{S4r,S5r}/shock_track.csv"
+IV.B 103,sz80_m,102,101.8053646,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv
+IV.B 103,sz80_e,148,147.6712565,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv
+IV.B 103,sz300_m,117,116.8254418,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv
+IV.B 103,sz300_e,151,150.858543,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv
+IV.B 103,sx300_m,149,149.1084701,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv
+IV.B 103,sx300_e,141,141.3775088,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv
+IV.B 103,sz730_m,117,117.0509594,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv
+IV.B 103,sz730_e,108,107.9874993,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv
+IV.B 105,m80,1194,1194,matches,"results/SYNC_1223/S4r/frames_b_sa.npz and data/exp/frames/high (disk convolution, gain, rounding)"
+IV.B 105,e80,29,29,matches,"results/SYNC_1223/S4r/frames_b_sa.npz and data/exp/frames/high (disk convolution, gain, rounding)"
+IV.B 105,m150,962,962,matches,"results/SYNC_1223/S4r/frames_b_sa.npz and data/exp/frames/high (disk convolution, gain, rounding)"
+IV.B 105,e150,17,17,matches,"results/SYNC_1223/S4r/frames_b_sa.npz and data/exp/frames/high (disk convolution, gain, rounding)"
+IV.B 105,m200,944,944,matches,"results/SYNC_1223/S4r/frames_b_sa.npz and data/exp/frames/high (disk convolution, gain, rounding)"
+IV.B 105,e200,0,0,matches,"results/SYNC_1223/S4r/frames_b_sa.npz and data/exp/frames/high (disk convolution, gain, rounding)"
+IV.B 107,linear30,3.08,3.075630059,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r/frames_b_sa.npz
+IV.B 107,exp30,1.00,1.004892772,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r/frames_b_sa.npz
+IV.B 107,linear200,2.75,2.746929966,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r/frames_b_sa.npz
+IV.B 107,exp200,1.40,1.397430318,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r/frames_b_sa.npz
+IV.B 107,model200,2.32,2.324671986,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r/frames_b_sa.npz
+IV.B 107,exp200_processed,1.40,1.397430318,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r/frames_b_sa.npz
+IV.B 107,model450,0.27,0.2719215897,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r/frames_b_sa.npz
+IV.B 107,exp450,0.55,0.5488942447,matches,data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r/frames_b_sa.npz
+IV.B 109,tau_model_ns,154,153.8245393,matches,"data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r,S5r gate arrays and metrics"
+IV.B 109,tau_exp_ns,182,182.2454506,matches,"data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r,S5r gate arrays and metrics"
+IV.B 109,m730,0.072,0.07173830439,matches,"data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r,S5r gate arrays and metrics"
+IV.B 109,e730,0.107,0.1074568744,matches,"data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r,S5r gate arrays and metrics"
+IV.B 109,raw_diff_pct,29,28.57363486,matches,"data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r,S5r gate arrays and metrics"
+IV.B 109,processed_diff_pct,24,23.77554956,matches,"data/exp/metrics_high.csv and results/SYNC_1223/S4r/metrics_b_sa_high.csv and S4r,S5r gate arrays and metrics"
+V.A 117–119,incident,393.6,393.6105644,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,gas,181.7,181.7414478,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,target,30.5,30.48076052,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,escape,181.4,181.3883561,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,gas_pct,46.2,46.17290901,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,target_pct,7.7,7.743887811,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,escape_pct,46.1,46.08320318,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,gas_source,3.0,3.011220404,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,internal,74.8,74.7570616,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,kinetic,9.6,9.551199783,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,radiation,35.5,35.50768406,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 117–119,wall,64.9,64.93796221,matches,results/SYNC_1223/S4r/budget.csv (energies in µJ)
+V.A 121,gas_low_pct,42.6,42.61334399,matches,"results/PARAM2_1225/{Lstar_r2,T_r2}/budget.csv and shock_track.csv"
+V.A 121,gas_tab_pct,48.8,48.7722173,matches,"results/PARAM2_1225/{Lstar_r2,T_r2}/budget.csv and shock_track.csv"
+V.A 121,target_low_pct,6.5,6.54148042,matches,"results/PARAM2_1225/{Lstar_r2,T_r2}/budget.csv and shock_track.csv"
+V.A 121,target_tab_pct,8.6,8.64241916,matches,"results/PARAM2_1225/{Lstar_r2,T_r2}/budget.csv and shock_track.csv"
+V.A 121,PE_low_ng,1.03,1.029383041,matches,"results/PARAM2_1225/{Lstar_r2,T_r2}/budget.csv and shock_track.csv"
+V.A 121,PE_tab_ng,1.57,1.565008311,matches,"results/PARAM2_1225/{Lstar_r2,T_r2}/budget.csv and shock_track.csv"
+V.A 121,shock_tab,0.034,0.03388378714,matches,"results/PARAM2_1225/{Lstar_r2,T_r2}/budget.csv and shock_track.csv"
+V.A 121,shock_low,0.018,0.01839317338,matches,"results/PARAM2_1225/{Lstar_r2,T_r2}/budget.csv and shock_track.csv"
+V.B 125,phase_ng,1.327,1.326652111,matches,results/SYNC_1223/S4r/budget.csv
+V.B 125,gross_ng,0.397,0.3965561056,matches,results/SYNC_1223/S4r/budget.csv
+V.B 125,recondensed_ng,0.362,0.3623450646,matches,results/SYNC_1223/S4r/budget.csv
+V.B 125,inventory_ng,1.361,1.360853474,matches,results/SYNC_1223/S4r/budget.csv
+V.B 127–129,gross_C1,0.639,0.6392277133,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.B 127–129,gross_min,0.348,0.3478203579,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.B 127–129,gross_max,0.422,0.4217144578,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.B 127–129,reduction_min_pct,34,34.0275071,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.B 127–129,reduction_max_pct,46,45.58740952,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.B 127–129,PE1,0.95,0.9467853042,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.B 127–129,PE2,1.07,1.0748447,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.B 127–129,PE3r,1.24,1.240790595,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.B 127–129,PE4r,1.33,1.326652111,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.B 127–129,PE5r,1.44,1.444511569,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.B 127–129,PE_C1,1.23,1.227673205,matches,"results/SYNC_1223/{C1,S1,S2,S3r,S4r,S5r}/budget.csv (mass in ng)"
+V.C 133–135,wall_old,40.6,40.57369193,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,wall_C1,62.4,62.38257478,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,rad_old,45.6,45.59896677,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,rad_C1,35.7,35.67948996,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,shock_min,505.8,505.7500401,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,shock_max,521.5,521.4672331,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,shock_exp,509.3,509.3,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,tau_C1,111,111.4885788,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,tau_C1lo,160,159.5424032,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,tau_C1hi,132,132.0974183,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,tau_S4r,154,153.8245393,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,tau_S4lo,132,131.9902811,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+V.C 133–135,tau_S4hi,122,122.2739902,matches,"Fig. 3 cases, case-checks.csv from budgets, tracks and image metrics (µJ, µm, ns)"
+VI 141,C1_200,21,21.32812948,matches,results/PAPER_1228/fig_hotcore_volumes.csv (million µm³)
+VI 141,C1_330,6,5.881573693,matches,results/PAPER_1228/fig_hotcore_volumes.csv (million µm³)
+VI 141,old_200,26,25.5788385,matches,results/PAPER_1228/fig_hotcore_volumes.csv (million µm³)
+VI 141,old_330,30,29.68299755,matches,results/PAPER_1228/fig_hotcore_volumes.csv (million µm³)
+VI 141,C1_500,0,0,matches,results/PAPER_1228/fig_hotcore_volumes.csv (million µm³)
+VI 141,S4r_330,3.5,3.46783495,matches,results/PAPER_1228/fig_hotcore_volumes.csv (million µm³)
+VI 141,S4r_500,0,0,matches,results/PAPER_1228/fig_hotcore_volumes.csv (million µm³)
+VI 143–145,initial_min_pct,91,91.00570808,matches,results/PAPER_1228/emission_by_temperature*.csv and C1 gate arrays/metrics
+VI 143–145,initial_max_pct,93,92.78349679,matches,results/PAPER_1228/emission_by_temperature*.csv and C1 gate arrays/metrics
+VI 143–145,last_max_pct,0,0,matches,results/PAPER_1228/emission_by_temperature*.csv and C1 gate arrays/metrics
+VI 143–145,old_last_pct,70,70.25917499,matches,results/PAPER_1228/emission_by_temperature*.csv and C1 gate arrays/metrics
+VI 143–145,decrease10_min_pct,58.9,58.85690948,matches,results/PAPER_1228/emission_by_temperature*.csv and C1 gate arrays/metrics
+VI 143–145,decrease10_max_pct,96.5,96.48582812,matches,results/PAPER_1228/emission_by_temperature*.csv and C1 gate arrays/metrics
+VI 143–145,thin_ratio,0.35,0.3484624521,matches,results/PAPER_1228/emission_by_temperature*.csv and C1 gate arrays/metrics
+VI 143–145,radiance_ratio,0.29,0.2864242559,matches,results/PAPER_1228/emission_by_temperature*.csv and C1 gate arrays/metrics
+VI 143–145,processed_ratio,0.33,0.3321713048,matches,results/PAPER_1228/emission_by_temperature*.csv and C1 gate arrays/metrics
+VI 147,old_tau,257,257.0008183,matches,"14 conducting metrics series and T101/C0, normalized to 300 ns"
+VI 147,min_tau,89,88.88291056,matches,"14 conducting metrics series and T101/C0, normalized to 300 ns"
+VI 147,max_tau,168,168.4383145,matches,"14 conducting metrics series and T101/C0, normalized to 300 ns"
+VI 147,old_RMS,0.314,0.3139691616,matches,"14 conducting metrics series and T101/C0, normalized to 300 ns"
+VI 147,main_RMS,0.489,0.4885110063,matches,"14 conducting metrics series and T101/C0, normalized to 300 ns"
+VI 147,fine_RMS,0.487,0.4869350797,matches,"14 conducting metrics series and T101/C0, normalized to 300 ns"
+VII.A 155,detached_main_ng,10.3,10.3289,matches,"results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz crown.log"
+VII.A 155,detached_fine_ng,10.9,10.8917,matches,"results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz crown.log"
+VII.B 161–163,exp_rise,288,288.020598,matches,data/exp/paper/spatter_top_fig4e1_px.csv
+VII.B 161–163,exp_mean,161.5,161.5,matches,data/exp/paper/spatter_top_fig4e1_px.csv
+VII.B 161–163,exp_slope,-3,-3.271812081,matches,data/exp/paper/spatter_top_fig4e1_px.csv
+VII.B 163,rise_m,155,155.0500592,matches,"results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz crown.log, native sampling for slopes and mean, matched for RMS"
+VII.B 163,rise_f,161,161.1317214,matches,"results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz crown.log, native sampling for slopes and mean, matched for RMS"
+VII.B 163,rms_m,44.9,44.87074011,matches,"results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz crown.log, native sampling for slopes and mean, matched for RMS"
+VII.B 163,rms_f,44.2,44.23198215,matches,"results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz crown.log, native sampling for slopes and mean, matched for RMS"
+VII.B 163,mean_m,85,84.7910503,matches,"results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz crown.log, native sampling for slopes and mean, matched for RMS"
+VII.B 163,mean_f,88,87.70155621,matches,"results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz crown.log, native sampling for slopes and mean, matched for RMS"
+VII.B 163,slope_m,87,86.57141241,matches,"results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz crown.log, native sampling for slopes and mean, matched for RMS"
+VII.B 163,slope_f,88,87.59692457,matches,"results/SP1_1225/{S4r,S5r}_L12_mC.tar.gz crown.log, native sampling for slopes and mean, matched for RMS"
+VII.B 165,drive_min_pct,1,1.184585222,matches,"results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar.gz crown.log"
+VII.B 165,drive_max_pct,4,3.922386237,matches,"results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar.gz crown.log"
+VII.B 165,grid_min_pct,13,13.27077685,matches,"results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar.gz crown.log"
+VII.B 165,grid_max_pct,34,33.72335811,matches,"results/SP1_1225/{S4r,S5r}_{L11,L12}_mC.tar.gz crown.log"
+IX 179,CuII80_pct,48,47.89439689,matches,results/DIAG_1226/early_brightness/components.csv
+IX 179,CuI200_pct,97,97.39277935,matches,results/DIAG_1226/early_brightness/components.csv

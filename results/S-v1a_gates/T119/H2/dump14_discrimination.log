@@ -1,0 +1,8 @@
+combined_16 PID=77928 projected=55.77/128
+PASS combined_16: complete phase-1 clock and exact gate columns through 7870
+combined_15 PID=34148 projected=27.73/128
+PASS combined_15: complete phase-1 clock and exact gate columns through 7870
+reference_16 PID=40444 projected=66.78/128
+PASS reference_16: complete phase-1 clock and exact gate columns through 7870
+reference_15 PID=72116 projected=66.17/128
+PASS reference_15: complete phase-1 clock and exact gate columns through 7870

@@ -1,0 +1,38 @@
+{
+  "run": "d:/sim_runs/t120/low_pe2_thin_g0wr_v1x9/it2_a050",
+  "digest": "74a0db463ab5448c03e0d8e503893107328f3304c85ed8853cb9e788971460c8",
+  "identity": {
+    "parent": "d:/sim_runs/t120/low_pe2_thin_g0wr_v1x9/it1_a050",
+    "alpha": 0.5,
+    "parent_digest": "82a0f237e8b966d091ce047bc482976e990c47a7a59fc13f9310257fe52b5ae6",
+    "input_hashes": {
+      "npz": "58f78148ce0c7473859d6cc8ae1b90b071135dec02baa230eb559279bd9cfa28",
+      "bin": "45689874734b4070ddf0b88e7cd01ca7d01e800dff20d758e0d5dddd3dc2d550",
+      "deployed_bin": "45689874734b4070ddf0b88e7cd01ca7d01e800dff20d758e0d5dddd3dc2d550",
+      "ini": "5f2e19bf826f5e0a9dc7174387207d9b4fe683b3c3572f2f94acf795c163cb05"
+    },
+    "diagnostic": true
+  },
+  "history": {
+    "tstop_ns": 800.0,
+    "analysis_dt_ns": 0.5,
+    "n_budget": 1602,
+    "n_feedback": 1601,
+    "procs": 16
+  },
+  "ledger": {
+    "Cu_closure": 5.0036258381708255e-05,
+    "pe_mass_unplaced": 0.0,
+    "pe_ekin_unplaced": 0.0,
+    "pass": true
+  },
+  "Phi": 0.019855721511682724,
+  "rms_trans_defect": 0.01741144460621881,
+  "rms_p_over_pstar": 0.019855721511682724,
+  "pwall_rel_l2": 0.6085804276232061,
+  "pwall_max_diff_Pa": 419240185.87159836,
+  "fill_fraction_annulus_time": 0.0006250000000000024,
+  "abs_diff_pct_same_run": 6.762346649794804,
+  "vapour_mass_kg": 3.3021567142631587e-13,
+  "record_sha256": "00f335fd6bc7c8517fe337e7b335f27348647829f24791408f0cc679448659cc"
+}

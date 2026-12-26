@@ -1,0 +1,2 @@
+> S-v1a replay: 11459 recorded source intervals read from D:\sim_runs\T108\ctrlW/replay_9.bin
+> Elapsed time              0d:0h:44m:59s

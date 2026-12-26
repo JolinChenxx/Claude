@@ -1,0 +1,33 @@
+{
+  "crown_solver_ns": 637.0,
+  "H_any_um": 102.938,
+  "H_conn_um": 0.3125,
+  "mode_c_last_solver_ns": 636.9,
+  "supported": {
+    "first": 50.0,
+    "last": 636.9,
+    "supported_ns": 586.9,
+    "invalid": {
+      "mean": 0.003497707849190662,
+      "peak": 0.0545373
+    },
+    "far": {
+      "mean": 0.0,
+      "peak": 0.0
+    }
+  },
+  "early": {
+    "first": 50.0,
+    "last": 200.0,
+    "supported_ns": 150.0,
+    "invalid": {
+      "mean": 0.010207185811266664,
+      "peak": 0.0545373
+    },
+    "far": {
+      "mean": 0.0,
+      "peak": 0.0
+    }
+  },
+  "rise_m_s": 205.9051686307676
+}

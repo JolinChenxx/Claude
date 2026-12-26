@@ -1,0 +1,80 @@
+{
+  "reference": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+  "eps": "D:\\sim_runs\\T083\\it15_eps",
+  "eps13": "D:\\sim_runs\\T083\\it15_eps13",
+  "method": "A7 p2sr_merit.py projection/grid, score support fill, trapezoid-time x annular-area weights; pwall scaled by P_STAR for norm/correlation; early t<30ns, late t>=30ns",
+  "rows": [
+    {
+      "field": "trans",
+      "window": "all",
+      "gain_F13_minus_F15_over_x13_minus_x15": 9898.552686458934,
+      "correlation": -0.08485117545602189,
+      "output_delta_norm": 0.032148616358039575,
+      "input_delta_norm": 3.247809793649771e-06,
+      "ratio_to_it15_defect": 1.2083194197337488,
+      "F13_minus_Feps_over_it15_defect": 0.0501034416861732,
+      "F13_minus_Feps_norm": 0.0013330550669632681,
+      "it15_defect_norm": 0.026606057829579095
+    },
+    {
+      "field": "trans",
+      "window": "early_lt30ns",
+      "gain_F13_minus_F15_over_x13_minus_x15": 256.97096788391775,
+      "correlation": -0.10418242699092725,
+      "output_delta_norm": 3.1637255185598735e-05,
+      "input_delta_norm": 1.2311606811509667e-07,
+      "ratio_to_it15_defect": 0.03136852635302162,
+      "F13_minus_Feps_over_it15_defect": 0.08574949573649196,
+      "F13_minus_Feps_norm": 8.648409708894358e-05,
+      "it15_defect_norm": 0.0010085668299987332
+    },
+    {
+      "field": "trans",
+      "window": "late_ge30ns",
+      "gain_F13_minus_F15_over_x13_minus_x15": 9905.667535333225,
+      "correlation": -0.08490835746941629,
+      "output_delta_norm": 0.0321486007910219,
+      "input_delta_norm": 3.2454754489133404e-06,
+      "ratio_to_it15_defect": 1.2091879315592235,
+      "F13_minus_Feps_over_it15_defect": 0.05003384998204488,
+      "F13_minus_Feps_norm": 0.0013302467111431448,
+      "it15_defect_norm": 0.02658693487749826
+    },
+    {
+      "field": "pwall",
+      "window": "all",
+      "gain_F13_minus_F15_over_x13_minus_x15": 2856.179970091742,
+      "correlation": -0.3539454309959551,
+      "output_delta_norm": 0.017098019872859624,
+      "input_delta_norm": 5.986324409491054e-06,
+      "ratio_to_it15_defect": 0.3486547815053374,
+      "F13_minus_Feps_over_it15_defect": 0.09460933477708061,
+      "F13_minus_Feps_norm": 0.004639638897801233,
+      "it15_defect_norm": 0.04903996956255102
+    },
+    {
+      "field": "pwall",
+      "window": "early_lt30ns",
+      "gain_F13_minus_F15_over_x13_minus_x15": 150.52244797496945,
+      "correlation": -0.01832023974456379,
+      "output_delta_norm": 5.7094001995691575e-05,
+      "input_delta_norm": 3.793055638132181e-07,
+      "ratio_to_it15_defect": 0.018374322262569093,
+      "F13_minus_Feps_over_it15_defect": 0.13660629510868036,
+      "F13_minus_Feps_norm": 0.0004244728036281061,
+      "it15_defect_norm": 0.0031072711787579533
+    },
+    {
+      "field": "pwall",
+      "window": "late_ge30ns",
+      "gain_F13_minus_F15_over_x13_minus_x15": 2861.9147525149074,
+      "correlation": -0.3546561710894449,
+      "output_delta_norm": 0.01709792454795724,
+      "input_delta_norm": 5.974295542147941e-06,
+      "ratio_to_it15_defect": 0.3493548281878528,
+      "F13_minus_Feps_over_it15_defect": 0.09440224834416856,
+      "F13_minus_Feps_norm": 0.004620180942449152,
+      "it15_defect_norm": 0.04894142908127623
+    }
+  ]
+}

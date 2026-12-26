@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\sim_tools\T119\H2\resume_dump14_observer.py", line 62, in <module>
+    assert json.loads((clean / "outcome.json").read_text())["returncode"] == 0
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sim_tools\envs\lipsim\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sim_tools\envs\lipsim\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\sim_runs\\T119\\H2\\dump14_discrimination\\reference_15\\outcome.json'

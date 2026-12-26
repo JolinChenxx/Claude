@@ -1,0 +1,3 @@
+no_receiver MPI PID=42576 projected=34.38/128
+['0,42.499749999999999,2,1,9,3,0,G-6C,terminal,replay straddle has no open receiver,1.2039140369171972,0,0,0,0.25244578479221502,0,0']
+PASS no receiver rejected with terminal audit

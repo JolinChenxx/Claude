@@ -1,0 +1,73 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- D:\sim_tools\envs\lipsim\python.exe
+rootdir: D:\sim_tools\T078_fix_91561
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/test_wall_pe_mpi.py::test_wall_split_order[5e-05] PASSED           [ 10%]
+tests/test_wall_pe_mpi.py::test_wall_split_order[0.00015000000000000001] PASSED [ 20%]
+tests/test_wall_pe_mpi.py::test_pe_annular_closure PASSED                [ 30%]
+tests/test_wall_pe_mpi.py::test_release_books_ambient PASSED             [ 40%]
+tests/test_wall_pe_mpi.py::test_substep_pulse_and_inactive_donor PASSED  [ 50%]
+tests/test_wall_pe_mpi.py::test_v2_without_cumulative_fields_requires_rebuild PASSED [ 60%]
+tests/test_wall_pe_mpi.py::test_pe_cap_is_invariant_to_target_row_split PASSED [ 70%]
+tests/test_wall_pe_mpi.py::test_restart_across_wall_transition[3-2e-06] PASSED [ 80%]
+tests/test_wall_pe_mpi.py::test_restart_across_wall_transition[4-1e-08] FAILED [ 90%]
+tests/test_wall_pe_mpi.py::test_moving_wall_restart_requires_checkpoint_sidecar PASSED [100%]
+
+================================== FAILURES ===================================
+________________ test_restart_across_wall_transition[4-1e-08] _________________
+tests\test_wall_pe_mpi.py:182: in test_restart_across_wall_transition
+    np.testing.assert_allclose(resumed[name], ref[name], rtol=tolerance, atol=1.e-32, err_msg=name)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-08, atol=1e-32
+E   E_wall_unplaced
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.48234411e-26
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(-2.964688e-26)
+E    DESIRED: array(-1.482344e-26)
+=================================== PASSES ====================================
+____________ test_moving_wall_restart_requires_checkpoint_sidecar _____________
+---------------------------- Captured stdout call -----------------------------
+
+job aborted:
+[ranks] message
+
+[0] application aborted
+aborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 0
+
+[1] application aborted
+aborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 1
+
+[2] application aborted
+aborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 2
+
+[3] application aborted
+aborting MPI_COMM_WORLD (comm=0x44000000), error 1, comm rank 3
+
+---- error analysis -----
+
+[0-3] on DESKTOP-109C162
+D:\sim_tools\pluto_lip\build_v1x9\mpi\pluto.exe aborted the job. abort code 1
+
+---- error analysis -----
+=========================== short test summary info ===========================
+PASSED tests/test_wall_pe_mpi.py::test_wall_split_order[5e-05]
+PASSED tests/test_wall_pe_mpi.py::test_wall_split_order[0.00015000000000000001]
+PASSED tests/test_wall_pe_mpi.py::test_pe_annular_closure
+PASSED tests/test_wall_pe_mpi.py::test_release_books_ambient
+PASSED tests/test_wall_pe_mpi.py::test_substep_pulse_and_inactive_donor
+PASSED tests/test_wall_pe_mpi.py::test_v2_without_cumulative_fields_requires_rebuild
+PASSED tests/test_wall_pe_mpi.py::test_pe_cap_is_invariant_to_target_row_split
+PASSED tests/test_wall_pe_mpi.py::test_restart_across_wall_transition[3-2e-06]
+PASSED tests/test_wall_pe_mpi.py::test_moving_wall_restart_requires_checkpoint_sidecar
+FAILED tests/test_wall_pe_mpi.py::test_restart_across_wall_transition[4-1e-08] - AssertionError:
+Not equal to tolerance rtol=1e-08, atol=1e-32
+E_wall_unplaced
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 1.48234411e-26
+Max relative difference among violations: 1.
+ ACTUAL: array(-2.964688e-26)
+ DESIRED: array(-1.482344e-26)
+========================= 1 failed, 9 passed in 5.64s =========================

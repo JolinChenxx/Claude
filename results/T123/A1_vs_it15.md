@@ -1,0 +1,18 @@
+# T123 A1 versus archived it15
+
+The numeric grids and field order match. The ten fields in every complete dump from 11 to 18 were compared as binary64 arrays. The CSV gives unequal-word counts, maximum absolute difference in stored units, and L2 relative to the archived field. Dump 11 is bitwise identical across all ten fields. Dump 12 at step 4968 (29.99946 ns) is the first saved difference, in eight fields. The exact first diverging step is unresolved inside 3163?4968, since no intervening full-state checkpoints exist. At dump 12, relative L2 is 3.1161e-6 for temperature and 5.5707e-7 for pressure. At dump 18 (step 16306, 44.99968 ns), it is 0.00131884 for temperature and 0.00715555 for pressure.
+
+The original it15 first logged a T_CUT_RHOE repair at step 4155, stage 3, rank 1, at r=6.25 um and z=0.625 um. Within +/-500 steps of 16859 it logged 27 repair messages, 14 at step 16859 itself. Four of the 14 messages were at the exact A1 failure cell (r=8.75 um, z=1.375 um), one in each of stages 1 through 4. The original had no explicit "ConsToPrim: E < 0" or energy NaN line in the scanned prefix. Its repair text reports a combined predicate, so it cannot identify which side triggered. It advanced beyond the interval.
+
+The 32 x 1 A1 logged no T_CUT_RHOE repairs before its exit 1. Its first explicit energy failure was rank 2, step 16859, stage 3, at r=8.75 um and z=1.375 um, with E = -5.43e-3 in solver units, followed by an energy NaN. The shared step and cell establish that the older run encountered a repair trigger there too. A1 changes both layout and tables relative to it15, so this comparison alone cannot isolate the cause of the abort.
+
+A1b is a diagnostic continuation on the original 16 x 1 layout with the same extended tables as A1. It is ineligible as the extended-table reference under astra 1222-F. A2 and A2b remain provisional. At the 17:58 +08 check, its latest complete dump was 42.49897 ns, measured 22.68 ns/hour from launch to that dump. It had logged no repair or negative-energy event, and had yet to reach step 16859. A2b was at 534.9776 ns, measured 445.28 ns/hour by the same convention. Its 278, 328, 358 and 528 ns frames are in gas/A2_provisional. The 788 ns frame will use that directory too.
+
+## Same-table layout control
+
+A1 (32 x 1) and A1b (16 x 1) are bitwise identical in all ten fields through dump 14, step 8191. Their first saved difference is dump 15, step 9907 (37.49988 ns). A1b has the same saved difference from archived it15 as A1 does at dump 12. Thus the early extended-table versus archived difference is already present on the original layout. The layouts separate later. These comparisons use the same v1x9 executable, identical extended tables and the same starting dump. The layout-control CSV gives the field-by-field differences for all common complete checkpoints.
+
+## A1b crossed the failure step
+
+A1b PID 21368 logged step 17000 at 45.929 ns with no abort. Its first repair was at step 16859, stage 2, rank 1, r=8.75 um and z=1.375 um. Stage 3 then logged negative energy of -4.24e-2 in the same cell. It logged a further T_CUT_RHOE repair at 16977 and kept running. A1 on 32 x 1 logged negative energy of -5.43e-3 at that same step, stage and location, then an energy NaN and exit 1. The original run on old tables logged T_CUT_RHOE repairs at the same stage and location and continued. The two extended-table layouts both encounter the negative-energy event. The progression to NaN and abort differs with layout in this controlled comparison. These logs do not identify the specific arithmetic change causing the fatal outcome.
+

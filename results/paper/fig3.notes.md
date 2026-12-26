@@ -1,0 +1,13 @@
+Fig. 3 data notes (for the caption):
+- Liquid: Basilisk full-field snapshots (near samples 0.125 µm; far samples 0.5 µm above z = 112 µm or beyond r = 128 µm), shown on a 0.0625 µm nearest-cell raster. X and F share the X melt pool; F applies the F wall pressure (PREREG scenario).
+- '+N outside view' counts connected f > 0.5 regions lying wholly outside the panel view within each export window; they are not native piece counts.
+- X 502 ns: the highest liquid inside the view is at 39.6 µm; the full sampled top is 91.2 µm near r = 122.8 µm (outside the view).
+- F 302 ns: above z = 112 µm only 0.5 µm far samples exist; the raster top at f > 0.5 is 111.84 µm versus native H_any 123.53 µm, so the jet tip is undersampled in panel c.
+- Gas background: illustrative absolute it15 pressure shifted by D_P into the liquid frame; one-way (the gas does not see the liquid); white = no gas sample (incl. it15 ring-wall stencils). The planned face-drive panel (d) is not included in this draft.
+- X_L13_mC 202 ns (solver 230): it15 gas 199.5 ns, D_P = 4.830 µm
+- X_L13_mC 302 ns (solver 330): it15 gas 299.5 ns, D_P = 5.246 µm
+- X_L13_mC 502 ns (solver 530): it15 gas 499.5 ns, D_P = 5.607 µm
+- F_L13_mC 302 ns (solver 330): it15 gas 299.5 ns, D_P = 5.246 µm
+- X_L13_mC 302 ns, view r 0–80, z -8–60 µm: 1 f > 0.5 regions outside the view within the export window (r ≤ 120 µm); highest top z ≈ 39.0 µm at r ≈ 86.6 µm
+- X_L13_mC 502 ns, view r 0–80, z -8–60 µm: 3 f > 0.5 regions outside the view within the export window (r ≤ 150 µm); highest top z ≈ 91.2 µm at r ≈ 122.8 µm
+- F_L13_mC 302 ns, view r 0–40, z -8–126 µm: 18 f > 0.5 regions outside the view within the export window (r ≤ 120 µm); highest top z ≈ 65.7 µm at r ≈ 75.7 µm

@@ -1,0 +1,11 @@
+# T061: v1x4 robustness members of the growing crater (PREREG 2026-12-02 'T061'): G0wrr convergence, crown breakup, measured waveform.
+name: T061
+pluto_exe: D:/sim_tools/pluto_lip/build_v1x4/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d
+root: D:/sim_runs/T061
+numerics:
+  runs:
+    - {id: high_xg4_G0wrr, case: configs/cases/v1rsxg_high.yaml, grid: G0wrr, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}
+    - {id: high_xgb4_G0wr, case: configs/cases/v1rsxgb_high.yaml, grid: G0wr, nec: thin, tstop_ns: 800, procs: 12, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}
+    - {id: high_wfxg4_G0wr, case: configs/cases/v1rswfxg_high.yaml, grid: G0wr, nec: thin, tstop_ns: 800, procs: 12, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}

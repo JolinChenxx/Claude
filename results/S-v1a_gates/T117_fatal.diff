@@ -1,0 +1,13 @@
+--- a/rkl.c
++++ b/rkl.c
+@@ -257,0 +258,6 @@
++  static int injected;
++  if (prank==1 && (getenv("T117_RKL_DEPTH") ||
++                   (!injected && getenv("T117_RKL_RETRY")))) {
++    Y_jm1[KBEG][JBEG][IBEG][ENG] = -1.0;
++    injected = 1;
++  }
+--- a/lip_glue.c
++++ b/lip_glue.c
+@@ -1393,0 +1394 @@
++      if (prank==1 && i==IBEG && j==JBEG && getenv("T117_SOURCE_REJECT")) E = -1.0;

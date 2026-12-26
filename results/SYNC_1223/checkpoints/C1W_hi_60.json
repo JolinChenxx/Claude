@@ -1,0 +1,23 @@
+{
+  "member": "C1W_hi",
+  "checkpoint_ns": 60.0,
+  "budget_SI": {
+    "t_ns": 59.99894,
+    "E_inc": 0.0002266105435,
+    "E_gas_abs": 7.7559680852e-05,
+    "E_targ_abs": 1.7317581635e-05,
+    "E_rad": 4.2812731515e-06,
+    "E_wall": 2.0202995491e-05,
+    "M_src": 2.17392325e-13,
+    "M_Cu": 2.1738829458e-13,
+    "M_pe": 1.8126509055e-13,
+    "M_recondensed": 3.8763795875e-14
+  },
+  "ledger": {
+    "wall_alpha": 0.823,
+    "complete_bins": 120,
+    "closed_bin_ns": 60.0,
+    "molecular_J": 1.329071245078662e-07,
+    "other_J": 2.007099366416989e-05
+  }
+}

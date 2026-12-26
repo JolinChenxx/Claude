@@ -1,0 +1,287 @@
+{
+  "log_scope": "Each rank prefix before its step 18000 report, or to EOF for terminal A1.",
+  "it15": {
+    "repair": {
+      "first": {
+        "step": 4155,
+        "file": "pluto.1.log",
+        "line": 217,
+        "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 4155 (stage = 3); [i,j = 3, 5], [x1,x2 =  6.250000, 0.625000]"
+      },
+      "count": 31,
+      "near_16859": [
+        {
+          "step": 16858,
+          "file": "pluto.1.log",
+          "line": 275,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16858 (stage = 4); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+        },
+        {
+          "step": 16858,
+          "file": "pluto.1.log",
+          "line": 276,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16858 (stage = 5); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 277,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 1); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 278,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 2); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 279,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 3); [i,j = 8, 3], [x1,x2 =  8.750000, 0.125000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 280,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 3); [i,j = 8, 4], [x1,x2 =  8.750000, 0.375000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 281,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 3); [i,j = 8, 5], [x1,x2 =  8.750000, 0.625000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 282,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 3); [i,j = 8, 6], [x1,x2 =  8.750000, 0.875000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 283,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 3); [i,j = 8, 7], [x1,x2 =  8.750000, 1.125000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 284,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 3); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 285,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 4); [i,j = 8, 3], [x1,x2 =  8.750000, 0.125000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 286,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 4); [i,j = 8, 4], [x1,x2 =  8.750000, 0.375000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 287,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 4); [i,j = 8, 5], [x1,x2 =  8.750000, 0.625000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 288,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 4); [i,j = 8, 6], [x1,x2 =  8.750000, 0.875000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 289,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 4); [i,j = 8, 7], [x1,x2 =  8.750000, 1.125000]"
+        },
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 290,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 4); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+        },
+        {
+          "step": 16976,
+          "file": "pluto.1.log",
+          "line": 291,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16976 (stage = 4); [i,j = 9, 8], [x1,x2 =  9.250000, 1.375000]"
+        },
+        {
+          "step": 16976,
+          "file": "pluto.1.log",
+          "line": 292,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16976 (stage = 5); [i,j = 9, 8], [x1,x2 =  9.250000, 1.375000]"
+        },
+        {
+          "step": 16977,
+          "file": "pluto.1.log",
+          "line": 293,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16977 (stage = 1); [i,j = 9, 8], [x1,x2 =  9.250000, 1.375000]"
+        },
+        {
+          "step": 16977,
+          "file": "pluto.1.log",
+          "line": 294,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16977 (stage = 2); [i,j = 9, 8], [x1,x2 =  9.250000, 1.375000]"
+        },
+        {
+          "step": 16977,
+          "file": "pluto.1.log",
+          "line": 295,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16977 (stage = 3); [i,j = 9, 8], [x1,x2 =  9.250000, 1.375000]"
+        },
+        {
+          "step": 16977,
+          "file": "pluto.1.log",
+          "line": 296,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16977 (stage = 4); [i,j = 9, 3], [x1,x2 =  9.250000, 0.125000]"
+        },
+        {
+          "step": 16977,
+          "file": "pluto.1.log",
+          "line": 297,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16977 (stage = 4); [i,j = 9, 4], [x1,x2 =  9.250000, 0.375000]"
+        },
+        {
+          "step": 16977,
+          "file": "pluto.1.log",
+          "line": 298,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16977 (stage = 4); [i,j = 9, 5], [x1,x2 =  9.250000, 0.625000]"
+        },
+        {
+          "step": 16977,
+          "file": "pluto.1.log",
+          "line": 299,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16977 (stage = 4); [i,j = 9, 6], [x1,x2 =  9.250000, 0.875000]"
+        },
+        {
+          "step": 16977,
+          "file": "pluto.1.log",
+          "line": 300,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16977 (stage = 4); [i,j = 9, 7], [x1,x2 =  9.250000, 1.125000]"
+        },
+        {
+          "step": 16977,
+          "file": "pluto.1.log",
+          "line": 301,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16977 (stage = 4); [i,j = 9, 8], [x1,x2 =  9.250000, 1.375000]"
+        }
+      ]
+    },
+    "negative_energy": {
+      "first": null,
+      "count": 0,
+      "near_16859": []
+    },
+    "nan_energy": {
+      "first": null,
+      "count": 0,
+      "near_16859": []
+    }
+  },
+  "A1": {
+    "repair": {
+      "first": null,
+      "count": 0,
+      "near_16859": []
+    },
+    "negative_energy": {
+      "first": {
+        "step": 16859,
+        "file": "pluto.2.log",
+        "line": 247,
+        "text": "! ConsToPrim: E < 0 (-5.43e-003),   @step = 16859 (stage = 3); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+      },
+      "count": 1,
+      "near_16859": [
+        {
+          "step": 16859,
+          "file": "pluto.2.log",
+          "line": 247,
+          "text": "! ConsToPrim: E < 0 (-5.43e-003),   @step = 16859 (stage = 3); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+        }
+      ]
+    },
+    "nan_energy": {
+      "first": {
+        "step": 16859,
+        "file": "pluto.2.log",
+        "line": 248,
+        "text": "! ConsToPrim(): NaN found in energy"
+      },
+      "count": 1,
+      "near_16859": [
+        {
+          "step": 16859,
+          "file": "pluto.2.log",
+          "line": 248,
+          "text": "! ConsToPrim(): NaN found in energy"
+        }
+      ]
+    }
+  },
+  "A1b": {
+    "repair": {
+      "first": {
+        "step": 16859,
+        "file": "pluto.1.log",
+        "line": 247,
+        "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 2); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+      },
+      "count": 2,
+      "near_16859": [
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 247,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16859 (stage = 2); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+        },
+        {
+          "step": 16977,
+          "file": "pluto.1.log",
+          "line": 249,
+          "text": "! ConsToPrim: rhoe < 0 or T < T_CUT_RHOE;   @step = 16977 (stage = 5); [i,j = 9, 8], [x1,x2 =  9.250000, 1.375000]"
+        }
+      ]
+    },
+    "negative_energy": {
+      "first": {
+        "step": 16859,
+        "file": "pluto.1.log",
+        "line": 248,
+        "text": "! ConsToPrim: E < 0 (-4.24e-002),   @step = 16859 (stage = 3); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+      },
+      "count": 1,
+      "near_16859": [
+        {
+          "step": 16859,
+          "file": "pluto.1.log",
+          "line": 248,
+          "text": "! ConsToPrim: E < 0 (-4.24e-002),   @step = 16859 (stage = 3); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]"
+        }
+      ]
+    },
+    "nan_energy": {
+      "first": null,
+      "count": 0,
+      "near_16859": []
+    }
+  },
+  "first_saved_mismatch": {
+    "dump": 12,
+    "step": 4968,
+    "time_ns": 29.99946,
+    "field": "rho",
+    "cells": 50760,
+    "unequal_bits": 5066,
+    "max_abs": 8.65216291439097e-05,
+    "relative_l2": 4.603778736323948e-07,
+    "first_unequal_flat_index": 0
+  }
+}

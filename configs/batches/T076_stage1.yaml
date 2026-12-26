@@ -1,0 +1,13 @@
+# T076 Stage 1 fixed-source single-factor radiative-transport matrix (PREREG_v0 'P2-rad (T076)').
+# Auto-generated from results\T076\radius_selection.json: PRIMARY R_p = 100 um, BRACKET R_p = 50 um.
+# Three members x 16 MPI ranks = 48 cores (runs alongside 16-rank T075 on 64-core workstation).
+name: T076_stage1
+pluto_exe: D:/sim_tools/pluto_lip/build_v1x6/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1e_kz_R100
+root: D:/sim_runs/T076
+numerics:
+  runs:
+    - {id: PE_it8_R100, case: configs/cases/v1rsxgpe_high.yaml, grid: G0wr, nec: trap, tables: D:/sim_runs/tables/v1e_kz_R100, fixed_source_dir: D:/sim_runs/T072/high_xg4pe_C_G0wr/it8/source, tstop_ns: 800, procs: 16, picard: 8, start_it: 8, src_on: 1, rmax_par: 1000}
+    - {id: PE_it8_R50, case: configs/cases/v1rsxgpe_high.yaml, grid: G0wr, nec: trap, tables: D:/sim_runs/tables/v1e_kz_R50, fixed_source_dir: D:/sim_runs/T072/high_xg4pe_C_G0wr/it8/source, tstop_ns: 800, procs: 16, picard: 8, start_it: 8, src_on: 1, rmax_par: 1000}
+    - {id: C_it5_R100, case: configs/cases/v1rsxgbd_high.yaml, grid: G0wr, nec: trap, tables: D:/sim_runs/tables/v1e_kz_R100, fixed_source_dir: D:/sim_runs/T071/high_xg4bd_C_G0wr/it5/source, tstop_ns: 800, procs: 16, picard: 5, start_it: 5, src_on: 1, rmax_par: 1000}

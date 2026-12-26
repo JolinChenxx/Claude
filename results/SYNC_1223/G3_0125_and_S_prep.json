@@ -1,0 +1,106 @@
+{
+    "admission":  {
+                      "samples":  [
+                                      12.269977,
+                                      13.09589,
+                                      12.314764
+                                  ],
+                      "projected":  27.15839,
+                      "free_bytes":  1669491367936
+                  },
+    "runs":  [
+                 {
+                     "label":  "G3_0125_TDM51",
+                     "task":  "SYNC_1223_G3_0125_TDM51",
+                     "folder":  "D:\\sim_runs\\SYNC_1223\\G3_0125_TDM51",
+                     "mode":  "live",
+                     "tstop_ns":  60,
+                     "extra":  " --dt-ns 0.0125 --knight-settle",
+                     "build":  "83b49f2303cc51c7808984e024d52e036359e2e1",
+                     "executable_sha256":  "4d1f83268951398d3507cda2a4cf63033ea3461f98720b847f2249c3cb864227",
+                     "object_sha256":  "99304cd7035422640e5e7d45fe60d3e16a28cd4d7bb6381478b02714b235cb6d",
+                     "source_blob":  "a58eba3177bba713449c6ade6c01a4fb9473f7da",
+                     "inputs":  {
+                                    "pluto.ini":  "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+                                    "grid.out":  "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992",
+                                    "source/source_meta.json":  "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+                                    "source/target_source.npz":  "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+                                    "lip_tables/crater.txt":  "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+                                    "lip_tables/crown.txt":  "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+                                    "lip_tables/eos.bin":  "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+                                    "lip_tables/opt.bin":  "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+                                    "lip_tables/target_source.bin":  "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+                                },
+                     "started":  "2026-12-23T23:26:28.1486117+08:00"
+                 },
+                 {
+                     "label":  "S1_TDM51",
+                     "task":  "SYNC_1223_S1_TDM51",
+                     "folder":  "D:\\sim_runs\\SYNC_1223\\S1_TDM51",
+                     "mode":  "S1",
+                     "tstop_ns":  800,
+                     "extra":  "",
+                     "build":  "83b49f2303cc51c7808984e024d52e036359e2e1",
+                     "executable_sha256":  "4d1f83268951398d3507cda2a4cf63033ea3461f98720b847f2249c3cb864227",
+                     "object_sha256":  "99304cd7035422640e5e7d45fe60d3e16a28cd4d7bb6381478b02714b235cb6d",
+                     "source_blob":  "a58eba3177bba713449c6ade6c01a4fb9473f7da",
+                     "inputs":  {
+                                    "pluto.ini":  "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+                                    "grid.out":  "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992",
+                                    "source/source_meta.json":  "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+                                    "source/target_source.npz":  "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+                                    "lip_tables/crater.txt":  "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+                                    "lip_tables/crown.txt":  "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+                                    "lip_tables/eos.bin":  "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+                                    "lip_tables/opt.bin":  "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+                                    "lip_tables/target_source.bin":  "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+                                }
+                 },
+                 {
+                     "label":  "S2_TDM51",
+                     "task":  "SYNC_1223_S2_TDM51",
+                     "folder":  "D:\\sim_runs\\SYNC_1223\\S2_TDM51",
+                     "mode":  "S2",
+                     "tstop_ns":  800,
+                     "extra":  "",
+                     "build":  "83b49f2303cc51c7808984e024d52e036359e2e1",
+                     "executable_sha256":  "4d1f83268951398d3507cda2a4cf63033ea3461f98720b847f2249c3cb864227",
+                     "object_sha256":  "99304cd7035422640e5e7d45fe60d3e16a28cd4d7bb6381478b02714b235cb6d",
+                     "source_blob":  "a58eba3177bba713449c6ade6c01a4fb9473f7da",
+                     "inputs":  {
+                                    "pluto.ini":  "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+                                    "grid.out":  "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992",
+                                    "source/source_meta.json":  "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+                                    "source/target_source.npz":  "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+                                    "lip_tables/crater.txt":  "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+                                    "lip_tables/crown.txt":  "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+                                    "lip_tables/eos.bin":  "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+                                    "lip_tables/opt.bin":  "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+                                    "lip_tables/target_source.bin":  "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+                                }
+                 },
+                 {
+                     "label":  "S0_TDM51",
+                     "task":  "SYNC_1223_S0_TDM51",
+                     "folder":  "D:\\sim_runs\\SYNC_1223\\S0_TDM51",
+                     "mode":  "S0",
+                     "tstop_ns":  800,
+                     "extra":  "",
+                     "build":  "661e6a21438a13a0ee679b5b7e4f25d07ab39e83",
+                     "executable_sha256":  "a7d7fdf6a5f01b62dd3386f69142884f767f1d8501458a1681dd358f43d31013",
+                     "object_sha256":  "e67c3bd35edbc69cdb0e84c776058e5951eb73990899ccdf6156c677d926188c",
+                     "source_blob":  "8888267a62ee7e4dd91a0e0fd4d058803ac7f29f",
+                     "inputs":  {
+                                    "pluto.ini":  "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+                                    "grid.out":  "81618aae1a1d4a2d42a12e69ccdda4009bd356fb2841aeec976f0aab5bbe4992",
+                                    "source/source_meta.json":  "1bdf87fc3f62b2e4a6594237d72c460caf1a14386bcd223cb04d80fa954d899b",
+                                    "source/target_source.npz":  "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+                                    "lip_tables/crater.txt":  "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+                                    "lip_tables/crown.txt":  "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+                                    "lip_tables/eos.bin":  "8d3ad1d053f9078c8df34979c2d7f1dbe2478016b941526e510bcab52aba39cb",
+                                    "lip_tables/opt.bin":  "b132526adad5cbe9b716cd1f3b9b549a39944f3c4629de31d13193faa1808a53",
+                                    "lip_tables/target_source.bin":  "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+                                }
+                 }
+             ]
+}

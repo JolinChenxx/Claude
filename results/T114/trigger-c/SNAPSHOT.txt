@@ -1,0 +1,7 @@
+2026-12-21T07:00:12+08:00
+X_L13_mC expected PID 6980; ps: 6980 Rl   /home/linuxuser/src/T095/crown_mc /home/linuxuser/runs/T095/X_L13_mC/drive_x.bin /home/linuxuser/runs/T095/X_L13_mC/melt_history_it15.csv 13 800 C
+latest copied frame: 660 ns
+last complete crown.log row: 667 1269.75 112.281 10.158 31 0.65625 6.6924 10.7812 1649.75 0.00247521 24.7188
+F_L13_mC expected PID 6982; ps: 6982 Rl   /home/linuxuser/src/T095/crown_mc /home/linuxuser/runs/T095/F_L13_mC/drive_F.bin /home/linuxuser/runs/T095/F_L13_mC/melt_history_it15.csv 13 800 C
+latest copied frame: 370 ns
+last complete crown.log row: 372 1261.45 142.906 10.0916 61 0.46875 8.4606 10.4688 1534.71 0.00526792 18.9062

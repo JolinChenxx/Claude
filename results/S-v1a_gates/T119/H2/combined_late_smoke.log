@@ -1,0 +1,12 @@
+reference_1 PID=74540 projected=53.14/128
+PASS reference_1: replay-off index and DBL identity; 5 dumps
+reference_16 PID=72780 projected=56.35/128
+PASS reference_16: replay-off index and DBL identity; 5 dumps
+reference_15 PID=30560 projected=55.09/128
+PASS reference_15: replay-off index and DBL identity; 5 dumps
+combined_1 PID=74296 projected=41.36/128
+PASS combined_1: replay-off index and DBL identity; 5 dumps
+combined_16 PID=59816 projected=56.25/128
+PASS combined_16: replay-off index and DBL identity; 5 dumps
+combined_15 PID=43644 projected=55.35/128
+PASS combined_15: replay-off index and DBL identity; 5 dumps

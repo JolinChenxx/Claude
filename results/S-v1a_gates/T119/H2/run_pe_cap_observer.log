@@ -1,0 +1,7 @@
+cap_free ranks=1 PID=75928 projected=49.01/128
+PASS cap_free ranks=1: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+Traceback (most recent call last):
+  File "D:\sim_tools\T119\H2\run_pe_cap_observer.py", line 92, in <module>
+    assert rows
+           ^^^^
+AssertionError

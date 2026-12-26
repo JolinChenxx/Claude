@@ -1,0 +1,119 @@
+{
+ "config": {
+  "name": "v1d",
+  "eos": {
+   "species": [
+    "Cu",
+    "N",
+    "O",
+    "Ar"
+   ]
+  },
+  "numerics": {
+   "eos_stages": {
+    "Cu": 9
+   },
+   "log10_rho": {
+    "min": -5.0,
+    "max": 3.0,
+    "n": 81
+   },
+   "log10_T": {
+    "min": 2.30103,
+    "max": 5.475664,
+    "n": 160
+   },
+   "Y_cu": [
+    0.0,
+    0.001,
+    0.01,
+    0.03,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.65,
+    0.8,
+    0.9,
+    0.97,
+    0.99,
+    1.0
+   ]
+  }
+ },
+ "config_file": "configs\\tables\\v1d.yaml",
+ "registry_sha256": "0150f85b8cbeac2fb2dba332468f6efb307350893223e651875747b3abd71db1",
+ "nist_manifest_sha256": "69b144ff8d2370dd3118d75ca5bd6b3086a364384dc4a9570a68b5789dcf74cd",
+ "code_commit": "ded144be1a08ede9d0cc6767185ccbcd8f4bf2ea",
+ "files": {
+  "eos.bin": {
+   "sha256": "760c860157e681dd0c69c6d41f2bff999bfbaced0cc6ce51635dba4c52c747ce",
+   "fields": [
+    "e",
+    "p",
+    "ne",
+    "dchi_eV"
+   ],
+   "shape": [
+    81,
+    160,
+    14
+   ]
+  },
+  "opt.bin": {
+   "sha256": "b5955616757e9e6c006020449508b9ae6fdbf5d8561f5edf0a56981bf1113f30",
+   "fields": [
+    "alpha1064",
+    "nec_thin",
+    "nec_trap",
+    "kappa",
+    "D_cuair",
+    "dh_dY"
+   ],
+   "shape": [
+    81,
+    160,
+    14
+   ]
+  },
+  "pop.bin": {
+   "sha256": "c3ac4d3b4be81edc03b741fc2a8257d5d0a5a32969f7eb5f9c8a502a659598c9",
+   "fields": [
+    "nQ_Cu0",
+    "n_Cu0",
+    "nQ_Cu1",
+    "n_Cu1",
+    "nQ_Cu2",
+    "n_Cu2",
+    "nQ_N0",
+    "n_N0",
+    "nQ_N1",
+    "n_N1",
+    "nQ_O0",
+    "n_O0",
+    "nQ_O1",
+    "n_O1",
+    "nQ_Ar0",
+    "n_Ar0",
+    "nQ_Ar1",
+    "n_Ar1",
+    "nion_z1",
+    "nion_z2",
+    "nion_z3",
+    "nion_z4",
+    "nion_z5",
+    "nion_z6",
+    "nion_z7",
+    "nion_z8",
+    "nion_z9"
+   ],
+   "shape": [
+    81,
+    160,
+    14
+   ]
+  }
+ },
+ "seconds": 1586.2,
+ "diff_model": "v2"
+}

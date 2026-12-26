@@ -1,0 +1,12 @@
+{
+  "data.0018.dbl": "82504dde3e54a93c0fc706142629f32ffaaac55309341de584ba94da1cc234b6",
+  "lip_restart.16306.txt": "9dc97fbe8a2357f082a9d7524fc9f441b8c2c57e66298f6aa60a30a25150d9ae",
+  "restart.out": "5c4f20f1e2c8a09af6c8592e4fde9c14baca99bd87d12dc3236e6971f2ce7099",
+  "pluto.ini": "044a863aa716ae7ab25c571c66bcb58fc19eaecf1a512d8a152b11e86e1a8f4d",
+  "lip_tables\\crater.txt": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+  "lip_tables\\crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+  "lip_tables\\eos.bin": "9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd",
+  "lip_tables\\opt.bin": "66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27",
+  "lip_tables\\pop.bin": "d78b172dace71a504fde3de65bb2a73eaf051f13b46e9553dab5d1272468ae21",
+  "lip_tables\\target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c"
+}

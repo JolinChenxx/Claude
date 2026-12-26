@@ -1,0 +1,40 @@
+{
+  "lanes": [
+    {
+      "rank": 0,
+      "span": [
+        42.49975,
+        42.4998
+      ],
+      "records": 5,
+      "shares": 65,
+      "relative_by_component": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "rank": 1,
+      "span": [
+        42.49975,
+        42.4998
+      ],
+      "records": 5,
+      "shares": 0,
+      "relative_by_component": [
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "writer": {
+    "pid": 43488,
+    "exit_code": 0
+  },
+  "reader": {
+    "pid": 4788,
+    "exit_code": 0
+  }
+}

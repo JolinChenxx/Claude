@@ -1,0 +1,29 @@
+{
+  "run": "d:/sim_runs/t120/low_pe2_thin_g0wr_v1x9/it0",
+  "digest": "0fa18950122189b58380e9db4de712bc984329639692a9d72c10f6e345110824",
+  "identity": {
+    "seed": true
+  },
+  "history": {
+    "tstop_ns": 800.0,
+    "analysis_dt_ns": 0.5,
+    "n_budget": 1602,
+    "n_feedback": 1601,
+    "procs": 16
+  },
+  "ledger": {
+    "Cu_closure": 6.156685342298135e-05,
+    "pe_mass_unplaced": 0.0,
+    "pe_ekin_unplaced": 0.0,
+    "pass": true
+  },
+  "Phi": 0.060095405873903565,
+  "rms_trans_defect": 0.05286433315471396,
+  "rms_p_over_pstar": 0.060095405873903565,
+  "pwall_rel_l2": 1.0,
+  "pwall_max_diff_Pa": 755134043.5500906,
+  "fill_fraction_annulus_time": 0.0006250000000000024,
+  "abs_diff_pct_same_run": -55.113115788318055,
+  "vapour_mass_kg": 1.939635370987598e-12,
+  "record_sha256": "788cdc59fdee47a452bcf5f22d1c3300615c531c679ef2d5a46c7587f44c3d0a"
+}

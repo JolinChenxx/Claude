@@ -1,0 +1,25 @@
+{
+  "spec_sha256": "5943fc4b53203546e65d47189473d69646617471351546c5546530799f6a744e",
+  "frozen_sha256": "54e173b5a31ddf0f7eba5899d6a8acacf9bca79205df13f453471027999925d6",
+  "paired_table_sha256": {
+    "X_mC": "b216a0017da7cc1cc12f7a6374000d5d48183129d7466a3fa02db66f94f74c24",
+    "X_pc": "73dc2bc87ac9384a156640cea9c6815998d3ca32c57cf61c2dd0eabca474669c",
+    "F_pc": "d598f3fac2bfbdc05b853fd75acf462bc24a6290338566220f8c79e55b867973"
+  },
+  "control_wall_sha256": "d96275e1b2529611efac6e9f2329552e9b06c50b9d0eee1c0dab186b201fd892",
+  "wall_bytes": 181410044,
+  "nr": 108,
+  "nz": 233,
+  "frames": 801,
+  "t0_ns": 0.0,
+  "frame_dt_ns": 1.0,
+  "added_vof_cells": 0,
+  "max_absolute_velocity": 0,
+  "common_inputs": {
+    "eos.bin": "9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd",
+    "opt.bin": "66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27",
+    "target_source.bin": "5deaf73ee85fbe21fdbd06a178853fca2a7feda6f194c551a775d19afe9c044c",
+    "crater.txt": "047c9731eaf750ea9274e81ee5c4875579234154e30fe4b49cad3bc2ebed957f",
+    "crown.txt": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf"
+  }
+}

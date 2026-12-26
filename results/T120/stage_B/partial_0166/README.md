@@ -1,0 +1,1 @@
+Diagnostic it0, G0wr 16x1, MPI PID 38364. Complete DBL 166 covers solver 414.988 ns. The shock record supports 15/22 Fig. 3d points. The calibration exposure is covered by complete DBLs and image processing is still running.

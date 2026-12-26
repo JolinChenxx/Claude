@@ -1,0 +1,272 @@
+pluto.0.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=0 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  -1.250000, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=0 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  -1.250000, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=0 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  -1.250000, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=0 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  -1.250000, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=0 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  -1.250000, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.1.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=1 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  4.750000, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=1 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  4.750000, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=1 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  4.750000, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=1 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  4.750000, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=1 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  4.750000, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.10.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=10 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  178.500812, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=10 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  178.500812, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=10 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  178.500812, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=10 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  178.500812, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=10 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  178.500812, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.11.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=11 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  230.401947, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=11 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  230.401947, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=11 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  230.401947, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=11 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  230.401947, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=11 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  230.401947, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.12.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=12 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  308.287088, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=12 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  308.287088, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=12 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  308.287088, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=12 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  308.287088, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=12 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  308.287088, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.13.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=13 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  413.513299, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=13 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  413.513299, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=13 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  413.513299, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=13 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  413.513299, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=13 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  413.513299, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.14.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=14 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  566.168596, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=14 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  566.168596, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=14 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  566.168596, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=14 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  566.168596, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=14 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  566.168596, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.15.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=15 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  787.630908, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=15 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  787.630908, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=15 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  787.630908, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=15 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  787.630908, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=15 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  787.630908, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.2.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=2 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  10.750000, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=2 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  10.750000, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=2 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  10.750000, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=2 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  10.750000, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=2 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  10.750000, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.3.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=3 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  16.750000, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=3 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  16.750000, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=3 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  16.750000, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=3 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  16.750000, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=3 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  16.750000, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.4.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=4 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  22.750000, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=4 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  22.750000, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=4 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  22.750000, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=4 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  22.750000, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=4 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  22.750000, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.5.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=5 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  28.750000, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=5 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  28.750000, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=5 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  28.750000, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=5 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  28.750000, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=5 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  28.750000, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.6.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=6 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  53.750000, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=6 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  53.750000, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=6 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  53.750000, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=6 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  53.750000, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=6 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  53.750000, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.7.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=7 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  83.750000, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=7 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  83.750000, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=7 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  83.750000, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=7 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  83.750000, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=7 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  83.750000, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.8.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=8 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  113.750000, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=8 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  113.750000, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=8 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  113.750000, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=8 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  113.750000, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=8 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  113.750000, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1
+pluto.9.log
+T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit lower high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=9 step=0 stage=0 reason=below EOS range raw U: 1.0000000000000008e-008 1.4967978983469299e-006 0 0 0.00011202030944497542 2.5000000000000021e-009 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  143.750000, 1475.056735]
+T110 unit lower high-K outside PASS rc=1 flag=1 U_unchanged=1
+T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K endpoint PASS rc=0 flag=0 U_unchanged=1
+T110 unit upper high-K inside PASS rc=0 flag=0 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=9 step=0 stage=0 reason=EOS inversion or upper range raw U: 1000 46611701.798185855 0 0 1086326458586.9821 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  143.750000, 1475.056735]
+T110 unit upper high-K outside PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=9 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  143.750000, 1475.056735]
+T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=9 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  143.750000, 1475.056735]
+T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+! Amendment G-1 reject operator=hydro/remap rank=9 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  143.750000, 1475.056735]
+T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1

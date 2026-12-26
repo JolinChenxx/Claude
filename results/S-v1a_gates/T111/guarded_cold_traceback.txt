@@ -1,0 +1,23 @@
+﻿rho=1e-08 T=19.1756974913 Y=0.001
+neutral charge fraction=0.0, p=np.float64(nan), e=np.float64(nan), N2=np.float64(nan), O2=np.float64(nan)
+EOS
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+  File "<stdin>", line 12, in <lambda>
+  File "D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py", line 243, in equilibrium
+    nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FloatingPointError: overflow encountered in exp
+conductivity
+diffusion
+enthalpy_derivative
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+  File "<stdin>", line 12, in <lambda>
+  File "D:\sim_tools\T111\historical\src\lipsim\transport\diffusion.py", line 76, in dh_dY
+    s0 = mx.equilibrium(rho, T, Y)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sim_tools\T111\historical\src\lipsim\eos\mixture.py", line 243, in equilibrium
+    nm = A[m.a] * A[m.b] * np.exp(-(LK[m.name] + S[m.a] + S[m.b]))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FloatingPointError: overflow encountered in exp

@@ -1,0 +1,23 @@
+{
+  "run": "D:\\sim_runs\\SYNC_1223\\completed\\with_alpha\\S5W_hi_syncwall_0020",
+  "mode": "live",
+  "pass": false,
+  "items": {
+    "1": {
+      "pass": false,
+      "reason": "[Errno 2] No such file or directory: 'D:\\\\sim_runs\\\\SYNC_1223\\\\completed\\\\with_alpha\\\\S5W_hi_syncwall_0020\\\\server.log'"
+    },
+    "2": {
+      "pass": null,
+      "reason": "blocked by preceding failure"
+    },
+    "3": {
+      "pass": null,
+      "reason": "not applicable"
+    },
+    "4": {
+      "pass": null,
+      "reason": "blocked by preceding failure"
+    }
+  }
+}

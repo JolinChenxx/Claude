@@ -1,0 +1,12 @@
+AA_0 fixture PID=74332 projected=(71.949226030658, 128.0)
+PASS {"case": "AA_0", "writer_calls": 5, "reader_calls": 5, "overlaps_per_lane": 5, "max_share_residual": [0.0, 0.0, 0.0], "pid": 74332, "exit_code": 0}
+AA_1 fixture PID=21316 projected=(71.5241822413009, 128.0)
+PASS {"case": "AA_1", "writer_calls": 5, "reader_calls": 5, "overlaps_per_lane": 5, "max_share_residual": [0.0, 0.0, 0.0], "pid": 21316, "exit_code": 0}
+AB_0 fixture PID=68836 projected=(72.0752872964776, 128.0)
+PASS {"case": "AB_0", "writer_calls": 5, "reader_calls": 7, "overlaps_per_lane": 10, "max_share_residual": [0.0, 0.0, 0.0], "pid": 68836, "exit_code": 0}
+AB_1 fixture PID=22100 projected=(72.4197052428495, 128.0)
+PASS {"case": "AB_1", "writer_calls": 5, "reader_calls": 7, "overlaps_per_lane": 10, "max_share_residual": [0.0, 0.0, 0.0], "pid": 22100, "exit_code": 0}
+BA_0 fixture PID=54140 projected=(70.6247944850681, 128.0)
+PASS {"case": "BA_0", "writer_calls": 7, "reader_calls": 5, "overlaps_per_lane": 10, "max_share_residual": [0.0, 4.0371746350005693e-17, 5.551115123125783e-17], "pid": 54140, "exit_code": 0}
+BA_1 fixture PID=70696 projected=(72.428702384928, 128.0)
+PASS {"case": "BA_1", "writer_calls": 7, "reader_calls": 5, "overlaps_per_lane": 10, "max_share_residual": [0.0, 4.0371746350005693e-17, 5.551115123125783e-17], "pid": 70696, "exit_code": 0}

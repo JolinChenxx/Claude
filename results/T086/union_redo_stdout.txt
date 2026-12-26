@@ -1,0 +1,19 @@
+it15_x: PE_total=1.227673205e-12 kg
+  PE block 337.91 MPa: down=37, union=7.131104056e-13 kg (58.0863%), repeated=7.510586736e-13 kg (61.1774%)
+  0.9 Tc landmark 202.85 MPa: down=12, union=1.634137825e-13 kg (13.3109%), repeated=1.634137825e-13 kg (13.3109%)
+it15_latep: PE_total=2.571197997e-12 kg
+  PE block 337.91 MPa: down=67, union=1.422840081e-12 kg (55.3376%), repeated=1.571832558e-12 kg (61.1323%)
+  0.9 Tc landmark 202.85 MPa: down=23, union=1.560677123e-13 kg (6.0698%), repeated=1.577397494e-13 kg (6.1349%)
+it15_full_a8: PE_total=2.315499050e-12 kg
+  PE block 337.91 MPa: down=66, union=1.185590898e-12 kg (51.2024%), repeated=1.231526288e-12 kg (53.1862%)
+  0.9 Tc landmark 202.85 MPa: down=24, union=1.486866836e-13 kg (6.4214%), repeated=1.503587207e-13 kg (6.4936%)
+it16_x: PE_total=1.124483013e-12 kg
+  PE block 337.91 MPa: down=57, union=7.463831623e-13 kg (66.3757%), repeated=1.050941628e-12 kg (93.4600%)
+  0.9 Tc landmark 202.85 MPa: down=9, union=1.119182500e-13 kg (9.9529%), repeated=1.119182500e-13 kg (9.9529%)
+it16_latep: PE_total=2.760167121e-12 kg
+  PE block 337.91 MPa: down=86, union=1.479206199e-12 kg (53.5912%), repeated=1.785440290e-12 kg (64.6859%)
+  0.9 Tc landmark 202.85 MPa: down=36, union=2.111801919e-13 kg (7.6510%), repeated=2.433818152e-13 kg (8.8176%)
+it16_full_a8: PE_total=3.072079109e-12 kg
+  PE block 337.91 MPa: down=85, union=1.465995634e-12 kg (47.7200%), repeated=1.727185251e-12 kg (56.2220%)
+  0.9 Tc landmark 202.85 MPa: down=37, union=2.245717022e-13 kg (7.3101%), repeated=2.583921711e-13 kg (8.4110%)
+JSON: results\T086\union_postdown_metrics.json

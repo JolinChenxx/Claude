@@ -1,0 +1,2703 @@
+{
+  "runs": {
+    "T077 it11": {
+      "run": "D:\\sim_runs\\T077\\pe2_thin_G0wr\\it11",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "4.935321836",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_picard.py",
+      "job": {
+        "id": "T077_pe2_thin_it11",
+        "pid": 44304,
+        "cmd": "set \"PYTHONPATH=D:\\Codex\\2026-11-11\\wo\\outputs\\Claude\\src\"&& set \"PYTHONUTF8=1\"&& set \"PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%\"&& \"D:\\sim_tools\\envs\\lipsim\\python.exe\" -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T077_preflight\\T077_it11.yaml",
+        "threads": 1,
+        "commit": "2d0f5ce1",
+        "started": "2026-12-09T23:15:13",
+        "dir": "D:\\sim_runs\\T077_pe2_thin_it11"
+      },
+      "run_record": null
+    },
+    "T077 it12": {
+      "run": "D:\\sim_runs\\T077\\pe2_thin_G0wr\\it12",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.393057478",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "T077_iter_driver.py",
+      "job": {
+        "id": "T077_it12_primary",
+        "pid": 49364,
+        "cmd": "\"D:\\sim_tools\\envs\\lipsim\\python.exe\" -B -u \"D:\\sim_runs\\T077_iter_driver.py\" D:\\sim_runs\\T077_it12_primary.yaml D:\\sim_runs\\T077\\it12_source D:\\sim_runs\\T077_it12_primary",
+        "threads": 1,
+        "commit": "0f4fe8c9",
+        "started": "2026-12-10T05:02:16",
+        "dir": "D:\\sim_runs\\T077_it12_primary"
+      },
+      "run_record": null
+    },
+    "T077 it13": {
+      "run": "D:\\sim_runs\\T077\\pe2_thin_G0wr\\it13",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.754911621",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "T077_iter_driver_manifest.py",
+      "job": {
+        "id": "T077_it13_primary",
+        "pid": 51528,
+        "cmd": "D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_runs\\T077_iter_driver_manifest.py D:\\sim_runs\\T077_it13_primary.yaml D:\\sim_runs\\T077\\it13_source D:\\sim_runs\\T077_it13_primary",
+        "threads": 1,
+        "commit": "ef71ff24",
+        "started": "2026-12-10T13:14:31",
+        "dir": "D:\\sim_runs\\T077_it13_primary"
+      },
+      "run_record": null
+    },
+    "T077 it12b": {
+      "run": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r25\\it12",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.496577077",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "T077_iter_driver.py",
+      "job": {
+        "id": "T077_it12b_hedge",
+        "pid": 50652,
+        "cmd": "\"D:\\sim_tools\\envs\\lipsim\\python.exe\" -B -u \"D:\\sim_runs\\T077_iter_driver.py\" D:\\sim_runs\\T077_it12b.yaml D:\\sim_runs\\T077\\it12b_source D:\\sim_runs\\T077_it12b_hedge",
+        "threads": 1,
+        "commit": "0f4fe8c9",
+        "started": "2026-12-10T05:02:16",
+        "dir": "D:\\sim_runs\\T077_it12b_hedge"
+      },
+      "run_record": null
+    },
+    "T077 it12c": {
+      "run": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r36\\it12",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.130637142",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "python -m lipsim.batch (T077_it12c job record)",
+      "job": {
+        "id": "T077_it12c",
+        "pid": 3668,
+        "cmd": "set PYTHONPATH=D:\\Codex\\2026-11-11\\wo\\outputs\\Claude\\src&& set PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u -m lipsim.batch D:\\sim_runs\\T077_it12c.yaml --max-cores 16",
+        "threads": 16,
+        "commit": "9e99ab15",
+        "started": "2026-12-10T15:49:19",
+        "dir": "D:\\sim_runs\\T077_it12c"
+      },
+      "run_record": null
+    },
+    "T077 it13b": {
+      "run": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r25\\it13",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.348347287",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "T077_iter_driver_manifest.py",
+      "job": {
+        "id": "T077_it13b_from_hedge",
+        "pid": 41952,
+        "cmd": "D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_runs\\T077_iter_driver_manifest.py D:\\sim_runs\\T077_it13_from_hedge.yaml D:\\sim_runs\\T077\\it13b_source_retry D:\\sim_runs\\T077_it13b_hedge",
+        "threads": 1,
+        "commit": "ef71ff24",
+        "started": "2026-12-10T13:12:22",
+        "dir": "D:\\sim_runs\\T077_it13b_from_hedge"
+      },
+      "run_record": null
+    },
+    "T077 it13c": {
+      "run": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r36_retry1\\it13",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.602173325",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_picard.py",
+      "job": {
+        "id": "T077_it13c_retry1",
+        "pid": 47996,
+        "cmd": "set \"PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%\"&& set \"PYTHONPATH=D:\\Codex\\2026-11-11\\wo\\outputs\\Claude\\src\"&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T077_it13c_retry1.yaml",
+        "threads": 16,
+        "commit": "67b7a4a0",
+        "started": "2026-12-11T03:03:26",
+        "dir": "D:\\sim_runs\\T077_it13c_retry1"
+      },
+      "run_record": null
+    },
+    "T077 it14": {
+      "run": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r36_retry1\\it14",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.650330266",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_picard.py",
+      "job": {
+        "id": "T077_it14c",
+        "pid": 12100,
+        "cmd": "D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T077_it14c.yaml",
+        "threads": 16,
+        "commit": "ede7ab11",
+        "started": "2026-12-11T08:01:00",
+        "dir": "D:\\sim_runs\\T077_it14c"
+      },
+      "run_record": null
+    },
+    "T077 it14b": {
+      "run": "D:\\sim_runs\\T077\\it14b_r1\\pe2_thin_G0wr_r25\\it14",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.666871772",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_picard.py",
+      "job": {
+        "id": "T077_it14b_r1",
+        "pid": 47720,
+        "cmd": "set PYTHONPATH=D:\\Codex\\2026-11-11\\wo\\outputs\\Claude\\src&& set PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T077_it14b_r1.yaml",
+        "threads": 16,
+        "commit": "860611fb",
+        "started": "2026-12-10T23:20:38",
+        "dir": "D:\\sim_runs\\T077_it14b_r1"
+      },
+      "run_record": null
+    },
+    "T077 it15": {
+      "run": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r25\\it15",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.769131208",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_picard.py",
+      "job": {
+        "id": "T077_it15",
+        "pid": 42836,
+        "cmd": "D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T077_it15.yaml",
+        "threads": 16,
+        "commit": "ede7ab11",
+        "started": "2026-12-11T07:03:02",
+        "dir": "D:\\sim_runs\\T077_it15"
+      },
+      "run_record": null
+    },
+    "T077 it16": {
+      "run": "D:\\sim_runs\\T077\\pe2_thin_G0wr_r25\\it16",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.762602441",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_picard.py",
+      "job": {
+        "id": "T077_it16",
+        "pid": 53016,
+        "cmd": "set PYTHONPATH=D:\\Codex\\2026-11-11\\wo\\outputs\\Claude\\src&& set PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T077_it16.yaml",
+        "threads": 16,
+        "commit": "9b71bd92",
+        "started": "2026-12-11T14:03:44",
+        "dir": "D:\\sim_runs\\T077_it16"
+      },
+      "run_record": null
+    },
+    "T078 it14": {
+      "run": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it14",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.695470509",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_picard.py",
+      "job": {
+        "id": "T078_picard_r3",
+        "pid": 5428,
+        "cmd": "set PYTHONPATH=D:\\sim_tools\\T078_fix_91561\\src&& set PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%&& set LIP_MPI_EXE=D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe&& set LIP_TABLES=D:\\sim_runs\\tables\\v1d_kz&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T078_it12_r3.yaml",
+        "threads": 16,
+        "commit": "bda7d05e",
+        "started": "2026-12-10T15:32:50",
+        "dir": "D:\\sim_runs\\T078_picard_r3"
+      },
+      "run_record": null
+    },
+    "T078 it15": {
+      "run": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.821794803",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_runs\\T078_it12_case.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_picard.py",
+      "job": {
+        "id": "T078_picard_r3",
+        "pid": 5428,
+        "cmd": "set PYTHONPATH=D:\\sim_tools\\T078_fix_91561\\src&& set PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%&& set LIP_MPI_EXE=D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe&& set LIP_TABLES=D:\\sim_runs\\tables\\v1d_kz&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T078_it12_r3.yaml",
+        "threads": 16,
+        "commit": "bda7d05e",
+        "started": "2026-12-10T15:32:50",
+        "dir": "D:\\sim_runs\\T078_picard_r3"
+      },
+      "run_record": {
+        "time": "2026-12-11T09:03:25",
+        "batch": "T078",
+        "run": "pe2_thin_G0wr_v1x9_r3",
+        "picard_it": 15,
+        "grid": "G0wr",
+        "nec": "thin",
+        "case": "D:/sim_runs/T078_it12_case.yaml",
+        "procs": 16,
+        "returncode": 0,
+        "seconds": 17817.0,
+        "commit": "91561f30",
+        "registry_sha256": "f60f0a8f5f9ffe0d",
+        "ini_sha256": "044a863aa716ae7a",
+        "dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+        "target_abs_J": 3.096328520661708e-05,
+        "pluto_target_abs_J": 2.8945620546e-05,
+        "abs_diff_pct": -6.516313263121997,
+        "knight_kg": 1.7332066751974225e-12,
+        "pe_target_kg": 1.2276732051518594e-12,
+        "total_mass_change_pct": 14.589114968835858,
+        "M_pe_pluto_kg": 1.2276732052e-12,
+        "M_pe_suppressed_kg": 1.1187206413e-12,
+        "pwall_rel_l2": 0.4691846239392827,
+        "pwall_max_diff_Pa": 721716976.6151944,
+        "E_gas_abs_over_E_inc": 0.4488173069025528,
+        "passes": false,
+        "consecutive_passes": 0,
+        "total_source_mass_kg": 1.7332066751974225e-12,
+        "total_source_mass_definition": "vaporised_mass_kg (includes PE; already net of recondensation)",
+        "mass_parent_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it14",
+        "mass_change_pct": 14.589114968835858,
+        "feedback_measured_iteration": 14,
+        "feedback_measured_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it14",
+        "feedback_parent_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it13",
+        "pwall_measured_iteration": 14,
+        "pwall_measured_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it14",
+        "pwall_parent_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it13",
+        "tau_rel_l2": 0.04623311775807889,
+        "tau_measured_iteration": 14,
+        "tau_measured_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it14",
+        "tau_parent_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it13",
+        "attribution_note": "pwall/tau residuals identify the hydro iteration measured and the source parent used by that hydro iteration; mass change compares this iteration with its branch parent."
+      }
+    },
+    "T078 it16": {
+      "run": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it16",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.785133408",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_runs\\T078_it12_case.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_picard.py",
+      "job": {
+        "id": "T078_picard_r3",
+        "pid": 5428,
+        "cmd": "set PYTHONPATH=D:\\sim_tools\\T078_fix_91561\\src&& set PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%&& set LIP_MPI_EXE=D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe&& set LIP_TABLES=D:\\sim_runs\\tables\\v1d_kz&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T078_it12_r3.yaml",
+        "threads": 16,
+        "commit": "bda7d05e",
+        "started": "2026-12-10T15:32:50",
+        "dir": "D:\\sim_runs\\T078_picard_r3"
+      },
+      "run_record": {
+        "time": "2026-12-11T14:02:40",
+        "batch": "T078",
+        "run": "pe2_thin_G0wr_v1x9_r3",
+        "picard_it": 16,
+        "grid": "G0wr",
+        "nec": "thin",
+        "case": "D:/sim_runs/T078_it12_case.yaml",
+        "procs": 16,
+        "returncode": 0,
+        "seconds": 19902.8,
+        "commit": "91561f30",
+        "registry_sha256": "f60f0a8f5f9ffe0d",
+        "ini_sha256": "cf32faf7ce07d8f6",
+        "dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it16",
+        "target_abs_J": 3.0543745364395336e-05,
+        "pluto_target_abs_J": 3.230176046e-05,
+        "abs_diff_pct": 5.755728626699375,
+        "knight_kg": 1.6042198825455332e-12,
+        "pe_target_kg": 1.124483013495216e-12,
+        "total_mass_change_pct": -7.841486101798356,
+        "M_pe_pluto_kg": 1.1244830135e-12,
+        "M_pe_suppressed_kg": 1.0107398708e-12,
+        "pwall_rel_l2": 0.4569867064847324,
+        "pwall_max_diff_Pa": 792736527.5359473,
+        "E_gas_abs_over_E_inc": 0.40667981012458854,
+        "passes": false,
+        "consecutive_passes": 0,
+        "total_source_mass_kg": 1.6042198825455332e-12,
+        "total_source_mass_definition": "vaporised_mass_kg from same-run source_meta; includes PE and is net of recondensation",
+        "feedback_measured_iteration": 15,
+        "feedback_measured_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15"
+      }
+    },
+    "T078 it17": {
+      "run": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.917867102",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_runs\\T078_it12_case.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_picard.py",
+      "job": {
+        "id": "T078_picard_r3",
+        "pid": 5428,
+        "cmd": "set PYTHONPATH=D:\\sim_tools\\T078_fix_91561\\src&& set PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%&& set LIP_MPI_EXE=D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe&& set LIP_TABLES=D:\\sim_runs\\tables\\v1d_kz&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_tools\\T075_ops\\run_picard.py D:\\sim_runs\\T078_it12_r3.yaml",
+        "threads": 16,
+        "commit": "bda7d05e",
+        "started": "2026-12-10T15:32:50",
+        "dir": "D:\\sim_runs\\T078_picard_r3"
+      },
+      "run_record": {
+        "time": "2026-12-11T19:37:01",
+        "batch": "T078",
+        "run": "pe2_thin_G0wr_v1x9_r3",
+        "picard_it": 17,
+        "grid": "G0wr",
+        "nec": "thin",
+        "case": "D:/sim_runs/T078_it12_case.yaml",
+        "procs": 16,
+        "returncode": 0,
+        "seconds": 16846.8,
+        "commit": "91561f30",
+        "registry_sha256": "f60f0a8f5f9ffe0d",
+        "ini_sha256": "87e03372cece696f",
+        "dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17",
+        "target_abs_J": 3.119341445746063e-05,
+        "pluto_target_abs_J": 2.4461540657e-05,
+        "abs_diff_pct": -21.581073818132623,
+        "knight_kg": 1.7763759592617687e-12,
+        "pe_target_kg": 1.306120441889461e-12,
+        "total_mass_change_pct": 12.965629406698032,
+        "M_pe_pluto_kg": 1.3061204419e-12,
+        "M_pe_suppressed_kg": 1.1971699316e-12,
+        "pwall_rel_l2": 0.46008647483940607,
+        "pwall_max_diff_Pa": 881845584.6831579,
+        "E_gas_abs_over_E_inc": 0.48874558905609033,
+        "passes": false,
+        "consecutive_passes": 0,
+        "total_source_mass_kg": 1.7763759592617687e-12,
+        "total_source_mass_definition": "vaporised_mass_kg from same-run source_meta; includes PE and is net of recondensation"
+      }
+    },
+    "T081 it17_a0125": {
+      "run": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17_a0125\\it17",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.904818583",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_trial.py",
+      "job": {
+        "id": "T081_it17_a0125",
+        "pid": 52452,
+        "cmd": "\"D:\\sim_tools\\envs\\lipsim\\python.exe\" \"D:\\sim_tools\\T081_round1\\run_trial.py\" it17_a0125",
+        "threads": 16,
+        "commit": "4d073e5a",
+        "started": "2026-12-12T07:26:05",
+        "dir": "D:\\sim_runs\\T081_it17_a0125"
+      },
+      "run_record": {
+        "time": "2026-12-12T07:26:05+08:00",
+        "batch": "T081_round1",
+        "run": "it17_a0125",
+        "picard_it": 17,
+        "grid": "G0wr",
+        "nec": "thin",
+        "case": "D:/sim_tools/T078_fix_91561/configs/cases/v1rsxgpe2_pr_high.yaml",
+        "procs": 16,
+        "returncode": 0,
+        "seconds": 18293.7,
+        "commit": "91561f30",
+        "registry_sha256": "f60f0a8f5f9ffe0d",
+        "ini_sha256": "4f9b5a09807de162",
+        "dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17_a0125\\it17",
+        "target_abs_J": 3.0873172605407845e-05,
+        "pluto_target_abs_J": 3.114603435e-05,
+        "abs_diff_pct": 0.8838150457668192,
+        "knight_kg": 1.475610219194126e-12,
+        "total_source_mass_kg": 1.475610219194126e-12,
+        "total_source_mass_definition": "vaporised_mass_kg from same-run source_meta; includes PE and is net of recondensation",
+        "total_mass_change_pct": -8.01695981646436,
+        "pe_target_kg": 9.690068418812053e-13,
+        "M_pe_pluto_kg": 9.6900684188e-13,
+        "M_pe_suppressed_kg": 8.4317665554e-13,
+        "pwall_rel_l2": 0.460086474839406,
+        "pwall_max_diff_Pa": 881845584.6831579,
+        "E_gas_abs_over_E_inc": 0.4179985686310869,
+        "passes": false,
+        "consecutive_passes": 0,
+        "feedback_measured_iteration": 16,
+        "feedback_measured_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it16"
+      }
+    },
+    "T081 it17_a050": {
+      "run": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17_a050\\it17",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "4.665014295",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "run_trial.py",
+      "job": {
+        "id": "T081_it17_a050",
+        "pid": 14044,
+        "cmd": "\"D:\\sim_tools\\envs\\lipsim\\python.exe\" \"D:\\sim_tools\\T081_round1\\run_trial.py\" it17_a050",
+        "threads": 16,
+        "commit": "4d073e5a",
+        "started": "2026-12-12T07:26:05",
+        "dir": "D:\\sim_runs\\T081_it17_a050"
+      },
+      "run_record": {
+        "time": "2026-12-12T07:26:05+08:00",
+        "batch": "T081_round1",
+        "run": "it17_a050",
+        "picard_it": 17,
+        "grid": "G0wr",
+        "nec": "thin",
+        "case": "D:/sim_tools/T078_fix_91561/configs/cases/v1rsxgpe2_pr_high.yaml",
+        "procs": 16,
+        "returncode": 0,
+        "seconds": 12790.6,
+        "commit": "91561f30",
+        "registry_sha256": "f60f0a8f5f9ffe0d",
+        "ini_sha256": "dc9ec91ac6070f17",
+        "dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17_a050\\it17",
+        "target_abs_J": 3.1993575478717356e-05,
+        "pluto_target_abs_J": 1.1176577419e-05,
+        "abs_diff_pct": -65.06618203259326,
+        "knight_kg": 3.082916868732379e-12,
+        "total_source_mass_kg": 3.082916868732379e-12,
+        "total_source_mass_definition": "vaporised_mass_kg from same-run source_meta; includes PE and is net of recondensation",
+        "total_mass_change_pct": 92.17545563894204,
+        "pe_target_kg": 2.784427422145426e-12,
+        "M_pe_pluto_kg": 2.7844274221e-12,
+        "M_pe_suppressed_kg": 2.6463888334e-12,
+        "pwall_rel_l2": 0.460086474839406,
+        "pwall_max_diff_Pa": 881845584.6831579,
+        "E_gas_abs_over_E_inc": 0.6619587377294833,
+        "passes": false,
+        "consecutive_passes": 0,
+        "feedback_measured_iteration": 16,
+        "feedback_measured_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it16"
+      }
+    },
+    "T081 a0125_r2": {
+      "run": "D:\\sim_runs\\T081_a0125_r2\\pe2_thin_G0wr_v1x9_r3\\it16",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.892475032",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_runs\\T081_a0125_case.yaml",
+      "crater_collimation": "growing",
+      "staging": "relaunch.py",
+      "job": {
+        "id": "T081_a0125_r2",
+        "pid": 53024,
+        "cmd": "set PYTHONPATH=D:\\sim_tools\\T078_fix_91561\\src&& set PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%&& set PYTHONUTF8=1&& set OPENBLAS_NUM_THREADS=1&& set MKL_NUM_THREADS=1&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_runs\\T082_restore\\relaunch.py 0.125 D:/sim_runs/T081_a0125_r2.yaml",
+        "threads": 16,
+        "commit": "495ad22d",
+        "started": "2026-12-11T19:03:10",
+        "dir": "D:\\sim_runs\\T081_a0125_r2"
+      },
+      "run_record": {
+        "time": "2026-12-11T19:05:22",
+        "batch": "T081_a0125_r2",
+        "run": "pe2_thin_G0wr_v1x9_r3",
+        "picard_it": 16,
+        "grid": "G0wr",
+        "nec": "thin",
+        "case": "D:/sim_runs/T081_a0125_case.yaml",
+        "procs": 16,
+        "returncode": 0,
+        "seconds": 19523.4,
+        "commit": "91561f30",
+        "registry_sha256": "f60f0a8f5f9ffe0d",
+        "ini_sha256": "6726e069fc710d0e",
+        "dir": "D:\\sim_runs\\T081_a0125_r2\\pe2_thin_G0wr_v1x9_r3\\it16",
+        "target_abs_J": 3.0757596348555875e-05,
+        "pluto_target_abs_J": 3.4620895084e-05,
+        "abs_diff_pct": 12.56047023851885,
+        "total_source_mass_kg": 1.4287694399321726e-12,
+        "knight_kg": 5.237303625334825e-13,
+        "pe_target_kg": 9.050390773986901e-13,
+        "total_mass_change_pct": -17.564970157443728,
+        "M_pe_pluto_kg": 9.050390774e-13,
+        "M_pe_suppressed_kg": 7.8923387243e-13,
+        "feedback_measured_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+        "feedback_measured_iteration": 15,
+        "pwall_rel_l2": 0.4569867064847324,
+        "pwall_max_diff_Pa": 792736527.5359473,
+        "E_gas_abs_over_E_inc": 0.37990220065453306,
+        "passes": false,
+        "consecutive_passes": 0
+      }
+    },
+    "T081 a050_r2": {
+      "run": "D:\\sim_runs\\T081_a050_r2\\pe2_thin_G0wr_v1x9_r3\\it16",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.615122033",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_runs\\T081_a050_case.yaml",
+      "crater_collimation": "growing",
+      "staging": "relaunch.py",
+      "job": {
+        "id": "T081_a050_r2",
+        "pid": 50204,
+        "cmd": "set PYTHONPATH=D:\\sim_tools\\T078_fix_91561\\src&& set PATH=D:\\sim_tools\\envs\\lipsim\\Library\\bin;%PATH%&& set PYTHONUTF8=1&& set OPENBLAS_NUM_THREADS=1&& set MKL_NUM_THREADS=1&& D:\\sim_tools\\envs\\lipsim\\python.exe -B -u D:\\sim_runs\\T082_restore\\relaunch.py 0.5 D:/sim_runs/T081_a050_r2.yaml",
+        "threads": 16,
+        "commit": "495ad22d",
+        "started": "2026-12-11T19:03:10",
+        "dir": "D:\\sim_runs\\T081_a050_r2"
+      },
+      "run_record": {
+        "time": "2026-12-11T19:05:22",
+        "batch": "T081_a050_r2",
+        "run": "pe2_thin_G0wr_v1x9_r3",
+        "picard_it": 16,
+        "grid": "G0wr",
+        "nec": "thin",
+        "case": "D:/sim_runs/T081_a050_case.yaml",
+        "procs": 16,
+        "returncode": 0,
+        "seconds": 16725.9,
+        "commit": "91561f30",
+        "registry_sha256": "f60f0a8f5f9ffe0d",
+        "ini_sha256": "e682c6e834e4f891",
+        "dir": "D:\\sim_runs\\T081_a050_r2\\pe2_thin_G0wr_v1x9_r3\\it16",
+        "target_abs_J": 3.007132379275146e-05,
+        "pluto_target_abs_J": 1.8858509799e-05,
+        "abs_diff_pct": -37.28739735912209,
+        "total_source_mass_kg": 2.246890200913997e-12,
+        "knight_kg": 3.2910559063866724e-13,
+        "pe_target_kg": 1.91778461027533e-12,
+        "total_mass_change_pct": 29.637753712093385,
+        "M_pe_pluto_kg": 1.9177846103e-12,
+        "M_pe_suppressed_kg": 1.8278627412e-12,
+        "feedback_measured_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+        "feedback_measured_iteration": 15,
+        "pwall_rel_l2": 0.4569867064847324,
+        "pwall_max_diff_Pa": 792736527.5359473,
+        "E_gas_abs_over_E_inc": 0.5457358001350042,
+        "passes": false,
+        "consecutive_passes": 0
+      }
+    },
+    "T083 it15_obs": {
+      "run": "D:\\sim_runs\\T083\\it15_obs",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.821794803",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "copy of it15 inputs (T083 observer replay)",
+      "job": null,
+      "run_record": null
+    },
+    "T083 eps": {
+      "run": "D:\\sim_runs\\T083\\it15_eps",
+      "sha256": "2a21dc66c9e8a6565a6a725c317bd94a177a78510b006a96838714bea43a45f8",
+      "max_height_um": 160.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.821794803",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T083_case_eps.yaml",
+      "crater_collimation": "growing",
+      "staging": "T083_stage_eps.py",
+      "job": null,
+      "run_record": {
+        "time": "2026-12-12T08:31:01",
+        "batch": "T083",
+        "run": "it15_eps",
+        "picard_it": 16,
+        "grid": "G0wr",
+        "nec": "thin",
+        "case": "D:/sim_tools/T083_case_eps.yaml",
+        "procs": 16,
+        "returncode": 0,
+        "seconds": 20235.0,
+        "commit": "91561f30",
+        "registry_sha256": "f60f0a8f5f9ffe0d",
+        "ini_sha256": "d76ff5d0ed65f4d8",
+        "dir": "D:\\sim_runs\\T083\\it15_eps",
+        "target_abs_J": 3.0962194932796975e-05,
+        "pluto_target_abs_J": 2.4022222601e-05,
+        "abs_diff_pct": -22.414342222378263,
+        "knight_kg": 1.729030098123913e-12,
+        "total_source_mass_kg": 1.729030098123913e-12,
+        "total_source_mass_definition": "vaporised_mass_kg from same-run source_meta; includes PE and is net of recondensation",
+        "mass_parent_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+        "pe_target_kg": 1.2228211678969606e-12,
+        "M_pe_pluto_kg": 1.2228211679e-12,
+        "M_pe_suppressed_kg": 1.1110624386e-12,
+        "pwall_rel_l2": 0.4569867064847324,
+        "pwall_max_diff_Pa": 792736527.5359473,
+        "E_gas_abs_over_E_inc": 0.5058125267325309,
+        "passes": false,
+        "consecutive_passes": 0,
+        "feedback_measured_iteration": 16,
+        "feedback_measured_run_dir": "D:\\sim_runs\\T083\\it15_eps",
+        "feedback_parent_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+        "pwall_measured_iteration": 16,
+        "pwall_measured_run_dir": "D:\\sim_runs\\T083\\it15_eps",
+        "pwall_parent_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+        "returncode_source": "rank-log recovery (diagnostic)",
+        "recovery_evidence": {
+          "rank_log_count": 16,
+          "rank_logs_normal_completion": true,
+          "budget_t_ns_final": 800.0,
+          "tstop_ns": 800.0,
+          "rank_log_local_time": "Sat Dec 12 14:08:16 2026",
+          "rank_log_elapsed": "> Elapsed time              0d:5h:37m:15s"
+        },
+        "mass_change_pct": -0.24097397807643153,
+        "total_mass_change_pct": -0.24097397807643153
+      }
+    },
+    "T083 eps13": {
+      "run": "D:\\sim_runs\\T083\\it15_eps13",
+      "sha256": "2a21dc66c9e8a6565a6a725c317bd94a177a78510b006a96838714bea43a45f8",
+      "max_height_um": 160.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.821794803",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T083_case_eps13.yaml",
+      "crater_collimation": "growing",
+      "staging": "T083_stage_eps13.py",
+      "job": {
+        "id": "T083_eps13",
+        "pid": 51072,
+        "cmd": "cd /d \"D:\\sim_runs\\T083\\it15_eps13\" && set LIP_OBS_SOURCE=1&& \"C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe\" -n 16 \"D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe\" -dec 16 1",
+        "threads": 16,
+        "commit": "2827c554",
+        "started": "2026-12-12T15:33:54",
+        "dir": "D:\\sim_runs\\T083_eps13"
+      },
+      "run_record": {
+        "time": "2026-12-12T15:33:55",
+        "batch": "T083",
+        "run": "it15_eps13",
+        "picard_it": 16,
+        "grid": "G0wr",
+        "nec": "thin",
+        "case": "D:/sim_tools/T083_case_eps13.yaml",
+        "procs": 16,
+        "returncode": 0,
+        "seconds": 21617.0,
+        "commit": "91561f30",
+        "registry_sha256": "f60f0a8f5f9ffe0d",
+        "ini_sha256": "b7977af09e99632f",
+        "dir": "D:\\sim_runs\\T083\\it15_eps13",
+        "target_abs_J": 3.096309826595654e-05,
+        "pluto_target_abs_J": 2.390527014e-05,
+        "abs_diff_pct": -22.794321373570405,
+        "knight_kg": 1.7328120958415803e-12,
+        "pe_target_kg": 1.2272031129824374e-12,
+        "total_source_mass_kg": 1.7328120958415803e-12,
+        "total_source_mass_definition": "vaporised_mass_kg from same-run source_meta; includes PE and is net of recondensation",
+        "mass_parent_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+        "mass_change_pct": -0.022765857153028833,
+        "total_mass_change_pct": -0.022765857153028833,
+        "M_pe_pluto_kg": 1.227203113e-12,
+        "M_pe_suppressed_kg": 1.1154214151e-12,
+        "pwall_rel_l2": 0.4569867064847324,
+        "pwall_max_diff_Pa": 792736527.5359473,
+        "E_gas_abs_over_E_inc": 0.5069383758714326,
+        "passes": false,
+        "consecutive_passes": 0,
+        "feedback_measured_iteration": 16,
+        "feedback_measured_run_dir": "D:\\sim_runs\\T083\\it15_eps13",
+        "feedback_parent_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+        "pwall_measured_iteration": 16,
+        "pwall_measured_run_dir": "D:\\sim_runs\\T083\\it15_eps13",
+        "pwall_parent_run_dir": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+        "returncode_source": "rank-log recovery (diagnostic)",
+        "recovery_evidence": {
+          "rank_log_count": 16,
+          "rank_logs_normal_completion": true,
+          "budget_t_ns_final": 800.0,
+          "tstop_ns": 800.0,
+          "rank_log_local_time": "Sat Dec 12 21:34:12 2026",
+          "rank_log_elapsed": "> Elapsed time              0d:6h:0m:17s"
+        }
+      }
+    },
+    "T089 np8": {
+      "run": "D:\\sim_runs\\T089\\np8",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.821794803",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "copy of it15 inputs (input_copy_manifest.json)",
+      "job": {
+        "id": "T089_np8_radial",
+        "pid": 26400,
+        "cmd": "cd /d \"D:\\sim_runs\\T089\\np8\" && set LIP_OBS_SOURCE=1 && \"C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe\" -n 8 \"D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe\" -dec 8 1",
+        "threads": 1,
+        "commit": "dccde875",
+        "started": "2026-12-12T18:00:27",
+        "dir": "D:\\sim_runs\\T089_np8_radial"
+      },
+      "run_record": null
+    },
+    "T089 np32": {
+      "run": "D:\\sim_runs\\T089\\np32",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.821794803",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "copy of it15 inputs (input_copy_manifest.json)",
+      "job": {
+        "id": "T089_np32_radial",
+        "pid": 45748,
+        "cmd": "cd /d \"D:\\sim_runs\\T089\\np32\" && set LIP_OBS_SOURCE=1 && \"C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe\" -n 32 \"D:\\sim_tools\\pluto_lip\\build_v1x9o\\mpi\\pluto.exe\" -dec 32 1",
+        "threads": 1,
+        "commit": "dccde875",
+        "started": "2026-12-12T18:00:28",
+        "dir": "D:\\sim_runs\\T089_np32_radial"
+      },
+      "run_record": null
+    },
+    "T087 ref60": {
+      "run": "D:\\sim_runs\\T087\\ref60",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.821794803",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "unverified",
+      "job": {
+        "id": "T087_ref60",
+        "pid": 53416,
+        "cmd": "cd /d \"D:\\sim_runs\\T087\\ref60\" && mpiexec -n 16 \"D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe\" -dec 16 1",
+        "threads": 16,
+        "commit": "5be84367",
+        "started": "2026-12-12T13:13:01",
+        "dir": "D:\\sim_runs\\T087_ref60"
+      },
+      "run_record": null
+    },
+    "T087 restart20": {
+      "run": "D:\\sim_runs\\T087\\restart20",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.821794803",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "prepare_T087_restart20.py (inputs from ref60)",
+      "job": {
+        "id": "T087_restart20",
+        "pid": 46300,
+        "cmd": "cd /d \"D:\\sim_runs\\T087\\restart20\" && mpiexec -n 16 \"D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe\" -restart 8 -dec 16 1",
+        "threads": 16,
+        "commit": "5be84367",
+        "started": "2026-12-12T14:08:31",
+        "dir": "D:\\sim_runs\\T087_restart20"
+      },
+      "run_record": null
+    },
+    "T087 restart40": {
+      "run": "D:\\sim_runs\\T087\\restart40",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "5.821794803",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxgpe2_pr_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "prepare_T087_restart40.py (inputs from ref60)",
+      "job": {
+        "id": "T087_restart40",
+        "pid": 32140,
+        "cmd": "cd /d \"D:\\sim_runs\\T087\\restart40\" && mpiexec -n 16 \"D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe\" -restart 16 -dec 16 1",
+        "threads": 16,
+        "commit": "5be84367",
+        "started": "2026-12-12T14:15:00",
+        "dir": "D:\\sim_runs\\T087_restart40"
+      },
+      "run_record": null
+    },
+    "T060 high_x4_G0wr": {
+      "run": "D:\\sim_runs\\T060\\high_x4_G0wr\\it2",
+      "sha256": "2a21dc66c9e8a6565a6a725c317bd94a177a78510b006a96838714bea43a45f8",
+      "max_height_um": 160.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "4.789533757",
+        "CROWN_TB": "0"
+      },
+      "crater_present": false,
+      "case": "v1rsx_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsx_high.yaml",
+      "crater_collimation": true,
+      "staging": "python -m lipsim.batch (T060 x4/xc4/xg4 batch job records)",
+      "job": null,
+      "run_record": null
+    },
+    "T060 high_xc4_G0wr": {
+      "run": "D:\\sim_runs\\T060\\high_xc4_G0wr\\it2",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "4.789533757",
+        "CROWN_TB": "0"
+      },
+      "crater_present": false,
+      "case": "v1rsxc_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxc_high.yaml",
+      "crater_collimation": "crater_only",
+      "staging": "python -m lipsim.batch (T060 x4/xc4/xg4 batch job records)",
+      "job": null,
+      "run_record": null
+    },
+    "T060 high_xg4_G0wr": {
+      "run": "D:\\sim_runs\\T060\\high_xg4_G0wr\\it2",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "4.789533757",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxg_high",
+      "case_path": "D:\\sim_tools\\T078_fix_91561\\configs\\cases\\v1rsxg_high.yaml",
+      "crater_collimation": "growing",
+      "staging": "python -m lipsim.batch (T060 x4/xc4/xg4 batch job records)",
+      "job": null,
+      "run_record": null
+    },
+    "T120 it0": {
+      "run": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it0",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "3.700268639",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_low",
+      "case_path": null,
+      "crater_collimation": "growing",
+      "staging": "stage_b.py",
+      "job": null,
+      "run_record": {
+        "dir": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it0",
+        "returncode": 0,
+        "procs": 16,
+        "abs_diff_pct": -55.113115788318055,
+        "total_source_mass_kg": 1.939635370987598e-12,
+        "ini_sha256": "32bf2d53d692902d5767847df890ca65d902193c654f8eb51e8e602e81ee7c90"
+      }
+    },
+    "T120 it1_a050": {
+      "run": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it1_a050",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "3.068552169",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_low",
+      "case_path": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it1_a050\\case.yaml",
+      "crater_collimation": "growing",
+      "staging": "it1_a050.py",
+      "job": null,
+      "run_record": {
+        "dir": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it1_a050",
+        "returncode": 0,
+        "procs": 16,
+        "abs_diff_pct": 3.152978104245019,
+        "total_source_mass_kg": 4.362958160240487e-13,
+        "solver_E_targ_abs_J": 1.9919591127e-05,
+        "target_budget_abs_J": 1.931072809829061e-05,
+        "ini_sha256": "b478cacd10497836e88e3de5f473471be83f27cdbcbb99d5199b0237b24fd850"
+      }
+    },
+    "T120 it2_a025": {
+      "run": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it2_a025",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "3.230136863",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_low",
+      "case_path": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it2_a025\\case.yaml",
+      "crater_collimation": "growing",
+      "staging": "it2_a025.py",
+      "job": null,
+      "run_record": {
+        "dir": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it2_a025",
+        "returncode": 0,
+        "procs": 16,
+        "ini_sha256": "0d53f71dac3232b80428920f264e32185b6fa5d121dee36386f83d007acbf06b",
+        "abs_diff_pct": 5.873818591324609,
+        "total_source_mass_kg": 3.491989519513307e-13,
+        "solver_E_targ_abs_J": 2.0936295507e-05,
+        "target_budget_abs_J": 1.9774761868006848e-05
+      }
+    },
+    "T120 it2_a050": {
+      "run": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it2_a050",
+      "sha256": "ad8569955a0869fb7b46a79ab58c3fe00e1c8bddb097882c2f62962c674088cf",
+      "max_height_um": 0.0,
+      "flags": {
+        "CROWN_ON": "1",
+        "CROWN_W": "3.29533927",
+        "CROWN_TB": "0"
+      },
+      "crater_present": true,
+      "case": "v1rsxgpe2_pr_low",
+      "case_path": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it2_a050\\case.yaml",
+      "crater_collimation": "growing",
+      "staging": "it2_a050_retry.py",
+      "job": null,
+      "run_record": {
+        "dir": "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it2_a050",
+        "returncode": 0,
+        "procs": 16,
+        "ini_sha256": "5f2e19bf826f5e0a9dc7174387207d9b4fe683b3c3572f2f94acf795c163cb05",
+        "abs_diff_pct": 6.762346649794804,
+        "total_source_mass_kg": 3.3021567142631587e-13,
+        "solver_E_targ_abs_J": 2.1407781823e-05,
+        "target_budget_abs_J": 2.0051808989570525e-05
+      }
+    }
+  },
+  "eps_wall_evidence": [
+    {
+      "dump": 13,
+      "time_ns": 32.49905,
+      "crown_height_um": 1.1247624999999992,
+      "crater_depth_um": 0.8535031074999999,
+      "crater_radius_um": 7.17391,
+      "extension_cells": 10,
+      "cold_rest_cells": 10,
+      "examples": [
+        [
+          7.75,
+          1.625,
+          293.15
+        ],
+        [
+          7.25,
+          1.875,
+          293.15
+        ],
+        [
+          7.75,
+          1.875,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 14,
+      "time_ns": 34.99917,
+      "crown_height_um": 1.7497924999999999,
+      "crater_depth_um": 1.03571028075,
+      "crater_radius_um": 7.17391,
+      "extension_cells": 14,
+      "cold_rest_cells": 14,
+      "examples": [
+        [
+          7.75,
+          2.375,
+          293.15
+        ],
+        [
+          7.25,
+          2.625,
+          293.15
+        ],
+        [
+          7.75,
+          2.625,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 15,
+      "time_ns": 37.49898,
+      "crown_height_um": 2.3747450000000008,
+      "crater_depth_um": 1.07564,
+      "crater_radius_um": 8.36956,
+      "extension_cells": 20,
+      "cold_rest_cells": 20,
+      "examples": [
+        [
+          9.25,
+          3.125,
+          293.15
+        ],
+        [
+          8.75,
+          3.375,
+          293.15
+        ],
+        [
+          9.25,
+          3.375,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 16,
+      "time_ns": 39.99963,
+      "crown_height_um": 2.999907500000001,
+      "crater_depth_um": 1.1108374122500004,
+      "crater_radius_um": 8.36956,
+      "extension_cells": 24,
+      "cold_rest_cells": 24,
+      "examples": [
+        [
+          9.25,
+          3.625,
+          293.15
+        ],
+        [
+          8.75,
+          3.875,
+          293.15
+        ],
+        [
+          9.25,
+          3.875,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 17,
+      "time_ns": 42.49914,
+      "crown_height_um": 3.6247849999999993,
+      "crater_depth_um": 1.265022215,
+      "crater_radius_um": 8.36956,
+      "extension_cells": 30,
+      "cold_rest_cells": 30,
+      "examples": [
+        [
+          9.25,
+          4.625,
+          293.15
+        ],
+        [
+          8.75,
+          4.875,
+          293.15
+        ],
+        [
+          9.25,
+          4.875,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 18,
+      "time_ns": 44.99907,
+      "crown_height_um": 4.249767500000001,
+      "crater_depth_um": 1.4112150785000002,
+      "crater_radius_um": 8.36956,
+      "extension_cells": 51,
+      "cold_rest_cells": 51,
+      "examples": [
+        [
+          8.75,
+          5.625,
+          293.15
+        ],
+        [
+          9.25,
+          5.625,
+          293.15
+        ],
+        [
+          9.75,
+          5.625,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 19,
+      "time_ns": 47.49895,
+      "crown_height_um": 4.8747375,
+      "crater_depth_um": 1.45544,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 57,
+      "cold_rest_cells": 57,
+      "examples": [
+        [
+          9.75,
+          6.125,
+          293.15
+        ],
+        [
+          10.25,
+          6.125,
+          293.15
+        ],
+        [
+          10.75,
+          6.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 20,
+      "time_ns": 49.99996,
+      "crown_height_um": 5.066665333333334,
+      "crater_depth_um": 1.45544,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 60,
+      "cold_rest_cells": 60,
+      "examples": [
+        [
+          9.75,
+          6.375,
+          293.15
+        ],
+        [
+          10.25,
+          6.375,
+          293.15
+        ],
+        [
+          10.75,
+          6.375,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 21,
+      "time_ns": 52.49986,
+      "crown_height_um": 5.149995333333333,
+      "crater_depth_um": 1.5073996965,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 63,
+      "cold_rest_cells": 63,
+      "examples": [
+        [
+          9.75,
+          6.625,
+          293.15
+        ],
+        [
+          10.25,
+          6.625,
+          293.15
+        ],
+        [
+          10.75,
+          6.625,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 22,
+      "time_ns": 54.99921,
+      "crown_height_um": 5.233307,
+      "crater_depth_um": 1.626788953,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 60,
+      "cold_rest_cells": 60,
+      "examples": [
+        [
+          9.75,
+          6.625,
+          293.15
+        ],
+        [
+          10.25,
+          6.625,
+          293.15
+        ],
+        [
+          10.75,
+          6.625,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 23,
+      "time_ns": 57.49955,
+      "crown_height_um": 5.316651666666667,
+      "crater_depth_um": 1.7552522162499997,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 84,
+      "cold_rest_cells": 84,
+      "examples": [
+        [
+          10.25,
+          6.875,
+          293.15
+        ],
+        [
+          10.75,
+          6.875,
+          293.15
+        ],
+        [
+          11.25,
+          6.875,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 24,
+      "time_ns": 59.99948,
+      "crown_height_um": 5.399982666666666,
+      "crater_depth_um": 1.8647958589999998,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 88,
+      "cold_rest_cells": 88,
+      "examples": [
+        [
+          10.25,
+          7.125,
+          293.15
+        ],
+        [
+          10.75,
+          7.125,
+          293.15
+        ],
+        [
+          11.25,
+          7.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 25,
+      "time_ns": 62.49913,
+      "crown_height_um": 5.483304333333333,
+      "crater_depth_um": 1.9698614987500003,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 88,
+      "cold_rest_cells": 88,
+      "examples": [
+        [
+          10.25,
+          7.375,
+          293.15
+        ],
+        [
+          10.75,
+          7.375,
+          293.15
+        ],
+        [
+          11.25,
+          7.375,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 26,
+      "time_ns": 64.99897,
+      "crown_height_um": 5.566632333333334,
+      "crater_depth_um": 2.0854399207500003,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 92,
+      "cold_rest_cells": 92,
+      "examples": [
+        [
+          10.25,
+          7.625,
+          293.15
+        ],
+        [
+          10.75,
+          7.625,
+          293.15
+        ],
+        [
+          11.25,
+          7.625,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 27,
+      "time_ns": 67.49877,
+      "crown_height_um": 5.649959,
+      "crater_depth_um": 2.1913170577499996,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 110,
+      "cold_rest_cells": 110,
+      "examples": [
+        [
+          10.75,
+          7.625,
+          293.15
+        ],
+        [
+          11.25,
+          7.625,
+          293.15
+        ],
+        [
+          11.75,
+          7.625,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 28,
+      "time_ns": 69.99979,
+      "crown_height_um": 5.733326333333333,
+      "crater_depth_um": 2.28145661375,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 115,
+      "cold_rest_cells": 115,
+      "examples": [
+        [
+          10.75,
+          7.875,
+          293.15
+        ],
+        [
+          11.25,
+          7.875,
+          293.15
+        ],
+        [
+          11.75,
+          7.875,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 29,
+      "time_ns": 72.49928,
+      "crown_height_um": 5.816642666666667,
+      "crater_depth_um": 2.386490124,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 115,
+      "cold_rest_cells": 115,
+      "examples": [
+        [
+          10.75,
+          8.125,
+          293.15
+        ],
+        [
+          11.25,
+          8.125,
+          293.15
+        ],
+        [
+          11.75,
+          8.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 30,
+      "time_ns": 74.99926,
+      "crown_height_um": 5.899975333333334,
+      "crater_depth_um": 2.4720323275,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 115,
+      "cold_rest_cells": 115,
+      "examples": [
+        [
+          10.75,
+          8.125,
+          293.15
+        ],
+        [
+          11.25,
+          8.125,
+          293.15
+        ],
+        [
+          11.75,
+          8.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 31,
+      "time_ns": 77.4995,
+      "crown_height_um": 5.983316666666667,
+      "crater_depth_um": 2.5663297125,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 120,
+      "cold_rest_cells": 120,
+      "examples": [
+        [
+          10.75,
+          8.375,
+          293.15
+        ],
+        [
+          11.25,
+          8.375,
+          293.15
+        ],
+        [
+          11.75,
+          8.375,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 32,
+      "time_ns": 79.99944,
+      "crown_height_um": 6.0499860000000005,
+      "crater_depth_um": 2.6512,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 120,
+      "cold_rest_cells": 120,
+      "examples": [
+        [
+          10.75,
+          8.625,
+          293.15
+        ],
+        [
+          11.25,
+          8.625,
+          293.15
+        ],
+        [
+          11.75,
+          8.625,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 33,
+      "time_ns": 82.49859,
+      "crown_height_um": 6.11246475,
+      "crater_depth_um": 2.74074,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 144,
+      "cold_rest_cells": 144,
+      "examples": [
+        [
+          11.25,
+          8.625,
+          293.15
+        ],
+        [
+          11.75,
+          8.625,
+          293.15
+        ],
+        [
+          12.25,
+          8.625,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 34,
+      "time_ns": 84.99907,
+      "crown_height_um": 6.17497675,
+      "crater_depth_um": 2.8250734975,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 150,
+      "cold_rest_cells": 150,
+      "examples": [
+        [
+          11.25,
+          8.875,
+          293.15
+        ],
+        [
+          11.75,
+          8.875,
+          293.15
+        ],
+        [
+          12.25,
+          8.875,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 35,
+      "time_ns": 87.49806,
+      "crown_height_um": 6.2374515,
+      "crater_depth_um": 2.8870094095,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 144,
+      "cold_rest_cells": 144,
+      "examples": [
+        [
+          11.25,
+          8.875,
+          293.15
+        ],
+        [
+          11.75,
+          8.875,
+          293.15
+        ],
+        [
+          12.25,
+          8.875,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 36,
+      "time_ns": 89.99835,
+      "crown_height_um": 6.29995875,
+      "crater_depth_um": 2.9646192274999996,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 150,
+      "cold_rest_cells": 150,
+      "examples": [
+        [
+          11.25,
+          9.125,
+          293.15
+        ],
+        [
+          11.75,
+          9.125,
+          293.15
+        ],
+        [
+          12.25,
+          9.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 37,
+      "time_ns": 92.49758,
+      "crown_height_um": 6.3624395,
+      "crater_depth_um": 3.05591,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 156,
+      "cold_rest_cells": 156,
+      "examples": [
+        [
+          11.25,
+          9.375,
+          293.15
+        ],
+        [
+          11.75,
+          9.375,
+          293.15
+        ],
+        [
+          12.25,
+          9.375,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 38,
+      "time_ns": 94.99851,
+      "crown_height_um": 6.42496275,
+      "crater_depth_um": 3.13198253175,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 150,
+      "cold_rest_cells": 150,
+      "examples": [
+        [
+          11.25,
+          9.375,
+          293.15
+        ],
+        [
+          11.75,
+          9.375,
+          293.15
+        ],
+        [
+          12.25,
+          9.375,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 39,
+      "time_ns": 97.49641,
+      "crown_height_um": 6.48741025,
+      "crater_depth_um": 3.192846707,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 182,
+      "cold_rest_cells": 182,
+      "examples": [
+        [
+          11.75,
+          9.625,
+          293.15
+        ],
+        [
+          12.25,
+          9.625,
+          293.15
+        ],
+        [
+          12.75,
+          9.625,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 40,
+      "time_ns": 99.99923,
+      "crown_height_um": 6.54998075,
+      "crater_depth_um": 3.2622759852499996,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 182,
+      "cold_rest_cells": 182,
+      "examples": [
+        [
+          11.75,
+          9.625,
+          293.15000000000055
+        ],
+        [
+          12.25,
+          9.625,
+          293.15000000000055
+        ],
+        [
+          12.75,
+          9.625,
+          293.15000000000055
+        ]
+      ]
+    },
+    {
+      "dump": 41,
+      "time_ns": 102.4972,
+      "crown_height_um": 6.61243,
+      "crater_depth_um": 3.3139024,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 189,
+      "cold_rest_cells": 189,
+      "examples": [
+        [
+          11.75,
+          9.875,
+          293.15
+        ],
+        [
+          12.25,
+          9.875,
+          293.15
+        ],
+        [
+          12.75,
+          9.875,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 42,
+      "time_ns": 104.9944,
+      "crown_height_um": 6.67486,
+      "crater_depth_um": 3.37018,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 189,
+      "cold_rest_cells": 189,
+      "examples": [
+        [
+          11.75,
+          9.875,
+          293.15000000000055
+        ],
+        [
+          12.25,
+          9.875,
+          293.15000000000055
+        ],
+        [
+          12.75,
+          9.875,
+          293.15000000000055
+        ]
+      ]
+    },
+    {
+      "dump": 43,
+      "time_ns": 107.4942,
+      "crown_height_um": 6.737355,
+      "crater_depth_um": 3.44422,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 189,
+      "cold_rest_cells": 189,
+      "examples": [
+        [
+          11.75,
+          10.125,
+          293.15
+        ],
+        [
+          12.25,
+          10.125,
+          293.15
+        ],
+        [
+          12.75,
+          10.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 44,
+      "time_ns": 109.9976,
+      "crown_height_um": 6.79994,
+      "crater_depth_um": 3.4898881,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 189,
+      "cold_rest_cells": 189,
+      "examples": [
+        [
+          11.75,
+          10.125,
+          293.15
+        ],
+        [
+          12.25,
+          10.125,
+          293.15
+        ],
+        [
+          12.75,
+          10.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 45,
+      "time_ns": 112.49,
+      "crown_height_um": 6.8622499999999995,
+      "crater_depth_um": 3.55754,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 196,
+      "cold_rest_cells": 196,
+      "examples": [
+        [
+          11.75,
+          10.375,
+          293.15000000000055
+        ],
+        [
+          12.25,
+          10.375,
+          293.15000000000055
+        ],
+        [
+          12.75,
+          10.375,
+          293.15000000000055
+        ]
+      ]
+    },
+    {
+      "dump": 46,
+      "time_ns": 114.9998,
+      "crown_height_um": 6.924995,
+      "crater_depth_um": 3.60464,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 196,
+      "cold_rest_cells": 196,
+      "examples": [
+        [
+          11.75,
+          10.375,
+          293.15000000000055
+        ],
+        [
+          12.25,
+          10.375,
+          293.15000000000055
+        ],
+        [
+          12.75,
+          10.375,
+          293.15000000000055
+        ]
+      ]
+    },
+    {
+      "dump": 47,
+      "time_ns": 117.4874,
+      "crown_height_um": 6.987185,
+      "crater_depth_um": 3.65774,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 196,
+      "cold_rest_cells": 196,
+      "examples": [
+        [
+          11.75,
+          10.625,
+          293.15
+        ],
+        [
+          12.25,
+          10.625,
+          293.15
+        ],
+        [
+          12.75,
+          10.625,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 48,
+      "time_ns": 119.9887,
+      "crown_height_um": 7.745762499999998,
+      "crater_depth_um": 3.7026209475,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 248,
+      "cold_rest_cells": 248,
+      "examples": [
+        [
+          12.25,
+          11.375,
+          293.15
+        ],
+        [
+          12.75,
+          11.375,
+          293.15
+        ],
+        [
+          13.25,
+          11.375,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 49,
+      "time_ns": 122.4968,
+      "crown_height_um": 8.686299999999997,
+      "crater_depth_um": 3.77747,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 280,
+      "cold_rest_cells": 280,
+      "examples": [
+        [
+          12.25,
+          12.375,
+          293.15
+        ],
+        [
+          12.75,
+          12.375,
+          293.15
+        ],
+        [
+          13.25,
+          12.375,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 50,
+      "time_ns": 124.9934,
+      "crown_height_um": 9.622524999999998,
+      "crater_depth_um": 3.77747,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 312,
+      "cold_rest_cells": 312,
+      "examples": [
+        [
+          12.25,
+          13.375,
+          293.15
+        ],
+        [
+          12.75,
+          13.375,
+          293.15
+        ],
+        [
+          13.25,
+          13.375,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 51,
+      "time_ns": 127.4892,
+      "crown_height_um": 10.558449999999999,
+      "crater_depth_um": 3.82723427,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 344,
+      "cold_rest_cells": 344,
+      "examples": [
+        [
+          12.25,
+          14.375,
+          293.15000000000055
+        ],
+        [
+          12.75,
+          14.375,
+          293.15000000000055
+        ],
+        [
+          13.25,
+          14.375,
+          293.15000000000055
+        ]
+      ]
+    },
+    {
+      "dump": 52,
+      "time_ns": 129.9914,
+      "crown_height_um": 11.496775,
+      "crater_depth_um": 3.9008,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 368,
+      "cold_rest_cells": 368,
+      "examples": [
+        [
+          12.25,
+          15.375,
+          293.15
+        ],
+        [
+          12.75,
+          15.375,
+          293.15
+        ],
+        [
+          13.25,
+          15.375,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 53,
+      "time_ns": 132.4897,
+      "crown_height_um": 12.4336375,
+      "crater_depth_um": 3.91116,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 392,
+      "cold_rest_cells": 392,
+      "examples": [
+        [
+          12.25,
+          16.125,
+          293.15
+        ],
+        [
+          12.75,
+          16.125,
+          293.15
+        ],
+        [
+          13.25,
+          16.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 54,
+      "time_ns": 134.9887,
+      "crown_height_um": 13.370762499999998,
+      "crater_depth_um": 3.9693405099999994,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 424,
+      "cold_rest_cells": 424,
+      "examples": [
+        [
+          12.25,
+          17.125,
+          293.15
+        ],
+        [
+          12.75,
+          17.125,
+          293.15
+        ],
+        [
+          13.25,
+          17.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 55,
+      "time_ns": 137.4888,
+      "crown_height_um": 14.3083,
+      "crater_depth_um": 4.01029,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 456,
+      "cold_rest_cells": 456,
+      "examples": [
+        [
+          12.25,
+          18.125,
+          293.15
+        ],
+        [
+          12.75,
+          18.125,
+          293.15
+        ],
+        [
+          13.25,
+          18.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 56,
+      "time_ns": 139.9944,
+      "crown_height_um": 15.247900000000005,
+      "crater_depth_um": 4.0260576200000004,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 488,
+      "cold_rest_cells": 488,
+      "examples": [
+        [
+          12.25,
+          19.125,
+          293.15
+        ],
+        [
+          12.75,
+          19.125,
+          293.15
+        ],
+        [
+          13.25,
+          19.125,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 57,
+      "time_ns": 142.4908,
+      "crown_height_um": 16.184050000000003,
+      "crater_depth_um": 4.063911480000001,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 512,
+      "cold_rest_cells": 512,
+      "examples": [
+        [
+          12.25,
+          19.875,
+          293.15
+        ],
+        [
+          12.75,
+          19.875,
+          293.15
+        ],
+        [
+          13.25,
+          19.875,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 58,
+      "time_ns": 144.9981,
+      "crown_height_um": 17.124287499999998,
+      "crater_depth_um": 4.1175761825,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 520,
+      "cold_rest_cells": 520,
+      "examples": [
+        [
+          12.25,
+          20.5,
+          293.15
+        ],
+        [
+          12.75,
+          20.5,
+          293.15
+        ],
+        [
+          13.25,
+          20.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 59,
+      "time_ns": 147.4945,
+      "crown_height_um": 18.060437499999995,
+      "crater_depth_um": 4.13938,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 520,
+      "cold_rest_cells": 520,
+      "examples": [
+        [
+          12.25,
+          21.5,
+          293.15
+        ],
+        [
+          12.75,
+          21.5,
+          293.15
+        ],
+        [
+          13.25,
+          21.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 60,
+      "time_ns": 149.986,
+      "crown_height_um": 18.994749999999996,
+      "crater_depth_um": 4.15442,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 528,
+      "cold_rest_cells": 528,
+      "examples": [
+        [
+          12.25,
+          22.5,
+          293.15
+        ],
+        [
+          12.75,
+          22.5,
+          293.15
+        ],
+        [
+          13.25,
+          22.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 61,
+      "time_ns": 152.4972,
+      "crown_height_um": 19.936449999999997,
+      "crater_depth_um": 4.175915519999999,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 536,
+      "cold_rest_cells": 536,
+      "examples": [
+        [
+          12.25,
+          23.5,
+          293.15
+        ],
+        [
+          12.75,
+          23.5,
+          293.15
+        ],
+        [
+          13.25,
+          23.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 62,
+      "time_ns": 154.9898,
+      "crown_height_um": 20.871175,
+      "crater_depth_um": 4.25602,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 612,
+      "cold_rest_cells": 612,
+      "examples": [
+        [
+          12.75,
+          24.5,
+          293.15
+        ],
+        [
+          13.25,
+          24.5,
+          293.15
+        ],
+        [
+          13.75,
+          24.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 63,
+      "time_ns": 157.4905,
+      "crown_height_um": 21.8089375,
+      "crater_depth_um": 4.27152,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 621,
+      "cold_rest_cells": 621,
+      "examples": [
+        [
+          12.75,
+          25.5,
+          293.15
+        ],
+        [
+          13.25,
+          25.5,
+          293.15
+        ],
+        [
+          13.75,
+          25.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 64,
+      "time_ns": 159.9882,
+      "crown_height_um": 21.90059,
+      "crater_depth_um": 4.29099,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 621,
+      "cold_rest_cells": 621,
+      "examples": [
+        [
+          12.75,
+          25.5,
+          293.15
+        ],
+        [
+          13.25,
+          25.5,
+          293.15
+        ],
+        [
+          13.75,
+          25.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 65,
+      "time_ns": 162.4886,
+      "crown_height_um": 21.775570000000002,
+      "crater_depth_um": 4.30266,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 621,
+      "cold_rest_cells": 621,
+      "examples": [
+        [
+          12.75,
+          25.5,
+          293.15
+        ],
+        [
+          13.25,
+          25.5,
+          293.15
+        ],
+        [
+          13.75,
+          25.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 66,
+      "time_ns": 164.9922,
+      "crown_height_um": 21.65039,
+      "crater_depth_um": 4.33136,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 621,
+      "cold_rest_cells": 621,
+      "examples": [
+        [
+          12.75,
+          25.5,
+          293.15
+        ],
+        [
+          13.25,
+          25.5,
+          293.15
+        ],
+        [
+          13.75,
+          25.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 67,
+      "time_ns": 167.4898,
+      "crown_height_um": 21.52551,
+      "crater_depth_um": 4.3696,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 621,
+      "cold_rest_cells": 621,
+      "examples": [
+        [
+          12.75,
+          25.5,
+          293.15
+        ],
+        [
+          13.25,
+          25.5,
+          293.15
+        ],
+        [
+          13.75,
+          25.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 68,
+      "time_ns": 169.9996,
+      "crown_height_um": 21.40002,
+      "crater_depth_um": 4.3896399399999995,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 612,
+      "cold_rest_cells": 612,
+      "examples": [
+        [
+          12.75,
+          25.5,
+          293.15
+        ],
+        [
+          13.25,
+          25.5,
+          293.15
+        ],
+        [
+          13.75,
+          25.5,
+          293.15
+        ]
+      ]
+    },
+    {
+      "dump": 69,
+      "time_ns": 172.4882,
+      "crown_height_um": 21.27559,
+      "crater_depth_um": 4.43002,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 612,
+      "cold_rest_cells": 612,
+      "examples": [
+        [
+          12.75,
+          25.5,
+          293.15000000000055
+        ],
+        [
+          13.25,
+          25.5,
+          293.15000000000055
+        ],
+        [
+          13.75,
+          25.5,
+          293.15000000000055
+        ]
+      ]
+    },
+    {
+      "dump": 70,
+      "time_ns": 174.9992,
+      "crown_height_um": 21.15004,
+      "crater_depth_um": 4.43002,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 612,
+      "cold_rest_cells": 612,
+      "examples": [
+        [
+          12.75,
+          25.5,
+          293.15000000000055
+        ],
+        [
+          13.25,
+          25.5,
+          293.15000000000055
+        ],
+        [
+          13.75,
+          25.5,
+          293.15000000000055
+        ]
+      ]
+    },
+    {
+      "dump": 71,
+      "time_ns": 177.4932,
+      "crown_height_um": 21.02534,
+      "crater_depth_um": 4.44646,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 603,
+      "cold_rest_cells": 603,
+      "examples": [
+        [
+          12.75,
+          24.5,
+          293.15000000000055
+        ],
+        [
+          13.25,
+          24.5,
+          293.15000000000055
+        ],
+        [
+          13.75,
+          24.5,
+          293.15000000000055
+        ]
+      ]
+    },
+    {
+      "dump": 72,
+      "time_ns": 179.9929,
+      "crown_height_um": 23.059329999999992,
+      "crater_depth_um": 4.49315,
+      "crater_radius_um": 9.56522,
+      "extension_cells": 630,
+      "cold_rest_cells": 630,
+      "examples": [
+        [
+          12.75,
+          27.5,
+          293.15000000000055
+        ],
+        [
+          13.25,
+          27.5,
+          293.15000000000055
+        ],
+        [
+          13.75,
+          27.5,
+          293.15000000000055
+        ]
+      ]
+    }
+  ]
+}

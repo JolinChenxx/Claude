@@ -1,0 +1,27 @@
+--- H1/lip_glue.c
++++ fixture/lip_glue.c
+@@ -132,6 +132,15 @@
+   const char *reason = lip_floor_pvte_status(&trace->floor,state,temperature,internal,&quality);
+   trace->pending_endpoint += quality > 0;
+   trace->pending_range += quality < 0;
++  return reason;
++}
++
++static const char *pair_retry_validate(void *context, const LipFloorState *state,
++                                       double *temperature, double *internal)
++{
++  static unsigned int calls;
++  const char *reason = lip_floor_trace_validate(context,state,temperature,internal);
++  if (!reason && ++calls == 3) return "pair fixture forced second Euler rejection";
+   return reason;
+ }
+ 
+@@ -1703,6 +1712,8 @@
+         floor->surface_temperature = isfinite(surface) ? fmax(g_inputParam[T_AMB],surface) : surface;
+         LipFloorProblem problem = {&trace,dt_SI,ql,lip_floor_trace_validate,lip_floor_pvte_rates,
+                                    lip_floor_record,trace.detailed ? lip_floor_record_pair : NULL,NULL};
++        if (prank==0 && g_stepNumber==0 && trace.ig==9 && j==JBEG)
++          problem.validate = pair_retry_validate;
+         LipFloorResult result;
+         source_failure = lip_floor_integrate(&problem,&state,&result);
+         if (source_failure) goto source_checked;

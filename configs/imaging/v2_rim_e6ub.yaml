@@ -1,0 +1,18 @@
+# Imaging scenarios v2r + E6 Phase A bound (PREREG 2026-12-05 'E6 Phase A'): identical to v2_rim.yaml except that the
+# lower levels of the band-b Cu I lines (E_l > 0: 510.555 nm 2D5/2, 515.324/521.820 nm 4p 2P) are set to the
+# statistical-weight upper bound n_l = g_l n/Q (upper levels LTE). Diagnostic bound; never adoptable.
+filters: '@filter_scenarios_nm'
+defocus_um: '@defocus_um_scenarios'
+t_ref: '@t_ref_norm'
+series:
+  high: {um_per_px: '@um_per_px_S4', frames: data/exp/meta.yaml}
+  low:  {um_per_px: '@um_per_px_S3', frames: data/exp/meta.yaml}
+numerics:
+  r_bin_um: 5.0
+  r_max_um: 700.0
+  workers: 1
+  self_absorption: [false, true]
+  transfer_grid: native
+  stark: true
+  rim_occlusion: {spatter_csv: data/exp/paper/spatter_top_fig4e1.csv, crater_depth_key: melt_depth_mean_m}
+  lower_ub: [[Cu, 0]]

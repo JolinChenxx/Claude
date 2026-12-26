@@ -1,0 +1,13 @@
+synthetic_0_0_16 MPI PID=59436 projected=76.41
+synthetic_0_0_16 exit=0
+synthetic_0_20_16 MPI PID=34980 projected=73.63
+synthetic_0_20_16 exit=0
+synthetic_1_0_16 MPI PID=63012 projected=75.30
+synthetic_1_0_16 exit=0
+synthetic_1_20_16 MPI PID=8828 projected=76.08
+synthetic_1_20_16 exit=0
+synthetic_0_0_16: keys=72 duplicate=72 relative=0
+synthetic_0_20_16: keys=72 duplicate=72 relative=0
+synthetic_1_0_16: keys=72 duplicate=72 relative=0
+synthetic_1_20_16: keys=72 duplicate=72 relative=0
+PASS all four 16-rank synthetic cases

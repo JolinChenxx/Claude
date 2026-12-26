@@ -1,0 +1,32 @@
+{
+  "run": "D:\\sim_runs\\SYNC_1223\\with_alpha\\S3W_hi_syncwall_1830",
+  "mode": "live",
+  "pass": true,
+  "items": {
+    "1": {
+      "pass": true,
+      "build": "f7a530dd",
+      "exe_sha256": "1cbfffe66c55cdd3e7993c2681ea06fce9971baa9243346b293a5d09cdcbd1bf",
+      "ended": "[WinError 10054] \u8fdc\u7a0b\u4e3b\u673a\u5f3a\u8feb\u5173\u95ed\u4e86\u4e00\u4e2a\u73b0\u6709\u7684\u8fde\u63a5\u3002",
+      "rank_placement_options": false
+    },
+    "2": {
+      "pass": true,
+      "ranks_done": 16,
+      "pluto_rc": 0,
+      "journal_bytes": 1477527508
+    },
+    "4": {
+      "pass": true,
+      "advances": 64000,
+      "served_rows": 64001,
+      "acknowledged_FINAL": 1,
+      "terminal_step": 89356,
+      "last_exchange_ns": 800.0000000000002
+    },
+    "3": {
+      "pass": null,
+      "reason": "not applicable"
+    }
+  }
+}

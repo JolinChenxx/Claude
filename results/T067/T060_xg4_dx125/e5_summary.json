@@ -1,0 +1,18 @@
+{
+  "declared": "PREREG_v0 E5 (ed22594b)",
+  "run_dir": "D:\\sim_runs\\T060\\high_xg4_G0wr\\it2",
+  "packets": 400000,
+  "dx_um": 1.25,
+  "alpha3_scale": 1.0,
+  "seed": 1,
+  "beam_w_um": 11.0,
+  "ub": {
+    "tau_max_40_100": 0.0009044601331538654,
+    "dz_abs_max_40_100_um": 0.1832145003184893,
+    "Keff_max_near100_40_100": 9733.909455786357,
+    "closure_worst": 1.9984014443252818e-15,
+    "E_heat_near100_40_100_J": 0.00021574963920545723,
+    "E_th_near100_at_100ns_J": 2.3593615622035424e-05
+  },
+  "gate": "EXCLUDED at physical magnitude"
+}

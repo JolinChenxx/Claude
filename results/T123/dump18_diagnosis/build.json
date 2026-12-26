@@ -1,0 +1,8 @@
+{
+  "pid": 14808,
+  "parent_sha256": "363d443afc654950ff396bac837d12f25531c019c454a60f9f31181cb3ffec0a",
+  "exe_sha256": "62505449a91d2a923588bd1f48be2c45e60f3417fee98b0a16419461c24b2f85",
+  "mappers_sha256": "7e44e3b60cba7e7cb49f2a063672d589fa578946cf357ce28b9bd9db0dd9eeed",
+  "parent_mappers_sha256": "7e44e3b60cba7e7cb49f2a063672d589fa578946cf357ce28b9bd9db0dd9eeed",
+  "observer_sha256": "56f9802a9dfb2bdae1c856cafbd0cc909d3a3d93909e7f8c99f9c439d1fe8060"
+}

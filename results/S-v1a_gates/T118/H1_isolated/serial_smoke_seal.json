@@ -1,0 +1,15 @@
+{
+  "sha256": "3dd2a3a0d82be3903e5f40eb87e2ced4dae0b03897642abb2ff9097ca7c2dc51",
+  "files": {
+    "replay_0.bin": {
+      "bytes": 1468,
+      "sha256": "19ead51ddd171617965ece5ac1ff808eb158b536713528fffdf99f316147d084",
+      "records": 32
+    },
+    "replay_0.inputs": {
+      "bytes": 8,
+      "sha256": "abe0dfa086cb8bd0a120762808b69cd7dec44ed826602e51d4c6df968851ce29",
+      "records": 32
+    }
+  }
+}

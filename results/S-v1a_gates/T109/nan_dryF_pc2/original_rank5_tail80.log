@@ -1,0 +1,80 @@
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+> Writing file #1 (dbl) to disk...
+> Writing file #2 (dbl) to disk...
+> Writing file #3 (dbl) to disk...
+> Writing file #4 (dbl) to disk...
+> Writing file #5 (dbl) to disk...
+> Writing file #6 (dbl) to disk...
+> Writing file #7 (dbl) to disk...
+> Writing file #8 (dbl) to disk...
+> Writing file #9 (dbl) to disk...
+> Writing file #10 (dbl) to disk...
+step:1000; t = 2.5045e+001; dt = 1.0798e-003; 3.1 %
+! lip vmax: step 1000 [i,j=3,4] |v|=7.549e-004 m/s vr=7.549e-004 vz=8.617e-006 rho=1.204e+000 T=2.932e+002
+           [Mach = 3.524741, Nrkl = 2]
+step:2000; t = 2.6536e+001; dt = 1.5744e-003; 3.3 %
+! lip vmax: step 2000 [i,j=3,4] |v|=1.069e-003 m/s vr=1.069e-003 vz=1.008e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 2.401734, Nrkl = 2]
+> Writing file #11 (dbl) to disk...
+step:3000; t = 2.7947e+001; dt = 1.4895e-003; 3.5 %
+! lip vmax: step 3000 [i,j=3,4] |v|=1.475e-003 m/s vr=1.475e-003 vz=1.139e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 5.685266, Nrkl = 2]
+step:4000; t = 2.9369e+001; dt = 1.4782e-003; 3.7 %
+! lip vmax: step 4000 [i,j=3,4] |v|=2.027e-003 m/s vr=2.027e-003 vz=1.242e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 8.014652, Nrkl = 3]
+> Writing file #12 (dbl) to disk...
+step:5000; t = 3.0882e+001; dt = 1.9107e-003; 3.9 %
+! lip vmax: step 5000 [i,j=3,4] |v|=2.823e-003 m/s vr=2.823e-003 vz=1.286e-005 rho=1.204e+000 T=2.932e+002
+           [Mach = 7.999621, Nrkl = 4]
+> Writing file #13 (dbl) to disk...
+step:6000; t = 3.2601e+001; dt = 1.7569e-003; 4.1 %
+! lip vmax: step 6000 [i,j=3,3] |v|=1.720e+003 m/s vr=1.720e+003 vz=1.556e+001 rho=3.410e+000 T=2.203e+003
+! lip dt-limit: step 6000 kind 3 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=3.410e+000 T=2.203e+003 rhoe=6.490e+006 q=-3.519e+003 dt_src=5.836e-010 s
+           [Mach = 10.995925, Nrkl = 3]
+step:7000; t = 3.4097e+001; dt = 1.3240e-003; 4.3 %
+! lip vmax: step 7000 [i,j=3,50] |v|=3.948e+003 m/s vr=3.799e+003 vz=1.074e+003 rho=7.870e-001 T=2.139e+004
+           [Mach = 12.962636, Nrkl = 4]
+> Writing file #14 (dbl) to disk...
+step:8000; t = 3.5381e+001; dt = 1.3172e-003; 4.4 %
+! lip vmax: step 8000 [i,j=3,39] |v|=8.058e+003 m/s vr=7.312e+003 vz=3.386e+003 rho=1.844e-001 T=4.961e+004
+           [Mach = 17.997367, Nrkl = 9]
+step:9000; t = 3.6846e+001; dt = 1.8561e-003; 4.6 %
+! lip vmax: step 9000 [i,j=3,38] |v|=7.434e+003 m/s vr=6.376e+003 vz=3.823e+003 rho=5.306e-002 T=5.816e+004
+           [Mach = 30.943884, Nrkl = 20]
+> Writing file #15 (dbl) to disk...
+step:10000; t = 3.8257e+001; dt = 1.4643e-003; 4.8 %
+! lip vmax: step 10000 [i,j=3,62] |v|=1.074e+004 m/s vr=9.587e+003 vz=4.834e+003 rho=4.863e-002 T=7.450e+004
+            [Mach = 26.493934, Nrkl = 7]
+step:11000; t = 3.9507e+001; dt = 1.2994e-003; 4.9 %
+! lip vmax: step 11000 [i,j=3,68] |v|=1.929e+004 m/s vr=1.794e+004 vz=7.089e+003 rho=1.835e-002 T=3.681e+004
+            [Mach = 19.955832, Nrkl = 5]
+> Writing file #16 (dbl) to disk...
+step:12000; t = 4.0775e+001; dt = 1.3319e-003; 5.1 %
+! lip vmax: step 12000 [i,j=3,89] |v|=1.797e+004 m/s vr=1.473e+004 vz=1.030e+004 rho=1.228e-002 T=4.010e+004
+            [Mach = 24.280051, Nrkl = 6]
+step:13000; t = 4.2022e+001; dt = 1.2747e-003; 5.3 %
+! lip vmax: step 13000 [i,j=3,95] |v|=2.121e+004 m/s vr=1.515e+004 vz=1.484e+004 rho=1.632e-002 T=4.114e+004
+            [Mach = 23.337431, Nrkl = 10]
+> Writing file #17 (dbl) to disk...
+step:14000; t = 4.3162e+001; dt = 1.1538e-003; 5.4 %
+! lip vmax: step 14000 [i,j=3,99] |v|=2.248e+004 m/s vr=1.535e+004 vz=1.642e+004 rho=1.633e-002 T=3.924e+004
+            [Mach = 39.272338, Nrkl = 18]
+step:15000; t = 4.4271e+001; dt = 1.1599e-003; 5.5 %
+! lip vmax: step 15000 [i,j=3,101] |v|=2.262e+004 m/s vr=1.486e+004 vz=1.706e+004 rho=1.202e-002 T=4.332e+004
+            [Mach = 44.084226, Nrkl = 21]
+> Writing file #18 (dbl) to disk...
+! PrimToCons(): E = NaN, rhoe = 1.#QOe+000, T = 1.000e+000
+! Abort

@@ -1,0 +1,18 @@
+[
+ {
+  "run": "S5W_lo_syncwall_0020",
+  "item": "drop_m rebuilt / used",
+  "value": 0.9738952131959233,
+  "limit": null,
+  "pass": null,
+  "note": "gated for S1 at 800 ns only"
+ },
+ {
+  "run": "S5W_lo_syncwall_0020",
+  "item": "drop_a0 rebuilt / used",
+  "value": 1.031233313801018,
+  "limit": null,
+  "pass": null,
+  "note": "gated for S1 at 800 ns only"
+ }
+]

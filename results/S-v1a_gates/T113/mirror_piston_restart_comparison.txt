@@ -1,0 +1,6 @@
+1 field_max=0 epoch_max=2.0328790734103208e-20
+2 field_max=0 epoch_max=2.7105054312137611e-20
+3 field_max=0 epoch_max=6.7762635780344027e-20
+4 field_max=0 epoch_max=6.7762635780344027e-20
+5 field_max=0 epoch_max=6.4374503991326826e-20
+6 field_max=0 epoch_max=1.3552527156068805e-19

@@ -1,0 +1,5 @@
+continuous MPI PID=38872 projected=67.83
+continuous exit=0
+split MPI PID=41700 projected=67.78
+split exit=0
+PASS production native split checkpoint 19, step 15260, final 4.515000e+001, identical fields and owner ledgers; epoch max=0

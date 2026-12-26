@@ -1,0 +1,18 @@
+[
+ {
+  "run": "S3W_hi_syncwall_1830",
+  "item": "drop_m rebuilt / used",
+  "value": 1.0201320946298282,
+  "limit": null,
+  "pass": null,
+  "note": "gated for S1 at 800 ns only"
+ },
+ {
+  "run": "S3W_hi_syncwall_1830",
+  "item": "drop_a0 rebuilt / used",
+  "value": 0.9849961450525814,
+  "limit": null,
+  "pass": null,
+  "note": "gated for S1 at 800 ns only"
+ }
+]

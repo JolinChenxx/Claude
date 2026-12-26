@@ -1,0 +1,10 @@
+# T065: v1y pre-ionisation bracket on the T060 growing crater (PREREG 2026-12-03 'pre-ionisation bracket'). K = 3 and 10, G0wr, 800 ns.
+name: T065
+pluto_exe: D:/sim_tools/pluto_lip/build_v1y/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d
+root: D:/sim_runs/T065
+numerics:
+  runs:
+    - {id: high_xgp10_G0wr, case: configs/cases/v1rsxgp10_high.yaml, grid: G0wr, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}
+    - {id: high_xgp3_G0wr, case: configs/cases/v1rsxgp3_high.yaml, grid: G0wr, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}

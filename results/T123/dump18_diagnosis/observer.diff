@@ -1,0 +1,147 @@
+--- v1x9/t123_diag.h
++++ observer/t123_diag.h
+@@ -0,0 +1,20 @@
++
++#ifndef T123_DIAG_H
++#define T123_DIAG_H
++static int t123_window(void) {
++  return g_stepNumber >= 16858 && g_stepNumber <= 16861;
++}
++static int t123_cell(Grid *g, int i, int j) {
++  return t123_window() && g->x[IDIR][i]==8.75 && g->x[JDIR][j]==1.375;
++}
++static FILE *t123_file(void) {
++  static FILE *out;
++  if (!out) {
++    char name[64];
++    snprintf(name,sizeof name,"t123_trace_%d.csv",prank);
++    out=fopen(name,"ab");
++    if (!out) QUIT_PLUTO(1);
++  }
++  return out;
++}
++#endif
+--- v1x9/rkl.c
++++ observer/rkl.c
+@@ -72,6 +72,7 @@
+ */
+ /* /////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#include "t123_diag.h"
+ 
+ #ifndef RKL_ORDER
+  #define RKL_ORDER 2
+@@ -213,10 +214,33 @@
+     for (nv_indx = 0; nv_indx < nvar_rkl; nv_indx++) {
+       nv = var_list[nv_indx];
+       Y_jm1[k][j][i][nv] = Y_jm2[k][j][i][nv] + mu_tilde_j*tau*MY_0[k][j][i][nv];
++      if (t123_cell(grid,i,j) && (nv==ENG || nv==TRC)) {
++        FILE *out=t123_file();
++        fprintf(out,"rkl-first,%ld,%d,%d,%.17g,%.17g,%.17g,%.17g,%.17g\n",
++          g_stepNumber,g_intStage,nv,Y_jm2[k][j][i][nv],mu_tilde_j,tau,MY_0[k][j][i][nv],Y_jm1[k][j][i][nv]);
++        fflush(out);
++      }
++
+     } 
+   }
+  
++
++  DOM_LOOP(k,j,i) if(t123_cell(grid,i,j)) {
++    FILE *out=t123_file();
++    double *U=Y_jm1[k][j][i];
++    fprintf(out,"pre-c2p,%ld,%d,%.17g,%.17g,%u",g_stepNumber,g_intStage,g_time,tau,(unsigned)d->flag[k][j][i]);
++    for(int q=0;q<NVAR;q++) fprintf(out,",%.17g",U[q]);
++    fprintf(out,"\n");fflush(out);
++  }
+   ConsToPrim3D(Y_jm1, d->Vc, d->flag, &box, grid);
++  DOM_LOOP(k,j,i) if(t123_cell(grid,i,j)) {
++    FILE *out=t123_file();
++    fprintf(out,"post-c2p,%ld,%d,%.17g,%.17g,%u",g_stepNumber,g_intStage,g_time,tau,(unsigned)d->flag[k][j][i]);
++    for(int q=0;q<NVAR;q++) fprintf(out,",%.17g",Y_jm1[k][j][i][q]);
++    for(int q=0;q<NVAR;q++) fprintf(out,",%.17g",d->Vc[q][k][j][i]);
++    fprintf(out,"\n");fflush(out);
++  }
++
+   /* s loop */
+   s = 1;
+ #if RKL_ORDER == 1  
+@@ -256,6 +280,14 @@
+ 
+      /* Eq. [15] */
+ 
++
++        if (t123_cell(grid,i,j) && (nv==ENG || nv==TRC)) {
++          FILE *out=t123_file();
++          fprintf(out,"rkl-operands,%ld,%d,%d,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
++            g_stepNumber,g_intStage,nv,Y_jm1[k][j][i][nv],Y_jm2[k][j][i][nv],d->Uc[k][j][i][nv],
++            mu_j,nu_j,mu_tilde_j,gamma_j,tau,MY_jm1[k][j][i][nv],MY_0[k][j][i][nv]);
++          fflush(out);
++        }
+         Y                  = mu_j*Y_jm1[k][j][i][nv] + nu_j*Y_jm2[k][j][i][nv];
+         Y_jm2[k][j][i][nv] = Y_jm1[k][j][i][nv];
+         #if RKL_ORDER == 1 
+@@ -285,7 +317,23 @@
+          the next stage  (or timestep if s == s_RKL)
+      ---------------------------------------------------------- */
+         
+-    ConsToPrim3D(Y_jm1, d->Vc, d->flag, &box, grid);
++  
++  DOM_LOOP(k,j,i) if(t123_cell(grid,i,j)) {
++    FILE *out=t123_file();
++    double *U=Y_jm1[k][j][i];
++    fprintf(out,"pre-c2p,%ld,%d,%.17g,%.17g,%u",g_stepNumber,g_intStage,g_time,tau,(unsigned)d->flag[k][j][i]);
++    for(int q=0;q<NVAR;q++) fprintf(out,",%.17g",U[q]);
++    fprintf(out,"\n");fflush(out);
++  }
++  ConsToPrim3D(Y_jm1, d->Vc, d->flag, &box, grid);
++  DOM_LOOP(k,j,i) if(t123_cell(grid,i,j)) {
++    FILE *out=t123_file();
++    fprintf(out,"post-c2p,%ld,%d,%.17g,%.17g,%u",g_stepNumber,g_intStage,g_time,tau,(unsigned)d->flag[k][j][i]);
++    for(int q=0;q<NVAR;q++) fprintf(out,",%.17g",Y_jm1[k][j][i][q]);
++    for(int q=0;q<NVAR;q++) fprintf(out,",%.17g",d->Vc[q][k][j][i]);
++    fprintf(out,"\n");fflush(out);
++  }
++
+   }/* s loop */
+ 
+   DOM_LOOP (k,j,i) NVAR_LOOP(nv) d->Uc[k][j][i][nv] = Y_jm1[k][j][i][nv];
+--- v1x9/tc_rhs.c
++++ observer/tc_rhs.c
+@@ -14,6 +14,7 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#include "t123_diag.h"
+ 
+ /* ********************************************************************* */
+ void TC_RHS (const Data *d, Data_Arr dU, double *dcoeff,
+@@ -87,6 +88,14 @@
+       #else
+       dtdV = dt/grid->dV[k][j][i];
+       dU[k][j][i][nv] += dtdV*(fA[i] - fA[i-1]);
++      if(t123_cell(grid,i,j) && (nv==ENG || nv==TRC)) {
++        FILE *out=t123_file();
++        fprintf(out,"face-rhs,%ld,%d,%d,%d,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
++          g_stepNumber,g_intStage,g_dir,nv,sweep.tc_flux[i-1][nv],sweep.tc_flux[i][nv],
++          fA[i-1],fA[i],dtdV,dU[k][j][i][nv]);
++        fflush(out);
++      }
++
+       #endif
+     }    
+   } else if (g_dir == JDIR){
+@@ -102,6 +111,14 @@
+       #else
+       dtdV = dt/grid->dV[k][j][i];
+       dU[k][j][i][nv] += dtdV*(fA[j] - fA[j-1]);
++      if(t123_cell(grid,i,j) && (nv==ENG || nv==TRC)) {
++        FILE *out=t123_file();
++        fprintf(out,"face-rhs,%ld,%d,%d,%d,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
++          g_stepNumber,g_intStage,g_dir,nv,sweep.tc_flux[j-1][nv],sweep.tc_flux[j][nv],
++          fA[j-1],fA[j],dtdV,dU[k][j][i][nv]);
++        fflush(out);
++      }
++
+       #endif
+     }    
+   } else if (g_dir == KDIR){

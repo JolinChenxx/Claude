@@ -1,0 +1,12 @@
+clean 188 0.0 1e-12
+retry 188 0.0 1e-12
+nonprogress transaction_terminal.csv ['terminal', 'source time cannot advance', '1', '1', '1', '1', '1']
+nonprogress g_audit_0.csv ['0', '0', '0', '0', '3', '3', '0', 'G-6C', 'terminal', 'source time cannot advance', '1.2039140369171972', '0', '0', '0', '0.25244578479220525', '0', '0']
+nonprogress floor_audit_0.csv ['0', '0', '0', '3', '3', 'terminal', 'source time cannot advance', '2.4999999999999999e-013', '0', '0', '1.2039140369171972', '0', '0', '0', '252445.78479220526', '293.14999999999998', '252445.78479220526', '0', '1.3142025316609943e-071', '0', '0']
+exhaust transaction_terminal.csv ['terminal', 'source retries exhausted', '1', '1', '1', '1', '1']
+exhaust g_audit_0.csv ['0', '0', '0', '0', '3', '3', '0', 'G-6C', 'terminal', 'source retries exhausted', '1.2039140369171972', '0', '0', '0', '0.25244578479220525', '0', '0']
+exhaust floor_audit_0.csv ['0', '0', '0', '3', '3', 'terminal', 'source retries exhausted', '2.4999999999999999e-013', '9.7656249999999998e-016', '0', '1.2039140369171972', '0', '0', '0', '252445.78479220526', '293.14999999999998', '252445.78479220526', '0', '1.3142025316609943e-071', '0', '0', '0', '0', '1.2834009098251897e-086', '0', '0', '0', '0', '0', '0']
+invalid transaction_terminal.csv ['terminal', 'inadmissible source entry primitive', '1', '1', '1', '1', '1']
+invalid g_audit_0.csv ['0', '0', '0', '0', '3', '3', '0', 'G-6C-entry', 'terminal', 'inadmissible source entry primitive', '1.2039140369171972', '0', '0', '0', '1.0000000000000001e-030', '0', '0']
+coverage transaction_terminal.csv ['terminal', 'incomplete replay interval', '1', '1', '1', '1', '1']
+coverage g_audit_0.csv ['0', '0', '0', '0', '3', '3', '0', 'G-6C-entry', 'terminal', 'incomplete replay interval', '0', '0', '0', '0', '0', '0', '0']

@@ -1,0 +1,58 @@
+{
+  "baseline_commit": "5f1d1382",
+  "candidate_commit": "d9c324a1",
+  "tests": {
+    "passed": 69,
+    "skipped": 11,
+    "failed": 0,
+    "wall_seconds": 40.13
+  },
+  "profile_before": {
+    "test": "test_p1_v3_spectral_grid_converged_and_bounded_by_thin",
+    "elapsed_under_cprofile_s": 13.781,
+    "formal_cumulative_s": 9.651,
+    "formal_calls": 872,
+    "cumsum_cumulative_s": 1.468
+  },
+  "formal_microbenchmark": {
+    "shape": [
+      81,
+      160,
+      48
+    ],
+    "repeats_per_trial": 20,
+    "median_old_seconds": 0.04345809,
+    "median_new_seconds": 0.04044206,
+    "speedup": 1.07457657,
+    "max_absolute_difference": 5.35127498e-14,
+    "max_relative_difference": 1.18091668e-13
+  },
+  "test_change": {
+    "deleted": 0,
+    "added": 2
+  },
+  "long_jobs": [
+    {
+      "id": "T072_it8_G0wr",
+      "pid": 51808,
+      "cores": 32,
+      "status_at_2026_12_08_1057": "running; both G0wr members passed pre-MPI checks; latest budget t_ns approx 24"
+    },
+    {
+      "id": "T072_retry_G0wrr_it6",
+      "pid": 33432,
+      "cores": 0,
+      "status_at_2026_12_08_1057": "failed before MPI due wrapper case whitelist; no solver launched and no budget written"
+    },
+    {
+      "id": "T072_retry2_G0wrr_it6",
+      "pid": 43580,
+      "cores": 32,
+      "status_at_2026_12_08_1057": "running preparation; corrected 32-core checked wrapper; target generation pending"
+    }
+  ],
+  "physics_or_solver_parameters_changed": false,
+  "hundred_x_target_achieved": false,
+  "planned_total_MPI_ranks": 64,
+  "launch_issue": "first G0wrr wrapper rejected G0wrr id before MPI; corrected wrapper started under new run root T072_retry2"
+}

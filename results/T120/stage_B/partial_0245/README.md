@@ -1,0 +1,1 @@
+Diagnostic it0, G0wr 16x1, MPI PID 38364. Complete DBL 245 covers solver 612.4921 ns. Shock coverage is 20/22 Fig. 3d points. Full plume collection and mode C dispatch await the terminal pressure window.

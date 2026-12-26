@@ -1,0 +1,9 @@
+{"exit_code": 0}
+stdout.log: T110 unit lower endpoint PASS rc=0 flag=0 U_unchanged=1
+stdout.log: T110 unit upper endpoint PASS rc=0 flag=0 U_unchanged=1
+stdout.log: ! Amendment G-1 reject operator=hydro/remap rank=0 step=0 stage=0 reason=Cu outside conserved bounds raw U: 1000 0 0 0 1086325.3722615014 1000.0000010000001 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  -1.250000, 1475.056735]
+stdout.log: T110 unit Cu above density PASS rc=1 flag=1 U_unchanged=1
+stdout.log: ! Amendment G-1 reject operator=hydro/remap rank=0 step=0 stage=0 reason=nonpositive total energy raw U: 1000 0 0 0 -1 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  -1.250000, 1475.056735]
+stdout.log: T110 unit negative total energy PASS rc=1 flag=1 U_unchanged=1
+stdout.log: ! Amendment G-1 reject operator=hydro/remap rank=0 step=0 stage=0 reason=nonfinite U raw U: 1000 0 0 0 1.#QNAN 250 0  @step = 0 (stage = 0); [i,j = 0, 272], [x1,x2 =  -1.250000, 1475.056735]
+stdout.log: T110 unit nonfinite energy PASS rc=1 flag=1 U_unchanged=1

@@ -1,0 +1,4 @@
+X_L13_mC: PID 6980, state R, verified worker True, cwd /home/linuxuser/runs/T095/X_L13_mC, argv ['/home/linuxuser/src/T095/crown_mc', '/home/linuxuser/runs/T095/X_L13_mC/drive_x.bin', '/home/linuxuser/runs/T095/X_L13_mC/melt_history_it15.csv', '13', '800', 'C']
+X_L13_mC last complete crown.log row: 461 1248.06 79.7812 9.98452 33 3.71875 6.69453 10.3438 1579.52 0.00247513 24.4688
+F_L13_mC: PID 6982, state R, verified worker True, cwd /home/linuxuser/runs/T095/F_L13_mC, argv ['/home/linuxuser/src/T095/crown_mc', '/home/linuxuser/runs/T095/F_L13_mC/drive_F.bin', '/home/linuxuser/runs/T095/F_L13_mC/melt_history_it15.csv', '13', '800', 'C']
+F_L13_mC last complete crown.log row: 263 1175.56 90.4688 9.40445 42 17.6562 4.52497 9.96875 1438.64 0.00526792 24.7188

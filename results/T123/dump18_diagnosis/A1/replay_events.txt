@@ -1,0 +1,5 @@
+pluto.2.log: ! ConsToPrim: E < 0 (-5.43e-003),   @step = 16859 (stage = 3); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]
+pluto.2.log: ! ConsToPrim(): NaN found in energy
+pluto.2.log: X-sweep (8,8)> 1.204e+000  0.000e+000  0.000e+000  0.000e+000  -1.#IOe+000  1.852e-003  0.000e+000
+pluto.2.log: ! Abort
+pluto.2.log: 

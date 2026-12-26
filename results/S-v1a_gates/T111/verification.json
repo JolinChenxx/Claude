@@ -1,0 +1,290 @@
+{
+  "eos.bin": {
+    "sha256": "9c1d07ff811d3106ed6580ffdac6ccc12f7ef2c119a8f7608a75d8cf4626d1bd",
+    "fields": {
+      "e": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 3763.469455757866
+      },
+      "p": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 2.5089796371719115e-05
+      },
+      "ne": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 8.9405796439108e-180
+      },
+      "dchi_eV": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 6.254858438088074e-102
+      }
+    },
+    "lookup_returncode": 0
+  },
+  "opt.bin": {
+    "sha256": "66f620dc97f7312b0d41d24b101b227c8641055f29ebfaf3833f046d80f3af27",
+    "fields": {
+      "alpha1064": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 8.121815047049387e-214
+      },
+      "nec_thin": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 1.4076968159725237e-113
+      },
+      "nec_trap": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 3.409308132156695e-114
+      },
+      "kappa": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0050780147338060026
+      },
+      "D_cuair": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 6.5910694284179205e-09
+      },
+      "dh_dY": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": -1839058259.3998892
+      }
+    },
+    "lookup_returncode": 0
+  },
+  "pop.bin": {
+    "sha256": "d78b172dace71a504fde3de65bb2a73eaf051f13b46e9553dab5d1272468ae21",
+    "fields": {
+      "nQ_Cu0": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "n_Cu0": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nQ_Cu1": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "n_Cu1": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nQ_Cu2": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "n_Cu2": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nQ_N0": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "n_N0": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nQ_N1": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "n_N1": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nQ_O0": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "n_O0": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nQ_O1": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "n_O1": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nQ_Ar0": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "n_Ar0": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nQ_Ar1": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "n_Ar1": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nion_z1": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 8.940579643910517e-180
+      },
+      "nion_z2": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nion_z3": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nion_z4": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nion_z5": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nion_z6": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nion_z7": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nion_z8": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      },
+      "nion_z9": {
+        "old_node_mismatches": 0,
+        "nonfinite": 0,
+        "old_positive_lost": 0,
+        "new_min": 0.0
+      }
+    },
+    "lookup_returncode": 0
+  },
+  "cold": {
+    "ion_over_element_n_max": 3.7323774801455807e-37,
+    "relative_p_max": 1.1102230246251565e-15,
+    "relative_e_frozen_cvT_max": 0.005363968277553033
+  },
+  "derivatives": {
+    "dlnp_dlnrho": {
+      "left_min": 0.8897001454279216,
+      "left_max": 1.0000000000000044,
+      "right_min": 0.8896775193270465,
+      "right_max": 1.0000000000000022,
+      "max_absolute_jump": 0.008417055530900552
+    },
+    "dln_e_dln_T_below_old_rho": {
+      "left_min": 1.0000000000000222,
+      "left_max": 1.0000956240664327,
+      "right_min": 0.9999999999999778,
+      "right_max": 1.0001475136972713,
+      "max_absolute_jump": 5.188963088298415e-05
+    }
+  },
+  "cold_optics": {
+    "alpha1064": {
+      "min": 8.121815047049387e-214,
+      "max": 1.7447857421500582e-95,
+      "old_max": 4474031915.094039
+    },
+    "nec_thin": {
+      "min": 1.4076968159725237e-113,
+      "max": 1.1205761361993511e-79,
+      "old_max": 5.4064397192523724e+20
+    },
+    "nec_trap": {
+      "min": 3.409308132156695e-114,
+      "max": 8.483358138702541e-82,
+      "old_max": 5.406040054341638e+20
+    }
+  },
+  "cold_below_500K_optics_max": {
+    "nec_thin": 1.856921078831313e-23,
+    "nec_trap": 1.550290390798675e-25,
+    "alpha1064": 1.977345576262743e-37
+  },
+  "neutral_nodes": {
+    "count": 0,
+    "max_abs_charge_over_n_tot": 0.0
+  },
+  "numeric_checks_passed": true
+}

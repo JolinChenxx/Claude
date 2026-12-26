@@ -1,0 +1,89 @@
+{
+  "group": "aligned",
+  "cases": [
+    {
+      "case": "AA_0",
+      "writer_calls": 5,
+      "reader_calls": 5,
+      "overlaps_per_lane": 5,
+      "max_share_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pid": 40984,
+      "exit_code": 0
+    },
+    {
+      "case": "AA_1",
+      "writer_calls": 5,
+      "reader_calls": 5,
+      "overlaps_per_lane": 5,
+      "max_share_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pid": 40696,
+      "exit_code": 0
+    },
+    {
+      "case": "AB_0",
+      "writer_calls": 5,
+      "reader_calls": 7,
+      "overlaps_per_lane": 10,
+      "max_share_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pid": 35564,
+      "exit_code": 0
+    },
+    {
+      "case": "AB_1",
+      "writer_calls": 5,
+      "reader_calls": 7,
+      "overlaps_per_lane": 10,
+      "max_share_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pid": 73064,
+      "exit_code": 0
+    },
+    {
+      "case": "BA_0",
+      "writer_calls": 7,
+      "reader_calls": 5,
+      "overlaps_per_lane": 10,
+      "max_share_residual": [
+        0.0,
+        4.0371746350005693e-17,
+        5.551115123125783e-17
+      ],
+      "pid": 35748,
+      "exit_code": 0
+    },
+    {
+      "case": "BA_1",
+      "writer_calls": 7,
+      "reader_calls": 5,
+      "overlaps_per_lane": 10,
+      "max_share_residual": [
+        0.0,
+        4.0371746350005693e-17,
+        5.551115123125783e-17
+      ],
+      "pid": 73864,
+      "exit_code": 0
+    }
+  ],
+  "frozen_relative": 6.556693830082437e-12,
+  "direct_relative": [
+    5.569947551948778e-17,
+    3.57259870109998e-17,
+    0.0
+  ]
+}

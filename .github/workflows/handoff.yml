@@ -1,0 +1,26 @@
+# Handoff summary: when Codex pushes handoff/to_claude/*, list pending handoffs in the run summary.
+# Claude is woken by its own poller (git ls-remote on origin/ws), not by this workflow, so this run never fails:
+# a red run only produced e-mail noise. Card-format problems are reported as warnings.
+name: handoff
+on:
+  push:
+    branches: [ws]
+    paths: ['handoff/to_claude/**']
+  workflow_dispatch:
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: List pending handoffs and lint task cards (warnings only)
+        run: |
+          echo "## Pending handoffs" >> "$GITHUB_STEP_SUMMARY"
+          ls handoff/to_claude | grep -v '^.gitkeep$' | tee -a "$GITHUB_STEP_SUMMARY" || true
+          for f in tasks/T*.md; do
+            case "$f" in *.report.md) continue;; esac
+            [ -e "$f" ] || continue
+            grep -qiE '^(status:|- \*\*status\*\*:|\*\*status:?\*\*)' "$f" \
+              || echo "::warning file=$f::no status line found"
+          done
+          exit 0

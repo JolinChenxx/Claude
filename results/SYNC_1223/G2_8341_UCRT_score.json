@@ -1,0 +1,87 @@
+{
+ "scorer": "2126881a",
+ "run": "G2_8341_VALID2",
+ "status": "FAIL",
+ "items": [
+  {
+   "run": "G2_8341_VALID2",
+   "item": "mode",
+   "value": "G2",
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_VALID2",
+   "item": "solver exit code 0",
+   "value": 0,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_VALID2",
+   "item": "build without conduction fix",
+   "value": false,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_VALID2",
+   "item": "commit / executable",
+   "value": "8341fb54/0ab0f4966706",
+   "limit": null,
+   "pass": null,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_VALID2",
+   "item": "pluto.ini = archive but tstop",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_VALID2",
+   "item": "switches off, tables complete",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_VALID2",
+   "item": "tables = archive",
+   "value": null,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_VALID2",
+   "item": "header and archived records",
+   "value": 0,
+   "limit": null,
+   "pass": false,
+   "note": "121 required, last at 59.9989 ns"
+  },
+  {
+   "run": "G2_8341_VALID2",
+   "item": "one terminal record",
+   "value": 1,
+   "limit": null,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "run": "G2_8341_VALID2",
+   "item": "commit",
+   "value": "8341fb54",
+   "limit": null,
+   "pass": true,
+   "note": ""
+  }
+ ]
+}

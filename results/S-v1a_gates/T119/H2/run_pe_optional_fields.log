@@ -1,0 +1,12 @@
+absent ranks=1 PID=71916 projected=49.59/128
+PASS absent ranks=1: {'par_W': 5, 'par_ev': 5}
+absent ranks=16 PID=76328 projected=65.32/128
+PASS absent ranks=16: {'par_W': 5, 'par_ev': 5}
+absent ranks=15 PID=48468 projected=61.13/128
+PASS absent ranks=15: {'par_W': 5, 'par_ev': 5}
+legacy ranks=1 PID=66668 projected=49.17/128
+PASS legacy ranks=1: {'par_W': 5, 'par_ev': 5}
+legacy ranks=16 PID=27140 projected=64.87/128
+PASS legacy ranks=16: {'par_W': 5, 'par_ev': 5}
+legacy ranks=15 PID=64100 projected=63.89/128
+PASS legacy ranks=15: {'par_W': 5, 'par_ev': 5}

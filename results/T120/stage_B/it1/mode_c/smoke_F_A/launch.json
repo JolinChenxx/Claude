@@ -1,0 +1,32 @@
+{
+  "wsl_pid": 67780,
+  "solver_pid": 6340,
+  "drive": "F",
+  "level": 10,
+  "end_ns": 100,
+  "mode": "A",
+  "command": [
+    "C:\\Windows\\System32\\wsl.exe",
+    "-d",
+    "Ubuntu-24.04",
+    "--cd",
+    "/mnt/d/sim_runs/T120/mode_c_it1_a050_retry/smoke_F_A",
+    "--",
+    "sh",
+    "/mnt/d/sim_tools/T120/exec_crown.sh",
+    "env",
+    "OMP_NUM_THREADS=8",
+    "CROWN_FIELDS=2",
+    "CROWN_POOLGEOM=2",
+    "CROWN_GAS=/mnt/d/sim_runs/T120/mode_c_it1_a050_retry/gas_low_it1.bin",
+    "CROWN_CRATER=/mnt/d/sim_runs/T120/low_pe2_thin_G0wr_v1x9/it1_a050/lip_tables/crater.txt",
+    "/home/linuxuser/src/T095/crown_mc",
+    "/mnt/d/sim_runs/T120/mode_c_it1_a050_retry/drive_F.bin",
+    "/mnt/d/sim_runs/T120/low_pe2_thin_G0wr_v1x9/it1_a050/source/melt_history.csv",
+    "10",
+    "100",
+    "A"
+  ],
+  "projected": 45.5649983709243,
+  "logical_cpus": 128.0
+}

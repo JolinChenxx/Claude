@@ -1,0 +1,9 @@
+﻿Traceback (most recent call last):
+  File "D:\Codex\2026-11-11\wo\outputs\Claude\scripts\p2sr_merit.py", line 532, in <module>
+    main()
+  File "D:\Codex\2026-11-11\wo\outputs\Claude\scripts\p2sr_merit.py", line 521, in main
+    out = dispatch(run_path(a.run), run_path(a.seed), a.alpha, json.loads(a.chain.read_text()) if a.chain else None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Codex\2026-11-11\wo\outputs\Claude\scripts\p2sr_merit.py", line 289, in dispatch
+    raise ValueError(f"alpha must be one of {ALPHAS}")
+ValueError: alpha must be one of (0.5, 0.25, 0.125, 0.0625)

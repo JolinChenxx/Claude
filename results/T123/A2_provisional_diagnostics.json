@@ -1,0 +1,583 @@
+{
+  "branch": "A2_provisional",
+  "frames": [
+    {
+      "dump": 48,
+      "time_ns": 119.9939,
+      "min_temperature_K": 291.3363460184907,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 119.9939,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 49,
+      "time_ns": 122.4884,
+      "min_temperature_K": 292.24620142993064,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 122.4884,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 50,
+      "time_ns": 124.9964,
+      "min_temperature_K": 293.15000000000776,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 124.9964,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 51,
+      "time_ns": 127.4936,
+      "min_temperature_K": 130.9851416363569,
+      "gas_cells_below_200_K": 9,
+      "old_time_ns": 127.4936,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 52,
+      "time_ns": 129.9872,
+      "min_temperature_K": 123.53282266380265,
+      "gas_cells_below_200_K": 24,
+      "old_time_ns": 129.9872,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 53,
+      "time_ns": 132.4992,
+      "min_temperature_K": 94.812258538763,
+      "gas_cells_below_200_K": 42,
+      "old_time_ns": 132.4992,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 54,
+      "time_ns": 134.9943,
+      "min_temperature_K": 293.15000000000776,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 134.9943,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 55,
+      "time_ns": 137.4866,
+      "min_temperature_K": 293.15000000000686,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 137.4866,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 56,
+      "time_ns": 139.9903,
+      "min_temperature_K": 293.1500000000042,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 139.9903,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 57,
+      "time_ns": 142.4978,
+      "min_temperature_K": 293.1500000000042,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 142.4978,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 58,
+      "time_ns": 144.99,
+      "min_temperature_K": 293.1500000000054,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 144.99,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 59,
+      "time_ns": 147.4901,
+      "min_temperature_K": 293.1500000000054,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 147.4901,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 60,
+      "time_ns": 149.9845,
+      "min_temperature_K": 293.150000000003,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 149.9845,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 61,
+      "time_ns": 152.4955,
+      "min_temperature_K": 293.15000000000504,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 152.4955,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 62,
+      "time_ns": 154.9867,
+      "min_temperature_K": 259.60723406195683,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 154.9867,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 63,
+      "time_ns": 157.4896,
+      "min_temperature_K": 217.03418321809204,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 157.4896,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 64,
+      "time_ns": 159.9891,
+      "min_temperature_K": 248.30030160186888,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 159.9891,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 65,
+      "time_ns": 162.4938,
+      "min_temperature_K": 223.2803722812214,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 162.4938,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 66,
+      "time_ns": 164.9837,
+      "min_temperature_K": 202.6362935293001,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 164.9837,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 67,
+      "time_ns": 167.4849,
+      "min_temperature_K": 168.04836658439555,
+      "gas_cells_below_200_K": 119,
+      "old_time_ns": 167.4849,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 68,
+      "time_ns": 169.9851,
+      "min_temperature_K": 141.49094633140848,
+      "gas_cells_below_200_K": 959,
+      "old_time_ns": 169.9851,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 69,
+      "time_ns": 172.4875,
+      "min_temperature_K": 120.87322705144385,
+      "gas_cells_below_200_K": 2214,
+      "old_time_ns": 172.4875,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 70,
+      "time_ns": 174.9912,
+      "min_temperature_K": 104.58974658875154,
+      "gas_cells_below_200_K": 2697,
+      "old_time_ns": 174.9912,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 71,
+      "time_ns": 177.4948,
+      "min_temperature_K": 91.3376043500924,
+      "gas_cells_below_200_K": 2833,
+      "old_time_ns": 177.4948,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 72,
+      "time_ns": 179.9953,
+      "min_temperature_K": 80.55146374591153,
+      "gas_cells_below_200_K": 3039,
+      "old_time_ns": 179.9953,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 73,
+      "time_ns": 182.4852,
+      "min_temperature_K": 71.72559926927573,
+      "gas_cells_below_200_K": 3093,
+      "old_time_ns": 182.4852,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 74,
+      "time_ns": 184.9996,
+      "min_temperature_K": 64.34142804740729,
+      "gas_cells_below_200_K": 3133,
+      "old_time_ns": 184.9996,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 75,
+      "time_ns": 187.4935,
+      "min_temperature_K": 58.40023593330693,
+      "gas_cells_below_200_K": 3140,
+      "old_time_ns": 187.4935,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 76,
+      "time_ns": 189.9952,
+      "min_temperature_K": 54.199539371749594,
+      "gas_cells_below_200_K": 3108,
+      "old_time_ns": 189.9952,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 77,
+      "time_ns": 192.4879,
+      "min_temperature_K": 54.77164285836477,
+      "gas_cells_below_200_K": 3091,
+      "old_time_ns": 192.4879,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 78,
+      "time_ns": 194.9915,
+      "min_temperature_K": 64.11095128696665,
+      "gas_cells_below_200_K": 3087,
+      "old_time_ns": 194.9915,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 79,
+      "time_ns": 197.4863,
+      "min_temperature_K": 76.78614312887268,
+      "gas_cells_below_200_K": 3090,
+      "old_time_ns": 197.4863,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 80,
+      "time_ns": 199.9886,
+      "min_temperature_K": 77.61147293808295,
+      "gas_cells_below_200_K": 3121,
+      "old_time_ns": 199.9886,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 81,
+      "time_ns": 202.4809,
+      "min_temperature_K": 73.31385980964491,
+      "gas_cells_below_200_K": 3127,
+      "old_time_ns": 202.4809,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 82,
+      "time_ns": 204.9821,
+      "min_temperature_K": 68.6196587762879,
+      "gas_cells_below_200_K": 3068,
+      "old_time_ns": 204.9821,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 83,
+      "time_ns": 207.492,
+      "min_temperature_K": 65.16222281161099,
+      "gas_cells_below_200_K": 2963,
+      "old_time_ns": 207.492,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 84,
+      "time_ns": 209.9928,
+      "min_temperature_K": 62.4953225087203,
+      "gas_cells_below_200_K": 2816,
+      "old_time_ns": 209.9928,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 85,
+      "time_ns": 212.4806,
+      "min_temperature_K": 59.614774447118066,
+      "gas_cells_below_200_K": 2673,
+      "old_time_ns": 212.4806,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 86,
+      "time_ns": 214.9959,
+      "min_temperature_K": 59.11979082073816,
+      "gas_cells_below_200_K": 2552,
+      "old_time_ns": 214.9959,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 87,
+      "time_ns": 217.4996,
+      "min_temperature_K": 60.01448623595721,
+      "gas_cells_below_200_K": 2422,
+      "old_time_ns": 217.4996,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 88,
+      "time_ns": 219.9913,
+      "min_temperature_K": 62.38615086486027,
+      "gas_cells_below_200_K": 2300,
+      "old_time_ns": 219.9913,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 89,
+      "time_ns": 222.4884,
+      "min_temperature_K": 62.88157121185749,
+      "gas_cells_below_200_K": 2175,
+      "old_time_ns": 222.4884,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 90,
+      "time_ns": 224.9952,
+      "min_temperature_K": 63.43331805185562,
+      "gas_cells_below_200_K": 2054,
+      "old_time_ns": 224.9952,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 91,
+      "time_ns": 227.4886,
+      "min_temperature_K": 62.58279389158083,
+      "gas_cells_below_200_K": 1923,
+      "old_time_ns": 227.4886,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 92,
+      "time_ns": 229.9888,
+      "min_temperature_K": 65.07873313375362,
+      "gas_cells_below_200_K": 1773,
+      "old_time_ns": 229.9888,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 93,
+      "time_ns": 232.4958,
+      "min_temperature_K": 67.23793712649162,
+      "gas_cells_below_200_K": 1678,
+      "old_time_ns": 232.4958,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 94,
+      "time_ns": 234.9875,
+      "min_temperature_K": 76.38168028383213,
+      "gas_cells_below_200_K": 1608,
+      "old_time_ns": 234.9875,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 95,
+      "time_ns": 237.4876,
+      "min_temperature_K": 80.44792970832437,
+      "gas_cells_below_200_K": 1582,
+      "old_time_ns": 237.4876,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 96,
+      "time_ns": 240.0,
+      "min_temperature_K": 81.04391063757487,
+      "gas_cells_below_200_K": 1514,
+      "old_time_ns": 239.9921,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "max_budget_abs_diff_J": {},
+  "repair_messages": {
+    "pluto.0.log": 0,
+    "pluto.1.log": 0,
+    "pluto.10.log": 0,
+    "pluto.11.log": 0,
+    "pluto.12.log": 0,
+    "pluto.13.log": 0,
+    "pluto.14.log": 0,
+    "pluto.15.log": 0,
+    "pluto.16.log": 0,
+    "pluto.17.log": 0,
+    "pluto.18.log": 0,
+    "pluto.19.log": 0,
+    "pluto.2.log": 0,
+    "pluto.20.log": 0,
+    "pluto.21.log": 0,
+    "pluto.22.log": 0,
+    "pluto.23.log": 0,
+    "pluto.24.log": 0,
+    "pluto.25.log": 0,
+    "pluto.26.log": 0,
+    "pluto.27.log": 0,
+    "pluto.28.log": 0,
+    "pluto.29.log": 0,
+    "pluto.3.log": 0,
+    "pluto.30.log": 0,
+    "pluto.31.log": 0,
+    "pluto.4.log": 0,
+    "pluto.5.log": 0,
+    "pluto.6.log": 0,
+    "pluto.7.log": 0,
+    "pluto.8.log": 0,
+    "pluto.9.log": 0
+  },
+  "max_shock_abs_diff_um": [
+    0.0,
+    0.0
+  ]
+}

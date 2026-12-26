@@ -1,0 +1,347 @@
+
+   ___  __   __  ____________   
+  / _ \/ /  / / / /_  __/ __ \ 
+ / ___/ /__/ /_/ / / / / /_/ /  
+/_/  /____/\____/ /_/  \____/   
+=============================    v. 4.4-patch4 (Jun 2026)  
+
+> System:
+
+  sysconf.out file not found... 
+
+  - Basic data type size (Bytes):
+    o sizeof (char)     = 1
+    o sizeof (uchar)    = 1
+    o sizeof (uint16_t) = 2
+    o sizeof (short)    = 2
+    o sizeof (ushort)   = 2
+    o sizeof (int)      = 4
+    o sizeof (long)     = 4
+    o sizeof (*int)     = 8
+    o sizeof (float)    = 4
+    o sizeof (double)   = 8
+    o sizeof (*double)  = 8
+
+  - Structure data type (Bytes):
+    o sizeof (cmdLine)    = 64
+    o sizeof (Data)       = 272
+    o sizeof (Grid)       = 1024
+    o sizeof (Float_Vect) = 12
+    o sizeof (Image)      = 856
+    o sizeof (Output)     = 1768
+    o sizeof (RGB)        = 3
+    o sizeof (Runtime)    = 47008
+    o sizeof (Restart)    = 128
+    o sizeof (timeStep)   = 144
+    o sizeof (RBox)       = 112
+    o sizeof (State)      = 128
+    o sizeof (Sweep)      = 568
+
+> Local time:       Thu Dec 17 20:00:49 2026
+
+> Cmd line args:    -dec 16 1 
+
+> Header configuration:
+
+  PHYSICS:          HD
+  DIMENSIONS:       2
+  GEOMETRY:         Cylindrical
+  BODY_FORCE:       NO
+  RECONSTRUCTION:   Linear  (Primitive lim)
+  TIME STEPPING:    Runge-Kutta II
+  TRACERS:          2
+  VARIABLES:        7
+  ENTROPY_SWITCH:   NO
+  LOADED MODULES:
+
+  ROTATION:         NO
+  EOS:              PVTE_LAW
+  DIFFUSION TERMS:  Thermal Conduction [RKL]
+
+> Runtime configuration (pluto.ini):
+
+  +----------------------------------------------------------
+  | [Grid]
+  | 
+  | X1-grid    3  0.0  60  u  30.0  48  u  150.0  80  s  1200.0
+  | X2-grid    3  0.0  80  u  20.0  80  u  100.0  110  s  1500.0
+  | X3-grid    1  0.0  1  u  1.0
+  | 
+  | [Chombo Refinement]
+  | 
+  | Levels 4
+  | Ref_ratio 2 2 2 2 2
+  | Regrid_interval 2 2 2 2
+  | Refine_thresh 0.3
+  | Tag_buffer_size 3
+  | Block_factor 8
+  | Max_grid_size 64
+  | Fill_ratio 0.75
+  | 
+  | [Time]
+  | 
+  | CFL 0.3
+  | CFL_max_var 1.1
+  | tstop 800
+  | rmax_par 1000
+  | first_dt 1.e-5
+  | 
+  | [Solver]
+  | 
+  | Solver hllc
+  | 
+  | [Boundary]
+  | 
+  | X1-beg axisymmetric
+  | X1-end outflow
+  | X2-beg reflective
+  | X2-end outflow
+  | X3-beg outflow
+  | X3-end outflow
+  | 
+  | [Static Grid Output]
+  | 
+  | uservar 3 T qlas qrad
+  | dbl 2.5 -1 single_file
+  | flt -1.0 -1 single_file
+  | vtk -1.0 -1 single_file
+  | tab -1.0 -1
+  | ppm -1.0 -1
+  | png -1.0 -1
+  | log 1000
+  | analysis 0.5 -1
+  | 
+  | [Particles]
+  | 
+  | Nparticles 0 -1
+  | particles_dbl 1.0 -1
+  | particles_flt -1.0 -1
+  | particles_vtk -1.0 -1
+  | particles_tab -1.0 -1
+  | 
+  | [Parameters]
+  | 
+  | E_PULSE      0.0004
+  | D_BEAM       2.2e-05
+  | FWHM         6e-08
+  | T_PEAK       5.467847186e-08
+  | NEC_LIMIT    0
+  | P_AMB        101325
+  | T_AMB        293.15
+  | SRC_ON       1
+  | T_FLOOR      293.15
+  | DROP_M       5.434793325e-12
+  | DROP_TCAP    7020
+  | DROP_LV      4730000
+  | DROP_T0      8.467847186e-08
+  | DROP_T1      3e-07
+  | BACKP        1
+  | BD_ON        0
+  | SIG_EN       1e-19
+  | LOTZ_A       4.5e-18
+  | DROP_TB      2835
+  | VMOM         0
+  | DROP_VD      344
+  | DROP_TPL     0
+  | DROP_A0      5.501596089e-06
+  | DROP_RL      8000
+  | COND_SIG     1
+  | COND_TB      2835
+  | PULSE_TAB    0
+  | CROWN_ON     1
+  | CRATER_D     5.821794803
+  | CRATER_R     9.565217391
+  | CROWN_W      5.821794803
+  | CROWN_TB     0
+  +---------------------------------------------------------
+
+> Generating grid...
+
+     - Stretched grid on dim 0 (ratio: 1.034403)
+     - Stretched grid on dim 1 (ratio: 1.036182)
+  Global grid:
+  X1: [   0.0000, 1200.0000],    188 point(s), 3 ghosts
+  X2: [   0.0000, 1500.0000],    270 point(s), 3 ghosts
+
+  Local grid:
+  X1: [   0.0000,   6.0000],     12 point(s); 3 ghosts; Active zones = [3, 14]
+  X2: [   0.0000, 1500.0000],    270 point(s); 3 ghosts; Active zones = [3, 272]
+
+> Memory allocation
+> lip: P2-PE near-critical ablation source present in target_source.bin
+> Assigning initial conditions (Startup) ...
+> S-v1a: moving-wall table lip_tables/wall.bin, 801 frames x 108 x 233, t0 0 dt 1 ns
+> v1x3: growing crater from lip_tables/crater.txt
+> Normalization Units:
+
+  [Density]:      1.000e-003 (gr/cm^3), 5.979e+020 (1/cm^3)
+  [Pressure]:     1.000e+007 (dyne/cm^2)
+  [Velocity]:     1.000e+005 (cm/s)
+  [Length]:       1.000e-004 (cm)
+  [Temperature]:  1.203e+002 X (p/rho*mu) (K)
+  [Time]:         1.000e-009 (sec), 3.171e-017 (yrs) 
+ 
+> Number of processors: 16
+> Proc size:            12 X 270
+> Parallel Directions:  X1/X2
+> Writing file #0 (dbl) to disk...
+  [ 0.00 sec ]
+> Starting computation... 
+
+step:0; t = 0.0000e+000; dt = 1.0000e-005; 0.0 %
+! lip vmax: step 0 [i,j=-1,-1] |v|=0.000e+000 m/s vr=0.000e+000 vz=0.000e+000 rho=0.000e+000 T=0.000e+000
+        [Mach = 0.000000, Nrkl = 2]
+> Writing file #1 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #2 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #3 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #4 (dbl) to disk...
+  [ 1.00 sec ]
+> Writing file #5 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #6 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #7 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #8 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #9 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #10 (dbl) to disk...
+  [ 0.00 sec ]
+step:1000; t = 2.5043e+001; dt = 1.0745e-003; 3.1 %
+! lip vmax: step 1000 [i,j=3,9] |v|=3.313e+003 m/s vr=3.825e+002 vz=3.291e+003 rho=3.154e+001 T=2.035e+004
+! lip dt-limit: step 1000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=5,3] rho=9.422e+001 T=1.284e+004 rhoe=5.970e+008 q=1.129e+019 dt_src=1.058e-011 s
+           [Mach = 3.523514, Nrkl = 2]
+step:2000; t = 2.6533e+001; dt = 1.5737e-003; 3.3 %
+! lip vmax: step 2000 [i,j=4,21] |v|=9.171e+003 m/s vr=1.114e+003 vz=9.103e+003 rho=1.472e+000 T=6.183e+004
+! lip dt-limit: step 2000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=7,3] rho=3.836e+001 T=2.879e+004 rhoe=1.044e+009 q=1.314e+019 dt_src=1.589e-011 s
+           [Mach = 2.401401, Nrkl = 2]
+> Writing file #11 (dbl) to disk...
+  [ 0.00 sec ]
+step:3000; t = 2.7945e+001; dt = 1.4926e-003; 3.5 %
+! lip vmax: step 3000 [i,j=3,42] |v|=1.479e+004 m/s vr=4.281e+002 vz=1.478e+004 rho=2.705e-001 T=4.935e+004
+! lip dt-limit: step 3000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=7,3] rho=3.667e+001 T=2.897e+004 rhoe=1.015e+009 q=1.350e+019 dt_src=1.504e-011 s
+           [Mach = 5.703204, Nrkl = 3]
+step:4000; t = 2.9366e+001; dt = 1.4783e-003; 3.7 %
+! lip vmax: step 4000 [i,j=3,77] |v|=1.816e+004 m/s vr=3.156e+002 vz=1.815e+004 rho=7.806e-002 T=4.548e+004
+! lip dt-limit: step 4000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=3.380e+001 T=3.277e+004 rhoe=1.153e+009 q=1.544e+019 dt_src=1.493e-011 s
+           [Mach = 8.026167, Nrkl = 3]
+> Writing file #12 (dbl) to disk...
+  [ 0.00 sec ]
+step:5000; t = 3.0879e+001; dt = 1.9103e-003; 3.9 %
+! lip vmax: step 5000 [i,j=3,74] |v|=2.105e+004 m/s vr=3.941e+002 vz=2.104e+004 rho=1.605e-001 T=5.598e+004
+! lip dt-limit: step 5000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=11,3] rho=3.246e+001 T=2.840e+004 rhoe=8.871e+008 q=9.192e+018 dt_src=1.930e-011 s
+           [Mach = 7.965202, Nrkl = 4]
+> Writing file #13 (dbl) to disk...
+  [ 0.00 sec ]
+step:6000; t = 3.2601e+001; dt = 1.7620e-003; 4.1 %
+! lip vmax: step 6000 [i,j=3,93] |v|=2.106e+004 m/s vr=2.354e+002 vz=2.106e+004 rho=5.646e-002 T=4.377e+004
+! lip dt-limit: step 6000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=12,3] rho=5.685e+001 T=3.442e+004 rhoe=1.931e+009 q=2.172e+019 dt_src=1.778e-011 s
+           [Mach = 10.959213, Nrkl = 4]
+step:7000; t = 3.4099e+001; dt = 1.2563e-003; 4.3 %
+! lip vmax: step 7000 [i,j=3,96] |v|=2.166e+004 m/s vr=2.703e+002 vz=2.166e+004 rho=4.565e-002 T=4.574e+004
+! lip dt-limit: step 7000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=3.109e+001 T=3.362e+004 rhoe=1.119e+009 q=1.763e+019 dt_src=1.270e-011 s
+           [Mach = 12.714781, Nrkl = 4]
+> Writing file #14 (dbl) to disk...
+  [ 0.00 sec ]
+step:8000; t = 3.5370e+001; dt = 1.3203e-003; 4.4 %
+! lip vmax: step 8000 [i,j=4,82] |v|=2.048e+004 m/s vr=1.046e+003 vz=2.045e+004 rho=5.656e-002 T=5.585e+004
+! lip dt-limit: step 8000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=3.049e+001 T=3.542e+004 rhoe=1.195e+009 q=1.793e+019 dt_src=1.334e-011 s
+           [Mach = 16.983175, Nrkl = 7]
+step:9000; t = 3.6830e+001; dt = 1.8653e-003; 4.6 %
+! lip vmax: step 9000 [i,j=3,90] |v|=2.648e+004 m/s vr=3.618e+002 vz=2.648e+004 rho=4.772e-002 T=5.576e+004
+! lip dt-limit: step 9000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=13,3] rho=2.938e+001 T=3.391e+004 rhoe=1.081e+009 q=1.149e+019 dt_src=1.881e-011 s
+           [Mach = 32.174303, Nrkl = 22]
+> Writing file #15 (dbl) to disk...
+  [ 1.00 sec ]
+step:10000; t = 3.8245e+001; dt = 1.4791e-003; 4.8 %
+! lip vmax: step 10000 [i,j=3,101] |v|=3.033e+004 m/s vr=3.024e+002 vz=3.033e+004 rho=2.216e-002 T=5.787e+004
+! lip dt-limit: step 10000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=4,3] rho=3.597e+001 T=4.092e+004 rhoe=1.725e+009 q=2.315e+019 dt_src=1.490e-011 s
+            [Mach = 26.043674, Nrkl = 7]
+step:11000; t = 3.9498e+001; dt = 1.3013e-003; 4.9 %
+! lip vmax: step 11000 [i,j=3,105] |v|=2.635e+004 m/s vr=2.155e+002 vz=2.635e+004 rho=1.686e-002 T=5.092e+004
+! lip dt-limit: step 11000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=3.104e+001 T=4.342e+004 rhoe=1.670e+009 q=2.541e+019 dt_src=1.314e-011 s
+            [Mach = 20.700650, Nrkl = 5]
+> Writing file #16 (dbl) to disk...
+  [ 1.00 sec ]
+step:12000; t = 4.0773e+001; dt = 1.3253e-003; 5.1 %
+! lip vmax: step 12000 [i,j=3,99] |v|=2.979e+004 m/s vr=3.044e+002 vz=2.979e+004 rho=1.699e-002 T=5.881e+004
+! lip dt-limit: step 12000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=2.924e+001 T=4.189e+004 rhoe=1.499e+009 q=2.240e+019 dt_src=1.339e-011 s
+            [Mach = 24.152975, Nrkl = 6]
+step:13000; t = 4.2043e+001; dt = 1.2928e-003; 5.3 %
+! lip vmax: step 13000 [i,j=6,109] |v|=2.889e+004 m/s vr=1.273e+003 vz=2.886e+004 rho=9.958e-003 T=5.192e+004
+! lip dt-limit: step 13000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=2.851e+001 T=4.320e+004 rhoe=1.539e+009 q=2.358e+019 dt_src=1.305e-011 s
+            [Mach = 23.126918, Nrkl = 9]
+> Writing file #17 (dbl) to disk...
+  [ 1.00 sec ]
+step:14000; t = 4.3185e+001; dt = 1.1541e-003; 5.4 %
+! lip vmax: step 14000 [i,j=3,112] |v|=2.950e+004 m/s vr=3.507e+002 vz=2.950e+004 rho=9.595e-003 T=5.316e+004
+! lip dt-limit: step 14000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=2.731e+001 T=3.827e+004 rhoe=1.228e+009 q=2.107e+019 dt_src=1.166e-011 s
+            [Mach = 29.001577, Nrkl = 14]
+step:15000; t = 4.4294e+001; dt = 1.1620e-003; 5.5 %
+! lip vmax: step 15000 [i,j=14,108] |v|=2.707e+004 m/s vr=3.754e+003 vz=2.681e+004 rho=1.055e-002 T=4.996e+004
+! lip dt-limit: step 15000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=2.771e+001 T=3.756e+004 rhoe=1.207e+009 q=2.057e+019 dt_src=1.174e-011 s
+            [Mach = 39.831906, Nrkl = 19]
+> Writing file #18 (dbl) to disk...
+  [ 0.00 sec ]
+step:16000; t = 4.5576e+001; dt = 1.3722e-003; 5.7 %
+! lip vmax: step 16000 [i,j=3,102] |v|=2.979e+004 m/s vr=2.843e+002 vz=2.979e+004 rho=2.743e-002 T=6.178e+004
+! lip dt-limit: step 16000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=3.807e+001 T=4.820e+004 rhoe=2.345e+009 q=3.382e+019 dt_src=1.387e-011 s
+            [Mach = 32.478278, Nrkl = 15]
+step:17000; t = 4.6924e+001; dt = 1.3953e-003; 5.9 %
+! lip vmax: step 17000 [i,j=3,114] |v|=3.363e+004 m/s vr=2.622e+002 vz=3.363e+004 rho=1.785e-002 T=6.435e+004
+! lip dt-limit: step 17000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=5,3] rho=3.963e+001 T=4.816e+004 rhoe=2.424e+009 q=3.440e+019 dt_src=1.409e-011 s
+            [Mach = 20.937677, Nrkl = 7]
+> Writing file #19 (dbl) to disk...
+  [ 0.00 sec ]
+step:18000; t = 4.8177e+001; dt = 1.2422e-003; 6.0 %
+! lip vmax: step 18000 [i,j=10,121] |v|=3.354e+004 m/s vr=2.468e+003 vz=3.345e+004 rho=1.426e-002 T=6.281e+004
+! lip dt-limit: step 18000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=5,3] rho=2.928e+001 T=4.469e+004 rhoe=1.661e+009 q=2.648e+019 dt_src=1.255e-011 s
+            [Mach = 24.474762, Nrkl = 7]
+step:19000; t = 4.9312e+001; dt = 1.1648e-003; 6.2 %
+! lip vmax: step 19000 [i,j=14,128] |v|=3.330e+004 m/s vr=3.303e+003 vz=3.314e+004 rho=1.041e-002 T=5.941e+004
+! lip dt-limit: step 19000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=4,3] rho=2.629e+001 T=4.337e+004 rhoe=1.444e+009 q=2.456e+019 dt_src=1.176e-011 s
+            [Mach = 21.333880, Nrkl = 8]
+> Writing file #20 (dbl) to disk...
+  [ 0.00 sec ]
+step:20000; t = 5.0434e+001; dt = 1.1980e-003; 6.3 %
+! lip vmax: step 20000 [i,j=13,133] |v|=3.288e+004 m/s vr=2.771e+003 vz=3.276e+004 rho=7.773e-003 T=5.805e+004
+! lip dt-limit: step 20000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=3.031e+001 T=4.510e+004 rhoe=1.736e+009 q=2.869e+019 dt_src=1.210e-011 s
+            [Mach = 27.322310, Nrkl = 7]
+step:21000; t = 5.1605e+001; dt = 1.2363e-003; 6.5 %
+! lip vmax: step 21000 [i,j=14,126] |v|=3.449e+004 m/s vr=3.697e+003 vz=3.429e+004 rho=1.035e-002 T=6.311e+004
+! lip dt-limit: step 21000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=6,3] rho=2.991e+001 T=4.481e+004 rhoe=1.699e+009 q=2.720e+019 dt_src=1.249e-011 s
+            [Mach = 24.111466, Nrkl = 6]
+> Writing file #21 (dbl) to disk...
+  [ 1.00 sec ]
+step:22000; t = 5.2779e+001; dt = 1.2208e-003; 6.6 %
+! lip vmax: step 22000 [i,j=14,135] |v|=3.413e+004 m/s vr=3.055e+003 vz=3.399e+004 rho=7.242e-003 T=5.916e+004
+! lip dt-limit: step 22000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=6,3] rho=3.113e+001 T=4.609e+004 rhoe=1.837e+009 q=2.979e+019 dt_src=1.233e-011 s
+            [Mach = 20.360391, Nrkl = 10]
+step:23000; t = 5.3939e+001; dt = 1.1985e-003; 6.7 %
+! lip vmax: step 23000 [i,j=14,134] |v|=3.378e+004 m/s vr=3.053e+003 vz=3.364e+004 rho=9.662e-003 T=6.044e+004
+! lip dt-limit: step 23000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=5,3] rho=2.697e+001 T=4.334e+004 rhoe=1.475e+009 q=2.437e+019 dt_src=1.210e-011 s
+            [Mach = 20.226907, Nrkl = 15]
+> Writing file #22 (dbl) to disk...
+  [ 0.00 sec ]
+step:24000; t = 5.5011e+001; dt = 1.0929e-003; 6.9 %
+! lip vmax: step 24000 [i,j=14,135] |v|=3.330e+004 m/s vr=2.981e+003 vz=3.316e+004 rho=9.518e-003 T=6.100e+004
+! lip dt-limit: step 24000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=2.619e+001 T=3.932e+004 rhoe=1.235e+009 q=2.238e+019 dt_src=1.104e-011 s
+            [Mach = 22.134179, Nrkl = 14]
+step:25000; t = 5.6058e+001; dt = 1.0974e-003; 7.0 %
+! lip vmax: step 25000 [i,j=14,136] |v|=3.100e+004 m/s vr=2.687e+003 vz=3.088e+004 rho=7.277e-003 T=5.904e+004
+! lip dt-limit: step 25000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=2.657e+001 T=3.871e+004 rhoe=1.220e+009 q=2.202e+019 dt_src=1.109e-011 s
+            [Mach = 20.775898, Nrkl = 18]
+step:26000; t = 5.7116e+001; dt = 1.1034e-003; 7.1 %
+! lip vmax: step 26000 [i,j=3,125] |v|=2.949e+004 m/s vr=1.831e+002 vz=2.949e+004 rho=1.166e-002 T=5.919e+004
+! lip dt-limit: step 26000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=2.657e+001 T=3.885e+004 rhoe=1.227e+009 q=2.202e+019 dt_src=1.114e-011 s
+            [Mach = 19.921064, Nrkl = 10]
+> Writing file #23 (dbl) to disk...
+  [ 0.00 sec ]
+step:27000; t = 5.8206e+001; dt = 1.2283e-003; 7.3 %
+! lip vmax: step 27000 [i,j=3,133] |v|=2.987e+004 m/s vr=1.587e+002 vz=2.987e+004 rho=7.928e-003 T=5.697e+004
+! lip dt-limit: step 27000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=2.615e+001 T=4.147e+004 rhoe=1.341e+009 q=2.160e+019 dt_src=1.241e-011 s
+            [Mach = 18.344015, Nrkl = 18]

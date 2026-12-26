@@ -1,0 +1,9 @@
+v1r_shared ranks=1 PID=38936 projected=49.85/128
+PASS v1r_shared ranks=1: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+PASS shared parcel exhaustion ranks=1: {'initial_same_axial_row': 0, 'first_debit_kg': 1e-42, 'first_remaining_kg': 0.0, 'parcel_calls': 5}
+v1r_shared ranks=16 PID=560 projected=63.78/128
+PASS v1r_shared ranks=16: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+PASS shared parcel exhaustion ranks=16: {'initial_same_axial_row': 0, 'first_debit_kg': 1e-42, 'first_remaining_kg': 0.0, 'parcel_calls': 5}
+v1r_shared ranks=15 PID=35592 projected=62.06/128
+PASS v1r_shared ranks=15: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+PASS shared parcel exhaustion ranks=15: {'initial_same_axial_row': 0, 'first_debit_kg': 1e-42, 'first_remaining_kg': 0.0, 'parcel_calls': 5}

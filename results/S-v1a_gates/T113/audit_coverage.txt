@@ -1,0 +1,2 @@
+g5_mirror_native_uninterrupted exit=0 ranks_with_audit_and_summary=8 unique_owned_PLM_audit=[799, 394, 0] summary=[799, 394, 0] events={('PLM', 'flatten', 'thin wall'): 456, ('PLM', 'flatten', 'interval'): 1665}
+g5_mirror_native_uninterrupted cold residence trapezoids mass/energy/emission fractions by region {0: [0.0, 0.0, 0.0], 1: [0.0, 0.0, 0.0], 2: [0.0, 0.0, 0.0]}; sample time-region pairs=123

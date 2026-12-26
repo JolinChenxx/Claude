@@ -1,0 +1,12 @@
+# Property-table configuration v1d_kz (P1 polish, PREREG_v0 'P1 polish' 2026-12-06, review_1206):
+# v1d plus (Stage B) D_cuair trace limit at Y = 0 (tables/build.py TRACE_D) and (Stage C) line_source nist+kurucz:
+# NIST lines plus Kurucz .pos lines for Cu I-III (data/atomic/kurucz) in nec_thin / nec_trap.
+name: v1d_kz
+eos:
+  species: [Cu, N, O, Ar]
+numerics:
+  eos_stages: {Cu: 9}
+  line_source: nist+kurucz
+  log10_rho: {min: -5.0, max: 3.0, n: 81}
+  log10_T: {min: 2.30103, max: 5.475664, n: 160}
+  Y_cu: [0.0, 0.001, 0.01, 0.03, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 0.97, 0.99, 1.0]

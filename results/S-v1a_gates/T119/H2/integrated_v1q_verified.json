@@ -1,0 +1,23 @@
+{
+  "r01": {
+    "counts": {
+      "drop_W": 44,
+      "PE-m_gas": 44
+    },
+    "sha256": "232347095bb0fde4d3aa0ec71ce2e7d94066472ae991a13210aa75f06e4d5850"
+  },
+  "r15": {
+    "counts": {
+      "drop_W": 44,
+      "PE-m_gas": 44
+    },
+    "sha256": "232347095bb0fde4d3aa0ec71ce2e7d94066472ae991a13210aa75f06e4d5850"
+  },
+  "r16": {
+    "counts": {
+      "drop_W": 44,
+      "PE-m_gas": 44
+    },
+    "sha256": "232347095bb0fde4d3aa0ec71ce2e7d94066472ae991a13210aa75f06e4d5850"
+  }
+}

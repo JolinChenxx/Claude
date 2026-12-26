@@ -1,0 +1,39 @@
+Excerpt: all S-v1a lines, followed by final 35 lines. Full log retained in run directory.
+
+> S-v1a: moving-wall table lip_tables/wall.bin, 801 frames x 108 x 233, t0 0 dt 1 ns
+
+  [ 0.00 sec ]
+> Writing file #309 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #310 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #311 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #312 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #313 (dbl) to disk...
+  [ 1.00 sec ]
+> Writing file #314 (dbl) to disk...
+  [ 0.00 sec ]
+step:85000; t = 7.8717e+002; dt = 2.5999e-002; 98.4 %
+! lip vmax: step 85000 [i,j=14,218] |v|=1.653e+003 m/s vr=7.057e+000 vz=1.653e+003 rho=4.457e-002 T=6.114e+003
+! lip dt-limit: step 85000 kind 3 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=5,3] rho=7.541e-001 T=3.283e+003 rhoe=5.612e+005 q=1.436e+009 dt_src=2.626e-010 s
+            [Mach = 3.103730, Nrkl = 7]
+> Writing file #315 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #316 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #317 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #318 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #319 (dbl) to disk...
+  [ 0.00 sec ]
+> Writing file #320 (dbl) to disk...
+  [ 0.00 sec ]
+
+> Total allocated memory  558.82 Mb (proc #0)
+> Elapsed time              0d:7h:33m:41s
+> Average time/step        3.18e-001  (sec)  
+> Local time                Fri Dec 18 03:34:30 2026
+> Done

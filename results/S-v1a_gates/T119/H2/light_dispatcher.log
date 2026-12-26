@@ -1,0 +1,16 @@
+compile_serial PID=34436 projected=34.24/128
+compile_mpi PID=37120 projected=34.82/128
+1_0 PID=30672 projected=34.40/128
+16_0 PID=35060 projected=49.49/128
+15_0 PID=51604 projected=48.68/128
+16_1 PID=51192 projected=49.85/128
+15_1 PID=71824 projected=49.38/128
+2_2 PID=60200 projected=35.56/128
+2_3 PID=43936 projected=35.70/128
+2_4 PID=52608 projected=35.93/128
+2_5 PID=7688 projected=35.20/128
+2_6 PID=35236 projected=36.18/128
+2_7 PID=49848 projected=35.33/128
+2_8 PID=15544 projected=35.69/128
+2_9 PID=53620 projected=35.25/128
+2_10 PID=47268 projected=35.04/128

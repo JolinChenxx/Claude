@@ -1,0 +1,8 @@
+Command:
+python scripts/spatter_metrics.py "X_L12_as5 0.125=results/T095/X_L12_as5/crown.log"
+
+Output:
+digitised Fig. 4e1 OLS 130-440 ns: 293.3 m/s (published 344 m/s)
+| run | rise 130-440 (m/s) | RMSE 90-640 (um) | plateau slope 480-640 (m/s) | plateau residual (um) | log end (exp ns) |
+|---|---|---|---|---|---|
+| X_L12_as5 0.125 | 88.8 | 55.2 | 117.3 | -102.8 | 772 |

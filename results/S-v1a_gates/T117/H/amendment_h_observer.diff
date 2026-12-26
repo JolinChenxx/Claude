@@ -1,0 +1,497 @@
+--- a/main.c
++++ b/main.c
+@@ -30,6 +30,54 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#ifndef T117_GATE1_H
++#define T117_GATE1_H
++typedef struct { long double sum, correction; } GateSum;
++static inline void gate_add(GateSum *a, long double term)
++{
++  const long double adjusted=term-a->correction;
++  const long double next=a->sum+adjusted;
++  a->correction=(next-a->sum)-adjusted;
++  a->sum=next;
++}
++extern GateSum gate_hydro[5], gate_tc_rhs[2], gate_tc_accepted[2];
++extern unsigned long gate_solid_tc_nonzero;
++extern void gate_snapshot(const char *, const Data *, Grid *);
++#endif
++GateSum gate_hydro[5], gate_tc_rhs[2], gate_tc_accepted[2];
++unsigned long gate_solid_tc_nonzero;
++static FILE *gate_file;
++
++void gate_snapshot(const char *label, const Data *d, Grid *grid)
++{
++  extern int lip_solid_ij(Grid *, int, int);
++  extern double lip_wall_ledger[5];
++  const int ids[5]={RHO,TRC,MX1,MX2,ENG};
++  GateSum q[5]={{0}};
++  int i,j,k,n;
++  DOM_LOOP(k,j,i) {
++    if (lip_solid_ij(grid,i,j)) continue;
++    double prim[NVAR], cons[NVAR], *v=prim, *u=cons;
++    NVAR_LOOP(n) prim[n]=d->Vc[n][k][j][i];
++    PrimToCons(&v,&u,0,0);
++    for(n=0;n<5;n++) gate_add(q+n,(long double)u[ids[n]]*grid->dV[k][j][i]);
++  }
++  if (!gate_file) {
++    char path[80];
++    snprintf(path,sizeof path,"gate1_%d.csv",prank);
++    gate_file=fopen(path,"w");
++    if (!gate_file) QUIT_PLUTO(1);
++    fprintf(gate_file,"step,t_ns,dt_ns,label,mass,cu,pr,pz,energy,Hmass,Hcu,Hpr,Hpz,HE,TCcu,TCE,wallIr,wallIz,wallW,bad_solid_tc\n");
++  }
++  fprintf(gate_file,"%ld,%.17g,%.17g,%s",(long)g_stepNumber,g_time,g_dt,label);
++  for(n=0;n<5;n++) fprintf(gate_file,",%.17g",(double)q[n].sum);
++  for(n=0;n<5;n++) fprintf(gate_file,",%.17g",(double)gate_hydro[n].sum);
++  for(n=0;n<2;n++) fprintf(gate_file,",%.17g",(double)gate_tc_accepted[n].sum);
++  for(n=0;n<3;n++) fprintf(gate_file,",%.17g",lip_wall_ledger[n]);
++  fprintf(gate_file,",%lu\n",gate_solid_tc_nonzero);
++  if (fflush(gate_file) || ferror(gate_file)) QUIT_PLUTO(1);
++}
++
+ #include "lip_g.h"
+ #if EOS == PVTE_LAW
+ #include "lip_glue.h"
+--- a/split_source.c
++++ b/split_source.c
+@@ -23,6 +23,21 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#ifndef T117_GATE1_H
++#define T117_GATE1_H
++typedef struct { long double sum, correction; } GateSum;
++static inline void gate_add(GateSum *a, long double term)
++{
++  const long double adjusted=term-a->correction;
++  const long double next=a->sum+adjusted;
++  a->correction=(next-a->sum)-adjusted;
++  a->sum=next;
++}
++extern GateSum gate_hydro[5], gate_tc_rhs[2], gate_tc_accepted[2];
++extern unsigned long gate_solid_tc_nonzero;
++extern void gate_snapshot(const char *, const Data *, Grid *);
++#endif
++
+ #include "lip_glue.h"
+ 
+ /* ********************************************************************* */
+--- a/rkl.c
++++ b/rkl.c
+@@ -72,6 +72,21 @@
+ */
+ /* /////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#ifndef T117_GATE1_H
++#define T117_GATE1_H
++typedef struct { long double sum, correction; } GateSum;
++static inline void gate_add(GateSum *a, long double term)
++{
++  const long double adjusted=term-a->correction;
++  const long double next=a->sum+adjusted;
++  a->correction=(next-a->sum)-adjusted;
++  a->sum=next;
++}
++extern GateSum gate_hydro[5], gate_tc_rhs[2], gate_tc_accepted[2];
++extern unsigned long gate_solid_tc_nonzero;
++extern void gate_snapshot(const char *, const Data *, Grid *);
++#endif
++
+ #include "lip_g.h"
+ #include <limits.h>
+ 
+--- a/tc_rhs.c
++++ b/tc_rhs.c
+@@ -14,6 +14,21 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#ifndef T117_GATE1_H
++#define T117_GATE1_H
++typedef struct { long double sum, correction; } GateSum;
++static inline void gate_add(GateSum *a, long double term)
++{
++  const long double adjusted=term-a->correction;
++  const long double next=a->sum+adjusted;
++  a->correction=(next-a->sum)-adjusted;
++  a->sum=next;
++}
++extern GateSum gate_hydro[5], gate_tc_rhs[2], gate_tc_accepted[2];
++extern unsigned long gate_solid_tc_nonzero;
++extern void gate_snapshot(const char *, const Data *, Grid *);
++#endif
++
+ 
+ /* ********************************************************************* */
+ void TC_RHS (const Data *d, Data_Arr dU, double *dcoeff,
+--- a/wall_move.c
++++ b/wall_move.c
+@@ -17,6 +17,21 @@
+  * per direction and the wall work, s_f = +1 for solid-left/gas-right, -1 for gas-left/solid-right.
+  * Step 2 (geometry epoch, conservative cover/uncover transaction, tables) and step 3 (replay) come next. */
+ #include "pluto.h"
++#ifndef T117_GATE1_H
++#define T117_GATE1_H
++typedef struct { long double sum, correction; } GateSum;
++static inline void gate_add(GateSum *a, long double term)
++{
++  const long double adjusted=term-a->correction;
++  const long double next=a->sum+adjusted;
++  a->correction=(next-a->sum)-adjusted;
++  a->sum=next;
++}
++extern GateSum gate_hydro[5], gate_tc_rhs[2], gate_tc_accepted[2];
++extern unsigned long gate_solid_tc_nonzero;
++extern void gate_snapshot(const char *, const Data *, Grid *);
++#endif
++
+ 
+ static double **wall_wr = NULL, **wall_wz = NULL;     /* [NX2_TOT][NX1_TOT], code units */
+ double lip_wall_ledger[5] = {0.0, 0.0, 0.0, 0.0, 0.0}; /* per-rank partials: impulse r, impulse z, work, P_w floor
+--- a/update_stage.c
++++ b/update_stage.c
+@@ -30,6 +30,21 @@
+ */
+ /* ///////////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
++#ifndef T117_GATE1_H
++#define T117_GATE1_H
++typedef struct { long double sum, correction; } GateSum;
++static inline void gate_add(GateSum *a, long double term)
++{
++  const long double adjusted=term-a->correction;
++  const long double next=a->sum+adjusted;
++  a->correction=(next-a->sum)-adjusted;
++  a->sum=next;
++}
++extern GateSum gate_hydro[5], gate_tc_rhs[2], gate_tc_accepted[2];
++extern unsigned long gate_solid_tc_nonzero;
++extern void gate_snapshot(const char *, const Data *, Grid *);
++#endif
++
+ #include "lip_g.h"
+ #if EOS == PVTE_LAW
+ #include "lip_glue.h"
+--- a/init.c
++++ b/init.c
+@@ -1,5 +1,20 @@
+ /* init.c -- lipsim v0: ambient air at rest; physics in LipSource (split_source.c). */
+ #include "lip_glue.h"
++#ifndef T117_GATE1_H
++#define T117_GATE1_H
++typedef struct { long double sum, correction; } GateSum;
++static inline void gate_add(GateSum *a, long double term)
++{
++  const long double adjusted=term-a->correction;
++  const long double next=a->sum+adjusted;
++  a->correction=(next-a->sum)-adjusted;
++  a->sum=next;
++}
++extern GateSum gate_hydro[5], gate_tc_rhs[2], gate_tc_accepted[2];
++extern unsigned long gate_solid_tc_nonzero;
++extern void gate_snapshot(const char *, const Data *, Grid *);
++#endif
++
+ 
+ static double rho_amb = -1.0;
+ 
+--- a/main.c
++++ b/main.c
+@@ -261,6 +261,7 @@
+          g_dt = dt(n). After this step U^n -> U^{n+1}
+      ---------------------------------------------------- */
+ 
++    if (first_step && (g_stepNumber==0 || !lip_wall_table_on())) gate_snapshot("entry",&data,grd);
+     if (cmd_line.jet != -1) SetJetDomain (&data, cmd_line.jet, runtime.log_freq, grd);
+     {
+        int i,j,k;
+--- a/main.c
++++ b/main.c
+@@ -315,6 +315,7 @@
+      ---------------------------------------------------- */
+ 
+     g_time += g_dt;
++    gate_snapshot("step_exit",&data,grd);
+ 
+     #if SHOW_TIMING
+     clock_end = clock();
+--- a/main.c
++++ b/main.c
+@@ -493,10 +493,12 @@
+   #else // Source step dt -> Hydro step dt -> Hydro step dt -> Source step dt
+   if ((g_stepNumber%2) == 0){
+     err = AdvanceStep (d, Dts, grid);
++    gate_snapshot("hydro_exit",d,grid);
+     SplitSource (d, g_dt, Dts, grid);
+   }else{
+     SplitSource (d, g_dt, Dts, grid);
+     err = AdvanceStep (d, Dts, grid);
++    gate_snapshot("hydro_exit",d,grid);
+   }
+   #endif
+ 
+--- a/split_source.c
++++ b/split_source.c
+@@ -80,6 +80,7 @@
+ 
+ /* lipsim (PLAN v3): laser absorption, radiative cooling and target evaporation source, operator split.
+    This is the only change to the upstream file. */
++  gate_snapshot("source_entry",d,grid);
+   LipSource (d, dt, Dts, grid);
+ 
+ #if (PARABOLIC_FLUX & SUPER_TIME_STEPPING)
+--- a/split_source.c
++++ b/split_source.c
+@@ -82,6 +82,7 @@
+    This is the only change to the upstream file. */
+   gate_snapshot("source_entry",d,grid);
+   LipSource (d, dt, Dts, grid);
++  gate_snapshot("source_exit",d,grid);
+ 
+ #if (PARABOLIC_FLUX & SUPER_TIME_STEPPING)
+   STS (d, dt, Dts, grid);
+--- a/split_source.c
++++ b/split_source.c
+@@ -90,6 +90,7 @@
+ 
+ #if (PARABOLIC_FLUX & RK_LEGENDRE)
+   RKL (d, dt, Dts, grid);
++  gate_snapshot("rkl_exit",d,grid);
+ #endif
+ 
+ #if RADIATION_NR
+--- a/wall_move.c
++++ b/wall_move.c
+@@ -640,6 +640,7 @@
+   if (!first)
+     for (j = JBEG; j <= JEND; j++) for (i = IBEG; i <= IEND; i++) if (snew[j][i] != solid_c[j][i]) nchg += 1.0;
+   reduce_sum(&nchg, 1);
++  if (!first && (restarted || nchg>0.)) gate_snapshot(restarted?"entry":"remap_before",d,grid);
+   if (!first && nchg > 0.0) transaction(d, grid, snew);
+   for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) solid_c[j][i] = snew[j][i];
+   epoch_record(grid, k, nchg, 1, first);                        /* phase 1 (held for the very first epoch) */
+--- a/wall_move.c
++++ b/wall_move.c
+@@ -643,5 +643,6 @@
+   if (!first && (restarted || nchg>0.)) gate_snapshot(restarted?"entry":"remap_before",d,grid);
+   if (!first && nchg > 0.0) transaction(d, grid, snew);
+   for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) solid_c[j][i] = snew[j][i];
++  if (!first && nchg>0.) gate_snapshot("remap_after",d,grid);
+   epoch_record(grid, k, nchg, 1, first);                        /* phase 1 (held for the very first epoch) */
+ }
+--- a/update_stage.c
++++ b/update_stage.c
+@@ -270,6 +270,30 @@
+       { /* lipsim S-v1a step 1 (astra 1217-B F1): moving-wall piston flux at fluid|solid faces; identity for w = 0 */
+         extern void lip_wall_flux(const Sweep *, int, int, double, Grid *);
+         lip_wall_flux (&sweep, nbeg-1, nend, dt, grid);
++/* Sum the same discrete pressure operator before its cylindrical face
++ * divergence and geometry terms are combined. This preserves exact zero
++ * for a constant pressure without dropping any physical boundary flux. */
++const int gate_vars[5]={RHO,TRC,MX1,MX2,ENG};
++const int gate_normal=g_dir==IDIR?2:3;
++const int gate_k=g_k;
++for(int c=nbeg;c<=nend;c++) {
++  if (sweep.flag[c]&FLAG_INTERNAL_BOUNDARY) continue;
++  const int i=g_dir==IDIR?c:g_i, j=g_dir==JDIR?c:g_j;
++  const long double coefficient=.5L*dt*grid->dV[gate_k][j][i]/grid->dx[g_dir][c];
++  gate_add(gate_hydro+gate_normal,-coefficient*(sweep.press[c]-sweep.press[c-1]));
++  for(int side=0;side<2;side++) {
++    const int near=side?c+1:c-1;
++    const int face=side?c:c-1;
++    const int physical=side?(c==nend && grid->end[g_dir]==grid->gend[g_dir]):
++                             (c==nbeg && grid->beg[g_dir]==grid->gbeg[g_dir]);
++    const int wall=(sweep.flag[near]&FLAG_INTERNAL_BOUNDARY)!=0;
++    if (!(physical||wall)) continue;
++    const double area=g_dir==IDIR?grid->A[IDIR][gate_k][j][face]:grid->A[JDIR][gate_k][face][i];
++    for(int n=0;n<5;n++)
++      gate_add(gate_hydro+n,(side?-.5L:.5L)*dt*area*sweep.flux[face][gate_vars[n]]);
++  }
++}
++
+       }
+       #endif
+ 
+--- a/tc_rhs.c
++++ b/tc_rhs.c
+@@ -80,6 +80,19 @@
+     KTOT_LOOP (k) NVAR_LOOP(nv) sweep.vn[k][nv] = d->Vc[nv][k][j][i];
+   }
+   TC_Flux (d->Tc, &sweep, dcoeff, beg-1, end, grid);
++extern int lip_wall_face(int,int,Grid *);
++for(int f=beg-1;f<=end;f++) {
++  if (lip_wall_face(g_dir,f,grid) && (sweep.tc_flux[f][TRC]!=0. || sweep.tc_flux[f][ENG]!=0.))
++    gate_solid_tc_nonzero++;
++}
++for(int side=0;side<2;side++) {
++  if (side ? grid->end[g_dir]!=grid->gend[g_dir] : grid->beg[g_dir]!=grid->gbeg[g_dir]) continue;
++  const int f=side?end:beg-1;
++  const double area=g_dir==IDIR?grid->A[IDIR][k][j][f]:grid->A[JDIR][k][f][i];
++  gate_add(gate_tc_rhs,(side?1.L:-1.L)*area*sweep.tc_flux[f][TRC]);
++  gate_add(gate_tc_rhs+1,(side?1.L:-1.L)*area*sweep.tc_flux[f][ENG]);
++}
++
+ 
+ /* --------------------------------------------------------
+    2. Multiply flux X area & compute rhs
+--- a/rkl.c
++++ b/rkl.c
+@@ -197,6 +197,7 @@
+   g_intStage = 1;
+   Boundary(d, 0, grid);
+ 
++  memset(gate_tc_rhs,0,sizeof gate_tc_rhs);
+   Dts->invDt_par  = ParabolicRHS(d, MY_0, &box, NULL, RK_LEGENDRE, 1.0, grid);
+ #if EOS != PVTE_LAW
+   Dts->invDt_par /= (double) dimensions;
+--- a/rkl.c
++++ b/rkl.c
+@@ -199,6 +199,7 @@
+ 
+   memset(gate_tc_rhs,0,sizeof gate_tc_rhs);
+   Dts->invDt_par  = ParabolicRHS(d, MY_0, &box, NULL, RK_LEGENDRE, 1.0, grid);
++  const long double gate_rhs0[2]={gate_tc_rhs[0].sum,gate_tc_rhs[1].sum};
+ #if EOS != PVTE_LAW
+   Dts->invDt_par /= (double) dimensions;
+ #endif  
+--- a/rkl.c
++++ b/rkl.c
+@@ -272,6 +272,7 @@
+     } 
+   }
+  
++  long double gate_prev[2]={0}, gate_now[2]={mu_tilde_j*tau*gate_rhs0[0],mu_tilde_j*tau*gate_rhs0[1]};
+   if (rkl_stage_invalid(Y_jm1,d,&box,grid)) { g_time=t0; return 1; }
+   /* s loop */
+   s = 1;
+--- a/rkl.c
++++ b/rkl.c
+@@ -306,6 +306,7 @@
+     
+     g_intStage = s;
+     Boundary(d, 0, grid);
++    memset(gate_tc_rhs,0,sizeof gate_tc_rhs);
+     ParabolicRHS (d, MY_jm1, &box, NULL, RK_LEGENDRE, 1.0, grid);
+     DOM_LOOP (k,j,i){ 
+       for (nv_indx = 0; nv_indx < nvar_rkl; nv_indx++) {  
+--- a/rkl.c
++++ b/rkl.c
+@@ -308,6 +308,14 @@
+     Boundary(d, 0, grid);
+     memset(gate_tc_rhs,0,sizeof gate_tc_rhs);
+     ParabolicRHS (d, MY_jm1, &box, NULL, RK_LEGENDRE, 1.0, grid);
++
++    for(int q=0;q<2;q++) {
++      const long double next=mu_j*gate_now[q]+nu_j*gate_prev[q]
++        +tau*mu_tilde_j*gate_tc_rhs[q].sum+gamma_j*tau*gate_rhs0[q];
++      gate_prev[q]=gate_now[q];
++      gate_now[q]=next;
++    }
++
+     DOM_LOOP (k,j,i){ 
+       for (nv_indx = 0; nv_indx < nvar_rkl; nv_indx++) {  
+         nv = var_list[nv_indx];
+--- a/rkl.c
++++ b/rkl.c
+@@ -357,6 +357,7 @@
+   }/* s loop */
+ 
+   DOM_LOOP (k,j,i) NVAR_LOOP(nv) d->Uc[k][j][i][nv] = Y_jm1[k][j][i][nv];
++  for(int q=0;q<2;q++) gate_add(gate_tc_accepted+q,gate_now[q]);
+    
+   g_time = t0;
+   return 0;
+--- a/init.c
++++ b/init.c
+@@ -267,6 +267,29 @@
+ }
+ 
+ /* End of every LipSource step: same wall update (sources are already skipped in solid cells). */
++/* Compare the actual legacy masks directly around the existing latch update. */
++static int gate_legacy_before(Data *d, Grid *grid)
++{
++  if (lip_wall_table_on()) return 0;
++  int i,j,k, changes=0;
++  DOM_LOOP(k,j,i) {
++    const int old=lip_solid_ij(grid,i,j);
++    const double r=grid->x[IDIR][i], z=grid->x[JDIR][j];
++    const int next=solid_w(r,grid->dx[IDIR][i],z,g_time);
++    if (old==next) continue;
++    double prim[NVAR], cons[NVAR], *v=prim, *u=cons;
++    for(int n=0;n<NVAR;n++) v[n]=d->Vc[n][k][j][i];
++    PrimToCons(&v,&u,0,0);
++    const double V=grid->dV[k][j][i];
++    printLog("T117_LEGACY %ld %.17g %.17g %.17g %.17g %d %d %.17g %.17g %.17g %.17g %.17g %.17g\n",
++             (long)g_stepNumber,g_time,lip_control_wall_time(),r,z,old,next,V,
++             u[RHO]*V,u[TRC]*V,u[MX1]*V,u[MX2]*V,u[ENG]*V);
++    changes++;
++  }
++  if (changes) gate_snapshot("legacy_before",d,grid);
++  return changes;
++}
++
+ void lip_apply_walls(Data *d, Grid *grid)
+ {
+   if (g_inputParam[CROWN_ON] < 0.5) return;
+--- a/init.c
++++ b/init.c
+@@ -293,7 +293,9 @@
+ void lip_apply_walls(Data *d, Grid *grid)
+ {
+   if (g_inputParam[CROWN_ON] < 0.5) return;
++  const int changes=gate_legacy_before(d,grid);
+   if (!lip_wall_table_on())
+     t_wall = g_time;   /* legacy: the only place the wall geometry advances (once per full step) */
+   wall_update(d, grid);
+-}
++  if (changes) gate_snapshot("legacy_after",d,grid);
++}
+--- a/wall_move.c
++++ b/wall_move.c
+@@ -621,6 +621,23 @@
+ }
+ 
+ /* once per full step, before either operator: commit the geometry and run the transaction if the mask changed */
++/* Observational evidence only: hash the actual owned committed ring. */
++static unsigned long h_wall_repeats;
++static void h_mask_record(Grid *grid, int frame)
++{
++  unsigned long long digest=14695981039346656037ULL;
++  unsigned long nonzero_velocity=0;
++  for(int j=JBEG;j<=JEND;j++) for(int i=IBEG;i<=IEND;i++) {
++    digest=(digest ^ (unsigned char)solid_c[j][i])*1099511628211ULL;
++    nonzero_velocity+=(wall_wr[j][i]!=0. || wall_wz[j][i]!=0.);
++  }
++  printLog("H_MASK %ld %.17g %d %d %d %d %d %016llx %lu %lu\n",
++    (long)g_stepNumber,g_time,frame,grid->beg[IDIR]-grid->gbeg[IDIR],
++    grid->end[IDIR]-grid->gbeg[IDIR],grid->beg[JDIR]-grid->gbeg[JDIR],
++    grid->end[JDIR]-grid->gbeg[JDIR],digest,nonzero_velocity,h_wall_repeats);
++  h_wall_repeats=0;
++}
++
+ void lip_wall_epoch(Data *d, Grid *grid)
+ {
+   if (!lip_wall_table_on()) return;
+--- a/wall_move.c
++++ b/wall_move.c
+@@ -641,7 +641,7 @@
+ void lip_wall_epoch(Data *d, Grid *grid)
+ {
+   if (!lip_wall_table_on()) return;
+-  if ((long)g_stepNumber == ep_step && solid_c != NULL) return;
++  if ((long)g_stepNumber == ep_step && solid_c != NULL) { h_wall_repeats++; return; }
+   int first = (solid_c == NULL);
+   int restarted = !first && ((long)g_stepNumber != ep_step + 1 || g_time < t_epoch);
+   ep_step = g_stepNumber; t_epoch = g_time;
+--- a/wall_move.c
++++ b/wall_move.c
+@@ -661,5 +661,6 @@
+   if (!first && nchg > 0.0) transaction(d, grid, snew);
+   for (j = 0; j < NX2_TOT; j++) for (i = 0; i < NX1_TOT; i++) solid_c[j][i] = snew[j][i];
+   if (!first && nchg>0.) gate_snapshot("remap_after",d,grid);
++  h_mask_record(grid,k);
+   epoch_record(grid, k, nchg, 1, first);                        /* phase 1 (held for the very first epoch) */
+ }

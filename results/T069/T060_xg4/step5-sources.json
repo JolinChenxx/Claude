@@ -1,0 +1,35 @@
+{
+  "2": {
+    "archive": "D:\\sim_runs\\T060\\high_xg4_G0wr\\it2\\image_v2r_t28",
+    "sha256": {
+      "metrics_b_sa_high.csv": "aede3531b2dbe7e5020f56393e7aba6e3063697bb5c4b97f0e21dffe7aa48fd7",
+      "peak_lift.csv": "e9ee6b0f8aa93d4e54eb0d413278452cb7e58797535586c66f4c5435e75e538f",
+      "image_summary.json": "1c7cd3765defeba1135e0cda32b2e890c7c9ce0f5ee52807ac98437b9927c973",
+      "frames_b_sa.npz": "051ff0ab2cfcbe56b2e1c550daa2505bea2582d1e36f7b8c28bf8cbc4e240ba2",
+      "frames_b_thin.npz": "14b8eb2d0cb942da2b91396be2bf34e1ea0c31c778a393ee79534944416fc8bd"
+    }
+  },
+  "3": {
+    "archive": "D:\\sim_runs\\T069\\T060_xg4\\image_v3r_t28",
+    "sha256": {
+      "metrics_b_sa_high.csv": "3610a910458a3b28467ab1dba46ba7285e5e6b33f6a26aef6a80c25a80542de1",
+      "peak_lift.csv": "e591530d8ae4104f12435b310c9b43cf3d917380f4b0ea4821478a41b32c40c1",
+      "image_summary.json": "24c6cf52a423ea6f5a0541ef246ad48cfb1aaa12cc21997e99c6cbca5fd0c797",
+      "frames_b_sa.npz": "6c8836a91074413367f85222a5c9477cee79642e6da985b324dc186e878957d8",
+      "frames_b_thin.npz": "97364bd5b1bec5ca877460c02e128b70320e8b0120d7da0761bced44e256a0cb"
+    }
+  },
+  "acceptance": {
+    "counts_pixels_frames": {
+      "1+1e-9": [
+        212,
+        15
+      ],
+      "1.01": [
+        0,
+        0
+      ]
+    },
+    "max_ratio": 1.0016246094949426
+  }
+}

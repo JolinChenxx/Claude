@@ -1,0 +1,193 @@
+{
+  "1/19": {
+    "shared_copies": 1,
+    "same_bits": true,
+    "timestep": [
+      0.0016738604587952306,
+      0.0016738604587952306
+    ],
+    "flags": [
+      37.0,
+      33.0
+    ],
+    "max_primitive": 0.0,
+    "max_flux": 0.0,
+    "split_pressure_difference": 0.0
+  },
+  "1/20": {
+    "shared_copies": 2,
+    "same_bits": true,
+    "timestep": [
+      0.0016738604587952306,
+      0.0016738604587952306
+    ],
+    "flags": [
+      33.0,
+      33.0
+    ],
+    "max_primitive": 0.0,
+    "max_flux": 0.0,
+    "split_pressure_difference": 0.0
+  },
+  "1/21": {
+    "shared_copies": 1,
+    "same_bits": true,
+    "timestep": [
+      0.0016738604587952306,
+      0.0016738604587952306
+    ],
+    "flags": [
+      33.0,
+      0.0
+    ],
+    "max_primitive": 0.0,
+    "max_flux": 0.0,
+    "split_pressure_difference": 0.0
+  },
+  "1/22": {
+    "shared_copies": 1,
+    "same_bits": true,
+    "timestep": [
+      0.0016738604587952306,
+      0.0016738604587952306
+    ],
+    "flags": [
+      0.0,
+      0.0
+    ],
+    "max_primitive": 0.0,
+    "max_flux": 0.0,
+    "split_pressure_difference": 0.0
+  },
+  "2/19": {
+    "shared_copies": 1,
+    "same_bits": true,
+    "timestep": [
+      0.0016738604587952306,
+      0.0016738604587952306
+    ],
+    "flags": [
+      37.0,
+      33.0
+    ],
+    "max_primitive": 0.0,
+    "max_flux": 0.0,
+    "split_pressure_difference": 0.0
+  },
+  "2/20": {
+    "shared_copies": 2,
+    "same_bits": true,
+    "timestep": [
+      0.0016738604587952306,
+      0.0016738604587952306
+    ],
+    "flags": [
+      33.0,
+      33.0
+    ],
+    "max_primitive": 0.0,
+    "max_flux": 0.0,
+    "split_pressure_difference": 0.0
+  },
+  "2/21": {
+    "shared_copies": 1,
+    "same_bits": true,
+    "timestep": [
+      0.0016738604587952306,
+      0.0016738604587952306
+    ],
+    "flags": [
+      33.0,
+      0.0
+    ],
+    "max_primitive": 0.0,
+    "max_flux": 0.0,
+    "split_pressure_difference": 0.0
+  },
+  "2/22": {
+    "shared_copies": 1,
+    "same_bits": true,
+    "timestep": [
+      0.0016738604587952306,
+      0.0016738604587952306
+    ],
+    "flags": [
+      0.0,
+      0.0
+    ],
+    "max_primitive": 0.0,
+    "max_flux": 0.0,
+    "split_pressure_difference": 0.0
+  },
+  "owned_fields": {
+    "bitwise": true,
+    "max_abs_by_field": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "epochs": {
+    "terminal": [
+      26673.0,
+      62.507,
+      63.0,
+      0.0,
+      -171725.1167571775,
+      -155077.18016452595,
+      -21769.140654517425,
+      59701.0,
+      13.480054502122671,
+      183.0,
+      130.0,
+      0.0,
+      0.0,
+      0.0,
+      2.939e-16,
+      66.0,
+      1079999928.2812505,
+      0.0,
+      0.0,
+      0.0,
+      205.84375,
+      134.125,
+      0.0,
+      0.0,
+      2.0
+    ],
+    "max_abs_by_column": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.820766091346741e-11,
+      2.9103830456733704e-11,
+      7.275957614183426e-12,
+      0.0,
+      1.0658141036401503e-14,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.76837158203125e-07,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

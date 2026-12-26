@@ -1,0 +1,94 @@
+{
+  "branch": "A1b_reference",
+  "frames": [
+    {
+      "dump": 11,
+      "time_ns": 27.4999,
+      "min_temperature_K": 293.1499999999601,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 27.4999,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 12,
+      "time_ns": 29.99946,
+      "min_temperature_K": 293.1499999999085,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 29.99946,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 13,
+      "time_ns": 32.49912,
+      "min_temperature_K": 293.1499999999454,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 32.49912,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 14,
+      "time_ns": 34.99962,
+      "min_temperature_K": 293.1499999998528,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 34.99962,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 15,
+      "time_ns": 37.49988,
+      "min_temperature_K": 293.149999999836,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 37.49988,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dump": 16,
+      "time_ns": 39.99903,
+      "min_temperature_K": 293.14999999977937,
+      "gas_cells_below_200_K": 0,
+      "old_time_ns": 39.99903,
+      "shock_difference_um": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "max_budget_abs_diff_J": {},
+  "repair_messages": {
+    "pluto.0.log": 0,
+    "pluto.1.log": 0,
+    "pluto.10.log": 0,
+    "pluto.11.log": 0,
+    "pluto.12.log": 0,
+    "pluto.13.log": 0,
+    "pluto.14.log": 0,
+    "pluto.15.log": 0,
+    "pluto.2.log": 0,
+    "pluto.3.log": 0,
+    "pluto.4.log": 0,
+    "pluto.5.log": 0,
+    "pluto.6.log": 0,
+    "pluto.7.log": 0,
+    "pluto.8.log": 0,
+    "pluto.9.log": 0
+  },
+  "max_shock_abs_diff_um": [
+    0.0,
+    0.0
+  ]
+}

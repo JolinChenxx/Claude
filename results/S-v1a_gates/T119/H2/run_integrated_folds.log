@@ -1,0 +1,24 @@
+v1r ranks=1 PID=21260 projected=21.32/128
+PASS v1r ranks=1: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+v1r ranks=16 PID=48680 projected=35.64/128
+PASS v1r ranks=16: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+v1r ranks=15 PID=14752 projected=35.11/128
+PASS v1r ranks=15: {'PE-m_gas': 5, 'par_W': 5, 'par_ev': 5}
+v1j ranks=1 PID=71808 projected=21.75/128
+PASS v1j ranks=1: {'drop_W': 15, 'PE-m_gas': 15}
+v1j ranks=16 PID=40356 projected=27.29/128
+PASS v1j ranks=16: {'drop_W': 15, 'PE-m_gas': 15}
+v1j ranks=15 PID=66308 projected=34.16/128
+PASS v1j ranks=15: {'drop_W': 15, 'PE-m_gas': 15}
+v1q ranks=1 PID=34124 projected=21.19/128
+PASS v1q ranks=1: {'drop_W': 44, 'PE-m_gas': 44}
+v1q ranks=16 PID=50232 projected=36.19/128
+PASS v1q ranks=16: {'drop_W': 44, 'PE-m_gas': 44}
+v1q ranks=15 PID=74592 projected=46.08/128
+PASS v1q ranks=15: {'drop_W': 44, 'PE-m_gas': 44}
+v1r_covered ranks=1 PID=56084 projected=52.80/128
+PASS v1r_covered ranks=1: {'PE-m_gas': 3, 'par_W': 3, 'par_ev': 3}
+v1r_covered ranks=16 PID=64124 projected=67.27/128
+PASS v1r_covered ranks=16: {'PE-m_gas': 3, 'par_W': 3, 'par_ev': 3}
+v1r_covered ranks=15 PID=51944 projected=65.10/128
+PASS v1r_covered ranks=15: {'PE-m_gas': 3, 'par_W': 3, 'par_ev': 3}

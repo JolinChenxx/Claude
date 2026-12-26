@@ -1,0 +1,3 @@
+Corrupt lane reader PID=29084 projected=19.33/128
+['0,0,0,0,-1,-1,-1,replay-init,terminal,validate sealed writer header']
+PASS corrupted sealed lane rejected with terminal audit

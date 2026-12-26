@@ -1,0 +1,16 @@
+r16_writer MPI PID=32000 projected=64.58/128
+r16_reader MPI PID=18532 projected=64.99/128
+r16_split_write MPI PID=48948 projected=63.62/128
+r16_split_write MPI PID=59988 projected=63.94/128
+PASS r16_split_write: exhausted parcel checkpoint 1, step 2, cursor 2
+r16_split_read MPI PID=46152 projected=63.37/128
+r16_split_read MPI PID=70400 projected=64.82/128
+PASS r16_split_read: exhausted parcel checkpoint 1, step 2, cursor 2
+r15_writer MPI PID=64972 projected=63.20/128
+r15_reader MPI PID=58896 projected=63.12/128
+r15_split_write MPI PID=18532 projected=57.22/128
+r15_split_write MPI PID=76676 projected=61.39/128
+PASS r15_split_write: exhausted parcel checkpoint 1, step 2, cursor 2
+r15_split_read MPI PID=38688 projected=63.21/128
+r15_split_read MPI PID=8592 projected=63.21/128
+PASS r15_split_read: exhausted parcel checkpoint 1, step 2, cursor 2

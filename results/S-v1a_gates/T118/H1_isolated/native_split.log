@@ -1,0 +1,10 @@
+write MPI PID=59464 projected=34.28/128
+write MPI PID=56040 projected=34.52/128
+PASS write saved boundary=0x1.53ff87f023e9fp+5 record=2 step=2
+read_tie MPI PID=41072 projected=34.37/128
+read_tie MPI PID=17560 projected=34.85/128
+PASS read_tie saved boundary=0x1.53ff87f023e9fp+5 record=2 step=2
+continuous_partial MPI PID=24060 projected=34.54/128
+read_partial MPI PID=61116 projected=34.52/128
+read_partial MPI PID=9520 projected=34.58/128
+PASS read_partial saved boundary=0x1.53ff92f2b66b6p+5 record=3 step=2

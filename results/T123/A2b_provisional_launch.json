@@ -1,0 +1,16 @@
+{
+  "pid": 3208,
+  "command": [
+    "C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe",
+    "-n",
+    "32",
+    "D:\\sim_tools\\pluto_lip\\build_v1x9\\mpi\\pluto.exe",
+    "-dec",
+    "32",
+    "1",
+    "-restart",
+    "96"
+  ],
+  "projected": 64.1232002337521,
+  "started": 1797931093.044271
+}

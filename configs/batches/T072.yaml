@@ -1,0 +1,12 @@
+# T072: P2-PE (PREREG_v0 'P2-PE', user approved 2026-12-07). v1x6 build (P2-PE gas source), near-critical ablation source in
+# the target model; same-configuration Picard seeded from T071 C G0wr it5, it6 -> it8, stop early on the T070/T071 criterion.
+name: T072
+pluto_exe: D:/sim_tools/pluto_lip/build_v1x6/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d_kz
+root: D:/sim_runs/T072
+numerics:
+  runs:
+    - {id: high_xg4bdpe_C_G0wr,  case: configs/cases/v1rsxgbdpe_high.yaml, grid: G0wr,  nec: thin, tstop_ns: 800, procs: 16, picard: 8, start_it: 6, prev_run: D:/sim_runs/T071/high_xg4bd_C_G0wr/it5, src_on: 1, rmax_par: 1000}
+    - {id: high_xg4pe_C_G0wr,    case: configs/cases/v1rsxgpe_high.yaml,   grid: G0wr,  nec: thin, tstop_ns: 800, procs: 16, picard: 8, start_it: 6, prev_run: D:/sim_runs/T071/high_xg4bd_C_G0wr/it5, src_on: 1, rmax_par: 1000}
+    - {id: high_xg4bdpe_C_G0wrr, case: configs/cases/v1rsxgbdpe_high.yaml, grid: G0wrr, nec: thin, tstop_ns: 800, procs: 32, picard: 8, start_it: 6, prev_run: D:/sim_runs/T071/high_xg4bd_C_G0wr/it5, src_on: 1, rmax_par: 1000}

@@ -1,0 +1,23 @@
+{
+  "rise_m_s": 114.92972720672132,
+  "H_any_um": 90.5625,
+  "H_conn_um": 0.3125,
+  "full": {
+    "first": 50.9,
+    "last": 799.9,
+    "supported_ns": 749.0,
+    "invalid_mean": 2.362251802403204e-05,
+    "invalid_peak": 0.0049383,
+    "far_mean": 0.0,
+    "far_peak": 0.0
+  },
+  "early": {
+    "first": 50.9,
+    "last": 199.9,
+    "supported_ns": 149.0,
+    "invalid_mean": 0.00011874675167785234,
+    "invalid_peak": 0.0049383,
+    "far_mean": 0.0,
+    "far_peak": 0.0
+  }
+}

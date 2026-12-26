@@ -1,0 +1,164 @@
+T116 case mixed_wall_heating rho=1 Y=0.25 T=900 Ts=1800
+T116 case mixed_wall_heating interval=3.1365620739391883e-010 accepted=42 rejected=0 initial_D=0 final_D=0 limited=0
+T116 midpoint N=128 max_fine_change=2.6855566200514737e-006
+T116 midpoint N=256 max_fine_change=6.5468915413131795e-007
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.25 reference=0.25 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=823811.48946572223 reference=823818.44092743448 scaled=8.4380991816860857e-006
+T116 compare[5] heun=823811.48946572223 reference=823818.44092743448 scaled=8.4380991816860857e-006
+T116 compare[6] heun=1295.4965194532101 reference=1295.506139252419 scaled=7.4255141811989545e-006
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=275729.52637662768 reference=275736.47783833969 scaled=2.5210526247783591e-005
+T116 compare[14] heun=3.2141058250202537e-011 reference=3.1896073733849775e-011 scaled=4.4698518260294923e-007
+T116 dump17 maximum_scaled_error=2.5210526247783591e-005
+T116 case mixed_wall_cooling rho=1 Y=0.5 T=2600 Ts=1500
+T116 case mixed_wall_cooling interval=1.5191547444828662e-010 accepted=22 rejected=0 initial_D=0 final_D=0 limited=0
+T116 midpoint N=128 max_fine_change=9.23837763034123e-005
+T116 midpoint N=256 max_fine_change=2.6091228160850125e-005
+T116 midpoint N=512 max_fine_change=6.5180663884253689e-006
+T116 midpoint N=1024 max_fine_change=1.5103639394590386e-006
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.5 reference=0.5 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=1177343.1525099841 reference=1177322.0234619582 scaled=1.7946702435586223e-005
+T116 compare[5] heun=1177343.1525099841 reference=1177322.0234619582 scaled=1.7946702435586223e-005
+T116 compare[6] heun=2210.5699305991598 reference=2210.5376653430662 scaled=1.459611233926498e-005
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=-273584.25988135097 reference=-273605.38893168198 scaled=7.7224540106888878e-005
+T116 compare[14] heun=0.0024237002187979442 reference=0.0024213928340980867 scaled=0.0009529162998109411
+T116 dump17 maximum_scaled_error=0.0009529162998109411
+T116 case nearly_pure_positive_removal rho=1 Y=0.99999999989999999 T=3500 Ts=900
+T116 case nearly_pure_positive_removal interval=9.9999999999999998e-013 accepted=1 rejected=0 initial_D=1079883890.9390879 final_D=1078594465.4136684 limited=0
+T116 midpoint N=128 max_fine_change=3.1030111969201267e-010
+T116 midpoint N=256 max_fine_change=7.7569231494091419e-011
+T116 compare[0] heun=0.99892076124786799 reference=0.99892076096185167 scaled=2.8632533521712481e-010
+T116 compare[1] heun=0.99892076114786799 reference=0.99892076086185166 scaled=2.8632533524578828e-010
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=767912.09046455857 reference=767912.09004980931 scaled=5.4009991973292414e-010
+T116 compare[5] heun=767912.09046455857 reference=767912.09004980931 scaled=5.4009991973292414e-010
+T116 compare[6] heun=3499.1955630136604 reference=3499.1955623791105 scaled=1.8134165257172177e-010
+T116 compare[7] heun=0.0010792387521319647 reference=0.0010792390381489589 scaled=2.6501727981457459e-007
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=1076.8822322564938 reference=1076.882646999529 scaled=3.8513299138332408e-007
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=1076.8822322564938 reference=1076.882646999529 scaled=3.8513299138332408e-007
+T116 compare[13] heun=0 reference=0 scaled=0
+T116 compare[14] heun=0.0077437535575262707 reference=0.007743759765130788 scaled=8.0162669110348988e-007
+T116 dump17 maximum_scaled_error=8.0162669110348988e-007
+T116 case hot_high_kinetic rho=1 Y=0.90000000000000002 T=8000 Ts=1100
+T116 case hot_high_kinetic interval=9.9999999999999998e-013 accepted=3 rejected=0 initial_D=1469367884.0626383 final_D=1460363383.931124 limited=0
+T116 midpoint N=128 max_fine_change=7.2014057972352591e-008
+T116 midpoint N=256 max_fine_change=1.7998786930860221e-008
+T116 compare[0] heun=0.99853515581334784 reference=0.99853514756474782 scaled=8.2607007328255633e-009
+T116 compare[1] heun=0.89853515581334786 reference=0.89853514756474784 scaled=9.1800527198028217e-009
+T116 compare[2] heun=39941.406232533904 reference=39941.405902589919 scaled=8.2607003314915641e-009
+T116 compare[3] heun=-19970.703116266952 reference=-19970.702951294959 scaled=8.2607003314915641e-009
+T116 compare[4] heun=1004132616.8103747 reference=1004132604.5664659 scaled=1.2193517894409394e-008
+T116 compare[5] heun=5597460.9970272779 reference=5597457.0017176867 scaled=7.1377227016970342e-007
+T116 compare[6] heun=7928.0365220955036 reference=7928.0342943919795 scaled=2.8099065183017287e-007
+T116 compare[7] heun=0.0014648441866522584 reference=0.0014648524352519553 scaled=5.6310106727747037e-006
+T116 compare[8] heun=58.593767466090327 reference=58.594097410078241 scaled=5.6310106733985536e-006
+T116 compare[9] heun=-29.296883733045163 reference=-29.297048705039121 scaled=5.6310106733985536e-006
+T116 compare[10] heun=1470358.0448467021 reference=1470366.4264311139 scaled=5.7003371819796431e-006
+T116 compare[11] heun=1464844.1866522583 reference=1464852.4352519568 scaled=5.6310106738604449e-006
+T116 compare[12] heun=5513.8581944438629 reference=5513.9911791570457 scaled=2.4117686964305265e-005
+T116 compare[13] heun=-128491.81751829278 reference=-128495.67960805228 scaled=3.0056183766458358e-005
+T116 compare[14] heun=7.88559183224916 reference=7.885826580278656 scaled=2.976834794757469e-005
+T116 dump17 maximum_scaled_error=3.0056183766458358e-005
+T116 case cold_radiation_limit rho=1 Y=0.10000000000000001 T=200 Ts=900
+T116 case cold_radiation_limit interval=1.0000000000000001e-009 accepted=1 rejected=0 initial_D=0 final_D=0 limited=2
+T116 midpoint N=128 max_fine_change=0
+T116 midpoint N=256 max_fine_change=0
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.10000000000000001 reference=0.10000000000000001 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=132638.275472601 reference=132638.275472601 scaled=0
+T116 compare[5] heun=132638.275472601 reference=132638.275472601 scaled=0
+T116 compare[6] heun=200.00000000000003 reference=200.00000000000003 scaled=0
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=0 reference=0 scaled=0
+T116 compare[14] heun=0 reference=0 scaled=0
+T116 dump17 maximum_scaled_error=0
+T116 case warm_radiation_unlimited rho=1 Y=0.5 T=4000 Ts=900
+T116 case warm_radiation_unlimited interval=1.0000000000000001e-009 accepted=1 rejected=0 initial_D=0 final_D=0 limited=0
+T116 midpoint N=128 max_fine_change=3.8051782272697016e-014
+T116 midpoint N=256 max_fine_change=9.2715002491849734e-015
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.5 reference=0.5 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=3167136.7050166638 reference=3167136.7050166624 scaled=4.4108732651496588e-016
+T116 compare[5] heun=3167136.7050166638 reference=3167136.7050166624 scaled=4.4108732651496588e-016
+T116 compare[6] heun=3999.9880332032963 reference=3999.9880332032922 scaled=1.0231846005550717e-015
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=0 reference=0 scaled=0
+T116 compare[14] heun=18.392951731870543 reference=18.392951733719123 scaled=1.0050480110746184e-010
+T116 dump17 maximum_scaled_error=1.0050480110746184e-010
+T116 case evaporation_veto rho=1 Y=0.98999999999999999 T=3500 Ts=900
+T116 case evaporation_veto interval=9.9999999999999998e-013 accepted=1 rejected=0 initial_D=0 final_D=0 limited=0
+T116 midpoint N=128 max_fine_change=0
+T116 midpoint N=256 max_fine_change=6.7750818114925435e-016
+T116 compare[0] heun=1 reference=1 scaled=0
+T116 compare[1] heun=0.98999999999999999 reference=0.98999999999999999 scaled=0
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=819756.98921268806 reference=819756.98921268771 scaled=4.2603597172892397e-016
+T116 compare[5] heun=819756.98921268806 reference=819756.98921268771 scaled=4.2603597172892397e-016
+T116 compare[6] heun=3499.9999769688552 reference=3499.9999769688552 scaled=0
+T116 compare[7] heun=0 reference=0 scaled=0
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0 reference=0 scaled=0
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0 reference=0 scaled=0
+T116 compare[13] heun=0 reference=0 scaled=0
+T116 compare[14] heun=0.0076813396099551321 reference=0.0076813396099551278 scaled=5.6459015095771189e-016
+T116 dump17 maximum_scaled_error=5.6459015095771189e-016
+T116 case condensation_crossing rho=0.00064997309403979589 Y=0.5 T=900 Ts=1800
+T116 case condensation_crossing interval=2.9604271421371322e-013 accepted=60 rejected=0 initial_D=0 final_D=14211.892944991396 limited=0
+T116 midpoint N=128 max_fine_change=2.2502208540136994e-005
+T116 midpoint N=256 max_fine_change=5.0821914745554707e-005
+T116 midpoint N=512 max_fine_change=5.7041464942429964e-006
+T116 midpoint N=1024 max_fine_change=4.989630443644427e-007
+T116 compare[0] heun=0.0006499721495949578 reference=0.00064997215052717142 scaled=1.4342362444916869e-009
+T116 compare[1] heun=0.00032498560257505975 reference=0.00032498560350727358 scaled=2.8684773201525715e-009
+T116 compare[2] heun=0 reference=0 scaled=0
+T116 compare[3] heun=0 reference=-0 scaled=0
+T116 compare[4] heun=498.8604204091659 reference=498.87390391000559 scaled=2.7027873645060382e-005
+T116 compare[5] heun=498.8604204091659 reference=498.87390391000559 scaled=2.7027873645060382e-005
+T116 compare[6] heun=1531.8003391513732 reference=1531.8364821084076 scaled=2.3594526867923114e-005
+T116 compare[7] heun=9.4444483822296019e-010 reference=9.4351262450475455e-010 scaled=0.00098802463686689006
+T116 compare[8] heun=0 reference=0 scaled=0
+T116 compare[9] heun=0 reference=0 scaled=0
+T116 compare[10] heun=0.00036496214312677436 reference=0.00036454568637196385 scaled=0.0011423993490505167
+T116 compare[11] heun=0 reference=0 scaled=0
+T116 compare[12] heun=0.00036496214312677436 reference=0.00036454568637196385 scaled=0.0011423993490505167
+T116 compare[13] heun=222.59620118115694 reference=222.60968426553904 scaled=6.056827413680199e-005
+T116 compare[14] heun=8.9376397023290928e-015 reference=8.8862909252338358e-015 scaled=1.8586811351799513e-007
+T116 dump17 maximum_scaled_error=0.0011423993490505167

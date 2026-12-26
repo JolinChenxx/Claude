@@ -1,0 +1,70 @@
+rollback_exhaust_mpi
+{"exit_code": 1, "expected": 1}
+! Amendment G-2: rejecting parabolic interval step=0 t=0 dt=3.9062500000000001e-006 depth=8
+rollback_exhaust_serial
+{"exit_code": 1, "expected": 1}
+! Amendment G-2: rejecting parabolic interval step=0 t=0 dt=3.9062500000000001e-006 depth=8
+rollback_mpi
+{"exit_code": 0, "expected": 0}
+T113 rollback U=0 V=0 flags=0 retries=1 max_depth=1 clock=0
+rollback_nested_mpi
+{"exit_code": 0, "expected": 0}
+T113 rollback U=0 V=0 flags=0 retries=2 max_depth=2 clock=0
+rollback_nested_serial
+{"exit_code": 0, "expected": 0}
+T113 rollback U=0 V=0 flags=0 retries=2 max_depth=2 clock=0
+rollback_serial
+{"exit_code": 0, "expected": 0}
+T113 rollback U=0 V=0 flags=0 retries=1 max_depth=1 clock=0
+smooth_stable_mpi
+{"exit_code": 0, "expected": 0}
+T113 smooth fixed=2 N=1 last_stages=2 Linf=7.3679506940038664e-011 ratio=0
+T113 smooth fixed=2 N=2 last_stages=2 Linf=1.8409940238939271e-011 ratio=4.0021589415156011
+T113 smooth fixed=2 N=4 last_stages=2 Linf=4.6194159608603513e-012 ratio=3.9853393578158047
+T113 smooth fixed=2 N=8 last_stages=2 Linf=1.1795009413617663e-012 ratio=3.9164156626506026
+T113 smooth fixed=6 N=1 last_stages=6 Linf=6.9213036857362908e-008 ratio=0
+T113 smooth fixed=6 N=2 last_stages=6 Linf=1.7215448844254411e-008 ratio=4.0204026908344295
+T113 smooth fixed=6 N=4 last_stages=6 Linf=4.2929335641872512e-009 ratio=4.0101829173109236
+T113 smooth fixed=6 N=8 last_stages=6 Linf=1.0718739229531593e-009 ratio=4.005073238799981
+T113 smooth fixed=0 N=1 last_stages=22 Linf=7.0395659379496323e-006 ratio=0
+T113 smooth fixed=0 N=2 last_stages=15 Linf=1.7469595092745038e-006 ratio=4.0296102460171497
+T113 smooth fixed=0 N=4 last_stages=11 Linf=4.4303445845272904e-007 ratio=3.9431684735667152
+T113 smooth fixed=0 N=8 last_stages=8 Linf=1.1554695955595662e-007 ratio=3.8342372673006433
+smooth_stable_serial
+{"exit_code": 0, "expected": 0}
+T113 smooth fixed=2 N=1 last_stages=2 Linf=7.3679506940038664e-011 ratio=0
+T113 smooth fixed=2 N=2 last_stages=2 Linf=1.8409940238939271e-011 ratio=4.0021589415156011
+T113 smooth fixed=2 N=4 last_stages=2 Linf=4.6194159608603513e-012 ratio=3.9853393578158047
+T113 smooth fixed=2 N=8 last_stages=2 Linf=1.1795009413617663e-012 ratio=3.9164156626506026
+T113 smooth fixed=6 N=1 last_stages=6 Linf=6.9213036857362908e-008 ratio=0
+T113 smooth fixed=6 N=2 last_stages=6 Linf=1.7215448844254411e-008 ratio=4.0204026908344295
+T113 smooth fixed=6 N=4 last_stages=6 Linf=4.2929335641872512e-009 ratio=4.0101829173109236
+T113 smooth fixed=6 N=8 last_stages=6 Linf=1.0718739229531593e-009 ratio=4.005073238799981
+T113 smooth fixed=0 N=1 last_stages=22 Linf=7.0395659379496323e-006 ratio=0
+T113 smooth fixed=0 N=2 last_stages=15 Linf=1.7469595092745038e-006 ratio=4.0296102460171497
+T113 smooth fixed=0 N=4 last_stages=11 Linf=4.4303445845272904e-007 ratio=3.9431684735667152
+T113 smooth fixed=0 N=8 last_stages=8 Linf=1.1554695955595662e-007 ratio=3.8342372673006433
+source_lower_endpoint_serial
+{"exit_code": 0, "expected": 0}
+T113 source source_lower_endpoint T=19.175697492208542 endpoint=19.175697491324055 unchanged=1
+source_lower_inside_serial
+{"exit_code": 0, "expected": 0}
+T113 source source_lower_inside T=19.175699410284132 endpoint=19.175697491324055 unchanged=1
+source_lower_outside_serial
+{"exit_code": 1, "expected": 1}
+! Amendment G-1 reject operator=source rank=0 step=0 stage=0 cell=(3,3) r=0.010416666666666666 z=0.010416666666666666 reason=below EOS range raw U: 1 149.67978983469285 0 0 11202.030944497534 0.25 0
+source_upper_endpoint_serial
+{"exit_code": 0, "expected": 0}
+T113 source source_upper_endpoint T=298995.0510740829 endpoint=298995.0510740829 unchanged=1
+source_upper_inside_serial
+{"exit_code": 0, "expected": 0}
+T113 source source_upper_inside T=298995.00579034485 endpoint=298995.0510740829 unchanged=1
+source_upper_outside_serial
+{"exit_code": 1, "expected": 1}
+! Amendment G-1 reject operator=source rank=0 step=0 stage=0 cell=(3,3) r=0.010416666666666666 z=0.010416666666666666 reason=EOS inversion or upper range raw U: 1 65343.637841921154 0 0 2134897638.1037917 0.25 0
+vanleer_legacy
+{"exit_code": 0, "expected": 0}
+T113 vanleer slope=-2.9826867101395023e-109 face=-6.7433550697510844e-112 subnormal_risk=1
+vanleer_serial
+{"exit_code": 0, "expected": 0}
+T113 vanleer slope=-2.8294308228732528e-109 face=6.9884588563373666e-111 subnormal_risk=1

@@ -1,0 +1,49 @@
+{
+ "b_thin_baseline": {
+  "gain": 0.0023577709946152833,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 259.0105227198331,
+  "P2_dt10_ns": NaN
+ },
+ "b_thin_low": {
+  "gain": 0.0023040933267487636,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 261.1272718305463,
+  "P2_dt10_ns": NaN
+ },
+ "b_thin_high": {
+  "gain": 0.0024365944969867662,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 257.58339915748735,
+  "P2_dt10_ns": NaN
+ },
+ "b_sa_baseline": {
+  "gain": 0.0035055447847369184,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 263.9592150302849,
+  "P2_dt10_ns": NaN
+ },
+ "b_sa_low": {
+  "gain": 0.0034098036242839365,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 265.72596429733534,
+  "P2_dt10_ns": NaN
+ },
+ "b_sa_high": {
+  "gain": 0.00363797190316778,
+  "t_ref_used_ns": 300.0,
+  "P1_tau_ns": 263.7766057955446,
+  "P2_dt10_ns": NaN
+ },
+ "t_offset_ns": 28.0,
+ "settings": {
+  "stark_match": "strict",
+  "subpix": 1,
+  "stark": true,
+  "spectral": "v3",
+  "transfer_grid": "native",
+  "line_source": "nist+kurucz",
+  "tables_dir": "D:\\sim_runs\\tables\\v1d_kz",
+  "code_rev": "468fff19"
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "epochs": 3565,
+  "last_step": 3731,
+  "time_ns": 30.43325555570561,
+  "differences": [],
+  "identity": {
+    "data.0006.dbl": true,
+    "data.0007.dbl": true,
+    "data.0008.dbl": true,
+    "data.0009.dbl": true,
+    "data.0010.dbl": true,
+    "data.0011.dbl": true,
+    "data.0012.dbl": true
+  }
+}

@@ -1,0 +1,357 @@
+--- a/main.c
++++ b/main.c
+@@ -125,6 +125,16 @@
+   Dts.cfl_par   = runtime.cfl_par;
+   Dts.rmax_par  = runtime.rmax_par;
+   Dts.Nsts      = Dts.Nrkc = Dts.Nrkl = 0;
++  {
++    extern int fixture(Data *,timeStep *,Grid *);
++    int rc=fixture(&data,&Dts,grd);
++#ifdef PARALLEL
++    MPI_Allreduce(MPI_IN_PLACE,&rc,1,MPI_INT,MPI_MAX,MPI_COMM_WORLD);
++    LogFileClose();
++    MPI_Finalize();
++#endif
++    return rc;
++  }
+ #if PARTICLES != NO
+   #if PARTICLES == PARTICLES_CR
+   Dts.Nsub_particles  = MAX(1, -PARTICLES_CR_NSUB);
+--- a/rkl.c
++++ b/rkl.c
+@@ -73,6 +73,10 @@
+ /* /////////////////////////////////////////////////////////////// */
+ #include "pluto.h"
+ #include "lip_g.h"
++extern double fixture_smooth_rhs(const Data *,Data_Arr,RBox *,Grid *);
++extern double fixture_rhs(const Data *,Data_Arr,RBox *,Grid *);
++extern void fixture_stage(const Data *,Data_Arr,Grid *);
++extern int fixed_stages, fixture_mode;
+ #include <limits.h>
+ 
+ #ifndef RKL_ORDER
+@@ -182,7 +186,7 @@
+   g_intStage = 1;
+   Boundary(d, 0, grid);
+ 
+-  Dts->invDt_par  = ParabolicRHS(d, MY_0, &box, NULL, RK_LEGENDRE, 1.0, grid);
++  Dts->invDt_par  = fixture_mode ? fixture_rhs(d,MY_0,&box,grid) : fixture_smooth_rhs(d,MY_0,&box,grid);
+ #if EOS != PVTE_LAW
+   Dts->invDt_par /= (double) dimensions;
+ #endif  
+@@ -215,6 +219,7 @@
+ #endif
+   if (!isfinite(s_str) || s_str>=INT_MAX-1.) return 1;
+   s_RKL = MAX(2,1 + INT_FLOOR(s_str));
++  if (fixed_stages) s_RKL = fixed_stages;
+   Dts->Nrkl = s_RKL;
+ 
+ /* --------------------------------------------------------
+@@ -255,6 +260,7 @@
+     } 
+   }
+  
++  if (fixture_mode) fixture_stage(d,Y_jm1,grid);
+   if (rkl_stage_invalid(Y_jm1,d,&box,grid)) { g_time=t0; return 1; }
+   /* s loop */
+   s = 1;
+@@ -288,7 +294,7 @@
+     
+     g_intStage = s;
+     Boundary(d, 0, grid);
+-    ParabolicRHS (d, MY_jm1, &box, NULL, RK_LEGENDRE, 1.0, grid);
++    (fixture_mode ? fixture_rhs(d,MY_jm1,&box,grid) : fixture_smooth_rhs(d,MY_jm1,&box,grid));
+     DOM_LOOP (k,j,i){ 
+       for (nv_indx = 0; nv_indx < nvar_rkl; nv_indx++) {  
+         nv = var_list[nv_indx];
+@@ -326,6 +332,7 @@
+          the next stage  (or timestep if s == s_RKL)
+      ---------------------------------------------------------- */
+         
++    if (fixture_mode) fixture_stage(d,Y_jm1,grid);
+     if (rkl_stage_invalid(Y_jm1,d,&box,grid)) { g_time=t0; return 1; }
+   }/* s loop */
+ 
+@@ -406,3 +413,6 @@
+   (void)rkl_trial(d,dt,Dts,grid);
+ #endif
+ }
++
++void fixture_interval(const Data *d,double dt,timeStep *dts,Grid *grid) { RBox box; RBoxDefine(IBEG,IEND,JBEG,JEND,KBEG,KEND,CENTER,&box); rkl_interval(d,dt,dts,grid,&box,0); }
++int fixture_trial(const Data *d,double dt,timeStep *dts,Grid *grid) { lip_g_parabolic=1; int rc=rkl_trial(d,dt,dts,grid); lip_g_parabolic=0; return rc; }
+--- a/makefile
++++ b/makefile
+@@ -84,7 +84,7 @@
+ include $(SRC)/EOS/PVTE/makefile
+ include $(SRC)/Thermal_Conduction/makefile
+ OBJ += rkl.o parabolic_update.o
+-OBJ += plm_states.o rk_step.o update_stage.o lip_tables.o lip_physics.o lip_glue.o wall_move.o lip_g.o windows_compat.o
++OBJ += plm_states.o rk_step.o update_stage.o lip_tables.o lip_physics.o lip_glue.o wall_move.o lip_g.o devices.o rkl_increment.o windows_compat.o
+ 
+ pluto: $(OBJ) 
+ 	$(CC) $(OBJ) $(LDFLAGS) -o $@
+--- a/devices.c
++++ b/devices.c
+@@ -0,0 +1,156 @@
++#include "pluto.h"
++extern void fixture_interval(const Data *,double,timeStep *,Grid *);
++static double fixture_van_leer(double a,double b,double cp,double cm) { (void)a; (void)b; (void)cp; (void)cm; return 0.; }
++#include "lip_g.h"
++#include "lip_glue.h"
++#include <float.h>
++
++extern void RKL(const Data *, double, timeStep *, Grid *);
++int forced_mode, forced_hits, fixed_stages;
++static double base_energy;
++
++double fixture_smooth_rhs(const Data *d, Data_Arr rhs, RBox *box, Grid *grid)
++{
++  int i,j,k;
++  BOX_LOOP(box,k,j,i) {
++    double e[3];
++    for (int s=-1;s<=1;s++) {
++      double v[NVAR];
++      for (int n=0;n<NVAR;n++) v[n]=d->Vc[n][k][j+s][i];
++      double T;
++      if (!lip_g_pressure_temperature(v,&T)) QUIT_PLUTO(1);
++      e[s+1]=InternalEnergy(v,T);
++    }
++    for (int n=0;n<NVAR;n++) rhs[k][j][i][n]=0.;
++    const double dz=grid->dx[JDIR][j];
++    rhs[k][j][i][ENG]=(e[0]-2.*e[1]+e[2])/(dz*dz);
++  }
++  const double dz=grid->dx[JDIR][JBEG];
++  return 2./(dz*dz);
++}
++
++static void reset(Data *d, Grid *grid)
++{
++  double v[NVAR]={0};
++  v[RHO]=1.; v[TRC]=0.25;
++  base_energy=InternalEnergy(v,2000.);
++  int i,j,k;
++  DOM_LOOP(k,j,i) {
++    double u[NVAR]={0}, *up[]={u}, *vp[]={v}; uint16_t flag=0;
++    u[RHO]=1.; u[TRC]=0.25;
++    u[ENG]=base_energy*(1.+0.1*cos(CONST_PI*grid->x[JDIR][j]));
++    if (ConsToPrim(up,vp,0,0,&flag)) QUIT_PLUTO(1);
++    for (int n=0;n<NVAR;n++) d->Vc[n][k][j][i]=v[n];
++    d->flag[k][j][i]=0;
++  }
++  g_stepNumber=0; g_time=0.;
++}
++
++static double error(Data *d, Grid *grid, double time)
++{
++  double dz=grid->dx[JDIR][JBEG], lambda=4.*pow(sin(0.5*CONST_PI*dz)/dz,2.);
++  int i,j,k;
++  double maxerr=0.;
++  DOM_LOOP(k,j,i) {
++    double expected=base_energy*(1.+0.1*cos(CONST_PI*grid->x[JDIR][j])*exp(-lambda*time));
++    maxerr=MAX(maxerr,fabs(d->Uc[k][j][i][ENG]-expected));
++  }
++#ifdef PARALLEL
++  MPI_Allreduce(MPI_IN_PLACE,&maxerr,1,MPI_DOUBLE,MPI_MAX,MPI_COMM_WORLD);
++#endif
++  return maxerr;
++}
++
++int smooth_fixture(Data *d, timeStep *dts, Grid *grid)
++{
++  const char *mode=getenv("T113_FIXTURE");
++  if (!mode) return 2;
++  if (!strcmp(mode,"smooth")) {
++    int fail=0;
++    const int choices[]={2,6,0};
++    for (int m=0;m<3;m++) {
++      fixed_stages=choices[m];
++      double last=0., ratio=0.;
++      for (int n=1;n<=8;n*=2) {
++        reset(d,grid);
++        const double final_time = fixed_stages==2 ? 0.00015 : fixed_stages==6 ? 0.002 : 0.01;
++        double dt=final_time/n;
++        for (int s=0;s<n;s++) {
++          g_stepNumber=s; g_time=s*dt; g_dt=dt;
++          RKL(d,dt,dts,grid);
++        }
++        double e=error(d,grid,final_time);
++        ratio=e>0. ? last/e : 0.;
++        print("T113 smooth fixed=%d N=%d last_stages=%d Linf=%.17g ratio=%.17g\n",fixed_stages,n,dts->Nrkl,e,ratio);
++        last=e;
++      }
++      fail |= !(ratio>=3.5 && ratio<=4.5);
++    }
++    return fail;
++  }
++  if (!strncmp(mode,"rollback",8)) {
++    fixed_stages=4;
++    const int nested=!strcmp(mode,"rollback_nested");
++    const int parts=nested?3:2;
++    const double dt=0.001;
++    int i,j,k,n;
++    Data_Arr ref=ARRAY_4D(NX3_TOT,NX2_TOT,NX1_TOT,2*NVAR,double);
++    uint16_t ***flags=ARRAY_3D(NX3_TOT,NX2_TOT,NX1_TOT,uint16_t);
++    const double times[]={0.,nested?0.25*dt:0.5*dt,0.5*dt,dt};
++    reset(d,grid);
++    for (int p=0;p<parts;p++) {
++      double start=times[p], end=p==parts-1?dt:times[p+1];
++      g_time=start;
++      if (p==0) RKL(d,end-start,dts,grid);
++      else fixture_interval(d,end-start,dts,grid);
++    }
++    DOM_LOOP(k,j,i) {
++      flags[k][j][i]=d->flag[k][j][i];
++      for (n=0;n<NVAR;n++) {
++        ref[k][j][i][n]=d->Uc[k][j][i][n];
++        ref[k][j][i][n+NVAR]=d->Vc[n][k][j][i];
++      }
++    }
++    reset(d,grid);
++    forced_mode=!strcmp(mode,"rollback_exhaust")?9:nested?2:1;
++    RKL(d,dt,dts,grid);
++    double max[3]={0.};
++    DOM_LOOP(k,j,i) {
++      max[2]=MAX(max[2],flags[k][j][i]!=d->flag[k][j][i]);
++      for (n=0;n<NVAR;n++) {
++        max[0]=MAX(max[0],fabs(ref[k][j][i][n]-d->Uc[k][j][i][n]));
++        max[1]=MAX(max[1],fabs(ref[k][j][i][n+NVAR]-d->Vc[n][k][j][i]));
++      }
++    }
++#ifdef PARALLEL
++    MPI_Allreduce(MPI_IN_PLACE,max,3,MPI_DOUBLE,MPI_MAX,MPI_COMM_WORLD);
++#endif
++    print("T113 rollback U=%.17g V=%.17g flags=%.17g retries=%lu max_depth=%lu clock=%.17g\n",max[0],max[1],max[2],lip_g_retries,lip_g_depth,g_time);
++    return max[0]!=0. || max[1]!=0. || max[2]!=0. || lip_g_retries!=(unsigned)(nested?2:1) || g_time!=0.;
++  }
++  if (!strncmp(mode,"source_",7)) {
++    const int upper=strstr(mode,"upper")!=NULL;
++    const int outside=strstr(mode,"outside")!=NULL, inside=strstr(mode,"inside")!=NULL;
++    lip_init();
++    const LipTable *tab=&lip_eos.tab;
++    const double endpoint=pow(10.,tab->ax[1][upper?tab->n[1]-1:0]);
++    double v[NVAR]={0},u[NVAR]={0},copy[NVAR],T;
++    v[RHO]=1.; v[TRC]=0.25;
++    u[RHO]=1.; u[TRC]=0.25;
++    double e=InternalEnergy(v,endpoint);
++    u[MX1]=sqrt(2.e6*e);
++    double dir=upper?-1.:1.;
++    u[ENG]=0.5*u[MX1]*u[MX1]+e*(1.+(inside-outside)*dir*1.e-7);
++    memcpy(copy,u,sizeof copy);
++    lip_g_source_temperature(u,&T,IBEG,JBEG,grid);
++    print("T113 source %s T=%.17g endpoint=%.17g unchanged=%d\n",mode,T,endpoint,!memcmp(copy,u,sizeof copy));
++    return outside || memcmp(copy,u,sizeof copy) || fabs(T-endpoint)/endpoint>1.e-3;
++  }
++  if (!strcmp(mode,"vanleer")) {
++    double dvp=1.4846e-109-5.7591e-108, dvm=3.3290e-111-1.4846e-109;
++    double result=fixture_van_leer(dvp,dvm,2.,2.);
++    print("T113 vanleer slope=%.17g face=%.17g subnormal_risk=%lu\n",result,1.4846e-109+0.5*result,lip_g_vl_underflow);
++    return !isfinite(result);
++  }
++  return 2;
++}
+--- a/rkl_increment.c
++++ b/rkl_increment.c
+@@ -0,0 +1,103 @@
++#include "lip_g.h"
++#include <float.h>
++
++extern int fixed_stages;
++extern int fixture_trial(const Data *, double, timeStep *, Grid *);
++
++int fixture_mode;
++static int stage_failed, transported;
++static double baseline[2];
++
++double fixture_rhs(const Data *data, Data_Arr rhs, RBox *box, Grid *grid)
++{
++  if (fixture_mode == 2)
++    return ParabolicRHS(data, rhs, box, NULL, RK_LEGENDRE, 1.0, grid);
++  int i,j,k,n;
++  BOX_LOOP(box,k,j,i) NVAR_LOOP(n) rhs[k][j][i][n] = 0.0;
++  return 1.0;
++}
++
++static void totals(Data_Arr state, Grid *grid, double *out)
++{
++  int i,j,k;
++  long double cu = 0.0L, energy = 0.0L;
++  DOM_LOOP(k,j,i) {
++    const double volume = grid->dV[k][j][i];
++    cu += (long double)state[k][j][i][TRC]*volume;
++    energy += (long double)state[k][j][i][ENG]*volume;
++  }
++  out[0] = cu;
++  out[1] = energy;
++#ifdef PARALLEL
++  MPI_Allreduce(MPI_IN_PLACE,out,2,MPI_DOUBLE,MPI_SUM,MPI_COMM_WORLD);
++#endif
++}
++
++void fixture_stage(const Data *data, Data_Arr state, Grid *grid)
++{
++  int i,j,k;
++  if (fixture_mode == 1) {
++    DOM_LOOP(k,j,i) stage_failed |= memcmp(data->Uc[k][j][i], state[k][j][i], NVAR*sizeof(double)) != 0;
++  } else if (fixture_mode == 2) {
++    double now[2];
++    totals(state, grid, now);
++    const double cu = fabs(now[0]-baseline[0])/fabs(baseline[0]);
++    const double energy = fabs(now[1]-baseline[1])/fabs(baseline[1]);
++    DOM_LOOP(k,j,i) transported |= state[k][j][i][TRC] != data->Uc[k][j][i][TRC];
++    print("T115 transport stage=%d Cu_residual=%.17g energy_residual=%.17g\n",g_intStage,cu,energy);
++    stage_failed |= cu > 32*DBL_EPSILON || energy > 32*DBL_EPSILON;
++  }
++}
++
++static int reset(Data *data, Grid *grid, double rho, double cu, int transport)
++{
++  int i,j,k,n;
++  DOM_LOOP(k,j,i) {
++    const double wave = cos(CONST_PI*grid->x[JDIR][j]);
++    double primitive[NVAR] = {0.0};
++    double *state = data->Uc[k][j][i];
++    primitive[RHO] = rho;
++    primitive[TRC] = transport ? 1.0 - 0.5e-10*(1.0 + wave) : cu/rho;
++    NVAR_LOOP(n) state[n] = 0.0;
++    state[RHO] = rho;
++    state[TRC] = transport ? rho*primitive[TRC] : cu;
++    state[ENG] = InternalEnergy(primitive, transport ? 2000.0 + 100.0*wave : 2000.0);
++    double *up[] = {state}, *vp[] = {primitive};
++    data->flag[k][j][i] = 0;
++    if (ConsToPrim(up,vp,0,0,&data->flag[k][j][i])) return 1;
++    NVAR_LOOP(n) data->Vc[n][k][j][i] = primitive[n];
++  }
++  return 0;
++}
++
++int fixture(Data *data, timeStep *dts, Grid *grid)
++{
++  if (getenv("T113_FIXTURE")) {
++    extern int smooth_fixture(Data *,timeStep *,Grid *);
++    return smooth_fixture(data,dts,grid);
++  }
++  const double density = 8.71891233509181;
++  const double upper = density*(1.0 + 1e-12);
++  const double bounds[] = {upper, nextafter(upper, -INFINITY), -1e-12*density};
++  if (bounds[1] != 8.7189123351005282) return 1;
++  fixture_mode = 1;
++  for (int bound = 0; bound < 3; bound++) {
++    for (fixed_stages = 2; fixed_stages <= 66; fixed_stages++) {
++      g_time = 0.0;
++      if (reset(data,grid,density,bounds[bound],0) ||
++          fixture_trial(data,1e-5,dts,grid)) return 1;
++    }
++    print("T115 zero RHS Cu=%.17g stages=2..66 bitwise=%d\n",bounds[bound],!stage_failed);
++  }
++  fixture_mode = 2;
++  fixed_stages = 6;
++  g_time = 0.0;
++  if (reset(data,grid,1.0,0.0,1)) return 1;
++  totals(data->Uc,grid,baseline);
++  if (fixture_trial(data,1e-5,dts,grid)) return 1;
++#ifdef PARALLEL
++  MPI_Allreduce(MPI_IN_PLACE,&transported,1,MPI_INT,MPI_MAX,MPI_COMM_WORLD);
++#endif
++  print("T115 transport nonzero=%d stage_gate=%d\n",transported,!stage_failed);
++  return stage_failed || !transported;
++}

@@ -1,0 +1,7 @@
+field,interior_samples,edge_samples,interior_bit_mismatches,edge_bit_mismatches,interior_max_abs,edge_max_abs
+alpha1064,9780,220,0,0,0,0
+nec_thin,9780,220,0,0,0,0
+nec_trap,9780,220,0,0,0,0
+kappa,9780,220,0,0,0,0
+D_cuair,9780,220,0,0,0,0
+dh_dY,9780,220,0,0,0,0

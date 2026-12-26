@@ -1,0 +1,6 @@
+WD_0 fixture PID=76516 projected=(71.5333424058757, 128.0)
+PASS {"case": "WD_0", "writer_calls": 1, "reader_calls": 10, "overlaps_per_lane": 10, "max_share_residual": [9.25185853854297e-17, 9.25185853854297e-17, 0.0], "pid": 76516, "exit_code": 0}
+DW_0 fixture PID=54364 projected=(72.27186180778611, 128.0)
+PASS {"case": "DW_0", "writer_calls": 10, "reader_calls": 1, "overlaps_per_lane": 10, "max_share_residual": [0.0, 0.0, 0.0], "pid": 54364, "exit_code": 0}
+WT_0 fixture PID=77356 projected=(74.1876131199634, 128.0)
+PASS {"case": "WT_0", "writer_calls": 1, "reader_calls": 2, "overlaps_per_lane": 2, "max_share_residual": [8.635067969306774e-17, 3.700743415417189e-17, 0.0], "pid": 77356, "exit_code": 0}

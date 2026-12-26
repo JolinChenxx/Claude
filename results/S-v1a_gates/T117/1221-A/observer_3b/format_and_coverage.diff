@@ -1,0 +1,277 @@
+--- a/lip_glue.c
++++ b/lip_glue.c
+@@ -965,15 +965,15 @@
+       if (lip_solid_ij(grid, i, JBEG)) continue;
+       m_gas += lip_src_get(&lip_src, s_mpe, t_SI, rr) * 2.0 * CONST_PI * rr * drr;
+       if (obs_window())
+-        OBS("term %ld %d %a %a %a\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,
++        OBS("term %ld %d %B %B %B\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,
+             rr,lip_src_get(&lip_src,s_mpe,t_SI,rr)*2.0*CONST_PI*rr*drr,m_gas);
+     }
+-    if (obs_window()) OBS("PE local %ld %a %a\n",g_stepNumber,m_gas,m_tgt);
++    if (obs_window()) OBS("PE local %ld %B %B\n",g_stepNumber,m_gas,m_tgt);
+ #ifdef PARALLEL
+     { double lg = m_gas; MPI_Allreduce(&lg, &m_gas, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD); }
+ #endif
+     if (m_gas > 0.0 && m_tgt > 0.0) pe_norm = m_tgt / m_gas;
+-    if (obs_window()) OBS("PE global %ld %a %a %a\n",g_stepNumber,m_gas,m_tgt,pe_norm);
++    if (obs_window()) OBS("PE global %ld %B %B %B\n",g_stepNumber,m_gas,m_tgt,pe_norm);
+   }
+   int par_any = 0;
+   if (v1r && parcel_count_next > 0) {
+@@ -1181,7 +1181,7 @@
+       }
+       if (rp_mode != 2 && j == JBEG && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
+         double mdot = lip_src_get(&lip_src, s_mdot, t_SI, r);
+-        if (obs_window()) OBS("Knight input %ld %d %a %a\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mdot,v[PRS]);
++        if (obs_window()) OBS("Knight input %ld %d %B %B\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mdot,v[PRS]);
+         wall_pressure_next[i] = v[PRS] * LIP_PRS_SI;          /* wall-cell gas pressure, Picard input of the target model */
+         if (mdot > 0.0) {
+           double Tv = lip_src_get(&lip_src, s_Tv, t_SI, r), rv = lip_src_get(&lip_src, s_rhov, t_SI, r);
+@@ -1202,7 +1202,7 @@
+           }
+           double dm = mdot / dz[0] * dt_SI;
+           double hv = lip_vapour_enthalpy(&lip_eos, rv, uv, Tv);
+-          if (obs_window()) OBS("Knight admitted %ld %d %a %a %a\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mdot,dm,hv);
++          if (obs_window()) OBS("Knight admitted %ld %d %B %B %B\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mdot,dm,hv);
+           /* v1 correction (pre-declared, PREREG_v0 §5 / STATE 11-17): inject mass and the vapour's stagnation
+              enthalpy only; no direct momentum next to the reflecting wall (the ṁu_v momentum source drove
+              E − ½ρv² negative in the first cells -> ConsToPrim repairs). The pressure accelerates the vapour. */
+@@ -1221,7 +1221,7 @@
+          wall-cell pressure >= p_sat(T_cap). */
+       if (rp_mode != 2 && j == JBEG && s_mpe >= 0 && g_inputParam[SRC_ON] > 0.5 && grid->lbound[JDIR] != 0) {
+         double mpe = lip_src_get(&lip_src, s_mpe, t_SI, r) * pe_norm;   /* P2-PE v2: area-consistent credit */
+-        if (obs_window()) OBS("PE input %ld %d %a %a\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mpe,v[PRS]);
++        if (obs_window()) OBS("PE input %ld %d %B %B\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mpe,v[PRS]);
+         if (mpe > 0.0) {
+           const double kB = 1.380649e-23, mCu = 63.546 * 1.66053906660e-27;   /* registry k_B, A_Cu, amu */
+           double Tc = g_inputParam[DROP_TCAP], Tb = g_inputParam[COND_TB] > 0.0 ? g_inputParam[COND_TB] : 2835.0;
+@@ -1237,7 +1237,7 @@
+             double rs = psat * mCu / (kB * Tc), u = mpe / rs;
+             double hpe = lip_eos_e(&lip_eos, rs, Tc, 1.0) + psat / rs + 0.5 * u * u;
+             double dm = mpe / dz[0] * dt_SI;
+-            if (obs_window()) OBS("PE admitted %ld %d %a %a %a\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mpe,dm,hpe);
++            if (obs_window()) OBS("PE admitted %ld %d %B %B %B\n",g_stepNumber,grid->beg[IDIR]+i-IBEG,mpe,dm,hpe);
+             m += dm; mY += dm; E += dm * hpe; evap_now = 1;
+             if (rp_mode == 1) { rp_m[i] += dm * dV; rp_E[i] += dm * hpe * dV; }
+             budget_next[6] += dm * dV; budget_next[7] += dm * hpe * dV; pe_next[0] += dm * dV;
+@@ -1447,6 +1447,15 @@
+         transfers[LIP_SOURCE_ELECTRON][LIP_FLOOR_ENERGY] -= dEx*dV;
+       }
+ #endif
++
++      if (obs_window() && trace.ig>=10 && trace.ig<=17 && trace.jg>=3 && trace.jg<=5) {
++        FILE *out=obs_file();
++        obs_format(out,"source cell %ld %d %d %d %u %B %B %B %B",
++                   g_stepNumber,g_intStage,trace.ig,trace.jg,(unsigned)d->flag[k][j][i],
++                   dV,packet_m,packet_E,packet_pz);
++        for (int q=0;q<NVAR;q++) obs_format(out," %B %B",before_source[q],source_u[q]);
++        fputc('\n',out); fflush(out);
++      }
+       if (trace.detailed && lip_source_cell_row(&trace,before_source,source_u,dV,packet_m,packet_E,packet_pz,
+                                                drop_mass,drop_energy,electron_energy)) {
+         source_failure = "source cell audit write failed";
+@@ -1551,7 +1560,7 @@
+ #if EOS == PVTE_LAW && THERMAL_CONDUCTION == RK_LEGENDRE
+   lip_rate_audit_source(inv_src * LIP_TIME_SI);
+ #endif
+-  if (obs_clock()) OBS("source winner %ld %d %d %d %a %a %a %a\n",g_stepNumber,lim_kind,
++  if (obs_clock()) OBS("source winner %ld %d %d %d %B %B %B %B\n",g_stepNumber,lim_kind,
+       lim_i<0?-1:grid->beg[IDIR]+lim_i-IBEG,lim_j<0?-1:grid->beg[JDIR]+lim_j-JBEG,
+       inv_src,Dts->invDt_hyp,lim_rhoe,lim_q);
+   Dts->invDt_hyp = MAX(Dts->invDt_hyp, inv_src * LIP_TIME_SI / RuntimeGet()->cfl);
+@@ -1560,6 +1569,7 @@
+   if (audit_source && source_cell_audit &&
+       lip_source_cell_row(NULL,NULL,NULL,0.0,0.0,0.0,0.0,0.0,0.0,0.0))
+     replay_io_fail("write source cell commit marker","source_cell_audit",EIO);
++  if (obs_window()) OBS("source commit %ld\n",g_stepNumber);
+ }
+ 
+ double lip_uservar(const char *name, int k, int j, int i)
+--- a/main.c
++++ b/main.c
+@@ -509,7 +509,7 @@
+    -------------------------------------------------------- */
+ 
+ #ifdef PARALLEL
+-  if (obs_clock()) OBS("reduce local %ld %a %a\n",g_stepNumber,Dts->invDt_hyp,Dts->invDt_par);
++  if (obs_clock()) OBS("reduce local %ld %B %B\n",g_stepNumber,Dts->invDt_hyp,Dts->invDt_par);
+   xloc = Dts->invDt_hyp;
+   MPI_Allreduce (&xloc, &xglob, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
+   Dts->invDt_hyp = xglob;
+@@ -517,7 +517,7 @@
+   xloc = Dts->invDt_par;
+   MPI_Allreduce (&xloc, &xglob, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
+   Dts->invDt_par = xglob;
+-  if (obs_clock()) OBS("reduce global %ld %a %a\n",g_stepNumber,Dts->invDt_hyp,Dts->invDt_par);
++  if (obs_clock()) OBS("reduce global %ld %B %B\n",g_stepNumber,Dts->invDt_hyp,Dts->invDt_par);
+   #endif
+   #if COOLING != NO
+   xloc = Dts->dt_cool;
+@@ -645,7 +645,7 @@
+    -------------------------------------------------------- */
+ 
+   dtnext = MIN(dtnext, runtime->cfl_max_var*g_dt);
+-  if (obs_clock()) OBS("dt %ld %a %a %a\n",g_stepNumber,g_dt,runtime->cfl_max_var*g_dt,dtnext);
++  if (obs_clock()) OBS("dt %ld %B %B %B\n",g_stepNumber,g_dt,runtime->cfl_max_var*g_dt,dtnext);
+ 
+   if (dtnext < runtime->first_dt*1.e-9){
+     char *str = IndentString();
+--- a/rkl.c
++++ b/rkl.c
+@@ -217,7 +217,7 @@
+   if (!isfinite(s_str) || s_str>=INT_MAX-1.) return 1;
+   s_RKL = MAX(2,1 + INT_FLOOR(s_str));
+   Dts->Nrkl = s_RKL;
+-  if (obs_clock()) OBS("RKL stages %ld %a %a %d\n",g_stepNumber,g_time,dt,s_RKL);
++  if (obs_clock()) OBS("RKL stages %ld %B %B %d\n",g_stepNumber,g_time,dt,s_RKL);
+ 
+ /* --------------------------------------------------------
+    5. Unflag zone tagged with the ENTROPY_SWITCH since
+@@ -355,7 +355,7 @@
+   }
+   lip_g_depth=MAX(lip_g_depth,depth);
+   const int invalid=rkl_trial(d,dt,Dts,grid);
+-  if (obs_clock()) OBS("RKL trial %ld %a %a %u %d %d\n",g_stepNumber,time,dt,depth,invalid,Dts->Nrkl);
++  if (obs_clock()) OBS("RKL trial %ld %B %B %u %d %d\n",g_stepNumber,time,dt,depth,invalid,Dts->Nrkl);
+   if (invalid) {
+     lip_g_retries++;
+     q=0;
+--- a/update_stage.c
++++ b/update_stage.c
+@@ -60,6 +60,23 @@
+ 
+   static Sweep sweep;
+   State *stateC = &(sweep.stateC);
++
++  if (obs_window()) {
++    FILE *out=obs_file();
++    for (int aj=JBEG; aj<=JEND; ++aj) {
++      const int jg=grid->beg[JDIR]+aj-JBEG;
++      if (jg<3 || jg>5) continue;
++      for (int ai=0; ai<NX1_TOT; ++ai) {
++        const int ig=grid->beg[IDIR]+ai-IBEG;
++        if (ig<10 || ig>17) continue;
++        fprintf(out,"halo %ld %d %d %d %d %u",g_stepNumber,g_intStage,ig,jg,
++                ai>=IBEG && ai<=IEND,(unsigned)d->flag[KBEG][aj][ai]);
++        for (int q=0;q<NVAR;q++) obs_format(out," %B",d->Vc[q][KBEG][aj][ai]);
++        fputc('\n',out);
++      }
++    }
++    fflush(out);
++  }
+   State *stateL = &(sweep.stateL);
+   State *stateR = &(sweep.stateR);
+ 
+@@ -284,12 +301,16 @@
+           const int left_j = g_dir==JDIR ? face : j;
+           const int right_i = left_i+(g_dir==IDIR), right_j = left_j+(g_dir==JDIR);
+           const int ig = grid->beg[IDIR]+left_i-IBEG, jg = grid->beg[JDIR]+left_j-JBEG;
+-          if (ig < 10 || ig > 16 || jg < 2 || jg > 4) continue;
++          if (g_dir==IDIR) {
++            if (ig<9 || ig>17 || jg<3 || jg>5) continue;
++          } else {
++            if (ig<10 || ig>17 || jg<2 || jg>5) continue;
++          }
+           FILE *out=obs_file();
+-          fprintf(out,"face %ld %d %d %d %d %u %u %a",
++          obs_format(out,"face %ld %d %d %d %d %u %u %B",
+                   g_stepNumber,g_intStage,g_dir,ig,jg,(unsigned)d->flag[k][left_j][left_i],
+                   (unsigned)d->flag[k][right_j][right_i],sweep.press[face]);
+-          for (int q=0;q<NVAR;q++) fprintf(out," %a %a %a %a %a",Uc[k][left_j][left_i][q],
++          for (int q=0;q<NVAR;q++) obs_format(out," %B %B %B %B %B",Uc[k][left_j][left_i][q],
+               Uc[k][right_j][right_i][q],stateL->v[face][q],stateR->v[face][q],sweep.flux[face][q]);
+           fputc('\n',out); fflush(out);
+         }
+@@ -312,10 +333,10 @@
+ 
+         if (obs_window()) {
+           const int ig=grid->beg[IDIR]+i-IBEG, jg=grid->beg[JDIR]+j-JBEG;
+-          if (ig>=11 && ig<=16 && jg>=3 && jg<=4) {
++          if (ig>=10 && ig<=17 && jg>=3 && jg<=5) {
+             FILE *out=obs_file();
+             fprintf(out,"cell pre %ld %d %d %d %d %u",g_stepNumber,g_intStage,g_dir,ig,jg,(unsigned)d->flag[k][j][i]);
+-            for (int q=0;q<NVAR;q++) fprintf(out," %a %a",Uc[k][j][i][q],sweep.rhs[*ip][q]);
++            for (int q=0;q<NVAR;q++) obs_format(out," %B %B",Uc[k][j][i][q],sweep.rhs[*ip][q]);
+             fputc('\n',out); fflush(out);
+           }
+         }
+@@ -335,10 +356,10 @@
+ 
+         if (obs_window()) {
+           const int ig=grid->beg[IDIR]+i-IBEG, jg=grid->beg[JDIR]+j-JBEG;
+-          if (ig>=11 && ig<=16 && jg>=3 && jg<=4) {
++          if (ig>=10 && ig<=17 && jg>=3 && jg<=5) {
+             FILE *out=obs_file();
+             fprintf(out,"cell %ld %d %d %d %d %u",g_stepNumber,g_intStage,g_dir,ig,jg,(unsigned)d->flag[k][j][i]);
+-            for (int q=0;q<NVAR;q++) fprintf(out," %a %a",Uc[k][j][i][q],sweep.rhs[*ip][q]);
++            for (int q=0;q<NVAR;q++) obs_format(out," %B %B",Uc[k][j][i][q],sweep.rhs[*ip][q]);
+             fputc('\n',out); fflush(out);
+           }
+         }
+@@ -457,7 +478,7 @@
+       DOM_LOOP(k,j,i) if (C_dt[k][j][i]>best) {
+         best=C_dt[k][j][i]; wi=grid->beg[IDIR]+i-IBEG; wj=grid->beg[JDIR]+j-JBEG;
+       }
+-      OBS("hydro winner %ld %d %d %a\n",g_stepNumber,wi,wj,best);
++      OBS("hydro winner %ld %d %d %B\n",g_stepNumber,wi,wj,best);
+     }
+     DOM_LOOP(k,j,i) Dts->invDt_hyp = MAX(Dts->invDt_hyp, C_dt[k][j][i]);
+     Dts->invDt_hyp /= (double)(INCLUDE_IDIR + INCLUDE_JDIR + INCLUDE_KDIR);
+--- a/parabolic_update.c
++++ b/parabolic_update.c
+@@ -802,7 +802,7 @@
+         kind=cu>thermal?2:1;
+       }
+     }
+-    OBS("par winner %ld %d %d %d %a %a\n",g_stepNumber,kind,wi,wj,best,scrh);
++    OBS("par winner %ld %d %d %d %B %B\n",g_stepNumber,kind,wi,wj,best,scrh);
+   }
+   if (rate_capture) {
+     double global_rate = scrh;
+--- a/obs_1221a.h
++++ b/obs_1221a.h
+@@ -1,6 +1,10 @@
+ #ifndef OBS_1221A_H
+ #define OBS_1221A_H
+ #include <stdio.h>
++#include <stdarg.h>
++#include <stdint.h>
++#include <inttypes.h>
++#include <string.h>
+ static inline int obs_window(void) {
+   return g_stepNumber >= 7682 && g_stepNumber <= 7807;
+ }
+@@ -17,5 +21,31 @@
+   }
+   return file;
+ }
+-#define OBS(...) do { FILE *out = obs_file(); fprintf(out,__VA_ARGS__); fflush(out); } while (0)
++
++static inline void obs_word(FILE *file, double value) {
++  uint64_t bits;
++  memcpy(&bits,&value,sizeof bits);
++  fprintf(file,"%016" PRIx64,bits);
++}
++static inline void obs_format(FILE *file, const char *format, ...) {
++  va_list args;
++  va_start(args,format);
++  for (; *format; ++format) {
++    if (*format!='%') { fputc(*format,file); continue; }
++    ++format;
++    switch (*format) {
++      case 'B': obs_word(file,va_arg(args,double)); break;
++      case 'd': fprintf(file,"%d",va_arg(args,int)); break;
++      case 'u': fprintf(file,"%u",va_arg(args,unsigned)); break;
++      case 'l':
++        if (*++format!='d') QUIT_PLUTO(1);
++        fprintf(file,"%ld",va_arg(args,long));
++        break;
++      default: QUIT_PLUTO(1);
++    }
++  }
++  va_end(args);
++}
++
++#define OBS(...) do { FILE *out = obs_file(); obs_format(out,__VA_ARGS__); fflush(out); } while (0)
+ #endif

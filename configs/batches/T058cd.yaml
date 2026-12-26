@@ -1,0 +1,10 @@
+# T058cd: v1x3 robustness members (PREREG 2026-12-02): growing crater on G0wrr (radial convergence) and with the measured waveform; seeded as T058.
+name: T058cd
+pluto_exe: D:/sim_tools/pluto_lip/build_v1x3/mpi/pluto.exe
+mpiexec: C:/Program Files/Microsoft MPI/Bin/mpiexec.exe
+tables: D:/sim_runs/tables/v1d
+root: D:/sim_runs/T058
+numerics:
+  runs:
+    - {id: high_xg_G0wrr, case: configs/cases/v1rsxg_high.yaml, grid: G0wrr, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}
+    - {id: high_wfxg_G0wr, case: configs/cases/v1rswfxg_high.yaml, grid: G0wr, nec: thin, tstop_ns: 800, procs: 16, picard: 2, start_it: 2, prev_run: D:/sim_runs/T026/high_thin_G0/it1, src_on: 1, rmax_par: 1000}

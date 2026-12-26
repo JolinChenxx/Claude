@@ -1,0 +1,72 @@
+{
+  "it15": {
+    "path": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15",
+    "seconds": 17817.0,
+    "ranks": 16,
+    "source": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it15\\convergence_check.json"
+  },
+  "eps": {
+    "path": "D:\\sim_runs\\T083\\it15_eps",
+    "seconds": 20235.0,
+    "ranks": 16,
+    "source": "D:\\sim_runs\\T083\\it15_eps\\convergence_check.json"
+  },
+  "eps13": {
+    "path": "D:\\sim_runs\\T083\\it15_eps13",
+    "seconds": 21617.0,
+    "ranks": 16,
+    "source": "D:\\sim_runs\\T083\\it15_eps13\\convergence_check.json"
+  },
+  "np8": {
+    "path": "D:\\sim_runs\\T089\\np8",
+    "seconds": 34353.778975486755,
+    "ranks": 8,
+    "rank_source": "documented run layout",
+    "timing_kind": "job start to supervisor exit",
+    "source": "D:\\sim_runs\\T089_np8_radial"
+  },
+  "np32": {
+    "path": "D:\\sim_runs\\T089\\np32",
+    "seconds": 12036.770397424698,
+    "ranks": 32,
+    "rank_source": "documented run layout",
+    "timing_kind": "job start to supervisor exit",
+    "source": "D:\\sim_runs\\T089_np32_radial"
+  },
+  "it16": {
+    "path": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it16",
+    "seconds": 19902.8,
+    "ranks": 16,
+    "source": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it16\\convergence_check.json"
+  },
+  "it17": {
+    "path": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17",
+    "seconds": 16846.8,
+    "ranks": 16,
+    "source": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17\\convergence_check.json"
+  },
+  "it17_a0125": {
+    "path": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17_a0125\\it17",
+    "seconds": 18293.7,
+    "ranks": 16,
+    "source": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17_a0125\\it17\\convergence_check.json"
+  },
+  "it17_a050": {
+    "path": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17_a050\\it17",
+    "seconds": 12790.6,
+    "ranks": 16,
+    "source": "D:\\sim_runs\\T078\\pe2_thin_G0wr_v1x9_r3\\it17_a050\\it17\\convergence_check.json"
+  },
+  "a0125_r2": {
+    "path": "D:\\sim_runs\\T081_a0125_r2\\pe2_thin_G0wr_v1x9_r3\\it16",
+    "seconds": 19523.4,
+    "ranks": 16,
+    "source": "D:\\sim_runs\\T081_a0125_r2\\pe2_thin_G0wr_v1x9_r3\\it16\\convergence_check.json"
+  },
+  "a050_r2": {
+    "path": "D:\\sim_runs\\T081_a050_r2\\pe2_thin_G0wr_v1x9_r3\\it16",
+    "seconds": 16725.9,
+    "ranks": 16,
+    "source": "D:\\sim_runs\\T081_a050_r2\\pe2_thin_G0wr_v1x9_r3\\it16\\convergence_check.json"
+  }
+}

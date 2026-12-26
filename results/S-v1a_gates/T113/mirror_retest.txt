@@ -1,0 +1,14 @@
+axis=0 speed_mps=0 ranks=15 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0 duplicate_difference=0
+axis=0 speed_mps=0 ranks=16 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0 duplicate_difference=0
+axis=0 speed_mps=20 ranks=15 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0 duplicate_difference=0
+axis=0 speed_mps=20 ranks=16 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0 duplicate_difference=0
+axis=1 speed_mps=0 ranks=15 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0 duplicate_difference=0
+axis=1 speed_mps=0 ranks=16 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0 duplicate_difference=0
+axis=1 speed_mps=20 ranks=15 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0 duplicate_difference=0
+axis=1 speed_mps=20 ranks=16 matched_records=214 duplicated_faces=72 difference_vs_one_rank=0 duplicate_difference=0
+mirror_thin_1 vs mirror_thin_2 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+mirror_thin_1 vs mirror_thin_16 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+mirror_thin_2 vs mirror_thin_16 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+mirror_final_static_legacy_1 vs mirror_final_static_table_1 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+mirror_final_static_legacy_2 vs mirror_final_static_table_2 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0
+mirror_final_static_legacy_16 vs mirror_final_static_table_16 L1=[np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] max_normalized_Linf=0

@@ -1,0 +1,26 @@
+{
+ "mode": "x",
+ "model_source": "D:\\sim_tools\\T078_fix_91561\\src\\lipsim\\target\\model.py",
+ "model_sha256": "f4cb668fd5fef453034d4c12dda8708d2dc7cbd252dd953e3fb86a0abe8b5a30",
+ "lipsim": "D:\\sim_tools\\T078_fix_91561\\src\\lipsim\\__init__.py",
+ "x_sha256": "694d4c8b93260aa54eabae446b66cca6b65efe8f02fce5b44ac47645ac3af66d",
+ "case_sha256": "40a2a7977e8a6986348b73bdb96c99ab23c3359fdf615034c38627c5014308d0",
+ "F_sha256": null,
+ "max_abs_diff_vs_x": {
+  "q_abs": 0.0,
+  "mdot_bp": 0.0,
+  "mdot_pe": 0.0,
+  "mdot": 0.0,
+  "Ts": 0.0,
+  "Tv": 0.0,
+  "rhov": 0.0,
+  "uv": 0.0,
+  "A": 0.0,
+  "I_inc": 0.0,
+  "q_overcap": 0.0,
+  "T_pe": 0.0
+ },
+ "n_snap": 800,
+ "out": "D:\\sim_runs\\T091\\fields_x_v2_r2.npz",
+ "out_sha256": "5b8f7092f1f8307a539fb0ec521c278dfab006ea58d6c6e7a28a463bf6696615"
+}

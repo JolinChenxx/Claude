@@ -1,0 +1,105 @@
+**Register W first as a paired molecular-air wall sensitivity. Hold a complete Cu/plasma wall law and production K pending the missing collision data.** Both are independent variants of a named, passing E1 revision. Neither changes S1/S2, their input hashes, nor their convergence verdict. The exposure is large enough to justify W on physical grounds. No coefficient, grid, validity threshold or release decision uses an image.
+
+# 1223-J | Floor heat transfer W and gas conductivity K
+
+Specification only, 23 December 2026. No variant has been run. Numbers below are scale estimates from the existing C1 archive. See `astra_1223H_transport.md` for field paths, table provenance and the independent comparison. Proposed verification limits below are numerical decision rules, separate from material properties. Preserve any stricter inherited limits.
+
+## W. Finite gas–surface heat transfer
+
+### What can be registered now
+
+Klett and Irey's measurements on commercial Cu, reported in Lafferty (ed.), *Foundations of Vacuum Science and Technology*, discussion of thermal accommodation, ref. 81, give **air 0.698 at 243 K and 0.823 at 77.4 K**, N₂ 0.760 and 0.799 respectively. See D. E. Klett and R. K. Irey, *Advances in Cryogenic Engineering* **14**, 217–223 (1969), DOI 10.1007/978-1-4757-0549-2_27. Rader et al., *Measurements of Thermal Accommodation Coefficients*, DOI 10.2172/876357, report **N₂ 0.80 ± 0.02** on machined and polished 304 stainless steel near room temperature. Their inferred value depends on the jump model (Sandia presentation OSTI 1146832, pp. 10,14). Surface preparation and temperature matter.
+
+Freeze **W-lo = 0.698 and W-hi = 0.823** for molecular air as one effective gas. Use both on both the exterior and all exposed E1 overlaps. These are two published Cu-surface scenarios. They do not bound hot molten copper or resolve separate O₂ and N₂ accommodation. Keep the thermal coefficient distinct from laser absorptance and `cu_condensation_coeff`.
+
+I found **no transferable thermal accommodation range for non-sticking neutral Cu vapour on solid or liquid Cu** at these temperatures. Cu adsorption energy dissipation (Phys. Rev. B **48**, 5607, DOI 10.1103/PhysRevB.48.5607), energetic reflection (Phys. Rev. B **60**, 11723) and Cu-ion sputtering (JVST A **17**, 2819, 10–100 eV incident Cu) cannot supply that coefficient. A sticking probability gives no reflected energy distribution. Charged species also need a current/sheath and recombination model. Do not assign Cu the air value, take unity from the deposition law, or claim a free-molecular limit for the whole plasma.
+
+### Wall law and its limits
+
+For W isolate **neutral molecular air** N₂, O₂, NO. Precompute κm as its share of the existing mole-weighted heavy conductivity in `src/lipsim/transport/kappa.py` (same heavy denominator including Cu). Store the fraction κm/κold and molecular number densities in a versioned side table using the same equilibrium, nodes and hashes. Interpolate nonnegative fractions linearly with exact zero endpoints. Multiply by the unchanged interpolated κold. Set κother = κold−κm. The residual channel includes Cu, atomic air, Ar and electrons and **keeps its legacy wall law**. This isolates the measurable gap without inventing another accommodation coefficient. Output both channels separately by ring and exterior. A pure Cu test must reproduce the parent. This is a partial correction, with a complete neutral formulation below conditional on data.
+
+Use the actual gas centre-to-floor distance δ = z₁−zfloor (0.125 µm here). At a stationary, impermeable wall incident number flux Φs = ns √[kBTg/(2πms)] for a zero-drift Maxwellian. The energy per incident molecule is 2kBTg plus internal energy. For the registered rigid diatomic air approximation use two rotational degrees, no vibrational exchange, hence 3kBTg. Freeze densities, thermal speeds and κ at the pre-wall gas state per source segment. Use SI and the registered masses, k_B, amu, `atomic_weights_air`, `mol_N2/O2/NO` and `air_mole_fractions`. For each overlap i, positive flux into copper,
+
+    h₀ = Σm Φs 3 kB                           [W m⁻² K⁻¹]
+    hFM = [2α/(2−α)] h₀
+    qmi = κm (T′−Tgi)/δ = hFM (Tgi−Twi)
+    Hm = 1/(δ/κm + 1/hFM)                    Hm = 0 if either channel factor vanishes
+    qi = [Hm + κother/δ] (T′−Twi)
+
+Tgi is the extrapolated molecular gas temperature at the wall. The jump length is κm/hFM. Use the near-equilibrium two-half-range moment convention. The incident and outgoing flux temperatures obey Tout=(1−α)Tin+αTw, Tgi=(Tin+Tout)/2. Thus q=αh₀(Tin−Tw)=hFM(Tgi−Tw). The coefficient 2α/(2−α) converts a mean gas temperature to an incident temperature. For a prescribed **incoming beam** the factor is just α. Two identical jumps in series give α/(2−α) times h₀ in the collisionless parallel-plate limit, and dissimilar plates give h₀/(1/α₁+1/α₂−1). See Kennard, *Kinetic Theory of Gases* (1938) and Lafferty §§1.9.1–1.9.2, including the temperature jump in Eqs. 1.183–1.185. For hFM δ/κm ≫ 1 recover Fourier at the actual spacing. For hFM δ/κm ≪ 1 recover hFM(T′−Tw), proportional to density at fixed T, independent of spacing. These limits are exact for the stated linearised moment model. For large temperature ratios the volume temperature need not equal the flux-temperature mean. The series bridge is a model, without a claim of an exact Knudsen-layer slope. Verify it against independent rarefied-gas heat transfer before using it quantitatively. Record the normal drift/thermal speed, dissociation, wall temperature, Kn and non-molecular heat share. A strongly blowing or condensing plasma has a different incident distribution.
+
+To extend to Cu, derive the incoming **reflected** number flux after separating captured atoms and independently emitted atoms. For monatomic reflected neutrals use αCu Φrefl 2kB for the incident-temperature conductance, then derive the moment conversion with the actual mass balance, with the corresponding Cu translational κ. Captured atoms carry their packet energy exactly once. E1 currently reports net condensation so it cannot infer gross reflection. Require published conditional energy accommodation and gross capture data or a validated kinetic scattering calculation, with both documented endpoints run if uncertain. Treat current-carrying and chemical channels separately. Keep this extension on hold. There is no all-species W passing the stated sourcing requirement today.
+
+### Implicit update and booking
+
+In `origin/e1-gas 4be5d7e1:pluto/lip/lip_e1.c:306–354` replace each conductance by Gᵢ = Aᵢ Δt (Hm + κother/δ). For a non-E1 diagnostic the counterpart is frozen `pluto/lip/lip_glue.c:540–570`. No changes to gas RKL, rim insulation, Cu diffusion, parcels or light. Use the served Ts for each ring, 293.15 K for the exterior, actual exposed overlaps, and one temperature per gas cell,
+
+    ρV [e(T′,ρ,Y)−e(Tg,ρ,Y)] = −Σ Gᵢ (T′−Twi).
+
+Bracket between the extreme temperatures, require positive cv and a unique root. Form trial Wᵢ = Gᵢ(T′−Twi). If net cooling exceeds the post-radiation available energy, multiply every term, including both channels, by the same available/net ratio. Otherwise use one, including zero net. Debit gas by the applied sum, credit each E1 target receipt and exterior X_W separately. Recompute the actual EOS state after limiting. Keep both signs and the withheld amounts. No heat through sealed faces, extra latent heat, mass, momentum or duplicate RKL wall transfer. Preserve the receipt clock and final settlement.
+
+### How cold is the exterior?
+
+With ρs=8960 kg/m³, cp=385 J/(kg K), ks=398 W/(m K) from `data/params/registry.yaml` (CRC, JANAF, Ho–Powell–Liley), thermal diffusivity is 1.15×10⁻⁴ m²/s and √(a·800 ns)=9.6 µm. For initially uniform semi-infinite solid and local imposed heat flux, the 1-D surface response (Carslaw & Jaeger, *Conduction of Heat in Solids*) is
+
+    ΔTw(t) = ∫₀ᵗ q(τ) dτ / [√(π ks ρs cp) √(t−τ)].
+
+I used the C1 saved floor states at ≈2.5 ns spacing. Reconstruct the signed continuum flux as in H, average adjacent dumps, then scale each interval's radial profile so its annular integral equals that interval's interpolated **booked** ΔE_wall. Integrate the square-root kernel exactly for each constant interval. The archive supplies no independent face-resolved applied flux. Total reconstructed before normalisation is 64.72 versus booked 62.38 µJ. Estimated exterior receives 25.87 µJ overall and 12.29 µJ after 400 ns. C1 uses centre support through 27.5 µm. E1 uses overlaps through 28.0978 µm.
+
+| C1 radius, µm | Estimated heat, µJ | Peak local rise, K | Largest rise at 800 ns, K |
+|---|---:|---:|---:|
+|27.5–35|.93|67.9|13.9|
+|35–50|1.93|45.4|10.3|
+|50–100|5.80|66.6|12.6|
+|100–200|9.28|4.0|3.3|
+|200–1200|7.92|2.5|2.2|
+
+The fixed bath is reasonable for the outer footprint as a first approximation. It is **not uniformly isothermal** near the spot. Lateral conduction, absorbed light and deposited Cu are absent from this estimate, and the rim-adjacent temperature is particularly uncertain. Keep the bath to isolate W. Save applied annular heat histories and repeat this integral on each member. If using the fixed bath for a quantitative claim, require integrated absolute change in exterior heat under offline re-evaluation with heated Tw <5% of absolute exterior heat. Otherwise register a separate evolving exterior conductor, including lateral heat near the ring edge, and repeat the pair. Never return exterior energy to the last target ring.
+
+**Scale.** On frozen 400–800 ns C1 exterior fields a deliberately simple molecular-air estimate with n=(1−Y)ρ/(28.97 amu), all κ assigned to that channel, gives about 3.40–4.09 µJ versus 13.05 µJ of pre-implicit cooling. This is a scale calculation with no back-reaction or limiter. Expect smaller late losses, plausibly several µJ, with increased gas-side temperature gradients and diminished transfer in either direction for fixed states. No inference of the early Cu-rich change from this estimate.
+
+### W acceptance
+
+1. Check the diatomic half-range energy moment independently by quadrature and an analytic constant-cv implicit cell to relative 10⁻⁹. Check both signs, equal temperature, zero population, α=0 as a mathematical limit, mixed temperatures with zero net, partial cover, exterior-only and one cell spanning the last edge. Require exact zero inactive flux. At hFM δ/κm = 10⁻⁶ and 10⁶ require <2×10⁻⁶ relative error against the corresponding limiting law. Check density scaling in the rarefied limit at fixed κm and independently check unequal plates against the collisionless formula above. For a nonreacting molecular slab with two prescribed jump resistances recover ΔT/(L/κm+1/h₁+1/h₂) to 10⁻⁸ on uniform and stretched meshes.
+2. Test signed limiter application with mixed hot/cold overlaps. Reconcile per-channel gas debit, ring credits and X_W with relative absolute discrepancies <10⁻¹⁰ of absolute transfer, serial and 16×1. Require positivity, no overshoot in the isolated heat step and no unexplained clamp or repair. At a manufactured transient with fixed spatial grid require time order ≥0.9 on the last two of three halvings. Refine the gas floor spacing twice at equal physical extent, with overlap remapping. Require last-pair differences <5% separately in absolute ring and exterior heat histories (common 0.5 ns bins, L1 against the finer). Do not halve δ alone.
+3. For quantitative use require an independent N₂ parallel-plate kinetic benchmark over Kn=0.01,0.1,1,10 at both α, matched boundary conventions, relative heat error <10% at each point. A failed bridge stays a sensitivity study. A full plasma-wall claim also requires the missing channels and independent data. No refitting α.
+
+## K. Equilibrium reactive and internal transport in gas cells
+
+**Define K as a bulk-only replacement.** Keep the original floor law, parcel heating, EOS, gas radiation and Cu mass flux. A separate wall recombination or catalytic model would be needed to deliver reaction enthalpy to copper. No W+K member in either primary comparison.
+
+### Coefficient to compute
+
+Adopt a multicomponent Chapman–Enskog calculation with internal-state transport and an equilibrium reaction subspace. Use D’Angola et al., EPJ D **46**, 129 (2008), DOI 10.1140/epjd/e2007-00305-4 for the air calculation, the Butler–Brokaw reaction treatment as a neutral limit, and Murphy, Sci. Rep. **4**, 4304 (2014), DOI 10.1038/srep04304 for the distinction between species and combined gas fluxes. The following constrained reduction is specific to the single transported Cu mass fraction. It deliberately suppresses independent elemental separation within air and thermal/barodiffusion of Cu.
+
+At each (ρ,T,Y) obtain the same equilibrium species set, pressure, formation/ionisation references and internal partitions as PVTE. Compute LTE derivatives along a temperature gradient at fixed pressure and elemental abundances by re-solving density and equilibrium. Set a unit normal temperature gradient. Solve the linearised species and heat transport system in the mass-average frame, including electrons. Let Jₛ be species mass flux, Bₑₛ the mass of element e per mass of species s, zₛ the charge number, mₛ the particle mass. Constrain
+
+    Σ Jₛ = 0,     Σ zₛ e Jₛ/mₛ = 0,     Σ Bₑₛ Jₛ = 0 for e = Cu,N,O,Ar.
+
+Use an independent constraint basis (remove redundant rows, handle absent elements analytically). Solve for the compensating electric field and elemental driving forces as Lagrange multipliers. Equivalently, with transport resistance matrix M, temperature driving vector dT, constraints C on the transport unknowns x, solve Mx + Cᵀλ = dT, Cx = 0 in consistent conjugate units. Include internal/reaction species counterflow, e.g. N₂ against 2N. Preserve zero net elemental transport. Do not force all species fluxes to zero.
+
+    q⁰ = qtrans + qinternal + qcross + Σ hₛ Jₛ
+    κK = −q⁰ / ∂ₙT                                [W/(m K)]
+    JCu = existing kinetically limited −ρ D ∂ₙY
+    qgas = −κK ∂ₙT + (∂h/∂Y)T,p JCu
+
+Here the first three terms are the reduced heat flux excluding enthalpy carried by species. Use specific partial enthalpies hₛ on the same EOS reference, including binding, sensible and ionisation energies. Include reciprocal heat terms once where present. If a library returns full q⁰, do not add Σ hₛJₛ again. Require invariance to constant elemental reference shifts. A pure elemental-gradient flux at uniform T keeps the old dh term exactly. The zero-element temperature problem supplies the reaction term even at constant Y. This is an approximate split of the full transport matrix. If a library instead permits temperature-driven Cu transport, constrain or eliminate that mode first. A fully coupled Soret/Dufour, pressure diffusion or ambipolar species model must replace the mass and heat closures together under new registration.
+
+### Required data and implementation
+
+- Pin a pair-by-pair inventory of collision integrals, conventions, units, validity ranges, species, charge states, internal partition functions, derivatives, continuum lowering and software/table hashes before evaluating K. Start with Wright et al., *Recommended Collision Integrals for Transport Property Computations, Part 1: Air Species* (2005), for weakly ionised air, and the extended air collision data and screened charged-particle treatment in D’Angola et al. Use the appropriate diffusion and viscosity integrals and higher moments for each retained approximation. No blind extension of the 20 kK weak-ionisation data. Check electron–molecule data against Itikawa, JPCRD **35**, 31 (2006) for N₂.
+- For Cu use Sakuta, Kito & Miyachi, DOI 10.1541/ieejfms1972.101.241, pp.242–244, Table 1 (Cu–Cu, Cu–ion, Cu–air and charge exchange) as a limited benchmark. Cross-check Cressault et al., DOI 10.1088/0963-0252/17/3/035016 and Huo et al., DOI 10.1063/5.0012159, Fig. 2. These do not establish a complete set for nine Cu stages at high density. Missing items include consistent e–Cu energy-dependent moments, unlike ion–neutral pairs, high charge states and a defensible dense-plasma screening prescription. Validate reactive enthalpies against the actual nonideal EOS. A reaction-equilibrium coefficient also presumes chemical relaxation faster than local transport. Flag states where that premise is unverified.
+- Build diagnostic component arrays and a separate positive `kappa_bulk_K` in `src/lipsim/transport/kappa.py` and `src/lipsim/tables/build.py` or a hashed companion. Verify `diffusion.py:dh_dY` at fixed p,T. Retain the original `opt.bin:kappa` for wall and parcels. Route only `tc_kappa.c` via a distinct `lip_glue.c` lookup. The RKL diffusivity must use the same replacement κ/(ρcv), with the existing max against limited D. Preserve the face state, signs, annular areas and `tc_flux.c:158–188` enthalpy flux. Keep each variant off by default. No addition of published total κ, extra cv, reaction source, radiation conductivity or second electron conductivity. Forbid out-of-domain extrapolation, silent fallback to the old table or arbitrary blending. Archive coverage of all states including RKL stages. C1 already reaches 111 kK, beyond the high-T air benchmark. This alone prevents release from a 60 kK table.
+- **Scale and sign.** At 1 atm, 7 kK the archive gives 0.207 against 3.35–4.33 W/(m K) for air and .383 against 1.30 for 50% heavy-number Cu. At 100 atm, 10 kK air gives .401 against 3.59. In pure Cu at 1 atm, 10 kK, .816 lies between .529 and about .95. These are total-conductivity comparisons with differing constraints. Expect higher heat flow through dissociating air at fixed gradients, with uncertain sign in Cu-rich gas. H found ≈33.5 µJ across Y=.5 at 80–150 ns and 4.2 µJ across Y=.01 at 400–800 ns. They are redistribution scales. Multiplying either by a peak κ ratio would be unjustified.
+
+### K acceptance and sequence
+
+1. Require exact zero reactive term with chemistry and composition response disabled, recover a constant-property single species and a binary dissociation Butler–Brokaw case to relative 10⁻⁶, and require mass, current and elemental residuals <10⁻¹⁰ of their gross fluxes. Check basis and elemental energy-zero invariance to 10⁻⁹. Require finite positive total κ and nonnegative entropy production to roundoff. Test pure air, pure Cu and both trace limits, mixed dissociation and ionisation. Fail unresolved or ill-conditioned states.
+2. Independently reproduce an air reference and a Cu mixture reference with **matched assumptions** before changing to the project EOS. Require <5% error at tabulated points and <5% in peak location. For graphical data report digitisation limits separately. With project chemistry show all H comparison points and discrepancies without calibrating. Require independent direct-vs-table off-node κ error <2% at each test point, including both sides of reaction peaks, and <1% change under halving the LTE derivative increment. Refine nodes, never scale values. Hold release wherever collision coverage or matching reference tests are missing.
+3. Isothermal Y gradient must reproduce the parent limited JCu and dh JCu to 10⁻¹⁰. Uniform Y and varying T gives zero elemental flux. For both gradients verify the two terms individually and together to 10⁻⁹ against independent face calculations. Check steady slab with prescribed ∫κ dT, transient diffusion, stretched cylindrical grid, rank boundaries and a closed insulated volume. Require <1% finest profile error, last-pair order ≥0.9 at 16/32/64 cells, <10⁻¹⁰ relative global energy and Cu drift in the isolated closed test, no repairs and matching serial/16×1 flux integrals to 10⁻⁹. Recheck RKL stage growth and positivity with the peak κ.
+
+## Priority, members and effort
+
+Freeze a passing E1 parent, compiler, geometry, table hashes, forcing, parcel rules and switches. First require W=K=off to reproduce that parent on identical hardware and options. For each W endpoint independently, then K alone after data qualification, run the inherited E1 verification, 60 ns 0.05/0.025 ns gates, prescribed replay, and only on pass the same 800 ns pair with inherited third-member, lag, ledger, refinement and DROP rules. Keep signed ring and exterior heat, bulk and dh boundary fluxes, exposure, timing and cost. Retain every outcome. Do not feed changes into S1/S2.
+
+Engineering estimates for one experienced implementer, excluding queue and production time. W molecular-air split, solve and ledgers about 1–2 days, another 2–4 days for kinetic comparison and regression. A complete Cu/plasma W needs a separate evidence programme, several weeks or longer without measured scattering data. Air-only K reference prototype about 1–2 weeks. Allow at least 4–8 person-weeks for a defensible mixture table, constrained transport, EOS consistency, verification and integration, assuming the required collision data can be obtained. Otherwise the mixture remains blocked. Neither complete variant is credible as a validated production replacement by 25 December.

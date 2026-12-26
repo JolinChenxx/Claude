@@ -1,0 +1,10 @@
+            [Mach = 16.649946, Nrkl = 4]
+step:16000; t = 4.4580e+001; dt = 1.4165e-003; 5.6 %
+! lip vmax: step 16000 [i,j=3,118] |v|=2.558e+004 m/s vr=3.137e+003 vz=2.539e+004 rho=1.299e-002 T=5.695e+004
+! lip dt-limit: step 16000 kind 2 (1 wall 2 heat/rad 3 mass 4 vapour) [i,j=3,3] rho=3.569e+001 T=3.004e+004 rhoe=1.052e+009 q=1.027e+019 dt_src=2.047e-011 s
+            [Mach = 17.113985, Nrkl = 4]
+> Writing file #18 (dbl) to disk...
+! ConsToPrim: E < 0 (-5.43e-003),   @step = 16859 (stage = 3); [i,j = 8, 8], [x1,x2 =  8.750000, 1.375000]
+! ConsToPrim(): NaN found in energy
+X-sweep (8,8)> 1.204e+000  0.000e+000  0.000e+000  0.000e+000  -1.#IOe+000  1.852e-003  0.000e+000  
+! Abort

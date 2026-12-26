@@ -1,0 +1,9 @@
+combined observed 16 PID=37984 projected=66.82/128
+combined observed 15 PID=39260 projected=67.67/128
+Traceback (most recent call last):
+  File "D:\sim_tools\T119\H2\run_dump14_observer.py", line 79, in <module>
+    compare(branch)
+  File "D:\sim_tools\T119\H2\check_dump14_observer.py", line 52, in compare
+    assert all(len(payload) == 1 for payload in records.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

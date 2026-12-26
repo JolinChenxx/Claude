@@ -1,0 +1,20 @@
+{"test": "one_ulp_gap", "rejected": true, "reason": "invalid call Call(step=1, left=1.0000000000000002, right=3.0, dt=2.0)"}
+{"test": "one_ulp_overlap", "rejected": true, "reason": "invalid call Call(step=1, left=0.9999999999999999, right=3.0, dt=2.0)"}
+{"test": "early_end", "rejected": true, "reason": "partition did not reach the declared stop"}
+{"test": "late_end", "rejected": true, "reason": "invalid call Call(step=4, left=6.0, right=8.000000000000002, dt=2.0)"}
+{"test": "duplicate_step", "rejected": true, "reason": "invalid call Call(step=0, left=1.0, right=3.0, dt=2.0)"}
+{"test": "stalled_step", "rejected": true, "reason": "invalid call Call(step=1, left=1.0, right=1.0, dt=2.0)"}
+{"test": "wrong_rank", "rejected": true, "reason": "invalid RPL2 header"}
+{"test": "wrong_unit", "rejected": true, "reason": "invalid RPL2 header"}
+{"test": "corrupt_count", "rejected": true, "reason": "invalid packet count or physical timestep"}
+{"test": "misplaced_ring", "rejected": true, "reason": "invalid RPL2 packet"}
+{"test": "truncated_packet", "rejected": true, "reason": "short RPL2 field"}
+{"test": "extra_record", "rejected": true, "reason": "invalid call Call(step=5, left=8.0, right=9.0, dt=1.0)"}
+{"test": "trailing_byte", "rejected": true, "reason": "trailing RPL2 bytes or short record"}
+{"test": "skipped_partial", "rejected": true, "reason": "missing 2 receipts"}
+{"test": "partial_cursor_advanced", "rejected": true, "reason": "wrong replay cursor at step 0"}
+{"test": "unused_whole_empty_tail", "rejected": true, "reason": "partition did not reach the declared stop"}
+{"test": "unused_whole_active_tail", "rejected": true, "reason": "partition did not reach the declared stop"}
+{"test": "intra_rank_receipt_swap", "rejected": true, "reason": "component residual 1 exceeds limit for gross 1"}
+{"test": "wrong_destination", "rejected": true, "reason": "wrong replay destination for (0, 0, 0, Fraction(0, 1), Fraction(1, 2))"}
+{"test": "corrupted_checkpoint_cursor", "rejected": true, "reason": "checkpoint cursor differs from the sealed writer partition"}

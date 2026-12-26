@@ -1,0 +1,19 @@
+{
+  "pid": 40940,
+  "command": [
+    "D:\\sim_tools\\envs\\lipsim\\python.exe",
+    "-B",
+    "-m",
+    "lipsim.target.build",
+    "--case",
+    "D:\\sim_tools\\T120\\low_case.yaml",
+    "--out",
+    "D:\\sim_runs\\T120\\low_pe2_thin_G0wr_v1x9\\it0\\source",
+    "--t-end-ns",
+    "800"
+  ],
+  "projected": [
+    33.0457415881516,
+    128.0
+  ]
+}

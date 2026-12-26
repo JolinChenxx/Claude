@@ -1,0 +1,46 @@
+{
+  "it15": {
+    "mode_x_max_abs_diff": {
+      "q_abs": 0.0,
+      "mdot_bp": 0.0,
+      "mdot_pe": 0.0
+    },
+    "F_trans": {
+      "min": 5.089281541150282e-06,
+      "max": 1.0000000000000002,
+      "nonfinite_count": 0,
+      "below_zero_count": 0,
+      "above_one_count": 170,
+      "max_excess_above_one": 2.220446049250313e-16
+    },
+    "F_pwall": {
+      "min": 0.0,
+      "max": 1120807611.8298538,
+      "nonfinite_count": 0,
+      "negative_count": 0
+    },
+    "mode_full_error": "ValueError: applied fields not finite / in bounds"
+  },
+  "it16": {
+    "mode_x_max_abs_diff": {
+      "q_abs": 0.0,
+      "mdot_bp": 0.0,
+      "mdot_pe": 0.0
+    },
+    "F_trans": {
+      "min": 4.127923853629359e-06,
+      "max": 1.0000000000000002,
+      "nonfinite_count": 0,
+      "below_zero_count": 0,
+      "above_one_count": 405,
+      "max_excess_above_one": 2.220446049250313e-16
+    },
+    "F_pwall": {
+      "min": 0.0,
+      "max": 1217783074.3494353,
+      "nonfinite_count": 0,
+      "negative_count": 0
+    },
+    "mode_full_error": "ValueError: applied fields not finite / in bounds"
+  }
+}

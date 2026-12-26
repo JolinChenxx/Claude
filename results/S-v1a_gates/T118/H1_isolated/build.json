@@ -1,0 +1,19 @@
+{
+  "commit": "9f9153f6353335dca472a987317f759e518b4a86",
+  "tree": "c102ef3080810e5b78fcac67f1b9f1b8e52a9342",
+  "diff_sha256": "3281b312fe07ca6047eefacc23946a5cb66bb1d465ca785ddcf41db84dd5b848",
+  "compiler": "gcc.exe (x86_64-win32-sjlj-rev0, Built by MinGW-W64 project) 5.1.0",
+  "serial": {
+    "pid": 70952,
+    "sha256": "41df0f7def61becda3a10a7a2abc7d0618d7f4a44b8318bd64b31cce9ac88e2d"
+  },
+  "mpi": {
+    "pid": 68540,
+    "sha256": "574d56e5f4392bee6e2083bbff1f30cfe617b10ea74a7d0077be93eb40cfde88"
+  },
+  "fixture": {
+    "pid": 72356,
+    "sha256": "355406ee633123b918f2ca7ff12fe4245c754ef98467eee427a039a945da4409",
+    "source_sha256": "5eb851c1f85b228a03322f41f362f3516687a13131f4d76f635099d1666b78c4"
+  }
+}
