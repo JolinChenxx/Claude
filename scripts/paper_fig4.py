@@ -1,4 +1,4 @@
-"""Paper Fig. 5: spatter height against the digitised Fig. 4e1 (rendering only; no smoothing).
+"""Paper Fig. 6: spatter height against the digitised Fig. 4e1 (rendering only; no smoothing).
 
     python scripts/paper_fig4.py [--set sp1] [--out results/PAPER_1228/fig5_spatter_height.pdf]
 
@@ -110,6 +110,8 @@ def main(argv=None):
     done = [lv for lv in levels if all(end.get(f"{m} {lv}", 0) >= 800 - ps.OFF - 0.5 for m in members)]     # both complete to 800 ns solver time
     fine = done[-1] if done else None
     x0, g, hb = (31.0 if sp1 else 24.0), 4.0, 27.0; wb = (W - 3 - x0 - 3 * g) / 4
+    if sp1:
+        fig.text(17 / W, 35.5 / H, "Geometric top\n(liquid fraction > 0.5)", ha="center", fontsize=6.3)
     for j, nm in enumerate(names):
         ax = mm(x0 + j * (wb + g), 7.5, wb, hb)
         if ex[j] is not None:

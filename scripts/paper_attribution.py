@@ -1,4 +1,4 @@
-"""Paper Fig. 3: where the laser energy and the copper go, per run, and the outcome of each run beside the experiment.
+"""Paper Fig. 4: where the laser energy and the copper go, per run, and the outcome of each run beside the experiment.
 
     python scripts/paper_attribution.py [--runs it15 C1 S0=path/to/run ...] [--out results/PAPER_1228/fig3_attribution.pdf]
 
@@ -95,6 +95,11 @@ def main(argv=None):
     ps.apply()
     matplotlib.rcParams["hatch.linewidth"] = 0.4
     runs = pr.existing(a.runs, ("budget", "metrics", "shock"))
+    if sp1:
+        labels = {"S4r": "Stepwise,\n0.00625 ns", "S4W-lo": "0.00625 ns\njump, low α",
+                  "S4W-hi": "0.00625 ns\njump, high α"}
+        for run in runs:
+            run["short"] = labels.get(run["key"], run["short"])
     ledger = [r for r in runs if "budget" in r or "energy" in r]
     W, H = 175.0, 174.0
     fig = plt.figure(figsize=(W * ps.MM, H * ps.MM))
@@ -179,8 +184,12 @@ def main(argv=None):
     axd.set_xlim(0, tend)
     peak = max(np.nanmax(line.get_ydata()) for line in axd.lines)
     upper = 1.05 * peak if sp1 and peak > 18 else 18
+    if sp1:
+        upper = max(upper, 20.5)
     axd.set_ylim(0, upper); axd.set_yticks(np.arange(0, upper, 5)); axd.set_xlabel("Time (ns)", labelpad=1.5); axd.set_ylabel("Liquid copper (ng)")
+    solid = [Line2D([], [], color="0.3", lw=1.1, label="Liquid above the original surface")] if sp1 else []
     axd.legend(handles=[*[Line2D([], [], color=color, lw=1.1, label=label) for _, _, label, color in vof],
+                        *solid,
                         Line2D([], [], color="0.3", lw=1.0, ls=(0, (3, 1.5)), label="Detached part"),
                         Line2D([], [], color="0.45", lw=1.1, ls=":", label="Droplets assumed in gas run")],
                loc="upper left", fontsize=6, handlelength=1.8, labelspacing=0.3, borderaxespad=0.3)

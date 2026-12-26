@@ -205,7 +205,7 @@ def main():
     plume(A, d, F, DP, W, z0, z1, 1.0, True)
     lab(A, "a", f"Plume and shock wave, {float(d['t_ns']) - OFF:.1f} ns"); A.set_xlabel("x (µm)"); A.set_ylabel("z (µm)")
     A.text(-W + 14, z1 - 14, "temperature", va="top", color="w", fontsize=10); A.text(W - 14, z1 - 14, "schlieren, gas streamlines", ha="right", va="top", fontsize=10)
-    A.legend(handles=[Line2D([], [], color="#12b886", ls="--", lw=1.6, label="shock front"), Line2D([], [], color="0.65", lw=1.2, label="Cu vapour boundary (white)")],
+    A.legend(handles=[Line2D([], [], color="#12b886", ls="--", lw=1.6, label="shock front"), Line2D([], [], color="0.65", lw=1.2, label="copper mass fraction 0.5 (white)")],
              loc="upper right", bbox_to_anchor=(1, 0.945), fontsize=8, frameon=False)
     # (b)
     B = fig.add_axes([0.60, 0.625, 0.385, 0.35]); zb = max(-13.0, float(F["z"][0]) + 0.1); Wb, zt = 32, 30
@@ -227,7 +227,7 @@ def main():
         G3, bi = L3.bridge(fld(k)); G3, dr, info = L3.split(G3); print(k, bi, info)
         im, e = L3.view(G3, (-48, 48), (-20, 39), 20, 0.10, 2, CM_U, NU, solid_rgb=(0.80, 0.81, 0.84), smax=260.0, drops=dr, rim=G3['rim'])
         ax.imshow(im, origin="lower", extent=e, aspect="equal"); ax.set_xticks([]); ax.set_yticks([])
-        lab(ax, "c" if i == 0 else "\\ ", ("Ejected liquid, illustrative 3-D reconstruction, " if i == 0 else "") + f"{k - OFF:.0f} ns")
+        lab(ax, "c" if i == 0 else "\\ ", ("Ejected liquid, schematic crown pattern, " if i == 0 else "") + f"{k - OFF:.0f} ns")
         ax.plot([25, 45], [-17, -17], color="k", lw=2.5); ax.text(35, -16, "20 µm", ha="center", va="bottom", fontsize=8.5)
     # (d)
     for i, tt in enumerate((150, 210, 330, 500)):

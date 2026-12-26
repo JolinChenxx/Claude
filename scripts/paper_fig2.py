@@ -20,6 +20,7 @@ from matplotlib.lines import Line2D
 import hero_figure as H
 import paper_plume_sheet as S
 import paper_runs as pr
+from paper_si_tables import RUNS
 import paperstyle as ps
 
 FIELD_T = [79.5, 149.5, 299.5, 499.5, 759.5]   # ns, exported snapshot times on the experiment clock
@@ -82,8 +83,16 @@ def main(argv=None):
     m = pr.table(run["metrics"]); e = pr.exp_metrics(); te, re_ = pr.exp_shock(); st = pr.table(run["shock"])
     wl, yl, hl = 43.0, 10.0, 38.0; xs = [x0, x0 + wl + 14, x0 + 2 * (wl + 14)]
     ax = mm(xs[0], yl, wl, hl)
-    ax.plot(st.t_ns - ps.OFF, st.R_axis_um, color=ps.COL["shock"], label="Model")
-    ax.plot(te, re_, label="Experiment", **ps.exp_marker())
+    if run["key"] == "S4r":
+        tracks = [pr.table(pr.resolve(key)["shock"]) for key, _, _ in RUNS]
+        times = st.t_ns[st.t_ns >= ps.OFF].to_numpy()
+        radii = np.array([np.interp(times, s.t_ns, s.R_axis_um, left=np.nan, right=np.nan) for s in tracks])
+        ax.fill_between(times - ps.OFF, radii.min(axis=0), radii.max(axis=0), color=ps.COL["shock"],
+                        alpha=0.55, lw=0, label="14 conducting cases")
+    ax.plot(st.t_ns - ps.OFF, st.R_axis_um, color=ps.COL["shock"], lw=0.8 if run["key"] == "S4r" else 1.1, label="Model")
+    covered = te + ps.OFF <= st.t_ns.max()
+    ax.plot(te[covered], re_[covered], label="Experiment", **ps.exp_marker())
+    ax.plot(te[~covered], re_[~covered], label="Not compared", marker="s", mfc="w", mec="k", ms=3.6, ls="none")
     ax.set(xlim=(0, 960), ylim=(0, 900), xlabel="Time (ns)", ylabel="Shock radius on axis (µm)"); ax.legend(loc="lower right")
     ps.panel_label(ax, next(letters), x=-11.5 / wl, y=1.0)
     ax = mm(xs[1], yl, wl, hl)
@@ -100,6 +109,13 @@ def main(argv=None):
     ax.semilogy(m.t_ns, m.L / m.L[m.t_ns == 300].iloc[0], color=ps.COMP["rad"], label="Model")
     ax.semilogy(e.index, e.L / e.L[300], label="Experiment", **ps.exp_marker())
     ax.set(xlim=(0, 760), ylim=(0.05 if m.L.iloc[-1] / m.L[m.t_ns == 300].iloc[0] > 0.05 else 1e-3, 4), xlabel="Time (ns)", ylabel="Brightness relative to 300 ns")
+    if run["key"] == "S4r":
+        # Short ticks mark the exact selection times without covering the curves.
+        for delay in (0, 20, 30, 300):
+            ax.plot([delay, delay], [1.01, 1.065], transform=ax.get_xaxis_transform(),
+                    color="0.25", lw=0.65, clip_on=False)
+        ax.text(-0.055, 1.085, "Defocus 0, 20, 30 ns", transform=ax.transAxes, fontsize=6)
+        ax.text(0.45, 1.02, "Gain 300 ns", transform=ax.transAxes, fontsize=6)
     ax.legend(loc="lower left"); ps.panel_label(ax, next(letters), x=-11.5 / wl, y=1.0)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(a.out, dpi=400); fig.savefig(a.out.with_suffix(".png"), dpi=300); print("wrote", a.out)

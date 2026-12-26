@@ -74,10 +74,23 @@ def main():
         ax.set(xlim=(60, 790), ylim=(0, 55), xlabel="Time (ns)", ylabel=lab)
     fig.legend(*axs[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(12 / W, (yl + hl + 9) / H), ncol=3, handlelength=1.6)
     ax = axs[2]; em = pd.read_csv(pr.REPO / "results/PAPER_1228/emission_by_temperature.csv")   # scripts/emission_by_temperature.py
-    em["hot"] = 100 * em[[c for c in em if c.startswith("T ") and float(c.split()[1].split("-")[0]) >= HOT]].sum(axis=1)
-    for k, (_, _, col, mk) in RUNS.items():
-        q = em[em.run == k]; ax.plot(q.t_ns, q.hot, color=col, marker=mk, ms=3, mec="w", mew=0.4)
-    ax.set(xlim=(60, 790), ylim=(0, 105), xlabel="Time (ns)", ylabel="Light from gas\nabove 8000 K (%)")
+    # Two linear scales keep both the weaker component and true zeros visible.
+    x = ax.get_position().x0
+    ax.set_position([x, (yl + 19.5) / H, wl / W, 16.5 / H])
+    lower = mm(x * W, yl, wl, 16.5)
+    for panel, hot, ymax, label in ((ax, True, 36, "≥8000 K"), (lower, False, 4.5, "<8000 K")):
+        cols = [c for c in em if c.startswith("T ") and (float(c.split()[1].split("-")[0]) >= HOT) == hot]
+        for k, (_, _, col, mk) in RUNS.items():
+            q = em[em.run == k]
+            power = 1e3 * q.P_total_W_sr * q[cols].sum(axis=1)
+            panel.plot(q.t_ns, power, color=col, marker=mk, ms=3, mec="w", mew=0.4)
+        panel.set(xlim=(60, 790), ylim=(0, ymax))
+        panel.text(0.97, 0.92, label, ha="right", va="top", transform=panel.transAxes, fontsize=6)
+    ax.set_yticks([0, 10, 20, 30])
+    ax.tick_params(labelbottom=False)
+    lower.set_xlabel("Time (ns)")
+    ax.set_ylabel("Band power (mW sr$^{-1}$)")
+    ax.yaxis.set_label_coords(-0.25, -0.09)
     ax = axs[3]
     for k, (name, _, col, _) in RUNS.items():
         m = pr.table(pr.resolve(k)["metrics"]); ax.semilogy(m.t_ns, m.L / m.L[m.t_ns == 300].iloc[0], color=col)
