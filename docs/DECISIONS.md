@@ -2878,3 +2878,10 @@ User requests: no blank or annotated region near the axis, temperature in the me
   3. 1226-D: why the plume is too bright before 200 ns, from archived data. Diagnosis only; no setting is searched for that fits the images.
   4. 1226-E: where the interface surplus comes from, why E1 failed, and what a conserving scheme would need. No run before 28 December follows from it.
 - Results change texts and limitations only. S4r and the final figures stay unless 1226-C finds an error in them.
+
+## 2026-12-26 19:10 +08:00: manuscript draft reviewed; line of argument changed
+- Review 1226-F: major revision. New question of the paper: which differences between the models the shock, the images and the spatter height can tell apart.
+- Recomputed here from the archive: late shock error 0.0116-0.0259 over the 14 conducting cases; S4r and S5r equal within 0.01 um at 13 of 15 late delays; without any time offset the late error is 0.034, the full one 0.72. The offset stays at 28 ns; its sensitivity is reported, nothing is refitted.
+- Figure numbers in the text: 1 framework, 2 shock and images, 3 hot gas, 4 budgets, 5 liquid sections, 6 liquid heights, 7 composite. File names unchanged.
+- Liquid sections and composite stay in the main text until the authors decide.
+- No new run. Tables of sensitivity (time offset, pressure threshold 1.1/1.2/1.3/1.5/2.0) come from stored fields, thresholds fixed before the evaluation.
